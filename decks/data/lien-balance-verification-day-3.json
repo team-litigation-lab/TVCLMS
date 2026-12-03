@@ -1,0 +1,762 @@
+{
+ "title": "Lien Balance Verification Day 3",
+ "course": "Lien Verification",
+ "source": "canva:DAHcoEBjXDM",
+ "slides": [
+  {
+   "layout": "cover",
+   "kicker": "Lien Verification · Day 3",
+   "title": "Lien Balance Verification",
+   "subtitle": "Medical Lien Balance Verification Training – Day 3",
+   "blocks": [],
+   "notes": "Welcome to Day 3 of Medical Lien Balance Verification Training. Today we build on what you already know about verifying balances. We will look at the entities that can place a lien on a client's claim, how to spot and handle duplicate liens, how to use ChartSwap to get lien documents, and then we will close with a summary and key takeaways. Keep your questions coming as we go, because every one of these topics shows up on real settled files."
+  },
+  {
+   "layout": "content",
+   "kicker": "Day 3",
+   "title": "Course Outline",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "1. Entities Involved",
+      "2. Duplicate Liens"
+     ]
+    }
+   ],
+   "notes": "Here is our roadmap for today. First, the entities involved, meaning everyone who can place a lien on a client's claim. Second, duplicate liens, where more than one party claims the same bill. Third, ChartSwap, the platform we use to request and download records, bills and lien documents. Finally, a summary and key takeaways that pull the whole lien balance verification training together. As we go, think about which of these you have already seen on a file."
+  },
+  {
+   "layout": "content",
+   "kicker": "Day 3",
+   "title": "Course Outline",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "3. Chartswap",
+      "4. Summary and Key Takeaways"
+     ]
+    }
+   ],
+   "notes": "Here is our roadmap for today. First, the entities involved, meaning everyone who can place a lien on a client's claim. Second, duplicate liens, where more than one party claims the same bill. Third, ChartSwap, the platform we use to request and download records, bills and lien documents. Finally, a summary and key takeaways that pull the whole lien balance verification training together. As we go, think about which of these you have already seen on a file."
+  },
+  {
+   "layout": "section",
+   "kicker": "Lien Verification",
+   "title": "Entities Involved",
+   "blocks": [],
+   "notes": "Part one is about the entities involved. Before you can verify a balance, you need to know who is actually claiming money from the settlement and why. Each type of lienholder has its own basis for the claim, and that shapes who you contact and what you ask for. Let's go through them one at a time."
+  },
+  {
+   "layout": "content",
+   "kicker": "Entities Involved",
+   "title": "Participating Entities",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Several Entities can place a Lien on a Client's Injury Claim to ensure they are reimbursed once a Settlement is reached. These Liens represent a Legal Right to a Portion of the Settlement Funds for the Payment of Services rendered or Costs incurred."
+    }
+   ],
+   "notes": "Now we cover who can place a lien on a claim. Several types of entities can hold a lien, and each one represents a legal right to a portion of the settlement for services rendered or costs incurred. Knowing who the lienholder is shapes who you contact and what documents you request. For example, a provider lien and a lien owned by a funding company are verified with different parties. Ask the group to name as many types of lienholders as they can before we go through them."
+  },
+  {
+   "layout": "content",
+   "kicker": "Entities Involved",
+   "title": "Participating Entities",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Medical Providers"
+    },
+    {
+     "type": "p",
+     "text": "Doctors, Chiropractors, and Other Medical Professionals who provided Care on a Lien Basis can claim Reimbursement for their Services from the Settlement. These Liens ensure that the Medical Professionals are compensated for the Treatments provided to the Client without Upfront Payment."
+    }
+   ],
+   "notes": "First, medical providers. Doctors, chiropractors and other professionals who treated the client on a lien basis can claim reimbursement from the settlement. Treating on lien means the client did not pay upfront, and the provider waits for the case to resolve. These are among the most common liens a Closing Specialist sees. For example, a chiropractor who treated the client for months after the accident will expect payment from the settlement. Ask trainees: why would a provider agree to wait for payment?"
+  },
+  {
+   "layout": "content",
+   "kicker": "Entities Involved",
+   "title": "Participating Entities",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Hospitals"
+    },
+    {
+     "type": "p",
+     "text": "Hospitals can place Liens for the Services they rendered, including Emergency Care, Surgeries, and any Other Medical Treatments. In some Cases, the Hospital may place a Lien even if Health Insurance covered some Costs, depending on State Laws and Specific Agreements."
+    }
+   ],
+   "notes": "Next, hospitals. Hospitals can place liens for emergency care, surgeries and other treatment. Note the point on the slide: in some cases a hospital may place a lien even when health insurance covered part of the costs, depending on state law and specific agreements. That is exactly why we verify instead of assuming. A hospital lien may show the full billed charges while the insurer already paid a portion. Your job is to confirm what is actually owed and flag anything unusual to the attorney."
+  },
+  {
+   "layout": "content",
+   "kicker": "Entities Involved",
+   "title": "Participating Entities",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Health Insurance Providers"
+    },
+    {
+     "type": "p",
+     "text": "Health Insurance Companies may place a Lien to recover the Costs of Medical Treatments they paid for on Behalf of the Client. This Process, known as Subrogation, allows the Insurer to reclaim the Expenses from the Settlement if the Third Party is deemed liable."
+    },
+    {
+     "type": "h",
+     "text": "How it works"
+    },
+    {
+     "type": "p",
+     "text": "The health plan pays the accident bills → The client settles with the at-fault party → The plan is repaid from the settlement"
+    }
+   ],
+   "notes": "Health insurance companies can also place a lien. When they paid for the client's medical treatment, they may want those costs back from the settlement. The slide names this process: subrogation. It lets the insurer reclaim its expenses from the settlement when the third party is deemed liable. For you, this means the health plan is a lienholder like any other, and its balance needs to be confirmed in writing. Ask the group: where else have you heard the word subrogation?"
+  },
+  {
+   "layout": "content",
+   "kicker": "Entities Involved",
+   "title": "Participating Entities",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Auto Insurance Companies"
+    },
+    {
+     "type": "p",
+     "text": "May file a Lien if they paid for Medical Bills or Other Related Costs that must be reimbursed."
+    }
+   ],
+   "notes": "Auto insurance companies are next. They may file a lien if they paid for medical bills or other related costs that must be reimbursed. In other words, if the client's own auto coverage paid something toward treatment, that carrier may expect to be repaid from the settlement. When you review the file, look for any payments made by an auto carrier so you know to ask whether a lien or reimbursement claim exists before funds go out."
+  },
+  {
+   "layout": "content",
+   "kicker": "Entities Involved",
+   "title": "Participating Entities",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Workers' Compensation Insurers"
+    },
+    {
+     "type": "p",
+     "text": "If the Injury occurred at Work and the Worker’s Compensation Insurance paid Benefits, they may also place a Lien on the Claim to recover their Costs."
+    }
+   ],
+   "notes": "Workers' compensation insurers come into play when the injury happened at work. If the workers' compensation insurance paid benefits, it may also place a lien on the claim to recover its costs. So whenever a file mentions a work injury or a workers' compensation claim, treat that carrier as a possible lienholder. Make sure its balance is part of your verification, so it is not discovered late, right before disbursement."
+  },
+  {
+   "layout": "content",
+   "kicker": "Entities Involved",
+   "title": "Participating Entities",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Government Programs"
+    },
+    {
+     "type": "p",
+     "text": "In some Cases, Governmental Programs or Public Assistance Entities that provided Aid (such as Medicare/Medicaid) may file a Lien for Reimbursement."
+    }
+   ],
+   "notes": "Government programs are another source of liens. In some cases, governmental programs or public assistance entities that provided aid, such as Medicare or Medicaid, may file a lien for reimbursement. If the client received benefits through one of these programs for accident-related care, expect a reimbursement claim. Note whether the client is covered by Medicare or Medicaid early in the file so these claims are identified and verified with everything else."
+  },
+  {
+   "layout": "content",
+   "kicker": "Entities Involved",
+   "title": "Participating Entities",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Third Party Lien Funders"
+    },
+    {
+     "type": "p",
+     "text": "Private Companies that provide Loans or Cash Advances for Medical Bills or Legal Fees in Exchange for a Claim against the Settlement."
+    },
+    {
+     "type": "h",
+     "text": "How it works"
+    },
+    {
+     "type": "p",
+     "text": "A third party is owed for the injury → Its lien attaches to the settlement → It is paid before the client receives the rest"
+    }
+   ],
+   "notes": "Third-party lien funders are private companies that provide loans or cash advances for medical bills or legal fees in exchange for a claim against the settlement. They are not the treating provider, so their paperwork and balances look different. Always get a current figure in writing close to disbursement. A common mistake is paying the provider directly when the right to payment actually belongs to the funder. Next, we look at duplicate liens, where this often matters."
+  },
+  {
+   "layout": "section",
+   "kicker": "Lien Verification",
+   "title": "Duplicate Liens",
+   "blocks": [],
+   "notes": "Part two is duplicate liens. We will walk through a real example in the case management system where a lien is handled by a company other than the provider, and then go step by step through how to check for duplicate liens and make sure only the legitimate lienholder gets paid."
+  },
+  {
+   "layout": "content",
+   "kicker": "Duplicate Liens",
+   "title": "Process Flow",
+   "subtitle": "Client Account",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Let's take First Physical Therapy as an Example."
+    },
+    {
+     "type": "p",
+     "text": "Client Account: Click the Medical Provider Tab."
+    },
+    {
+     "type": "p",
+     "text": "The screenshot shows the client account in the CMS with an arrow pointing to the Medical Provider tab."
+    },
+    {
+     "type": "p",
+     "text": "Illustrated using Filevine; may vary depending on the firm’s CMS."
+    }
+   ],
+   "notes": "Let's take First Physical Therapy as an example. On the screen you see the client account in the case management system, and the arrow shows where to click the Medical Provider tab. This is illustrated using Filevine, so the screens may look different depending on the firm's CMS, but the idea is the same. Open the client account, go to the providers, and find the provider whose lien you are verifying."
+  },
+  {
+   "layout": "content",
+   "kicker": "Duplicate Liens",
+   "title": "Process Flow",
+   "subtitle": "The Lien Handler",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The Contact Details and the Lien Handler will be displayed on the Screen. Take Note that another Entity is listed in the CRM, indicating the Involvement of an Additional Company, which requires us to clarify all Aspects."
+    },
+    {
+     "type": "p",
+     "text": "Illustrated using Filevine; may vary depending on the firm’s CMS."
+    }
+   ],
+   "notes": "When you open the provider, the contact details and the lien handler are displayed. Look at the two arrows. The provider is First Physical Therapy, but another entity is listed in the lien holder field. That tells us an additional company is involved, and we need to clarify all aspects before we rely on any balance. Again, this is illustrated in Filevine and may vary with the firm's CMS."
+  },
+  {
+   "layout": "content",
+   "kicker": "Duplicate Liens",
+   "title": "Process Flow",
+   "subtitle": "When a Lien Is Held by a Funder",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Observe that in this Instance, the Liens are handled by RDG Holdings, LLC instead of the Facility itself."
+    },
+    {
+     "type": "p",
+     "text": "This Scenario occurs when Medical Providers sell their Invoices, transferring their Rights to reimbursement to a Third-party Entity, typically a Lienholder or a Medical Finance Company."
+    }
+   ],
+   "notes": "In this example, the liens are handled by RDG Holdings, LLC instead of the facility itself. This happens when a medical provider sells its invoices, transferring its right to reimbursement to a third party such as a lienholder or medical finance company. Practically, the verification request goes to that company, not the clinic. Ask the group: if the clinic says the account is zero, does that mean nothing is owed? Not necessarily, because the balance may now sit with the funder."
+  },
+  {
+   "layout": "content",
+   "kicker": "Duplicate Liens",
+   "title": "Process Flow",
+   "subtitle": "The Lienholder's Contact Card",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Have the Case Details and Lien Information ready, including any Relevant Documentation."
+    },
+    {
+     "type": "p",
+     "text": "The screenshot shows the lienholder's contact card in the CMS."
+    },
+    {
+     "type": "p",
+     "text": "Illustrated using Filevine; may vary depending on the firm’s CMS."
+    }
+   ],
+   "notes": "Here is the RDG Holdings contact card in the CMS, with its contact details. Before you reach out, have the case details and lien information ready, including any relevant documentation. That way, when you contact the lienholder, you can identify the client, the provider and the dates of service right away. As before, this is shown in Filevine and may look different in your firm's CMS."
+  },
+  {
+   "layout": "content",
+   "kicker": "Duplicate Liens",
+   "title": "Process Flow",
+   "subtitle": "Why Providers Sell Their Invoices",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "This Approach is frequently seen in Personal Injury Claims or Cases where Immediate Payment isn't possible. In Such Situations, the Third Party establishes a Lien on the Patient's Settlement or Judgment, essentially awaiting Payment from the Lawsuit's Proceeds."
+    },
+    {
+     "type": "h",
+     "text": "How it works"
+    },
+    {
+     "type": "p",
+     "text": "Request the balance in writing → The lienholder confirms it → Record it in the CMS and tracker"
+    }
+   ],
+   "notes": "Why do providers sell their invoices? This approach is frequently seen in personal injury claims, or any case where immediate payment isn't possible. The third party establishes a lien on the patient's settlement or judgment and essentially waits for payment from the lawsuit's proceeds. For you, that means the company holding the lien may not be the one who treated the client, and it is the one you must verify with."
+  },
+  {
+   "layout": "content",
+   "kicker": "Duplicate Liens",
+   "title": "Process Flow",
+   "subtitle": "Check for Duplicate Liens",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "In some Cases, the Same Medical Bill may be sold to Multiple Parties, resulting in Duplicate Liens. Ensure that there is only one Valid Lienholder for the Same Set of Services."
+    }
+   ],
+   "notes": "Now duplicate liens. Sometimes the same medical bill gets sold to more than one party, and you end up with two lienholders claiming the same services. There should only be one valid lienholder for any given set of services. If we pay both, the client's net is reduced twice for the same treatment. Watch for liens with the same dates of service and similar amounts from different companies. Ask trainees: what would make you suspect a duplicate?"
+  },
+  {
+   "layout": "content",
+   "kicker": "Duplicate Liens",
+   "title": "Process Flow",
+   "subtitle": "Request Lien Documentation",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Request Lien Documentation from all Lien Claimants, including the Lien Agreement, Proof of Assignment from the Medical Provider, and supporting Filings or Notices. Compare Dates and Details to find Inconsistencies or Duplications."
+    }
+   ],
+   "notes": "When you suspect duplicates, request lien documentation from every claimant. That means the lien agreement, proof of assignment from the medical provider, and any supporting filings or notices. Then compare the dates and details side by side. If one assignment is dated before another, or the dates of service only partly overlap, those inconsistencies tell you where to dig. Do not decide who is valid on your own; document the conflict and escalate it."
+  },
+  {
+   "layout": "content",
+   "kicker": "Duplicate Liens",
+   "title": "Process Flow",
+   "subtitle": "Verify with the Original Provider",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Contact the Original Medical Provider to verify the Assigned Debt Party. Clarify if Multiple Lienholders were assigned or if an Administrative Error occurred, ensuring only Legitimate Lienholders claim the Payment."
+    }
+   ],
+   "notes": "Next, go back to the source. Contact the original medical provider and ask them to confirm who the debt was assigned to. Clarify whether multiple lienholders were assigned or whether it was an administrative error. The provider's confirmation, in writing, is what lets us pay only the legitimate lienholder. Ask the group: why is the provider the best party to settle a duplicate dispute?"
+  },
+  {
+   "layout": "content",
+   "kicker": "Duplicate Liens",
+   "title": "Process Flow",
+   "subtitle": "Compare the Original Billing Statement",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "If you can, acquire a Copy of the Original Medical Billing Statement to compare it against the Lien Claims. This will help you determine if Multiple Lienholders are pursuing the Same Bills. Ensure that each Lien is associated with a Distinct Service or Invoice."
+    }
+   ],
+   "notes": "If you can, get a copy of the original medical billing statement and compare it against the lien claims. The billing statement shows the actual services and invoices, so you can see whether two lienholders are pursuing the same bills. Each lien should line up with a distinct service or invoice. If two claims point to the same line items, you have found a likely duplicate to raise with the attorney."
+  },
+  {
+   "layout": "content",
+   "kicker": "Duplicate Liens",
+   "title": "Process Flow",
+   "subtitle": "Review Prior Payments",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Review Existing Settlement Agreements or Lien Resolutions to confirm that no Prior Lienholder has been paid. A Duplicate Lienholder may have already been compensated, which would invalidate their Current Claim."
+    }
+   ],
+   "notes": "Also review existing settlement agreements or lien resolutions to confirm that no prior lienholder has already been paid. A duplicate lienholder may have already been compensated, and that would invalidate its current claim. In practice, check the file for earlier resolutions or payments before you treat any new claim as owed. Paying a claim that was already satisfied comes straight out of the client's net."
+  },
+  {
+   "layout": "content",
+   "kicker": "Duplicate Liens",
+   "title": "Process Flow",
+   "subtitle": "Seek Legal Advice",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "In Complicated Situations where Duplicate Liens are found, it might be essential to seek Legal Advice to identify the most Effective Course of Action. Legal Assistance may be needed to contest Invalid Liens or to settle Conflicts among Competing Lienholders."
+    }
+   ],
+   "notes": "Some duplicate situations are complicated. When that happens, it may be essential to seek legal advice to find the most effective course of action. Legal assistance may be needed to contest invalid liens or to settle conflicts among competing lienholders. Your role is to gather the documents, lay out the conflict clearly and bring it to the attorney, not to decide the dispute yourself."
+  },
+  {
+   "layout": "content",
+   "kicker": "Duplicate Liens",
+   "title": "Process Flow",
+   "subtitle": "Address Duplicates Early",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Address duplicate Lien Issues as early as possible, ideally before Settlement Negotiations begin. This will avoid Delays in the Settlement Process and ensure that Funds are appropriately distributed."
+    }
+   ],
+   "notes": "Finally, timing. Address duplicate lien issues as early as possible, ideally before settlement negotiations begin. A duplicate found at disbursement holds up the client's money while it gets sorted out. Found early, it avoids delays in the settlement process and helps make sure funds are distributed appropriately. Ask trainees: at what point in your own workflow could you first spot a possible duplicate?"
+  },
+  {
+   "layout": "section",
+   "kicker": "Lien Verification",
+   "title": "Chartswap",
+   "blocks": [],
+   "notes": "Part three is ChartSwap. This is a platform you will use to request and download medical records, bills and lien documents. We will cover what it is, why it is useful, and then walk through the screens step by step, from logging in to saving the documents in the CMS."
+  },
+  {
+   "layout": "content",
+   "kicker": "Chartswap",
+   "title": "What Is ChartSwap?",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "ChartSwap is a Secure, HIPAA-compliant Platform designed to facilitate the Exchange of Medical Records, Bills, and Other Related Documents between requesting Parties and Healthcare Providers. It streamlines the Process of Fulfilling Medical Records Requests, especially in the Context of Insurance Claims, Personal Injury Cases, and Legal Proceedings."
+    }
+   ],
+   "notes": "ChartSwap is a secure, HIPAA-compliant platform for exchanging medical records, bills and related documents between requesting parties and healthcare providers. It streamlines records requests in insurance claims, personal injury cases and legal proceedings. Because it is HIPAA-compliant, it is a safe channel for protected health information. Some providers route requests through it rather than answering fax or email. Ask trainees whether they have seen ChartSwap requests in a file before."
+  },
+  {
+   "layout": "content",
+   "kicker": "Chartswap",
+   "title": "ChartSwap for Lien Documents",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "In Cases where Medical Providers have placed Liens on Settlements or Judgments (common in Personal Injury Claims), ChartSwap facilitates the Exchange of Lien-related Documents. Providers can upload Bills or Lien Information, and Lienholders or Law Firms can access and download them for Verification."
+    },
+    {
+     "type": "h",
+     "text": "How it works"
+    },
+    {
+     "type": "p",
+     "text": "Request the balance in writing → The lienholder confirms it → Record it in the CMS and tracker"
+    }
+   ],
+   "notes": "ChartSwap also supports lien documents. When providers have placed liens on a settlement, they can upload bills or lien information, and law firms or lienholders can access and download them for verification. When you pull a document from the platform, it still goes through the same review: check the client, provider, dates and balance, then save it to the CMS. A common mistake is leaving it in your downloads folder."
+  },
+  {
+   "layout": "content",
+   "kicker": "Chartswap",
+   "title": "Faster Access to Documents",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "ChartSwap’s Cloud-based System provides Electronic Access to Documents, allowing for Quick Retrieval and Reduced Wait Times. Records and Bills are often needed urgently in Claims or Legal Cases, and ChartSwap simplifies this Process by providing a Direct, Digital Connection between the Provider and the Requester."
+    }
+   ],
+   "notes": "Speed is the main benefit here. ChartSwap's cloud-based system gives electronic access to documents, so retrieval is quick and wait times are reduced. Records and bills are often needed urgently in claims and legal cases, and ChartSwap provides a direct, digital connection between the provider and the requester. For a Closing Specialist waiting on a final bill before disbursement, that can save days."
+  },
+  {
+   "layout": "content",
+   "kicker": "Chartswap",
+   "title": "Where ChartSwap Is Used",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "ChartSwap is widely used in Industries where Medical Records are frequently requested, such as Personal Injury Law, Insurance, and Healthcare Revenue Cycle Management. It improves Transparency, Compliance, and Efficiency in Medical Record Exchanges, which is crucial in Timely Claims Processing and Case Management."
+    }
+   ],
+   "notes": "ChartSwap is widely used wherever medical records are requested often, such as personal injury law, insurance, and healthcare revenue cycle management. It improves transparency, compliance and efficiency in medical record exchanges. That matters for timely claims processing and case management. Next, we will walk through the actual screens so you know what to click at each step."
+  },
+  {
+   "layout": "content",
+   "kicker": "Chartswap",
+   "title": "ChartSwap Process Flow",
+   "subtitle": "Sign Up or Log In",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Sign Up: Visit the Chartswap Website and create an Account if you don't already have one.",
+      "Access Your Dashboard: Log in with your Credentials to access your Chartswap Dashboard."
+     ]
+    },
+    {
+     "type": "p",
+     "text": "The screenshot shows the login page with the email and password fields and the login button highlighted."
+    }
+   ],
+   "notes": "Step one. Visit the ChartSwap website and create an account if you don't already have one. If you do, log in with your credentials to reach your ChartSwap dashboard. On the screenshot you can see the email and password fields highlighted and the login button. Use the firm's assigned credentials and never share them."
+  },
+  {
+   "layout": "content",
+   "kicker": "Chartswap",
+   "title": "ChartSwap Process Flow",
+   "subtitle": "Start a New Request",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The screenshot shows a ChartSwap request page with the request number, requestor and provider details, patient demographics and request details highlighted, and a note pointing to where to click to download."
+    }
+   ],
+   "notes": "This screenshot shows a request in ChartSwap. You can see the request number, the requestor and provider details, the patient demographics and the request details highlighted. The note on the right points to where you click to download. On the next slide we will read the steps from this page: starting a new request, entering patient information and specifying the records needed."
+  },
+  {
+   "layout": "content",
+   "kicker": "Chartswap",
+   "title": "ChartSwap Process Flow",
+   "subtitle": "Start a New Request (Steps)",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "1. Start a New Request: Select the Option to create a New Request for Medical Records or Bills.",
+      "2. Enter Patient Information: Provide Details about the Patient, including their Full Name, Date of Birth, and any other identifying Information."
+     ]
+    }
+   ],
+   "notes": "Here are the steps from that screen. Start a new request by selecting the option to create a request for medical records or bills. Enter the patient information, including full name, date of birth and any other identifying details. Accurate patient details keep the provider from returning the wrong records."
+  },
+  {
+   "layout": "content",
+   "kicker": "Chartswap",
+   "title": "ChartSwap Process Flow",
+   "subtitle": "Start a New Request (Steps)",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "3. Specify Records Needed: Indicate the Types of Records or Bills required and the Date Range if applicable."
+     ]
+    }
+   ],
+   "notes": "The third step is to specify the records needed, meaning the types of records or bills and the date range if it applies. Being precise here saves a second request later. Accurate details keep the provider from returning the wrong records."
+  },
+  {
+   "layout": "content",
+   "kicker": "Chartswap",
+   "title": "ChartSwap Process Flow",
+   "subtitle": "Identify Provider and Attach Authorizations",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The screenshot shows a completed ChartSwap request summary: requestor, provider, request details, record type of balance verification, date range and services requested."
+    }
+   ],
+   "notes": "This is a completed ChartSwap request summary. It shows the requestor, the provider, the request details, the record type of balance verification, the date range and the services requested. On the next slide we will read the two steps from this page: identifying the provider and attaching authorizations."
+  },
+  {
+   "layout": "content",
+   "kicker": "Chartswap",
+   "title": "ChartSwap Process Flow",
+   "subtitle": "Identify Provider and Attach Authorizations (Steps)",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "1. Identify Provider: Enter the Name and Contact Information of the Healthcare Provider or Facility where the Records are located.",
+      "2. Attach Authorizations: Upload any Necessary Authorization Forms or Patient Consent Documents required to request the Records."
+     ]
+    }
+   ],
+   "notes": "Two more steps. Identify the provider by entering the name and contact information of the healthcare provider or facility where the records are located. Then attach authorizations, meaning any authorization forms or patient consent documents needed to request the records. Without the right authorization, many providers will not release anything, so check the file for a signed form before you submit."
+  },
+  {
+   "layout": "content",
+   "kicker": "Chartswap",
+   "title": "ChartSwap Process Flow",
+   "subtitle": "Save the Lien Documents",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Save the Lien Documents accordingly."
+    },
+    {
+     "type": "p",
+     "text": "The screenshot shows the save window with the file name highlighted, named using the client and the provider."
+    }
+   ],
+   "notes": "Once the document is downloaded, save the lien documents accordingly. On the screenshot you can see the save window, with the file name highlighted and named using the client and the provider. Follow your firm's naming convention so anyone opening the file later can tell exactly what the document is and who it belongs to."
+  },
+  {
+   "layout": "content",
+   "kicker": "Chartswap",
+   "title": "ChartSwap Process Flow",
+   "subtitle": "Upload to Processing Documents",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "In your CMS, hit Processing Documents and then UPLOAD."
+    },
+    {
+     "type": "p",
+     "text": "The screenshot highlights the Processing Documents folder and the Upload option."
+    }
+   ],
+   "notes": "Next, the document goes into the case management system. In your CMS, open the Processing Documents folder and use the Upload option, both highlighted on the screenshot. This keeps the lien documents with the case instead of on your own computer, where nobody else can find them."
+  },
+  {
+   "layout": "content",
+   "kicker": "Chartswap",
+   "title": "ChartSwap Process Flow",
+   "subtitle": "Complete the Upload",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Identify Provider: Enter the Name and Contact Information of the Healthcare Provider or Facility where the Records are located."
+    },
+    {
+     "type": "p",
+     "text": "The screenshot shows the CMS upload window with the title name, description, long description and external ID fields highlighted, and Processing Documents as the parent folder."
+    }
+   ],
+   "notes": "This screen shows the upload window in the CMS. The highlighted fields are the title name, description, long description and external ID, and the parent folder is Processing Documents. The text on this page repeats the Identify Provider step: enter the name and contact information of the provider or facility where the records are located. Then click Upload to finish."
+  },
+  {
+   "layout": "content",
+   "kicker": "Chartswap",
+   "title": "ChartSwap Process Flow",
+   "subtitle": "Record the Balance Verification",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Ensure that all Saved Records are organized and stored securely."
+    },
+    {
+     "type": "p",
+     "text": "The screenshot shows the medical record in the CMS with the balance verification requested date, the balance verified checkbox, the BV date and a BV note highlighted, followed by Save."
+    }
+   ],
+   "notes": "The last screen is the medical record in the CMS. The highlighted fields show the balance verification requested date, the balance verified checkbox, the BV date and a BV note saying it was uploaded to the processing folder, and then Save. Ensure that all saved records are organized and stored securely, so anyone on the team can see the verification status at a glance."
+  },
+  {
+   "layout": "section",
+   "kicker": "Lien Verification",
+   "title": "Summary",
+   "blocks": [],
+   "notes": "Part four is the summary. We will review the main ideas from the whole Lien Balance Verification training, from why verification matters to monitoring, documentation and calculations, and then finish with three key takeaways to carry into your daily work."
+  },
+  {
+   "layout": "content",
+   "kicker": "Summary",
+   "title": "Looking Back",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Throughout the Lien Balance Verification Training, we delved into the Critical Procedures and Strategies for managing and verifying Medical Liens to ensure a Smooth Settlement Process."
+    }
+   ],
+   "notes": "Throughout the Lien Balance Verification training, we have covered the critical procedures and strategies for managing and verifying medical liens. The goal of all of it is a smooth settlement process, where the client gets an accurate net and every lienholder is paid the right amount. Let's take a moment to pull the main ideas together before the takeaways."
+  },
+  {
+   "layout": "content",
+   "kicker": "Summary",
+   "title": "Purpose and Relevance",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Verifying Lien Balances is essential in Legal and Financial Cases involving Medical Treatments. A Lien is a Legal Claim on Part of the Settlement owed to Healthcare Providers before the Client receives their Net Amount. This Verification ensures Accurate Allocation of Funds, safeguarding both the Client and the Company from Discrepancies."
+    }
+   ],
+   "notes": "Here we revisit the basics. A lien is a legal claim on part of the settlement, owed to healthcare providers before the client receives their net amount. Verification means getting the lienholder to confirm what is actually owed. That ensures accurate allocation of funds and protects both the client and the company from discrepancies. A common mistake is relying on an old bill amount from months ago. Ask the group: who gets paid first, the lienholders or the client?"
+  },
+  {
+   "layout": "content",
+   "kicker": "Summary",
+   "title": "Impact on Settlements",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Unverified Liens can significantly reduce the Final Amount the Client takes Home. Therefore, the Verification Process ensures all Bills and Liens are legitimate and accounted for, preventing overpayment or double Payment."
+    },
+    {
+     "type": "h",
+     "text": "How it works"
+    },
+    {
+     "type": "p",
+     "text": "Gross settlement − Attorney fees and costs − Liens and medical bills = The client's net"
+    }
+   ],
+   "notes": "This slide is about the client's bottom line. Every dollar of lien we pay comes out of the client's net, so an unverified lien can significantly reduce what they take home. Verification confirms each bill and lien is legitimate and accounted for. Picture a provider that was already paid by health insurance but still shows the full charge; without verification we could pay it twice. Ask trainees: what two problems does verification prevent? Overpayment and double payment."
+  },
+  {
+   "layout": "content",
+   "kicker": "Summary",
+   "title": "Proper Monitoring",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "To avoid Discrepancies, we emphasized the Importance of maintaining a Separate Tracker to Cross-reference Lien Amounts and Bills. This acts as a Safeguard in Case the Primary System has Errors or Data is missing. This Way, you're always prepared if something goes wrong."
+    }
+   ],
+   "notes": "Proper monitoring means keeping a separate tracker to cross-reference lien amounts and bills. Think of it as a backup check. If the primary system has an error or data goes missing, your tracker shows what was requested, what came back and what changed. That way you are always prepared if something goes wrong. Ask the group: what columns would you want in your own tracker?"
+  },
+  {
+   "layout": "content",
+   "kicker": "Summary",
+   "title": "Accuracy and Consistency",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "We emphasized the Importance of documenting each Step of the Lien Verification Process. From Initial Contact with Lienholders to Confirmation of Balances, every Action should be logged. This includes keeping Call Logs, written Communication, and updates on the Lien Status in a Structured and Organized Manner."
+    }
+   ],
+   "notes": "Accuracy and consistency come from documenting every step. From the first contact with a lienholder to the confirmation of the balance, every action should be logged. That includes call logs, written communication and updates on the lien status, kept in a structured and organized way. If someone else picks up the file tomorrow, they should be able to see exactly where it stands."
+  },
+  {
+   "layout": "content",
+   "kicker": "Summary",
+   "title": "Proper Documentation",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Proper Notation ensures that if any Issues arise during Settlement, you have a Clear Audit Trail of the Actions taken and Communications had. This is vital in Cases where Disputes occur or Errors need to be rectified."
+    }
+   ],
+   "notes": "Proper documentation gives you an audit trail. If an issue comes up during settlement, your notes show what actions were taken and what communications happened, and when. That is vital when a lienholder disputes a balance or when an error needs to be corrected. A note that says who you spoke to, the date and the amount confirmed is worth far more than a memory of a phone call."
+  },
+  {
+   "layout": "content",
+   "kicker": "Summary",
+   "title": "Accurate Calculations",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "As the Case nears Settlement, it’s crucial to sum up all Verified Medical Bills and Liens. The Correct Amounts must be deducted from the Total Settlement before the Client receives their Portion. The Calculation Process should be transparent and accurate to ensure all Parties are paid appropriately."
+    }
+   ],
+   "notes": "As the case nears settlement, you sum up all the verified medical bills and liens. The correct amounts are deducted from the total settlement before the client receives their portion. The calculation should be transparent and accurate, so every party is paid appropriately and anyone reviewing it can follow the numbers. Use only verified figures here, never estimates or outdated balances."
+  },
+  {
+   "layout": "content",
+   "kicker": "Summary",
+   "title": "Key Takeaways",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "Accuracy is Key: Keeping Accurate Records and verifying Liens ensures that Settlements are processed smoothly, reducing the Risk of Disputes or Overpayments."
+    }
+   ],
+   "notes": "First takeaway: accuracy is key. Accurate records and verified liens let settlements be processed smoothly and reduce the risk of disputes or overpayment. Every step we covered serves that goal. If you are ever unsure whether a number is current and confirmed in writing, treat it as unverified. Ask the group: what is one accuracy check you will add to your own routine this week?"
+  },
+  {
+   "layout": "content",
+   "kicker": "Summary",
+   "title": "Key Takeaways",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "Communication Matters: Regular and Clear Communication with Lienholders, Healthcare Providers, and Third-party Handlers is essential to the Lien Verification Process."
+    }
+   ],
+   "notes": "Second takeaway: communication matters. Regular and clear communication with lienholders, healthcare providers and third-party handlers keeps the verification process moving. That means clear requests, timely follow-ups and written confirmation of phone calls. A polite follow-up with the exact account details often gets a faster response than a vague second request. Ask trainees: which of these three groups do you contact most often?"
+  },
+  {
+   "layout": "content",
+   "kicker": "Summary",
+   "title": "Key Takeaways",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "Preparedness: Having a Separate Tracker and Documentation for each Case ensures that you are always ready to resolve Discrepancies if something goes wrong during the Process."
+    }
+   ],
+   "notes": "Final takeaway: preparedness. Keep a separate tracker and documentation for each case so you are always ready to resolve a discrepancy if something goes wrong. When a lienholder disputes a balance at closing, the person with the saved documents, the written confirmation and the tracker resolves it quickly. To wrap up, take questions before we move on."
+  },
+  {
+   "layout": "content",
+   "kicker": "Day 3",
+   "title": "Thank You!",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Thank you for completing Day 3 of Medical Lien Balance Verification Training."
+    }
+   ],
+   "notes": "That brings Day 3 of Medical Lien Balance Verification Training to a close. Thank you for your attention and your questions. Before you leave, review your notes on entities, duplicate liens and ChartSwap, and bring any questions from your files to the next session."
+  }
+ ]
+}

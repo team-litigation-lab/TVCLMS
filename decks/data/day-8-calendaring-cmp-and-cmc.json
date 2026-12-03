@@ -1,0 +1,538 @@
+{
+ "title": "Day 8: Calendaring, CMP and CMC",
+ "course": "Litigation",
+ "source": "canva:DAGZeQGjz34",
+ "slides": [
+  {
+   "layout": "cover",
+   "kicker": "Litigation · Day 8",
+   "title": "Scheduling, CMP & CMC",
+   "subtitle": "Calendaring, case management plans and case management conferences",
+   "blocks": [],
+   "notes": "Welcome back, everyone! This will be your last day of litigation training. We're diving into another crucial part of legal operations: Scheduling, Case Management Plans, and Case Management Conferences."
+  },
+  {
+   "layout": "content",
+   "kicker": "Introduction",
+   "title": "Learning Objectives",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Master scheduling and calendaring for effective case management.",
+      "Track key deadlines and court dates accurately and consistently.",
+      "Creating and managing litigation calendars.",
+      "Preventing and resolving scheduling conflicts.",
+      "Understanding the importance of case management plans and conferences.",
+      "Identify key parts of a case management plan: timelines, tasks, and responsibilities.",
+      "Practicing drafting effective case management plans."
+     ]
+    }
+   ],
+   "notes": "Our key learning objectives include: mastering accurate scheduling and calendaring for case management; tracking key deadlines and court dates effectively; creating and managing litigation calendars; preventing and resolving scheduling conflicts; understanding the importance of case management plans and conferences; recognizing key components of a case management plan, such as timelines, tasks, and responsibilities; and practicing drafting effective case management plans.\nBy the end of this session, you'll be equipped with the skills to streamline your case management process with precision and efficiency."
+  },
+  {
+   "layout": "content",
+   "kicker": "Scheduling",
+   "title": "Scheduling",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The process of determining the optimal sequence and timing of work orders or the phases within a work order to ensure efficient workflow, resource allocation, and timely project completion. It plays a critical role in project management, production planning, and operations."
+    },
+    {
+     "type": "callout",
+     "text": "In a legal context, SCHEDULING refers to the process of planning and organizing the timelines for key steps, deadlines, and events in a case. This includes hearings, motions, discovery deadlines, and trial dates. Effective scheduling ensures that all parties comply with procedural requirements and enables the court to manage its docket efficiently and fairly."
+    }
+   ],
+   "notes": "In high-performance legal operations, scheduling is the disciplined process of organizing work in the correct sequence to maximize efficiency and reduce avoidable delays or cost leakage. We treat scheduling as a core operational function, relying on a centralized calendaring system as a single source of truth across the entire case lifecycle.\n\nThis system is our first line of defense against missed deadlines, procedural errors, and the resulting exposure to sanctions or malpractice risk. By structuring timelines with layered reminders for key milestones, such as court appearances, filing deadlines, and discovery responses, we ensure the team stays ahead of the case rather than reacting to it.\n\nEffective scheduling also requires active coordination with all parties to address conflicts early and prevent unnecessary continuances that disrupt workflow and increase operational drag. In practice, we are not simply assigning dates; we are sequencing litigation activity in a way that maintains compliance, protects resources, and keeps the matter moving in a controlled and predictable direction."
+  },
+  {
+   "layout": "content",
+   "kicker": "Scheduling",
+   "title": "Key Aspects of Scheduling",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Court Schedules",
+      "Scheduling Orders",
+      "Coordination Among Parties",
+      "Case Management Conferences",
+      "Adjustments and Extensions"
+     ]
+    }
+   ],
+   "notes": "Building directly on our internal scheduling systems, the next layer is recognizing that firm-controlled timelines must always align with the court's external schedule. Even the most efficient internal plan loses value if it is not synchronized with judicial deadlines and procedural mandates. The court ultimately governs the outer limits of the timeline.\n\n1. At the center of this alignment is the scheduling order, the court's primary roadmap for the case. It sets fixed deadlines for discovery, motion practice, and pre-trial milestones.\n2. Once entered, it becomes binding, so even minor deviations can have significant procedural consequences, including waiver of rights or dismissal in extreme cases. Internal scheduling must always be calibrated against these court-imposed dates, not the other way around.\n3. We focus heavily on coordination between all participants (attorneys, clients, witnesses, and opposing counsel) to prevent last-minute conflicts that trigger continuances or disrupt case flow.\n4. This coordination is formally reinforced during the Case Management Conference, where the court and parties establish or refine deadlines and resolve scheduling disputes.\n5. When adjustments are necessary, we rely on motions for extensions or continuances, but these are not routine requests. They must be justified with clear reasoning. Improper or repeated requests can signal inefficiency and affect how future requests are evaluated.\n\nIn practice, this layer is about integration: connecting internal scheduling discipline with external court authority."
+  },
+  {
+   "layout": "content",
+   "kicker": "Scheduling",
+   "title": "Scheduling & Calendar Management",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "LEGAL CALENDAR MANAGEMENT is the organized scheduling of court dates, deadlines, and key events to avoid conflicts, meet obligations, and support case strategies."
+    },
+    {
+     "type": "p",
+     "text": "SCHEDULING is arranging tasks, appointments, or events at specific times, ensuring they fit within available time slots."
+    },
+    {
+     "type": "callout",
+     "text": "In short, SCHEDULING is a component of CALENDAR MANAGEMENT, which takes a broader and more strategic approach to time allocation and usage."
+    }
+   ],
+   "notes": "Now that we've aligned with the court's external mandates, we shift inward to calendar management, where court-imposed dates are translated into controlled, executable workflows. While scheduling ensures tasks are assigned to time slots, calendar management ensures those time slots are optimized, realistic, and aligned with litigation priorities.\n\nWe operate through five core protocols. First, we prioritize work based on urgency and impact. Second, we rely on automation through digital calendaring tools with reminders and alerts for key deadlines. Third, we avoid overbooking by building buffer time between tasks, court appearances, and deadlines. Fourth, we maintain calendar flexibility through regular review cycles as cases evolve. Finally, we ensure full synchronization across all systems and team members so everyone operates from a single, accurate timeline.\n\nWhen executed correctly, calendar management transforms court deadlines into a controlled operational system that supports both compliance and performance."
+  },
+  {
+   "layout": "content",
+   "kicker": "Calendar Management",
+   "title": "Importance of Calendar Management in Law Firms",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Always Meet Deadlines",
+       "text": ""
+      },
+      {
+       "title": "Keeps Your Law Firm Up to Date",
+       "text": ""
+      },
+      {
+       "title": "Enables You to Bill Accurately",
+       "text": ""
+      },
+      {
+       "title": "Manage Staff Efficiently",
+       "text": ""
+      },
+      {
+       "title": "Reduce Cancellations and No-Shows",
+       "text": ""
+      }
+     ]
+    }
+   ],
+   "notes": "In this business, time is our only inventory, and a single missed date is a professional catastrophe. We focus on five core drivers.\n\n1. Always meet deadlines: missing a deadline can destroy a case or expose the firm to sanctions. Reminders, tracking systems, and forward-looking planning keep us ahead of filings, court appearances, and discovery obligations.\n2. Keeps the law firm up to date: one missed update can break coordination across the case team. Court dates, client meetings, and internal deadlines must be visible and aligned across all team members.\n3. Enables you to bill accurately: untracked time becomes lost revenue. Calendar management ensures consultations, case reviews, court appearances, and drafting time are properly recorded.\n4. Manage staff efficiently: workload imbalance leads to burnout and lost productivity. The calendar lets leadership assign tasks and balance capacity.\n5. Reduce cancellations and no-shows: automated reminders and structured scheduling keep court appearances, client meetings, and internal sessions productive.\n\nMastering these five pillars turns the calendar from a simple schedule into a strategic engine for the firm."
+  },
+  {
+   "layout": "content",
+   "kicker": "Calendar Management",
+   "title": "Events That Need to Be Calendared",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Court Dates",
+       "text": "Hearings; Trials; Pre-trial conferences; Status conferences; Motion hearings"
+      },
+      {
+       "title": "Filing Deadlines",
+       "text": "Deadlines for filing motions, pleadings, and other court documents; Discovery deadlines (e.g., responses to interrogatories, requests for production)"
+      },
+      {
+       "title": "Client Meetings",
+       "text": "Initial consultations; Regular check-ins or updates; Strategy meetings"
+      },
+      {
+       "title": "Depositions",
+       "text": "Scheduling of depositions for witnesses, experts, or parties involved in a case"
+      }
+     ]
+    }
+   ],
+   "notes": "We've identified why we calendar; now we focus on what goes into it. We organize calendaring into four high-impact zones.\n\n1. Court dates: hearings, trials, and pre-trial or status conferences. These function as operational triggers; a trial date drives backward planning of every preparation task, filing deadline, and internal review.\n2. Filing deadlines: motions, pleadings, and discovery responses such as interrogatories and requests for production. Missing one can result in waived arguments, excluded evidence, or dismissal, so these need strict tracking and early reminders.\n3. Client meetings: initial consultations, regular updates, and strategy meetings. These keep legal strategy and client expectations aligned.\n4. Depositions: among the most logistically complex parts of litigation, requiring coordination between attorneys, witnesses, experts, and opposing counsel. Proper calendaring keeps them productive, fully attended, and aligned with discovery timelines."
+  },
+  {
+   "layout": "content",
+   "kicker": "Calendar Management",
+   "title": "Events That Need to Be Calendared (cont.)",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Settlement Conferences",
+       "text": "Meetings aimed at negotiating settlements between parties"
+      },
+      {
+       "title": "Task Deadlines",
+       "text": "Internal deadlines for case-related tasks (e.g., completing research, drafting documents)"
+      },
+      {
+       "title": "Renewal and Expiration Dates",
+       "text": "Renewal dates for licenses, registrations, or contracts; Expiration dates for statutes of limitations related to cases"
+      }
+     ]
+    }
+   ],
+   "notes": "We've covered the visible court dates; now we shift to the internal milestones and terminal deadlines that determine whether a case is properly executed behind the scenes.\n\n1. Settlement conferences and negotiation meetings are the primary opportunity to resolve disputes before trial. We schedule them well in advance to allow time for evaluation, settlement positions, and internal strategy alignment.\n2. Internal task deadlines for research, drafting, and review are lead indicators of case readiness. If they slip, everything downstream becomes compressed, leading to rushed filings and rework.\n3. Renewal and expiration dates are the highest-risk segment of the calendar. They include licenses and contracts, but more importantly the statute of limitations. Missing a statute of limitations deadline permanently eliminates the client's claim and creates immediate malpractice exposure."
+  },
+  {
+   "layout": "content",
+   "kicker": "Calendar Management",
+   "title": "Events That Need to Be Calendared (cont.)",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Mediation and Arbitration",
+       "text": "Scheduled mediation sessions; Arbitration hearings"
+      },
+      {
+       "title": "Trial Preparation Events",
+       "text": "Deadlines for submitting trial briefs, exhibit lists, or witness lists; Mock trials or strategy sessions"
+      },
+      {
+       "title": "Key Communications",
+       "text": "Important phone calls, emails, or correspondence that require follow-up"
+      }
+     ]
+    }
+   ],
+   "notes": "As we move closer to resolution, our focus expands into three connected layers: ADR strategy, final trial readiness, and communication control.\n\nWe treat Alternative Dispute Resolution as a structured extension of litigation. Mediation sessions are controlled resolution points, and arbitration hearings get trial-level preparation because their outcomes are often binding and final.\n\nAs trial approaches, submission deadlines for trial briefs, exhibit lists, and witness lists act as gatekeeping points that determine what evidence is allowed into the courtroom. Mock trials and strategy sessions pressure-test arguments.\n\nFinally, every key email, call, and correspondence is part of the litigation timeline. Follow-ups and response deadlines are calendared so the case keeps its momentum."
+  },
+  {
+   "layout": "content",
+   "kicker": "Case Management Plan",
+   "title": "Case Management Plan",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "A CASE MANAGEMENT PLAN provides a structured framework for efficiently handling a legal case from initiation to resolution. In both civil and criminal matters, it outlines the procedural steps, deadlines, and strategic considerations for case preparation, discovery, motions, and trial."
+    },
+    {
+     "type": "callout",
+     "text": "Case management also refers to the actions taken by the court to monitor, direct, and control the progress of a case, ensuring timely resolution, procedural compliance, and judicial efficiency."
+    }
+   ],
+   "notes": "We've mastered the calendar; now we shift from tracking time to designing the structure that fills it. The Case Management Plan (CMP) is the strategic blueprint that converts legal theory into execution: the GPS of the case, mapping procedural steps, sequencing discovery, and aligning motion practice and trial preparation into a single timeline.\n\nThe CMP reduces inefficiency by anticipating deadlines, improves transparency with the client about what happens and when, and reduces uncertainty around discovery, motions, and trial preparation.\n\nJudges also actively manage cases through Case Management Orders, so our internal CMP must always anticipate and align with judicial expectations."
+  },
+  {
+   "layout": "content",
+   "kicker": "Case Management Plan",
+   "title": "Components of a Case Management Plan: Case Overview",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Case Title and Number: Identify the case by its official title and docket number.",
+      "Parties Involved: List the plaintiff(s), defendant(s), and any other key parties.",
+      "Summary of Claims and Defenses: Provide a concise overview of the claims asserted by the plaintiff and the defenses raised by the defendant.",
+      "Jurisdiction and Venue: State the court's jurisdiction and where the case is being heard.",
+      "Case Type: Indicate whether the case is civil, criminal, family law, probate, or another category."
+     ]
+    }
+   ],
+   "notes": "Before high-level strategy, we lock in the fundamentals. The Case Overview is the executive summary of the matter and the single reference point for the team.\n\n1. Case title and number are the primary identifiers that prevent misfiling or duplication.\n2. Parties involved must be identified and verified for liability, conflict checks, and service requirements.\n3. The summary of claims and defenses should be a clear, short narrative; if you can't explain the dispute in a few sentences, there is a gap in understanding.\n4. Jurisdiction and venue determine the governing rules and local practices.\n5. Case type (civil, criminal, probate, or otherwise) determines the procedural framework.\n\nWith these in place, the team works from a single, verified source of truth."
+  },
+  {
+   "layout": "content",
+   "kicker": "Case Management Plan",
+   "title": "Components of a Case Management Plan: Issues, Objectives & Procedural History",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Key Issues and Objectives"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Key Legal and Factual Issues: Identify the primary legal questions and factual disputes in the case.",
+      "Case Objectives: Outline the desired outcomes for the client (e.g., damages, injunction, dismissal of charges, settlement)."
+     ]
+    },
+    {
+     "type": "h",
+     "text": "Procedural History"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Previous Motions or Rulings: Summarize any significant rulings or motions that have already occurred in the case.",
+      "Ongoing Orders: Note any standing orders from the court, such as discovery orders or protective orders."
+     ]
+    }
+   ],
+   "notes": "Once we have the case overview, we define what the case is actually about. Key legal and factual issues are the central disputed points that determine how the case will be decided; isolating them early prevents wasted effort. Case objectives are grounded in the client's desired outcome, and every action in the case should support them.\n\nWe then review procedural history: prior motions, rulings, and the court's established positions, often called the law of the case. Existing court orders, especially on discovery or conduct, are the current rules of engagement, and failure to comply exposes the case to sanctions or adverse rulings. Together, this lets anyone on the team step in and understand both the strategy and the constraints."
+  },
+  {
+   "layout": "content",
+   "kicker": "Case Management Plan",
+   "title": "Components of a Case Management Plan: Case Timeline",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Initial Pleadings: Deadlines for filing complaints, answers, counterclaims, and replies.",
+      "Amendments to Pleadings: Specify deadlines for amending complaints or adding parties."
+     ]
+    }
+   ],
+   "notes": "The case timeline is where strategy becomes time-bound action. Initial pleadings (complaint, answer, counterclaims) are the first critical control points; they define what claims exist and what defenses are available. A missed deadline here can result in default or waived rights.\n\nThe amendment window is a controlled opportunity to refine claims, strengthen defenses, or add parties as new information emerges. Once it closes, changes usually require court approval, so this phase is tightly managed."
+  },
+  {
+   "layout": "content",
+   "kicker": "Case Management Plan",
+   "title": "Components of a Case Management Plan: Discovery Plan",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Discovery Start and End Dates: When discovery opens and closes.",
+      "Discovery Phases: Outline what discovery tools will be used and when (e.g., initial disclosures, depositions, written discovery, expert discovery).",
+      "ESI (Electronically Stored Information): Plan for handling electronic discovery."
+     ]
+    }
+   ],
+   "notes": "Discovery is the most resource-intensive phase of litigation. Discovery start and end dates are non-negotiable boundaries; a slow start compresses the end.\n\nWe break discovery into phases: written discovery (interrogatories, requests for production, requests for admission) to set the factual baseline; depositions to lock in testimony; and expert discovery for technical issues.\n\nElectronically Stored Information, such as emails, files, databases, and messages, is often the largest volume of evidence. Without a structured ESI protocol, the firm risks excessive review costs and sanctions for mishandled data."
+  },
+  {
+   "layout": "content",
+   "kicker": "Case Management Plan",
+   "title": "Discovery Plan: Discovery Tools",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Initial Disclosures: Date by which parties must exchange required information such as witness lists, documents, and other evidence.",
+      "Interrogatories: Number of written questions each side may submit and response deadlines.",
+      "Depositions: Number of depositions permitted, scheduling, and any limits on time or scope.",
+      "Document Production: Protocol for producing and reviewing documents."
+     ]
+    }
+   ],
+   "notes": "Now we shift from structure to execution: the four tools that power discovery.\n\nInitial disclosures establish the baseline of transparency, locking in core witnesses and categories of evidence early. Interrogatories are structured written questions that pin down key facts; keep them focused on high-value issues. Depositions are the most resource-intensive tool, and since most jurisdictions limit their number, each one is a strategic investment reserved for high-impact witnesses. Document production is the main volume driver of discovery, so structured review protocols are essential to find key evidence efficiently."
+  },
+  {
+   "layout": "content",
+   "kicker": "Case Management Plan",
+   "title": "Discovery Plan: Experts and Disputes",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Expert Disclosures: Dates for identifying expert witnesses and submitting expert reports.",
+      "Expert Depositions: Timeline for deposing expert witnesses.",
+      "Discovery Disputes: Mechanism for resolving disputes during the discovery phase, such as informal conferences or motions to compel."
+     ]
+    }
+   ],
+   "notes": "Discovery also covers specialized opinions and the friction that arises when the other side resists disclosure.\n\nExpert disclosures designate the experts who will explain complex issues to the court. Missing the disclosure deadline or failing to submit reports properly can get the testimony excluded entirely. Expert depositions are technical and costly, so they must be carefully planned.\n\nDiscovery disputes are normal. We follow an escalation path: first informal meet-and-confer discussions, and if that fails, a Motion to Compel asking the court to enforce compliance. Planning for disputes in advance keeps discovery on track."
+  },
+  {
+   "layout": "content",
+   "kicker": "Case Management Plan",
+   "title": "Motion Schedule",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Motions to Dismiss: Deadline for filing motions to dismiss or motions based on jurisdictional issues.",
+      "Summary Judgment Motions: Deadline for filing dispositive motions that seek to resolve the case without trial.",
+      "Motions in Limine: Deadlines for pre-trial motions that seek to limit or exclude certain evidence at trial.",
+      "Other Pre-Trial Motions: Schedule for motions related to procedural matters, discovery disputes, or case management."
+     ]
+    }
+   ],
+   "notes": "The Motion Schedule is where the intelligence gathered in discovery becomes leverage. A Motion to Dismiss challenges whether the case should proceed at all, for example for lack of jurisdiction or failure to state a valid claim. If the case survives, a Motion for Summary Judgment argues there is no genuine dispute requiring a trial. Motions in Limine exclude prejudicial, irrelevant, or inadmissible evidence before trial. Other pre-trial motions, such as motions to compel, protective orders, or scheduling requests, resolve remaining disputes so trial can proceed smoothly."
+  },
+  {
+   "layout": "content",
+   "kicker": "Case Management Plan",
+   "title": "Motions and Pre-Trial Conference",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Motions"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Pre-Trial Motions: Deadlines for filing dispositive motions (e.g., motions for summary judgment), motions to dismiss, motions in limine.",
+      "Discovery Motions: Address any disputes over discovery materials.",
+      "Post-Trial Motions: Timelines for motions after judgment, such as motions for a new trial.",
+      "Settlement Conferences and ADR"
+     ]
+    },
+    {
+     "type": "h",
+     "text": "Pre-Trial Conference"
+    },
+    {
+     "type": "p",
+     "text": "Plan for status conferences with the court to review case progress."
+    }
+   ],
+   "notes": "A motion filed at the wrong time is expensive scrap paper. We organize motion practice into three zones. Pre-trial motions such as summary judgment, motions to dismiss, and motions in limine shape or end the case before it reaches a jury. Discovery motions, such as motions to compel or protective orders, are used when cooperation breaks down after meet-and-confer. Post-trial motions, such as a new trial or reconsideration, run on strict jurisdictional deadlines; missing one can permanently eliminate appellate rights.\n\nPre-trial conferences are checkpoints with the court to confirm scheduling, resolve procedural issues, and show readiness for trial."
+  },
+  {
+   "layout": "content",
+   "kicker": "Case Management Plan",
+   "title": "Settlement and Alternative Dispute Resolution (ADR)",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "ADR Options: Discuss the potential for mediation, arbitration, or other ADR mechanisms.",
+      "Timing: Set a timeline for settlement discussions or ADR.",
+      "Court-Ordered ADR: Identify any court-mandated mediation or settlement conferences and their timing."
+     ]
+    }
+   ],
+   "notes": "Settlement and ADR are not fallback options; they are controlled exits that run in parallel with trial preparation. First we choose the mechanism: mediation, where a neutral facilitator helps the parties agree, or arbitration, a private trial that produces a binding decision. Then we time settlement discussions for maximum leverage, often after favorable discovery or motion outcomes. Court-ordered ADR is mandatory in many jurisdictions and must be treated as a formal court event with full preparation; failing to engage in good faith can lead to sanctions."
+  },
+  {
+   "layout": "content",
+   "kicker": "Case Management Plan",
+   "title": "Trial Preparation",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Final Pre-Trial Conference: Scheduled date for discussing trial logistics, jury instructions, and exhibit lists.",
+      "Trial Date: Anticipated trial start date and duration."
+     ]
+    }
+   ],
+   "notes": "Everything so far builds toward trial. The Final Pre-Trial Conference is the dress rehearsal where jury instructions and exhibit lists are finalized and the court narrows the issues. The trial date and its estimated duration drive resource allocation, witness scheduling, and subpoena timing. Logistics such as technology, transcripts, exhibits, and courtroom materials must be ready so Day One starts without disruption."
+  },
+  {
+   "layout": "content",
+   "kicker": "Case Management Plan",
+   "title": "Trial Plan",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Trial Length: Estimate the duration of the trial, based on the number of witnesses, complexity, and available evidence.",
+      "Witnesses: List key witnesses and the order in which they will testify.",
+      "Exhibits: Identify documents, physical evidence, and demonstrative aids to be used at trial.",
+      "Jury Instructions: Plan for drafting and submitting proposed jury instructions to the court.",
+      "Jury or Bench Trial: Indicate whether the case will be tried before a jury or a judge."
+     ]
+    }
+   ],
+   "notes": "The Trial Plan is the final execution layer. Trial length is estimated from witness volume, evidentiary complexity, and expected arguments. Witnesses are sequenced intentionally: early witnesses establish foundation and credibility, and later ones reinforce key themes. Exhibits must be indexed and ready for immediate use. Jury instructions define the legal standards the jury will apply. Finally, a jury trial calls for persuasive storytelling, while a bench trial is a more technical argument to a judge, which shapes the whole presentation."
+  },
+  {
+   "layout": "content",
+   "kicker": "Case Management Plan",
+   "title": "Case Management Conferences",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Initial Case Management Conference: Date for the first meeting with the judge to set the case schedule.",
+      "Follow-Up Conferences: Schedule for status updates or pre-trial conferences.",
+      "Court Reporting: Outline whether court reporters will be present during hearings and conferences."
+     ]
+    }
+   ],
+   "notes": "Case Management Conferences are judicial guardrails that keep our internal timeline aligned with the court. The initial CMC is the first and most important scheduling interaction with the judge, where discovery, motion, and trial deadlines are effectively locked in; come prepared to justify the proposed schedule. Follow-up conferences are progress reviews to address delays and procedural issues early. Finally, decide when a court reporter is needed so that rulings and statements are captured in a formal transcript that protects the firm's position on appeal."
+  },
+  {
+   "layout": "content",
+   "kicker": "Case Management Plan",
+   "title": "Communication Plan",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Internal Team Communication: Establish communication protocols between the attorney, support staff, and client.",
+      "Client Updates: Set a schedule for regular updates to the client regarding case progress.",
+      "Opposing Counsel: Define how and when communication with opposing counsel will occur, including negotiation windows."
+     ]
+    }
+   ],
+   "notes": "Communication is the connective layer of litigation. Internal team communication should run through centralized case management systems rather than scattered email threads, with regular check-ins so everyone works from the same information. Client communication focuses on transparency and expectation management, with clear, non-technical updates on status and upcoming milestones. Communication with opposing counsel stays controlled and intentional, structured around negotiation points and procedural requirements."
+  },
+  {
+   "layout": "content",
+   "kicker": "Case Management Plan",
+   "title": "Contingency Plan",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Potential Delays: Plan for addressing delays in the case schedule due to unforeseen issues (e.g., illness, unavailability of witnesses, or new evidence).",
+      "Backup Strategies: Alternative approaches if certain legal strategies or motions are unsuccessful."
+     ]
+    }
+   ],
+   "notes": "Litigation rarely follows a perfect script. A contingency plan identifies likely disruptions in advance, such as witness unavailability, new evidence, or changes in the court's schedule, and has a response ready. Backup strategies include preserved deposition testimony for critical witnesses and alternative legal theories so the case can pivot if a primary motion is denied. Settlement and mediation pathways also stay open as risk management tools."
+  },
+  {
+   "layout": "content",
+   "kicker": "Case Management Plan",
+   "title": "Sample CMP",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "This slide showed a sample County Civil Case Management Plan from a Florida circuit court: case track assignment (expedited, standard, or complex), and a table of case deadlines and events with dates expressed as days before trial, such as motions to add parties or amend pleadings, disclosure of fact and expert witnesses, filing of exhibit lists, discovery deadlines, completion of ADR, deadline for dispositive motions, the pretrial conference, estimated trial date and length, and jury or non-jury trial."
+    }
+   ],
+   "notes": "Here's a sample Case Management Plan. Notice how it assigns the case to a track and lists each deadline or event alongside a timing rule, often a number of days before trial. These are the entries you will need to turn into calendar dates."
+  },
+  {
+   "layout": "content",
+   "kicker": "Case Management Plan",
+   "title": "Sample CMP: Calculating Dates",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Most Case Management Plans will give you the option to put the exact date of the deadlines that need to be calendared."
+    },
+    {
+     "type": "callout",
+     "text": "Sometimes, if a CMP does not give you the fields needed to put the exact date, the CMP provides a number of days which serves as a guide in determining how many days before the trial the pleading or event is due. You then need to compute the date using a Date Calculator or Court Deadlines Calculator."
+    }
+   ],
+   "notes": "In litigation, \"around a month\" or \"sometime before trial\" doesn't exist. Many CMPs give direct dates, but others use formula language such as \"30 days before trial\" or \"10 days after service.\" We never estimate; we convert those rules into exact dates using a court deadline or date calculator.\n\nAccount for weekends, court holidays, and jurisdiction-specific rules, including whether the court counts calendar or business days. Being off by one day can mean a missed deadline. Validate each computed date against local court rules, then enter it in the calendar with layered reminders."
+  },
+  {
+   "layout": "content",
+   "kicker": "Case Management Conference",
+   "title": "Case Management Conference",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "A Case Management Conference (CMC) is a court-scheduled meeting in civil litigation aimed at managing the flow and progress of a case. Held early in the litigation process, the CMC serves as a structured opportunity for the judge and the parties to discuss the status of the case, identify key issues, and set timelines for the next procedural steps. The primary goal is to ensure that the case moves forward efficiently, avoid unnecessary delays, and encourage resolution when appropriate."
+    },
+    {
+     "type": "h",
+     "text": "Key Aspects"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Scheduling",
+      "Settlement Discussions",
+      "Discovery Issues",
+      "Motions",
+      "Case Status",
+      "Trial Preparation"
+     ]
+    }
+   ],
+   "notes": "The CMC is the court's formal checkpoint, where internal preparation is tested against judicial oversight. It ensures deadlines are set, discovery is progressing, and the case is moving toward settlement or trial.\n\nIn well-managed cases, the best outcome is often a cancelled CMC. If both parties submit a joint Case Management Statement or Plan that lays out agreed deadlines, discovery structure, and trial readiness, the judge may vacate the conference and rely on the written submission.\n\nWhen a CMC does proceed, it typically covers scheduling deadlines, settlement posture and ADR, discovery progress and disputes, anticipated motions, compliance with prior orders, and the trial timeline."
+  },
+  {
+   "layout": "content",
+   "kicker": "Wrap-Up",
+   "title": "Thank You!",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Thank you!"
+    }
+   ],
+   "notes": "That covers today's discussion on Case Management Conferences. A CMC is the court verifying your readiness, while your Case Management Plan often determines whether that verification is even necessary.\n\nQuick Q&A:\n1. What is the primary purpose of a CMC? To keep the case progressing efficiently by confirming schedules and addressing issues.\n2. Why do courts schedule CMCs? To prevent delay, reduce backlog, and manage cases that might stall.\n3. What is the most efficient outcome for a well-prepared firm? Having the CMC vacated due to a complete, agreed Case Management Plan.\n4. What areas does a CMC review? Scheduling, settlement posture, discovery status, motions, compliance with prior orders, and trial readiness.\n5. What is the difference between a prepared and unprepared appearance? Prepared cases control the timeline; unprepared cases let the court impose it.\n\nThis concludes the litigation training. One practical habit: treat every task as part of a deadline chain. Never consider a task finished until you've identified what it activates next in the case timeline."
+  }
+ ]
+}

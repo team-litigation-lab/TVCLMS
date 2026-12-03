@@ -1,0 +1,251 @@
+{
+ "title": "Medical Records Specialist Training",
+ "course": "Foundational",
+ "source": "canva:DAGvaFyDPHo",
+ "slides": [
+  {
+   "layout": "cover",
+   "kicker": "Medical Records Specialist",
+   "title": "Document Detectives",
+   "subtitle": "Medical Records Specialist Training game",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Start!"
+    }
+   ],
+   "notes": "Welcome to Document Detectives, a quick game to test how well you know the documents a medical records specialist handles every day. Get ready to decode some clues."
+  },
+  {
+   "layout": "content",
+   "kicker": "Document Detectives",
+   "title": "How to play?",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "1. Each round, you'll receive a cryptic or indirect description of a type of document.",
+      "2. Your task is to decode the document being described.",
+      "3. Unscramble the letters to match your answer."
+     ]
+    }
+   ],
+   "notes": "Here is how the game works. Each round I will show a cryptic description of a type of document. Decode which document it describes, then unscramble the letters to confirm your answer."
+  },
+  {
+   "layout": "section",
+   "kicker": "Medical Records Specialist",
+   "title": "Let's go!",
+   "blocks": [],
+   "notes": "Let's begin. Be ready to call out your answers as soon as you have unscrambled the letters."
+  },
+  {
+   "layout": "content",
+   "kicker": "Document Detectives",
+   "title": "Round 1: decode the document",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "A detailed outline of hospital interventions given at the moment of entry, often critical for timeline verification in claims."
+    },
+    {
+     "type": "callout",
+     "text": "ISDANMOIS MYRUSMA"
+    }
+   ],
+   "notes": "Read the clue aloud: A detailed outline of hospital interventions given at the moment of entry, often critical for timeline verification in claims. Give the group a moment to work out the document, then unscramble the letters ISDANMOIS MYRUSMA to check the answer."
+  },
+  {
+   "layout": "content",
+   "kicker": "Document Detectives",
+   "title": "Answer",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "Admission Summary"
+    }
+   ],
+   "notes": "The answer is Admission Summary. Ask the group where they have seen this document in their work and why it matters for a claim file."
+  },
+  {
+   "layout": "content",
+   "kicker": "Document Detectives",
+   "title": "Round 2: decode the document",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "A visual diagnostic artifact that looks beneath the skin, used in both orthopedics and liability cases."
+    },
+    {
+     "type": "callout",
+     "text": "YAXR TEOPRR"
+    }
+   ],
+   "notes": "Read the clue aloud: A visual diagnostic artifact that looks beneath the skin, used in both orthopedics and liability cases. Give the group a moment to work out the document, then unscramble the letters YAXR TEOPRR to check the answer."
+  },
+  {
+   "layout": "content",
+   "kicker": "Document Detectives",
+   "title": "Answer",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "X-Ray Report"
+    }
+   ],
+   "notes": "The answer is X-Ray Report. Ask the group where they have seen this document in their work and why it matters for a claim file."
+  },
+  {
+   "layout": "content",
+   "kicker": "Document Detectives",
+   "title": "Round 3: decode the document",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "It allows an injured person in a personal injury case to get medical treatment on credit, with payment for medical bills promised from any settlement or court award."
+    },
+    {
+     "type": "callout",
+     "text": "RTEETL FO PIOETRCON"
+    }
+   ],
+   "notes": "Read the clue aloud: It allows an injured person in a personal injury case to get medical treatment on credit, with payment for medical bills promised from any settlement or court award. Give the group a moment to work out the document, then unscramble the letters RTEETL FO PIOETRCON to check the answer."
+  },
+  {
+   "layout": "content",
+   "kicker": "Document Detectives",
+   "title": "Answer",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "Letter of Protection"
+    }
+   ],
+   "notes": "The answer is Letter of Protection. Ask the group where they have seen this document in their work and why it matters for a claim file."
+  },
+  {
+   "layout": "content",
+   "kicker": "Document Detectives",
+   "title": "Round 4: decode the document",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "An umbrella law that ensures the patient's health info isn't shared without consent, often cited in medical records requests."
+    },
+    {
+     "type": "callout",
+     "text": "HAPAI"
+    }
+   ],
+   "notes": "Read the clue aloud: An umbrella law that ensures the patient's health info isn't shared without consent, often cited in medical records requests. Give the group a moment to work out the document, then unscramble the letters HAPAI to check the answer."
+  },
+  {
+   "layout": "content",
+   "kicker": "Document Detectives",
+   "title": "Answer",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "HIPAA"
+    }
+   ],
+   "notes": "The answer is HIPAA. Ask the group where they have seen this document in their work and why it matters for a claim file."
+  },
+  {
+   "layout": "content",
+   "kicker": "Document Detectives",
+   "title": "Round 5: decode the document",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Three-letter acronym that's practically sacred: it refers to the actual sensitive patient details under protection."
+    },
+    {
+     "type": "callout",
+     "text": "IHP"
+    }
+   ],
+   "notes": "Read the clue aloud: Three-letter acronym that's practically sacred: it refers to the actual sensitive patient details under protection. Give the group a moment to work out the document, then unscramble the letters IHP to check the answer."
+  },
+  {
+   "layout": "content",
+   "kicker": "Document Detectives",
+   "title": "Answer",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "PHI"
+    }
+   ],
+   "notes": "The answer is PHI. Ask the group where they have seen this document in their work and why it matters for a claim file."
+  },
+  {
+   "layout": "content",
+   "kicker": "Document Detectives",
+   "title": "Round 6: decode the document",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "A summary of treatment costs, medical bills, and the foundational record in any claim's file."
+    },
+    {
+     "type": "callout",
+     "text": "SIBLL NAD RRDCOSE"
+    }
+   ],
+   "notes": "Read the clue aloud: A summary of treatment costs, medical bills, and the foundational record in any claim's file. Give the group a moment to work out the document, then unscramble the letters SIBLL NAD RRDCOSE to check the answer."
+  },
+  {
+   "layout": "content",
+   "kicker": "Document Detectives",
+   "title": "Answer",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "Bills and Records"
+    }
+   ],
+   "notes": "The answer is Bills and Records. Ask the group where they have seen this document in their work and why it matters for a claim file."
+  },
+  {
+   "layout": "content",
+   "kicker": "Document Detectives",
+   "title": "Round 7: decode the document",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "A notice from an attorney to a medical provider stating they represent the patient and requesting medical records for a legal or injury claim."
+    },
+    {
+     "type": "callout",
+     "text": "RMLODE"
+    }
+   ],
+   "notes": "Read the clue aloud: A notice from an attorney to a medical provider stating they represent the patient and requesting medical records for a legal or injury claim. Give the group a moment to work out the document, then unscramble the letters RMLODE to check the answer."
+  },
+  {
+   "layout": "content",
+   "kicker": "Document Detectives",
+   "title": "Answer",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "MEDLOR"
+    }
+   ],
+   "notes": "The answer is MEDLOR. Ask the group where they have seen this document in their work and why it matters for a claim file."
+  },
+  {
+   "layout": "content",
+   "kicker": "Document Detectives",
+   "title": "Thank you",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "End of the game."
+    }
+   ],
+   "notes": "That is the end of Document Detectives. Thank you for playing; review any document types you found tricky before the next session."
+  }
+ ]
+}

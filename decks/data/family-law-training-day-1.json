@@ -1,0 +1,1634 @@
+{
+ "title": "Family Law Training Day 1",
+ "course": "Family Law",
+ "source": "canva:DAGna4-BD7o",
+ "slides": [
+  {
+   "layout": "cover",
+   "kicker": "Family Law",
+   "title": "Family Law",
+   "subtitle": "Training Day 1",
+   "blocks": [],
+   "notes": "Good day, everyone!\n\nI am your upskill coach, and I warmly welcome you to Day 1 of our training for Family Law. I'm excited to guide you through this journey as we deepen our understanding of this legal practice area. Let's get started!"
+  },
+  {
+   "layout": "content",
+   "kicker": "Family Law Familiarization",
+   "title": "Objective",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Develop expertise in Family Law principles, procedures, and best practices to handle cases involving marriage, divorce, child custody, support, and property division while upholding ethics and client advocacy."
+    }
+   ],
+   "notes": "Today, we will develop expertise in Family Law principles, procedures, and best practices to effectively handle cases involving:\n- Marriage & Divorce\n- Child Custody & Support\n- Property Division\nAnd most importantly, ethics and client advocacy.\n\nBy the end of this training, you'll have the knowledge and tools to confidently navigate these cases while ensuring the best outcomes for clients."
+  },
+  {
+   "layout": "content",
+   "kicker": "Family Law Familiarization",
+   "title": "Training Agenda",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Introduction to The Family Law",
+      "Family Law Common Terms",
+      "Flow Chart & Legal Framework",
+      "Foundations & Basic Elements",
+      "Statute of Limitations",
+      "Emerging Trends in Family Law",
+      "Trust Balances & Evergreen Retainer",
+      "Retainer Fees and Billable Hours"
+     ]
+    }
+   ],
+   "notes": "Today, we'll cover key foundational aspects, including:\n\n- Fundamental concepts and legal framework of Family Law, visualized with a flow chart\n- Basic elements and statute of limitations for effective legal action\n- Emerging trends in Family Law to adapt to the changing landscape\n- Financial aspects, including trust balances, evergreen retainers, and ethical billing practices\n\nBy the end, you'll feel empowered to confidently handle family law cases. Let's begin!"
+  },
+  {
+   "layout": "content",
+   "kicker": "Introduction",
+   "title": "Introduction to The Family Law",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Family Law covers legal matters involving familial relationships, including custody, prenuptial agreements, adoption, and foster care. Family lawyers mediate and advocate for their clients' best interests in these cases."
+    }
+   ],
+   "notes": "The term Family Law applies to any legal situation that involves familial relationships. This could include custody, prenuptial agreements and even adoption or foster care. Family Lawyers play a crucial role in these cases by mediating and advocating for their client's best interests."
+  },
+  {
+   "layout": "content",
+   "kicker": "Introduction",
+   "title": "Introduction to The Family Law",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Family Law deals with family and domestic matters, with most practitioners focusing on divorce cases, including property division, child custody, support, and alimony."
+    }
+   ],
+   "notes": "Family Law addresses family and domestic issues, primarily focusing on divorce, property division, child custody, support, and alimony."
+  },
+  {
+   "layout": "content",
+   "kicker": "Introduction",
+   "title": "Introduction to The Family Law",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Family Lawyers draft prenuptial and postnuptial agreements, handle related disputes, represent clients in domestic violence cases, and defend those facing related criminal charges."
+    }
+   ],
+   "notes": "In brief, Family Law addresses matters related to families and domestic relationships. Most practitioners primarily represent clients in divorce cases, handling associated issues like the division of marital property, child custody and support, as well as alimony. Family lawyers also draft prenuptial and postnuptial agreements, handle disputes over them, and represent clients in domestic violence matters."
+  },
+  {
+   "layout": "content",
+   "kicker": "Introduction",
+   "title": "Introduction to The Family Law",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Family Law also covers guardianship, adoption, juvenile delinquency, and cases of child abuse and neglect."
+    }
+   ],
+   "notes": "Additionally, Guardianship and Adoption, Juvenile Delinquency, as well as Child Abuse and Neglect, all fall within the realm of Family Law."
+  },
+  {
+   "layout": "content",
+   "kicker": "Branches of Family Law",
+   "title": "Divorce and Separation",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The legal process of ending a marriage includes asset division, alimony, child custody, and support. Separation agreements can define rights and responsibilities without finalizing a divorce."
+    }
+   ],
+   "notes": "Divorce and Separation\n\nThe legal process of divorce involves asset division, alimony, and child custody/support. Separation agreements can outline rights and responsibilities without finalizing the divorce."
+  },
+  {
+   "layout": "content",
+   "kicker": "Branches of Family Law",
+   "title": "Child Custody and Visitation",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Custody defines decision-making rights and the child's residence, including visitation for non-custodial parents, with courts prioritizing the child's best interests."
+    }
+   ],
+   "notes": "Child Custody and Visitation\n\nCustody determines decision-making rights (legal custody) and the child's residence (physical custody), including visitation for non-custodial parents. Courts prioritize the child's best interests."
+  },
+  {
+   "layout": "content",
+   "kicker": "Branches of Family Law",
+   "title": "Child Support",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Child support ensures financial responsibility for a child's needs, including education, healthcare, and daily expenses, determined by income and custody arrangements."
+    }
+   ],
+   "notes": "Child Support\n\nChild Support ensures financial responsibility for a child's needs, including education, healthcare, and daily expenses, based on income and custody arrangements."
+  },
+  {
+   "layout": "content",
+   "kicker": "Branches of Family Law",
+   "title": "Adoption and Guardianship",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Adoption grants full parental rights to non-biological parents, while guardianship assigns legal responsibility without terminating birth parents' rights, ensuring the child's welfare and stability."
+    }
+   ],
+   "notes": "Adoption and Guardianship\n\nAdoption provides non-biological parents with complete parental rights, whereas guardianship establishes legal responsibilities without removing the rights of the birth parents, prioritizing the child's welfare and stability."
+  },
+  {
+   "layout": "content",
+   "kicker": "Branches of Family Law",
+   "title": "Paternity",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Paternity legally establishes a child's father, affecting custody, child support, and inheritance. It can be determined voluntarily or through legal proceedings, often with DNA testing."
+    }
+   ],
+   "notes": "Paternity\n\nPaternity legally identifies a child's father, influencing custody arrangements, child support obligations, and inheritance rights. It can be established voluntarily or through formal legal processes, frequently involving DNA testing."
+  },
+  {
+   "layout": "content",
+   "kicker": "Branches of Family Law",
+   "title": "Domestic Violence & Protection Orders",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Domestic Violence laws provide legal protection for individuals facing abuse or threats. Courts issue restraining orders to prevent contact, with violations leading to legal penalties."
+    }
+   ],
+   "notes": "Domestic violence\n\nDomestic violence laws offer legal safeguards for those experiencing abuse or threats. Courts can issue restraining orders to restrict contact, and any breaches of these orders may result in legal consequences."
+  },
+  {
+   "layout": "content",
+   "kicker": "Branches of Family Law",
+   "title": "Pre & Post Nuptial Agreements",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Pre-nuptial and Post-nuptial agreements are legal contracts defining financial arrangements and asset division in case of divorce or separation, made before or after marriage, respectively."
+    }
+   ],
+   "notes": "Pre & Post nuptial Agreements\n\nThese are legal contracts that outline financial arrangements and asset division in the event of divorce or separation. Prenuptial agreements are made before marriage, while postnuptial agreements are created after the marriage has begun."
+  },
+  {
+   "layout": "content",
+   "kicker": "About Family Law Firms",
+   "title": "Remember!",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "Law Firms often specialize in specific areas of Family Law, referring cases outside their scope if needed. A Legal Assistant's role varies based on the firm's specialization."
+    }
+   ],
+   "notes": "Law Firms typically specialize in specific areas of Family Law and refer cases outside their scope to other firms. The role of a Legal Assistant varies based on the firm's area of specialization.\n\nThis list is referred to as the case ROSTER."
+  },
+  {
+   "layout": "content",
+   "kicker": "Common Terms",
+   "title": "Family Law Common Terms",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Alimony: Also known as SPOUSAL SUPPORT; money paid by a divorced husband/wife to the EX-SPOUSE for personal support.",
+      "Brief: A written summary or statement explaining a particular issue to the Judge. This is usually a part of a motion or opposition.",
+      "Caption: The heading of a legal document that has the names of the parties involved, case number and the title of the case.",
+      "Case: The general name of the matter filed in court. Also called an Action, Cause, or Lawsuit.",
+      "Child Support: The financial obligation that both parents have to their child(ren).",
+      "CSSA: (Child Support Services Agency) The state agency responsible for collecting and enforcing child support.",
+      "Default: If the defendant does not answer the plaintiff's complaint, the plaintiff might finish the case by requesting the court to enter a default.",
+      "Divorce: The ending of a marriage by a court order."
+     ]
+    }
+   ],
+   "notes": "Alimony (Spousal Support): Payments to an ex-spouse for personal support.\nBrief: A written statement explaining an issue to the judge.\nCaption: The heading of a legal document with party names, case number, and title.\nCase (Lawsuit): A legal matter filed in court.\nChild Support: Financial obligation of both parents for their child.\nCSSA: State agency enforcing child support.\nDefault Judgment: Court ruling when a defendant fails to respond.\nDivorce: Court-ordered termination of marriage."
+  },
+  {
+   "layout": "content",
+   "kicker": "Common Terms",
+   "title": "Family Law Common Terms",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Dissolution: A mutual agreement to end a marriage, which results in the parties being divorced.",
+      "Decision/Order: A court's judgment, order, or decree that settles a dispute and decides an issue.",
+      "Disclosure: To reveal, tell or expose new information.",
+      "Discovery: The formal and informal exchange of information between sides in a case.",
+      "Domestic Partners: Two people who live together in a committed relationship intending to be emotionally and financially responsible for each other, but are not legally married.",
+      "Domestic Violence: A pattern of behavior used to establish power and control over another person through fear and intimidation, often including the threat or actual use of violence.",
+      "Ex-Parte: Whenever the commissioner/judge hears from one side only. It is used to refer to motions for orders that can be granted without waiting for a response from the other side.",
+      "Evidence: Information provided to the court by the parties during the course of a case to assist in the decision making process."
+     ]
+    }
+   ],
+   "notes": "Uncontested Divorce (Dissolution): A mutual agreement to end a marriage, resulting in divorce.\nDomestic Abuse: A pattern of control through fear, intimidation, or violence.\nDisclose: To reveal or expose new information.\nJudgment: A court's decision resolving a dispute.\nDiscovery: The exchange of information between parties in a case.\nCohabitation: Two people living together in a committed relationship without marriage.\nEx Parte: A motion or order granted after hearing only one side.\nEvidence: Information presented to the court to aid decision-making."
+  },
+  {
+   "layout": "content",
+   "kicker": "Common Terms",
+   "title": "Family Law Common Terms",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Exhibit: A paper, document, chart, map, or the like used to help prove a case. Sometimes attached to and referred to in a pleading or brief, but more often brought to the hearing or trial.",
+      "File: The complete court record of a case. \"To File\" a paper is to give it to the court clerk to add to the case record.",
+      "Filing Fees: The court is required to charge filing fees for certain types of cases.",
+      "Full Legal Representation: When you hire an attorney to represent you in all of your interests in a court case.",
+      "Final Order / Final Decree: Final decision in a Family Law case. Generally issued by the court after the trial.",
+      "Guardian ad litem: A person appointed by a judge in a special court proceeding who is legally responsible for the care of another person because that person is unable to handle his or her affairs.",
+      "Hearing: A court proceeding at which parties, and perhaps witnesses, come to the court to speak.",
+      "Interrogatories: Type of discovery where you ask the other party written questions and they are supposed to provide written responses or supporting documents."
+     ]
+    }
+   ],
+   "notes": "Exhibit: A document, chart, or item used as evidence in a case, often presented at a hearing or trial.\nFiling Fee: A mandatory court charge for certain case types.\nCase File: The complete court record of a case; \"filing\" means submitting documents to the court.\nFull Representation: Hiring an attorney to handle all legal matters in a case.\nFinal Judgment: The court's ultimate decision in a Family Law case, usually after trial.\nGuardian: A court-appointed person responsible for another's care due to incapacity.\nHearing: A court proceeding where parties and witnesses may present testimony.\nInterrogatories: A discovery method where one party submits written questions for the other to answer in writing."
+  },
+  {
+   "layout": "content",
+   "kicker": "Common Terms",
+   "title": "Family Law Common Terms",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Judgement: Official final decision of a court about the rights and claims of each side in a lawsuit.",
+      "Joint Legal Custody: Both parents share responsibility for making the major life decisions affecting the child's welfare.",
+      "Judge: Specially trained and qualified person who runs a courtroom, decides all legal questions, and decides the entire case in areas such as family law where there is no jury.",
+      "Legal Custody: The right to make major decisions about a child's upbringing, separate from physical custody.",
+      "Legal Separation: When married people decide to separate but remain legally married because they no longer get along, but want to protect significant religious, social, legal or financial interests.",
+      "Motion: The name of the paper you must file to ask a judge to make a ruling or take some other action.",
+      "Mediation: A confidential process (voluntary or court required) in which a neutral third party facilitator (mediator) helps people discuss difficult issues and negotiate an agreement."
+     ]
+    }
+   ],
+   "notes": "Court Judgment: The official final decision on the rights and claims in a lawsuit.\nJoint Legal Custody: Both parents share responsibility for major decisions affecting a child's welfare.\nLegal Custody: The right to make major decisions about a child's upbringing, separate from physical custody.\nJudge: A trained official who oversees court proceedings and decides legal matters in cases without a jury.\nLegal Separation: When spouses live apart but remain legally married to protect religious, social, legal, or financial interests.\nMotion: A formal request asking a judge to make a ruling or take action.\nMediation: A confidential process where a neutral mediator helps parties negotiate and reach an agreement."
+  },
+  {
+   "layout": "content",
+   "kicker": "Common Terms",
+   "title": "Family Law Common Terms",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Marital Property: The property and debt that spouses acquire during marriage for the benefit of the marriage; may include property acquired when the couple lived together before marriage.",
+      "Non-custodial Parent: The parent who doesn't have custody of the children and who is usually ordered to pay child support to the parent who has custody.",
+      "Order: A command or direction given by a judge.",
+      "Objection: A formal objection to a legal request, often in custody, divorce, or support cases, disputing the other party's terms.",
+      "Parenting Plan / Custody and Visitation Plan: How the parents will be involved in their children's life.",
+      "Party(ies): Technical legal word for the people who are part of the case and have a right to ask the court to rule one way or another through a lawyer/representation.",
+      "Paternity: Issue in a Family Law case that generally means there is some question concerning who the biological father is."
+     ]
+    }
+   ],
+   "notes": "Marital Property: Assets and debts acquired during marriage, including some pre-marriage property.\nNon-Custodial Parent: The parent without custody, usually required to pay child support.\nCourt Order: A judge's official command or directive.\nParenting Plan: An arrangement outlining parental involvement in a child's life.\nParties: Individuals involved in a case with the right to seek court rulings.\nObjection: A formal dispute against a legal request in custody, divorce, or support cases.\nPaternity Issue: A legal question regarding the identity of a child's biological father."
+  },
+  {
+   "layout": "content",
+   "kicker": "Common Terms",
+   "title": "Family Law Common Terms",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Post-Judgment: After the judgment or final order in a case has been issued.",
+      "Process Server: Specially licensed person who is authorized to serve certain types of legal documents.",
+      "Petitioner: A person who initiates a court case.",
+      "Pleadings: Formal written statements filed with a court by parties in a legal case, outlining their claims, defenses, or positions.",
+      "Proof of Service: The document proving that the other party has been formally served.",
+      "Power-of-Attorney (POA): A trusted person you have authorized in a special way to handle selected business or personal matters for you.",
+      "PERS: Public Employees' Retirement System is the defined benefit plan for government employees.",
+      "Physical Custody: Right of a parent to have the children actually live in their home.",
+      "Protective Order: A court order meant to protect a person from another person."
+     ]
+    }
+   ],
+   "notes": "Other key terms in family law will include:\n\n- Post-Judgment: Actions after a final court decision, such as modifications or enforcement.\n- Process Server: A licensed individual authorized to deliver legal documents.\n- Petitioner: The person who initiates a legal case.\n- Pleadings: Formal written statements outlining claims or defenses.\n- Proof of Service: Confirms that legal documents have been served to the other party.\n- Power-of-Attorney (POA): Allows someone to manage specific affairs on another's behalf.\n- PERS: Public Employees' Retirement System, relevant in financial settlements.\n- Physical Custody: The right for a parent to have their children live with them.\n- Protective Order: A court order to safeguard one person from another.\n\nUnderstanding these terms is crucial for navigating family law cases."
+  },
+  {
+   "layout": "content",
+   "kicker": "Common Terms",
+   "title": "Family Law Common Terms",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "QDRO: A Qualified Domestic Relations Order (QDRO) instructs retirement plan (401K) administrators on how to pay your share of benefits from the plan.",
+      "Respondent: The person who responds to the petitioner.",
+      "Reply: The name of the paper you file in reply to the other side's opposition.",
+      "Scheduling Order: The trial court order that specifies the trial date and sets deadlines for the case.",
+      "Service: Delivering a copy of a legal document to the person on the other side of your case.",
+      "Settlement: An agreement of all terms reached through negotiation by parties involved in a legal dispute.",
+      "Settlement Conference: A meeting with a judge before trial to explore ways to settle your issues.",
+      "Statements: Your statements can only be evidence and considered by the court if made under oath.",
+      "Spouse: Your husband or wife."
+     ]
+    }
+   ],
+   "notes": "Qualified Domestic Relations Order (QDRO): A legal order directing retirement plan administrators to distribute benefits.\nRespondent: The person who replies to the petitioner's claims.\nReply: A document filed in response to the other party's opposition.\nTrial Scheduling Order: A court order setting the trial date and deadlines.\nService of Process: The act of delivering legal documents to the opposing party.\nSettlement Agreement: A negotiated resolution where all parties agree on terms.\nPretrial Conference: A meeting with a judge to explore settlement options before trial.\nTestimony Under Oath: Statements that are valid as evidence only when sworn.\nSpouse: A person's husband or wife."
+  },
+  {
+   "layout": "content",
+   "kicker": "Common Terms",
+   "title": "Family Law Common Terms",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Stipulation: A point or condition agreed upon by the parties.",
+      "Subpoena: A court order that compels an individual to testify under oath or bring specific documents to court for a case.",
+      "Summons: A legal notice informing an individual of a lawsuit against them.",
+      "Survivor Benefit: A payment to a beneficiary (often an ex-spouse) from a retirement plan after the participant's death.",
+      "Settlement: An agreement of all terms reached through negotiation by parties involved in a legal dispute.",
+      "Trial: Formal court proceeding at which evidence is heard and the case is decided.",
+      "Trial Brief: A written summary or statement explaining your position or a particular issue to the judge. Usually correlated with a trial binder inclusive of all the evidence/documents related to the case.",
+      "Uncontested: When the parties agree about all issues in a case, they may file an uncontested Divorce or Custody.",
+      "Visitation: The right of a parent and child to contact and visit one another when the child is residing or visiting with the other parent.",
+      "Witness: A person called by a party to speak in court, under oath, about what he or she knows or has observed that is relevant to the case.",
+      "Witness List: The list of people you intend to call during your trial or hearing."
+     ]
+    }
+   ],
+   "notes": "Stipulation: A point or condition agreed upon by both parties. It is signed after a series of mediation sessions; all people involved should sign, including the representation, the parties and the mediator, and it should be filed in court.\n\nSubpoena: A court order requiring testimony under oath or the production of documents.\nSummons: A legal notice informing someone of a lawsuit against them.\nSurvivor Benefit: A payment from a retirement plan to a beneficiary after the participant's death.\nSettlement Agreement: A negotiated resolution where all terms are agreed upon.\nTrial: A formal court proceeding where evidence is presented, and a decision is made.\nBrief: A written summary explaining a party's position or an issue to the judge.\nUncontested Case: When both parties agree on all issues, they can file for uncontested divorce or custody.\nVisitation: The right of a parent and child to contact and spend time together.\nWitness: A person testifying in court under oath about relevant facts.\nWitness List: A document listing individuals a party plans to call during trial or hearing."
+  },
+  {
+   "layout": "content",
+   "kicker": "Flow Chart & Legal Framework",
+   "title": "Family Law Process Flow for Legal Assistants",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "1. Client Intake",
+      "2. Case Assessment",
+      "3. Filing Petition",
+      "4. Service of Process",
+      "5. Response Received",
+      "6. Negotiation/ADR",
+      "7. Discovery",
+      "8. Pre-Trial Preparation",
+      "9. Trial (if unresolved)",
+      "10. Judgement",
+      "11. Post-Trial (if applicable)",
+      "12. Case Closure"
+     ]
+    }
+   ],
+   "notes": "Client Intake: Client intake is the first step in handling a Family Law case. It involves gathering essential information, assessing the client's needs, and ensuring proper documentation.\n\nCase Assessment: Case assessment is the process of evaluating a client's situation to determine the best legal strategy. It helps attorneys and case managers understand the strengths and weaknesses of a case, assess potential risks, and develop an effective legal plan.\n\nFiling Petition: Filing a petition is the first legal step in initiating a family law case, such as divorce, child custody, child support, or domestic violence protection.\n\nService of Process is the formal delivery of legal documents to the opposing party (respondent) to notify them of a legal action against them.\n\nResponse Received: Once the respondent has been served with the petition, they have a limited time (varies by jurisdiction, typically 20-30 days) to file a response with the court.\n\nNegotiation and Alternative Dispute Resolution (ADR) help resolve family law disputes outside of court, saving time, money, and emotional stress for both parties.\n\nDiscovery: Discovery is the legal process where both parties exchange relevant information and evidence before trial.\n\nPre-Trial Preparation: Pre-trial preparation is crucial to ensure a strong case presentation and organized legal strategy before heading to court. It involves gathering evidence, preparing witnesses, and developing arguments for issues such as divorce, child custody, spousal support, and property division.\n\nTrial: If settlement negotiations fail, the case proceeds to trial, where a judge (and rarely a jury) makes final decisions on disputed issues such as divorce, child custody, child/spousal support, and property division.\n\nJudgement: After the trial, the judge issues a judgment, a legally binding decision that resolves the disputed issues, such as divorce, child custody, spousal support, child support, and property division.\n\nPost-Trial (if applicable): After the trial, additional legal steps may be necessary, including enforcement, modifications, appeals, or compliance checks.\n\nCase Closure: Case closure occurs when all legal matters related to a family law case are resolved, enforced, and finalized."
+  },
+  {
+   "layout": "content",
+   "kicker": "Family Law Process Flow",
+   "title": "Initial Contact and Intake",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Client Consultation",
+       "text": "Gather preliminary information about the client's situation (e.g., marriage, children, financial status). Discuss the client's goals and expectations (e.g., custody, support, property division)."
+      },
+      {
+       "title": "Conflict Check",
+       "text": "Confirm there are no conflicts of interest before proceeding."
+      },
+      {
+       "title": "Engagement Agreement",
+       "text": "Outline scope of representation, fees, and terms. Secure a signed retainer agreement."
+      }
+     ]
+    }
+   ],
+   "notes": "Initial Contact and Intake\n\nClient Consultation: Gather preliminary information about the client's situation (e.g., marriage, children, financial status). Discuss the client's goals and expectations (e.g., custody, support, property division).\n\nConflict Check: Confirm there are no conflicts of interest before proceeding.\n\nEngagement Agreement: Outline scope of representation, fees, and terms. Secure a signed retainer agreement."
+  },
+  {
+   "layout": "content",
+   "kicker": "Family Law Process Flow",
+   "title": "Case Assessment and Strategy Development",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Document Collection",
+       "text": "Request relevant documents from the client (e.g., tax returns, bank statements, parenting plans). Review any existing court orders or agreements."
+      },
+      {
+       "title": "Legal Analysis",
+       "text": "Assess applicable laws and determine legal options. Identify potential obstacles (e.g., jurisdictional issues, contentious parties)."
+      },
+      {
+       "title": "Strategy Planning",
+       "text": "Develop a case strategy tailored to the client's goals, including negotiation or litigation pathways."
+      }
+     ]
+    }
+   ],
+   "notes": "Document Collection: Request relevant documents from the client (e.g., tax returns, bank statements, parenting plans). Review any existing court orders or agreements.\n\nLegal Analysis: Assess applicable laws and determine legal options. Identify potential obstacles (e.g., jurisdictional issues, contentious parties).\n\nStrategy Planning: Develop a case strategy tailored to the client's goals, including negotiation or litigation pathways."
+  },
+  {
+   "layout": "content",
+   "kicker": "Family Law Process Flow",
+   "title": "Case Initiation",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Filing the Case",
+       "text": "Draft and file the appropriate petition or complaint (e.g., divorce, custody, or support petition). Pay filing fees and ensure compliance with court rules."
+      },
+      {
+       "title": "Service of Process",
+       "text": "Ensure the opposing party is served with legal documents. File proof of service with the court."
+      }
+     ]
+    }
+   ],
+   "notes": "Filing the Case: Draft and file the appropriate petition or complaint (e.g., divorce, custody, or support petition). Pay filing fees and ensure compliance with court rules.\n\nService of Process: Ensure the opposing party is served with legal documents. File proof of service with the court."
+  },
+  {
+   "layout": "content",
+   "kicker": "Family Law Process Flow",
+   "title": "Response from Opposing Party",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Answer or Counterclaim",
+       "text": "Review the opposing party's response or counter-petition. Analyze the claims and adjust the strategy if necessary."
+      },
+      {
+       "title": "Default Judgment",
+       "text": "If the opposing party fails to respond, consider pursuing a default judgment."
+      }
+     ]
+    }
+   ],
+   "notes": "Answer or Counterclaim: Review the opposing party's response or counter-petition. Analyze the claims and adjust the strategy if necessary.\n\nDefault Judgment: If the opposing party fails to respond, consider pursuing a default judgment."
+  },
+  {
+   "layout": "content",
+   "kicker": "Family Law Process Flow",
+   "title": "Discovery",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Information Exchange",
+       "text": "Send and respond to discovery requests (e.g., interrogatories, requests for production, admissions)."
+      },
+      {
+       "title": "Depositions",
+       "text": "Conduct depositions of parties and witnesses, if applicable."
+      },
+      {
+       "title": "Expert Consultation",
+       "text": "Retain and prepare experts, such as financial advisors, child psychologists, or forensic accountants, if needed."
+      }
+     ]
+    }
+   ],
+   "notes": "Information Exchange: Send and respond to discovery requests (e.g., interrogatories, requests for production, admissions).\n\nDepositions: Conduct depositions of parties and witnesses, if applicable.\n\nExpert Consultation: Retain and prepare experts, such as financial advisors, child psychologists, or forensic accountants, if needed."
+  },
+  {
+   "layout": "content",
+   "kicker": "Family Law Process Flow",
+   "title": "Negotiation and Alternative Dispute Resolution (ADR)",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Negotiation",
+       "text": "Work with the opposing party to reach agreements on key issues like custody, support, or property division."
+      },
+      {
+       "title": "Mediation",
+       "text": "Engage in mediation to resolve disputes without litigation."
+      },
+      {
+       "title": "Collaborative Law",
+       "text": "Participate in collaborative sessions where both parties and their attorneys agree to avoid court."
+      }
+     ]
+    }
+   ],
+   "notes": "Negotiation: Work with the opposing party to reach agreements on key issues like custody, support, or property division.\n\nMediation: Engage in mediation to resolve disputes without litigation.\n\nCollaborative Law: Participate in collaborative sessions where both parties and their attorneys agree to avoid court."
+  },
+  {
+   "layout": "content",
+   "kicker": "Family Law Process Flow",
+   "title": "Pre-Trial Preparation",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Case Review",
+       "text": "Organize all evidence, exhibits, and witness lists. Prepare clients for potential court appearances or testimony."
+      },
+      {
+       "title": "Settlement Efforts",
+       "text": "Make last attempts at settlement to avoid trial."
+      },
+      {
+       "title": "Trial Readiness",
+       "text": "File pre-trial motions and comply with court rules regarding deadlines and submissions."
+      }
+     ]
+    }
+   ],
+   "notes": "Case Review: Organize all evidence, exhibits, and witness lists. Prepare clients for potential court appearances or testimony.\n\nSettlement Efforts: Make last attempts at settlement to avoid trial.\n\nTrial Readiness: File pre-trial motions and comply with court rules regarding deadlines and submissions."
+  },
+  {
+   "layout": "content",
+   "kicker": "Family Law Process Flow",
+   "title": "Hearing or Trial",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Hearing or Trial",
+       "text": "Present the case in court through opening statements, evidence presentation, witness testimony, and closing arguments."
+      },
+      {
+       "title": "Judicial Decision",
+       "text": "Await the judge's ruling on contested matters."
+      }
+     ]
+    }
+   ],
+   "notes": "Hearing or Trial: Present the case in court through opening statements, evidence presentation, witness testimony, and closing arguments.\n\nJudicial Decision: Await the judge's ruling on contested matters."
+  },
+  {
+   "layout": "content",
+   "kicker": "Family Law Process Flow",
+   "title": "Post-Judgment Actions",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Order Finalization",
+       "text": "Draft and submit proposed final orders for court approval. Ensure orders are signed and filed with the court."
+      },
+      {
+       "title": "Appeals",
+       "text": "Advise the client on appellate options if they disagree with the judgment."
+      },
+      {
+       "title": "Enforcement",
+       "text": "Assist in enforcing court orders (e.g., wage garnishment for support, property division compliance)."
+      },
+      {
+       "title": "Modifications",
+       "text": "File for modification of orders if there are significant changes in circumstances (e.g., job loss, relocation)."
+      }
+     ]
+    }
+   ],
+   "notes": "Order Finalization: Draft and submit proposed final orders for court approval. Ensure orders are signed and filed with the court.\n\nAppeals: Advise the client on appellate options if they disagree with the judgment.\n\nEnforcement: Assist in enforcing court orders (e.g., wage garnishment for support, property division compliance).\n\nModifications: File for modification of orders if there are significant changes in circumstances (e.g., job loss, relocation)."
+  },
+  {
+   "layout": "content",
+   "kicker": "Family Law Process Flow",
+   "title": "Case Closure",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Final Review",
+       "text": "Ensure all orders are in place and understood by the client. Close the case file, marking it as resolved."
+      },
+      {
+       "title": "Enforcement",
+       "text": "Assist in enforcing court orders (e.g., wage garnishment for support, property division compliance)."
+      },
+      {
+       "title": "Client Follow-Up",
+       "text": "Provide the client with a summary of the outcome and any next steps. Advise on updates to wills, insurance, or other legal matters impacted by the resolution."
+      }
+     ]
+    }
+   ],
+   "notes": "Final Review: Ensure all orders are in place and understood by the client. Close the case file, marking it as resolved.\n\nEnforcement: Assist in enforcing court orders (e.g., wage garnishment for support, property division compliance).\n\nClient Follow-Up: Provide the client with a summary of the outcome and any next steps. Advise on updates to wills, insurance, or other legal matters impacted by the resolution."
+  },
+  {
+   "layout": "content",
+   "kicker": "Flow Chart & Legal Framework",
+   "title": "Family Law Sample Legal Process Flow",
+   "subtitle": "Divorce / Legal Separation / Annulment",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "1. Filing of Petitions and Summons (if children, file UCCJEA)",
+      "2. Serve Petitions and Summons (if children, file UCCJEA)",
+      "3. **Immediate Orders Needed (Child Custody, Visitation, Support, Property, Restraining Orders): File ORDER TO SHOW CAUSE, then Hearing and Order after Hearing",
+      "4. Response filed? If no: Default Process. File documents for default judgment. No action by court until Declaration Regarding Service of Declaration of Disclosure and Income and Expense Declaration is filed.",
+      "5. If yes: Declaration Regarding Service of Declaration of Disclosure and Income and Expense Declaration filed?",
+      "6. Agreement? If yes: Settlement: Stipulated Judgment or Judgment with Marital Settlement Agreement Attached",
+      "7. If no: File Request for Status Conference to Set Case for Trial form; Status Conference hearing date set",
+      "8. File Case Status Questionnaire 4 days before Case Status Conference; Case Status Conference: Case settled?",
+      "9. Voluntary Settlement Conference",
+      "10. Set for mandatory Settlement Conference. File Settlement Conference Statement 5 days before conference. 15 days prior to Settlement Conference, face-to-face meeting required (Local Rules 5.45(b)).",
+      "11. Case Status Conference: Case settled? If yes: Settlement: Stipulated Judgment or Judgment with Marital Settlement Agreement Attached",
+      "12. If no: Trial"
+     ]
+    }
+   ],
+   "notes": "Here is an example of a family law process flow.\n\nThe divorce process involves filing a petition, responding, addressing temporary orders, exchanging financial information, attempting mediation, proceeding to trial if no settlement is reached, obtaining a final judgment, and handling any post-divorce modifications or enforcement issues."
+  },
+  {
+   "layout": "content",
+   "kicker": "Foundations & Basic Elements",
+   "title": "Foundations of Family Law: Key Principles",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Best Interests of the Child",
+       "text": "In custody and parenting disputes, courts prioritize the child's physical, emotional, and developmental needs."
+      },
+      {
+       "title": "Equity and Fairness",
+       "text": "Property division, spousal support, and other financial matters aim for equitable outcomes rather than strict equality."
+      },
+      {
+       "title": "Autonomy and Privacy",
+       "text": "Individuals' rights to make personal decisions about marriage, reproduction, and family structure within legal bounds."
+      },
+      {
+       "title": "State Intervention",
+       "text": "The state may intervene when necessary to protect vulnerable parties."
+      }
+     ]
+    }
+   ],
+   "notes": "Best Interests of the Child: In custody and parenting disputes, courts prioritize the child's physical, emotional, and developmental needs. Key factors include the child's relationship with each parent, stability, and safety.\n\nEquity and Fairness: Property division, spousal support, and other financial matters aim for equitable outcomes rather than strict equality. Consideration of each party's financial and non-financial contributions is key.\n\nAutonomy and Privacy: Family law respects individuals' rights to make personal decisions about marriage, reproduction, and family structure within legal bounds.\n\nState Intervention: The state may intervene in family matters, such as child protection cases or approving custody arrangements, when necessary to protect vulnerable parties."
+  },
+  {
+   "layout": "content",
+   "kicker": "Core Areas of Family Law",
+   "title": "Marriage and Domestic Partnerships",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Marriage: Legal requirements (age, consent, licensure), recognition of common-law marriage (where applicable), and prenuptial agreements.",
+      "Domestic Partnerships and Civil Unions: Rights and obligations for non-marital partnerships."
+     ]
+    }
+   ],
+   "notes": "Marriage requires meeting legal requirements such as age, consent, and obtaining a marriage license. Some jurisdictions recognize common-law marriage based on cohabitation and intent. Prenuptial agreements help define asset division and financial terms in case of divorce, ensuring clarity and protection for both parties.\n\nDomestic partnerships and civil unions provide legal rights and responsibilities similar to marriage, including property rights, healthcare decisions, and financial benefits, though recognition varies by jurisdiction."
+  },
+  {
+   "layout": "content",
+   "kicker": "Core Areas of Family Law",
+   "title": "Divorce and Separation",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Grounds for Divorce: Fault-based vs. no-fault divorce.",
+      "Legal Separation: Resolving issues like support and custody without ending the marriage."
+     ]
+    }
+   ],
+   "notes": "Divorce can be fault-based, where one spouse must prove misconduct (e.g., adultery, abuse, abandonment), or no-fault, where neither party is blamed, citing irreconcilable differences or separation as the reason. No-fault divorces are more common and generally quicker to resolve.\n\nLegal separation allows spouses to live apart while resolving key issues like child custody, support, and asset division without officially ending the marriage, often serving as a step before divorce or an alternative for personal or religious reasons."
+  },
+  {
+   "layout": "content",
+   "kicker": "Core Areas of Family Law",
+   "title": "Child Custody and Support",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Custody Types: Legal custody (decision-making rights) vs. physical custody (where the child lives); custody can be sole or joint."
+     ]
+    }
+   ],
+   "notes": "Child custody is categorized into legal custody (decision-making rights) and physical custody (where the child lives). Custody can be sole (one parent has full custody) or joint (both parents share responsibilities). Courts decide based on the child's best interests, considering factors like stability, parental involvement, and the child's needs."
+  },
+  {
+   "layout": "content",
+   "kicker": "Core Areas of Family Law",
+   "title": "Spousal Support (Alimony)",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Determining whether one spouse should provide financial support to the other post-divorce, based on factors like income disparity and marriage duration."
+    }
+   ],
+   "notes": "Spousal support (alimony) is determined based on factors like income disparity, marriage duration, earning capacity, and the recipient's financial needs. Courts assess whether one spouse requires support to maintain a reasonable standard of living post-divorce and whether the other spouse has the ability to pay."
+  },
+  {
+   "layout": "content",
+   "kicker": "Core Areas of Family Law",
+   "title": "Property Division",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Community vs. Equitable Distribution"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Community property states split marital assets 50/50.",
+      "Equitable distribution states aim for fairness, not necessarily equality."
+     ]
+    }
+   ],
+   "notes": "In community property states, marital assets are divided equally (50/50) regardless of circumstances. In equitable distribution states, courts divide assets based on fairness, considering factors like income, contributions, and future financial needs, which may not result in an equal split."
+  },
+  {
+   "layout": "content",
+   "kicker": "Core Areas of Family Law",
+   "title": "Guardianship",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Appointment of guardians for minors or incapacitated adults.",
+      "Responsibilities and legal requirements for guardianship."
+     ]
+    }
+   ],
+   "notes": "Guardianship involves the court appointing a responsible person to care for a minor or incapacitated adult, ensuring their well-being, managing finances, and making legal decisions. Guardians must meet legal requirements, act in the person's best interests, and may need court approval for major decisions."
+  },
+  {
+   "layout": "content",
+   "kicker": "Flow Chart & Legal Framework",
+   "title": "Legal Framework",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "State Law Dominance",
+       "text": "Family Law is primarily governed by state statutes and case law, leading to variations across jurisdictions."
+      },
+      {
+       "title": "Federal Influence",
+       "text": "Federal laws, such as the Child Support Enforcement Act or the Hague Convention on Child Abduction, intersect with family law in areas like support enforcement and international custody disputes."
+      },
+      {
+       "title": "Court System",
+       "text": "Family Law cases are typically handled in specialized family courts. Judges have discretion in applying laws to fit unique family situations."
+      }
+     ]
+    }
+   ],
+   "notes": "Family law is primarily governed by state law, with statutes and case law shaping rules on marriage, divorce, custody, and support. Federal influence exists in areas like child support enforcement and adoption regulations. Cases are handled in state courts, with family courts or general jurisdiction courts overseeing disputes, while appeals may reach higher courts if necessary."
+  },
+  {
+   "layout": "content",
+   "kicker": "Flow Chart & Legal Framework",
+   "title": "Key Procedures in Family Law Cases",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Case Filing and Pleadings: Initial filings (e.g., petitions for divorce, custody, or protection orders) initiate legal action. Opposing parties respond with answers or counterclaims.",
+      "Discovery: Exchanging information through interrogatories, depositions, and requests for documents to ensure transparency.",
+      "Alternative Dispute Resolution (ADR): Mediation, arbitration, and collaborative law aim to resolve disputes outside of court.",
+      "Hearings and Trials: Court proceedings to resolve contested issues like custody, support, or property division. Presentation of evidence, witness testimony, and legal arguments.",
+      "Post-Judgment Actions: Modification of orders (e.g., custody or support) based on significant changes in circumstances. Enforcement of judgments or addressing non-compliance."
+     ]
+    }
+   ],
+   "notes": "Case Filing and Pleadings: The legal process begins when a party files a petition (e.g., divorce, custody) outlining their claims and requests, followed by a response from the other party.\nDiscovery: Both sides exchange financial records, witness statements, and other evidence to ensure transparency and fairness in decision-making.\nAlternative Dispute Resolution (ADR): Mediation or arbitration is encouraged to resolve disputes outside of court, reducing time and costs.\nHearings and Trials: If no settlement is reached, courts hold hearings or a full trial where evidence is presented, and a judge (or jury, in rare cases) issues a ruling.\nPost-Judgment Actions: After a final order, parties may seek modifications (e.g., custody, support) or enforce court rulings if one party fails to comply."
+  },
+  {
+   "layout": "content",
+   "kicker": "Emerging Trends",
+   "title": "Emerging Trends in Family Law",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Technology Integration",
+       "text": "Use of apps and digital tools for co-parenting and child support management (e.g., OurFamilyWizard). Social media's impact on evidence in family law cases."
+      },
+      {
+       "title": "Recognition of Diverse Families",
+       "text": "Increasing legal recognition of LGBTQ+ families and non-traditional parenting arrangements."
+      },
+      {
+       "title": "Globalization of Family Law",
+       "text": "Cross-border custody disputes and international family law challenges."
+      },
+      {
+       "title": "Focus on ADR",
+       "text": "Growing preference for mediation and collaborative approaches to reduce adversarial litigation."
+      }
+     ]
+    }
+   ],
+   "notes": "Technology Integration: Courts and legal services use digital filings, virtual hearings, and case management software to improve efficiency and accessibility.\nRecognition of Diverse Families: Laws continue evolving to acknowledge same-sex marriages, blended families, and non-traditional parenting arrangements.\nGlobalization of Family Law: Cross-border issues like international custody disputes and recognition of foreign marriages/divorces require cooperation between jurisdictions.\nFocus on ADR: Mediation and arbitration are increasingly prioritized to resolve family law disputes efficiently, reducing court congestion and emotional stress."
+  },
+  {
+   "layout": "content",
+   "kicker": "Basic Elements of Family Law",
+   "title": "Marriage and Civil Unions (and Their Dissolution)",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Marriage: Legal Requirements for Marriage"
+    },
+    {
+     "type": "p",
+     "text": "Age: Most jurisdictions require individuals to be 18 to marry without parental consent. Exceptions often exist for minors with court approval or parental consent, but these may involve stricter legal scrutiny."
+    }
+   ],
+   "notes": "Most jurisdictions set the minimum marriage age at 18 without parental consent. Exceptions allow minors to marry with parental consent or court approval, though stricter regulations may apply to protect minors from coercion or exploitation. Laws vary by state, emphasizing the need for legal clarity before marriage."
+  },
+  {
+   "layout": "content",
+   "kicker": "Basic Elements of Family Law",
+   "title": "Marriage and Civil Unions (and Their Dissolution)",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Marriage: Legal Requirements for Marriage"
+    },
+    {
+     "type": "p",
+     "text": "Consent: Mutual agreement ensures the marriage is voluntary and not entered into under duress, fraud, or coercion. Consent also requires mental capacity to understand the implications of marriage."
+    }
+   ],
+   "notes": "Marriage requires mutual consent, meaning both parties must voluntarily agree without duress, fraud, or coercion. Additionally, individuals must have the mental capacity to understand the legal and personal responsibilities of marriage, ensuring a valid and enforceable union."
+  },
+  {
+   "layout": "content",
+   "kicker": "Basic Elements of Family Law",
+   "title": "Marriage and Civil Unions (and Their Dissolution)",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Marriage: Legal Requirements for Marriage"
+    },
+    {
+     "type": "p",
+     "text": "License and Ceremony: A marriage license is typically issued by a government office. Ceremonies must be officiated by authorized individuals (clergy, judges, etc.) to make the union legally binding."
+    }
+   ],
+   "notes": "A marriage license is required and issued by a government office before the ceremony. To be legally binding, the ceremony must be conducted by an authorized officiant such as a judge, clergy member, or other legally recognized individual, and in some jurisdictions, witnesses may also be required."
+  },
+  {
+   "layout": "content",
+   "kicker": "Basic Elements of Family Law",
+   "title": "Marriage and Civil Unions (and Their Dissolution)",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Marriage: Legal Requirements for Marriage"
+    },
+    {
+     "type": "p",
+     "text": "Prohibited Marriages: Laws forbid unions that violate social or biological norms, such as incestuous relationships or bigamy, which is marrying someone while still legally married to another."
+    }
+   ],
+   "notes": "Marriage laws prohibit unions that violate legal, social, or biological norms, such as incestuous relationships (marriage between close relatives) and bigamy, which occurs when one person is still legally married to another. Violating these laws can result in the marriage being declared invalid or even legal penalties."
+  },
+  {
+   "layout": "content",
+   "kicker": "Basic Elements of Family Law",
+   "title": "Marriage and Civil Unions (and Their Dissolution)",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Marriage: Legal Implications of Marriage"
+    },
+    {
+     "type": "p",
+     "text": "Rights: Marriage establishes rights related to inheritance, tax filing, healthcare decision-making, and spousal privilege (e.g., the right not to testify against a spouse in court)."
+    }
+   ],
+   "notes": "Once a marriage is valid, it creates legal rights. These include inheritance rights, the ability to file taxes jointly, authority in healthcare decisions, and spousal privilege, such as the right not to testify against a spouse in court."
+  },
+  {
+   "layout": "content",
+   "kicker": "Basic Elements of Family Law",
+   "title": "Marriage and Civil Unions (and Their Dissolution)",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Marriage: Legal Implications of Marriage"
+    },
+    {
+     "type": "p",
+     "text": "Responsibilities: Spouses share financial obligations, including debts incurred during the marriage. These responsibilities extend to the welfare and support of children."
+    }
+   ],
+   "notes": "Marriage creates legal and financial responsibilities, including shared debts, property rights, and obligations to support each other and any children. Spouses may also be responsible for household expenses, medical decisions, and legal matters, reinforcing the partnership's financial and caregiving commitments."
+  },
+  {
+   "layout": "content",
+   "kicker": "Basic Elements of Family Law",
+   "title": "Marriage and Civil Unions (and Their Dissolution)",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Marriage: Legal Implications of Marriage"
+    },
+    {
+     "type": "p",
+     "text": "Contracts: Marriage functions as a legal contract that may supersede individual agreements. For instance, property acquired during the marriage may become marital property subject to division."
+    }
+   ],
+   "notes": "Marriage also works as a legal contract that can override individual agreements between the spouses. For example, property acquired during the marriage may become marital property that is subject to division if the marriage ends."
+  },
+  {
+   "layout": "content",
+   "kicker": "Basic Elements of Family Law",
+   "title": "Marriage and Civil Unions (and Their Dissolution)",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Civil Unions and Domestic Partnerships"
+    },
+    {
+     "type": "p",
+     "text": "Definition: Civil unions and domestic partnerships grant some or all the legal benefits of marriage to couples who choose these arrangements. They were historically established to provide rights to same-sex couples before the legalization of same-sex marriage in many jurisdictions."
+    }
+   ],
+   "notes": "Civil unions and domestic partnerships offer couples legal rights similar to marriage, such as inheritance, healthcare decisions, and financial benefits. These arrangements were originally created to provide protections for same-sex couples before same-sex marriage became legal in many places, though some jurisdictions still recognize them as alternatives to marriage."
+  },
+  {
+   "layout": "content",
+   "kicker": "Basic Elements of Family Law",
+   "title": "Marriage and Civil Unions (and Their Dissolution)",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Civil Unions and Domestic Partnerships: Legal Differences from Marriage"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Civil unions often lack full federal recognition, which can affect rights like Social Security benefits or immigration sponsorship.",
+      "Domestic partnerships may provide limited local rights, such as hospital visitation, but not broader marital rights like joint tax filing."
+     ]
+    }
+   ],
+   "notes": "Civil unions and domestic partnerships offer some legal benefits of marriage but often lack full federal recognition. This can impact Social Security benefits, immigration sponsorship, and tax advantages. Domestic partnerships typically provide localized rights, such as hospital visitation, but do not grant broader marital benefits like joint tax filing or automatic inheritance in all jurisdictions."
+  },
+  {
+   "layout": "content",
+   "kicker": "Basic Elements of Family Law",
+   "title": "Marriage and Civil Unions (and Their Dissolution)",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Dissolution: Divorce"
+    },
+    {
+     "type": "p",
+     "text": "Fault-Based Divorce: Requires evidence of misconduct, such as adultery, abandonment, or abuse. While potentially affecting outcomes like alimony or custody, it can lead to prolonged litigation."
+    }
+   ],
+   "notes": "Fault-based divorce requires proving misconduct like adultery, abandonment, or abuse, which may impact alimony, property division, or custody decisions. While it can provide legal advantages to the innocent spouse, it often leads to longer, more contentious litigation compared to no-fault divorce."
+  },
+  {
+   "layout": "content",
+   "kicker": "Basic Elements of Family Law",
+   "title": "Marriage and Civil Unions (and Their Dissolution)",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Dissolution: Divorce"
+    },
+    {
+     "type": "p",
+     "text": "No-Fault Divorce: No need to assign blame. Common grounds include irreconcilable differences or irretrievable breakdown of the marriage. This approach reduces hostility between parties."
+    }
+   ],
+   "notes": "No-fault divorce allows couples to dissolve their marriage without proving wrongdoing, citing reasons like irreconcilable differences or an irretrievable breakdown of the relationship. This approach typically leads to a smoother, less adversarial process, reducing conflict and promoting faster resolutions."
+  },
+  {
+   "layout": "content",
+   "kicker": "Basic Elements of Family Law",
+   "title": "Marriage and Civil Unions (and Their Dissolution)",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Dissolution: Divorce"
+    },
+    {
+     "type": "p",
+     "text": "Process: Divorce typically involves filing a petition, serving the other spouse, engaging in discovery to disclose assets and liabilities, attempting mediation, and, if unresolved, proceeding to trial."
+    }
+   ],
+   "notes": "The divorce process begins with filing a petition and serving the other spouse. Both parties then engage in discovery, exchanging financial and personal information. Mediation is often encouraged to reach a settlement, but if disputes remain unresolved, the case proceeds to trial, where a judge makes final decisions on issues like property division, custody, and support."
+  },
+  {
+   "layout": "content",
+   "kicker": "Basic Elements of Family Law",
+   "title": "Marriage and Civil Unions (and Their Dissolution)",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Dissolution: Annulment"
+    },
+    {
+     "type": "p",
+     "text": "Unlike divorce, annulment declares that the marriage was never valid. Grounds include fraud (e.g., hiding an existing marriage), incapacity (mental or physical), and being underage at the time of marriage without proper consent."
+    }
+   ],
+   "notes": "An annulment legally declares a marriage invalid, as if it never existed. Grounds include fraud (e.g., one spouse hiding a prior marriage), incapacity (mental illness, intoxication, or inability to consummate the marriage), and being underage without proper consent. Unlike divorce, an annulment erases the marriage from a legal standpoint."
+  },
+  {
+   "layout": "content",
+   "kicker": "Basic Elements of Family Law",
+   "title": "Marriage and Civil Unions (and Their Dissolution)",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Dissolution: Property Division"
+    },
+    {
+     "type": "p",
+     "text": "Community Property: States like California divide marital property equally, regardless of who earned more or less during the marriage."
+    }
+   ],
+   "notes": "In community property states (e.g., California), all marital assets and debts acquired during the marriage are divided equally (50/50) between spouses, regardless of who earned or contributed more. This approach ensures a clear and straightforward division of property but may not always reflect fairness in every case."
+  },
+  {
+   "layout": "content",
+   "kicker": "Basic Elements of Family Law",
+   "title": "Marriage and Civil Unions (and Their Dissolution)",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Dissolution: Property Division"
+    },
+    {
+     "type": "p",
+     "text": "Equitable Distribution: Most states follow this approach, where property division aims to be fair but not necessarily equal. Courts consider factors like earning potential, contributions to the marriage, and future financial needs."
+    }
+   ],
+   "notes": "In equitable distribution states, marital assets are divided based on fairness, not a strict 50/50 split. Courts consider factors such as each spouse's income, contributions (financial or non-financial), future earning potential, and financial needs to ensure a just outcome."
+  },
+  {
+   "layout": "content",
+   "kicker": "Basic Elements of Family Law",
+   "title": "Marriage and Civil Unions (and Their Dissolution)",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Dissolution: Spousal Support (Alimony)"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Temporary Alimony: Paid during divorce proceedings to maintain financial stability for the lower-earning spouse.",
+      "Rehabilitative Alimony: Supports a spouse in gaining education or skills needed for self-sufficiency.",
+      "Permanent Alimony: Rare but granted in long-term marriages where one spouse is unlikely to achieve financial independence."
+     ]
+    }
+   ],
+   "notes": "Temporary Alimony: Provides financial support during divorce proceedings to help the lower-earning spouse maintain stability.\nRehabilitative Alimony: Supports a spouse while they pursue education or job training to become self-sufficient.\nPermanent Alimony: Rare but awarded in long-term marriages, usually when one spouse (e.g., elderly or disabled) is unlikely to become financially independent."
+  },
+  {
+   "layout": "content",
+   "kicker": "Basic Elements of Family Law",
+   "title": "Ethical Considerations in Family Law",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Confidentiality",
+       "text": "Attorneys must protect client information, including finances, medical history, and sensitive personal matters. Breaches could harm clients and lead to legal penalties."
+      },
+      {
+       "title": "Trauma Sensitivity",
+       "text": "Many family law cases involve abuse or sensitive issues. Lawyers should approach clients with empathy while remaining professional and impartial."
+      }
+     ]
+    }
+   ],
+   "notes": "Confidentiality: Attorneys are ethically and legally required to protect client information, including finances, medical records, and personal matters. Breaches can harm clients and result in legal consequences.\nTrauma Sensitivity: Family law often involves abuse, custody disputes, or emotional distress. Lawyers should practice empathy and active listening while maintaining professionalism and impartiality to support clients effectively."
+  },
+  {
+   "layout": "content",
+   "kicker": "Basic Elements of Family Law",
+   "title": "Ethical Considerations in Family Law",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Conflict of Interest",
+       "text": "Representing both parties in a dispute (e.g., divorce) is prohibited. Attorneys must also avoid any personal or financial interests that could compromise their judgment."
+      },
+      {
+       "title": "Informed Consent",
+       "text": "Clients must be fully informed of their rights, risks, and options before making decisions, particularly in settlements or mediation."
+      }
+     ]
+    }
+   ],
+   "notes": "Conflict of Interest: Attorneys cannot represent both parties in a dispute, such as a divorce, to ensure fairness and avoid bias. They must also steer clear of personal or financial interests that could compromise their professional judgment.\nInformed Consent: Clients must receive clear, comprehensive information about their rights, risks, and legal options before making decisions, especially in settlements or mediation, ensuring they act with full awareness."
+  },
+  {
+   "layout": "content",
+   "kicker": "Basic Elements of Family Law",
+   "title": "Domestic Violence and Protection Orders",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Domestic Violence"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Definition: Includes physical, emotional, sexual, and financial abuse within a family or intimate relationship.",
+      "Examples: Physical assault, controlling behavior, stalking, economic deprivation."
+     ]
+    }
+   ],
+   "notes": "Definition: Domestic violence encompasses physical, emotional, sexual, and financial abuse within families or intimate relationships, impacting victims' safety and well-being. Examples include physical assault, controlling behavior, stalking and economic deprivation."
+  },
+  {
+   "layout": "content",
+   "kicker": "Basic Elements of Family Law",
+   "title": "Domestic Violence and Protection Orders",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Legal Protections"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Restraining/Protective Orders: Protect victims by legally barring abusers from contacting or approaching them.",
+      "Emergency Orders: Issued immediately in urgent situations.",
+      "Temporary Orders: Last until a court hearing.",
+      "Permanent Orders: Issued after a full hearing, may last years.",
+      "Enforcement: Violating orders can lead to criminal charges, fines, or jail time."
+     ]
+    }
+   ],
+   "notes": "Restraining/Protective Orders: Legally prevent abusers from contacting or approaching victims to ensure their safety.\nEmergency Orders: Issued immediately in urgent situations, often without the abuser present.\nTemporary Orders: Remain in effect until a court hearing, providing short-term protection.\nPermanent Orders: Granted after a full court hearing and may last for years, depending on the case.\nEnforcement: Violating a protective order can result in criminal charges, fines, or jail time, reinforcing strict legal consequences."
+  },
+  {
+   "layout": "content",
+   "kicker": "Basic Elements of Family Law",
+   "title": "Domestic Violence and Protection Orders",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Impact on Family Law Cases"
+    },
+    {
+     "type": "p",
+     "text": "Custody: Courts often presume it is not in a child's best interest to live with an abusive parent. Evidence of abuse can lead to supervised visitation or complete loss of custody rights."
+    }
+   ],
+   "notes": "Custody Impact: Courts prioritize the child's best interests, often assuming that living with an abusive parent is harmful.\nSupervised Visitation: If abuse is proven, the court may restrict parenting time, requiring visits to be supervised to ensure the child's safety.\nLoss of Custody Rights: In severe cases, an abusive parent may face complete termination of custody and visitation rights to protect the child."
+  },
+  {
+   "layout": "content",
+   "kicker": "Basic Elements of Family Law",
+   "title": "Domestic Violence and Protection Orders",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Impact on Family Law Cases"
+    },
+    {
+     "type": "p",
+     "text": "Divorce: Domestic violence may result in increased alimony for the victim, unequal property division, or expedited divorce proceedings."
+    }
+   ],
+   "notes": "Alimony Impact: Courts may award higher alimony to victims, recognizing the financial and emotional toll of abuse.\nUnequal Property Division: Judges may grant the victim a larger share of marital assets, especially if abuse impacted their financial stability.\nExpedited Divorce: Some jurisdictions allow faster divorce proceedings for victims of domestic violence, minimizing prolonged exposure to their abuser."
+  },
+  {
+   "layout": "content",
+   "kicker": "Basic Elements of Family Law",
+   "title": "Parenting and Children in Family Law",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Child Custody"
+    },
+    {
+     "type": "p",
+     "text": "Legal Custody: Governs decision-making authority regarding the child's education, healthcare, and religious upbringing. Joint custody is preferred unless one parent is deemed unfit."
+    }
+   ],
+   "notes": "Legal Custody: Determines which parent has the right to make major decisions about the child's education, healthcare, and religious upbringing.\nJoint Custody Preference: Courts generally favor joint legal custody, allowing both parents to share decision-making, unless one parent is deemed unfit due to factors like abuse, neglect, or incapacity."
+  },
+  {
+   "layout": "content",
+   "kicker": "Basic Elements of Family Law",
+   "title": "Parenting and Children in Family Law",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Child Custody"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Physical Custody: Refers to the parent with whom the child resides. This can be sole (child lives with one parent) or joint (child splits time between parents).",
+      "Best Interest of the Child - Courts evaluate: stability of each parent's home; parent-child emotional bonds; each parent's ability to provide for the child's physical and emotional needs."
+     ]
+    }
+   ],
+   "notes": "Physical Custody: Determines where the child lives. It can be:\n- Sole Custody: Child resides primarily with one parent.\n- Joint Custody: Child spends significant time with both parents.\n\nBest Interest of the Child: Courts assess factors such as:\n- Stability of each parent's home environment.\n- Parent-child emotional bonds and the child's attachment to each parent.\n- Each parent's ability to meet the child's physical, emotional, and developmental needs."
+  },
+  {
+   "layout": "content",
+   "kicker": "Basic Elements of Family Law",
+   "title": "Parenting and Children in Family Law",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Child Support"
+    },
+    {
+     "type": "p",
+     "text": "Calculation: Most jurisdictions use formulas considering parental incomes, the child's needs, and the custody arrangement. Adjustments may be made for special needs or extraordinary expenses (e.g., medical costs)."
+    }
+   ],
+   "notes": "Child Support Calculation: Courts use state-specific formulas based on:\n- Parental incomes to determine financial responsibility.\n- Custody arrangements, as the primary custodial parent often receives support.\n- The child's needs, including education, healthcare, and daily expenses.\nAdjustments: Support amounts may be modified for special needs, medical costs, or other extraordinary expenses to ensure the child's well-being."
+  },
+  {
+   "layout": "content",
+   "kicker": "Basic Elements of Family Law",
+   "title": "Parenting and Children in Family Law",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Child Support"
+    },
+    {
+     "type": "p",
+     "text": "Enforcement (Post Decree): Courts use mechanisms like wage garnishment, tax refund interception, and revocation of licenses to ensure compliance. Persistent failure to pay can result in jail time, community service or other possible sanctions."
+    }
+   ],
+   "notes": "Enforcement Methods: Courts can enforce child support orders through:\n- Wage garnishment: deducting payments directly from the paying parent's paycheck.\n- Tax refund interception: redirecting tax refunds to cover unpaid support.\n- License revocation: suspending driver's, professional, or recreational licenses.\nConsequences of Non-Payment: Persistent failure to pay may lead to jail time, community service, fines, or other legal penalties to ensure compliance."
+  },
+  {
+   "layout": "content",
+   "kicker": "Basic Elements of Family Law",
+   "title": "Parenting and Children in Family Law",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Parental Rights"
+    },
+    {
+     "type": "p",
+     "text": "Paternity Establishment: Vital for unmarried parents to formalize custody and support obligations. Paternity can be established voluntarily or through court-ordered DNA testing."
+    }
+   ],
+   "notes": "Importance of Paternity: Establishing legal fatherhood is crucial for custody, visitation, and child support rights for unmarried parents.\nMethods:\n- Voluntary Acknowledgment: Both parents sign an official paternity form.\n- Court-Ordered DNA Testing: If paternity is disputed, a judge may require genetic testing to confirm biological parentage."
+  },
+  {
+   "layout": "content",
+   "kicker": "Basic Elements of Family Law",
+   "title": "Parenting and Children in Family Law",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Parental Rights"
+    },
+    {
+     "type": "p",
+     "text": "Adoption: Requires terminating the biological parent's rights before granting full parental rights to the adoptive parents. This process ensures the child's stability and well-being."
+    }
+   ],
+   "notes": "Adoption Process: Legally transfers parental rights from the biological parents to the adoptive parents.\nTermination of Parental Rights: The biological parents' rights must be voluntarily or involuntarily terminated before adoption is finalized.\nChild's Best Interest: Courts ensure the adoption provides stability, care, and a supportive environment for the child's well-being."
+  },
+  {
+   "layout": "content",
+   "kicker": "Retainer Fees / Billable Hours",
+   "title": "Retainer Fees / Billable Hours",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "In Family Law, Attorneys typically charge clients using retainer fees and billable hours, ensuring compensation for their legal services."
+    }
+   ],
+   "notes": "Retainer Fees: Clients pay an upfront deposit, which attorneys bill against as they work on the case.\nBillable Hours: Attorneys charge based on the time spent on legal tasks, such as court appearances, document preparation, and client consultations.\nEnsuring Compensation: These fee structures ensure attorneys are fairly compensated for their expertise and time spent handling family law matters."
+  },
+  {
+   "layout": "content",
+   "kicker": "Retainer Fees / Billable Hours",
+   "title": "Retainer Fees",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "A Retainer Fee is an upfront payment made by the client to secure the attorney's services. This fee is usually deposited into a trust account and drawn upon as legal work is performed."
+    }
+   ],
+   "notes": "Definition: A Retainer Fee is an upfront payment made by the client to secure an attorney's services.\nTrust Account: The funds are typically held in a trust account and used to pay for legal work as it is completed.\nPurpose: Ensures the attorney is compensated for their time and expertise while allowing clients to access legal representation as needed."
+  },
+  {
+   "layout": "content",
+   "kicker": "Retainer Fees / Billable Hours",
+   "title": "Retainer Fees",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "There are two main types of retainers:"
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Refundable Retainer",
+       "text": "Unused portions may be refunded to the client."
+      },
+      {
+       "title": "Non-Refundable Retainer",
+       "text": "The amount is earned upon payment and not returned, regardless of case progression."
+      }
+     ]
+    }
+   ],
+   "notes": "Two Types of Retainers:\n- Refundable Retainer: Any unused portion is returned to the client after legal services are completed.\n- Non-Refundable Retainer: The fee is earned upon payment and not returned, even if the case does not proceed.\nPurpose: Retainers secure the attorney's availability and ensure they are compensated for their commitment to the case."
+  },
+  {
+   "layout": "content",
+   "kicker": "Retainer Fees / Billable Hours",
+   "title": "Retainer Fees",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The Retainer Amount varies based on factors such as case complexity, attorney experience, and jurisdiction. In Family Law, retainers often range from $3,000 to $10,000 or more, depending on the nature of the case (e.g., divorce, child custody, or alimony disputes)."
+    }
+   ],
+   "notes": "Retainer Amount Factors: The cost depends on case complexity, attorney experience, and jurisdiction.\nTypical Range: In Family Law, retainers generally range from $3,000 to $10,000+, varying by case type.\nDivorce Cases: Higher retainers for complex property division or contentious disputes.\nChild Custody/Alimony Disputes: Fees may increase due to lengthy litigation or expert involvement (e.g., child psychologists or financial analysts).\nPurpose: Covers initial legal work, ensuring attorney availability and commitment to the case."
+  },
+  {
+   "layout": "content",
+   "kicker": "Retainer Fees / Billable Hours",
+   "title": "Billable Hours",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Once the Retainer is exhausted, clients are billed based on the attorney's hourly rate. These rates vary but typically range between $150 to $500 per hour, depending on the attorney's experience and location."
+    }
+   ],
+   "notes": "Once the Retainer is exhausted, clients are billed based on the attorney's hourly rate. These rates vary but typically range between $150 to $500 per hour, depending on the attorney's experience and location."
+  },
+  {
+   "layout": "content",
+   "kicker": "Retainer Fees / Billable Hours",
+   "title": "Billable Hours",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Legal Professionals track billable hours for services such as:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Court appearances",
+      "Legal research and document drafting",
+      "Client meetings and consultations",
+      "Negotiations and mediations",
+      "Correspondence with opposing counsel"
+     ]
+    }
+   ],
+   "notes": "Billable Hour Tracking: Attorneys log time spent on case-related tasks to ensure accurate billing.\nCommon Billable Services:\n- Court Appearances: Time spent in hearings, trials, and depositions.\n- Legal Research & Document Drafting: Preparing motions, pleadings, and legal briefs.\n- Client Meetings & Consultations: Discussing case strategy, updates, and legal advice.\n- Negotiations & Mediations: Working toward settlements or dispute resolution.\n- Correspondence with Opposing Counsel: Reviewing and responding to legal communications.\nTransparency: Clients should receive detailed invoices reflecting billable hours for clarity and accountability."
+  },
+  {
+   "layout": "content",
+   "kicker": "Retainer Fees / Billable Hours",
+   "title": "Billable Hours",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Some attorneys may also offer flat fees for uncontested matters, such as simple divorces or prenuptial agreements."
+    },
+    {
+     "type": "callout",
+     "text": "Understanding retainer fees and billable hours helps clients plan financially while ensuring they receive the necessary legal representation."
+    }
+   ],
+   "notes": "Flat Fees for Uncontested Matters: Some attorneys charge a fixed fee for straightforward cases, such as:\n- Simple divorces (no disputes over assets or custody).\n- Prenuptial agreements (drafting and review).\nFinancial Planning for Legal Costs:\n- Understanding retainer fees and billable hours helps clients budget for legal expenses.\n- Clients should discuss fee structures upfront to avoid unexpected costs.\nEnsuring Legal Representation: A clear understanding of legal fees allows clients to make informed decisions while securing effective representation."
+  },
+  {
+   "layout": "content",
+   "kicker": "Retainer Fees / Billable Hours",
+   "title": "Evergreen Retainers",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "An Evergreen Retainer is a continuous legal agreement where clients maintain a minimum balance, replenishing it as fees are deducted, ensuring ongoing representation. These types of retainers are common in corporate and high-volume cases."
+    }
+   ],
+   "notes": "Evergreen Retainer Definition: A continuous retainer agreement requiring clients to maintain a minimum balance.\nHow It Works: As fees are deducted, the client must replenish the account to keep the balance at a pre-agreed minimum.\nCommon Usage: Frequently used in corporate law and high-volume cases requiring ongoing legal services.\nClient Benefit: Ensures uninterrupted legal representation without unexpected service disruptions."
+  },
+  {
+   "layout": "content",
+   "kicker": "Retainer Fees / Billable Hours",
+   "title": "How an Evergreen Retainer Works",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Initial Deposit: The client provides an upfront retainer, which is held in a trust account.",
+      "Fee Deductions: As legal services are provided, the attorney deducts fees from the retainer (e.g., time entries and expenses).",
+      "Replenishment Requirement: When the balance falls below a set threshold, the client must replenish it to maintain legal representation."
+     ]
+    }
+   ],
+   "notes": "Initial Deposit: Clients pay an upfront retainer, which is held in a trust account until used for legal services.\nFee Deductions: Attorneys deduct fees as services are rendered, including billable hours and case-related expenses. Clients receive detailed invoices showing time entries and costs.\nReplenishment Requirement: When the retainer drops below a set threshold, the client must replenish the balance to continue legal representation. This ensures ongoing access to legal services without interruption."
+  },
+  {
+   "layout": "content",
+   "kicker": "Retainer Fees / Billable Hours",
+   "title": "How an Evergreen Retainer Works",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Ongoing Legal Support: This cycle continues, ensuring uninterrupted legal services without the need for frequent new agreements.",
+      "Refund of Unused Funds: Upon full case closure, any remaining balance at the end of representation is refunded to the client."
+     ]
+    }
+   ],
+   "notes": "Ongoing Legal Support: The Evergreen Retainer cycle ensures continuous legal representation without the need for frequent renegotiations. It is ideal for long-term or complex cases requiring ongoing legal work.\n\nRefund of Unused Funds: If there's a remaining balance after the case concludes, the unused portion is refunded to the client. This ensures fairness and transparency in legal billing."
+  },
+  {
+   "layout": "content",
+   "kicker": "Trust Balances",
+   "title": "Trust Balances",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "In Family Law, Trust Balances are client funds held in a law firm's trust account to cover legal fees and expenses. Typically prepaid retainers, these funds ensure attorney compensation while maintaining compliance with legal and ethical standards."
+    }
+   ],
+   "notes": "Trust Balances in Family Law: Client funds are held in a trust account to cover legal fees and case expenses. These funds are typically from retainers and ensure attorney compensation.\n\nPurpose & Compliance: Attorneys cannot use trust funds until services are rendered and billed. This helps maintain compliance with legal and ethical standards to protect client assets."
+  },
+  {
+   "layout": "content",
+   "kicker": "Trust Balances",
+   "title": "Client Trust Accounts & Fund Management",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Key Aspects of Trust Balances in Family Law"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Attorneys are required to maintain a separate trust account (often an Interest on Lawyers' Trust Account or IOLTA) to hold client funds securely.",
+      "Funds in a trust account remain the client's property until earned or spent on authorized expenses.",
+      "Trust balances should never be commingled with a law firm's operating funds."
+     ]
+    }
+   ],
+   "notes": "Trust Account Requirement: Attorneys must keep client funds in a separate trust account, commonly an Interest on Lawyers' Trust Account (IOLTA). This ensures secure handling of client money and compliance with legal regulations.\n\nClient Ownership of Funds: Funds remain the client's property until they are earned by the attorney or used for authorized legal expenses. Attorneys can only withdraw funds once services are rendered and billed.\n\nNo Commingling of Funds: Trust funds and law firm operating funds must be kept separate to prevent ethical violations and misuse of client money. Commingling can lead to disciplinary action or disbarment."
+  },
+  {
+   "layout": "content",
+   "kicker": "Trust Balances",
+   "title": "Types of Funds Held in Trust Accounts",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Key Aspects of Trust Balances in Family Law"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Legal Retainers/Flat Fees: Clients prepay legal fees, which attorneys withdraw as services are rendered.",
+      "Evergreen Retainers: Clients maintain a minimum balance, replenishing the retainer as fees are deducted, ensuring continuous legal representation."
+     ]
+    }
+   ],
+   "notes": "Legal Retainers / Flat Fees: Clients prepay legal fees, and attorneys withdraw funds as work is completed. Flat fees are commonly used for predictable legal services like uncontested divorces or contract drafting.\n\nEvergreen Retainers: Clients must maintain a set balance in their account. As fees are deducted, the retainer must be replenished to avoid service disruptions. These are used in ongoing or complex cases requiring consistent legal support."
+  },
+  {
+   "layout": "content",
+   "kicker": "Trust Balances",
+   "title": "Types of Funds Held in Trust Accounts",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Key Aspects of Trust Balances in Family Law"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Court-Ordered Funds: Courts may require certain funds, such as child support, spousal support, or disputed marital assets, to be held in trust until a final order is issued (e.g., Guardian ad Litem fees).",
+      "Settlement Funds: In cases involving financial settlements (e.g., divorce, property division), attorneys may temporarily hold funds before distributing them to the appropriate parties."
+     ]
+    }
+   ],
+   "notes": "Court-Ordered Funds: Courts may require funds like child support, spousal support, or marital assets to be held in trust until a final ruling. Example: Guardian ad Litem fees, which ensure a neutral party represents the child's best interests.\n\nSettlement Funds: In divorce or property division cases, attorneys may temporarily hold settlement funds before distributing them. This ensures proper allocation and compliance with court orders or agreements."
+  },
+  {
+   "layout": "content",
+   "kicker": "Trust Balances",
+   "title": "Trust Accounting Rules & Compliance",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Key Aspects of Trust Balances in Family Law"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Strict Record-Keeping: Attorneys must maintain detailed records of deposits, withdrawals, and transaction history for each client's trust balance.",
+      "No Commingling of Funds: Mixing client funds with personal or firm accounts is a serious violation of legal ethics."
+     ]
+    }
+   ],
+   "notes": "Strict Record-Keeping: Attorneys must keep detailed records of all transactions related to client trust accounts, including deposits, withdrawals, and running balances, to ensure accountability and compliance.\n\nNo Commingling of Funds: Client trust funds must be kept separate from the law firm's operating or personal accounts. Violating this rule can lead to serious ethical violations, disciplinary action, or disbarment."
+  },
+  {
+   "layout": "content",
+   "kicker": "Trust Balances",
+   "title": "Trust Accounting Rules & Compliance",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Key Aspects of Trust Balances in Family Law"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Client Access to Records: Clients have the right to request an accounting of their trust balance at any time. Legal Assistants are responsible for asking for the Attorney's approval prior to sending.",
+      "Refund of Unused Funds: Any unearned or excess funds must be returned to the client at the conclusion of the case, unless otherwise agreed upon."
+     ]
+    }
+   ],
+   "notes": "Client Access to Records: Clients have the right to request an accounting of their trust balance at any time. Legal assistants must obtain the attorney's approval before providing financial records to the client.\n\nRefund of Unused Funds: Any unearned or excess funds must be returned to the client once the case concludes. Exceptions apply if there is a written agreement allowing the attorney to retain specific fees."
+  },
+  {
+   "layout": "content",
+   "kicker": "Trust Balances",
+   "title": "Trust Balances in Divorce & Family Law Disputes",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Key Aspects of Trust Balances in Family Law"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Holding Disputed Assets: In contentious divorces, assets (e.g., home sale proceeds) may be placed in a trust account until a fair distribution is determined.",
+      "Child & Spousal Support Escrow: Funds may be held in trust to ensure timely payments while awaiting final court rulings.",
+      "Attorney Fee Disputes: If there is a disagreement over fees, disputed amounts may remain in trust until the matter is resolved."
+     ]
+    }
+   ],
+   "notes": "Holding Disputed Assets: In high-conflict divorces, assets like home sale proceeds or bank accounts may be held in trust until the court determines a fair division.\n\nChild & Spousal Support Escrow: Courts may require support payments to be held in trust to ensure timely disbursement while awaiting a final ruling.\n\nAttorney Fee Disputes: If a client disputes legal fees, the contested amount remains in the trust account until a resolution is reached, ensuring fairness to both parties."
+  },
+  {
+   "layout": "content",
+   "kicker": "Trust Balances",
+   "title": "Importance of Proper Trust Balance Management",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Key Aspects of Trust Balances in Family Law"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Financial Transparency: Clients can track legal expenses accurately.",
+      "Legal & Ethical Compliance: Attorneys follow strict guidelines to protect client funds.",
+      "Fair Asset Distribution: Ensures equitable handling of financial matters in divorce and custody cases.",
+      "Client Protection: Prevents misuse or misallocation of client funds."
+     ]
+    }
+   ],
+   "notes": "Financial Transparency: Allows clients to track their legal expenses and trust balances accurately.\n\nLegal & Ethical Compliance: Attorneys must follow strict regulations to safeguard client funds and maintain professional integrity.\n\nFair Asset Distribution: Ensures equitable handling of financial matters in divorce, custody, and support cases.\n\nClient Protection: Prevents misuse, misallocation, or unethical handling of client funds by maintaining proper trust account procedures."
+  },
+  {
+   "layout": "content",
+   "kicker": "Family Law",
+   "title": "Thank You!",
+   "blocks": [],
+   "notes": "Thank you! That completes Day 1 of Family Law training. We covered the branches and key terms of family law, the process flow, core principles and procedures, and how retainers, billable hours and trust balances work."
+  }
+ ]
+}

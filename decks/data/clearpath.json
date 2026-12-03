@@ -1,0 +1,59 @@
+{
+ "title": "Clearpath",
+ "course": "Other",
+ "source": "canva:DAHJjaYE5G4",
+ "slides": [
+  {
+   "layout": "cover",
+   "kicker": "E-Portal Requests · Medical Bills & Records",
+   "title": "Clearpath",
+   "subtitle": "Log in to the Clearpath website",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Portal: https://prod.myclearpath.com/login"
+    }
+   ],
+   "notes": "Begin by logging into the Clearpath portal using the authorized office credentials."
+  },
+  {
+   "layout": "content",
+   "kicker": "Clearpath",
+   "title": "Requesting MRI Report",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Go to https://prod.myclearpath.com/login",
+      "Click \"Submit Legal Request\" and input the correct patient details."
+     ]
+    }
+   ],
+   "notes": "Once inside the dashboard, click \"Submit Legal Request.\" Enter the patient's information carefully and exactly as reflected in the medical records. Minor spelling discrepancies or incorrect birth dates commonly trigger failed record searches. Accuracy during intake prevents unnecessary follow-up delays."
+  },
+  {
+   "layout": "content",
+   "kicker": "Clearpath",
+   "title": "Requesting Medical Records",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Select the correct imaging center, the type of case, and the date of service (DOS)."
+    }
+   ],
+   "notes": "Under the Legal Request Details section: select the correct imaging center, choose the appropriate case type, and input the Date of Service (DOS). Selecting the wrong imaging facility is one of the most common operational errors. Many radiology groups operate multiple centers under similar names, so always verify the exact location from prior records, bills, or scheduling confirmations."
+  },
+  {
+   "layout": "content",
+   "kicker": "Clearpath",
+   "title": "Requesting Medical Records",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Attach the executed HIPAA and click Submit Legal Request."
+    }
+   ],
+   "notes": "Upload the executed HIPAA authorization form before submission. Review the attachment to confirm it is signed, dated, legible, and properly authorizes release of diagnostic imaging records. Incomplete or expired HIPAA forms are immediate rejection triggers. A defective authorization can restart the request timeline entirely. After reviewing all entries for accuracy, click \"Submit Legal Request.\""
+  }
+ ]
+}

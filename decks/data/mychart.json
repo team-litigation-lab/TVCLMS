@@ -1,0 +1,224 @@
+{
+ "title": "MyChart",
+ "course": "Other",
+ "source": "canva:DAHJiwcj53E",
+ "slides": [
+  {
+   "layout": "cover",
+   "kicker": "E-Portal Requests · Medical Bills & Records",
+   "title": "MyChart",
+   "subtitle": "Requesting Medical Records",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Go to mychart.org/LoginSignup and log in to the MyChart website."
+    }
+   ],
+   "notes": "Begin by logging into the client's MyChart account through the provider portal. Different providers may have slightly different dashboard layouts, but the workflow is generally the same across most MyChart systems."
+  },
+  {
+   "layout": "content",
+   "kicker": "Requesting Medical Records",
+   "title": "Open the Menu",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "mychart.org/LoginSignup"
+    },
+    {
+     "type": "p",
+     "text": "Click the menu button at the upper left corner of the dashboard."
+    }
+   ],
+   "notes": "Once inside the dashboard, click the menu button located in the upper corner of the screen."
+  },
+  {
+   "layout": "content",
+   "kicker": "Requesting Medical Records",
+   "title": "Find the Sharing Hub",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Search for Sharing Hub and click \"Yourself.\""
+    }
+   ],
+   "notes": "From there, search for \"Sharing Hub\" and select \"Yourself.\" Some portals may label this section as \"Document Center,\" \"Medical Records,\" or \"Sharing.\" If \"Sharing Hub\" does not appear immediately, use the search function inside the portal menu."
+  },
+  {
+   "layout": "content",
+   "kicker": "Requesting Medical Records",
+   "title": "Request a Formal Copy",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Click Request a formal copy."
+    },
+    {
+     "type": "p",
+     "text": "Request for dates mm/dd/yyyy through mm/dd/yyyy."
+    }
+   ],
+   "notes": "Inside the Sharing Hub, click \"Request a formal copy.\" Enter the requested treatment date range using the format mm/dd/yyyy through mm/dd/yyyy."
+  },
+  {
+   "layout": "content",
+   "kicker": "Requesting Medical Records",
+   "title": "Choose All Records",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Choose \"All Records\" only."
+    }
+   ],
+   "notes": "Then select \"All Records\" only. Selecting \"All Records\" is critical. Partial downloads often exclude imaging reports, billing, physician notes, or encounter summaries that may later become important for demand preparation or litigation support."
+  },
+  {
+   "layout": "content",
+   "kicker": "Requesting Medical Records",
+   "title": "Continue and Follow the Prompts",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Click continue and follow the prompts."
+    }
+   ],
+   "notes": "Click continue and follow the remaining prompts until the request is successfully submitted."
+  },
+  {
+   "layout": "content",
+   "kicker": "Requesting Medical Records",
+   "title": "Order Review: Request Form",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Screenshot of the completed \"Request Formal Copy of Health Record\" form: who the record is for, the date range, \"All\" records selected, the authorization terms, and the \"I agree\" checkbox before clicking Send request."
+    }
+   ],
+   "notes": "This is the order review step. Check every answer on the request form, including the date range and that all records are selected, then agree to the authorization and send the request."
+  },
+  {
+   "layout": "content",
+   "kicker": "Requesting Medical Records",
+   "title": "Requested Records Status",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Screenshot of the Requested Records page, showing the formal copy request under \"Not yet ready\" with its request date, and an empty \"Ready for download\" section."
+    }
+   ],
+   "notes": "If available, download the records immediately once generated and save them directly into the case file using proper naming conventions. Some MyChart systems generate records instantly, while others send a download notification by email within several hours or days. Always calendar follow-up if records are not immediately available."
+  },
+  {
+   "layout": "content",
+   "kicker": "Checking Status and Downloading",
+   "title": "Open the Menu",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Click the menu button at the upper right corner of the dashboard."
+    }
+   ],
+   "notes": "After submitting the request, records are typically processed within 2–3 days depending on the provider system. At the appropriate follow-up date, log back into the MyChart account to verify whether the records are available for download. From the dashboard, click the menu button located at the upper-right corner of the screen."
+  },
+  {
+   "layout": "content",
+   "kicker": "Checking Status and Downloading",
+   "title": "Choose Document Center",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Choose \"Document Center.\""
+    }
+   ],
+   "notes": "Then select \"Document Center.\""
+  },
+  {
+   "layout": "content",
+   "kicker": "Checking Status and Downloading",
+   "title": "Requested Records",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Click \"Requested Records.\""
+    }
+   ],
+   "notes": "Inside the Document Center, click \"Requested Records.\" Locate the generated records folder and download the complete file package."
+  },
+  {
+   "layout": "content",
+   "kicker": "Checking Status and Downloading",
+   "title": "Download the Folder",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Download the folder."
+    }
+   ],
+   "notes": "Always download the full folder rather than individual files whenever possible. Partial downloads can result in missing physician notes, imaging reports, encounter summaries, or billing records. After downloading, save the records into the case management system using the proper file naming convention and verify that the documents opened correctly."
+  },
+  {
+   "layout": "content",
+   "kicker": "Downloading Itemized Billing",
+   "title": "Billing Summary",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "From the dashboard, click the Billing Summary icon."
+    }
+   ],
+   "notes": "From the dashboard, click the Billing Summary icon."
+  },
+  {
+   "layout": "content",
+   "kicker": "Downloading Itemized Billing",
+   "title": "View Balance Details",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Choose the correct bill and click \"View Balance Details.\""
+    }
+   ],
+   "notes": "Select the correct account or bill, then click \"View Balance Details.\""
+  },
+  {
+   "layout": "content",
+   "kicker": "Downloading Itemized Billing",
+   "title": "Get New Itemized Bill",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Click the Documents tab and click \"Get New Itemized Bill.\""
+    }
+   ],
+   "notes": "Inside the billing account, click the \"Documents\" tab. Under the Itemized Bills section, select \"Get New Itemized Bill.\""
+  },
+  {
+   "layout": "content",
+   "kicker": "Downloading Itemized Billing",
+   "title": "Set Dates and Generate",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Put dates mm/dd/yyyy through mm/dd/yyyy and click Generate."
+    }
+   ],
+   "notes": "Enter the treatment date range using mm/dd/yyyy through mm/dd/yyyy, then click Generate. Always verify the selected date range carefully. Incorrect ranges can exclude emergency treatment, follow-up visits, injections, imaging, or therapy charges that materially affect damages calculations."
+  },
+  {
+   "layout": "content",
+   "kicker": "Downloading Itemized Billing",
+   "title": "View Itemized Bill (PDF)",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Click \"View Itemized Bill (PDF).\""
+    },
+    {
+     "type": "p",
+     "text": "Review and Print"
+    }
+   ],
+   "notes": "Once completed, select \"View Itemized Bill (PDF).\" Review the generated PDF for completeness, then save and print the document as required by office procedures. Confirm that the bill includes dates of service, CPT or procedure descriptions, provider charges, payments or adjustments when applicable, and total balances."
+  }
+ ]
+}

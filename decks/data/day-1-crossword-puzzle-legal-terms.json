@@ -1,0 +1,543 @@
+{
+ "title": "Day 1 Crossword Puzzle: Legal Terms",
+ "course": "Foundational",
+ "source": "canva:DAGwvrcHloQ",
+ "slides": [
+  {
+   "layout": "cover",
+   "kicker": "Cross Examination",
+   "title": "Day 1 Crossword Puzzle: Legal Terms",
+   "subtitle": "The Case of the Missing Words",
+   "blocks": [],
+   "notes": "Welcome to Cross Examination: The Case of the Missing Words. This is a crossword game to review the common legal terms you learned on Day 1. Each clue is a short conversation from a law office, and you fill in the missing term. Let's play."
+  },
+  {
+   "layout": "content",
+   "kicker": "Cross Examination",
+   "title": "Mechanics",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "01",
+       "text": "Each clue is a snippet of dialogue between an attorney, client, paralegal, or receptionist."
+      },
+      {
+       "title": "02",
+       "text": "The missing word or phrase is always a common legal term or process."
+      },
+      {
+       "title": "03",
+       "text": "Use the number of spaces provided and the Across/Down labels to guide you."
+      },
+      {
+       "title": "04",
+       "text": "You must figure out the correct legal term from the conversation."
+      }
+     ]
+    }
+   ],
+   "notes": "Here is how the game works. Each clue is a short piece of dialogue between an attorney, a client, a paralegal or a receptionist. The missing word or phrase is always a common legal term or process. Use the number of spaces and the Across or Down label to guide you, and figure out the term from the conversation."
+  },
+  {
+   "layout": "content",
+   "kicker": "Cross Examination",
+   "title": "The Puzzle",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The empty crossword grid with 15 numbered entries, Across and Down. Each entry is solved from one dialogue clue."
+    }
+   ],
+   "notes": "This is the empty puzzle. There are fifteen numbered entries, some across and some down. We will go through them one clue at a time. Count the boxes for each number before you answer, because the length is a strong hint."
+  },
+  {
+   "layout": "content",
+   "kicker": "Cross Examination",
+   "title": "Hint: 1 Down",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "Caller: \"Hello, I'm calling to ask about your legal services. Who usually handles these kinds of inquiries?\""
+    },
+    {
+     "type": "callout",
+     "text": "Staff: \"That's taken care of by our ___.\""
+    },
+    {
+     "type": "p",
+     "text": "1 Down · 9 letters"
+    }
+   ],
+   "notes": "Here is the hint for 1 Down. Read the conversation and think about which legal term fills the blank. Count the 9 boxes in the grid to check your answer before we reveal it."
+  },
+  {
+   "layout": "content",
+   "kicker": "Cross Examination",
+   "title": "Answer: 1 Down – RECEPTION",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "1 Down: RECEPTION"
+    }
+   ],
+   "notes": "The answer to 1 Down is Reception. Reception is the first point of contact for callers and walk-ins, and it handles general inquiries about the firm's services."
+  },
+  {
+   "layout": "content",
+   "kicker": "Cross Examination",
+   "title": "Hint: 2 Across",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "Client: \"I know I got hurt last year, but how long do I have before I can't file anymore?\""
+    },
+    {
+     "type": "callout",
+     "text": "Paralegal: \"That deadline is called the ___.\""
+    },
+    {
+     "type": "p",
+     "text": "2 Across · 20 letters"
+    }
+   ],
+   "notes": "Here is the hint for 2 Across. Read the conversation and think about which legal term fills the blank. Count the 20 boxes in the grid to check your answer before we reveal it."
+  },
+  {
+   "layout": "content",
+   "kicker": "Cross Examination",
+   "title": "Answer: 2 Across – STATUTE OF LIMITATIONS",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "2 Across: STATUTE OF LIMITATIONS"
+    }
+   ],
+   "notes": "The answer to 2 Across is Statute of Limitations. The statute of limitations is the legal deadline for filing a claim. Once it passes, the client can no longer file, which is why it is tracked from day one."
+  },
+  {
+   "layout": "content",
+   "kicker": "Cross Examination",
+   "title": "Hint: 3 Down",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "Doctor's Office: \"We can't release your records without written permission.\""
+    },
+    {
+     "type": "callout",
+     "text": "Law Firm: \"No problem, we'll send over a ___ form.\""
+    },
+    {
+     "type": "p",
+     "text": "3 Down · 5 letters"
+    }
+   ],
+   "notes": "Here is the hint for 3 Down. Read the conversation and think about which legal term fills the blank. Count the 5 boxes in the grid to check your answer before we reveal it."
+  },
+  {
+   "layout": "content",
+   "kicker": "Cross Examination",
+   "title": "Answer: 3 Down – HIPAA",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "3 Down: HIPAA"
+    }
+   ],
+   "notes": "The answer to 3 Down is HIPAA. A HIPAA authorization is the signed permission a provider needs before it can release a client's medical records to the firm."
+  },
+  {
+   "layout": "content",
+   "kicker": "Cross Examination",
+   "title": "Hint: 4 Across",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "Attorney: \"Before we can open the case in court, we need to file the initial paperwork.\""
+    },
+    {
+     "type": "callout",
+     "text": "Assistant: \"You mean the ___?\""
+    },
+    {
+     "type": "p",
+     "text": "4 Across · 9 letters"
+    }
+   ],
+   "notes": "Here is the hint for 4 Across. Read the conversation and think about which legal term fills the blank. Count the 9 boxes in the grid to check your answer before we reveal it."
+  },
+  {
+   "layout": "content",
+   "kicker": "Cross Examination",
+   "title": "Answer: 4 Across – COMPLAINT",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "4 Across: COMPLAINT"
+    }
+   ],
+   "notes": "The answer to 4 Across is Complaint. The complaint is the initial filing that opens a lawsuit in court and sets out the client's claims."
+  },
+  {
+   "layout": "content",
+   "kicker": "Cross Examination",
+   "title": "Hint: 5 Across",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "Receptionist: \"When a new client comes in, what's the very first step we always do?\""
+    },
+    {
+     "type": "callout",
+     "text": "Attorney: \"The ___ process.\""
+    },
+    {
+     "type": "p",
+     "text": "5 Across · 6 letters"
+    }
+   ],
+   "notes": "Here is the hint for 5 Across. Read the conversation and think about which legal term fills the blank. Count the 6 boxes in the grid to check your answer before we reveal it."
+  },
+  {
+   "layout": "content",
+   "kicker": "Cross Examination",
+   "title": "Answer: 5 Across – INTAKE",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "5 Across: INTAKE"
+    }
+   ],
+   "notes": "The answer to 5 Across is Intake. Intake is the first step with every new client: gathering their information and the facts of the case so the firm can evaluate it."
+  },
+  {
+   "layout": "content",
+   "kicker": "Cross Examination",
+   "title": "Hint: 6 Down",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "Client: \"Do we have to go all the way to trial?\""
+    },
+    {
+     "type": "callout",
+     "text": "Attorney: \"Not if we reach a ___.\""
+    },
+    {
+     "type": "p",
+     "text": "6 Down · 10 letters"
+    }
+   ],
+   "notes": "Here is the hint for 6 Down. Read the conversation and think about which legal term fills the blank. Count the 10 boxes in the grid to check your answer before we reveal it."
+  },
+  {
+   "layout": "content",
+   "kicker": "Cross Examination",
+   "title": "Answer: 6 Down – SETTLEMENT",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "6 Down: SETTLEMENT"
+    }
+   ],
+   "notes": "The answer to 6 Down is Settlement. A settlement is an agreement that resolves the case without going to trial."
+  },
+  {
+   "layout": "content",
+   "kicker": "Cross Examination",
+   "title": "Hint: 7 Down",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "Insurance Adjuster: \"Please send us proof of the treatment and billing.\""
+    },
+    {
+     "type": "callout",
+     "text": "Paralegal: \"I'll forward the ___ right away.\""
+    },
+    {
+     "type": "p",
+     "text": "7 Down · 12 letters"
+    }
+   ],
+   "notes": "Here is the hint for 7 Down. Read the conversation and think about which legal term fills the blank. Count the 12 boxes in the grid to check your answer before we reveal it."
+  },
+  {
+   "layout": "content",
+   "kicker": "Cross Examination",
+   "title": "Answer: 7 Down – MEDICAL BILLS",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "7 Down: MEDICAL BILLS"
+    }
+   ],
+   "notes": "The answer to 7 Down is Medical Bills. Medical bills show what the client's treatment cost, and the adjuster needs them to evaluate the claim."
+  },
+  {
+   "layout": "content",
+   "kicker": "Cross Examination",
+   "title": "Hint: 8 Down",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "Attorney: \"We'll need all your doctor's notes, imaging, and charts.\""
+    },
+    {
+     "type": "callout",
+     "text": "Client: \"So, like my ___?\""
+    },
+    {
+     "type": "p",
+     "text": "8 Down · 14 letters"
+    }
+   ],
+   "notes": "Here is the hint for 8 Down. Read the conversation and think about which legal term fills the blank. Count the 14 boxes in the grid to check your answer before we reveal it."
+  },
+  {
+   "layout": "content",
+   "kicker": "Cross Examination",
+   "title": "Answer: 8 Down – MEDICAL RECORDS",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "8 Down: MEDICAL RECORDS"
+    }
+   ],
+   "notes": "The answer to 8 Down is Medical Records. Medical records are the doctor's notes, imaging and charts that document the client's injuries and treatment."
+  },
+  {
+   "layout": "content",
+   "kicker": "Cross Examination",
+   "title": "Hint: 9 Down",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "Attorney: \"We're talking to the hospital about lowering what you owe.\""
+    },
+    {
+     "type": "callout",
+     "text": "Client: \"Oh, that's the ___ negotiations?\""
+    },
+    {
+     "type": "p",
+     "text": "9 Down · 4 letters"
+    }
+   ],
+   "notes": "Here is the hint for 9 Down. Read the conversation and think about which legal term fills the blank. Count the 4 boxes in the grid to check your answer before we reveal it."
+  },
+  {
+   "layout": "content",
+   "kicker": "Cross Examination",
+   "title": "Answer: 9 Down – LIEN",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "9 Down: LIEN"
+    }
+   ],
+   "notes": "The answer to 9 Down is Lien. A lien is a claim on part of the settlement by someone who paid for or provided the client's care, such as a hospital. Lien negotiations aim to lower what the client owes."
+  },
+  {
+   "layout": "content",
+   "kicker": "Cross Examination",
+   "title": "Hint: 10 Across",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "Client: \"Do I need to sign anything to officially hire you as my lawyer?\""
+    },
+    {
+     "type": "callout",
+     "text": "Attorney: \"Yes, it's called a ___ agreement.\""
+    },
+    {
+     "type": "p",
+     "text": "10 Across · 8 letters"
+    }
+   ],
+   "notes": "Here is the hint for 10 Across. Read the conversation and think about which legal term fills the blank. Count the 8 boxes in the grid to check your answer before we reveal it."
+  },
+  {
+   "layout": "content",
+   "kicker": "Cross Examination",
+   "title": "Answer: 10 Across – RETAINER",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "10 Across: RETAINER"
+    }
+   ],
+   "notes": "The answer to 10 Across is Retainer. The retainer agreement is the contract the client signs to officially hire the firm."
+  },
+  {
+   "layout": "content",
+   "kicker": "Cross Examination",
+   "title": "Hint: 11 Down",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "Paralegal: \"I'll add the deadline, hearing, and mediation date to our system.\""
+    },
+    {
+     "type": "callout",
+     "text": "Attorney: \"Good, make sure the ___ is up to date.\""
+    },
+    {
+     "type": "p",
+     "text": "11 Down · 11 letters"
+    }
+   ],
+   "notes": "Here is the hint for 11 Down. Read the conversation and think about which legal term fills the blank. Count the 11 boxes in the grid to check your answer before we reveal it."
+  },
+  {
+   "layout": "content",
+   "kicker": "Cross Examination",
+   "title": "Answer: 11 Down – CALENDARING",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "11 Down: CALENDARING"
+    }
+   ],
+   "notes": "The answer to 11 Down is Calendaring. Calendaring means entering every deadline, hearing and mediation date into the firm's system so nothing is missed."
+  },
+  {
+   "layout": "content",
+   "kicker": "Cross Examination",
+   "title": "Hint: 12 Across",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "Attorney: \"I just got off the phone with the person at the insurance company who decides on settlement offers.\""
+    },
+    {
+     "type": "callout",
+     "text": "Paralegal: \"Oh, the ___ adjuster?\""
+    },
+    {
+     "type": "p",
+     "text": "12 Across · 6 letters"
+    }
+   ],
+   "notes": "Here is the hint for 12 Across. Read the conversation and think about which legal term fills the blank. Count the 6 boxes in the grid to check your answer before we reveal it."
+  },
+  {
+   "layout": "content",
+   "kicker": "Cross Examination",
+   "title": "Answer: 12 Across – CLAIMS",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "12 Across: CLAIMS"
+    }
+   ],
+   "notes": "The answer to 12 Across is Claims. The claims adjuster is the person at the insurance company who evaluates the claim and decides on settlement offers."
+  },
+  {
+   "layout": "content",
+   "kicker": "Cross Examination",
+   "title": "Hint: 13 Down",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "Attorney: \"I'll be in court all day. Who's handling discovery prep?\""
+    },
+    {
+     "type": "callout",
+     "text": "Office Manager: \"Our ___ is working on it.\""
+    },
+    {
+     "type": "p",
+     "text": "13 Down · 9 letters"
+    }
+   ],
+   "notes": "Here is the hint for 13 Down. Read the conversation and think about which legal term fills the blank. Count the 9 boxes in the grid to check your answer before we reveal it."
+  },
+  {
+   "layout": "content",
+   "kicker": "Cross Examination",
+   "title": "Answer: 13 Down – PARALEGAL",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "13 Down: PARALEGAL"
+    }
+   ],
+   "notes": "The answer to 13 Down is Paralegal. A paralegal supports the attorney with substantive work such as discovery preparation."
+  },
+  {
+   "layout": "content",
+   "kicker": "Cross Examination",
+   "title": "Hint: 14 Across",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "Attorney: \"We'll need a doctor to testify about your injuries at trial.\""
+    },
+    {
+     "type": "callout",
+     "text": "Client: \"So, you're bringing in an ___?\""
+    },
+    {
+     "type": "p",
+     "text": "14 Across · 13 letters"
+    }
+   ],
+   "notes": "Here is the hint for 14 Across. Read the conversation and think about which legal term fills the blank. Count the 13 boxes in the grid to check your answer before we reveal it."
+  },
+  {
+   "layout": "content",
+   "kicker": "Cross Examination",
+   "title": "Answer: 14 Across – EXPERT WITNESS",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "14 Across: EXPERT WITNESS"
+    }
+   ],
+   "notes": "The answer to 14 Across is Expert Witness. An expert witness, such as a doctor, testifies at trial about specialized matters like the client's injuries."
+  },
+  {
+   "layout": "content",
+   "kicker": "Cross Examination",
+   "title": "Hint: 15 Across",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "Client: \"How do I know the insurance will actually cover my damages?\""
+    },
+    {
+     "type": "callout",
+     "text": "Attorney: \"Because they issued a ___.\""
+    },
+    {
+     "type": "p",
+     "text": "15 Across · 6 letters"
+    }
+   ],
+   "notes": "Here is the hint for 15 Across. Read the conversation and think about which legal term fills the blank. Count the 6 boxes in the grid to check your answer before we reveal it."
+  },
+  {
+   "layout": "content",
+   "kicker": "Cross Examination",
+   "title": "Answer: 15 Across – POLICY",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "15 Across: POLICY"
+    }
+   ],
+   "notes": "The answer to 15 Across is Policy. An insurance policy is the contract the insurer issued, and it sets out what the insurance will cover."
+  },
+  {
+   "layout": "section",
+   "kicker": "Cross Examination",
+   "title": "I hope you had fun!",
+   "blocks": [],
+   "notes": "That completes the puzzle. You have now reviewed fifteen common legal terms, from reception and intake all the way to settlement and policy. Go back over any term you missed, because you will hear all of them in your daily work."
+  }
+ ]
+}

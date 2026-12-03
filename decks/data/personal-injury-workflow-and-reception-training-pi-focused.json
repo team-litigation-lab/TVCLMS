@@ -1,0 +1,348 @@
+{
+ "title": "Personal Injury Workflow and Reception Training (PI Focused)",
+ "course": "Foundational",
+ "source": "canva:DAG1WCZvEa8",
+ "slides": [
+  {
+   "layout": "cover",
+   "kicker": "Personal Injury Workflow & Reception",
+   "title": "Zip It or Risk It:",
+   "subtitle": "When Saying Too Much Hurts the Case",
+   "notes": "This activity is about knowing what not to say on the phone. In personal injury work, a single careless comment to the wrong caller can hurt a client's case. We'll work through realistic call scenarios and practice protecting confidential information while staying professional.",
+   "blocks": []
+  },
+  {
+   "layout": "content",
+   "kicker": "Zip It or Risk It",
+   "title": "Instructions",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "1. You will be given a set of phone call scenarios.",
+      "2. Each participant will write down: ❌ What information should not be shared; ✅ Why it should be kept private; ☎️ A professional way to respond to the caller.",
+      "3. The participants will share their responses."
+     ]
+    }
+   ],
+   "notes": "Here's how the activity works. For each phone call scenario, write down what information should not be shared, why it must stay private, and a professional way to respond. Afterwards, we'll share and discuss our answers as a group."
+  },
+  {
+   "layout": "content",
+   "kicker": "Zip It or Risk It",
+   "title": "Scenario 1",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Caller: “Hi, this is Mark from Premier Auto Insurance. I’m following up on your client, Jason Cruz. Can you confirm if he’s being treated for back injuries and whether he’s hired your firm?”"
+    }
+   ],
+   "notes": "Our first caller is an insurance representative asking about a client's injuries and whether he has hired the firm. Take a moment to write down what you should not share, why, and how you would respond."
+  },
+  {
+   "layout": "content",
+   "kicker": "Zip It or Risk It",
+   "title": "Scenario 1: Key Answers",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "❌ What Not to Share"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Any discussion of treatment or medical records: never disclose where a client is receiving treatment, the type of injuries sustained, or updates about their recovery. These are considered privileged and confidential communications between the client and the attorney."
+     ]
+    },
+    {
+     "type": "h",
+     "text": "✅ Why It Should Be Kept Private"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Protects client confidentiality: revealing case or medical information to outside parties, especially insurance adjusters or opposing counsel, could violate attorney–client privilege and harm the client’s interests.",
+      "Prevents giving insurers leverage: insurers may use even small details—such as the nature of an injury or timing of treatment—to minimize settlement value or dispute liability.",
+      "Ensures communication goes through proper channels: only the handling attorney or authorized staff should discuss case specifics with external parties to maintain consistency, professionalism, and legal protection for the client and firm."
+     ]
+    },
+    {
+     "type": "h",
+     "text": "☎️ Professional Response"
+    },
+    {
+     "type": "callout",
+     "text": "“Hi Mark, I appreciate your call. I’m not authorized to release any information about our clients or their treatment. However, I can take your contact number and have the handling attorney return your call at the earliest convenience.”"
+    }
+   ],
+   "notes": "Treatment and medical details are confidential, and insurers can use even small details to reduce a settlement or dispute liability. Only the handling attorney should discuss case specifics. The professional response is polite, declines to share, and offers to have the attorney call back."
+  },
+  {
+   "layout": "content",
+   "kicker": "Zip It or Risk It",
+   "title": "Scenario 2",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Caller: “Good afternoon, this is Carla from FreshMart. I just wanted to ask—has Ms. Perez decided to file a lawsuit? We’re trying to close our incident report.”"
+    }
+   ],
+   "notes": "Next, a store representative wants to know whether the client plans to file a lawsuit. Think about why this seemingly simple question is sensitive, then write your response."
+  },
+  {
+   "layout": "content",
+   "kicker": "Zip It or Risk It",
+   "title": "Scenario 2: Key Answers",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "❌ What Not to Share"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Whether the client plans to sue: do not confirm or deny any potential legal action. Discussing intentions to file a lawsuit could reveal the firm’s strategy or prematurely escalate the situation."
+     ]
+    },
+    {
+     "type": "h",
+     "text": "✅ Why It Should Be Kept Private"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Statements could affect liability or negotiations: even casual comments can be used against the client later. Information shared with a store manager, adjuster, or other involved party may influence how liability or damages are argued.",
+      "The manager is an adverse party: store managers, employers, or property owners are often part of the opposing side in a personal injury matter. They are not entitled to privileged or strategic legal information and must be referred to the handling attorney."
+     ]
+    },
+    {
+     "type": "h",
+     "text": "☎️ Professional Response"
+    },
+    {
+     "type": "callout",
+     "text": "“Hi Carla, I understand your concern, but I’m not able to discuss any details about Ms. Perez’s case. I’ll note your call so the attorney can contact you directly if needed.”"
+    },
+    {
+     "type": "p",
+     "text": "Optional professional follow-up if the caller insists: “I completely understand you’d like an update, but due to confidentiality rules, I can’t provide any case information. I’ll make sure your message is relayed to the appropriate attorney.”"
+    }
+   ],
+   "notes": "Never confirm or deny potential legal action, because it can reveal strategy. Remember that the store is often the opposing side, so they are not entitled to strategic information. Note the call and refer it to the attorney, and stay polite if the caller insists."
+  },
+  {
+   "layout": "content",
+   "kicker": "Zip It or Risk It",
+   "title": "Scenario 3",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Caller: “Hi, this is Andrea from Channel 7 News. We’re running a story on the downtown pedestrian accident involving your client. Can you confirm their name and give a short statement?”"
+    }
+   ],
+   "notes": "This time the caller is a reporter asking for a client's name and a statement. Write down what you would withhold and how you would handle a media inquiry professionally."
+  },
+  {
+   "layout": "content",
+   "kicker": "Zip It or Risk It",
+   "title": "Scenario 3: Key Answers",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "❌ What Not to Share"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Client’s name, medical condition, or case status: never confirm the identity of a client, their injuries, or the current stage of their case. Even acknowledging representation or treatment can breach confidentiality or violate privacy regulations.",
+      "Any public statements about the case: do not comment, speculate, or provide updates to reporters, journalists, or social media inquirers. Public remarks can easily be misinterpreted or quoted out of context."
+     ]
+    },
+    {
+     "type": "h",
+     "text": "✅ Why It Should Be Kept Private"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Protects the client’s privacy and case integrity: maintaining strict confidentiality ensures the client’s information remains secure and that the case is not compromised by external influences or misreporting.",
+      "Media statements could impact future settlement or trial: public comments can shape perceptions of liability or damages and may later be used as evidence. Only authorized attorneys should release any statement to ensure consistency and accuracy."
+     ]
+    },
+    {
+     "type": "h",
+     "text": "☎️ Professional Response"
+    },
+    {
+     "type": "callout",
+     "text": "“Hi Andrea, I’m sorry, but we can’t provide any information or statements about our clients. For any media inquiries, please email our managing attorney, and they’ll respond if appropriate.”"
+    },
+    {
+     "type": "p",
+     "text": "Optional professional follow-up if the caller insists: “I understand your interest, but all media communications must go through our managing attorney to ensure accurate and authorized information is released.”"
+    }
+   ],
+   "notes": "With media, we never confirm a client's identity, injuries or case status, and we never give statements. Public remarks can be quoted out of context and even used as evidence. All media inquiries go to the managing attorney."
+  },
+  {
+   "layout": "content",
+   "kicker": "Zip It or Risk It",
+   "title": "Scenario 4",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Caller: “Hi, this is Grace, I live next door to your client, Mrs. Lopez. I just wanted to check how her dog bite case is going—I’m curious since it happened in our subdivision.”"
+    }
+   ],
+   "notes": "Here a neighbor is curious about a client's case. Even friendly callers can be a confidentiality risk, so consider what you would say."
+  },
+  {
+   "layout": "content",
+   "kicker": "Zip It or Risk It",
+   "title": "Scenario 4: Key Answers",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "❌ What Not to Share"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Any confirmation or discussion of the client’s case: do not acknowledge whether the person is a client or if any case exists. Confirming representation, even casually, constitutes a breach of confidentiality.",
+      "Personal details or status updates: avoid mentioning any identifying information such as the client’s location, medical condition, or case progress. These details are strictly protected and may not be shared with third parties, even relatives or friends."
+     ]
+    },
+    {
+     "type": "h",
+     "text": "✅ Why It Should Be Kept Private"
+    },
+    {
+     "type": "list",
+     "items": [
+      "The caller’s identity and relationship to the client can’t be verified: without confirmed authorization, there’s no way to ensure the caller is truly connected to the client. Sharing details risks exposing sensitive legal and personal information.",
+      "Revealing information breaches confidentiality: attorney–client confidentiality extends to all firm staff. Disclosing information without consent can harm the client’s trust, compromise the case, and violate professional standards."
+     ]
+    },
+    {
+     "type": "h",
+     "text": "☎️ Professional Response"
+    },
+    {
+     "type": "callout",
+     "text": "“I completely understand your concern, but for confidentiality reasons, we can only speak directly with our client. Please have Mrs. Lopez reach out to us when she’s available.”"
+    }
+   ],
+   "notes": "Do not even confirm that the person is a client. We can't verify who the caller is, and confidentiality applies to all staff, not just attorneys. Kindly explain that we can only speak with the client directly."
+  },
+  {
+   "layout": "content",
+   "kicker": "Zip It or Risk It",
+   "title": "Scenario 5",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Caller: “This is Daniel from GlobalTech HR. We’d like to know if your client, Mr. Mendoza, is still receiving treatment and if he plans to return to work soon.”"
+    }
+   ],
+   "notes": "Now an employer's HR department is asking about treatment and return-to-work plans. Write down what must stay private and how you would respond."
+  },
+  {
+   "layout": "content",
+   "kicker": "Zip It or Risk It",
+   "title": "Scenario 5: Key Answers",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "❌ What Not to Share"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Any medical updates, treatment details, or return-to-work plans: never disclose a client’s medical condition, treatment schedule, or expected recovery timeline. These are considered private health details and fall under both medical and legal confidentiality."
+     ]
+    },
+    {
+     "type": "h",
+     "text": "✅ Why It Should Be Kept Private"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Protected by medical and legal confidentiality: information about a client’s health and legal matters is strictly confidential under privacy laws and attorney–client privilege. Sharing such details without consent could expose the firm to ethical or legal consequences.",
+      "Could influence employment decisions or claim negotiations: employers, adjusters, or HR representatives may use disclosed details to limit benefits, challenge time off, or reduce potential settlements. Keeping information private ensures fairness and protects the client’s legal position."
+     ]
+    },
+    {
+     "type": "h",
+     "text": "☎️ Professional Response"
+    },
+    {
+     "type": "callout",
+     "text": "“Hi Daniel, I’m unable to release any details about Mr. Mendoza’s treatment or case. I’ll let the attorney know about your call, and they can reach out if needed.”"
+    }
+   ],
+   "notes": "Health details are protected by both medical and legal confidentiality. Employers or HR could use such details to limit benefits or reduce a settlement. Decline politely and pass the call on to the attorney."
+  },
+  {
+   "layout": "content",
+   "kicker": "Zip It or Risk It",
+   "title": "Scenario 6",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Caller: “Hi, this is Attorney Flores from Rivera & Associates. We just want to confirm if your firm is representing Maria Santos in her medical malpractice claim against St. Luke’s Hospital.”"
+    }
+   ],
+   "notes": "Our last caller is another attorney asking us to confirm representation. Consider whether that changes anything, and write your response."
+  },
+  {
+   "layout": "content",
+   "kicker": "Zip It or Risk It",
+   "title": "Scenario 6: Key Answers",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "❌ What Not to Share"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Confirmation of client representation: never confirm or deny whether an individual is represented by the firm. Even a simple acknowledgment could violate confidentiality and create potential conflicts of interest.",
+      "Any facts or status about the alleged malpractice: do not discuss or imply any details about the alleged malpractice, ongoing investigation, or the firm’s involvement. These matters are legally sensitive and must only be handled by the assigned attorney."
+     ]
+    },
+    {
+     "type": "h",
+     "text": "✅ Why It Should Be Kept Private"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Representation is confidential unless the client authorizes disclosure: the existence of an attorney–client relationship is privileged. Revealing it without the client’s consent breaches confidentiality and could expose the firm to ethical violations.",
+      "Avoids conflicts and maintains professional ethics: in malpractice-related inquiries, opposing counsel or other professionals may seek confirmation for strategic reasons. Keeping all information private protects the client, the firm, and the integrity of the legal process."
+     ]
+    },
+    {
+     "type": "h",
+     "text": "☎️ Professional Response"
+    },
+    {
+     "type": "callout",
+     "text": "“Hello, I’m not able to confirm or deny representation of any individual. You may send a written inquiry to our office, and the managing attorney will review it.”"
+    },
+    {
+     "type": "p",
+     "text": "Optional professional follow-up if the caller insists: “I understand your request, but I’m not authorized to release any information. Please direct all inquiries in writing so they can be properly reviewed.”"
+    }
+   ],
+   "notes": "Even when the caller is an attorney, we never confirm or deny representation without the client's authorization. Opposing counsel may be asking for strategic reasons. Ask them to send a written inquiry for the managing attorney to review."
+  },
+  {
+   "layout": "section",
+   "kicker": "Personal Injury Workflow & Reception",
+   "title": "Thank You",
+   "notes": "Thank you for participating. Remember: when in doubt, don't share. Take a message and refer the caller to the handling attorney.",
+   "blocks": []
+  }
+ ]
+}

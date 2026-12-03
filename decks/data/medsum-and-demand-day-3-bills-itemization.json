@@ -1,0 +1,930 @@
+{
+ "title": "Day 3: Bills Itemization",
+ "course": "Medsum and Demand",
+ "source": "canva:DAG49iALOAk",
+ "slides": [
+  {
+   "layout": "cover",
+   "kicker": "Medsum and Demand · Day 3",
+   "title": "Bills Itemization",
+   "subtitle": "Day 3",
+   "blocks": [],
+   "notes": "Today, we're talking about itemizing medical bills, a crucial step in putting together clear medical summaries and building a solid settlement demand.\n\nMedical bills do a lot more than just list what a client owes. They tell the story of their treatment, detailing every procedure, date of service, and cost. When we take the time to itemize these bills properly, we make sure every single charge is accounted for, cross-checked against the medical records, and clearly tied to the client's case.\n\nIn practice, this means going through each bill line by line to pull out the essentials: procedure codes, dates, provider names, and individual charges. We're taking raw, messy billing data and turning it into an easy-to-read, airtight record of all medical costs.\n\nGetting this right builds trust in our demand package. It keeps legitimate expenses from slipping through the cracks and ensures our final settlement request is fully backed by solid evidence. Simply put, careful billing analysis is key to presenting a complete, trustworthy, and persuasive picture of your client's total damages."
+  },
+  {
+   "layout": "content",
+   "kicker": "Bills Itemization",
+   "title": "Objectives",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Review medical bills and related expenses thoroughly.",
+      "Organize billing data accurately.",
+      "Summarize bills in a structured format to support a demand letter.",
+      "Identify and correct common billing errors to ensure the demand reflects true damages."
+     ]
+    }
+   ],
+   "notes": "Here are our training objectives.\n\nReview medical bills and related expenses thoroughly.\nOrganize billing data accurately.\nSummarize bills in a structured format to support a demand letter.\nIdentify and correct common billing errors to ensure the demand reflects true damages."
+  },
+  {
+   "layout": "content",
+   "kicker": "Medical Bills",
+   "title": "Medical Bills",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Medical bills are detailed invoices from healthcare providers showing the costs of treatment, procedures, medications, and services related to a client's injuries."
+    },
+    {
+     "type": "p",
+     "text": "In the context of Medical Summary and Demand, these bills serve to:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Document actual expenses",
+      "Support claims for damages",
+      "Verify medical treatment"
+     ]
+    }
+   ],
+   "notes": "Medical bills are so much more than just paperwork. They are direct proof of what an injury actually cost your client. When we review and organize them carefully, we make sure every single expense is accounted for, protecting the case from being undervalued during negotiations.\n\nThese records serve three critical functions in a personal injury claim:\n\nDocument Actual Expenses\nThey give us an exact breakdown of all financial costs, ensuring no legitimate medical expense gets left off the table.\n\nSupport Claims for Damages\nMedical bills create the financial foundation of our settlement demand. They clearly show the real-world monetary impact of the injury, giving us a stronger position when asking for full compensation.\n\nVerify Medical Treatment\nThey verify the exact type, frequency, and timeline of the treatment received. This creates an airtight history of care that builds trust and shuts down common defense arguments about unnecessary treatment or gaps in care.\n\nBy turning messy, raw bills into organized evidence, we build a clear and dependable financial picture. This backs up the demand letter, supports a higher case value, and gives us real leverage at the negotiating table."
+  },
+  {
+   "layout": "content",
+   "kicker": "Medical Bills",
+   "title": "How Medical Bills Integrate with a Medical Summary",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "A medical summary condenses a client's medical history and treatment into a clear, chronological narrative. Medical bills contribute by:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Providing dates and providers",
+      "Identifying treatment types",
+      "Quantifying costs",
+      "Highlighting ongoing treatment"
+     ]
+    }
+   ],
+   "notes": "Once we have the proof in hand, the next step is connecting the financial costs to the client's medical story so everything matches up seamlessly.\n\nWeaving medical bills directly into the medical summary ensures there are no missing pieces in the narrative. Bills give us solid, concrete proof points that anchor the treatment timeline and ensure our summary accurately tells the true story of the client's care.\n\nMedical bills contribute to the Medsum in four key ways:\n\n1. Providing Dates and Providers\nBills confirm exactly when treatment happened and who provided the care, giving us a clear, verified timeline we can trust.\n\n2. Identifying Treatment Types\nEvery line item shows the specific care received, like scans, therapy, or procedures, making sure our summary captures the full scope of treatment.\n\n3. Quantifying Costs\nBilling details give us the exact dollar figures we need to calculate and show the true financial impact of the injury.\n\n4. Highlighting Ongoing Treatment\nLooking at billing patterns helps us spot continuing or upcoming care needs, which makes it easier to estimate long-term treatment costs.\n\nBy matching billing records with the medical notes, the summary becomes a clear, reliable snapshot of both the care received and the money spent."
+  },
+  {
+   "layout": "content",
+   "kicker": "Medical Bills",
+   "title": "How Medical Bills Support a Demand Letter",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The demand letter is the document sent to an insurance company or opposing party requesting compensation. Medical bills are critical because they:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Establish economic damages",
+      "Add credibility",
+      "Demonstrate ongoing or future costs"
+     ]
+    }
+   ],
+   "notes": "Once all the medical information is brought together into the summary, we need to bring it into the demand letter so it clearly shows the full financial impact on your client.\n\nThe demand letter is our main tool for laying out the actual financial losses. To make it work, every expense needs to be clear and fully backed up. Instead of just asking for money, the letter lays out an exact, well-documented calculation of real costs based on the medical bills, setting a solid baseline for what the case is worth.\n\nMedical bills support the demand letter in three key ways:\n\n1. Establish Economic Damages\nEvery bill serves as direct proof of real money spent on medical care, forming the core foundation of our financial claim.\n\n2. Add Credibility\nOrganizing medical costs clearly, often using a clean table, makes every charge easy for an adjuster to verify, making the whole claim far more trustworthy.\n\n3. Demonstrate Ongoing or Future Costs\nPatterns in the bills show whether treatment is still happening, making it much easier to project future medical costs so the demand covers upcoming expenses, too.\n\nBy weaving organized billing data right into the demand package, the letter turns into a clear, evidence-backed presentation of losses."
+  },
+  {
+   "layout": "section",
+   "kicker": "Medsum and Demand",
+   "title": "Why Medical Bills Matter in Legal Casework?",
+   "blocks": [],
+   "notes": "Why do medical bills matter in legal casework? Over the next slides we look at the two main reasons: they establish economic damages, and they validate the injury."
+  },
+  {
+   "layout": "content",
+   "kicker": "Why Medical Bills Matter",
+   "title": "A. Establish Economic Damages",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Medical bills provide a clear and measurable record of the costs the client had to pay, or became legally responsible for, because of the injury. These financial losses typically include:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Emergency Room treatment",
+      "Diagnostic tests",
+      "Physical therapy or rehabilitation",
+      "Prescription medications",
+      "Specialist consultations"
+     ]
+    }
+   ],
+   "notes": "With the demand structure in place, the next step is to populate it with key medical expense categories that carry significant evidentiary weight and are closely reviewed during evaluation.\n\nMedical costs are not treated as generic expenses. They are categorized components of economic damages that collectively establish the full financial impact of the injury. Proper classification ensures that no recoverable cost is overlooked and that the demand reflects a complete and defensible valuation.\n\nThe primary medical expense categories include:\n\n1. Emergency Room Treatment\nThis establishes the initial severity of the injury and serves as the foundation for acute medical liability and early treatment intervention.\n\n2. Diagnostic Tests\nImaging and testing such as MRIs, CT scans, X-rays, and lab work provide objective medical evidence that supports diagnosis and helps confirm injury causation and extent.\n\n3. Physical Therapy and Rehabilitation\nThese costs demonstrate ongoing functional limitations and recovery needs, reflecting the long-term impact of the injury.\n\n4. Prescription Medications\nMedications prescribed for pain management, inflammation, or recovery further document the medical necessity and continuity of care.\n\n5. Specialist Consultations\nVisits with orthopedists, neurologists, and other specialists establish the multidisciplinary nature of treatment and reinforce the seriousness of the condition.\n\nBy accurately identifying and organizing these categories, medical billing data is transformed into a complete, verifiable ledger of economic damages."
+  },
+  {
+   "layout": "content",
+   "kicker": "Why Medical Bills Matter",
+   "title": "B. Validate the Injury",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Medical bills help confirm that the client's injury is real, documented, and directly related to the incident. Each bill shows that the client received treatment that is consistent with the type of injury being claimed, which strengthens the legal argument."
+    },
+    {
+     "type": "callout",
+     "text": "Injury → Treatment → Expense"
+    },
+    {
+     "type": "p",
+     "text": "This means:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "The injury occurred because of the incident.",
+      "The client sought appropriate medical treatment for that injury.",
+      "As a result, measurable expenses were incurred."
+     ]
+    }
+   ],
+   "notes": "Beyond just listing costs, medical bills act like forensic proof that shows why the treatment was necessary and how the injury happened in the first place.\n\nMedical bills are essential in proving causation, the direct link connecting the accident, the client's injuries, the care they received, and the resulting bills. Showing this clear sequence proves that the injury was directly caused by the incident, and that every bit of medical care given was appropriate and necessary.\n\nThis causation chain is established by showing: Injury → Treatment → Expense.\n\nMedical bills support this by demonstrating that the client sought treatment consistent with the reported injury, the treatment received aligns with the nature and severity of the harm claimed, and the resulting costs are directly tied to that medical care.\n\nBy mapping out this step-by-step connection, billing records turn basic complaints into clear, verifiable proof of real harm and care. This builds credibility for the claim, backs up the total damages requested, and helps push back against defense claims about pre-existing conditions or unrelated health issues."
+  },
+  {
+   "layout": "content",
+   "kicker": "Why Medical Bills Matter",
+   "title": "C. Support General Damages",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Pain and Suffering",
+       "text": "The bills reflect the severity and duration of the injury, showing how much discomfort the client endured."
+      },
+      {
+       "title": "Loss of Enjoyment of Life",
+       "text": "Ongoing or extensive treatment can demonstrate how the injury limited daily activities and quality of life."
+      },
+      {
+       "title": "Emotional Distress",
+       "text": "Repeated medical visits, therapy, or hospitalization may indicate psychological or emotional impact."
+      },
+      {
+       "title": "Duties Under Duress",
+       "text": "Client's altered personal or professional duties can be inferred from treatment records and care frequency."
+      }
+     ]
+    }
+   ],
+   "notes": "With the financial ledger established as the evidentiary foundation, we can use the same medical data to support the valuation of non-economic damages and fully reflect the scope of the client's losses.\n\nMedical bills do more than document financial expenses. They also help substantiate general damages, including pain and suffering, emotional distress, and loss of enjoyment of life. While these damages are not strictly numerical, they are supported by the objective record of treatment intensity, frequency, and duration.\n\nPain and Suffering: the extent and duration of treatment, including repeated visits and ongoing care, reflect the severity of the client's physical discomfort.\n\nLoss of Enjoyment of Life: continuous or prolonged medical care can demonstrate limitations on daily activities and overall quality of life.\n\nEmotional Distress: frequent treatment, therapy, or specialist care may support the existence of psychological or emotional impacts associated with the injury.\n\nDuties Under Duress: treatment timelines and care intensity can illustrate how the injury affected the client's ability to manage personal or professional responsibilities.\n\nBy using the frequency and nature of medical treatment as supporting evidence, non-economic damages become grounded in an objective medical record rather than subjective assertion."
+  },
+  {
+   "layout": "content",
+   "kicker": "General Damages",
+   "title": "Pain and Suffering",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Medical bills do not directly pay for pain and suffering, but they help quantify and justify it. Here's why:"
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "1. Severity of injury",
+       "text": "More extensive treatment → more severe injury → higher pain and suffering."
+      },
+      {
+       "title": "2. Duration of treatment",
+       "text": "Bills over weeks/months → prolonged discomfort and disruption."
+      },
+      {
+       "title": "3. Intensity of care",
+       "text": "ER visits, surgery, therapy, or medications → indicates trauma and ongoing pain."
+      },
+      {
+       "title": "4. Correlation with daily impact",
+       "text": "Frequent bills for therapy or doctor visits reflect interruption in daily life, work, and recreation."
+      }
+     ]
+    }
+   ],
+   "notes": "Pain and suffering refers to non-economic damages meant to compensate an injured person for the physical pain and emotional distress caused by an accident.\n\nSeverity of Injury: emergency room visits, surgeries, specialist care, and intensive treatments offer clear, objective proof of how severe the injury really was, supporting a higher pain and suffering value.\n\nDuration of Treatment: billing records that stretch over weeks or months show a long, drawn-out recovery period, proving that the injury was a long-term burden that disrupted the client's daily life.\n\nIntensity of Care: frequent physical therapy, repeated specialist visits, and continuous prescriptions reflect the depth of the trauma and the client's ongoing medical needs.\n\nCorrelation with Daily Impact: constant, back-to-back medical appointments show the real-world toll on the client's job, home routine, and personal life.\n\nFor example, a client who goes to physical therapy three times a week for months clearly shows an ongoing physical limitation, strongly backing up claims for pain and suffering and lost quality of life. By tying pain and suffering directly to proven treatment patterns, we replace guesswork with solid, measurable evidence."
+  },
+  {
+   "layout": "content",
+   "kicker": "Pain and Suffering",
+   "title": "Computation Methods for Pain and Suffering",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "A. Multiplier Method (Most Common in Personal Injury)"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Step 1 – Sum all medical expenses. Example: ER visit: $1,200; Surgery: $8,500; Therapy (12 sessions): $1,800; Medications: $400. Total medical bills: $11,900",
+      "Step 2 – Assign a multiplier (1.5–5). Multiplier depends on injury severity, recovery duration, and permanent damage: Minor injuries: 1.5–2; Moderate injuries: 2–3; Severe injuries or permanent: 3–5",
+      "Step 3 – Multiply. Example: Moderate injury → multiplier 2.5. $11,900 × 2.5 = $29,750 (Estimated pain and suffering damages)"
+     ]
+    },
+    {
+     "type": "h",
+     "text": "B. Per Diem Method"
+    },
+    {
+     "type": "list",
+     "items": [
+      "1. Assign a daily rate of pain and suffering (e.g., $100–$500/day depending on severity)",
+      "2. Multiply by the number of days the client suffered. Example: Pain duration: 90 days; Daily rate: $150; 90 × $150 = $13,500"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Per diem is sometimes used when the treatment period is clear from medical bills and records."
+    }
+   ],
+   "notes": "Here are the two computation methods for pain and suffering. The multiplier method is the most common: sum all medical expenses, assign a multiplier between 1.5 and 5 based on severity, recovery duration and permanent damage, then multiply. In the example, $11,900 in bills times 2.5 for a moderate injury gives $29,750. The per diem method assigns a daily rate and multiplies it by the number of days the client suffered, such as 90 days at $150, or $13,500. Per diem works best when the treatment period is clear from the bills and records."
+  },
+  {
+   "layout": "content",
+   "kicker": "General Damages",
+   "title": "Loss of Enjoyment of Life",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Loss of enjoyment of life is a non-economic damage, compensating for:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Inability to participate in hobbies, sports, or social activities",
+      "Limitations on work or household tasks",
+      "Emotional or psychological impact from reduced independence or chronic discomfort"
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Medical bills and treatment records help demonstrate the severity and persistence of the injury, which shows how daily life was impacted."
+    },
+    {
+     "type": "h",
+     "text": "How Treatment Demonstrates LOE?"
+    },
+    {
+     "type": "list",
+     "items": [
+      "1. Frequency of treatment",
+      "2. Duration of treatment",
+      "3. Type of treatment",
+      "4. Associated limitations"
+     ]
+    }
+   ],
+   "notes": "Loss of Enjoyment of Life, or LOE, is a non-economic damage category that compensates for how an injury limits a client's ability to participate in normal daily activities and maintain quality of life. Treatment records and billing data provide objective indicators that support it.\n\n1. Frequency of Treatment: regular or intensive treatment schedules, such as multiple therapy sessions per week, demonstrate significant time loss and reduced availability for work, hobbies, and social activities.\n\n2. Duration of Treatment: extended care over weeks or months reflects sustained disruption to normal life functions and daily routines.\n\n3. Type of Treatment: invasive procedures, surgeries, or intensive rehabilitation highlight the severity of physical limitations and recovery demands.\n\n4. Associated Limitations and Costs: expenses for mobility aids, home care, or ongoing medication use illustrate reduced independence and functional restrictions.\n\nFor example, a client undergoing about 10 hours of therapy per week loses time that would otherwise be spent on work, recreation, and personal responsibilities, supporting a claim for loss of enjoyment of life."
+  },
+  {
+   "layout": "content",
+   "kicker": "Loss of Enjoyment of Life",
+   "title": "Computation Methods for Loss of Enjoyment of Life",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "A. Multiplier Method (Non-Economic Damages)"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Step 1 – Sum all medical bills. Example: Total medical bills = $11,900",
+      "Step 2 – Apply a multiplier for LOE. Lower range (minor impact): 1–1.5; Moderate (temporary restriction): 1.5–2; Severe / long-term: 2–3",
+      "Step 3 – Multiply. Example: Moderate impact → multiplier 1.75. $11,900 × 1.75 = $20,825 for loss of enjoyment of life"
+     ]
+    },
+    {
+     "type": "h",
+     "text": "B. Daily / Weekly Per Diem Approach"
+    },
+    {
+     "type": "p",
+     "text": "Assign a daily or weekly rate reflecting the value of lost life enjoyment. Example: $100/day × 90 days = $9,000, or $700/week × 12 weeks = $8,400."
+    },
+    {
+     "type": "callout",
+     "text": "Per diem is useful when treatment schedules and daily disruptions are well-documented."
+    }
+   ],
+   "notes": "Here are the two computation methods for loss of enjoyment of life. With the multiplier method, sum the medical bills and apply an LOE multiplier: 1 to 1.5 for minor impact, 1.5 to 2 for a temporary restriction, and 2 to 3 for severe or long-term impact. In the example, $11,900 times 1.75 gives $20,825. With the per diem approach, assign a daily or weekly rate, such as $100 a day for 90 days or $700 a week for 12 weeks. Use per diem when treatment schedules and daily disruptions are well documented."
+  },
+  {
+   "layout": "content",
+   "kicker": "General Damages",
+   "title": "Emotional Distress",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Emotional distress is a non-economic damage that compensates for:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Anxiety, depression, or stress caused by the injury",
+      "Loss of sleep, fear of re-injury, or trauma from the accident",
+      "Social withdrawal or inability to maintain relationships",
+      "Mental anguish from prolonged recovery"
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Medical treatment alone does not calculate the dollar value, but records of ongoing or intensive medical care help substantiate it:"
+    },
+    {
+     "type": "h",
+     "text": "How Treatment Demonstrates Emotional Distress?"
+    },
+    {
+     "type": "list",
+     "items": [
+      "1. Intensity of care",
+      "2. Duration of care",
+      "3. Mental health treatment",
+      "4. Indirect effects"
+     ]
+    }
+   ],
+   "notes": "Emotional distress is a non-economic damage category that compensates for the psychological effects of an injury, including anxiety, depression, stress, trauma, and reduced mental well-being. It is supported through objective treatment records.\n\n1. Intensity of Care: major surgeries, hospitalizations, and frequent therapy sessions demonstrate a higher level of physical trauma, often correlated with significant psychological impact.\n\n2. Duration of Care: long-term treatment over weeks or months supports sustained emotional strain and anxiety.\n\n3. Mental Health Treatment Records: billing for counseling, psychiatric services, or prescriptions for anxiety or depression provides direct evidence of psychological suffering.\n\n4. Indirect Functional Impact: limitations in work, family responsibilities, social interaction, and daily activities reinforce emotional distress.\n\nFor example, a client in multiple therapy sessions per week over several months while taking prescribed pain or anxiety medication shows ongoing physical and psychological strain."
+  },
+  {
+   "layout": "content",
+   "kicker": "Emotional Distress",
+   "title": "Computation Methods for Emotional Distress",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "A. Multiplier Method (Non-Economic Damages)"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Step 1 – Sum all medical bills (same as prior examples). Example: Total bills = $11,900",
+      "Step 2 – Assign a multiplier for emotional distress. Minor: 1–1.5; Moderate: 1.5–2; Severe or prolonged distress: 2–3",
+      "Step 3 – Multiply. Moderate distress → multiplier 2. $11,900 × 2 = $23,800"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Multipliers are typically justified by the duration of treatment, invasiveness, and client testimony or medical notes regarding emotional impact."
+    },
+    {
+     "type": "h",
+     "text": "B. Daily / Weekly Per Diem Approach"
+    },
+    {
+     "type": "p",
+     "text": "Assign a daily or weekly rate for emotional suffering. Example: $100/day × 90 days = $9,000, or $700/week × 12 weeks = $8,400. This works best if the treatment record clearly shows the time during which the client was suffering emotionally."
+    }
+   ],
+   "notes": "Here are the two computation methods for emotional distress. The multiplier method sums the bills and applies a multiplier from 1 to 3 depending on how severe or prolonged the distress is; a moderate case at 2 turns $11,900 into $23,800. Justify the multiplier with the duration of treatment, invasiveness, and client testimony or medical notes. The per diem approach uses a daily or weekly rate, and works best when the record clearly shows the period of emotional suffering."
+  },
+  {
+   "layout": "content",
+   "kicker": "General Damages",
+   "title": "Duties Under Duress",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Duties under duress refers to situations where a client was forced to perform tasks or obligations while injured or in pain, which exacerbates the injury or causes additional stress. This is considered a form of non-economic damage because it reflects:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Physical strain",
+      "Emotional/mental burden",
+      "Loss of normal life"
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Medical treatment alone does not calculate the dollar value, but records of ongoing or intensive medical care help substantiate it:"
+    },
+    {
+     "type": "h",
+     "text": "How Treatment Demonstrates DUD?"
+    },
+    {
+     "type": "list",
+     "items": [
+      "1. Intensity of treatment",
+      "2. Type of injury and limitations",
+      "3. Duration of care",
+      "4. Medical notes"
+     ]
+    }
+   ],
+   "notes": "Duties Under Duress is a category of non-economic damages that addresses the physical and emotional strain of performing essential work or household responsibilities while actively injured.\n\n1. Frequency and Intensity of Treatment: heavy treatment schedules show recovery required significant time and effort, often overlapping with ongoing responsibilities.\n\n2. Type and Severity of Injury: surgical recovery, fractures, or chronic conditions support the conclusion that normal tasks required additional strain.\n\n3. Duration of Care: extended treatment periods indicate prolonged exposure to both injury-related limitations and ongoing obligations.\n\n4. Clinical Notes and Provider Observations: therapist or physician documentation may reflect restrictions or difficulty performing daily activities.\n\nFor example, a client recovering from surgery who keeps working or caring for family members despite ongoing physical therapy demonstrates duties performed under duress. Bills alone do not quantify duress, but combined with treatment records and clinical observations they give the claim a structured evidentiary foundation."
+  },
+  {
+   "layout": "content",
+   "kicker": "Duties Under Duress",
+   "title": "Computation Methods for Duties Under Duress",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "A. Multiplier Method (Non-Economic Damages)"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Step 1 – Sum relevant medical bills. Example: Total treatment related to injury = $11,900",
+      "Step 2 – Apply a multiplier for duties under duress. Minor: 1–1.5; Moderate: 1.5–2; Severe (prolonged strain performing duties while injured): 2–3",
+      "Step 3 – Multiply. Moderate duress → multiplier 1.5. $11,900 × 1.5 = $17,850"
+     ]
+    },
+    {
+     "type": "h",
+     "text": "B. Daily / Weekly Per Diem Approach"
+    },
+    {
+     "type": "p",
+     "text": "Assign a daily or weekly rate representing additional stress and strain. Example: $75/day × 90 days = $6,750, or $500/week × 12 weeks = $6,000."
+    }
+   ],
+   "notes": "Here are the two computation methods for duties under duress. With the multiplier method, sum the relevant bills and apply a multiplier from 1 for minor duress up to 3 for prolonged strain; a moderate case at 1.5 turns $11,900 into $17,850. With the per diem approach, assign a daily or weekly rate for the added stress and strain, such as $75 a day for 90 days or $500 a week for 12 weeks."
+  },
+  {
+   "layout": "section",
+   "kicker": "Medsum and Demand",
+   "title": "Key Elements to Extract From Each Bill",
+   "blocks": [],
+   "notes": "Having established how treatment and performance under pain contribute to claim valuation, the next step is ensuring that all underlying billing data is accurately extracted and preserved.\n\nPrecise data extraction is essential because every missed or incomplete entry can result in lost recoverable value and weaken the overall damages presentation. Proper review of medical bills ensures that all clinical encounters are fully accounted for and aligned with the medical summary."
+  },
+  {
+   "layout": "content",
+   "kicker": "Key Elements",
+   "title": "1. Facility / Provider Name",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Examples:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Kaiser Permanente – Emergency Department",
+      "ABC Physical Therapy",
+      "Imaging Center of North County"
+     ]
+    },
+    {
+     "type": "h",
+     "text": "Why this matters:"
+    },
+    {
+     "type": "p",
+     "text": "It identifies the type of provider (ER, imaging, specialist), which helps establish treatment flow and severity. Insurance adjusters also cross-verify providers to ensure consistency in reported injuries."
+    }
+   ],
+   "notes": "Following our data extraction process, the first step is to accurately identify the healthcare provider or facility so we can establish a clear, verifiable history of care.\n\nThe name of the facility or provider, whether it's an emergency room, an imaging center, or a physical therapy clinic, is a core building block for the medical summary.\n\n1. Establishes Treatment Flow: it pinpoints exactly where care took place and helps build a clean timeline from the initial injury through ongoing recovery.\n\n2. Indicates Level of Injury Severity: the type of facility, like an ER versus a routine specialist, gives immediate context on how severe the injury was.\n\n3. Supports Provider Verification: it lets insurance adjusters quickly verify that the care was given by legitimate providers and makes sense for the reported injuries.\n\n4. Strengthens Medical Summary Accuracy: it makes sure every provider who treated your client is accounted for and woven into the overall story."
+  },
+  {
+   "layout": "content",
+   "kicker": "Key Elements",
+   "title": "2. Date of Service (DOS)",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Each treatment date is crucial."
+    },
+    {
+     "type": "h",
+     "text": "Why this matters:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Supports the timeline of injuries and treatment",
+      "Helps determine treatment gaps",
+      "Allows the legal team to argue ongoing vs. resolved symptoms",
+      "Shows whether treatment was prompt after the accident (insurers scrutinize delays)"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "In your documents, always list bills chronologically."
+    }
+   ],
+   "notes": "Once the providers are pinned down, the next step is recording the Date of Service for every medical visit to build a clear, accurate timeline of care.\n\n1. Establishing the Treatment Timeline: every date traces the client's progress from the day of the incident through recovery.\n\n2. Identifying Treatment Gaps: dates in order help spot gaps in care right away, so we can address or explain them in the medical summary.\n\n3. Assessing Symptom Progression: dates help us track whether symptoms were staying the same, improving, or resolving.\n\n4. Demonstrating Prompt Treatment: showing that the client got care immediately after the accident supports the severity of the injury.\n\nEvery medical bill must be arranged in strict date order within the medical summary."
+  },
+  {
+   "layout": "content",
+   "kicker": "Key Elements",
+   "title": "3. CPT or Procedure Codes",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "CPT (Current Procedural Terminology) codes describe specific services, such as:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "99284 – ER visit",
+      "72148 – MRI"
+     ]
+    },
+    {
+     "type": "h",
+     "text": "Why this matters:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Confirms the service provided",
+      "Useful when verifying medical necessity",
+      "Required when organizing treatment categories"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Understanding CPT codes is essential for both legal and medical VAs because it helps you properly categorize treatment."
+    }
+   ],
+   "notes": "With the timeline set, the next step is breaking down the CPT, or Current Procedural Terminology, codes so we know the exact services delivered. Common examples include 99284 for an emergency room visit, 72148 for an MRI scan, 97110 for therapeutic exercise, and 97014 for electrical stimulation therapy.\n\nThese codes confirm the services provided, support medical necessity review, help identify errors or duplicate billing, and let us organize treatment into categories such as diagnostics, therapy, and specialist care. Accurate CPT extraction keeps the medical summary reliable and defensible."
+  },
+  {
+   "layout": "content",
+   "kicker": "Key Elements",
+   "title": "4. Total Charges vs. Adjusted Amounts",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Bills often show several financial columns:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Total Charge (Billed Amount)",
+      "Insurance Adjustments / Write-offs",
+      "Allowed Amount",
+      "Patient Responsibility (copay, deductible, coinsurance)"
+     ]
+    },
+    {
+     "type": "h",
+     "text": "Why this matters:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "A. Total Charges (Original Billed Amount)",
+      "B. Total Amount After Adjustment"
+     ]
+    }
+   ],
+   "notes": "With the medical care clearly defined, the next step is financial reconciliation.\n\n1. Total Charges (Billed Amount): the provider's original price before any insurance discounts. It shows the full, unadjusted cost of care and is often used as the starting baseline for economic losses, depending on local court rules.\n\n2. Insurance Adjustments and Write-Offs: the pre-negotiated discounts applied by insurers or providers. Tracking them keeps our numbers transparent.\n\n3. Adjusted/Allowed Amount: the total accepted after contractual discounts. It is a more conservative figure that holds up under paid versus billed standards.\n\n4. Patient Responsibility: copays, deductibles, and leftover balances paid directly by the client. This is real money out of the client's pocket.\n\nDocumenting both the full billed amounts and the out-of-pocket costs gives flexibility in framing the case value while keeping every number accurate."
+  },
+  {
+   "layout": "content",
+   "kicker": "Key Elements",
+   "title": "5. Confirming Client's Desired Amount",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "This is extremely important."
+    },
+    {
+     "type": "p",
+     "text": "Some clients prefer the full billed amount, while others want to use the adjusted/lower amount depending on legal strategy, jurisdiction, and insurance rules."
+    },
+    {
+     "type": "list",
+     "items": [
+      "A. Option 1: Use Total Charges (Without Adjustments)",
+      "B. Option 2: Use Adjusted Charges (After Insurance Write-Offs)",
+      "C. Why Clarification Is Critical"
+     ]
+    }
+   ],
+   "notes": "Once the total charges and adjusted amounts are squared away, make sure the valuation strategy fits both local legal rules and the attorney's goals.\n\nOption 1, total charges: the full billed amount sets the highest baseline for damages, and in jurisdictions that follow collateral source rules it maximizes case value.\n\nOption 2, adjusted amounts: the contractual or allowed amounts reflect what was actually paid or incurred. This is more conservative, holds up under paid versus billed standards, and minimizes friction with adjusters.\n\nWhy clarification is critical: every state and court handles medical billing recovery differently, and every attorney has a strategy. Always get clear direction from the lead attorney or legal team on which method to use, and note that confirmation in the medical summary file."
+  },
+  {
+   "layout": "section",
+   "kicker": "Medsum and Demand",
+   "title": "Net Sheet",
+   "blocks": [],
+   "notes": "Let's move on to the Net Sheet in personal injury casework. This is where all the financial pieces we have extracted come together in one record."
+  },
+  {
+   "layout": "content",
+   "kicker": "Net Sheet",
+   "title": "Net Sheet",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "A summary of the client's total damages, showing all medical bills, adjustments, out-of-pocket losses, liens, and the final net recovery the client may receive after deductions."
+    },
+    {
+     "type": "h",
+     "text": "Purpose:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Helps determine how much the client can realistically recover during settlement.",
+      "Provides attorneys and adjusters a clear breakdown of economic damages.",
+      "Ensures demand amounts are supported by accurate financial documentation.",
+      "Acts as a reference when preparing the Medsum, Demand Package, and Settlement Strategy."
+     ]
+    }
+   ],
+   "notes": "After wrapping up the data extraction and confirming the attorney's valuation approach, we bring all the financial pieces together into one master record: the Net Sheet.\n\nThe Net Sheet turns raw billing numbers, medical liens, and case expenses into a realistic picture of what the client will actually take home.\n\n1. Realistic Recovery Calculation: it factors in liens, attorney costs, and outside expenses to show the exact amount that ends up in the client's hands.\n\n2. Comprehensive Financial Breakdown: it puts every economic cost into a clean layout that supports the demand letter.\n\n3. Strategic Case Alignment: it is the baseline for the medical summary, demand package, and settlement strategy.\n\n4. Risk and Accuracy Control: it catches math mistakes and makes sure every figure is backed up and traceable."
+  },
+  {
+   "layout": "content",
+   "kicker": "Net Sheet",
+   "title": "Key Components of a Personal Injury Net Sheet",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "A. Total Medical Expenses"
+    },
+    {
+     "type": "p",
+     "text": "Includes all:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "ER visits",
+      "Imaging (MRI, X-ray, CT)",
+      "Specialists",
+      "Physical therapy",
+      "Chiropractic",
+      "Pain management",
+      "Prescriptions",
+      "Surgical estimates"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Note: ALWAYS separate TOTAL BILLED vs. ADJUSTED AMOUNTS (insurance, PI discounts)."
+    },
+    {
+     "type": "h",
+     "text": "B. Liens & Payback Obligations"
+    },
+    {
+     "type": "p",
+     "text": "These must be deducted before computing the client's final net:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Health insurance liens (ERISA, Medicare, Medicaid, health plans)",
+      "Medical provider liens",
+      "Letter of protection (LOP) balances",
+      "Med-pay reimbursements"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Note: OBTAIN updated lien statements before finalizing."
+    }
+   ],
+   "notes": "Now that we've defined the Net Sheet as the case's financial map, we fill it in with the two most critical variables that determine the client's actual payout.\n\nA. Total Medical Expenses captures the full scope of treatment: ER treatment, diagnostic imaging, specialist care, physical therapy, chiropractic and rehabilitation, prescriptions, durable medical equipment, and surgical procedures or projected future costs when applicable. Keep a sharp line between total billed charges and adjusted amounts, because write-offs and personal injury discounts change the final recoverable value.\n\nB. Liens and Payback Obligations are the mandatory paybacks settled out of the recovery before any funds reach the client: ERISA health plan liens, Medicare and Medicaid claims, private health insurance liens, medical provider liens, and med-pay reimbursements. Always request updated lien payoff statements before locking in the numbers; old figures are one of the biggest causes of errors in net payout projections."
+  },
+  {
+   "layout": "content",
+   "kicker": "Net Sheet",
+   "title": "Key Components of a Personal Injury Net Sheet",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "C. Out-of-Pocket Expenses"
+    },
+    {
+     "type": "p",
+     "text": "Document all client-paid costs:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Medications",
+      "Orthopedic devices",
+      "Mileage to medical appointments",
+      "Over-the-counter treatments",
+      "Lost personal items (e.g., glasses damaged in crash)"
+     ]
+    },
+    {
+     "type": "h",
+     "text": "D. Lost Wages / Loss of Earning Capacity"
+    },
+    {
+     "type": "p",
+     "text": "Include:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Missed work days",
+      "Reduced schedule",
+      "Inability to perform previous duties",
+      "HR verification or paystubs",
+      "Employer statement"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "NOTE: Must be supported by documentation to be included in a demand."
+    }
+   ],
+   "notes": "C. Out-of-pocket expenses are the direct personal costs the client paid because of the injury: co-pays and medications, braces and mobility aids, mileage to appointments, over-the-counter supplies, and damaged personal property such as glasses. Every item needs proof, like receipts, bank statements, mileage logs, or a signed client statement.\n\nD. Lost wages cover income the client missed because of the injury or medical visits: missed workdays, reduced hours, temporary inability to do the job, and long-term loss of earning capacity. Back these up with pay stubs, timesheets, employer verification letters, or HR documentation. Missed income never goes into the demand without solid proof; we can only recover what we can verify."
+  },
+  {
+   "layout": "content",
+   "kicker": "Net Sheet",
+   "title": "Key Components of a Personal Injury Net Sheet",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "E. Projection of Future Medical Costs"
+    },
+    {
+     "type": "p",
+     "text": "Document all client-paid costs:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Ongoing physical therapy",
+      "Pain-relief injections or treatment",
+      "Planned or recommended surgery",
+      "Long-term care or symptom management"
+     ]
+    },
+    {
+     "type": "h",
+     "text": "F. Non-Economic Damages"
+    },
+    {
+     "type": "p",
+     "text": "Based on:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Injury severity",
+      "Duration of treatment",
+      "Impact on daily living activities",
+      "Limitations backed by medical records"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "NOTE: Insurance may multiply medical specials or use per-diem method."
+    }
+   ],
+   "notes": "E. Future medical costs cover care the client will need after the initial treatment: continued therapy, injection series or pain management, recommended surgery, and long-term care. Every estimate must be rooted in medical evidence such as treatment plans, specialist notes, or surgical referrals, never guesswork.\n\nF. Non-economic damages compensate for the human impact of the injury: pain, emotional stress, and reduced quality of life. They are supported by injury severity, the duration and intensity of treatment, documented limitations, and the impact on work and home life. Adjusters commonly use the multiplier method or the per diem method, and understanding how they calculate helps us frame a fair, credible demand."
+  },
+  {
+   "layout": "content",
+   "kicker": "Net Sheet",
+   "title": "Key Components of a Personal Injury Net Sheet",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "G. Attorney Fees"
+    },
+    {
+     "type": "p",
+     "text": "Typically:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "33% pre-litigation",
+      "40% litigation (Add jurisdiction or firm-specific percentages)"
+     ]
+    },
+    {
+     "type": "p",
+     "text": "These are deducted before finalizing the client's net."
+    },
+    {
+     "type": "h",
+     "text": "H. Case Costs"
+    },
+    {
+     "type": "p",
+     "text": "Expenses paid by the firm:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Police report",
+      "Medical records",
+      "Expert fees",
+      "Filing fees",
+      "Postage/courier"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "NOTE: ALWAYS verify with the firm's cost ledger."
+    }
+   ],
+   "notes": "G. Attorney fees are the firm's agreed compensation, calculated as a percentage of the gross settlement before the client's net is determined. Typically that is 33 percent pre-litigation and 40 percent in litigation, but always confirm against the signed retainer agreement.\n\nH. Case costs are the litigation expenses the firm paid upfront: police reports, record retrieval fees, expert fees, filing fees, postage and courier. Check every cost against the firm's official ledger; never rely on memory. Applying fees and costs correctly makes sure both the client and the firm receive their proper shares."
+  },
+  {
+   "layout": "content",
+   "kicker": "Net Sheet",
+   "title": "Key Components of a Personal Injury Net Sheet",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "1. Scenario"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Total Medical Billed: $32,000",
+      "Adjusted Payable Medical: $18,000",
+      "Lost Wages: $4,500",
+      "Out-of-pocket: $600",
+      "Expected Settlement Demand: $75,000",
+      "Attorney Fee (33%): $24,750",
+      "Firm Costs: $300",
+      "Health Insurance Lien: $3,200",
+      "Non-economic Damages: Pain & Suffering: $30,000; Emotional Distress: $10,000; Loss of Enjoyment of Life: $7,500; Duties Under Duress / Inconvenience: $4,400"
+     ]
+    },
+    {
+     "type": "h",
+     "text": "2. Computation"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Economic Damages: 18,000 (med) + 4,500 (lost wages) + 600 (OOP) = $23,100",
+      "Projected Non-Economic Damages: 30,000 (P&S) + 10,000 (ED) + 7,500 (LOE) + 4,400 (DUD) = $51,900",
+      "Demand amount: $75,000"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Estimated Client Net After Settlement: 75,000 − 24,750 (Attorney fees) − 300 (Firm costs) − 18,000 (medical payable) − 3,200 (Lien) = $28,750 NET to Client"
+    }
+   ],
+   "notes": "Here's a sample scenario that shows the computation for demand preparation. Economic damages add up the adjusted medical payable, lost wages and out-of-pocket costs for $23,100. Non-economic damages add pain and suffering, emotional distress, loss of enjoyment of life and duties under duress for $51,900. Together that supports a $75,000 demand. From that we subtract the 33 percent attorney fee, firm costs, the medical payable and the health insurance lien, leaving an estimated $28,750 net to the client."
+  },
+  {
+   "layout": "content",
+   "kicker": "Quality Control",
+   "title": "Common Issues to Watch For in Medical Bills",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "1. Duplicate Charges",
+       "text": "A charge that appears more than once for the same service, date, and provider."
+      },
+      {
+       "title": "2. Missing Bills for Referenced Treatments",
+       "text": "A treatment or procedure is mentioned in medical records or notes but lacks a corresponding bill."
+      },
+      {
+       "title": "3. Bills for Unrelated Visits",
+       "text": "Charges for treatments, consultations, or procedures not connected to the injury or incident at issue."
+      }
+     ]
+    }
+   ],
+   "notes": "After building the Net Sheet, run a defensive audit to catch documentation red flags before adjusters can use them against the claim.\n\n1. Duplicate charges happen when the same visit, provider, date and amount are logged more than once. They inflate totals and hurt credibility. Cross-check dates, CPT codes, provider names and amounts.\n\n2. Missing bills occur when a treatment appears in the records with no matching bill. That leaves real losses off the table. Cross-reference notes with billing line by line, confirm with providers or the client, and flag unresolved items as pending.\n\n3. Bills for unrelated visits are charges for care that has nothing to do with the accident. Adjusters will throw them out. Compare dates to the incident timeline, review clinical notes, and clear questionable charges with the client or attorney before including them."
+  },
+  {
+   "layout": "content",
+   "kicker": "Quality Control",
+   "title": "Best Practices for Addressing Common Issues",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "1. Flag suspicious entries",
+      "2. Communicate early",
+      "3. Document everything",
+      "4. Maintain chronological accuracy"
+     ]
+    }
+   ],
+   "notes": "Having identified key billing risks, we put oversight in place so only verified data enters the demand package.\n\n1. Flag suspicious entries: duplicates, missing bills, and unrelated charges must be flagged in the MedSum notes early so they are resolved before the demand is finalized.\n\n2. Communicate early: escalate questionable entries promptly to the attorney or senior legal team, so everyone agrees on how to handle them and the demand is not delayed.\n\n3. Document everything: keep internal notes, provider or client confirmations, and attorney instructions, so you can defend the numbers if challenged.\n\n4. Maintain chronological accuracy: even while bills are pending, the medical summary must show a properly ordered treatment timeline, because that demonstrates progression of care and supports causation."
+  },
+  {
+   "layout": "content",
+   "kicker": "Bills Itemization",
+   "title": "Thank You!",
+   "blocks": [],
+   "notes": "Today we've walked through itemizing every medical bill, flagging discrepancies, documenting diligently, keeping accurate timelines, the purpose of a Net Sheet, and best practices in MedSum preparation. Every detail matters.\n\nBefore we move on, a few review questions:\n\nQ: Why is medical bill itemization important in a personal injury case?\nA: It ensures all medical expenses are accurately documented, verified, and included in the damages calculation.\n\nQ: What is the difference between total billed charges and adjusted amounts?\nA: Total billed charges are the provider's original amounts, while adjusted amounts reflect insurance reductions or write-offs.\n\nQ: What does the Date of Service (DOS) help establish?\nA: A chronological treatment timeline that tracks injury progression and treatment gaps.\n\nQ: Why are CPT codes important in medical billing review?\nA: They define the exact services provided and help verify medical necessity and prevent duplicate billing.\n\nQ: What role do medical bills play in proving causation?\nA: They link the incident, the treatment received, and the related expenses.\n\nQ: Name two common billing issues that must be flagged during review.\nA: Duplicate charges and missing bills for referenced treatments.\n\nQ: Why must unrelated medical visits be excluded from the medsum?\nA: They weaken the credibility of the claim and may be challenged by insurers.\n\nQ: What is the purpose of a Net Sheet?\nA: To calculate the client's true final recovery after medical expenses, liens, and case costs.\n\nQ: Why is documenting attorney fee structure important?\nA: It ensures correct calculation of the firm's compensation based on the retainer agreement.\n\nQ: What supports claims for future medical costs?\nA: Provider treatment plans, surgical recommendations, and documented ongoing care needs.\n\nQ: How do medical records support non-economic damages like pain and suffering?\nA: They show severity, duration of treatment, and functional limitations affecting daily life.\n\nQ: Why is chronological accuracy critical in the MedSum?\nA: It ensures a coherent treatment narrative that supports causation and injury severity."
+  }
+ ]
+}

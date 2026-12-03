@@ -1,0 +1,951 @@
+{
+ "title": "Mass Tort: Camp Lejeune",
+ "course": "Mass Tort",
+ "source": "canva:DAG1tWKSY-M",
+ "slides": [
+  {
+   "layout": "cover",
+   "kicker": "Mass Tort",
+   "title": "Camp Lejeune Water Contamination",
+   "subtitle": "Case introduction, facts and procedural history",
+   "blocks": [],
+   "notes": "Welcome to the Camp Lejeune mass tort training. In this session we will walk through the case background, the parties, the facts and how the claims process works. By the end you should understand what makes a Camp Lejeune claim and how we support it."
+  },
+  {
+   "layout": "content",
+   "kicker": "Case Introduction",
+   "title": "Case Name",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Case Name: Camp Lejeune Justice Act Claims"
+    }
+   ],
+   "notes": "These cases are known as Camp Lejeune Justice Act claims. The name comes from the law that opened the door for victims to sue. Keep this name in mind, since you will see it on intake and case documents."
+  },
+  {
+   "layout": "content",
+   "kicker": "Case Introduction",
+   "title": "Court",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Court: United States District Court for the Eastern District of North Carolina (Exclusive Jurisdiction) (De Mayo Law Group, n.d.; sskblaw.com, n.d.)."
+    }
+   ],
+   "notes": "All Camp Lejeune lawsuits are heard in one court: the U.S. District Court for the Eastern District of North Carolina. That court has exclusive jurisdiction, so no other court can hear these claims."
+  },
+  {
+   "layout": "content",
+   "kicker": "Case Introduction",
+   "title": "Parties",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Plaintiffs",
+       "text": "Veterans, their family members, and civilian employees who lived or worked at U.S. Marine Corps Base Camp Lejeune for at least 30 cumulative days between August 1, 1953, and December 31, 1987 (Ashenden & Associates, P.C., n.d.; sskblaw.com, n.d.)."
+      },
+      {
+       "title": "Defendant",
+       "text": "The United States Government (Robert King Law Firm, n.d.; sskblaw.com, n.d.)."
+      }
+     ]
+    }
+   ],
+   "notes": "The plaintiffs are veterans, family members and civilian employees who spent at least 30 cumulative days at Camp Lejeune between August 1, 1953 and December 31, 1987. The defendant is the United States Government. The 30-day and date-range rules are key eligibility checks."
+  },
+  {
+   "layout": "content",
+   "kicker": "The Facts of the Case",
+   "title": "The Facts of the Case",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "For over 30 years (1953-1987), the water supply at U.S. Marine Corps Base Camp Lejeune, North Carolina, was contaminated with toxic chemicals like TCE, PCE, benzene, and vinyl chloride due to leaking underground tanks and improper waste disposal from a dry cleaner."
+    }
+   ],
+   "notes": "For more than 30 years the base water supply was contaminated with chemicals such as TCE, PCE, benzene and vinyl chloride. The sources were leaking underground tanks and improper waste disposal from a dry cleaner."
+  },
+  {
+   "layout": "content",
+   "kicker": "The Facts of the Case",
+   "title": "The Facts of the Case",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Nearly one million service members, their families, and civilian workers at Camp Lejeune were exposed to toxins through daily activities. This exposure is linked to severe health issues, including various cancers, Parkinson's disease, birth defects, and female infertility."
+    }
+   ],
+   "notes": "Nearly one million people were exposed through everyday activities like drinking and bathing. The exposure is linked to serious conditions, including cancers, Parkinson's disease, birth defects and female infertility."
+  },
+  {
+   "layout": "content",
+   "kicker": "Procedural History",
+   "title": "Procedural History",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "For many years, victims were barred from seeking legal recourse against the U.S. government due to restrictive statutes of limitations. This changed on August 10, 2022, when President Biden signed the Honoring our PACT Act, which contained the Camp Lejeune Justice Act (CLJA) (Ashenden & Associates, P.C., n.d.; U.S. Department of Veterans Affairs, 2022)."
+    }
+   ],
+   "notes": "For years, statutes of limitations blocked victims from suing the government. That changed on August 10, 2022, when the Honoring our PACT Act was signed. It included the Camp Lejeune Justice Act, which created the path to these claims."
+  },
+  {
+   "layout": "content",
+   "kicker": "Procedural History",
+   "title": "Procedural History",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The CLJA allows victims to sue the government for damages through a two-step process: first, filing an administrative claim with the Department of the Navy, and if unresolved in six months, pursuing a lawsuit in the U.S. District Court for the Eastern District of North Carolina. The government cannot claim immunity in these cases."
+    }
+   ],
+   "notes": "The CLJA sets a two-step process. First, an administrative claim is filed with the Department of the Navy. If it is not resolved within six months, the claimant can file a lawsuit in the Eastern District of North Carolina, and the government cannot claim immunity."
+  },
+  {
+   "layout": "content",
+   "kicker": "Procedural History",
+   "title": "Procedural History",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "In September 2023, the Department of Justice and the Department of the Navy launched a voluntary \"Elective Option\" (EO) to expedite resolutions, providing tiered payouts for qualifying illnesses. By June 2024, over $14.4 million had been disbursed through the EO, with more than 3,000 lawsuits still pending in federal court."
+    }
+   ],
+   "notes": "In September 2023 the DOJ and the Navy introduced the Elective Option, a voluntary fast track with tiered payouts for qualifying illnesses. By June 2024 more than $14.4 million had been paid through it, while over 3,000 lawsuits were still pending."
+  },
+  {
+   "layout": "content",
+   "kicker": "Legal Issue",
+   "title": "Legal Issue",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "Is the U.S. Government liable for damages to individuals who developed serious health conditions after being exposed to contaminated water at Camp Lejeune for at least 30 days between August 1, 1953, and December 31, 1987?"
+    }
+   ],
+   "notes": "This is the central legal question of the litigation. It asks whether the government is liable to people who developed serious conditions after at least 30 days of exposure during the covered period. Every claim we work on ties back to this question."
+  },
+  {
+   "layout": "content",
+   "kicker": "Holding, Disposition, and Verdict",
+   "title": "Holding, Disposition, and Verdict",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The ongoing litigation involves claims under the CLJA, which offers the \"exclusive remedy\" requiring claimants to demonstrate a causal link between their illness and water exposure. The government is addressing claims through the Elective Option, with payouts between $100,000 and $550,000 based on illness and exposure duration. If unresolved, bellwether trials are set for late 2025 to establish case values for future settlements. The Congressional Budget Office estimates government spending on these claims will exceed $21 billion."
+    }
+   ],
+   "notes": "The CLJA is the exclusive remedy, and claimants must show a causal link between their illness and the water. Elective Option payouts range from $100,000 to $550,000 depending on illness and exposure length. Bellwether trials set for late 2025 help set case values, and the CBO estimates total spending above $21 billion."
+  },
+  {
+   "layout": "content",
+   "kicker": "Process Flow",
+   "title": "The Process Flow and Legal Assistant’s Role",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The Camp Lejeune litigation follows a unique, congressionally mandated process. The legal assistant is central to navigating this process, managing the extensive documentation and strict deadlines required to secure compensation for clients."
+    }
+   ],
+   "notes": "Camp Lejeune claims follow a process set by Congress. The legal assistant keeps that process moving by managing documents and strict deadlines. The next slides go through each stage and what you do in it."
+  },
+  {
+   "layout": "content",
+   "kicker": "Stage 1: Intake",
+   "title": "Stage 1: Client Intake and Eligibility Verification",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Process Flow: A potential claimant—a veteran, family member, or civilian worker—contacts the firm. The first step is to verify that they meet the CLJA's core criteria: presence at Camp Lejeune for at least 30 cumulative days between August 1, 1953, and December 31, 1987, and a diagnosis of a qualifying health condition."
+    }
+   ],
+   "notes": "Stage 1 begins when a potential claimant contacts the firm. The first job is to confirm the core criteria: at least 30 cumulative days at Camp Lejeune in the covered period and a qualifying diagnosis."
+  },
+  {
+   "layout": "content",
+   "kicker": "Stage 1: Intake",
+   "title": "Stage 1: Client Intake and Eligibility Verification",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Legal Assistant's Role: The legal assistant performs the initial screening interview to collect the client's base time and medical history. They send a retainer agreement and authorization forms, like the Standard Form 180 for military service records. After retention, the assistant creates a case file in the firm's management system and starts data entry."
+    }
+   ],
+   "notes": "Your role at intake is to run the screening interview and capture base time and medical history. You then send the retainer and authorizations such as the SF-180. Once the client is retained, you open the case file and begin data entry."
+  },
+  {
+   "layout": "content",
+   "kicker": "Stage 1: Intake",
+   "title": "Key Duties of the Legal Assistant (Base Exposure Case)",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "1. Conduct Initial Screening Interview"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Gather details about the client’s time on the military base.",
+      "Collect preliminary information regarding the client’s medical history and potential diagnoses."
+     ]
+    }
+   ],
+   "notes": "The first key duty is the screening interview. Gather details of the client's time on base and collect preliminary medical history and possible diagnoses."
+  },
+  {
+   "layout": "content",
+   "kicker": "Stage 1: Intake",
+   "title": "Key Duties of the Legal Assistant (Base Exposure Case)",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "2. Send Retainer and Authorization Forms"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Prepare and send the retainer agreement for client signature.",
+      "Include required authorizations such as: Standard Form 180 (SF-180) to request military service records.",
+      "Any relevant HIPAA forms or medical record authorizations."
+     ]
+    }
+   ],
+   "notes": "The second duty is sending the retainer agreement for signature. Include the authorizations we need, such as the SF-180 for military records and HIPAA or medical record authorizations."
+  },
+  {
+   "layout": "content",
+   "kicker": "Stage 1: Intake",
+   "title": "Key Duties of the Legal Assistant (Base Exposure Case)",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "3. Open and Organize Case File"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Create a new client case file in the firm’s case management system upon receiving signed documents.",
+      "Organize all initial client intake documents, including contact notes and completed forms."
+     ]
+    }
+   ],
+   "notes": "Once signed documents come back, open the client's case file in the case management system. Keep all intake documents, contact notes and completed forms organized in that file from day one."
+  },
+  {
+   "layout": "content",
+   "kicker": "Stage 1: Intake",
+   "title": "Key Duties of the Legal Assistant (Base Exposure Case)",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "4. Begin Data Entry and Record Requests"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Input all collected client information into the case management system.",
+      "Initiate record requests using signed authorizations (e.g., service and medical records).",
+      "Track the status of pending requests and follow up as needed."
+     ]
+    }
+   ],
+   "notes": "Enter all client information into the system, then use the signed authorizations to request service and medical records. Track every pending request and follow up when it stalls."
+  },
+  {
+   "layout": "content",
+   "kicker": "Stage 2: Evidence",
+   "title": "Stage 2: Evidence Gathering and Case Development",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Process Flow: The legal team must collect all official documentation to prove the client's presence at Camp Lejeune during the specified period and their subsequent medical diagnosis. This evidence is the foundation of the administrative claim and any future lawsuit."
+    }
+   ],
+   "notes": "Stage 2 is about proof. We need official documents that show the client was at Camp Lejeune during the covered period and that they were later diagnosed. This evidence supports both the administrative claim and any lawsuit."
+  },
+  {
+   "layout": "content",
+   "kicker": "Stage 2: Evidence",
+   "title": "Stage 2: Evidence Gathering and Case Development",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Legal Assistant's Role: The legal assistant is the primary driver of this logistical undertaking. They are responsible for systematically requesting, tracking, and organizing all necessary documents, which include:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Military service records (DD-214) or employment records to prove presence on base (Maggiano, DiGirolamo & Lizzi, P.C., n.d.)."
+     ]
+    }
+   ],
+   "notes": "The legal assistant drives this stage. You request, track and organize the documents, starting with military service records such as the DD-214, or employment records for civilians, to prove presence on base."
+  },
+  {
+   "layout": "content",
+   "kicker": "Stage 2: Evidence",
+   "title": "Stage 2: Evidence Gathering and Case Development",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Legal Assistant's Role"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Complete medical records from the VA and private providers to document the qualifying illness (NST Law, n.d.).",
+      "Housing records, utility bills, or tax forms for family members and civilians (Maggiano, DiGirolamo & Lizzi, P.C., n.d.; U.S. Department of Veterans Affairs, n.d.)."
+     ]
+    },
+    {
+     "type": "p",
+     "text": "The assistant reviews these documents, creates detailed medical chronologies, and serves as the main point of contact for the client, providing regular updates on the case's progress (Shaheen & Gordon, P.A., n.d.)."
+    }
+   ],
+   "notes": "We also need complete medical records from the VA and private providers, plus housing, utility or tax records for family members and civilians. You review these, build medical chronologies and keep the client updated as the main point of contact."
+  },
+  {
+   "layout": "content",
+   "kicker": "Stage 2: Evidence",
+   "title": "Key Duties of the Legal Assistant",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "1. Request and Track Military or Employment Records"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Submit requests for DD-214 or other military service records to verify the client’s presence at Camp Lejeune.",
+      "For civilian claimants, obtain employment records, housing records, utility bills, or tax documents as proof of residency or work on base."
+     ]
+    }
+   ],
+   "notes": "Request the DD-214 or other service records to verify presence on base. For civilians, collect employment, housing, utility or tax records that show they lived or worked there."
+  },
+  {
+   "layout": "content",
+   "kicker": "Stage 2: Evidence",
+   "title": "Key Duties of the Legal Assistant",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "2. Obtain Complete Medical Records"
+    },
+    {
+     "type": "p",
+     "text": "Send medical record requests to:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "VA hospitals and clinics, using VA Form 10-5345 or equivalent.",
+      "Private medical providers, using HIPAA-compliant authorization forms.",
+      "Ensure requests specify the correct time frame and type of documentation needed (diagnoses, treatment dates, pathology, etc.)."
+     ]
+    }
+   ],
+   "notes": "Request records from VA facilities using VA Form 10-5345 and from private providers with HIPAA-compliant authorizations. Always state the correct time frame and the type of records needed, such as diagnoses, treatment dates and pathology."
+  },
+  {
+   "layout": "content",
+   "kicker": "Stage 2: Evidence",
+   "title": "Key Duties of the Legal Assistant",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "3. Organize and Review Evidence"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Log and organize incoming documents in the case management system.",
+      "Review documents for completeness and relevance.",
+      "Flag any discrepancies or missing records for follow-up."
+     ]
+    }
+   ],
+   "notes": "Log every incoming document in the case management system. Review each one for completeness and relevance, and flag discrepancies or missing records for follow-up."
+  },
+  {
+   "layout": "content",
+   "kicker": "Stage 2: Evidence",
+   "title": "Key Duties of the Legal Assistant",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "4. Create Detailed Medical Chronologies"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Analyze medical records to build a comprehensive timeline of symptoms, diagnoses, and treatments.",
+      "Highlight evidence linking illness to water exposure during the client’s time at Camp Lejeune."
+     ]
+    }
+   ],
+   "notes": "Use the medical records to build a full timeline of symptoms, diagnoses and treatments. Highlight anything that links the illness to water exposure during the client's time on base."
+  },
+  {
+   "layout": "content",
+   "kicker": "Stage 2: Evidence",
+   "title": "Key Duties of the Legal Assistant",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "5. Maintain Client Communication and Updates"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Serve as the client’s main point of contact throughout the evidence-gathering phase.",
+      "Provide regular updates on the status of record requests and case development.",
+      "Promptly respond to client questions and requests for clarification or assistance."
+     ]
+    }
+   ],
+   "notes": "You are the client's main point of contact during evidence gathering. Give regular updates on record requests and case progress, and respond promptly to their questions."
+  },
+  {
+   "layout": "content",
+   "kicker": "Stage 2: Evidence",
+   "title": "Key Duties of the Legal Assistant",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "6. Coordinate with Attorneys and Paralegals"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Brief the legal team on gathered evidence and case readiness.",
+      "Flag urgent issues (e.g., statute deadlines or incomplete files).",
+      "Assist in preparing evidence packets for administrative filing or litigation."
+     ]
+    }
+   ],
+   "notes": "Keep attorneys and paralegals briefed on the evidence gathered and how ready the case is. Flag urgent issues like deadlines or incomplete files early, and help assemble evidence packets for filing or litigation."
+  },
+  {
+   "layout": "content",
+   "kicker": "Stage 3: Administrative Claim",
+   "title": "Stage 3: Filing the Administrative Claim",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Process Flow: The CLJA requires that all claimants first file an administrative claim with the Department of the Navy. The Navy then has six months to adjudicate the claim. If it is denied or no action is taken, the claimant can proceed with a lawsuit (Shaheen & Gordon, P.A., n.d.; Wallace & Graham, P.A., n.d.)."
+    }
+   ],
+   "notes": "Every claimant must first file an administrative claim with the Department of the Navy. The Navy has six months to decide. If it denies the claim or does nothing, the claimant may then file a lawsuit."
+  },
+  {
+   "layout": "content",
+   "kicker": "Stage 3: Administrative Claim",
+   "title": "Stage 3: Filing the Administrative Claim",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Legal Assistant's Role: The legal assistant is responsible for preparing and submitting the official CLJA claim form through the Navy's online portal (Robert King Law Firm, n.d.; U.S. Department of the Navy, n.d.). They ensure that all required supporting documents—proof of presence, medical diagnosis, and photo identification—are correctly uploaded (U.S. Department of the Navy, n.d.). The assistant then calendars and meticulously tracks the six-month deadline for the Navy's response."
+    }
+   ],
+   "notes": "You prepare and submit the CLJA claim form through the Navy's online portal. Make sure proof of presence, medical diagnosis and photo ID are uploaded correctly, then calendar and track the six-month response deadline."
+  },
+  {
+   "layout": "content",
+   "kicker": "Stage 3: Administrative Claim",
+   "title": "Key Duties of the Legal Assistant",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "1. Prepare the CLJA Administrative Claim Form"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Complete the official Camp Lejeune Justice Act claim form accurately.",
+      "Ensure all claimant details, injury information, and exposure period data are correctly entered."
+     ]
+    }
+   ],
+   "notes": "Complete the official CLJA claim form carefully. Double-check claimant details, injury information and exposure dates before moving on."
+  },
+  {
+   "layout": "content",
+   "kicker": "Stage 3: Administrative Claim",
+   "title": "Key Duties of the Legal Assistant",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "2. Compile and Upload Supporting Documentation"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Attach proof of presence on base (e.g., DD-214, employment records).",
+      "Upload medical records supporting the qualifying illness or diagnosis.",
+      "Include a clear copy of the claimant’s photo identification.",
+      "Review all attachments to confirm completeness and legibility."
+     ]
+    }
+   ],
+   "notes": "Attach proof of presence on base, the medical records for the qualifying illness and a clear copy of photo ID. Review every attachment so nothing is missing or unreadable."
+  },
+  {
+   "layout": "content",
+   "kicker": "Stage 3: Administrative Claim",
+   "title": "Key Duties of the Legal Assistant",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "3. Submit Through the Navy’s Online Portal"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Log in and submit the completed claim and documents via the U.S. Department of the Navy’s online claim portal.",
+      "Confirm successful submission and save a copy of the confirmation receipt for the case file."
+     ]
+    }
+   ],
+   "notes": "Submit the claim and documents through the Navy's online portal. Confirm the submission went through and save the confirmation receipt in the case file."
+  },
+  {
+   "layout": "content",
+   "kicker": "Stage 3: Administrative Claim",
+   "title": "Key Duties of the Legal Assistant",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "4. Calendar and Track the Navy’s Response Window"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Calculate and calendar the six-month response deadline from the date of submission.",
+      "Set automated reminders for periodic follow-ups and final response due date."
+     ]
+    }
+   ],
+   "notes": "Count six months from the submission date and put that deadline on the calendar. Set automated reminders for follow-ups along the way and for the final due date."
+  },
+  {
+   "layout": "content",
+   "kicker": "Stage 3: Administrative Claim",
+   "title": "Key Duties of the Legal Assistant",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "5. Maintain Accurate Records in Case Management System"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Record the date of submission and supporting documents uploaded.",
+      "Track correspondence or acknowledgments from the Navy.",
+      "Ensure all digital and physical records are organized and accessible for potential litigation."
+     ]
+    }
+   ],
+   "notes": "Record the submission date and every document uploaded. Track any correspondence from the Navy, and keep all records organized in case the matter goes to litigation."
+  },
+  {
+   "layout": "content",
+   "kicker": "Stage 3: Administrative Claim",
+   "title": "Key Duties of the Legal Assistant",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "6. Coordinate with Legal Team"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Notify the attorney once the claim is submitted.",
+      "Alert the team if the six-month period lapses without a response, or if a denial is issued.",
+      "Assist in preparing the file for litigation, if needed, following claim rejection or inaction."
+     ]
+    }
+   ],
+   "notes": "Tell the attorney as soon as the claim is submitted. Alert the team if six months pass without a response or if a denial arrives, and help prepare the file for litigation if needed."
+  },
+  {
+   "layout": "content",
+   "kicker": "Stage 4: Litigation",
+   "title": "Stage 4: Litigation and Discovery",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Process Flow: If the administrative claim is not resolved within six months, a formal lawsuit is filed in the U.S. District Court for the Eastern District of North Carolina. The case then enters the discovery phase, where both sides exchange information and evidence."
+    }
+   ],
+   "notes": "If the administrative claim is not resolved in six months, a lawsuit is filed in the Eastern District of North Carolina. The case then moves into discovery, where both sides exchange information and evidence."
+  },
+  {
+   "layout": "content",
+   "kicker": "Stage 4: Litigation",
+   "title": "Stage 4: Litigation and Discovery",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Legal Assistant's Role: The legal assistant drafts the formal complaint for the attorney's review and e-files it with the court. They manage the case docket, track all court-ordered deadlines, and assist with discovery by gathering and organizing documents requested by the government and helping to prepare responses (Robert King Law Firm, n.d.)."
+    }
+   ],
+   "notes": "In litigation you draft the complaint for attorney review and e-file it. You manage the docket, track court deadlines and support discovery by gathering documents the government requests and helping prepare responses."
+  },
+  {
+   "layout": "content",
+   "kicker": "Stage 4: Litigation",
+   "title": "Key Duties of the Legal Assistant",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "1. Draft and File the Complaint"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Prepare the initial draft of the formal complaint under attorney supervision.",
+      "Ensure it complies with court rules and includes required attachments (e.g., evidence of administrative filing).",
+      "E-file the complaint with the U.S. District Court."
+     ]
+    }
+   ],
+   "notes": "Draft the complaint under attorney supervision. Check that it follows court rules and includes required attachments, such as proof of the administrative filing, then e-file it with the District Court."
+  },
+  {
+   "layout": "content",
+   "kicker": "Stage 4: Litigation",
+   "title": "Key Duties of the Legal Assistant",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "2. Docket Management and Deadline Tracking"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Maintain the case docket, updating it with all filings, orders, and scheduled appearances.",
+      "Calendar all deadlines—including responses, disclosures, and hearing dates—based on the court’s scheduling order.",
+      "Send timely reminders to attorneys and litigation team."
+     ]
+    }
+   ],
+   "notes": "Keep the docket current with every filing, order and appearance. Calendar all deadlines from the scheduling order and send reminders to the attorneys and litigation team in good time."
+  },
+  {
+   "layout": "content",
+   "kicker": "Stage 4: Litigation",
+   "title": "Key Duties of the Legal Assistant",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "3. Assist with Discovery Process"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Organize, review, and gather responsive documents requested by the government during discovery.",
+      "Create indexed discovery binders or digital folders for ease of attorney review.",
+      "Track outgoing and incoming Requests for Production (RFPs), Interrogatories, and Requests for Admission.",
+      "Assist in preparing draft responses to discovery requests, including gathering exhibits and medical summaries."
+     ]
+    }
+   ],
+   "notes": "Gather and organize documents the government requests in discovery. Build indexed binders or folders for attorney review, track RFPs, interrogatories and requests for admission, and help draft responses with exhibits and medical summaries."
+  },
+  {
+   "layout": "content",
+   "kicker": "Stage 4: Litigation",
+   "title": "Key Duties of the Legal Assistant",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "4. Maintain Communication with Client"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Coordinate with the client to obtain discovery-related materials (e.g., updated medical records, employment details).",
+      "Provide updates on the litigation progress and explain next steps as authorized."
+     ]
+    }
+   ],
+   "notes": "Work with the client to collect discovery materials such as updated medical records or employment details. Keep them updated on litigation progress and explain next steps as the attorney authorizes."
+  },
+  {
+   "layout": "content",
+   "kicker": "Stage 4: Litigation",
+   "title": "Key Duties of the Legal Assistant",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "5. Support the Legal Team During Pretrial Phase"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Help assemble exhibits, witness lists, and deposition preparation materials.",
+      "Arrange service of process, subpoenas, and manage communication with expert witnesses, if applicable.",
+      "Prepare summaries or reports to keep the attorney informed of discovery progress and any compliance issues."
+     ]
+    }
+   ],
+   "notes": "Before trial, help assemble exhibits, witness lists and deposition materials. Arrange service and subpoenas, handle communication with expert witnesses, and report on discovery progress and compliance issues."
+  },
+  {
+   "layout": "content",
+   "kicker": "Stage 5: Resolution",
+   "title": "Stage 5: Resolution and Compensation",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Process Flow: Claims can be resolved in several ways. The government may offer an Elective Option (EO) payout for certain illnesses, which provides a faster, guaranteed payment. If the EO is not offered or is rejected, the case proceeds toward a negotiated settlement or, potentially, a trial."
+    }
+   ],
+   "notes": "Claims can end in several ways. The government may offer an Elective Option payout, which is faster and guaranteed. If there is no EO or it is rejected, the case moves toward a negotiated settlement or trial."
+  },
+  {
+   "layout": "content",
+   "kicker": "Stage 5: Resolution",
+   "title": "Stage 5: Resolution and Compensation",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Legal Assistant's Role"
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Elective Option",
+       "text": "If offered, the assistant informs the client about the EO, explains terms, and submits paperwork within deadlines (60 days to accept, 14 days to complete forms)."
+      },
+      {
+       "title": "Settlement/Trial",
+       "text": "The assistant prepares settlement documents and manages lien resolution with the VA for compliance. In trial cases, they support by organizing exhibits, preparing trial binders, and coordinating with witnesses."
+      }
+     ]
+    }
+   ],
+   "notes": "On the EO path, you tell the client about the offer, explain the terms and submit paperwork on time: 60 days to accept and 14 days to complete forms. On the settlement or trial path, you prepare settlement documents, handle VA lien resolution and support trial preparation."
+  },
+  {
+   "layout": "content",
+   "kicker": "Stage 5: Resolution",
+   "title": "Key Duties of the Legal Assistant",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "A. Elective Option (EO) Path"
+    },
+    {
+     "type": "p",
+     "text": "1. Communicate the Elective Option Offer:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Notify the client promptly of the EO offer received from the Department of the Navy.",
+      "Clearly explain the terms, deadlines, and implications of accepting the offer in plain language."
+     ]
+    }
+   ],
+   "notes": "When an EO offer arrives from the Navy, notify the client right away. Explain the terms, deadlines and what accepting means, in plain language."
+  },
+  {
+   "layout": "content",
+   "kicker": "Stage 5: Resolution",
+   "title": "Key Duties of the Legal Assistant",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "A. Elective Option (EO) Path"
+    },
+    {
+     "type": "p",
+     "text": "2. Coordinate Client Acceptance:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Track the 60-day deadline to accept the offer and the 14-day deadline to complete necessary paperwork.",
+      "Assist the client with signing and returning acceptance forms and required authorizations."
+     ]
+    }
+   ],
+   "notes": "Track two deadlines: 60 days to accept the EO offer and 14 days to complete the paperwork. Help the client sign and return the acceptance forms and authorizations."
+  },
+  {
+   "layout": "content",
+   "kicker": "Stage 5: Resolution",
+   "title": "Key Duties of the Legal Assistant",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "A. Elective Option (EO) Path"
+    },
+    {
+     "type": "p",
+     "text": "3. Prepare and Submit Required EO Documents:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Compile and upload necessary documentation (e.g., identity verification, payment forms).",
+      "Ensure all materials are submitted within deadline through the Navy's EO portal or designated channel.",
+      "Save submission receipts and file them in the case record."
+     ]
+    }
+   ],
+   "notes": "Compile and upload the EO documents, such as identity verification and payment forms. Submit everything on time through the Navy's EO portal and file the receipts in the case record."
+  },
+  {
+   "layout": "content",
+   "kicker": "Stage 5: Resolution",
+   "title": "Key Duties of the Legal Assistant",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "B. Settlement or Trial Path"
+    },
+    {
+     "type": "p",
+     "text": "4. Prepare Settlement Documents:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Draft or fill out settlement agreements, releases, and closing documents for attorney review.",
+      "Coordinate with the client to finalize and execute all paperwork required to process the settlement."
+     ]
+    }
+   ],
+   "notes": "Draft settlement agreements, releases and closing documents for attorney review. Then work with the client to sign and finalize everything needed to process the settlement."
+  },
+  {
+   "layout": "content",
+   "kicker": "Stage 5: Resolution",
+   "title": "Key Duties of the Legal Assistant",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "B. Settlement or Trial Path"
+    },
+    {
+     "type": "p",
+     "text": "5. Manage VA and Other Lien Resolution:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Initiate lien checks with the Veterans Administration (VA) and other payors (e.g., Medicare, Medicaid, private insurers).",
+      "Track lien balances and work with lien resolution vendors or government agencies to resolve them.",
+      "Ensure that all liens are satisfied or negotiated prior to disbursement to avoid legal or financial penalties."
+     ]
+    }
+   ],
+   "notes": "Start lien checks with the VA and other payors like Medicare, Medicaid and private insurers. Track balances, work with vendors or agencies to resolve them, and make sure every lien is settled before disbursement."
+  },
+  {
+   "layout": "content",
+   "kicker": "Stage 5: Resolution",
+   "title": "Key Duties of the Legal Assistant",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "B. Settlement or Trial Path"
+    },
+    {
+     "type": "p",
+     "text": "6. Coordinate Disbursement Process:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Prepare disbursement sheets or breakdowns showing attorney fees, costs, and lien withholdings.",
+      "Assist in coordinating trust account disbursements in compliance with state bar and client instructions."
+     ]
+    }
+   ],
+   "notes": "Prepare disbursement sheets that show attorney fees, costs and lien withholdings. Help coordinate trust account disbursements in line with state bar rules and client instructions."
+  },
+  {
+   "layout": "content",
+   "kicker": "Stage 5: Resolution",
+   "title": "Key Duties of the Legal Assistant",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "C. Trial Preparation (If Case Proceeds to Court)"
+    },
+    {
+     "type": "p",
+     "text": "7. Organize Trial Exhibits and Evidence:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Create exhibit binders, ensuring proper labeling and indexing.",
+      "Coordinate the preparation of visual aids, medical timelines, and expert reports."
+     ]
+    }
+   ],
+   "notes": "If the case goes to trial, build labeled and indexed exhibit binders. Coordinate visual aids, medical timelines and expert reports."
+  },
+  {
+   "layout": "content",
+   "kicker": "Stage 5: Resolution",
+   "title": "Key Duties of the Legal Assistant",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "C. Trial Preparation (If Case Proceeds to Court)"
+    },
+    {
+     "type": "p",
+     "text": "8. Prepare Witness Coordination Materials:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Schedule and confirm witness availability for trial dates.",
+      "Prepare and send subpoenas, travel logistics, and witness packets as needed."
+     ]
+    }
+   ],
+   "notes": "Schedule witnesses and confirm their availability for trial. Prepare and send subpoenas, travel arrangements and witness packets as needed."
+  },
+  {
+   "layout": "content",
+   "kicker": "Stage 5: Resolution",
+   "title": "Key Duties of the Legal Assistant",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "C. Trial Preparation (If Case Proceeds to Court)"
+    },
+    {
+     "type": "p",
+     "text": "9. Provide Ongoing Trial Support:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Assist attorneys at trial or in the lead-up by managing documents, tracking exhibits, and handling courtroom technology or logistics."
+     ]
+    }
+   ],
+   "notes": "During trial and the lead-up, support the attorneys by managing documents, tracking exhibits and handling courtroom technology and logistics."
+  },
+  {
+   "layout": "section",
+   "kicker": "Mass Tort",
+   "title": "Thank You",
+   "blocks": [],
+   "notes": "That completes the Camp Lejeune training. Review the five stages and your duties in each one, and bring any questions to the next session."
+  }
+ ]
+}

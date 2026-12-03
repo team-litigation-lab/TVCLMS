@@ -1,0 +1,266 @@
+{
+ "title": "Claims Specialist Training",
+ "course": "Foundational",
+ "source": "canva:DAGvPSukyvs",
+ "slides": [
+  {
+   "layout": "cover",
+   "kicker": "Claims Specialist Training",
+   "title": "3 Clues, 1 Claim",
+   "subtitle": "Spot the connection. Understand the term.",
+   "blocks": [],
+   "notes": "Welcome to Claims Specialist Training. We start with a game called 3 Clues, 1 Claim. The goal is to spot the connection between pictures and understand the terms a claims specialist uses every day."
+  },
+  {
+   "layout": "content",
+   "kicker": "3 Clues, 1 Claim",
+   "title": "How to Play",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "1. You will be shown three pictures that all relate to a term used when you're working as a claims specialist. The connection might be literal, symbolic, or conceptual.",
+      "2. Your task is to identify the one word that links all three images.",
+      "3. Once you've guessed the word, share the relationship of the term(s) in today's training."
+     ]
+    }
+   ],
+   "notes": "Here is how the game works. You will see three pictures that point to one term a claims specialist uses. Name the word that links them, then explain how that term connects to today's training."
+  },
+  {
+   "layout": "section",
+   "kicker": "Claims Specialist Training",
+   "title": "Ready?",
+   "blocks": [],
+   "notes": "Let's get started. Look closely at each set of three pictures and think about what links them before you call out your answer."
+  },
+  {
+   "layout": "content",
+   "kicker": "3 Clues, 1 Claim",
+   "title": "Clue Set 1",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Three pictures: a passenger waving at a car, an Uber car, and a ride-booking app map. The answer has two words."
+    }
+   ],
+   "notes": "Here is the first set of clues: someone being picked up by a car, an Uber vehicle, and a ride-booking app on a phone. The blanks show the answer is two words. What term links all three?"
+  },
+  {
+   "layout": "content",
+   "kicker": "3 Clues, 1 Claim",
+   "title": "Answer: Ridesharing Company",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "Ridesharing Company"
+    }
+   ],
+   "notes": "The answer is ridesharing company. Think about how a ridesharing company may come up in a claim, for example when an accident involves a ride booked through an app."
+  },
+  {
+   "layout": "content",
+   "kicker": "3 Clues, 1 Claim",
+   "title": "Clue Set 2",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Three pictures: a person working at a computer, a desk with claim paperwork, and a person reviewing documents. The answer has two words."
+    }
+   ],
+   "notes": "Second set of clues: people working at desks and reviewing paperwork and files. The answer has two words. What role do these pictures describe?"
+  },
+  {
+   "layout": "content",
+   "kicker": "3 Clues, 1 Claim",
+   "title": "Answer: Claims Specialist",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "Claims Specialist"
+    }
+   ],
+   "notes": "The answer is claims specialist, the role we are training for today. Ask the group what they think a claims specialist does day to day."
+  },
+  {
+   "layout": "content",
+   "kicker": "3 Clues, 1 Claim",
+   "title": "Clue Set 3",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Three pictures: a person reading a document, a contract with two toy cars, and a hand holding a house key. The answer has two words."
+    }
+   ],
+   "notes": "Third set of clues: a person reading a document, two cars beside a contract, and a house with keys. The answer has two words. What kind of coverage links them?"
+  },
+  {
+   "layout": "content",
+   "kicker": "3 Clues, 1 Claim",
+   "title": "Answer: Liability Insurance",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "Liability Insurance"
+    }
+   ],
+   "notes": "The answer is liability insurance. It covers damage or injury the insured causes to others, which is why it is central to the claims we handle."
+  },
+  {
+   "layout": "content",
+   "kicker": "3 Clues, 1 Claim",
+   "title": "Clue Set 4",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Three pictures: a damaged car, an injured person on a stretcher with paramedics, and a person with a leg cast next to a fallen ladder. The answer is one word."
+    }
+   ],
+   "notes": "Fourth set of clues: a damaged car, paramedics with an injured person, and someone with a broken leg after a fall. The answer is one word. What links them?"
+  },
+  {
+   "layout": "content",
+   "kicker": "3 Clues, 1 Claim",
+   "title": "Answer: Accident",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "Accident"
+    }
+   ],
+   "notes": "The answer is accident. Every claim starts with an incident like this, whether it is a car crash or a fall, and it is the event the claim is built around."
+  },
+  {
+   "layout": "content",
+   "kicker": "3 Clues, 1 Claim",
+   "title": "Clue Set 5",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Three pictures: a wrecked car, a broken package marked fragile, and a collapsed, damaged room. The answer has two words."
+    }
+   ],
+   "notes": "Fifth set of clues: a wrecked car, a broken fragile package, and a damaged room. The answer is two words. What links them?"
+  },
+  {
+   "layout": "content",
+   "kicker": "3 Clues, 1 Claim",
+   "title": "Answer: Property Damage",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "Property Damage"
+    }
+   ],
+   "notes": "The answer is property damage. It covers harm to things like vehicles, belongings, or buildings, as opposed to injuries to people."
+  },
+  {
+   "layout": "content",
+   "kicker": "3 Clues, 1 Claim",
+   "title": "Clue Set 6",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Three pictures: a calendar with a pin on a date, a before-and-after body comparison, and a rose on a gravestone. The answer has three words."
+    }
+   ],
+   "notes": "Sixth set of clues: a pinned calendar date, a before-and-after picture, and a rose on a gravestone. The answer is three words. What term do these point to?"
+  },
+  {
+   "layout": "content",
+   "kicker": "3 Clues, 1 Claim",
+   "title": "Answer: Date of Loss",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "Date of Loss"
+    }
+   ],
+   "notes": "The answer is date of loss, the date the incident happened. It is one of the first details we confirm on any claim."
+  },
+  {
+   "layout": "content",
+   "kicker": "3 Clues, 1 Claim",
+   "title": "Clue Set 7",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Three pictures: an ankle being bandaged, a person in a neck brace and wheelchair, and a physical therapy session. The answer has two words."
+    }
+   ],
+   "notes": "Seventh set of clues: a bandaged ankle, a person in a neck brace, and a physical therapy session. The answer is two words. What links them?"
+  },
+  {
+   "layout": "content",
+   "kicker": "3 Clues, 1 Claim",
+   "title": "Answer: Personal Injury",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "Personal Injury"
+    }
+   ],
+   "notes": "The answer is personal injury, meaning harm to a person's body or health caused by an accident. These are the injury claims we support."
+  },
+  {
+   "layout": "content",
+   "kicker": "3 Clues, 1 Claim",
+   "title": "Clue Set 8",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Three pictures: hands that just missed a falling ball, a pile of phone cases, and two hands letting go of each other. The answer has two words."
+    }
+   ],
+   "notes": "Eighth set of clues: a dropped ball, a stack of phone cases, and hands letting go. The answer is two words. Think of a play on words."
+  },
+  {
+   "layout": "content",
+   "kicker": "3 Clues, 1 Claim",
+   "title": "Answer: Dropped Cases",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "Dropped Cases"
+    }
+   ],
+   "notes": "The answer is dropped cases, meaning cases the firm is no longer pursuing. Discuss why a case might be dropped and what that means for the claim file."
+  },
+  {
+   "layout": "content",
+   "kicker": "3 Clues, 1 Claim",
+   "title": "Clue Set 9",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Three pictures: a founding document on a flag, a speaker addressing a crowd, and an old written scroll. The answer has two words."
+    }
+   ],
+   "notes": "Last set of clues: a founding document, a speaker making an announcement, and an old written scroll. The answer is two words. Which insurance document does this suggest?"
+  },
+  {
+   "layout": "content",
+   "kicker": "3 Clues, 1 Claim",
+   "title": "Answer: Declaration Page",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "Declaration Page"
+    }
+   ],
+   "notes": "The answer is declaration page, the part of an insurance policy that lists the insured, the coverage, and the limits. We use it to confirm what coverage is available."
+  },
+  {
+   "layout": "content",
+   "kicker": "3 Clues, 1 Claim",
+   "title": "Congratulations",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Your brain is in shape!"
+    }
+   ],
+   "notes": "Congratulations, you finished the game. Take a moment to recap the terms we covered: ridesharing company, claims specialist, liability insurance, accident, property damage, date of loss, personal injury, dropped cases, and declaration page."
+  }
+ ]
+}

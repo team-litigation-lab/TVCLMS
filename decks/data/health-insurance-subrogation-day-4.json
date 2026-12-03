@@ -1,0 +1,1127 @@
+{
+ "title": "Health Insurance Subrogation Day 4",
+ "course": "Health Subro",
+ "source": "canva:DAHcoEdB1y4",
+ "slides": [
+  {
+   "layout": "cover",
+   "kicker": "Health Insurance Subrogation · Day 4",
+   "title": "Health Insurance Subrogation Training",
+   "subtitle": "Day 4",
+   "blocks": [],
+   "notes": "Welcome to Day 4 of health insurance subrogation training. Today we cover three topics that come up on almost every injury file: the collateral source rule, Medicare, and Medicaid. As a Closing Specialist you will not argue these rules in court, but you will live with their consequences when you request liens, read conditional payment letters and get a case ready to disburse. Keep your questions coming as we go."
+  },
+  {
+   "layout": "content",
+   "kicker": "Day 4",
+   "title": "Table of Contents",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Collateral Source Rule",
+      "Medicare",
+      "Medicaid"
+     ]
+    }
+   ],
+   "notes": "Here is our roadmap for today. We start with the collateral source rule, which explains why health insurance payments do not simply reduce what the defendant owes. Then we spend most of the day on Medicare: opening subrogation, the conditional payment letter, the portal, the final demand and timely filing. We finish with Medicaid, hospital liens and how the two programs compare."
+  },
+  {
+   "layout": "section",
+   "kicker": "Health Insurance Subrogation",
+   "title": "Collateral Source Rule",
+   "blocks": [],
+   "notes": "Part one is the collateral source rule. In plain terms, it deals with whether a defendant can point to the client's other sources of payment, like health insurance, to reduce what the defendant owes. It matters to us because it shapes what information we share with the insurance companies and how health insurance liens end up on our files."
+  },
+  {
+   "layout": "content",
+   "kicker": "Collateral Source Rule",
+   "title": "Collateral Source Rule",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "Refrain from sharing the defendant's auto insurance details to prevent the insurance company from notifying the defendant about health insurance, potentially leading to a lien on the file. Decide whether to release the information if health insurance subrogation requires the auto insurance details."
+    }
+   ],
+   "notes": "Start with the practical rule. Do not volunteer the defendant's auto insurance details to the health insurer. If the health insurer has those details, it can notify the defendant's carrier about its payments, and that can lead to a lien being placed on the file. When the health insurance subrogation unit actually requires the auto insurance details, that becomes a decision to make about whether to release them, not an automatic yes."
+  },
+  {
+   "layout": "content",
+   "kicker": "Collateral Source Rule",
+   "title": "Collateral Source Rule",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The Collateral Source Rule does not apply uniformly in all states. While it is a widely accepted principle in many jurisdictions, states differ in how they apply or modify the rule. Some states strictly uphold the rule, while others have limited or eliminated its application through statutes or case law."
+    }
+   ],
+   "notes": "The first big point is that this rule is not the same everywhere. It is widely accepted, but each state decides how to apply it. Some states uphold it strictly. Others have limited it or eliminated it, either through statutes passed by the legislature or through case law from the courts. So whenever the rule comes up on a file, the first question is always which state's law applies."
+  },
+  {
+   "layout": "content",
+   "kicker": "Collateral Source Rule",
+   "title": "Collateral Source Rule: Fully Enforced",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "In some states, the Collateral Source Rule is fully enforced, meaning that a defendant cannot introduce evidence of payments from other sources (such as insurance or benefits) to reduce their liability for damages. States like California, New York, Nevada and Illinois generally adhere to this traditional rule."
+    }
+   ],
+   "notes": "In states that fully enforce the rule, the defendant cannot bring in evidence that the client's bills were paid by insurance or benefits in order to reduce what the defendant owes. The slide names California, New York, Nevada and Illinois as states that generally follow this traditional rule. Notice Nevada on that list, since many of our files are Nevada files."
+  },
+  {
+   "layout": "content",
+   "kicker": "Collateral Source Rule",
+   "title": "Collateral Source Rule: Modified",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Some states have modified the rule to allow defendants to introduce evidence of collateral sources in certain circumstances, which may reduce the plaintiff's recovery."
+    }
+   ],
+   "notes": "Other states have modified the rule. In those states, a defendant may be allowed to introduce evidence of collateral sources, like health insurance payments, in certain circumstances. The effect is that the plaintiff's recovery may be reduced. The words to remember are certain circumstances: a modified rule is not the same as no rule, so the details depend on the state."
+  },
+  {
+   "layout": "content",
+   "kicker": "Collateral Source Rule",
+   "title": "Collateral Source Rule: Examples",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Florida",
+       "text": "The rule is limited, and the court can consider certain types of collateral source payments."
+      },
+      {
+       "title": "Texas",
+       "text": "Has made exceptions, particularly in medical malpractice cases, where evidence of collateral source payments might be admissible."
+      }
+     ]
+    }
+   ],
+   "notes": "Here are two examples of modified rules. In Florida the rule is limited, and the court can consider certain types of collateral source payments. Texas has made exceptions, particularly in medical malpractice cases, where evidence of collateral source payments might be admissible. You do not need to memorize every state, but you should recognize that the answer changes depending on the state and the type of case."
+  },
+  {
+   "layout": "content",
+   "kicker": "Collateral Source Rule",
+   "title": "Collateral Source Rule in Nevada",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "In Nevada, the Collateral Source Rule prohibits defendants from reducing liability by showing plaintiffs received compensation from third parties. Defendants are held fully responsible for damages caused, without benefiting from plaintiffs' outside compensation."
+    }
+   ],
+   "notes": "Now Nevada specifically. In Nevada, the rule prohibits defendants from reducing their liability by showing that the plaintiff received compensation from third parties. The defendant is held fully responsible for the damages it caused and does not benefit from the client's outside compensation, such as health insurance. That is one reason the health insurer, not the defendant, ends up asking to be paid back from the settlement."
+  },
+  {
+   "layout": "content",
+   "kicker": "Collateral Source Rule",
+   "title": "Collateral Source Rule",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "The application of the Collateral Source Rule varies by state, and in many cases its scope is either restricted or completely removed. It's essential to check the specific statutes or case law in your jurisdiction to understand how the rule applies."
+    }
+   ],
+   "notes": "To wrap up this part: the rule varies by state, and in many states its scope has been restricted or removed entirely. The takeaway is a habit, not a memorized list. Check the specific statutes or case law in the jurisdiction of the case to understand how the rule applies. If you are unsure, raise it with the attorney before you assume anything."
+  },
+  {
+   "layout": "section",
+   "kicker": "Health Insurance Subrogation",
+   "title": "Medicare",
+   "blocks": [],
+   "notes": "Part two is Medicare, the largest section of today. We will cover who Medicare covers, how to open subrogation, the conditional payment letter, why lien letters are crucial, the Medicare portal, the final demand, and the timely filing rules for providers. Medicare liens carry real consequences for the client and the firm, so this section deserves your full attention."
+  },
+  {
+   "layout": "content",
+   "kicker": "Medicare",
+   "title": "Medicare",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Medicare is for individuals who are 65 years of age and older, or people under 65 who are disabled or infirm. Disability is determined by the Social Security Administration."
+    },
+    {
+     "type": "p",
+     "text": "Sample Medicare cards show the beneficiary name, the Medicare number, and the hospital and medical coverage with their effective dates."
+    }
+   ],
+   "notes": "Medicare is for people who are sixty-five or older, or people under sixty-five who are disabled or infirm. Disability is determined by the Social Security Administration. The picture shows sample Medicare cards so you know what you are looking for in the client's documents: the beneficiary name, the Medicare number, and the hospital and medical coverage with their effective dates."
+  },
+  {
+   "layout": "content",
+   "kicker": "Medicare",
+   "title": "Opening Medicare Subrogation",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "To open subrogation, you will need to send a Letter of Representation and HIPAA to the Coordination of Benefits and Recovery Center of Medicare, or open a claim in the Medicare Portal."
+    }
+   ],
+   "notes": "To open Medicare subrogation, you send a letter of representation and a HIPAA authorization to Medicare's Coordination of Benefits and Recovery Center, or you open a claim in the Medicare portal. The sample card is shown again because you will need the client's Medicare information to do either. A common mistake is waiting to open the claim. Ask the group: where on the card do you find the Medicare number?"
+  },
+  {
+   "layout": "content",
+   "kicker": "Medicare",
+   "title": "Exemption",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Medicare clients are an exception: subrogation should be initiated whether or not they received treatment under Medicare."
+    },
+    {
+     "type": "h",
+     "text": "How it works"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Report the claim to the BCRC",
+      "Review the Conditional Payment Letter",
+      "Pay the final demand; get it closed"
+     ]
+    }
+   ],
+   "notes": "This slide is about Medicare clients being treated differently from other clients. The point is that subrogation should be initiated for a Medicare client whether or not the client actually received treatment under Medicare. Do not skip opening Medicare just because the client tells you their bills went somewhere else. We will see why on the next slides: the settlement process depends on the paperwork Medicare produces."
+  },
+  {
+   "layout": "content",
+   "kicker": "Medicare",
+   "title": "Medicare and Conditional Payment Letter",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "Initiate the Medicare process early in cases, even if not used for treatment, to obtain a Conditional Payment Letter for the settlement release and prevent delays."
+    }
+   ],
+   "notes": "Start the Medicare process early in every case with a Medicare client, even if Medicare was not used for treatment. The reason is the conditional payment letter. You will need it for the settlement release, and if you only ask for it at the end, the file sits waiting on Medicare. Early requests prevent delays for the client. Ask the group: when in the life of a file should the Medicare request go out?"
+  },
+  {
+   "layout": "content",
+   "kicker": "Medicare",
+   "title": "Medicare and Conditional Payment Letter",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "A Conditional Payment Letter from Medicare is a crucial document in cases where Medicare has made payments related to an injury or illness that is also subject to another party's liability."
+    }
+   ],
+   "notes": "A conditional payment letter is a crucial document whenever Medicare has paid for treatment related to an injury or illness that another party is liable for. Those payments are called conditional because Medicare expects to be repaid from the recovery. Review the letter like any lien ledger: check the dates, the providers, and whether each charge relates to the accident."
+  },
+  {
+   "layout": "content",
+   "kicker": "Medicare",
+   "title": "Medicare and Conditional Payment Letter",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The letter details the payments Medicare has made for medical expenses related to the claim and indicates the amount Medicare expects to be reimbursed."
+    }
+   ],
+   "notes": "So what is in the letter? It details the payments Medicare has made for medical expenses related to the claim, and it shows the amount Medicare expects to be reimbursed. That second number is the one that will follow the file to closing. Remember it is not yet the final demand; it is Medicare's running picture of what it has paid."
+  },
+  {
+   "layout": "content",
+   "kicker": "Medicare",
+   "title": "Medicare and Conditional Payment Letter",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Medicare Secondary Payer (MSP) Statute: 42 U.S.C. 1395y(b)(2)"
+    },
+    {
+     "type": "p",
+     "text": "Medicare \"may not\" pay if medical expenses can be reasonably expected to be paid under WC, auto, liability or no-fault insurance (including self-insurance)."
+    }
+   ],
+   "notes": "This is the law behind it, the Medicare Secondary Payer statute, at 42 U.S.C. 1395y(b)(2). Medicare may not pay if medical expenses can reasonably be expected to be paid under workers' compensation, auto, liability or no-fault insurance, including self-insurance. That is why Medicare is treated as secondary on injury cases. Ask the group: name the types of coverage listed here that put Medicare in the secondary position."
+  },
+  {
+   "layout": "content",
+   "kicker": "Medicare",
+   "title": "Medicare and Conditional Payment Letter",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "However, Medicare may make payments and later seek reimbursement, making all of their payments \"conditional\" upon locating a primary payer."
+    }
+   ],
+   "notes": "Here is the twist. Even though Medicare should not pay when another payer is expected to, Medicare may still make payments and then seek reimbursement later. That makes all of those payments conditional, meaning conditional on locating a primary payer. On our files, the primary payer is usually the liability settlement, so Medicare's conditional payments are repaid from it."
+  },
+  {
+   "layout": "content",
+   "kicker": "Medicare",
+   "title": "Why Medicare Lien Letters Are Crucial",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The adjuster requires a letter before settling to prevent Medicare from seeking treble damages from any party failing to pay Medicare its lien amount, potentially resulting in Medicare cancellation for the client."
+    }
+   ],
+   "notes": "This is why the letter matters to the other side. The adjuster requires a Medicare letter before settling, because Medicare can seek treble damages from any party that fails to pay Medicare its lien amount. The slide also warns that it can potentially result in Medicare cancellation for the client. So a missing Medicare letter can hold up the settlement itself."
+  },
+  {
+   "layout": "content",
+   "kicker": "Medicare",
+   "title": "Why Medicare Lien Letters Are Crucial",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Treble Damages"
+    },
+    {
+     "type": "callout",
+     "text": "If Medicare's lien is not paid, they can claim up to three (3) times the lien amount from any responsible party, which includes the defendant's insurer, the client's insurer, or the law firm."
+    }
+   ],
+   "notes": "Treble damages means up to three times the lien amount. If Medicare's lien is not paid, Medicare can claim that from any responsible party, and the list includes the defendant's insurer, the client's insurer, or the law firm. So an unpaid Medicare lien is a risk to the firm, not just to the client. Ask the group: who can Medicare pursue if the lien goes unpaid?"
+  },
+  {
+   "layout": "content",
+   "kicker": "Medicare",
+   "title": "Why Medicare Lien Letters Are Crucial",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Medicare shall acquire pertinent information from the law firm prior to providing a Conditional Payment Letter."
+    }
+   ],
+   "notes": "Medicare does not produce the conditional payment letter on its own. It needs pertinent information from the law firm first, which is why we send the letter of representation and HIPAA, or open the claim in the portal. If the information we give is incomplete, the letter is delayed. Make sure the client details and accident information are accurate the first time."
+  },
+  {
+   "layout": "content",
+   "kicker": "Medicare Portal",
+   "title": "Navigating the Medicare Portal: Step 1",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Go to the Medicare Secondary Payer Recovery Portal: https://www.cob.cms.hhs.gov/MSPRP/login. The first screen is the login warning page."
+    }
+   ],
+   "notes": "Now let's walk through the Medicare portal. This is the Medicare Secondary Payer Recovery Portal, and the address is on the slide. The screenshot shows the login warning page you will see first. Go to this link to begin. Over the next slides we will follow the screens step by step, so follow along with the screenshots and note where you click."
+  },
+  {
+   "layout": "content",
+   "kicker": "Medicare Portal",
+   "title": "Navigating the Medicare Portal: Step 2",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "On the Privacy Act statement and attestation of information, scroll down and click I Accept."
+    }
+   ],
+   "notes": "This is step 2 in the Medicare portal. After the login warning you reach the Privacy Act statement and the attestation of information. The marked instruction on the screenshot says to scroll down and click the option I Accept. Read what you are attesting to before you accept, because you are confirming the information you provide is complete and accurate."
+  },
+  {
+   "layout": "content",
+   "kicker": "Medicare Portal",
+   "title": "Navigating the Medicare Portal: Step 3",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "On the MSPRP welcome page, choose Step 1 New Registration or Step 2 Account Setup, then on the Select Account Type screen choose the account type for the person registering."
+    }
+   ],
+   "notes": "This is step 3 in the Medicare portal. The screenshot shows the screen you will see at this point, with the area to look at marked on it. Take a moment to find that marker and notice what you would click or fill in. When you practice in the portal yourself, compare your screen to this one so you know you are in the right place before moving on."
+  },
+  {
+   "layout": "content",
+   "kicker": "Medicare Portal",
+   "title": "Navigating the Medicare Portal: Step 4",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Sign in on the Welcome to the MSPRP page: enter your User Name and Password in the sign-in box on the right."
+    }
+   ],
+   "notes": "This is step 4 in the Medicare portal. The screenshot shows the screen you will see at this point, with the area to look at marked on it. Take a moment to find that marker and notice what you would click or fill in. When you practice in the portal yourself, compare your screen to this one so you know you are in the right place before moving on."
+  },
+  {
+   "layout": "content",
+   "kicker": "Medicare Portal",
+   "title": "Navigating the Medicare Portal: Step 5",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Complete Multi-Factor Authentication. Once signed in, confirm the Associated Account ID shown (your account number and company name)."
+    }
+   ],
+   "notes": "This is step 5 in the Medicare portal. The screenshot shows the screen you will see at this point, with the area to look at marked on it. Take a moment to find that marker and notice what you would click or fill in. When you practice in the portal yourself, compare your screen to this one so you know you are in the right place before moving on."
+  },
+  {
+   "layout": "content",
+   "kicker": "Medicare Portal",
+   "title": "Navigating the Medicare Portal: Step 6",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Request Case Access: use this if you are searching for the status of a claim that is already open.",
+      "Case Listing: use this to see a list of all the cases that you have open.",
+      "Report A Case: open a claim in the Medicare Portal. You need to upload a Consent to Release or Proof of Representation document signed by the member (available at www.cms.gov)."
+     ]
+    }
+   ],
+   "notes": "This is step 6 in the Medicare portal. The screenshot shows the screen you will see at this point, with the area to look at marked on it. Take a moment to find that marker and notice what you would click or fill in. When you practice in the portal yourself, compare your screen to this one so you know you are in the right place before moving on."
+  },
+  {
+   "layout": "content",
+   "kicker": "Medicare Portal",
+   "title": "Navigating the Medicare Portal: Step 7",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Fill in the New Case Request: Case ID, date of incident, Medicare ID, SSN (last digits), last name, beneficiary's date of birth and insurance type (for example, Liability), then click Continue."
+    }
+   ],
+   "notes": "This is step 7 in the Medicare portal. The screenshot shows the screen you will see at this point, with the area to look at marked on it. Take a moment to find that marker and notice what you would click or fill in. When you practice in the portal yourself, compare your screen to this one so you know you are in the right place before moving on."
+  },
+  {
+   "layout": "content",
+   "kicker": "Medicare Portal",
+   "title": "Navigating the Medicare Portal: Step 8",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Review the Case Information page: case ID, Medicare ID, beneficiary name, date of incident, the conditional payment letter mail date and amount, the demand letter mail date and amount, and the balance due."
+    }
+   ],
+   "notes": "This is step 8 in the Medicare portal. The screenshot shows the screen you will see at this point, with the area to look at marked on it. Take a moment to find that marker and notice what you would click or fill in. When you practice in the portal yourself, compare your screen to this one so you know you are in the right place before moving on."
+  },
+  {
+   "layout": "content",
+   "kicker": "Medicare",
+   "title": "Conditional Payment",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The sum that Medicare disbursed for medical treatment is considered \"conditional.\" This means it needs to be reimbursed to Medicare once a case is resolved."
+    },
+    {
+     "type": "callout",
+     "text": "Be sure to allocate this amount to cover the repayment to Medicare."
+    }
+   ],
+   "notes": "Back to the conditional payment itself. The amount Medicare paid for treatment is conditional, which means it must be reimbursed to Medicare once the case is resolved. In practice, be sure to allocate that amount when you prepare the numbers, so the repayment to Medicare is covered before money goes to the client. Never disburse without addressing the Medicare amount."
+  },
+  {
+   "layout": "content",
+   "kicker": "Medicare",
+   "title": "Demand Amount",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "When a case is settled and you've requested a final subrogation lien, Medicare will require you to complete the Settlement Detail Document. This allows Medicare to accurately evaluate the amount owed to them and to assess whether the case qualifies for a reduction."
+    }
+   ],
+   "notes": "Once the case settles and you request the final lien, Medicare requires you to complete the settlement detail document. That information lets Medicare calculate what it is owed and assess whether the case qualifies for a reduction. Make sure the figures match the settlement documents and closing statement exactly, including fees and costs, because inconsistent numbers lead to delays."
+  },
+  {
+   "layout": "content",
+   "kicker": "Medicare",
+   "title": "Fixed % Option for Medicare Members",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "If the case results in a settlement of $5,000 or less, Medicare will agree to accept 25% of the settlement amount, regardless of the size of any lien they may have."
+    },
+    {
+     "type": "callout",
+     "text": "This situation is quite uncommon."
+    }
+   ],
+   "notes": "This is Medicare's fixed percentage option. If the case settles for five thousand dollars or less, Medicare will agree to accept twenty-five percent of the settlement amount, regardless of how large its lien is. As the slide says, this situation is quite uncommon, but know it exists and raise it with your attorney when a small Medicare case comes across your desk."
+  },
+  {
+   "layout": "content",
+   "kicker": "Medicare",
+   "title": "Final Settlement Detail Document",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "When seeking the final subrogation lien and the ultimate \"Demand Amount\" owed to Medicare, ensure you have the following details ready and send them via fax or mail:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Settlement Amount",
+      "Date of Case Resolution",
+      "Med Pay or PIP (if applicable details are available)"
+     ]
+    }
+   ],
+   "notes": "When you ask for the final lien and the demand amount, have these details ready and send them by fax or mail: the settlement amount, the date of case resolution, and Med Pay or PIP if applicable. Pull these from the settlement documents, not from memory. Ask the group: which of these details would you find on the closing statement?"
+  },
+  {
+   "layout": "content",
+   "kicker": "Medicare",
+   "title": "Final Settlement Detail Document",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Attorney's Fees",
+      "Member's Injuries"
+     ]
+    }
+   ],
+   "notes": "The list continues with the attorney's fees and the member's injuries. Together with the settlement amount, resolution date and Med Pay or PIP, these are what Medicare needs to calculate its demand. Pull these from the settlement documents, not from memory."
+  },
+  {
+   "layout": "content",
+   "kicker": "Medicare",
+   "title": "Final Settlement Detail Document: Sample",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Sample form with the filled-in section: total settlement amount, Med Pay or PIP, attorney fees, procurement expenses, the date the case was settled, a description of injuries, and who provided the information."
+    }
+   ],
+   "notes": "Here is what the final settlement detail document looks like. On the left is the full form; on the right is a close-up of the filled-in section with the total settlement amount, med pay or PIP, attorney fees, procurement expenses, the date the case was settled, a description of injuries, and who provided the information. Notice how each item from the previous slide maps onto a line of the form."
+  },
+  {
+   "layout": "content",
+   "kicker": "Medicare",
+   "title": "Medicare Timely Filing Period",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Medical providers, including hospitals, have the option to bill Medicare or seek payment from a third party. However, if they are not compensated or if the case remains unresolved after 12 months, the medical provider or hospital, if they chose not to bill Medicare, cannot pursue the patient or the liability carrier, and all collection efforts must stop."
+    }
+   ],
+   "notes": "Now a rule about providers. Medical providers, including hospitals, can either bill Medicare or seek payment from a third party. But if they are not paid, or the case is still unresolved after twelve months, and they chose not to bill Medicare, they cannot pursue the patient or the liability carrier, and all collection efforts must stop. This can matter a great deal when a provider is asserting a lien on a Medicare client's case."
+  },
+  {
+   "layout": "content",
+   "kicker": "Medicare",
+   "title": "Medicare Timely Filing Period",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "This is in accordance with the Medicare Timely Filing Period. Providers have 12 months from the date of service to submit their claims to Medicare. If they do not, aside from deductibles and co-pays, they cannot pursue the patient or beneficiary for payment."
+    },
+    {
+     "type": "callout",
+     "text": "42 U.S.C. § 1395cc(a)(1)"
+    }
+   ],
+   "notes": "This rule comes from the Medicare timely filing period. Providers have twelve months from the date of service to submit claims to Medicare. If they miss it, apart from deductibles and co-pays, they cannot pursue the patient or beneficiary for payment. The legal reference is 42 U.S.C. section 1395cc(a)(1). When you review a provider bill on a Medicare case, check the dates of service against this window."
+  },
+  {
+   "layout": "content",
+   "kicker": "Medicare",
+   "title": "Medicare Timely Filing Period",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "Legal Reference: This rule is backed by 42 U.S.C. § 1395cc(a)(1), which ensures that patients/beneficiaries are protected from financial liability if a provider neglects to timely bill Medicare."
+    }
+   ],
+   "notes": "The legal reference for this rule is 42 U.S.C. section 1395cc(a)(1). It protects patients and beneficiaries from financial liability when a provider neglects to bill Medicare on time. When you review a provider bill on a Medicare case, check the dates of service against the twelve-month window."
+  },
+  {
+   "layout": "content",
+   "kicker": "Medicare",
+   "title": "Medicare Timely Filing Period: A Safeguard",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "This provision serves as a safeguard to ensure that patients are not unfairly pursued for medical costs that should have been covered by Medicare or a third party but were not properly handled by the medical provider."
+    }
+   ],
+   "notes": "Why does this rule exist? It is a safeguard so patients are not unfairly pursued for costs that should have been covered by Medicare or a third party, but were not properly handled by the provider. For our clients, this is protection: the provider's mistake in billing does not become the client's debt."
+  },
+  {
+   "layout": "content",
+   "kicker": "Medicare",
+   "title": "Medicare Timely Filing Period: A Safeguard",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "Legal Reference: This rule is backed by 42 U.S.C. § 1395cc(a)(1), which ensures that patients/beneficiaries are protected from financial liability if a provider neglects to timely bill Medicare."
+    }
+   ],
+   "notes": "Why does this rule exist? It is a safeguard so patients are not unfairly pursued for costs that should have been covered by Medicare or a third party, but were not properly handled by the provider. The same legal reference applies, 42 U.S.C. section 1395cc(a)(1). For our clients, this is protection: the provider's mistake in billing does not become the client's debt."
+  },
+  {
+   "layout": "content",
+   "kicker": "Medicare",
+   "title": "Choice Between Billing 3rd Party or Medicare",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Medical providers, such as hospitals, can choose to pursue a claim either through a third-party payer (such as a liability insurance company) or directly bill Medicare for services rendered."
+    }
+   ],
+   "notes": "Let's break the rule into parts. First, the choice. Medical providers, such as hospitals, can choose to pursue a claim through a third-party payer, such as a liability insurance company, or they can directly bill Medicare for the services they provided. Which route they choose affects what we see on the file: a Medicare conditional payment, or a provider lien against the settlement."
+  },
+  {
+   "layout": "content",
+   "kicker": "Medicare",
+   "title": "12-Month Timeframe",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "If the provider or hospital is not paid, or if the claim is not resolved (e.g., through settlement) within 12 months, and they opt not to bill Medicare, they must cease all collection efforts against both the patient and the liability carrier."
+    }
+   ],
+   "notes": "Second, the twelve-month timeframe. If the provider is not paid, or the claim is not resolved, for example through settlement, within twelve months, and the provider opted not to bill Medicare, it must stop all collection efforts against both the patient and the liability carrier."
+  },
+  {
+   "layout": "content",
+   "kicker": "Medicare",
+   "title": "12-Month Timeframe",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Providers have 12 months from the date of service to bill Medicare. This period is referred to as Medicare's Timely Filing Requirement."
+    }
+   ],
+   "notes": "Providers have twelve months from the date of service to bill Medicare, and that is called Medicare's timely filing requirement. Keep both dates in mind when a provider lien comes in on a Medicare client's file."
+  },
+  {
+   "layout": "content",
+   "kicker": "Medicare",
+   "title": "Consequences for Failing to Bill Medicare",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "If the provider or hospital fails to bill Medicare within this 12-month window, they cannot pursue the patient or the beneficiary for payment, except for any deductibles or co-pays that apply under Medicare rules."
+    }
+   ],
+   "notes": "Third, the consequences. If the provider or hospital fails to bill Medicare within the twelve-month window, it cannot pursue the patient or the beneficiary for payment. The only exception is any deductibles or co-pays that apply under Medicare rules. So when a provider on a Medicare case is chasing the full bill well past a year, flag it for the attorney."
+  },
+  {
+   "layout": "content",
+   "kicker": "Medicare",
+   "title": "CMS' Liability Insurance Billing Policy",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "According to CMS' (Centers for Medicare & Medicaid Services) Liability Insurance Billing Policy, medical providers must adhere to the following guidelines regarding billing and collection efforts when dealing with liability insurance claims:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Medicare Timely Filing Period: Providers have 12 months from the date of service to bill Medicare."
+     ]
+    }
+   ],
+   "notes": "This rule is also part of CMS policy. CMS is the Centers for Medicare and Medicaid Services. Its liability insurance billing policy sets guidelines that providers must follow on billing and collection when there is a liability insurance claim. The first guideline is the timely filing period we just covered: twelve months from the date of service to bill Medicare."
+  },
+  {
+   "layout": "content",
+   "kicker": "Medicare",
+   "title": "Requirement to Drop Claims",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "If the liability insurance claim has not been paid or settled before the expiration of the Medicare Timely Filing Period, providers are required to drop all claims or liens against the liability insurer or the beneficiary."
+    }
+   ],
+   "notes": "The next guideline is the requirement to drop claims. If the liability claim has not been paid or settled before the timely filing period expires, the provider must drop all claims or liens against the liability insurer or the beneficiary. On a Medicare client's file, a provider lien that is past this point deserves a closer look."
+  },
+  {
+   "layout": "content",
+   "kicker": "Medicare",
+   "title": "Requirement to Drop Claims",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "This means that once the 12-month filing period passes, all collection efforts must cease, and the provider can no longer seek payment from either the beneficiary or the liability insurance company."
+    }
+   ],
+   "notes": "Once the twelve months pass, collection must stop. The provider can no longer seek payment from either the beneficiary or the liability insurance company. On a Medicare client's file, a provider lien that is past this point deserves a closer look."
+  },
+  {
+   "layout": "content",
+   "kicker": "Medicare",
+   "title": "Exception",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "If the liability insurance claim was paid or settled before the expiration of the Medicare Timely Filing Period, the provider may pursue payment from the liability insurer."
+    }
+   ],
+   "notes": "There is an exception. If the liability claim was paid or settled before the timely filing period expired, the provider may pursue payment from the liability insurer. So the key facts are the date of service and the date of settlement. Ask the group: which two dates do you compare?"
+  },
+  {
+   "layout": "content",
+   "kicker": "Medicare",
+   "title": "Exception",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "However, once the timely filing period ends and no settlement or payment has been made, they are no longer allowed to continue billing efforts."
+    }
+   ],
+   "notes": "But once the period ends with no settlement or payment, the provider can no longer continue billing. So the key facts are the date of service and the date of settlement. Ask the group: which two dates do you compare?"
+  },
+  {
+   "layout": "content",
+   "kicker": "Hospitals",
+   "title": "Hospitals: Contracted with the Insurer",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "If the hospital has a contract with the insurance provider: the hospital is required to submit a claim and must accept the agreed-upon contracted rate. If the hospital declines to file a claim, the lien becomes invalid."
+    }
+   ],
+   "notes": "Now hospitals. If the hospital has a contract with the client's insurance provider, it must submit a claim and accept the agreed contracted rate. If it declines to file the claim, the lien becomes invalid. Ask the group: what do you check first when a hospital lien arrives?"
+  },
+  {
+   "layout": "content",
+   "kicker": "Hospitals",
+   "title": "Hospitals: No Contract with the Insurer",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "If the hospital does not have a contract with the insurance provider: the hospital has the option to file a lien and is not obligated to file a claim with the health insurance."
+    }
+   ],
+   "notes": "If the hospital has no contract with the insurer, it may file a lien and is not obligated to bill the health insurance. So whether a contract exists decides whether the hospital's lien stands. Ask the group: what do you check first when a hospital lien arrives?"
+  },
+  {
+   "layout": "content",
+   "kicker": "Hospitals",
+   "title": "Hospitals: Medicare or Medicaid Clients",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "When a client is covered by Medicare or Medicaid, the hospital has the option to either assert a statutory lien or receive payment through these programs. If the hospital opts to pursue payment via a statutory lien, the lien amount is capped at 55% of the billed charges."
+    },
+    {
+     "type": "callout",
+     "text": "Hospitals are not entitled to UM/UIM benefits, only third-party settlements."
+    }
+   ],
+   "notes": "When the client has Medicare or Medicaid, the hospital can either assert a statutory lien or take payment through the program. If it chooses the statutory lien, the lien is capped at fifty-five percent of the billed charges. Also remember that hospitals are not entitled to UM or UIM benefits, only third-party settlements. Check which funds a hospital lien is being asserted against."
+  },
+  {
+   "layout": "section",
+   "kicker": "Health Insurance Subrogation",
+   "title": "Medicaid",
+   "blocks": [],
+   "notes": "Part three is Medicaid. Medicaid is different from Medicare in who it covers, who runs it and how its liens are handled. Because each state administers its own program, the rules and contacts vary. We will cover what Medicaid is, its subrogation rights, an example process, and some practical tips for settling Medicaid liens, particularly in Nevada."
+  },
+  {
+   "layout": "content",
+   "kicker": "Medicaid",
+   "title": "Medicaid",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Medicaid is a government insurance program designed for individuals of all ages whose income and resources are inadequate to cover healthcare costs."
+    },
+    {
+     "type": "p",
+     "text": "A sample Nevada Medicaid card shows details such as the recipient number."
+    }
+   ],
+   "notes": "Medicaid is a government insurance program for people of all ages whose income and resources are not enough to cover healthcare costs. The picture shows a sample Nevada Medicaid card, so you know what to look for in the client's documents, such as the recipient number. When a client mentions Medicaid, ask for a copy of the card at intake so the claim can be opened early."
+  },
+  {
+   "layout": "content",
+   "kicker": "Medicaid",
+   "title": "Medicaid",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "It operates differently across states and is managed by state and local governments while adhering to federal regulations."
+    },
+    {
+     "type": "callout",
+     "text": "Patients without health insurance can apply for Medicaid at the hospital, provided they meet the income criteria."
+    },
+    {
+     "type": "h",
+     "text": "How it works"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Report the claim to the BCRC",
+      "Review the Conditional Payment Letter",
+      "Pay the final demand; get it closed"
+     ]
+    }
+   ],
+   "notes": "Medicaid operates differently in each state. It is managed by state and local governments, while following federal regulations. Also note that patients without health insurance can apply for Medicaid at the hospital if they meet the income criteria. So a client who had no insurance on the day of the accident may still turn out to have Medicaid paying for treatment. Always ask."
+  },
+  {
+   "layout": "content",
+   "kicker": "Medicaid",
+   "title": "Medicaid",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Medicaid is a critical safety net program that provides healthcare access to millions of low-income individuals, children, pregnant women, the elderly, and those with disabilities."
+    }
+   ],
+   "notes": "Medicaid is a safety net. It provides healthcare to millions of low-income individuals, children, pregnant women, the elderly and people with disabilities. Always confirm which state's program the client is in."
+  },
+  {
+   "layout": "content",
+   "kicker": "Medicaid",
+   "title": "Medicaid",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Its comprehensive coverage and minimal out-of-pocket costs make it vital for those who might otherwise be unable to afford medical care."
+    },
+    {
+     "type": "p",
+     "text": "However, the program's availability and benefits vary significantly from state to state, especially in states that have not expanded Medicaid under the ACA."
+    }
+   ],
+   "notes": "Medicaid offers comprehensive coverage and minimal out-of-pocket costs. But availability and benefits vary a lot from state to state, especially in states that have not expanded Medicaid under the Affordable Care Act. Always confirm which state's program the client is in."
+  },
+  {
+   "layout": "content",
+   "kicker": "Medicaid",
+   "title": "Medicaid Subrogation",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Medicaid subrogation is an important process that allows the program to recover funds from third parties who are responsible for a Medicaid beneficiary's medical expenses. This ensures that Medicaid, as the payer of last resort, is not left bearing costs that should be covered by a liable third party."
+    },
+    {
+     "type": "callout",
+     "text": "Beneficiaries, attorneys, and providers must be aware of these subrogation rights to ensure compliance and avoid legal or financial complications."
+    }
+   ],
+   "notes": "Medicaid also has subrogation rights. It can recover funds from third parties responsible for a beneficiary's medical expenses. Medicaid is the payer of last resort, so it should not be left paying costs a liable third party should cover. Beneficiaries, attorneys and providers all need to know about these rights. For you, that means a Medicaid client's file always needs the Medicaid lien addressed before disbursement."
+  },
+  {
+   "layout": "content",
+   "kicker": "Medicaid",
+   "title": "Medicaid: The Law",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The Medicaid Third Party Liability Statute (42 U.S.C. § 1396a(a)(25)) mandates that states must seek reimbursement from third parties when Medicaid has paid for a beneficiary's care."
+    }
+   ],
+   "notes": "Two federal laws sit behind Medicaid recovery. The first is the Third Party Liability statute, 42 U.S.C. section 1396a(a)(25), which requires states to seek reimbursement from third parties when Medicaid has paid for a beneficiary's care. This is the one that drives liens on our cases."
+  },
+  {
+   "layout": "content",
+   "kicker": "Medicaid",
+   "title": "Medicaid: The Law",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The Medicaid Estate Recovery Program (42 U.S.C. § 1396p) allows states to recover Medicaid payments from the estates of deceased beneficiaries, particularly for long-term care services."
+    }
+   ],
+   "notes": "The second is the Estate Recovery Program, 42 U.S.C. section 1396p, which lets states recover payments from the estates of deceased beneficiaries, particularly for long-term care. It comes up less often on our files than the Third Party Liability statute, but it is good to know it exists."
+  },
+  {
+   "layout": "content",
+   "kicker": "Medicaid",
+   "title": "Medicaid Rules by State",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Each state has its own rules regarding how Medicaid subrogation is enforced. Some states have stricter laws, and others may allow more flexibility in lien reduction or waivers."
+    }
+   ],
+   "notes": "Because Medicaid is state-run, each state has its own rules on how subrogation is enforced. Some states are stricter. Others allow more flexibility in reducing liens or even waiving them. So before you promise a client anything about a Medicaid reduction, find out what the client's state allows. Ask the group: where would you look to learn a state's Medicaid lien rules?"
+  },
+  {
+   "layout": "content",
+   "kicker": "Medicaid",
+   "title": "Example Process in Some States",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "1. Report the third-party liability claim to the State Medicaid Recovery Unit.",
+      "2. Receive Notice of Medicaid Lien: the Medicaid office will place a lien on the case."
+     ]
+    }
+   ],
+   "notes": "Here is an example process from some states. First, report the claim to the state Medicaid recovery unit. Second, receive the notice of lien, which means the Medicaid office has placed a lien on the case."
+  },
+  {
+   "layout": "content",
+   "kicker": "Medicaid",
+   "title": "Example Process in Some States",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "3. Negotiate or Pay the Lien: once the case is settled, Medicaid will provide a final lien amount that needs to be paid.",
+      "4. Submit Settlement Details: provide Medicaid with the final settlement details, including a breakdown of attorney fees, case expenses, and the total recovery amount."
+     ]
+    }
+   ],
+   "notes": "Once the case settles, get the final lien amount to negotiate or pay. Then submit settlement details, including attorney fees, case expenses and the total recovery."
+  },
+  {
+   "layout": "content",
+   "kicker": "Medicaid",
+   "title": "Example Process in Some States",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "5. Lien Satisfaction: after paying Medicaid's lien, obtain a Lien Release to finalize the process."
+     ]
+    }
+   ],
+   "notes": "After paying, obtain a lien release. Ask the group: which step do people most often skip at the very end? The release is the proof that the lien is satisfied, so it belongs in the file."
+  },
+  {
+   "layout": "content",
+   "kicker": "Medicaid",
+   "title": "Tips on Settling a Medicaid Lien",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The contact person will vary based on whether the Medicaid plan is direct or managed through an MCO like Anthem or Silver Summit."
+    },
+    {
+     "type": "callout",
+     "text": "To find the appropriate number for your client's plan, you can search online for Nevada Medicaid contacts."
+    }
+   ],
+   "notes": "Some practical tips. Who you contact depends on whether the plan is direct Medicaid or managed through an MCO, a managed care organization, like Anthem or Silver Summit. To find the right number, search online for Nevada Medicaid contacts."
+  },
+  {
+   "layout": "content",
+   "kicker": "Medicaid",
+   "title": "Tips on Settling a Medicaid Lien",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Unlike some other states that have a statutory reduction formula (such as the Breen-like formula), Nevada does not have such provisions for Medicaid lien reductions."
+    }
+   ],
+   "notes": "Unlike some states with a statutory reduction formula, Nevada has no such provision for Medicaid lien reductions, so reductions are negotiated. Be ready to make a reasoned request rather than relying on a formula."
+  },
+  {
+   "layout": "content",
+   "kicker": "Medicaid",
+   "title": "Tips on Settling a Medicaid Lien",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "According to NRS § 422.293(4): \"If the Department receives notice pursuant to NRS § 422.293001, the Director or a designated representative may, considering the legal services provided by an attorney to obtain a recovery for the recipient, reduce the lien on the proceeds of any recovery.\""
+    }
+   ],
+   "notes": "This is the Nevada statute on reductions. Under NRS 422.293(4), if the Department received notice, the Director or a representative may reduce the lien, considering the attorney's legal services in obtaining the recovery. The catch is notice, which we look at on the next slide."
+  },
+  {
+   "layout": "content",
+   "kicker": "Medicaid",
+   "title": "Tips on Settling a Medicaid Lien",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "This indicates a limitation for bad actors: if you do not proactively inform them of the lien rights initially, they are not obligated to reduce it."
+    }
+   ],
+   "notes": "The catch is notice. If we do not proactively inform Medicaid of its lien rights at the start, it is not obligated to reduce. Giving notice early protects the client's chance at a reduction."
+  },
+  {
+   "layout": "content",
+   "kicker": "Medicaid",
+   "title": "Tips on Settling a Medicaid Lien",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Medicaid is willing to take small reductions when policy limits issues prevent a full recovery, but like many issues in Nevada, it might depend on the adjuster you catch or the day of the week you ask."
+    }
+   ],
+   "notes": "One more practical note. Nevada Medicaid is willing to take small reductions when policy limits prevent a full recovery. But, as the slide says honestly, the result can depend on the adjuster you reach or the day you ask. So be polite, be prepared with the numbers, and if the first answer is no, it may be worth asking again."
+  },
+  {
+   "layout": "section",
+   "kicker": "Health Insurance Subrogation",
+   "title": "Medicaid vs Medicare",
+   "blocks": [],
+   "notes": "To finish, we compare Medicaid and Medicare side by side, and then look at dual-eligible beneficiaries, the clients who have both. Knowing which program pays first and which one recovers first will help you read the liens correctly and make sure neither program is missed at closing."
+  },
+  {
+   "layout": "content",
+   "kicker": "Medicaid vs Medicare",
+   "title": "Medicaid vs Medicare",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Feature — Medicaid · Medicare"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Eligibility — Income-based; low-income families, elderly, disabled · Age 65+, or younger with certain disabilities",
+      "Funding — Joint federal-state funding · Funded by federal government through taxes",
+      "Administration — State-administered (with federal guidelines) · Federally administered"
+     ]
+    }
+   ],
+   "notes": "This table compares the two programs. Medicaid is income-based, jointly funded by federal and state governments, and state-administered. Medicare covers people sixty-five and older or younger people with certain disabilities, and is federally funded and administered."
+  },
+  {
+   "layout": "content",
+   "kicker": "Medicaid vs Medicare",
+   "title": "Medicaid vs Medicare",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Feature — Medicaid · Medicare"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Costs — Low or no cost · Premiums, deductibles, and copayments apply",
+      "Coverage — Comprehensive, varies by state · Divided into Parts A, B, C, and D",
+      "Subrogation — Medicaid can recover from third-party payers · Medicare can recover under the MSP Act"
+     ]
+    }
+   ],
+   "notes": "Continuing the table. Medicaid is low or no cost, with coverage that varies by state, and it can recover from third-party payers. Medicare has premiums, deductibles and copays, is divided into Parts A, B, C and D, and recovers under the MSP Act."
+  },
+  {
+   "layout": "content",
+   "kicker": "Medicaid vs Medicare",
+   "title": "Medicaid vs Medicare: Medicaid",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Medicaid has subrogation rights, meaning it can seek reimbursement from any third-party insurance or settlement for the medical costs it covered.",
+      "Medicaid often recovers payments if there is a personal injury settlement, workers' compensation, or other third-party liability."
+     ]
+    },
+    {
+     "type": "h",
+     "text": "How it works"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Report the claim to the BCRC",
+      "Review the Conditional Payment Letter",
+      "Pay the final demand; get it closed"
+     ]
+    }
+   ],
+   "notes": "Both programs have subrogation rights. Medicaid can seek reimbursement from any third-party insurance or settlement for the medical costs it covered. It often recovers when there is a personal injury settlement, workers' compensation, or other third-party liability. For us, that means a personal injury settlement for a Medicaid client will almost always carry a Medicaid lien."
+  },
+  {
+   "layout": "content",
+   "kicker": "Medicaid vs Medicare",
+   "title": "Medicaid vs Medicare: Medicare",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Medicare also has subrogation rights through its Medicare Secondary Payer (MSP) program, which allows it to recover payments from third-party insurers if Medicare pays for treatment that should be covered by another party."
+    }
+   ],
+   "notes": "Medicare's subrogation rights come through the Medicare Secondary Payer program. It can recover from third-party insurers when it paid for treatment that another party should cover."
+  },
+  {
+   "layout": "content",
+   "kicker": "Medicaid vs Medicare",
+   "title": "Medicaid vs Medicare: Medicare",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "Medicare liens must be settled when beneficiaries receive settlements for injuries where Medicare covered treatment."
+    }
+   ],
+   "notes": "Medicare liens must be settled when beneficiaries receive settlements for injuries where Medicare covered treatment. Remember the treble damages risk from earlier: this lien must be resolved before disbursement."
+  },
+  {
+   "layout": "content",
+   "kicker": "Medicaid vs Medicare",
+   "title": "Dual-Eligible Beneficiaries",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Subrogation for dual-eligible beneficiaries (individuals who qualify for both Medicaid and Medicare) can be a bit complex, as both programs may have subrogation rights, and there are specific rules about which program is the primary payer."
+    }
+   ],
+   "notes": "Some clients qualify for both Medicaid and Medicare. They are called dual-eligible beneficiaries. Their files are a bit more complex because both programs may have subrogation rights, and there are specific rules about which program is the primary payer. When you see both cards in a file, plan on opening and resolving both claims."
+  },
+  {
+   "layout": "content",
+   "kicker": "Medicaid vs Medicare",
+   "title": "Dual-Eligible Beneficiaries",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Primary vs. Secondary Payer"
+    },
+    {
+     "type": "p",
+     "text": "Medicare is typically the primary payer for health services covered by both Medicare and Medicaid. This means that Medicare pays first, and Medicaid only covers costs that Medicare does not, such as premiums, deductibles, coinsurance, or services not covered by Medicare (like long-term care)."
+    }
+   ],
+   "notes": "For dual-eligible clients, Medicare is typically the primary payer. It pays first, and Medicaid only covers what Medicare does not, such as premiums, deductibles, coinsurance, or services Medicare does not cover, like long-term care."
+  },
+  {
+   "layout": "content",
+   "kicker": "Medicaid vs Medicare",
+   "title": "Dual-Eligible Beneficiaries",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Medicaid is considered the payer of last resort, meaning it will only cover remaining balances after all other potential payers (including Medicare) have paid."
+    }
+   ],
+   "notes": "Medicaid is the payer of last resort, covering only remaining balances after every other payer, including Medicare, has paid."
+  },
+  {
+   "layout": "content",
+   "kicker": "Medicaid vs Medicare",
+   "title": "Dual-Eligible Beneficiaries",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Dual-eligible beneficiaries often fall under Coordination of Benefits rules, which ensure that Medicare, Medicaid, and any other responsible third party (such as private health insurance) are properly coordinating payments."
+    },
+    {
+     "type": "callout",
+     "text": "If a third party is liable (like in an accident or workers' compensation case), that third party must pay before Medicare or Medicaid contributes."
+    }
+   ],
+   "notes": "Dual-eligible clients often fall under coordination of benefits rules. Those rules make sure Medicare, Medicaid and any other responsible party, such as private health insurance, coordinate payments properly. And when a third party is liable, like in an accident or workers' compensation case, that third party must pay before Medicare or Medicaid contributes. That is exactly the situation on our injury files."
+  },
+  {
+   "layout": "content",
+   "kicker": "Medicaid vs Medicare",
+   "title": "Dual-Eligible Beneficiaries",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "In situations where both Medicaid and Medicare have paid for services, both programs may assert subrogation rights. However, Medicare will take precedence since it is the primary payer."
+    }
+   ],
+   "notes": "When both programs paid for services, both may assert subrogation rights, but Medicare takes precedence because it is the primary payer."
+  },
+  {
+   "layout": "content",
+   "kicker": "Medicaid vs Medicare",
+   "title": "Dual-Eligible Beneficiaries",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Medicaid will only seek reimbursement for amounts it paid after Medicare and any other primary insurance have been billed."
+    }
+   ],
+   "notes": "Medicaid only seeks reimbursement for what it paid after Medicare and any other primary insurance were billed. Ask the group: on a dual-eligible file, which lien would you expect to be larger, and why?"
+  },
+  {
+   "layout": "section",
+   "kicker": "Health Insurance Subrogation · Day 4",
+   "title": "Thank You!",
+   "blocks": [],
+   "notes": "That brings us to the end of Day 4. Today we covered the collateral source rule, Medicare from opening the claim through the final demand and timely filing, hospital liens, Medicaid, and how the two programs work together for dual-eligible clients. Before you go, think about one Medicare or Medicaid file you have seen and what step you would do differently now. Thank you."
+  }
+ ]
+}

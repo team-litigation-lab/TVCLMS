@@ -1,0 +1,438 @@
+{
+ "title": "Mass Tort: Hernia Mesh (C.R. Bard)",
+ "course": "Mass Tort",
+ "source": "canva:DAGvfayC1yI",
+ "slides": [
+  {
+   "layout": "cover",
+   "kicker": "Mass Tort · Case #8",
+   "title": "Hernia Mesh (C.R. Bard)",
+   "subtitle": "Mass Tort",
+   "blocks": [],
+   "notes": "This module covers Case #8 in our mass tort series: the C.R. Bard hernia mesh litigation. We will look at the case itself, then walk through the process flow and what the legal assistant does at each stage."
+  },
+  {
+   "layout": "content",
+   "kicker": "Case Introduction",
+   "title": "Case Introduction",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Case Name",
+       "text": "In re: Davol, Inc./C.R. Bard, Inc., Polypropylene Hernia Mesh Products Liability Litigation, MDL No. 2846"
+      },
+      {
+       "title": "Court",
+       "text": "United States District Court for the Southern District of Ohio."
+      },
+      {
+       "title": "Parties",
+       "text": "Plaintiffs: Tens of thousands of individuals who were implanted with polypropylene hernia mesh products manufactured by Davol, Inc. and its parent company, C.R. Bard. Defendant: C.R. Bard, Inc., and its parent company, Becton Dickinson."
+      }
+     ]
+    }
+   ],
+   "notes": "This is a multidistrict litigation, MDL No. 2846, in the Southern District of Ohio. The plaintiffs are tens of thousands of people implanted with polypropylene hernia mesh made by Davol and its parent C.R. Bard. The defendants are C.R. Bard and its parent company, Becton Dickinson.",
+   "subtitle": ""
+  },
+  {
+   "layout": "content",
+   "kicker": "Case Introduction",
+   "title": "The Facts of the Case",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The litigation involves numerous polypropylene-based hernia mesh implants designed to reinforce the abdominal wall during hernia repair surgery. Plaintiffs allege that these mesh products are defectively designed and prone to degradation over time. The lawsuits contend that the polypropylene material used was not suitable for permanent implantation in the human body and can shrink, harden, and erode, leading to serious and painful complications."
+    }
+   ],
+   "notes": "The products at issue are polypropylene hernia mesh implants used to reinforce the abdominal wall. Plaintiffs say the mesh is defectively designed and degrades over time. The claim is that polypropylene was not suitable for permanent implantation because it can shrink, harden, and erode.",
+   "subtitle": ""
+  },
+  {
+   "layout": "content",
+   "kicker": "Case Introduction",
+   "title": "The Facts of the Case",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "These complications include chronic pain, severe infections, organ perforation, mesh migration, and the formation of adhesions (scar tissue that can bind organs together). Many plaintiffs have had to undergo one or more painful and complex revision surgeries to remove the failed mesh and repair the resulting damage."
+    },
+    {
+     "type": "callout",
+     "text": "The core of the claims is that the defendants failed to adequately warn patients and surgeons about these significant risks."
+    }
+   ],
+   "notes": "The complications alleged include chronic pain, severe infections, organ perforation, mesh migration, and adhesions. Many plaintiffs needed one or more revision surgeries to remove the mesh. At the heart of the case is a failure-to-warn claim: patients and surgeons were not adequately told about these risks.",
+   "subtitle": ""
+  },
+  {
+   "layout": "content",
+   "kicker": "Case Introduction",
+   "title": "Procedural History",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "As thousands of lawsuits were filed in federal courts across the country, the Judicial Panel on Multidistrict Litigation consolidated the cases into MDL No. 2846 in the Southern District of Ohio to streamline pretrial proceedings. The litigation has become one of the largest active mass torts in the U.S., with over 24,000 cases pending as of January 2025."
+    },
+    {
+     "type": "p",
+     "text": "The MDL has proceeded through bellwether trials to test the strength of the claims and defenses, which have had mixed results. In October 2024, Becton Dickinson announced a settlement to resolve approximately 38,000 lawsuits, utilizing a significant portion of the $1.7 billion it had reserved for product liability litigation. However, thousands of cases remain active and unresolved."
+    }
+   ],
+   "notes": "The federal cases were consolidated into MDL No. 2846 to streamline pretrial proceedings, and it became one of the largest active mass torts in the country. Bellwether trials had mixed results. In October 2024, Becton Dickinson announced a settlement resolving about 38,000 lawsuits, but thousands of cases remain active.",
+   "subtitle": ""
+  },
+  {
+   "layout": "content",
+   "kicker": "Case Introduction",
+   "title": "Legal Issue",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Is C.R. Bard liable for injuries sustained by patients implanted with its polypropylene hernia mesh products, based on allegations that the devices were defectively designed and that the company failed to adequately warn of the risks of degradation, chronic pain, infection, and the need for revision surgery?"
+    }
+   ],
+   "notes": "The legal question combines two theories: defective design and failure to warn. Every client file we build needs to support these theories by showing the product used, the injury suffered, and the link between them.",
+   "subtitle": ""
+  },
+  {
+   "layout": "content",
+   "kicker": "Case Introduction",
+   "title": "Holding, Disposition, and Verdict",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The litigation is ongoing. While a significant portion of claims were resolved in a 2024 settlement, over 24,000 lawsuits remain pending in the MDL as of early 2025. The litigation continues to move forward for the remaining plaintiffs, with the potential for future bellwether trials and settlement negotiations."
+    }
+   ],
+   "notes": "There is no final verdict yet. Many claims settled in 2024, but more than 24,000 remain pending in the MDL as of early 2025, with possible future bellwether trials and settlement talks. That means new and existing clients still need well-prepared files.",
+   "subtitle": ""
+  },
+  {
+   "layout": "section",
+   "kicker": "Mass Tort",
+   "title": "The Process Flow and Legal Assistant's Role",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The C.R. Bard Hernia Mesh litigation is a complex, document-intensive mass tort. The legal assistant is the operational core of the legal team, responsible for managing the vast amount of medical evidence and procedural requirements for each client."
+    }
+   ],
+   "notes": "Now we move from the case to the work. This litigation is document-heavy, and the legal assistant is the operational core of the team, managing medical evidence and procedural requirements for every client.",
+   "subtitle": ""
+  },
+  {
+   "layout": "content",
+   "kicker": "Stage 1: Client Intake and Case Vetting",
+   "title": "Process Flow",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "A patient who underwent a hernia repair surgery and subsequently suffered complications contacts the law firm. The initial step is to screen the client to confirm they were implanted with a qualifying C.R. Bard polypropylene mesh product and have been diagnosed with a related injury, such as chronic pain, infection, or the need for revision surgery."
+    }
+   ],
+   "notes": "Stage 1 begins when a patient who had hernia repair surgery and later complications contacts the firm. We first screen to confirm two things: that the mesh was a qualifying C.R. Bard polypropylene product, and that the client has a related injury such as chronic pain, infection, or revision surgery.",
+   "subtitle": ""
+  },
+  {
+   "layout": "content",
+   "kicker": "Stage 1: Client Intake and Case Vetting",
+   "title": "Legal Assistant's Role",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The legal assistant conducts the initial client interview, using a standardized questionnaire to gather key details about the client's surgical history and injuries. They are responsible for sending the client a retainer agreement and HIPAA authorizations. Once retained, the assistant creates a new, detailed case file in the firm's case management system, ensuring all data is accurately entered."
+    }
+   ],
+   "notes": "In Stage 1 the legal assistant runs the intake interview with a standardized questionnaire, sends the retainer agreement and HIPAA authorizations, and once the client is retained, opens a detailed case file in the case management system. Accurate data entry here prevents problems in every later stage.",
+   "subtitle": ""
+  },
+  {
+   "layout": "content",
+   "kicker": "Stage 1: Client Intake and Case Vetting",
+   "title": "Key Duties",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Conduct initial client interview using a standardized questionnaire – Follow a structured intake script to ensure all relevant information is captured, including surgery dates, hospital or surgical facility details, treating physicians, and post-surgery complications.",
+      "Gather and record details of the client's surgical history and complications – Document all known procedures related to the hernia repair, as well as ongoing symptoms, diagnoses, and any revision surgeries or medical treatments received.",
+      "Confirm the use of a qualifying C.R. Bard polypropylene mesh product – Ask targeted questions about implant details and verify through client-provided medical records, billing statements, or operative reports whether the product meets case eligibility criteria."
+     ]
+    }
+   ],
+   "notes": "These are the first Stage 1 duties. Use the structured intake script so nothing is missed: surgery dates, facility, physicians, and complications. Record the full surgical history, and confirm the mesh is a qualifying C.R. Bard product using records, billing statements, or operative reports rather than memory alone.",
+   "subtitle": ""
+  },
+  {
+   "layout": "content",
+   "kicker": "Stage 1: Client Intake and Case Vetting",
+   "title": "Key Duties",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Send and track completion of retainer agreement and HIPAA authorizations – Prepare, send, and follow up on execution of engagement documents, ensuring all signatures are obtained and forms are properly dated before proceeding.",
+      "Create a detailed case file in the firm's case management system – Set up a new matter in the firm's database, assigning the appropriate case number, linking related documents, and entering client contact details for future correspondence.",
+      "Accurately enter and organize all client and case data – Input all gathered information into the case management system with precision, using consistent naming conventions and document tags for easy retrieval and compliance with firm procedures."
+     ]
+    }
+   ],
+   "notes": "The remaining Stage 1 duties are administrative but critical. Make sure the retainer and HIPAA forms are fully signed and dated before moving on. Then open the matter in the case management system with the right case number, linked documents, and contact details, using consistent naming and tags.",
+   "subtitle": ""
+  },
+  {
+   "layout": "content",
+   "kicker": "Stage 2: Evidence Gathering and Case Development",
+   "title": "Process Flow",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The legal team must obtain all medical records related to the client's hernia repair surgery, subsequent complications, and any revision surgeries."
+    },
+    {
+     "type": "callout",
+     "text": "The most critical piece of evidence is often the operative report from the initial surgery, which may contain a product identification sticker identifying the exact mesh used."
+    }
+   ],
+   "notes": "In Stage 2 the team collects every medical record tied to the hernia repair, the complications, and any revision surgeries. The single most important document is usually the operative report from the first surgery, because it may carry the product sticker that proves which mesh was implanted.",
+   "subtitle": ""
+  },
+  {
+   "layout": "content",
+   "kicker": "Stage 2: Evidence Gathering and Case Development",
+   "title": "Legal Assistant's Role",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The legal assistant drives this entire logistical process. They systematically request, track, and organize all medical records, which can amount to thousands of pages per client. The assistant performs a detailed review of these records to create a comprehensive medical chronology, summarizing the key events from the initial surgery to the present day. They are responsible for locating the crucial product identification information within the records."
+    }
+   ],
+   "notes": "The legal assistant runs the records process from start to finish: requesting, tracking, and organizing what can be thousands of pages per client. From those records the assistant builds the medical chronology and finds the product identification information.",
+   "subtitle": ""
+  },
+  {
+   "layout": "content",
+   "kicker": "Stage 2: Evidence Gathering and Case Development",
+   "title": "Key Duties",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Request relevant medical records, including operative and revision surgery documentation, by sending HIPAA-compliant requests to hospitals and physicians.",
+      "Track the status of records requests using a detailed log to ensure timely collection and avoid preparation delays.",
+      "Organize medical documentation with a structured filing system for quick reference, categorizing records by provider, date, and type."
+     ]
+    }
+   ],
+   "notes": "Send HIPAA-compliant requests for operative and revision surgery records, log every request so you can follow up on time, and file what comes back by provider, date, and type so anyone on the team can find it quickly.",
+   "subtitle": ""
+  },
+  {
+   "layout": "content",
+   "kicker": "Stage 2: Evidence Gathering and Case Development",
+   "title": "Key Duties",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Create a detailed medical chronology by reviewing records from the initial surgery to present, documenting key dates, events, diagnoses, and treatments.",
+      "Locate and document product identification details in medical records, including product stickers, lot numbers, or manufacturer references, to confirm the use of C.R. Bard polypropylene mesh."
+     ]
+    }
+   ],
+   "notes": "Build the medical chronology from the initial surgery to the present, capturing dates, diagnoses, and treatments. Then find and document the product identification details, such as stickers, lot numbers, or manufacturer references, that confirm a C.R. Bard polypropylene mesh was used.",
+   "subtitle": ""
+  },
+  {
+   "layout": "content",
+   "kicker": "Stage 3: MDL Proceedings and Discovery",
+   "title": "Process Flow",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "A lawsuit is filed and transferred into MDL No. 2846. The primary discovery tool is the court-ordered Plaintiff Fact Sheet (PFS), a detailed questionnaire that each plaintiff must complete to provide specific information about their medical history, surgeries, injuries, and damages."
+    }
+   ],
+   "notes": "In Stage 3 the lawsuit is filed and transferred into MDL No. 2846. Discovery centers on the Plaintiff Fact Sheet, a court-ordered questionnaire every plaintiff must complete about their medical history, surgeries, injuries, and damages.",
+   "subtitle": ""
+  },
+  {
+   "layout": "content",
+   "kicker": "Stage 3: MDL Proceedings and Discovery",
+   "title": "Legal Assistant's Role",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The legal assistant is responsible for drafting and e-filing the complaint. They manage the entire PFS process, which includes sending the form to the client, assisting them in gathering the required information, and meticulously reviewing their answers against the collected medical records for accuracy before submission. They also handle any \"deficiency letters\" from defense counsel and track all MDL-wide deadlines."
+    }
+   ],
+   "notes": "The legal assistant drafts and e-files the complaint, then manages the PFS from start to finish: sending it to the client, helping gather information, and checking every answer against the medical records before submission. The assistant also handles deficiency letters and tracks MDL deadlines.",
+   "subtitle": ""
+  },
+  {
+   "layout": "content",
+   "kicker": "Stage 3: MDL Proceedings and Discovery",
+   "title": "Key Duties",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Draft and e-file the complaint in the appropriate court, ensuring compliance with jurisdictional requirements and using firm templates.",
+      "Manage the Plaintiff Fact Sheet (PFS) process, overseeing all stages from client communication to final submission within MDL deadlines.",
+      "Assist the client in completing the PFS, providing instructions, answering questions, and helping gather necessary documentation like medical records and insurance information."
+     ]
+    }
+   ],
+   "notes": "Use the firm's templates when drafting the complaint and confirm it meets jurisdictional requirements. Own the PFS process and support the client through it with clear instructions and help gathering documents such as records and insurance information.",
+   "subtitle": ""
+  },
+  {
+   "layout": "content",
+   "kicker": "Stage 3: MDL Proceedings and Discovery",
+   "title": "Key Duties",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Review PFS responses for accuracy by comparing with medical records and operative reports.",
+      "Resolve deficiency letters from defense counsel by coordinating with the client and legal team.",
+      "Track MDL deadlines to ensure timely filings and avoid sanctions."
+     ]
+    }
+   ],
+   "notes": "Before the PFS goes out, compare every answer with the medical records and operative reports. If defense counsel sends a deficiency letter, coordinate with the client and team to fix it quickly. Missed MDL deadlines can lead to sanctions, so track them closely.",
+   "subtitle": ""
+  },
+  {
+   "layout": "content",
+   "kicker": "Stage 4: Bellwether Trials",
+   "title": "Process Flow",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The MDL court selects a small number of representative cases for bellwether trials to test legal arguments and evidence before a jury. The outcomes of these trials are used to inform settlement negotiations for the thousands of remaining cases."
+    }
+   ],
+   "notes": "In Stage 4 the MDL court picks a few representative cases for bellwether trials. These test the arguments and evidence in front of a jury, and their results shape settlement negotiations for all the remaining cases.",
+   "subtitle": ""
+  },
+  {
+   "layout": "content",
+   "kicker": "Stage 4: Bellwether Trials",
+   "title": "Legal Assistant's Role",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The legal assistant monitors all MDL proceedings, including the outcomes of bellwether trials, and communicates updates to clients. If a client's case is selected for the bellwether pool, the assistant provides intensive trial support by organizing documents, coordinating with witnesses, and preparing trial binders."
+    }
+   ],
+   "notes": "The legal assistant follows all MDL proceedings and bellwether outcomes and keeps clients informed. If one of our clients is chosen for the bellwether pool, the workload becomes intensive trial support: documents, witnesses, and trial binders.",
+   "subtitle": ""
+  },
+  {
+   "layout": "content",
+   "kicker": "Stage 4: Bellwether Trials",
+   "title": "Key Duties",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Monitoring MDL proceedings and bellwether trial outcomes by tracking court filings and documenting key rulings and strategic implications.",
+      "Communicating trial updates to clients in plain language about bellwether trials and their potential impact on individual cases.",
+      "Providing trial support for bellwether cases, assisting with preparatory work and gathering necessary evidence for court presentation."
+     ]
+    }
+   ],
+   "notes": "Track court filings and record key rulings and what they mean for our cases. Explain bellwether results to clients in plain language, including how they may affect their own case. Support any bellwether case with preparation and evidence gathering.",
+   "subtitle": ""
+  },
+  {
+   "layout": "content",
+   "kicker": "Stage 4: Bellwether Trials",
+   "title": "Key Duties",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Organize trial documents and exhibits, ensuring compliance and accessibility.",
+      "Coordinate logistics for witnesses, including travel and scheduling.",
+      "Prepare trial binders for attorneys, updating them daily with new information."
+     ]
+    }
+   ],
+   "notes": "During trial, keep documents and exhibits organized and compliant, handle witness travel and scheduling, and keep the attorneys' trial binders current, updating them every day as new information comes in.",
+   "subtitle": ""
+  },
+  {
+   "layout": "content",
+   "kicker": "Stage 5: Settlement and Resolution",
+   "title": "Process Flow",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Based on the outcomes of bellwether trials and ongoing negotiations, a global settlement may be reached. While a significant settlement was announced in 2024, many cases remain. For these cases, the process continues toward potential future settlements or trials."
+    }
+   ],
+   "notes": "Stage 5 is resolution. Bellwether results and negotiations can lead to a global settlement. A major settlement was announced in 2024, but many cases remain and continue toward future settlements or trials.",
+   "subtitle": ""
+  },
+  {
+   "layout": "content",
+   "kicker": "Stage 5: Settlement and Resolution",
+   "title": "Legal Assistant's Role",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The legal assistant helps clients in settlement cases by guiding them through the administrative process, which includes submitting claim forms and medical documentation. A key step is lien resolution, where the assistant works with health insurers to address claims on the settlement. Finally, they prepare the settlement statement and manage the fund disbursement to the client."
+    }
+   ],
+   "notes": "In settled cases the legal assistant guides clients through the settlement program's paperwork, submits claim forms with medical documentation, resolves liens with health insurers, prepares the settlement statement, and manages disbursement of funds to the client.",
+   "subtitle": ""
+  },
+  {
+   "layout": "content",
+   "kicker": "Stage 5: Settlement and Resolution",
+   "title": "Key Duties",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Guide clients through settlement program requirements, explaining eligibility, deadlines, forms, and documentation clearly while addressing questions.",
+      "Prepare and submit accurate claim forms with necessary medical documentation, including operative reports and medical chronologies.",
+      "Manage lien resolution by communicating with health insurers, Medicare, and Medicaid, identifying outstanding claims, gathering documentation, and keeping detailed records."
+     ]
+    }
+   ],
+   "notes": "Explain the settlement program's eligibility, deadlines, and forms clearly to each client. Submit accurate claim forms backed by operative reports and medical chronologies. Work with health insurers, Medicare, and Medicaid to identify and resolve liens, and keep detailed records.",
+   "subtitle": ""
+  },
+  {
+   "layout": "content",
+   "kicker": "Stage 5: Settlement and Resolution",
+   "title": "Key Duties",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Confirm all liens are resolved before disbursement, obtaining written confirmation from lienholders.",
+      "Prepare final settlement statements for client review, detailing total settlement, deductions, and net amount.",
+      "Coordinate disbursement of settlement funds, ensuring proper documentation and client receipt confirmation."
+     ]
+    }
+   ],
+   "notes": "Never disburse until every lien is resolved and confirmed in writing. Prepare a settlement statement showing the total, deductions, and net amount for the client to review, then coordinate disbursement and get confirmation that the client received the funds.",
+   "subtitle": ""
+  },
+  {
+   "layout": "content",
+   "kicker": "Wrap-Up",
+   "title": "Thank You!",
+   "blocks": [],
+   "notes": "Thank you. That completes the C.R. Bard hernia mesh case study. Remember the five stages: intake and vetting, evidence gathering, MDL proceedings and discovery, bellwether trials, and settlement and resolution.",
+   "subtitle": ""
+  }
+ ]
+}

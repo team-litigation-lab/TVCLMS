@@ -1,0 +1,1758 @@
+{
+ "title": "Intellectual Property Law Day 3",
+ "course": "Intellectual Property",
+ "source": "canva:DAG5okwvFMU",
+ "slides": [
+  {
+   "layout": "cover",
+   "kicker": "Intellectual Property · Day 3",
+   "title": "Intellectual Property Law",
+   "subtitle": "Day 3: Trademark",
+   "blocks": [],
+   "notes": "Welcome to day three of Intellectual Property Law. Today's focus is trademarks. By the end of the session you will know what a trademark protects and how a legal VA supports attorneys on brand-related work."
+  },
+  {
+   "layout": "content",
+   "kicker": "Trademark",
+   "title": "Objective",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "To be able to identify what a trademark protects, differentiate trademarks from other intellectual property rights, and apply basic trademark concepts when assisting attorneys with brand-related client tasks such as preliminary searches, docketing deadlines, and preparing filing documents."
+    }
+   ],
+   "notes": "Our objective today is practical. You should be able to say what a trademark protects and how it differs from other IP rights. Then you should be able to apply that knowledge when you help attorneys with preliminary searches, docketing deadlines and preparing filing documents."
+  },
+  {
+   "layout": "content",
+   "kicker": "Trademark",
+   "title": "Training Agenda",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Introduction to Trademarks",
+      "The Architecture of U.S. Trademark Law",
+      "Economic Rights vs. Moral Rights in Trademarks",
+      "Trademark Distinctiveness Spectrum",
+      "Clearance & Search Basics for Legal VAs",
+      "Trademark Application Process",
+      "Trademark Maintenance & Monitoring",
+      "Enforcement Basics",
+      "Legal VA Workflow Checklist"
+     ]
+    }
+   ],
+   "notes": "Here is today's agenda. We start with an introduction to trademarks and the structure of U.S. trademark law, then look at economic and moral rights and the distinctiveness spectrum. After that we cover clearance and search, the application process, maintenance and monitoring, enforcement basics, and we finish with a legal VA workflow checklist."
+  },
+  {
+   "layout": "content",
+   "kicker": "Introduction to Trademarks",
+   "title": "Introduction",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "A trademark is a distinctive word, name, slogan, symbol, logo, sound, or design that identifies the source of goods or services. Its main purpose is to protect brands, helping consumers recognize sellers and preventing competitors from creating similar branding."
+    }
+   ],
+   "notes": "A trademark is anything distinctive that tells people where goods or services come from: a word, name, slogan, symbol, logo, sound or design. Its purpose is to protect brands, so consumers can recognize the seller and competitors cannot copy similar branding."
+  },
+  {
+   "layout": "content",
+   "kicker": "Introduction to Trademarks",
+   "title": "Introduction",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Trademarks serve as source identifiers, ensuring consistency, trust, and reputation. Companies gain rights to a mark through common law, state registration, or federal registration with the USPTO."
+    }
+   ],
+   "notes": "Trademarks work as source identifiers, and that builds consistency, trust and reputation. There are three ways a company gains rights to a mark: through common law use, through state registration, or through federal registration with the USPTO."
+  },
+  {
+   "layout": "content",
+   "kicker": "Introduction to Trademarks",
+   "title": "Introduction",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "For a legal VA, understanding trademarks is crucial for brand protection. You may assist with searches, filings, monitoring, and managing deadlines, requiring knowledge of what a trademark is, its protections, and maintenance."
+    }
+   ],
+   "notes": "Why does this matter to you? As a legal VA you may help with searches, filings, monitoring and deadlines. To do that well you need to know what a trademark is, what it protects, and how it is maintained over time."
+  },
+  {
+   "layout": "content",
+   "kicker": "Introduction to Trademarks",
+   "title": "Core Functions of a Trademark",
+   "subtitle": "Identifies the Source of Goods or Services",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "A trademark tells consumers who is behind a product or service."
+    },
+    {
+     "type": "callout",
+     "text": "Example: Seeing the Nike swoosh instantly identifies Nike as the source."
+    }
+   ],
+   "notes": "The first core function is identifying the source. A trademark tells consumers who is behind a product or service. When you see the Nike swoosh, you know immediately the product comes from Nike."
+  },
+  {
+   "layout": "content",
+   "kicker": "Introduction to Trademarks",
+   "title": "Core Functions of a Trademark",
+   "subtitle": "Ensures Consistent Quality",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Trademarks symbolize reliability, assuring consumers of consistent quality."
+    },
+    {
+     "type": "callout",
+     "text": "Example: The Starbucks logo indicates a specific standard for coffee, service, and overall experience."
+    }
+   ],
+   "notes": "The second core function is consistent quality. A trademark signals reliability, so consumers expect the same standard every time. The Starbucks logo, for example, promises a certain standard of coffee, service and overall experience."
+  },
+  {
+   "layout": "content",
+   "kicker": "Introduction to Trademarks",
+   "title": "Core Functions of a Trademark",
+   "subtitle": "Distinguishes Products From Competitors",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "A trademark helps a brand stand out in the marketplace by preventing confusion between different companies' products."
+    },
+    {
+     "type": "callout",
+     "text": "Example: Coca-Cola and Pepsi names/logos distinguish two competing soda brands."
+    }
+   ],
+   "notes": "The third core function is telling competitors apart. A trademark lets a brand stand out and stops consumers confusing one company's products with another's. Coca-Cola and Pepsi are both sodas, but their names and logos make it clear which is which."
+  },
+  {
+   "layout": "content",
+   "kicker": "Introduction to Trademarks",
+   "title": "Core Functions of a Trademark",
+   "subtitle": "Protects the Reputation and Goodwill of the Business",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "A trademark represents a company's brand value, reputation, and customer trust, safeguarding its identity and consumer relationships."
+    },
+    {
+     "type": "callout",
+     "text": "Example: Damage to a luxury brand's logo (e.g., Louis Vuitton) affects its entire reputation."
+    }
+   ],
+   "notes": "The fourth function is protecting reputation and goodwill. A trademark carries the brand's value and the trust customers place in it. If a luxury logo like Louis Vuitton's is misused or damaged, the harm spreads to the whole brand's reputation."
+  },
+  {
+   "layout": "section",
+   "kicker": "Intellectual Property",
+   "title": "The Architecture of U.S. Trademark Law",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "U.S. trademark protection is built on a three-level legal structure that works together to protect brands in commerce: Common Law, State Law, and Federal Law."
+    }
+   ],
+   "notes": "Next we look at how U.S. trademark law is built. There are three levels: common law, state law and federal law. They work together, and a brand can be protected at more than one level at the same time."
+  },
+  {
+   "layout": "content",
+   "kicker": "Architecture of U.S. Trademark Law",
+   "title": "Common Law",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Rights arise simply by using a mark in commerce; no registration required.",
+      "Protection is limited to the geographic area where the mark is used.",
+      "Symbol often used: ™ (for goods) or ℠ (for services).",
+      "Useful for small or local businesses."
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Example: A bakery using a unique name locally automatically gains common-law rights."
+    }
+   ],
+   "notes": "Common law rights come from use alone. As soon as a mark is used in commerce, the owner has some rights, with no registration needed. But those rights only cover the area where the mark is actually used. You will often see the TM or SM symbol. A local bakery with a unique name is a typical example."
+  },
+  {
+   "layout": "content",
+   "kicker": "Architecture of U.S. Trademark Law",
+   "title": "State Trademark Law",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Businesses can register trademarks at the state level for added recognition and proof of ownership.",
+      "Protection is still limited to the state's borders.",
+      "Filing is done through the state's Secretary of State or equivalent agency."
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Example: A regional restaurant can register its brand with the state to expand protection beyond a single town."
+    }
+   ],
+   "notes": "State registration adds recognition and proof of ownership, but protection still stops at the state line. Filing goes through the Secretary of State or an equivalent agency. A regional restaurant might register at the state level to cover more than its home town."
+  },
+  {
+   "layout": "content",
+   "kicker": "Architecture of U.S. Trademark Law",
+   "title": "Federal Trademark Law (Lanham Act)",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "The strongest level of protection, governed by the Lanham Act (15 U.S.C.).",
+      "Required for businesses planning to grow beyond one state."
+     ]
+    },
+    {
+     "type": "h",
+     "text": "Registration through the USPTO grants:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Nationwide protection",
+      "Presumption of ownership",
+      "Ability to bring federal lawsuits",
+      "Use of the ® symbol",
+      "Border protection through U.S. Customs"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Example: A tech company planning nationwide expansion files for federal registration to secure exclusive nationwide rights."
+    }
+   ],
+   "notes": "Federal registration under the Lanham Act is the strongest protection and the one to use when a business grows beyond one state. Registering with the USPTO gives nationwide protection, a presumption of ownership, the right to sue in federal court, use of the registered symbol, and border protection through U.S. Customs."
+  },
+  {
+   "layout": "content",
+   "kicker": "Architecture of U.S. Trademark Law",
+   "title": "How These Levels Work Together",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "A business may start with common-law rights through use.",
+      "As it grows, it may add state or federal registration for stronger protection.",
+      "Federal law overrides conflicts, but all three layers remain part of the trademark landscape."
+     ]
+    }
+   ],
+   "notes": "These levels are not either-or. A business often starts with common law rights simply by using its mark, then adds state or federal registration as it grows. Where there is a conflict, federal law wins, but all three layers still matter."
+  },
+  {
+   "layout": "section",
+   "kicker": "Intellectual Property",
+   "title": "Trademark Distinctiveness Spectrum",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The distinctiveness spectrum is the scale the USPTO uses to determine how strong, or weak, a trademark is. The more distinctive a mark, the easier it is to protect and register."
+    }
+   ],
+   "notes": "Now the distinctiveness spectrum. This is the scale the USPTO uses to judge how strong a mark is. The rule of thumb is simple: the more distinctive the mark, the easier it is to register and protect."
+  },
+  {
+   "layout": "content",
+   "kicker": "Distinctiveness Spectrum",
+   "title": "Fanciful Marks",
+   "subtitle": "Categories",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Definition: Completely made-up or invented words with no meaning outside the brand.",
+      "Protection: Highly protectable and easy to register."
+     ]
+    },
+    {
+     "type": "h",
+     "text": "Examples"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Kodak",
+      "Xerox",
+      "Pepsi"
+     ]
+    }
+   ],
+   "notes": "Fanciful marks are invented words that mean nothing outside the brand, like Kodak, Xerox and Pepsi. Because they are completely original, they are the most protectable and the easiest to register."
+  },
+  {
+   "layout": "content",
+   "kicker": "Distinctiveness Spectrum",
+   "title": "Arbitrary Marks",
+   "subtitle": "Categories",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Definition: Real words used in a way unrelated to their common meaning.",
+      "Protection: Very strong."
+     ]
+    },
+    {
+     "type": "h",
+     "text": "Examples"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Apple (for computers)",
+      "Camel (for cigarettes)"
+     ]
+    }
+   ],
+   "notes": "Arbitrary marks are real words used in a way that has nothing to do with their normal meaning. Apple for computers and Camel for cigarettes are classic examples. Protection is very strong because the word does not describe the product."
+  },
+  {
+   "layout": "content",
+   "kicker": "Distinctiveness Spectrum",
+   "title": "Suggestive Marks",
+   "subtitle": "Categories",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Definition: Hints at or suggests something about the product, but still requires mental effort to connect the meaning.",
+      "Protection: Protectable without proving secondary meaning."
+     ]
+    },
+    {
+     "type": "h",
+     "text": "Examples"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Netflix",
+      "Jaguar (for cars)"
+     ]
+    }
+   ],
+   "notes": "Suggestive marks hint at something about the product, but the consumer has to make a mental leap to connect it. Netflix and Jaguar for cars are examples. These marks can be protected without proving secondary meaning."
+  },
+  {
+   "layout": "content",
+   "kicker": "Distinctiveness Spectrum",
+   "title": "Descriptive Marks",
+   "subtitle": "Categories",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Definition: Directly describes a feature, purpose, ingredient, or quality of the product.",
+      "Protection: Weak; only registrable if the owner proves secondary meaning (long-term, exclusive use that makes consumers associate the term with one brand)."
+     ]
+    },
+    {
+     "type": "h",
+     "text": "Examples"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Cold & Creamy (ice cream)",
+      "Quick Print (printing services)"
+     ]
+    }
+   ],
+   "notes": "Descriptive marks directly describe a feature, purpose, ingredient or quality, like Cold and Creamy for ice cream or Quick Print for printing. Protection is weak. They can only be registered if the owner proves secondary meaning, meaning long, exclusive use has made consumers link the term to one brand."
+  },
+  {
+   "layout": "content",
+   "kicker": "Distinctiveness Spectrum",
+   "title": "Generic Terms (Not Protectable)",
+   "subtitle": "Categories",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Definition: The common name for a product or service.",
+      "Protection: None. Cannot be registered under any circumstances."
+     ]
+    },
+    {
+     "type": "h",
+     "text": "Examples"
+    },
+    {
+     "type": "list",
+     "items": [
+      "\"Coffee\" for coffee",
+      "\"Bicycle\" for bicycles",
+      "\"Laptop\" for computers"
+     ]
+    }
+   ],
+   "notes": "At the bottom of the spectrum are generic terms, the common name for the product itself. Coffee for coffee or bicycle for bicycles can never be registered, under any circumstances, because everyone needs to be able to use those words."
+  },
+  {
+   "layout": "section",
+   "kicker": "Intellectual Property",
+   "title": "Clearance & Search Basics for Legal VAs",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "A clearance search helps identify:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Existing marks that are identical or confusingly similar.",
+      "Conflicts that may cause USPTO refusal.",
+      "Potential infringement risks.",
+      "Whether the client's chosen brand is strong or weak."
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Your job is not to make legal conclusions, but to provide organized search data for attorney review."
+    }
+   ],
+   "notes": "Now clearance and search. A clearance search looks for identical or confusingly similar marks, conflicts that could lead the USPTO to refuse the application, infringement risks, and whether the proposed brand is strong or weak. Remember your role: you gather and organize the data, and the attorney draws the legal conclusions."
+  },
+  {
+   "layout": "content",
+   "kicker": "Clearance & Search Basics",
+   "title": "Types of Searches a Legal VA Performs",
+   "subtitle": "Knockout Search",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "A quick check to see if the exact or near-exact wording is already in use. This helps eliminate marks that are clearly not available."
+    },
+    {
+     "type": "h",
+     "text": "Where to check"
+    },
+    {
+     "type": "list",
+     "items": [
+      "USPTO TESS (database of federal trademarks)",
+      "Google Search / Bing Search",
+      "Social media platforms (Facebook, Instagram, TikTok)",
+      "Business registries (Secretary of State databases)",
+      "Domain name availability (GoDaddy, Namecheap)"
+     ]
+    }
+   ],
+   "notes": "The knockout search is the quick first pass. You check whether the exact or near-exact wording is already in use so clearly unavailable marks are eliminated early. Check the federal trademark database, search engines, social media, state business registries and domain name availability."
+  },
+  {
+   "layout": "content",
+   "kicker": "Clearance & Search Basics",
+   "title": "Types of Searches a Legal VA Performs",
+   "subtitle": "Basic Similarity Search",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Look for marks that are not identical but sound, look, or feel similar. The goal is to flag anything that might cause a likelihood of confusion."
+    },
+    {
+     "type": "h",
+     "text": "Search for"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Spelling variations (e.g., \"Kwik\" vs. \"Quick\")",
+      "Phonetic equivalents (\"Bee\" vs. \"B\")",
+      "Translations (e.g., \"Luna\" vs. \"Moon\")",
+      "Plurals or shortened versions",
+      "Opposite word pairs (\"Big\" vs. \"Small\" can still conflict)"
+     ]
+    }
+   ],
+   "notes": "The similarity search goes further. You look for marks that are not identical but sound, look or feel similar, anything that could create a likelihood of confusion. Try spelling variations, phonetic equivalents, translations, plurals or short forms, and even opposite word pairs."
+  },
+  {
+   "layout": "content",
+   "kicker": "Legal VA Basics",
+   "title": "How to Use USPTO TESS",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "1. Go to TESS Basic Word Mark Search.",
+      "2. Enter the mark (exact spelling first).",
+      "3. Run additional searches using variations.",
+      "4. Review each result for: similar wording, similar appearance, overlapping goods/services, status (live or dead).",
+      "5. Export or screenshot relevant results.",
+      "6. Organize findings in a simple report for the attorney."
+     ]
+    }
+   ],
+   "notes": "Here is the basic search routine. Start with the exact spelling, then run variations. For each result, compare the wording, the appearance, whether the goods or services overlap, and whether the mark is live or dead. Capture the relevant results and organize them into a simple report for the attorney."
+  },
+  {
+   "layout": "content",
+   "kicker": "Legal VA Basics",
+   "title": "Red Flags to Watch For",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Flag anything that is:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Identical or nearly identical to the client's proposed mark",
+      "In the same or related class of goods/services",
+      "Suggestively similar (example: \"Blu Star\" vs. \"Blue Star\")",
+      "A famous brand (even in a different class)",
+      "Registered and LIVE (active)",
+      "Actively being used online"
+     ]
+    },
+    {
+     "type": "h",
+     "text": "Also flag:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Marks that appear abandoned recently (may still pose risk)",
+      "Competitors with similar branding"
+     ]
+    }
+   ],
+   "notes": "These are the red flags to bring to the attorney's attention: identical or near-identical marks, marks in the same or related class, look-alikes such as Blu Star versus Blue Star, famous brands even in other classes, live registrations and marks in active use online. Also flag recently abandoned marks and competitors with similar branding."
+  },
+  {
+   "layout": "content",
+   "kicker": "Legal VA Basics",
+   "title": "Deliverables a Legal VA Should Prepare",
+   "subtitle": "A professional search packet typically includes:",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "A. Summary Page",
+       "text": "Proposed mark; date of search; classes/goods/services involved."
+      },
+      {
+       "title": "B. Search Results",
+       "text": "USPTO TESS hits; website/domain/social media findings; state business database matches."
+      }
+     ]
+    }
+   ],
+   "notes": "Your search work ends in a professional search packet. It opens with a summary page showing the proposed mark, the search date and the classes involved. Then come the search results: federal database hits, web, domain and social media findings, and state business database matches."
+  },
+  {
+   "layout": "content",
+   "kicker": "Legal VA Basics",
+   "title": "Deliverables a Legal VA Should Prepare",
+   "subtitle": "A professional search packet typically includes:",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "C. VA Notes (Non-Legal Observations Only)",
+       "text": "Example: Domain name not available. Strong competitor using similar slogan."
+      },
+      {
+       "title": "D. Clean Folder Organization",
+       "text": "Your attorney should be able to review your work quickly and decide next steps."
+      }
+     ]
+    }
+   ],
+   "notes": "The packet also includes your notes, limited to factual, non-legal observations such as a domain being unavailable or a competitor using a similar slogan. Finally, keep the folder clean and organized so the attorney can review it quickly and decide the next steps."
+  },
+  {
+   "layout": "content",
+   "kicker": "Legal VA Basics",
+   "title": "What a VA Should NOT Do",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Do not decide whether the mark can be registered.",
+      "Do not provide legal conclusions about risk.",
+      "Do not tell the client the mark is \"safe\" or \"clear\"."
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "You support the attorney by gathering data, not making legal determinations."
+    }
+   ],
+   "notes": "This slide sets the boundaries. A VA does not decide whether a mark can be registered, does not give legal conclusions about risk, and never tells a client a mark is safe or clear. Your value is gathering and organizing the data so the attorney can make those calls."
+  },
+  {
+   "layout": "content",
+   "kicker": "Economic Rights vs. Moral Rights",
+   "title": "Moral Rights",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Moral rights are personal rights granted to creators that protect their reputation, identity, and the integrity of their work. Unlike economic rights, moral rights are not about money; they are about preserving the creator's connection to their creation."
+    }
+   ],
+   "notes": "Moral rights are personal rights that protect a creator's reputation, identity and the integrity of their work. Unlike economic rights, they are not about money. They protect the link between the creator and what they made."
+  },
+  {
+   "layout": "content",
+   "kicker": "Economic Rights vs. Moral Rights",
+   "title": "Why Moral Rights Matter",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Protect the creator's reputation",
+      "Ensure proper credit and recognition",
+      "Preserve the integrity of creative works",
+      "Maintain the personal connection between the creator and their work",
+      "Promote cultural respect and long-term preservation",
+      "Fill gaps that economic rights can't cover"
+     ]
+    }
+   ],
+   "notes": "Why do moral rights matter? They protect the creator's reputation, make sure the creator gets proper credit, and preserve the integrity of the work. They keep the personal connection between creator and work, promote cultural respect and preservation, and cover gaps that economic rights leave open."
+  },
+  {
+   "layout": "content",
+   "kicker": "Economic Rights vs. Moral Rights",
+   "title": "Moral Rights in Intellectual Property",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "01 Right of Attribution",
+       "text": "Be recognized as the author of the work; prevent false attribution (someone else being credited)."
+      },
+      {
+       "title": "02 Right of Integrity",
+       "text": "Prevent distorting, altering, or mutilating the work, or using the work in a way that harms the author's reputation."
+      },
+      {
+       "title": "03 Right to Disclaim Authorship",
+       "text": "If a work is changed in a way the creator disagrees with, they can refuse to have their name associated with it."
+      },
+      {
+       "title": "04 Right of Disclosure",
+       "text": "The creator decides when and if the work will be made public."
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Limited moral rights under VARA (Visual Artists Rights Act): paintings, drawings, sculptures, and certain photographs. Other works (music, film, literature) have minimal moral rights protection."
+    }
+   ],
+   "notes": "There are four moral rights. Attribution is the right to be credited and to stop someone else being credited. Integrity protects against distortion or harmful use. The right to disclaim lets a creator remove their name from a changed work. Disclosure lets the creator decide if and when the work goes public. In the U.S., these rights are limited, mainly through VARA for visual art."
+  },
+  {
+   "layout": "section",
+   "kicker": "Intellectual Property",
+   "title": "Trademark Application Process",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The trademark application process involves several steps, from confirming the mark's availability to filing the correct forms with the USPTO and tracking deadlines. As a legal VA, you support the attorney by preparing documents, organizing information, and managing filings."
+    }
+   ],
+   "notes": "Now the trademark application process. It runs from confirming availability, through filing the right forms with the USPTO, to tracking deadlines. Your part is preparing documents, organizing information and managing filings for the attorney."
+  },
+  {
+   "layout": "content",
+   "kicker": "Trademark Application Process",
+   "title": "Confirm Mark Availability (Pre-Filing)",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Before an application is filed:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Conduct a knockout search",
+      "Collect business info, goods/services, and specimens",
+      "Flag similar or conflicting marks",
+      "Organize search results for attorney review"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "VA Role: Gather and prepare all preliminary information."
+    }
+   ],
+   "notes": "Before anything is filed, confirm the mark is available. Run the knockout search, collect the business details, goods and services and specimens, flag any similar or conflicting marks, and organize the results for the attorney. Your role at this stage is gathering and preparing all the preliminary information."
+  },
+  {
+   "layout": "content",
+   "kicker": "Trademark Application Process",
+   "title": "Determine Filing Basis",
+   "subtitle": "U.S. trademark applications must state why the applicant is filing:",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "A. Section 1(a) – Use in Commerce"
+    },
+    {
+     "type": "p",
+     "text": "Used when the mark is already being used in the marketplace. Requires: dates of first use + specimens."
+    }
+   ],
+   "notes": "Every application must state a filing basis. The first is Section 1(a), use in commerce, for a mark already in use in the marketplace. It needs the dates of first use and specimens showing the mark in use."
+  },
+  {
+   "layout": "content",
+   "kicker": "Trademark Application Process",
+   "title": "Determine Filing Basis",
+   "subtitle": "U.S. trademark applications must state why the applicant is filing:",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "B. Section 1(b) – Intent to Use"
+    },
+    {
+     "type": "p",
+     "text": "Used when the client has not yet used the mark but plans to. Requires: additional filings later (Statement of Use)."
+    }
+   ],
+   "notes": "The second basis is Section 1(b), intent to use. This is for a client who has not used the mark yet but plans to. It means extra filings later, including the Statement of Use, so those deadlines need tracking."
+  },
+  {
+   "layout": "content",
+   "kicker": "Trademark Application Process",
+   "title": "Determine Filing Basis",
+   "subtitle": "U.S. trademark applications must state why the applicant is filing:",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "C. Section 44(d) or 44(e) – Foreign Basis"
+    },
+    {
+     "type": "p",
+     "text": "Used when the applicant filed or registered in another country."
+    },
+    {
+     "type": "callout",
+     "text": "VA Role: Gather documentation so the attorney can choose the correct basis."
+    }
+   ],
+   "notes": "The third basis is Section 44(d) or 44(e), the foreign basis, used when the applicant has filed or registered the mark in another country. Your job is to gather the documentation so the attorney can choose the right basis."
+  },
+  {
+   "layout": "content",
+   "kicker": "Trademark Application Process",
+   "title": "Select Goods/Services & Classes",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Goods and services must be described using the USPTO's ID Manual and classified under the Nice Classification system (Classes 1–45)."
+    },
+    {
+     "type": "h",
+     "text": "VA Role"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Draft initial descriptions",
+      "Match them with correct classes",
+      "Prepare clean lists for attorney approval"
+     ]
+    }
+   ],
+   "notes": "Goods and services must be described using the USPTO's ID Manual and placed in the Nice Classification, classes one to forty-five. You can draft initial descriptions, match them to the correct classes, and prepare clean lists for the attorney to approve."
+  },
+  {
+   "layout": "content",
+   "kicker": "Trademark Application Process",
+   "title": "Gather Required Information",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "A complete application needs:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Owner information (entity, address)",
+      "Attorney of record",
+      "Mark format (word or logo)",
+      "Specimen (for use-based filings)",
+      "Description of the mark (if needed)",
+      "Translation or transliteration (if foreign words used)"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "VA Role: Collect, label, and organize all required materials."
+    }
+   ],
+   "notes": "A complete application needs the owner's details, the attorney of record, the mark format, a specimen for use-based filings, a description of the mark where needed, and a translation or transliteration for any foreign words. Your role is to collect, label and organize all of it so nothing is missing at filing time."
+  },
+  {
+   "layout": "section",
+   "kicker": "Intellectual Property",
+   "title": "Trademark Maintenance & Monitoring",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Once a trademark is registered, the work doesn't stop. Trademarks must be monitored, renewed, and properly used to keep their protections alive. Legal VAs play a critical role in ensuring clients remain compliant and avoid losing their rights."
+    }
+   ],
+   "notes": "Registration is not the end of the job. A trademark has to be monitored, renewed and used properly to keep its protection. Legal VAs play a big part in keeping clients compliant so they do not lose their rights."
+  },
+  {
+   "layout": "content",
+   "kicker": "Maintenance & Monitoring",
+   "title": "Why Maintenance Matters",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Trademark rights can last forever, but only if the owner:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Files required documents",
+      "Pays renewal fees",
+      "Continues using the mark in commerce",
+      "Watches for infringement"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Failure to maintain = cancellation of the registration."
+    }
+   ],
+   "notes": "Trademark rights can last indefinitely, but only if the owner files the required documents, pays renewal fees, keeps using the mark in commerce, and watches for infringement. If maintenance is missed, the registration is cancelled."
+  },
+  {
+   "layout": "content",
+   "kicker": "Maintenance & Monitoring",
+   "title": "Key Post-Registration Filings",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The USPTO requires filings at specific intervals to keep the mark active. Legal VAs must calendar these deadlines and prepare materials for the attorney."
+    }
+   ],
+   "notes": "The USPTO requires filings at set intervals to keep a mark active. Calendaring these deadlines and preparing the materials for the attorney is a core VA task, and we will go through each filing next."
+  },
+  {
+   "layout": "content",
+   "kicker": "Maintenance & Monitoring",
+   "title": "Key Post-Registration Filings",
+   "subtitle": "Section 8 Declaration (Years 5–6)",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Confirms the mark is still in use in commerce.",
+      "Requires a specimen showing current use.",
+      "Applies to both Principal and Supplemental Registers."
+     ]
+    },
+    {
+     "type": "h",
+     "text": "VA Role"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Request updated specimens from the client",
+      "Prepare owner info + usage details",
+      "Calendar the filing window and reminders"
+     ]
+    }
+   ],
+   "notes": "The Section 8 Declaration is due between years five and six. It confirms the mark is still in use and needs a specimen showing current use, for marks on both registers. You request updated specimens, prepare the owner and usage details, and calendar the window with reminders."
+  },
+  {
+   "layout": "content",
+   "kicker": "Maintenance & Monitoring",
+   "title": "Key Post-Registration Filings",
+   "subtitle": "Section 15 Declaration – Incontestability",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Strengthens the registration",
+      "Limits certain challenges",
+      "Only for Principal Register marks"
+     ]
+    },
+    {
+     "type": "h",
+     "text": "VA Role"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Confirm the mark has been in continuous use for 5+ years",
+      "Gather declaration information",
+      "Prepare materials for attorney review"
+     ]
+    }
+   ],
+   "notes": "The Section 15 Declaration makes a registration incontestable, which strengthens it and limits certain challenges. It is only for Principal Register marks. You confirm five or more years of continuous use, gather the declaration information and prepare it for attorney review."
+  },
+  {
+   "layout": "content",
+   "kicker": "Maintenance & Monitoring",
+   "title": "Key Post-Registration Filings",
+   "subtitle": "Renewal: Sections 8 & 9 (Every 10 Years)",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Section 8 = use declaration",
+      "Section 9 = renewal application",
+      "Filed together every 10 years",
+      "Failure = cancellation with no grace period after expiration"
+     ]
+    },
+    {
+     "type": "h",
+     "text": "VA Role"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Calendar 10-year window",
+      "Collect specimens",
+      "Prepare owner/mark details",
+      "Organize renewal documentation"
+     ]
+    }
+   ],
+   "notes": "Every ten years, the Section 8 use declaration and the Section 9 renewal application are filed together. Missing it means cancellation, with no grace period after expiration. Calendar the ten-year window, collect specimens, prepare the owner and mark details, and organize the renewal file."
+  },
+  {
+   "layout": "content",
+   "kicker": "Maintenance & Monitoring",
+   "title": "Ongoing Monitoring Responsibilities",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Maintaining a trademark also involves watching the marketplace and reporting potential issues."
+    }
+   ],
+   "notes": "Maintenance is not only filings. It also means watching the marketplace and reporting anything that could threaten the mark. The next two slides show what that monitoring looks like."
+  },
+  {
+   "layout": "content",
+   "kicker": "Maintenance & Monitoring",
+   "title": "Ongoing Monitoring Responsibilities",
+   "subtitle": "Monitor for Misuse or Incorrect Branding",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "VA Role: Ensure the client is using the mark correctly"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Correct spelling",
+      "Correct logo format",
+      "Correct trademark symbols (™, ℠, ®)"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Report inconsistencies and maintain a brand compliance folder."
+    }
+   ],
+   "notes": "First, watch the client's own use of the mark. Check the spelling, the logo format and that the right symbol is used. Report any inconsistencies and keep a brand compliance folder as a record."
+  },
+  {
+   "layout": "content",
+   "kicker": "Maintenance & Monitoring",
+   "title": "Ongoing Monitoring Responsibilities",
+   "subtitle": "Monitor Competitors and Infringement",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "VA Role: Regular checks to identify marks that are:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Identical or confusingly similar",
+      "Used in the same industry",
+      "Recently filed in the USPTO"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Flag suspicious uses and document them for attorney review."
+    }
+   ],
+   "notes": "Second, watch competitors. Run regular checks for marks that are identical or confusingly similar, used in the same industry, or recently filed with the USPTO. Flag anything suspicious and document it for the attorney to review."
+  },
+  {
+   "layout": "content",
+   "kicker": "Maintenance & Monitoring",
+   "title": "Ongoing Monitoring Responsibilities",
+   "subtitle": "Review USPTO Notifications",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "VA Role: The USPTO may send updates on:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Office actions",
+      "Oppositions",
+      "Maintenance requirements",
+      "Upcoming deadlines"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Log all notices, notify attorney, and update docket."
+    }
+   ],
+   "notes": "Third, review USPTO notifications. These can cover office actions, oppositions, maintenance requirements and upcoming deadlines. Every notice gets logged, the attorney gets told, and the docket gets updated."
+  },
+  {
+   "layout": "content",
+   "kicker": "Maintenance & Monitoring",
+   "title": "Docketing: A Legal VA's Most Critical Role",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Create a tracking system that includes:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "5–6 year filings",
+      "10-year renewals",
+      "Opposition periods",
+      "Statement of Use deadlines (if applicable)",
+      "Extension deadlines",
+      "Notifications of abandoned filings"
+     ]
+    },
+    {
+     "type": "h",
+     "text": "Your docketing must be:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Accurate",
+      "Duplicated (e.g., digital + spreadsheet)",
+      "Updated weekly"
+     ]
+    }
+   ],
+   "notes": "Docketing is the most critical thing a legal VA does in trademark work. Your tracking system should cover the five-to-six year filings, ten-year renewals, opposition periods, Statement of Use and extension deadlines, and notices of abandoned filings. Keep it accurate, keep it in two places, and update it every week."
+  },
+  {
+   "layout": "content",
+   "kicker": "Maintenance & Monitoring",
+   "title": "Best Practices for Legal VAs",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Maintain a Trademark Master Spreadsheet",
+      "Create a folder for each client's trademarks",
+      "Save all USPTO receipts & filings",
+      "Keep copies of specimens and branding assets",
+      "Monitor the weekly USPTO Gazette for similar marks",
+      "Educate clients about correct trademark usage",
+      "Schedule multiple reminders before each deadline"
+     ]
+    }
+   ],
+   "notes": "Here are the best practices to build into your routine. Keep a master spreadsheet and a folder for each client's marks. Save every USPTO receipt and filing, plus specimens and branding assets. Check the weekly Gazette for similar marks, help clients use their marks correctly, and set several reminders before every deadline."
+  },
+  {
+   "layout": "section",
+   "kicker": "Intellectual Property",
+   "title": "Economic Rights vs. Moral Rights in Trademarks",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Moral rights are mainly linked to copyright, but trademarks also involve economic and reputational interests. Legal VAs should understand this distinction to assist attorneys in brand protection and enforcement."
+    }
+   ],
+   "notes": "Moral rights belong mainly to copyright, but trademarks still involve both economic and reputational interests. Understanding the difference helps you support attorneys in brand protection and enforcement."
+  },
+  {
+   "layout": "content",
+   "kicker": "Economic vs. Moral Rights",
+   "title": "Economic Rights in Trademarks",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Economic rights give the brand owner the ability to control commercial use of the trademark and profit from the brand."
+    }
+   ],
+   "notes": "Economic rights are about money and control. They let the brand owner control how the mark is used commercially and profit from the brand."
+  },
+  {
+   "layout": "content",
+   "kicker": "Economic vs. Moral Rights",
+   "title": "Economic Rights in Trademarks",
+   "subtitle": "Key Economic Rights",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Exclusive right to use the mark in connection with specific goods/services",
+      "Right to license the mark to third parties (franchises, collaborations, co-branding)",
+      "Right to prevent others from using confusingly similar marks",
+      "Right to sell or assign the trademark",
+      "Right to expand into new markets or product lines"
+     ]
+    }
+   ],
+   "notes": "The key economic rights are the exclusive right to use the mark for specific goods or services, the right to license it to others such as franchisees, the right to stop confusingly similar marks, the right to sell or assign it, and the right to expand into new markets or product lines."
+  },
+  {
+   "layout": "content",
+   "kicker": "Economic vs. Moral Rights",
+   "title": "Economic Rights in Trademarks",
+   "subtitle": "Why These Matter for Businesses",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Trademarks are commercial assets. A strong trademark can:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Generate income through licensing",
+      "Increase business valuation",
+      "Build customer recognition and loyalty",
+      "Provide leverage in disputes or negotiations"
+     ]
+    }
+   ],
+   "notes": "Trademarks are business assets. A strong mark can earn licensing income, raise the value of the business, build recognition and loyalty, and give leverage in disputes or negotiations."
+  },
+  {
+   "layout": "content",
+   "kicker": "Economic vs. Moral Rights",
+   "title": "Economic Rights in Trademarks",
+   "subtitle": "Legal VA Responsibilities",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Monitoring for infringements",
+      "Ensuring correct use of ®, ™, ℠",
+      "Helping maintain trademark registrations",
+      "Assisting in licensing or assignment paperwork",
+      "Tracking deadlines and renewal filings"
+     ]
+    }
+   ],
+   "notes": "Your part in protecting those economic rights is monitoring for infringement, making sure the right symbols are used, helping maintain registrations, assisting with licensing or assignment paperwork, and tracking deadlines and renewals."
+  },
+  {
+   "layout": "content",
+   "kicker": "Economic vs. Moral Rights",
+   "title": "Moral Rights in Trademarks (Brand Reputation & Integrity)",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Trademarks do not have traditional moral rights like authorship or integrity in copyright. However, trademark law protects brand integrity, which functions like moral rights in practice."
+    }
+   ],
+   "notes": "Trademarks do not carry traditional moral rights like authorship or integrity in copyright. But trademark law does protect brand integrity, and in practice that works much like a moral right."
+  },
+  {
+   "layout": "content",
+   "kicker": "Economic vs. Moral Rights",
+   "title": "Moral Rights in Trademarks (Brand Reputation & Integrity)",
+   "subtitle": "Moral-like Interests in Trademarks",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Protecting the reputation associated with the mark",
+      "Preventing tarnishment or damage to the brand",
+      "Preventing dilution (blurring or weakening of a famous mark)",
+      "Ensuring the mark is used correctly to avoid brand confusion"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "These rights protect the brand's identity, meaning, and public perception."
+    }
+   ],
+   "notes": "These moral-like interests include protecting the mark's reputation, preventing tarnishment, preventing dilution of a famous mark through blurring or weakening, and making sure the mark is used correctly so there is no confusion. Together they protect the brand's identity and how the public sees it."
+  },
+  {
+   "layout": "content",
+   "kicker": "Economic vs. Moral Rights",
+   "title": "Moral Rights in Trademarks (Brand Reputation & Integrity)",
+   "subtitle": "Examples",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "A luxury brand stopping someone from using a similar mark for low-quality goods (to avoid brand damage).",
+      "A famous brand enforcing its mark against parodies that tarnish its reputation.",
+      "Preventing improper or distorted use of a logo that harms brand integrity."
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "While these aren't moral rights in the copyright sense, they serve the same purpose: protecting the creator's or owner's connection to the identity of the brand."
+    }
+   ],
+   "notes": "Here are examples: a luxury brand stopping a similar mark on low-quality goods, a famous brand acting against parodies that tarnish it, and stopping distorted use of a logo. These are not moral rights in the copyright sense, but they do the same job of protecting the owner's connection to the brand's identity."
+  },
+  {
+   "layout": "content",
+   "kicker": "Economic vs. Moral Rights",
+   "title": "Moral Rights in Trademarks (Brand Reputation & Integrity)",
+   "subtitle": "Legal VA Responsibilities",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Ensuring that clients use the mark consistently and correctly",
+      "Flagging any misuse internally (wrong logo, wrong colors, distorted design)",
+      "Monitoring competitors or online platforms for \"brand-tarnishing\" uses",
+      "Organizing evidence of misuse or confusion for attorney review"
+     ]
+    }
+   ],
+   "notes": "On the reputation side, you help make sure clients use their mark consistently, flag internal misuse like the wrong logo or colors, watch competitors and online platforms for tarnishing uses, and organize evidence of misuse or confusion for the attorney."
+  },
+  {
+   "layout": "section",
+   "kicker": "Intellectual Property",
+   "title": "Enforcement Basics",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Trademark enforcement protects a brand owner's exclusive rights and prevents consumer confusion. A legal VA often supports the monitoring, documentation, and communication steps in the enforcement workflow."
+    }
+   ],
+   "notes": "Now enforcement. Enforcement protects the owner's exclusive rights and stops consumer confusion. A legal VA usually supports the monitoring, documentation and communication steps along the way."
+  },
+  {
+   "layout": "content",
+   "kicker": "Enforcement Basics",
+   "title": "Common Types of Trademark Infringement",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Direct Infringement",
+       "text": "Someone uses a confusingly similar mark for related goods/services."
+      },
+      {
+       "title": "Counterfeiting",
+       "text": "Fake goods intentionally copying an existing brand."
+      }
+     ]
+    }
+   ],
+   "notes": "The first two common types of infringement are direct infringement, where someone uses a confusingly similar mark for related goods or services, and counterfeiting, where fake goods deliberately copy an existing brand."
+  },
+  {
+   "layout": "content",
+   "kicker": "Enforcement Basics",
+   "title": "Common Types of Trademark Infringement",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Dilution",
+       "text": "Blurring: weakens distinctiveness. Tarnishment: harms brand reputation."
+      },
+      {
+       "title": "Cybersquatting",
+       "text": "Bad-faith registration of domain names similar to a trademark."
+      }
+     ]
+    }
+   ],
+   "notes": "Two more types: dilution, which can be blurring that weakens a mark's distinctiveness or tarnishment that harms its reputation, and cybersquatting, which is registering a domain name similar to a trademark in bad faith."
+  },
+  {
+   "layout": "content",
+   "kicker": "Enforcement Basics",
+   "title": "Legal Standards Used in Enforcement",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Likelihood of confusion test (core standard): courts/USPTO look at similarity of marks, similarity of goods/services, channels of trade, consumer sophistication, evidence of actual confusion, etc.",
+      "Bad-faith intent (for cybersquatting under ACPA)",
+      "Fame of the mark (for dilution claims)"
+     ]
+    }
+   ],
+   "notes": "The core standard is likelihood of confusion. Courts and the USPTO weigh how similar the marks and goods are, the channels of trade, how sophisticated consumers are, and any evidence of actual confusion. Cybersquatting under the ACPA looks at bad-faith intent, and dilution claims depend on the fame of the mark."
+  },
+  {
+   "layout": "content",
+   "kicker": "Enforcement Basics",
+   "title": "Enforcement Tools & Strategies",
+   "subtitle": "Cease & Desist Letters",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Often the first enforcement step. A legal VA may:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Draft supporting evidence packets (screenshots, URLs, dates)",
+      "Prepare template letters for attorney review",
+      "Maintain correspondence logs"
+     ]
+    }
+   ],
+   "notes": "A cease and desist letter is often the first enforcement step. You can help by building the evidence packet with screenshots, URLs and dates, preparing template letters for the attorney to review, and keeping the correspondence log up to date."
+  },
+  {
+   "layout": "content",
+   "kicker": "Enforcement Basics",
+   "title": "Enforcement Tools & Strategies",
+   "subtitle": "Takedown Notices",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Used on:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Amazon, Etsy, Shopify",
+      "Social media platforms",
+      "Domain registrars"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "A legal VA may submit notices with attorney direction."
+    }
+   ],
+   "notes": "Takedown notices are used on marketplaces like Amazon, Etsy and Shopify, on social media platforms, and with domain registrars. A VA may submit these notices, but only with the attorney's direction."
+  },
+  {
+   "layout": "content",
+   "kicker": "Enforcement Basics",
+   "title": "Enforcement Tools & Strategies",
+   "subtitle": "USPTO Actions",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "File a Letter of Protest",
+      "Oppose a trademark application",
+      "Petition to cancel a registered mark"
+     ]
+    }
+   ],
+   "notes": "Some enforcement happens at the USPTO itself. Options include filing a Letter of Protest, opposing a trademark application, or petitioning to cancel a registered mark."
+  },
+  {
+   "layout": "content",
+   "kicker": "Enforcement Basics",
+   "title": "Enforcement Tools & Strategies",
+   "subtitle": "Litigation",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Trademark infringement lawsuits filed in federal court."
+    },
+    {
+     "type": "callout",
+     "text": "Legal VA role: Organize exhibits, timeline summaries, and discovery documents."
+    }
+   ],
+   "notes": "When other steps fail, infringement lawsuits are filed in federal court. In litigation your role is organizing exhibits, timeline summaries and discovery documents for the legal team."
+  },
+  {
+   "layout": "content",
+   "kicker": "Enforcement Basics",
+   "title": "Monitoring & Watch Services",
+   "subtitle": "An essential part of enforcement:",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Trademark watch services",
+      "Domain monitoring",
+      "Social media brand monitoring",
+      "Marketplace surveillance"
+     ]
+    }
+   ],
+   "notes": "Monitoring is an essential part of enforcement. It covers trademark watch services, domain monitoring, social media brand monitoring and marketplace surveillance."
+  },
+  {
+   "layout": "content",
+   "kicker": "Enforcement Basics",
+   "title": "Monitoring & Watch Services",
+   "subtitle": "Legal VA tasks:",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Weekly/monthly reports",
+      "Flagging suspicious uses",
+      "Preparing evidence folders"
+     ]
+    }
+   ],
+   "notes": "Your monitoring tasks are producing weekly or monthly reports, flagging suspicious uses, and preparing evidence folders so the attorney can act quickly."
+  },
+  {
+   "layout": "content",
+   "kicker": "Enforcement Basics",
+   "title": "Best Practices for Legal VAs",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Always document date, URL, and screenshots of infringing use.",
+      "Maintain an organized infringement tracker spreadsheet.",
+      "Use attorney-approved templates for communications.",
+      "Never send enforcement communications without attorney authorization.",
+      "Verify registrations, classes, and ownership before drafting materials.",
+      "Maintain chain-of-custody notes for evidence used in litigation."
+     ]
+    }
+   ],
+   "notes": "These are the enforcement best practices. Always capture the date, URL and screenshots of infringing use, and keep an organized infringement tracker. Use attorney-approved templates and never send enforcement communications without authorization. Verify registrations, classes and ownership before drafting, and keep chain-of-custody notes for any evidence that may be used in litigation."
+  },
+  {
+   "layout": "content",
+   "kicker": "Legal VA Workflow Checklist",
+   "title": "Trademark Enforcement – Legal VA Workflow Checklist",
+   "subtitle": "1. Intake & Initial Review",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Confirm the client/brand owner's trademarks (registered, pending, or common-law).",
+      "Verify ownership details and registration status in USPTO TSDR.",
+      "Gather specimen of use: screenshots, packaging, ads, URLs.",
+      "Confirm goods/services tied to the mark to assess scope of protection.",
+      "Identify enforcement goals (takedown, cease-and-desist, monitoring, escalation)."
+     ]
+    }
+   ],
+   "notes": "The workflow checklist starts with intake. Confirm which marks the client owns, whether registered, pending or common law, and verify ownership and status in TSDR. Gather specimens of use, confirm the goods and services the mark covers, and identify what the client wants to achieve, whether a takedown, a cease and desist, monitoring or escalation."
+  },
+  {
+   "layout": "content",
+   "kicker": "Legal VA Workflow Checklist",
+   "title": "Trademark Enforcement – Legal VA Workflow Checklist",
+   "subtitle": "2. Infringement Identification & Evidence Collection",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Capture full URLs, seller IDs, domain WHOIS info, and platform links.",
+      "Take timestamped screenshots of the infringing use.",
+      "Note location of goods/services and commercial extent (sales volume, ads, reach).",
+      "Download or archive materials (ads, product listings, copies of packaging).",
+      "Classify the type of infringement: counterfeit, confusing similarity, dilution, cybersquatting, social media impersonation."
+     ]
+    }
+   ],
+   "notes": "Next, identify the infringement and collect evidence. Capture full URLs, seller IDs, WHOIS information and platform links, take timestamped screenshots, and note where and how widely the goods are sold. Archive the ads, listings and packaging, then classify the type of infringement."
+  },
+  {
+   "layout": "content",
+   "kicker": "Legal VA Workflow Checklist",
+   "title": "Trademark Enforcement – Legal VA Workflow Checklist",
+   "subtitle": "3. Legal Analysis Support (Under Attorney Direction)",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Compare marks using the Likelihood of Confusion factors.",
+      "Note differences in spelling, design, sound, commercial impression.",
+      "Identify overlap in goods/services or trade channels.",
+      "Flag any bad-faith indicators (identical logos, fake reviews, identical product images).",
+      "Prepare a summary chart with supporting evidence for attorney review."
+     ]
+    }
+   ],
+   "notes": "Under attorney direction, you support the legal analysis. Compare the marks using the likelihood of confusion factors, note differences in spelling, design, sound and impression, and identify overlap in goods or trade channels. Flag bad-faith signs and put it all in a summary chart with evidence for the attorney."
+  },
+  {
+   "layout": "content",
+   "kicker": "Legal VA Workflow Checklist",
+   "title": "Enforcement Pathway Preparation",
+   "subtitle": "Online Marketplace Takedowns (Amazon, eBay, Etsy, Shopee, etc.)",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Depending on platform and situation, prepare the following:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Complete platform-specific IP report forms.",
+      "Upload proof of ownership (registration certificates, screenshots, CIPO/USPTO/TSDR links).",
+      "Track submission dates and case/ticket numbers."
+     ]
+    }
+   ],
+   "notes": "For marketplace takedowns on sites like Amazon, eBay, Etsy or Shopee, complete each platform's IP report form, upload proof of ownership such as registration certificates and TSDR links, and track submission dates and case or ticket numbers."
+  },
+  {
+   "layout": "content",
+   "kicker": "Legal VA Workflow Checklist",
+   "title": "Enforcement Pathway Preparation",
+   "subtitle": "Social Media Impersonation/Content Removal",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Depending on platform and situation, prepare the following:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Prepare links to infringing accounts, posts, stories, bios.",
+      "Submit IP takedown forms (Meta, TikTok, X/Twitter, YouTube).",
+      "Collect platform acknowledgments."
+     ]
+    }
+   ],
+   "notes": "For social media impersonation or content removal, gather links to the infringing accounts, posts, stories and bios, submit the platform's IP takedown forms, and save each platform's acknowledgment for the file."
+  },
+  {
+   "layout": "content",
+   "kicker": "Legal VA Workflow Checklist",
+   "title": "Enforcement Pathway Preparation",
+   "subtitle": "Cease & Desist Letter Prep",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Depending on platform and situation, prepare the following:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Draft factual background for attorney approval.",
+      "Insert trademark details: registration numbers, classes, dates.",
+      "Summarize infringing activity with evidence attachments.",
+      "Include requested compliance actions and deadlines (take down, destroy goods, financial accounting).",
+      "Send via attorney instructions (email, certified mail, platform messaging)."
+     ]
+    }
+   ],
+   "notes": "For a cease and desist, draft the factual background for attorney approval, insert the trademark details, summarize the infringing activity with evidence attached, and include the compliance actions and deadlines being requested. Send it only as the attorney instructs."
+  },
+  {
+   "layout": "content",
+   "kicker": "Legal VA Workflow Checklist",
+   "title": "Enforcement Pathway Preparation",
+   "subtitle": "Domain & Website Enforcement",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Depending on platform and situation, prepare the following:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Check WHOIS information.",
+      "Document hosting provider and registrar contacts.",
+      "Prepare UDRP complaint evidence package (if escalated)."
+     ]
+    }
+   ],
+   "notes": "For domains and websites, check the WHOIS information, document the hosting provider and registrar contacts, and if the matter escalates, prepare the evidence package for a UDRP complaint."
+  },
+  {
+   "layout": "content",
+   "kicker": "Legal VA Workflow Checklist",
+   "title": "Enforcement Pathway Preparation",
+   "subtitle": "Tracking & Follow-Up",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Depending on platform and situation, prepare the following:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Maintain a Trademark Enforcement Tracker (Excel/Sheets).",
+      "Log each action: takedown submissions, C&D sent, responses, deadlines.",
+      "Follow up on deadlines for compliance or settlement negotiations.",
+      "Notify attorney of non-responsive parties or repeated infringers."
+     ]
+    }
+   ],
+   "notes": "Keep a trademark enforcement tracker and log every action: takedowns, letters sent, responses and deadlines. Follow up on compliance and settlement deadlines, and tell the attorney about non-responsive parties or repeat infringers."
+  },
+  {
+   "layout": "content",
+   "kicker": "Legal VA Workflow Checklist",
+   "title": "Enforcement Pathway Preparation",
+   "subtitle": "Documentation & Archiving",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Depending on platform and situation, prepare the following:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Save all screenshots, letters, submissions, and correspondence in the client's matter folder.",
+      "Ensure dates, timestamps, and version numbers are preserved.",
+      "Maintain a chronological enforcement file for potential litigation."
+     ]
+    }
+   ],
+   "notes": "Save every screenshot, letter, submission and piece of correspondence in the client's matter folder. Preserve the dates, timestamps and version numbers, and keep a chronological enforcement file in case the matter goes to litigation."
+  },
+  {
+   "layout": "content",
+   "kicker": "Legal VA Workflow Checklist",
+   "title": "Enforcement Pathway Preparation",
+   "subtitle": "Ongoing Monitoring",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Depending on platform and situation, prepare the following:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Set alerts (Google Alerts, marketplace watch tools).",
+      "Conduct monthly or quarterly sweep searches for brand misuse.",
+      "Update the brand's monitoring log and escalate new issues promptly."
+     ]
+    }
+   ],
+   "notes": "Finally, keep monitoring. Set alerts with tools like Google Alerts and marketplace watch services, run monthly or quarterly sweeps for brand misuse, update the monitoring log, and escalate new issues promptly."
+  },
+  {
+   "layout": "content",
+   "kicker": "Skill Builder",
+   "title": "Enforcement Takedown Prep",
+   "subtitle": "Gathering evidence for online trademark enforcement",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "You are assisting an attorney with an infringement issue involving the registered mark STELLARFIT (Reg. No. 6213459) for activewear. Review the details below (mock info) and list at least five elements you must gather before filing a marketplace takedown."
+    },
+    {
+     "type": "h",
+     "text": "Mock Infringing Listing Info"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Seller name: FastroSports",
+      "Product title: \"Stellar Fit High-Performance Leggings\"",
+      "URL: www.shopee.com/fastrosportsstellarfit",
+      "16 photos using the brand name",
+      "225 customer reviews"
+     ]
+    }
+   ],
+   "notes": "Time for a skill builder. You are helping an attorney with a mock infringement of the registered mark STELLARFIT for activewear. Look at the listing details and write down at least five things you must gather before filing a marketplace takedown. Take a few minutes, then we will compare answers."
+  },
+  {
+   "layout": "content",
+   "kicker": "Skill Builder",
+   "title": "Enforcement Takedown Prep",
+   "subtitle": "Answer: what VAs should gather",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Full URL of infringing listing",
+      "Screenshots of the listing, including: product name, images using the mark, seller info, price, variants",
+      "Timestamp of evidence capture",
+      "Seller/storefront information (FastroSports profile link)",
+      "Trademark ownership proof (registration certificate / USPTO TSDR link)",
+      "Description of infringing behavior (identical name, same product category)",
+      "Any consumer confusion indicators (reviews mentioning the mark)",
+      "Download images if needed for documentation"
+     ]
+    }
+   ],
+   "notes": "Here is what you should have gathered: the full listing URL, screenshots covering the product name, images, seller info, price and variants, and the capture timestamp. Add the seller's storefront link, proof of trademark ownership, a description of the infringing behavior, and any signs of consumer confusion such as reviews. Download images where needed."
+  },
+  {
+   "layout": "content",
+   "kicker": "Skill Builder",
+   "title": "Trademark Clearance Red Flags",
+   "subtitle": "Spot potential conflicts during preliminary knockout searches",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Review the mock search findings below and identify which items present red flags for a proposed trademark: MOONLITE for skin-care products."
+    },
+    {
+     "type": "h",
+     "text": "Mock Search Results"
+    },
+    {
+     "type": "list",
+     "items": [
+      "A. \"MOONLIGHT GLOW\" registered for cosmetics",
+      "B. \"MOONLITE CANDLE CO.\" unregistered website",
+      "C. \"MOONLITE BEAUTY\" Instagram shop selling lotions",
+      "D. \"SUNLITE SKINCARE\" registered for soaps",
+      "E. \"MOONLIT SKIN\" Amazon seller offering face creams"
+     ]
+    }
+   ],
+   "notes": "Second skill builder. The client wants MOONLITE for skin-care products. Review the five mock search results and decide which ones are red flags and which are low concern. Think about sound, appearance, and how close the goods are."
+  },
+  {
+   "layout": "content",
+   "kicker": "Skill Builder",
+   "title": "Trademark Clearance Red Flags",
+   "subtitle": "Rationale",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "A – Red Flag: Similar sound/appearance + identical class (cosmetics).",
+      "C – Red Flag: Same mark + same product category (lotions); unregistered but in use.",
+      "E – Major Red Flag: Nearly identical (MOONLIT vs. MOONLITE) + direct conflict in skincare.",
+      "B – Low Concern: Different goods (candles) + reduced overlap.",
+      "D – Low Concern: Different root word (SUN) + different impression."
+     ]
+    }
+   ],
+   "notes": "Here is the rationale. A is a red flag because it sounds and looks similar in the same class. C is a red flag because it is the same mark on lotions, even though unregistered. E is a major red flag because it is nearly identical and directly in skincare. B and D are low concern because of different goods or a different root word and impression."
+  },
+  {
+   "layout": "content",
+   "kicker": "Intellectual Property",
+   "title": "Thank You!",
+   "blocks": [],
+   "notes": "Thank you for joining day three. We covered what trademarks are, how U.S. trademark law is structured, distinctiveness, clearance searches, the application process, maintenance, enforcement and the VA workflow checklist. Review the checklist before our next session and bring any questions."
+  }
+ ]
+}

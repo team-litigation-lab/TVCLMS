@@ -1,0 +1,1823 @@
+{
+ "title": "Day 1 Medical Summary Training",
+ "course": "Medsum and Demand",
+ "source": "canva:DAGnZviIae8",
+ "slides": [
+  {
+   "layout": "cover",
+   "kicker": "Medsum and Demand · Day 1",
+   "title": "Medical Summary",
+   "subtitle": "Day 1 Medical Summary Training",
+   "blocks": [],
+   "notes": "Good day everyone, welcome to Day 1 of Medsum and Demand Training.\n\nNow that we've cleared the room of administrative noise, we're focusing on the two highest-leverage assets in your inventory: the Medical Summary and the Demand Letter."
+  },
+  {
+   "layout": "content",
+   "kicker": "Medical Summary",
+   "title": "Objectives",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "1. Understand the purpose and importance of medical summaries in personal injury cases.",
+      "2. Understand the role of medical liens and PIP in personal injury cases and how to document them.",
+      "3. Learn methods for efficiently extracting critical information from police reports, medical records, and other case documents.",
+      "4. Familiarize participants with essential medical terms commonly encountered in personal injury.",
+      "5. Standardize medical summaries and improve efficiency through the use of templates.",
+      "6. Master the process of organizing medical expenses and drafting demands."
+     ]
+    }
+   ],
+   "notes": "Here are our Training Objectives:\n\n1. Understand the purpose and importance of medical summaries in personal injury cases.\n2. Understand the role of medical liens and PIP in personal injury cases and how to document them.\n3. Learn methods for efficiently extracting critical information from police reports, medical records, and other case documents.\n4. Familiarize participants with essential medical terms commonly encountered in personal injury.\n5. Standardize medical summaries and improve efficiency through the use of templates.\n6. Master the process of organizing medical expenses and drafting demands.",
+   "subtitle": ""
+  },
+  {
+   "layout": "section",
+   "kicker": "Medsum and Demand",
+   "title": "Introduction to Medical Summary",
+   "blocks": [],
+   "notes": "Let's talk about Medical Summaries.",
+   "subtitle": ""
+  },
+  {
+   "layout": "content",
+   "kicker": "Introduction",
+   "title": "What is a Medical Summary?",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Medical Record Summaries are crucial in Personal Injury claims for both Plaintiffs and Defendants. They provide a clear and organized overview of the plaintiff's medical history, including diagnoses, treatments, test results, and prognosis, allowing legal professionals to understand the severity of injuries and their impact on the individual's life."
+    },
+    {
+     "type": "p",
+     "text": "Understanding what a medical summary is—and why it is essential—is the foundation of effective case handling. A medical summary distills complex medical records into a factual, easy-to-follow breakdown that supports attorneys, adjusters, and other legal professionals in evaluating the claim accurately and efficiently."
+    }
+   ],
+   "notes": "We do not summarize records for the sake of documentation. We summarize to control the narrative and protect the bottom line.\n\nA Medical Summary is a tactical tool that organizes diagnostic findings, treatment history, and prognostic indicators into one reliable source of truth. Its purpose is to strengthen causation, support damages, and reduce opportunities for the defense to devalue the claim.\n\nWhen summaries fail to identify functional impairment, treatment progression, or pre-existing conditions, we create unnecessary risk exposure and billable leakage. Every missing detail becomes an opening for the insurance adjuster or defense counsel.\n\nA well-prepared Medsum reduces operational drag during litigation by allowing attorneys to quickly evaluate treatment, damages, and settlement value. It ensures every dollar of special damages is supported and every strategic advantage is preserved before negotiations begin.\n\nThis is not just about documenting what happened. It is about presenting the clinical evidence of how the injury impacted the client's life — and using that evidence to drive settlement value.",
+   "subtitle": ""
+  },
+  {
+   "layout": "section",
+   "kicker": "Medsum and Demand",
+   "title": "Importance of Medical Summary",
+   "blocks": [],
+   "notes": "What is the importance of a Medical Summary? Let's look at why this document matters so much in every personal injury file.",
+   "subtitle": ""
+  },
+  {
+   "layout": "content",
+   "kicker": "Importance",
+   "title": "Importance of Medical Summary",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Knowing how to create a proper medical summary is crucial because:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "They help establish Causal Relationships.",
+      "Assist in evaluating damages.",
+      "Enhance the credibility of the plaintiff's claim.",
+      "Assist with settlement negotiations.",
+      "Can support expert testimony.",
+      "Provide valuable perspective to jurors."
+     ]
+    }
+   ],
+   "notes": "Now that we understand the value of documentation, we shift to the tactical advantages a strong Medical Summary creates during litigation and settlement negotiations.\n\nTo protect the firm's bottom line, we must treat the Medical Summary as more than a timeline of treatment. It is a tool for establishing causation.\n\n1. By clearly connecting the incident to the diagnosis, treatment, and long-term impact, we reduce the defense's ability to argue that the injuries are unrelated or exaggerated. A well-structured Medsum strengthens liability arguments and protects claim value.\n\n2. Medical Summaries also drive damages evaluation. We are not simply identifying injuries — we are documenting functional impairment, loss of earning capacity, pain and suffering, and future medical needs to maximize settlement leverage.\n\nFrom an operational standpoint, a clean and organized summary reduces litigation drag. It allows attorneys, adjusters, and experts to immediately understand the medical narrative without wasting time searching through records.\n\n3. During negotiations, the Medsum forces the insurance carrier to confront a clear and organized presentation of the facts.\n\n4. At trial, it supports expert testimony by creating a consistent medical narrative that can withstand cross-examination.\n\nFor the jury, the summary translates technical medical language into a human story that demonstrates the real-life impact of the injuries.\n\n5. Ultimately, a strong Medical Summary enhances claim credibility. It creates an objective, evidence-based record that counters attempts to minimize the severity of the injuries.\n\nIf the file lacks clarity, consistency, and strategy, it stops being an asset — and becomes a liability.",
+   "subtitle": ""
+  },
+  {
+   "layout": "section",
+   "kicker": "Medsum and Demand",
+   "title": "Common Body Parts Injured in an MVA",
+   "blocks": [],
+   "notes": "Motor vehicle accidents expose the body to sudden and often unpredictable forces, making certain areas more prone to injury. Because the impact can cause rapid movement, direct contact with interior structures, or compression from safety restraints, specific body regions are frequently affected. Understanding the most commonly injured body parts helps clarify symptom patterns, guides proper evaluation, and supports accurate documentation when assessing individuals involved in an MVA.",
+   "subtitle": ""
+  },
+  {
+   "layout": "content",
+   "kicker": "Body Parts Injured in an MVA",
+   "title": "The Spine",
+   "blocks": [],
+   "notes": "The spine, also known as the vertebral column or backbone, is the central support structure of the body. It is made up of a stack of bones called vertebrae, which are separated by soft intervertebral discs that act as shock absorbers.\n\nMore than just a structural column, the spine protects one of the body's most important communication pathways—the spinal cord, a long bundle of nerves that carries messages between the brain and the rest of the body.\n\nThe spine also provides the flexibility needed to bend, twist, and move. It is divided into regions: cervical (neck), thoracic (mid-back), lumbar (lower back), sacrum, and coccyx. Injuries to any of these areas can affect mobility, sensation, and overall function.",
+   "subtitle": ""
+  },
+  {
+   "layout": "section",
+   "kicker": "Medsum and Demand",
+   "title": "Common Spinal Injuries",
+   "blocks": [],
+   "notes": "Motor vehicle accidents (MVAs) frequently result in injuries to specific body parts due to the force and mechanics of collisions. Commonly affected areas include the neck (whiplash), back (spinal injuries), head (traumatic brain injuries), chest (rib fractures/internal injuries), and extremities (fractures and sprains). Understanding these injuries is crucial for diagnosing, treating, and accurately documenting cases—especially when evaluating spinal trauma.\n\nThe spine is made up of several key components, each vulnerable to different types of trauma during a collision. The vertebrae can sustain fractures or misalignment when subjected to sudden impact or abnormal motion. The intervertebral discs, which act as shock absorbers, may bulge or herniate when the force of the collision exceeds their natural capacity, often leading to nerve compression and radiating pain.\n\nThe spinal cord and its network of nerves are also at risk. Trauma to surrounding structures can irritate or compress nerve roots, causing numbness, tingling, weakness, or radiculopathy. In more severe cases, direct injury to the spinal cord can lead to significant neurological deficits.\n\nFacet joints can become sprained or inflamed due to rapid hyperextension or rotation—common in rear-end impacts. The spine's ligaments may stretch or tear in whiplash-type movements, resulting in soft-tissue injuries that cause persistent pain despite normal imaging findings.\n\nThe surrounding muscles and tendons often absorb much of the initial force, leading to spasms, strains, or reduced range of motion. MVAs may also alter the spine's natural curves—such as reducing cervical lordosis—due to muscle guarding or ligament damage.\n\nUnderstanding these structures and how they respond to trauma ensures accurate diagnosis, proper treatment planning, and thorough documentation for both medical and legal purposes.",
+   "subtitle": ""
+  },
+  {
+   "layout": "content",
+   "kicker": "Common Spinal Injuries",
+   "title": "Whiplash",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Whiplash is a neck injury that occurs when the head is suddenly forced forward and then quickly snapped backward, or the reverse. This rapid acceleration–deceleration movement places significant stress on the soft tissues of the neck. Although not fully understood, whiplash commonly affects the cervical muscles, ligaments, discs, nerves, and tendons."
+    },
+    {
+     "type": "p",
+     "text": "In motor vehicle accidents—especially rear-end collisions—this mechanism of injury is frequently observed. The abrupt force of the crash causes the neck to move beyond its normal range of motion, resulting in pain, stiffness, headaches, and reduced mobility. Whiplash is one of the most common MVA-related spinal injuries."
+    }
+   ],
+   "notes": "Whiplash is a neck injury that occurs when the head is suddenly forced forward and then quickly snapped backward, or the reverse. This rapid acceleration–deceleration movement places significant stress on the soft tissues of the neck. In motor vehicle accidents—especially rear-end collisions—this mechanism of injury is frequently observed, resulting in pain, stiffness, headaches, and reduced mobility. Whiplash is one of the most common MVA-related spinal injuries.",
+   "subtitle": ""
+  },
+  {
+   "layout": "content",
+   "kicker": "Common Spinal Injuries",
+   "title": "Herniated Disc",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "A herniated disc occurs when the outer layer of the spinal disc tears, allowing the soft inner material to protrude outward. This protrusion can compress nearby spinal nerves and lead to symptoms ranging from mild localized back pain to severe radiating pain, numbness, tingling, and weakness—often affecting the legs or feet when the lumbar spine is involved."
+    },
+    {
+     "type": "p",
+     "text": "In motor vehicle accidents, the spine absorbs sudden, intense force, increasing the risk of disc tears or displacement. Symptoms may appear immediately after the collision or may develop over time, especially after physical movements such as bending, lifting, or twisting that place additional stress on the injured disc."
+    }
+   ],
+   "notes": "A herniated disc occurs when the outer layer of the spinal disc tears, allowing the soft inner material to protrude outward and press on nearby nerves. Symptoms range from mild back pain to severe radiating pain, numbness, tingling, and weakness. In MVAs the spine absorbs sudden, intense force, and symptoms may appear right away or develop over time with bending, lifting, or twisting.",
+   "subtitle": ""
+  },
+  {
+   "layout": "content",
+   "kicker": "Common Spinal Injuries",
+   "title": "Spinal Fractures",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Spinal fractures occur when one or more vertebrae crack, collapse, or break due to high-energy trauma. Motor vehicle accidents are one of the leading causes of these injuries because the spine absorbs sudden and powerful impact forces during a collision."
+    },
+    {
+     "type": "p",
+     "text": "Depending on the severity, fractures may range from stable compression fractures to more severe burst fractures. When the spinal cord remains intact, many patients experience good long-term outcomes after proper immobilization or surgical repair. However, untreated or unstable fractures can result in chronic pain, deformity, or neurological complications."
+    }
+   ],
+   "notes": "Spinal fractures occur when one or more vertebrae crack, collapse, or break due to high-energy trauma. Motor vehicle accidents are one of the leading causes of these injuries because the spine absorbs sudden and powerful impact forces during a collision. Depending on the severity, fractures may range from stable compression fractures to more severe burst fractures. When the spinal cord remains intact, many patients experience good long-term outcomes after proper immobilization or surgical repair. However, untreated or unstable fractures can result in chronic pain, deformity, or neurological complications.",
+   "subtitle": ""
+  },
+  {
+   "layout": "content",
+   "kicker": "Common Spinal Injuries",
+   "title": "Cervical Facet Syndrome",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Cervical Facet Syndrome, also known as Cervical Facet Joint Pain, occurs when the facet joints in the cervical spine become inflamed or injured. These joints are responsible for stabilizing the spine and guiding smooth neck movement. During a motor vehicle accident, sudden hyperextension, rotation, or compression can strain or damage these joints."
+    },
+    {
+     "type": "p",
+     "text": "This condition commonly presents with neck pain, stiffness, reduced range of motion, headaches, and pain radiating into the shoulders, upper back, or arms."
+    },
+    {
+     "type": "callout",
+     "text": "Because facet joint injuries often do not appear on standard imaging, clinical evaluation and consistent symptom documentation are crucial."
+    }
+   ],
+   "notes": "Cervical Facet Syndrome, also known as Cervical Facet Joint Pain, occurs when the facet joints in the cervical spine become inflamed or injured. These joints are responsible for stabilizing the spine and guiding smooth neck movement. During a motor vehicle accident, sudden hyperextension, rotation, or compression can strain or damage these joints. This condition commonly presents with neck pain, stiffness, reduced range of motion, headaches, and pain radiating into the shoulders, upper back, or arms. Because facet joint injuries often do not appear on standard imaging, clinical evaluation and consistent symptom documentation are crucial.",
+   "subtitle": ""
+  },
+  {
+   "layout": "content",
+   "kicker": "Common Spinal Injuries",
+   "title": "Spondylolisthesis",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Spondylolisthesis occurs when a vertebra slips out of its normal position, often due to significant force applied to the spine. In the context of a motor vehicle accident, the impact can destabilize the supporting structures of the vertebrae, causing them to shift forward or backward."
+    },
+    {
+     "type": "p",
+     "text": "This misalignment may compress spinal nerves and lead to symptoms such as lower back pain, stiffness, leg numbness, tingling, or weakness. In more severe cases, instability of the spine can limit mobility and require targeted treatment or stabilization."
+    }
+   ],
+   "notes": "Spondylolisthesis occurs when a vertebra slips out of its normal position, often due to significant force applied to the spine. In the context of a motor vehicle accident, the impact can destabilize the supporting structures of the vertebrae, causing them to shift forward or backward. This misalignment may compress spinal nerves and lead to symptoms such as lower back pain, stiffness, leg numbness, tingling, or weakness. In more severe cases, instability of the spine can limit mobility and require targeted treatment or stabilization.",
+   "subtitle": ""
+  },
+  {
+   "layout": "section",
+   "kicker": "Medsum and Demand",
+   "title": "Common Diagnostic Tests for Spinal Evaluation",
+   "blocks": [],
+   "notes": "Next we look at the diagnostic tests providers use to evaluate the spine. You will see these tests again and again in medical records, so knowing what each one shows will help you summarize findings accurately.",
+   "subtitle": ""
+  },
+  {
+   "layout": "content",
+   "kicker": "Diagnostic Tests",
+   "title": "Imaging Tests",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Imaging tests are used to visualize the bones, discs, nerves, and soft tissues of the spine."
+    },
+    {
+     "type": "list",
+     "items": [
+      "X-ray – Radiograph",
+      "CT – Computed Tomography",
+      "MRI – Magnetic Resonance Imaging"
+     ]
+    }
+   ],
+   "notes": "Imaging tests are essential for getting a detailed view of the spine's internal structures, including the bones, intervertebral discs, nerves, and surrounding soft tissues. These tests help identify fractures, degeneration, herniated discs, inflammation, or other abnormalities that may be causing pain or dysfunction.\n\nImaging tests provide visual evidence of spinal injuries or abnormalities.\n\n- X-rays detect fractures, dislocations, and spinal alignment issues.\n\n- CT scans give detailed cross-sectional images for evaluating complex fractures or bone damage.\n\n- MRI scans are most effective for assessing soft-tissue injuries such as herniated discs, nerve compression, or ligament tears—common findings after motor vehicle accidents (MVAs).",
+   "subtitle": ""
+  },
+  {
+   "layout": "content",
+   "kicker": "Diagnostic Tests",
+   "title": "Blood Tests",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Blood tests do not directly diagnose spinal injuries but help identify underlying conditions that may influence recovery or mimic spinal pain."
+    },
+    {
+     "type": "list",
+     "items": [
+      "Inflammation markers",
+      "Infections",
+      "Autoimmune disorders"
+     ]
+    }
+   ],
+   "notes": "Blood tests help identify underlying conditions that may contribute to or worsen spine-related symptoms. They provide valuable insights into whether inflammation, infection, or systemic disease is present—factors that are especially important when evaluating patients after trauma.\n\n- Inflammation Markers (CRP – C-Reactive Protein, ESR – Erythrocyte Sedimentation Rate): Elevated CRP or ESR levels indicate inflammation in the body. These markers help clinicians detect inflammatory responses that could be associated with spinal injuries, soft-tissue damage, or underlying disease.\n\n- Infections (e.g., discitis or spinal abscess): Certain blood test abnormalities, such as elevated white blood cell counts or infection-specific markers, may point to serious conditions like discitis (infection of the intervertebral disc) or spinal abscess. Early detection is crucial for preventing complications.\n\n- Autoimmune Disorders (e.g., rheumatoid arthritis): Specialized blood tests can identify autoimmune activity that affects the spine and joints. Conditions like rheumatoid arthritis or ankylosing spondylitis may cause chronic inflammation and contribute to back pain or stiffness.",
+   "subtitle": ""
+  },
+  {
+   "layout": "content",
+   "kicker": "Diagnostic Tests",
+   "title": "Electromyography (EMG) and Nerve Conduction Study (NCS)",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "EMG measures the electrical activity of muscles, while NCS evaluates how well and how fast nerves send signals."
+    },
+    {
+     "type": "h",
+     "text": "Diagnoses:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Radiculopathy",
+      "Muscle weakness",
+      "Numbness or tingling"
+     ]
+    }
+   ],
+   "notes": "EMG and NCS are diagnostic tests used to evaluate the function of the muscles and nerves.\n\nEMG measures the electrical activity within muscles, helping identify whether weakness is due to muscle dysfunction or nerve-related problems.\n\nNCS assesses how well and how quickly nerves transmit electrical signals, which is essential for detecting abnormalities in nerve function.\n\nThese tests are critical for diagnosing nerve damage or irritation that may result from spinal injuries. They help identify conditions such as:\n\n- Radiculopathy (nerve root compression leading to pain, weakness, or sensory changes)\n\n- Muscle weakness caused by impaired nerve signaling\n\n- Numbness or tingling in the arms or legs, often tied to nerve irritation or compression",
+   "subtitle": ""
+  },
+  {
+   "layout": "content",
+   "kicker": "Diagnostic Tests",
+   "title": "Dual-Energy X-ray Absorptiometry (DEXA)",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "It measures bone mineral density (BMD) to evaluate the strength of the vertebrae.",
+      "It is primarily used to diagnose osteoporosis or osteopenia, which increase the risk of compression fractures in MVAs.",
+      "Results help physicians determine bone health and the likelihood of spinal fractures under traumatic force."
+     ]
+    }
+   ],
+   "notes": "A DEXA scan is a specialized imaging test that measures bone mineral density (BMD) to assess the strength and overall health of the bones, including the vertebrae. It provides highly accurate information about bone quality and is the gold standard for diagnosing:\n\nOsteoporosis – significantly low bone density\n\nOsteopenia – mildly reduced bone density\n\nThese conditions weaken the bones and increase the risk of compression fractures, especially during high-impact events such as motor vehicle accidents (MVAs).\n\nBy identifying reduced bone density, DEXA results help physicians determine:\n\nHow strong or fragile the spinal bones are\n\nThe patient's susceptibility to fractures under traumatic force\n\nWhether preventive or strengthening treatments are needed",
+   "subtitle": ""
+  },
+  {
+   "layout": "content",
+   "kicker": "Diagnostic Tests",
+   "title": "Spinal Tap (Lumbar Puncture – LP)",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "A spinal tap involves inserting a thin needle into the lower back to collect cerebrospinal fluid (CSF). While not a routine test for trauma, it is used when neurological or infectious conditions are suspected, such as:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Meningitis",
+      "Multiple sclerosis (MS)",
+      "Spinal cord inflammation"
+     ]
+    }
+   ],
+   "notes": "A spinal tap is a procedure in which a thin needle is gently inserted into the lower back to collect cerebrospinal fluid (CSF)—the protective fluid surrounding the brain and spinal cord. Although not typically performed for routine trauma evaluation, it becomes essential when certain neurological or infectious conditions are suspected.\n\nLP is commonly used to diagnose or rule out conditions such as:\n\n- Meningitis (infection of the brain and spinal cord lining)\n\n- Multiple sclerosis (MS), where the immune system attacks the myelin sheath, the protective covering of nerve fibers.\n\n- Spinal cord inflammation or other inflammatory disorders\n\nBy analyzing the cerebrospinal fluid, physicians can detect:\n\n- Signs of infection\n\n- Evidence of bleeding\n\n- Autoimmune markers\n\n- Abnormal proteins or cells that indicate neurological disease",
+   "subtitle": ""
+  },
+  {
+   "layout": "content",
+   "kicker": "Common Spine Treatment",
+   "title": "Physical Therapy",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Physical therapy focuses on restoring mobility, improving function, and reducing pain. Strengthening exercises build support around the spine, stretching enhances flexibility, and posture correction helps maintain proper alignment to prevent further strain and injury."
+    }
+   ],
+   "notes": "Physical therapy is typically the first recommended approach for spine-related conditions after an MVA. Strengthening exercises build core, back, and hip support to stabilize the spine, stretching reduces stiffness and improves range of motion, and posture correction teaches proper alignment during daily activities to minimize strain and prevent flare-ups.",
+   "subtitle": ""
+  },
+  {
+   "layout": "content",
+   "kicker": "Common Spine Treatment",
+   "title": "Medications, Injections and Surgery",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Medications",
+       "text": "Medications help control pain and inflammation to support rehabilitation. NSAIDs reduce swelling, muscle relaxants ease spasms, corticosteroids manage stronger inflammatory responses, and nerve pain medications like gabapentin or pregabalin target nerve-related discomfort."
+      },
+      {
+       "title": "Injections",
+       "text": "Injections offer targeted, minimally invasive pain relief when conservative care is insufficient. Epidural steroid injections reduce inflammation around spinal nerves, facet joint injections address pain from spinal joints, and nerve blocks temporarily numb specific nerves to relieve pain and help identify its source."
+      },
+      {
+       "title": "Surgery",
+       "text": "Surgery is considered when symptoms are severe or do not improve with other treatments. Options include spinal fusion to stabilize vertebrae, laminectomy to relieve pressure on nerves, and discectomy to remove damaged disc material causing nerve irritation."
+      }
+     ]
+    }
+   ],
+   "notes": "Following a motor vehicle accident (MVA), spine-related injuries are common and can range from mild soft tissue strain to more significant structural damage. Treatment typically follows a step-by-step approach, beginning with the least invasive methods and progressing only as needed. The goal is to reduce pain, restore movement, support healing, and prevent long-term complications.\n\nMedications are often used alongside therapy to help manage pain and inflammation, allowing patients to move more comfortably and participate in rehabilitation. Common options include non-steroidal anti-inflammatory drugs (NSAIDs) like ibuprofen or naproxen, which help reduce swelling and discomfort. Muscle relaxants may also be prescribed to ease muscle spasms associated with spine injuries. In cases where inflammation around the nerves is more pronounced, corticosteroids can be utilized for stronger anti-inflammatory effects. For pain that originates from irritated or compressed nerves, medications such as gabapentin or pregabalin may be recommended.\n\nWhen conservative treatments are not enough, injections provide another minimally invasive option for pain control. Epidural steroid injections deliver medication directly around the spinal nerves to reduce inflammation and alleviate nerve-related pain. Facet joint injections target the small joints along the spine that may be contributing to discomfort. In some cases, nerve blocks are used to temporarily numb specific nerves, which not only provides pain relief but can also help identify the exact source of a patient's symptoms.\n\nSurgery is typically reserved for more severe cases or when non-surgical treatments fail to provide adequate relief. Procedures such as spinal fusion are performed to stabilize the spine by permanently joining two or more vertebrae. A laminectomy may be necessary when part of the vertebra needs to be removed to relieve pressure on the spinal cord or surrounding nerves. For individuals with herniated or damaged discs, a discectomy can be performed to remove the affected portion of the disc that is causing nerve irritation.",
+   "subtitle": ""
+  },
+  {
+   "layout": "content",
+   "kicker": "Body Parts Injured in an MVA",
+   "title": "The Brain",
+   "blocks": [],
+   "notes": "Now that we've talked about the possible injuries in the spine—and the ways to diagnose and treat them in relation to MVAs—it's equally important to understand how motor vehicle accidents can affect the brain.\n\nThe brain is the body's command center. As the core of the central nervous system, it controls how you think, feel, move, and process information.\n\nProtected by the skull and cushioned by cerebrospinal fluid, the brain is a soft, complex organ made up of billions of neurons. During events like motor vehicle accidents, sudden force can make the brain shift or collide with the inside of the skull, which may lead to injuries such as concussions, contusions, or diffuse axonal injury.\n\nThe brain is divided into major regions—such as the cerebrum, cerebellum, and brainstem—each responsible for essential functions like balance, memory, speech, breathing, and coordination.",
+   "subtitle": ""
+  },
+  {
+   "layout": "section",
+   "kicker": "Medsum and Demand",
+   "title": "Common Brain Injuries",
+   "blocks": [],
+   "notes": "Motor vehicle accidents (MVAs) can also significantly affect the brain, even without an external head injury. During a collision, sudden acceleration, deceleration, or rotational forces can cause the brain to shift, twist, or strike the inside of the skull, making it highly vulnerable to trauma.\n\nA concussion is the most common MVA-related brain injury and occurs when the brain moves rapidly within the skull, disrupting normal neurological activity. This can lead to headaches, dizziness, confusion, memory problems, or visual disturbances—even when no direct head impact occurred. More forceful trauma may cause brain contusions or diffuse axonal injury (DAI), which can result in prolonged unconsciousness or long-term cognitive impairment.\n\nTears in blood vessels can lead to epidural, subdural, or intracerebral hematomas, conditions that increase pressure inside the skull and require urgent medical attention. Even when imaging does not show visible structural injury, the brain may undergo changes that lead to persistent symptoms such as difficulty sleeping, emotional shifts, trouble concentrating, or sensitivity to light and noise—collectively known as post-concussive syndrome.\n\nBecause symptoms may appear immediately or develop gradually, thorough evaluation and careful monitoring are essential for both effective medical care and accurate documentation in MVA-related cases.",
+   "subtitle": ""
+  },
+  {
+   "layout": "content",
+   "kicker": "Common Brain Injuries",
+   "title": "Concussion (Mild Traumatic Brain Injury)",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "A concussion in an MVA often results from the head being rapidly jerked forward, backward, or sideways. This motion causes the brain to momentarily move and bounce against the skull, disrupting normal signaling between brain cells."
+    }
+   ],
+   "notes": "In motor vehicle accidents, head and brain injuries can occur even without a direct blow to the head, as the rapid forces involved can disrupt the brain's normal function. A common example is a concussion, also known as a mild traumatic brain injury. This typically results from the head being suddenly snapped forward, backward, or sideways, causing the brain to move within the skull. This brief movement can disrupt normal communication between brain cells, leading to symptoms such as headaches, dizziness, confusion, or temporary memory issues.",
+   "subtitle": ""
+  },
+  {
+   "layout": "content",
+   "kicker": "Common Brain Injuries",
+   "title": "Coup–Contrecoup Injury",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "High-impact collisions often create enough force for the brain to hit one side of the skull (coup) and then rebound to strike the opposite side (contrecoup)."
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Coup",
+       "text": "Primary impact"
+      },
+      {
+       "title": "Contrecoup",
+       "text": "Secondary impact"
+      }
+     ]
+    }
+   ],
+   "notes": "More forceful collisions can produce a coup–contrecoup injury, a pattern where the brain strikes one side of the skull and then rebounds to hit the opposite side. This dual impact can cause widespread damage and is often associated with high-speed crashes or sudden, forceful stops.",
+   "subtitle": ""
+  },
+  {
+   "layout": "content",
+   "kicker": "Common Brain Injuries",
+   "title": "Diffuse Axonal Injury (DAI)",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "DAI is one of the most severe brain injuries seen in MVAs and occurs when rotational forces—such as those in a rollover or high-speed crash—stretch or tear the brain's nerve fibers."
+    }
+   ],
+   "notes": "In more severe scenarios, the brain's nerve fibers can be stretched or torn, leading to a diffuse axonal injury (DAI). This type of injury is commonly seen in high-impact or rollover accidents where rotational forces are strong. DAI affects the brain's ability to transmit signals effectively and can lead to significant impairment depending on the extent of the damage.",
+   "subtitle": ""
+  },
+  {
+   "layout": "content",
+   "kicker": "Common Brain Injuries",
+   "title": "Intracranial Hemorrhage (Bleeding Inside the Skull)",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "MVAs can cause blood vessels in or around the brain to rupture, leading to dangerous bleeding and pressure buildup inside the skull. Common forms include:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Epidural Hematoma",
+      "Subdural Hematoma",
+      "Intracerebral Hemorrhage"
+     ]
+    }
+   ],
+   "notes": "Motor vehicle accidents can generate enough force to cause blood vessels in or around the brain to rupture, resulting in intracranial hemorrhage—a dangerous condition in which bleeding accumulates and creates pressure inside the skull. This buildup of pressure can interfere with normal brain function and, if left untreated, may become life-threatening.\n\nAn epidural hematoma develops when bleeding occurs between the skull and the brain's tough outer covering, often progressing rapidly and requiring urgent intervention.\n\nA subdural hematoma forms beneath this outer covering and is sometimes associated with whiplash-like forces that stretch or tear the veins.\n\nIn some cases, bleeding happens directly within the brain tissue itself, known as an intracerebral hemorrhage, which can disrupt the affected brain regions and lead to significant neurological symptoms. Each type of hemorrhage demands immediate medical evaluation to prevent further injury and complications.",
+   "subtitle": ""
+  },
+  {
+   "layout": "content",
+   "kicker": "Common Brain Injuries",
+   "title": "Penetrating Brain Injury",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Although less common in typical collisions, penetrating injuries may occur when debris or sharp objects enter the skull."
+    }
+   ],
+   "notes": "Although penetrating brain injuries are less common in typical motor vehicle collisions, they can occur when debris or sharp objects are propelled with enough force to breach the skull. Unlike closed-head injuries, penetrating injuries create a clear trajectory of destruction, often affecting multiple structures within the brain. Because they carry a high risk of severe bleeding, infection, and long-term neurological impairment, these injuries are medical emergencies requiring immediate, aggressive intervention.",
+   "subtitle": ""
+  },
+  {
+   "layout": "section",
+   "kicker": "Medsum and Demand",
+   "title": "Common Diagnostic Tests for Brain Evaluation",
+   "blocks": [],
+   "notes": "Now we turn to the tests providers use to evaluate brain injuries. As with the spine, recognizing these tests in the records will help you capture the right findings in your medical summary.",
+   "subtitle": ""
+  },
+  {
+   "layout": "content",
+   "kicker": "Brain Diagnostic Tests",
+   "title": "Imaging Tests",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Imaging tests are used to visualize the brain's tissues, blood vessels, and surrounding structures."
+    },
+    {
+     "type": "list",
+     "items": [
+      "CT – Computed Tomography",
+      "MRI – Magnetic Resonance Imaging"
+     ]
+    }
+   ],
+   "notes": "Similar to diagnostics done with the spine, brain diagnostics also play a crucial role in providing a clear and detailed view of the brain's internal structures. These tests allow clinicians to assess the brain tissue, blood vessels, and surrounding protective layers to identify bleeding, swelling, bruising, or other abnormalities that may be contributing to neurological symptoms.\n\nCT scans provide fast, cross-sectional images that help identify acute issues such as bleeding (intracranial hemorrhage), swelling (edema), contusions, or skull fractures—findings commonly associated with motor vehicle accidents (MVAs).\n\nMRI scans offer the most detailed evaluation of brain tissues and are effective in identifying subtle or microscopic injuries such as diffuse axonal injury (DAI), small contusions, inflammation, or structural changes that may not appear on CT imaging.",
+   "subtitle": ""
+  },
+  {
+   "layout": "content",
+   "kicker": "Common Brain Treatment",
+   "title": "Common Brain Treatment",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Rest and Observation",
+       "text": "For mild injuries like concussions; monitoring symptoms such as headaches, dizziness, or memory changes."
+      },
+      {
+       "title": "Medications",
+       "text": "Pain relievers, anti-nausea drugs, or sleep aids to manage symptoms."
+      },
+      {
+       "title": "Intensive Care",
+       "text": "Monitoring intracranial pressure, ensuring proper oxygenation, and managing swelling in moderate to severe injuries."
+      },
+      {
+       "title": "Surgery",
+       "text": "Procedures such as craniotomy or hematoma evacuation to relieve pressure or repair damaged brain tissue."
+      },
+      {
+       "title": "Rehabilitation",
+       "text": "Physical therapy, occupational therapy, speech therapy, and cognitive rehabilitation to restore movement, coordination, memory, and communication skills."
+      },
+      {
+       "title": "Follow-Up Care",
+       "text": "Ongoing assessment by neurologists or rehabilitation specialists to track progress, adjust therapies, and manage long-term complications like post-concussive syndrome."
+      }
+     ]
+    }
+   ],
+   "notes": "Common Brain Treatments\n\nRest and Observation – Mild injuries, such as concussions, often require a period of physical and cognitive rest while monitoring for symptoms like headaches, dizziness, confusion, or memory difficulties. Gradual return to normal activities is recommended once symptoms improve.\n\nMedications – Pain relievers, anti-nausea medications, or sleep aids may be prescribed to manage symptoms and improve comfort during recovery.\n\nHospitalization / Intensive Care – Moderate to severe injuries may require close monitoring of intracranial pressure, oxygenation, and swelling to prevent further brain damage.\n\nSurgical Interventions – Procedures such as craniotomy or hematoma evacuation may be necessary to remove blood clots, relieve pressure, or repair damaged brain tissue.\n\nRehabilitation – Targeted therapies—physical, occupational, speech, and cognitive—help restore coordination, strength, memory, communication, and other daily functions affected by the injury.\n\nFollow-Up Care – Regular follow-ups with neurologists or rehabilitation specialists ensure proper healing, adjust treatment plans as needed, and monitor for long-term complications such as post-concussive symptoms or cognitive changes.",
+   "subtitle": ""
+  },
+  {
+   "layout": "content",
+   "kicker": "Body Parts Injured in an MVA",
+   "title": "The Hands, Fingers, Knees and Toes",
+   "blocks": [],
+   "notes": "Now that we've covered the spine and the brain, we'll move on to other commonly affected areas in motor vehicle accidents.\n\nHand: The hand is made up of bones, joints, tendons, nerves, and muscles that work together to produce both strength and precision. In MVAs, the hand can be injured when a person grips the steering wheel tightly during impact, strikes interior surfaces, or absorbs force during bracing. These injuries may include fractures, ligament tears, tendon damage, or nerve irritation.\n\nFinger: Fingers provide the fine dexterity that makes detailed tasks possible. During collisions, fingers are vulnerable to jamming, hyperextension, fractures, or dislocations—especially when hands are positioned on the steering wheel or dashboard at the moment of impact.\n\nKnee: The knee connects the femur (thigh bone) to the tibia (shin bone) and enables bending, walking, running, and overall mobility. In MVAs, the knee may strike the dashboard, center console, or door panel, leading to patellar fractures, ligament sprains, meniscal tears, or contusions—commonly referred to as \"dashboard knee.\"\n\nToes: Toes play a major role in balance, weight distribution, posture, and forward propulsion during walking. In vehicle collisions, toes can be injured when the foot is forced against the pedal assembly, floorboard, or surrounding structures, resulting in sprains, fractures, or soft-tissue injuries.",
+   "subtitle": ""
+  },
+  {
+   "layout": "section",
+   "kicker": "Medsum and Demand",
+   "title": "Common Hands, Fingers, Knees and Toes Injuries",
+   "blocks": [],
+   "notes": "Motor vehicle accidents can injure the hands, fingers, knees, and toes even when there is no obvious external wound. During a collision, sudden force, twisting, bracing motions, or direct impact can place immense stress on these joints and small structures, making them highly vulnerable to sprains, fractures, dislocations, and soft-tissue injuries.\n\nA hand or finger sprain is among the most common MVA-related injuries and occurs when the ligaments are overstretched during a sudden gripping or bracing motion. The knees are especially prone to injury during front-impact collisions, often striking the dashboard. The toes and forefoot may suffer trauma from sudden braking forces or compression within the footwell.\n\nBecause symptoms may appear immediately or develop gradually, detailed evaluation and proper documentation are essential for identifying limitations in mobility and function.",
+   "subtitle": ""
+  },
+  {
+   "layout": "content",
+   "kicker": "Hands, Fingers, Knees and Toes",
+   "title": "Fractures",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "MVAs can cause fractures to the hands, fingers, knees, and toes due to the sudden forces placed on their small, delicate bones. Hand and finger fractures often occur when gripping the steering wheel during impact, while knee injuries commonly result from striking the dashboard. Toes and forefoot bones may break from sudden braking, compression, or twisting in the footwell."
+    },
+    {
+     "type": "p",
+     "text": "These fractures can cause pain, swelling, bruising, and difficulty moving or bearing weight. Even minor breaks require prompt evaluation to ensure proper healing and prevent long-term complications."
+    }
+   ],
+   "notes": "Personal injuries can also lead to significant fractures of the hands, fingers, knees, and toes, even when there is no visible external wound.\n\nHand and finger fractures commonly occur when a person braces for impact by gripping the steering wheel or dashboard, causing fractures of the phalanges (finger bones) or the metacarpals (bones of the hand). These may be simple, nondisplaced breaks or more complex injuries requiring splinting, reduction, or surgical fixation.\n\nThe knees are especially vulnerable in front-end collisions, where they may strike the dashboard. This can cause fractures of the patella (kneecap) or tibial plateau fractures, leading to severe pain, swelling, and inability to bear weight.\n\nThe toes and forefoot are prone to fracture during sudden braking, compression in the footwell, or twisting forces. High-energy impacts can result in metatarsal fractures, which may compromise gait and balance if not properly treated.\n\nEven when fractures appear minor, improper healing can lead to stiffness, reduced range of motion, deformity, and chronic discomfort, so prompt evaluation and careful follow-up are crucial.",
+   "subtitle": ""
+  },
+  {
+   "layout": "content",
+   "kicker": "Hands, Fingers, Knees and Toes",
+   "title": "Torn Ligaments",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "MVAs can also cause ligament tears in the hands, fingers, knees, and toes. Sudden twisting or impact can overstretch these stabilizing tissues, leading to pain, swelling, and joint instability."
+    },
+    {
+     "type": "list",
+     "items": [
+      "Hand and finger tears often involve the collateral ligaments or the thumb's UCL.",
+      "Knee injuries may affect the ACL, MCL, PCL, or LCL, causing swelling and difficulty bearing weight.",
+      "Toe and forefoot ligaments can also tear from twisting or compression in the footwell, leading to pain with walking and potential long-term instability if untreated."
+     ]
+    }
+   ],
+   "notes": "Ligaments are strong connective tissues that stabilize joints. During a collision, sudden twisting, bracing, or impact forces can overstretch them, leading to partial or complete tears.\n\nIn the hands and fingers, tears often occur when a person braces against the steering wheel or dashboard, injuring the collateral ligaments or the ulnar collateral ligament (UCL) of the thumb—known as \"gamekeeper's thumb\" or \"skier's thumb.\"\n\nThe knee is one of the most commonly affected areas due to dashboard impact, forced twisting, or sudden bending, causing tears of the ACL, MCL, PCL, or LCL. MRI evaluation and orthopedic follow-up are essential.\n\nThe toes and forefoot can also sustain ligament injuries when the foot is twisted or compressed in the footwell. More severe cases, such as a plantar plate tear, can cause toe deviation and long-term instability if not promptly addressed.",
+   "subtitle": ""
+  },
+  {
+   "layout": "content",
+   "kicker": "Hands, Fingers, Knees and Toes",
+   "title": "Joint Dislocations",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "MVAs can also cause hand and finger dislocations, even without fractures. Sudden impact, twisting, or bracing can force joints out of alignment, causing severe pain, swelling, deformity, and limited movement."
+    },
+    {
+     "type": "callout",
+     "text": "Fingers and thumbs are most vulnerable, and untreated dislocations can lead to chronic instability, stiffness, or loss of function. Prompt medical evaluation and reduction are essential."
+    }
+   ],
+   "notes": "An MVA can also result in dislocations of the hand and fingers, even in the absence of visible fractures. Dislocations occur when the bones forming a joint are forced out of their normal alignment, often due to sudden impact, twisting, or bracing motions during a collision.\n\nFinger dislocations are particularly common when the hand strikes the steering wheel, dashboard, or other interior surfaces. The interphalangeal joints and the metacarpophalangeal (knuckle) joints are especially susceptible. Untreated or improperly reduced dislocations can lead to chronic joint instability, stiffness, and deformity.\n\nThumb dislocations often involve the metacarpophalangeal joint and can compromise grip strength and fine motor function.\n\nX-rays are typically performed to rule out associated fractures. Prompt medical evaluation and reduction are essential to restore alignment, preserve function, and prevent long-term complications.",
+   "subtitle": ""
+  },
+  {
+   "layout": "section",
+   "kicker": "Medsum and Demand",
+   "title": "Common Diagnostic Tests for Hand, Finger, Knee, and Toe Evaluation",
+   "blocks": [],
+   "notes": "Next we look at the diagnostic tests used for the hands, fingers, knees and toes. These combine imaging with hands-on physical examination, and both will show up in the records you summarize.",
+   "subtitle": ""
+  },
+  {
+   "layout": "content",
+   "kicker": "Hand, Finger, Knee and Toe Diagnostics",
+   "title": "Imaging Tests",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Imaging tests are used to visualize the bones, joints, and surrounding soft tissues."
+    },
+    {
+     "type": "list",
+     "items": [
+      "X-ray – Radiograph",
+      "CT – Computed Tomography",
+      "MRI – Magnetic Resonance Imaging"
+     ]
+    }
+   ],
+   "notes": "Thorough evaluation of the hands, fingers, knees, and toes is essential for providing a detailed view of bones, joints, ligaments, tendons, and surrounding soft tissues. These tests allow clinicians to identify fractures, dislocations, ligament tears, cartilage injuries, and other abnormalities following a motor vehicle accident (MVA).\n\nX-rays provide fast, clear images of bones and joints, allowing clinicians to detect fractures, joint misalignments, or dislocations. CT scans give cross-sectional images that are particularly useful for complex fractures, small bone fragments, or joint surface involvement.\n\nMRI scans provide the most detailed assessment of soft tissues, including ligaments, tendons, cartilage, and subtle bone injuries that may not appear on X-ray or CT imaging.",
+   "subtitle": ""
+  },
+  {
+   "layout": "content",
+   "kicker": "Hand, Finger, Knee and Toe Diagnostics",
+   "title": "Physical Examinations",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Physical exams are key for assessing hand, finger, knee, and toe injuries, complementing imaging. Clinicians check swelling, deformity, range of motion, strength, and joint stability. Specialized tests detect ligament, tendon, or dislocation issues, while functional assessments evaluate grip, gait, and balance. Follow-up exams track healing and guide treatment."
+    }
+   ],
+   "notes": "Physical examinations are a fundamental part of evaluating injuries to the hands, fingers, knees, and toes, complementing imaging by providing real-time assessment of function, stability, and pain. The clinician observes and palpates the area, tests range of motion, and assesses strength and grip.\n\nFor ligament and tendon injuries, specialized maneuvers assess joint stability—for example, stress tests of the knee may evaluate the ACL, MCL, LCL, or PCL, while thumb or finger manipulations can detect collateral ligament injuries.\n\nFunctional testing, such as observing gait, balance, or the ability to grasp, pinch, or push off with the toes, helps identify subtle limitations not visible on imaging. Follow-up exams track healing, guide rehabilitation, and document ongoing limitations for both medical care and MVA-related claims.",
+   "subtitle": ""
+  },
+  {
+   "layout": "content",
+   "kicker": "Hand, Finger, Knee and Toe Treatment",
+   "title": "Common Hand, Finger, Knee, and Toe Treatment",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Rest and Immobilization",
+       "text": "Use of splints, braces, or casts to allow healing of fractures, sprains, or minor injuries."
+      },
+      {
+       "title": "Medications",
+       "text": "Pain relievers and anti-inflammatory drugs to reduce discomfort and swelling."
+      },
+      {
+       "title": "Reduction or Realignment",
+       "text": "Manual or surgical correction of dislocations or misaligned fractures."
+      },
+      {
+       "title": "Surgery",
+       "text": "Repair of severe fractures, ligament tears, or tendon injuries using plates, screws, or reconstructions."
+      },
+      {
+       "title": "Rehabilitation",
+       "text": "Physical or hand therapy to restore strength, range of motion, and function."
+      },
+      {
+       "title": "Follow-Up Care",
+       "text": "Monitoring progress and managing complications to ensure optimal recovery."
+      }
+     ]
+    }
+   ],
+   "notes": "Common Treatments for Hands, Fingers, Knees, and Toes\n\nRest and Immobilization – Mild injuries such as minor fractures, sprains, or soft tissue strains often require rest and limited movement. Splints, braces, or casts may be used to immobilize the affected joint or bone, allowing proper healing while reducing pain and swelling.\n\nMedications – Pain relievers, anti-inflammatory drugs, or muscle relaxants can help manage discomfort, reduce swelling, and improve mobility during the recovery period.\n\nReduction or Realignment Procedures – For dislocations or misaligned fractures, clinicians may perform closed reduction (manual realignment) or, in more severe cases, surgical intervention to restore proper joint or bone alignment.\n\nSurgical Interventions – Severe fractures, complex dislocations, or complete ligament or tendon tears may require surgery to repair bone, ligaments, or tendons. Examples include fixation with screws, plates, or pins, ligament reconstruction, or tendon repair.\n\nRehabilitation / Physical Therapy – After immobilization or surgery, targeted exercises and therapies help restore range of motion, strength, dexterity, balance, and joint stability.\n\nFollow-Up Care – Regular check-ups with orthopedic specialists or physical therapists monitor healing, adjust treatment plans, and address complications such as stiffness, reduced mobility, or chronic pain.",
+   "subtitle": ""
+  },
+  {
+   "layout": "section",
+   "kicker": "Medsum and Demand",
+   "title": "Common Medical Terminologies",
+   "blocks": [],
+   "notes": "Medical records are full of abbreviations and clinical terms. Over the next few slides we will go through the most common ones you will see when summarizing records. Knowing these by heart will make your summaries faster and more accurate.",
+   "subtitle": ""
+  },
+  {
+   "layout": "content",
+   "kicker": "Medical Terminologies",
+   "title": "Common Medical Terminologies (A–D)",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "AAROM (Active Assistive Range of Motion)",
+      "ADL (Activities of Daily Living)",
+      "Ambulatory",
+      "A/P (Anterior to Posterior)",
+      "AROM (Active Range of Motion)",
+      "B/L (Bilateral)",
+      "BP (Blood Pressure)",
+      "CC (Chief Complaint)",
+      "Cephalgia",
+      "CMT (Continuing Medication and Treatment)",
+      "Cont. (Continued)",
+      "Contusion",
+      "CT (Computerized Tomography)",
+      "D/C (Discontinue)",
+      "DOB (Date of Birth)",
+      "DOS (Date of Service)",
+      "DX (Diagnosis)"
+     ]
+    }
+   ],
+   "notes": "AAROM (Active Assistive Range of Motion) – A type of exercise in which a patient moves a joint with some assistance; commonly used in rehabilitation to help regain movement.\n\nADL (Activities of Daily Living) – Basic self-care tasks such as eating, dressing, bathing, and mobility; essential for independent living.\n\nAmbulatory – Describes a person who is able to walk; often used in medical settings to assess mobility.\n\nA/P (Anterior to Posterior) – A directional term referring to movement or positioning from the front (anterior) to the back (posterior) of the body.\n\nAROM (Active Range of Motion) – The range through which a joint can move when a person moves it independently, without external assistance.\n\nB/L (Bilateral) – Refers to both sides of the body or both limbs. For example, \"bilateral knee pain\" means pain in both knees.\n\nBP (Blood Pressure) – The force exerted by circulating blood on the walls of blood vessels; commonly measured as systolic/diastolic (e.g., 120/80 mmHg).\n\nCC (Chief Complaint) – The primary symptom or concern a patient reports when seeking medical attention.\n\nCephalgia (Pain in the Head) – A medical term for headache, which can have various causes such as tension, migraines, or sinus issues.\n\nCMT (Continuing Medication and Treatment) – Ongoing medical management, including prescribed medications and therapies to maintain health or treat a condition.\n\nCont. (Continued) – Indicates that something is ongoing or carried over from a previous record or treatment plan.\n\nContusion (Bruise Caused by an Impact) – An injury resulting in bleeding under the skin due to trauma without a break in the skin.\n\nCT (Computerized Tomography) – A diagnostic imaging technique that uses X-rays and computer processing to create detailed cross-sectional images of the body.\n\nD/C (Discontinue) – A medical order to stop a medication, treatment, or therapy.\n\nDOB (Date of Birth) – The recorded date a person was born; used for identification in medical records.\n\nDOS (Date of Service) – The specific date on which a patient receives medical care.\n\nDX (Diagnosis) – The identification of a disease or condition based on symptoms, tests, and medical evaluation.",
+   "subtitle": ""
+  },
+  {
+   "layout": "content",
+   "kicker": "Medical Terminologies",
+   "title": "Common Medical Terminologies (E–I)",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "ECG/EKG (Electrocardiogram)",
+      "ED (Emergency Department)",
+      "EMG (Electromyogram)",
+      "EMS (Emergency Medical Services)",
+      "ER (Emergency Room)",
+      "FH (Family History)",
+      "FX (Fracture)",
+      "F/U (Follow-Up)",
+      "Gait",
+      "GEN (General)",
+      "H/A (Headache)",
+      "Hematoma",
+      "HEP (Home Exercise Program)",
+      "H&P (History and Physical)",
+      "HPI (History of Present Illness)",
+      "HX (History)",
+      "IV (Intravenous / Intravenously)"
+     ]
+    }
+   ],
+   "notes": "ECG/EKG (Electrocardiogram) – A test that measures the electrical activity of the heart to detect abnormalities or heart conditions.\n\nED (Emergency Department) – The hospital unit that provides immediate treatment for urgent and life-threatening conditions.\n\nEMG (Electromyogram) – A diagnostic test that measures electrical activity in muscles to detect nerve or muscle disorders.\n\nEMS (Emergency Medical Services) – A system providing urgent medical care and transportation, such as ambulances and paramedics.\n\nER (Emergency Room) – A hospital department specializing in immediate care for acute illnesses and injuries.\n\nFH (Family History) – A record of diseases and health conditions in a patient's family, used to assess genetic risks.\n\nFracture (Break or Rupture in a Bone) – A medical term for a broken bone, which can be partial or complete.\n\nF/U (Follow-Up) – A subsequent appointment or check-up to monitor a patient's condition or treatment progress.\n\nGait (Pattern of How a Person Walks) – The manner or style of walking, often assessed in physical therapy or neurological exams.\n\nGEN (General) – A term used to indicate broad or nonspecific medical assessments, such as \"general health\" or \"general condition.\"\n\nH/A (Headache) – A general term for pain occurring in the head, which can be caused by various conditions such as migraines, tension, or sinus issues.\n\nHematoma (Collection of Blood Outside the Blood Vessel) – A localized swelling filled with blood, often resulting from an injury or trauma.\n\nHEP (Home Exercise Program) – A set of physical exercises prescribed by healthcare providers for patients to perform at home to aid recovery or maintain mobility.\n\nH&P (History and Physical) – A comprehensive medical evaluation that includes a patient's medical history and a physical examination.\n\nHPI (History of Present Illness) – A detailed description of a patient's current medical condition, including symptoms, onset, and progression.\n\nHX (History) – A record of a patient's past medical conditions, treatments, and relevant personal health information.\n\nIV (Intravenous / Intravenously) – A method of delivering fluids, medications, or nutrients directly into a vein.",
+   "subtitle": ""
+  },
+  {
+   "layout": "content",
+   "kicker": "Medical Terminologies",
+   "title": "Common Medical Terminologies (L–R)",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Laceration",
+      "Lat. (Lateral)",
+      "LUE (Left Upper Extremity)",
+      "Lumbar",
+      "MAX (Maximum)",
+      "MRI (Magnetic Resonance Imaging)",
+      "MVA (Motor Vehicle Accident)",
+      "OTC (Over the Counter)",
+      "OT (Occupational Therapy)",
+      "PA (Physician Assistant)",
+      "PE (Physical Examination)",
+      "PI (Present Illness)",
+      "PMH (Past Medical History)",
+      "PRN (As Often as Needed)",
+      "PROM (Passive Range of Motion)",
+      "PT (Physical Therapy)",
+      "ROM (Range of Motion)"
+     ]
+    }
+   ],
+   "notes": "Laceration (Deep Cut in the Skin or Flesh Caused by a Sharp Object) – A wound that is deeper and more irregular than a simple cut; often requires stitches.\n\nLat. (Lateral) – A directional term referring to the side of the body or a structure.\n\nLUE (Left Upper Extremity) – Refers to the left arm, including the shoulder, upper arm, forearm, wrist, and hand.\n\nLumbar (Lower Back) – Refers to the lower part of the spine, consisting of five vertebrae (L1–L5).\n\nMAX (Maximum) – Indicates the highest or greatest possible level of function, strength, or effort.\n\nMRI (Magnetic Resonance Imaging) – A diagnostic imaging technique that uses magnetic fields and radio waves to create detailed images of organs and tissues.\n\nMVA (Motor Vehicle Accident) – Refers to injuries or conditions resulting from a car crash or other vehicular incident.\n\nOTC (Over the Counter) – Medications or treatments available without a prescription.\n\nOT (Occupational Therapy) – Therapy that helps individuals regain or improve their ability to perform daily tasks.\n\nPA (Physician Assistant) – A licensed medical professional who diagnoses illnesses, prescribes medications, and assists in medical procedures under a physician's supervision.\n\nPE (Physical Examination) – A comprehensive medical assessment performed by a healthcare provider to evaluate overall health.\n\nPI (Present Illness) – Describes the patient's current medical condition, symptoms, and their progression.\n\nPMH (Past Medical History) – A record of a patient's previous medical conditions, surgeries, and treatments.\n\nPRN (As Often as Needed) – Indicates that a treatment or medication should be taken when necessary, rather than on a fixed schedule.\n\nPROM (Passive Range of Motion) – Movement of a joint or limb without the patient actively using their muscles, usually assisted by a therapist.\n\nPT (Physical Therapy) – A rehabilitation process that helps patients regain mobility, strength, and function after injury or illness.\n\nROM (Range of Motion) – The full movement potential of a joint, including flexion and extension.",
+   "subtitle": ""
+  },
+  {
+   "layout": "content",
+   "kicker": "Medical Terminologies",
+   "title": "Common Medical Terminologies (R–X)",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "RUE (Right Upper Extremity)",
+      "RX (Prescription)",
+      "Sprain",
+      "Strain",
+      "SX (Symptoms)",
+      "TBI (Traumatic Brain Injury)",
+      "Trauma",
+      "TX (Treatment)",
+      "Whiplash",
+      "XR (X-Ray)"
+     ]
+    }
+   ],
+   "notes": "RUE (Right Upper Extremity) – Refers to the arm, shoulder, forearm, and hand on the right side of the body.\n\nRX (Prescription) – A written order from a healthcare provider for medication or treatment.\n\nSprain (Injury to a Ligament Caused by a Sudden Twist) – A ligament injury occurring when a joint is forced beyond its normal range of motion.\n\nStrain (Injury to a Muscle Caused by Overuse or Sudden Force) – A muscle or tendon injury resulting from overuse, stretching, or excessive force.\n\nSX (Symptoms) – The physical or mental indications of a disease or injury.\n\nTBI (Traumatic Brain Injury) – A brain injury caused by an external force, such as a blow to the head, often resulting in cognitive or physical impairments.\n\nTrauma (Injury) – A general term referring to physical injuries caused by accidents, falls, or violence.\n\nTX (Treatment) – Any medical care provided to a patient to manage an illness or injury.\n\nWhiplash (Neck Injury Due to Rapid Forward and Backward Motion) – A neck injury commonly caused by car accidents, where the head is suddenly jerked forward and backward.\n\nXR (X-Ray) – A diagnostic imaging technique used to view bones and internal structures.",
+   "subtitle": ""
+  },
+  {
+   "layout": "section",
+   "kicker": "Medsum and Demand",
+   "title": "Medical Liens, PIP and MedPay",
+   "blocks": [],
+   "notes": "When someone is injured in an accident, medical expenses can quickly add up, creating financial strain even before fault is determined. In personal injury cases, understanding how these costs are covered is essential. Coverage may come from various sources such as Medical Payments (MedPay) or Personal Injury Protection (PIP) under an auto insurance policy, which help pay for medical treatment regardless of who caused the accident. Additionally, medical liens allow healthcare providers to delay payment until the injury claim is resolved, ensuring the injured person can receive necessary care while their case is pending.",
+   "subtitle": ""
+  },
+  {
+   "layout": "content",
+   "kicker": "Medical Liens, PIP and MedPay",
+   "title": "Medical Liens",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "A medical lien is a legal claim that allows a healthcare provider, hospital, or medical financing company to be paid for treatment directly from the proceeds of a personal injury settlement or judgment."
+    },
+    {
+     "type": "p",
+     "text": "In simpler terms, when an injured person doesn't have the money or insurance to pay for medical care right away, the provider may agree to treat them under a lien agreement. This means the provider will wait to be paid until the personal injury case is resolved. Once the case settles, the lien ensures that the provider is reimbursed from the settlement funds before the injured person receives the remaining balance."
+    },
+    {
+     "type": "callout",
+     "text": "Medical liens help injured victims access treatment immediately, even without upfront payment, but they also give the provider a legal right to part of the settlement."
+    }
+   ],
+   "notes": "A medical lien lets a provider treat an injured client now and be paid later, directly from the settlement or judgment. When the case settles, the lien is paid before the client receives the remaining balance. This is why every lien must be identified and documented in the file: it affects how much the client actually takes home.",
+   "subtitle": ""
+  },
+  {
+   "layout": "content",
+   "kicker": "Medical Liens, PIP and MedPay",
+   "title": "Who are the Lien Holders?",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Medical Providers",
+      "Health Insurance Companies",
+      "Government Programs",
+      "Workers' Compensation Insurers",
+      "MedPay Providers"
+     ]
+    }
+   ],
+   "notes": "Medical Providers – Doctors, hospitals, chiropractors, or physical therapists who provided treatment and agreed to wait for payment until the case settles. Example: an orthopedic surgeon treating the plaintiff under a medical lien.\n\nHealth Insurance Companies – If the insurer paid the medical bills, they may have a right of reimbursement (a lien) against the settlement under the policy's subrogation clause.\n\nGovernment Programs – Medicare or Medi-Cal (Medicaid) can assert liens for the cost of medical care they covered. These liens must usually be resolved before funds are released.\n\nWorkers' Compensation Insurers – If the injury occurred while working and the workers' comp carrier paid benefits, they can file a lien to recover what they spent.\n\nPersonal Injury Protection (PIP) or MedPay Providers – In some auto insurance policies, the PIP or MedPay carrier may have reimbursement rights.",
+   "subtitle": ""
+  },
+  {
+   "layout": "content",
+   "kicker": "Medical Liens, PIP and MedPay",
+   "title": "Personal Injury Protection",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Car accident claims depend on state fault laws. In no-fault states, drivers file injury claims with their own insurer through Personal Injury Protection (PIP), which covers medical bills, lost wages, and essential services regardless of fault. The at-fault driver's insurer, however, still pays for property damage."
+    },
+    {
+     "type": "p",
+     "text": "In at-fault states, the responsible driver's insurance covers both injuries and property damage. PIP provides quick financial relief after a crash and is mandatory in some no-fault states but optional elsewhere."
+    }
+   ],
+   "notes": "Car accident claims are handled differently depending on whether a state follows fault or no-fault laws.\n\nIn no-fault states (currently 12 states plus Puerto Rico), each driver turns to their own insurance company to cover injury-related costs through Personal Injury Protection (PIP), regardless of who caused the crash. PIP coverage helps pay for medical expenses, lost income, rehabilitation, and even essential services such as childcare or housekeeping if the injured person is unable to perform them. However, even in no-fault states, the at-fault driver's insurer remains responsible for property damage to the other vehicle.\n\nIn contrast, at-fault states (the majority of the U.S. plus Washington, D.C.) operate under traditional tort liability rules. Here, the at-fault driver's insurance pays for both injuries and property damage sustained by others in the accident.\n\nOverall, PIP is designed to provide immediate financial relief after a collision, minimizing delays while fault is determined. Some states require PIP as part of every auto policy, while others make it optional, depending on local insurance laws.",
+   "subtitle": ""
+  },
+  {
+   "layout": "content",
+   "kicker": "Medical Liens, PIP and MedPay",
+   "title": "Personal Injury Protection Log",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "A PIP Log (Personal Injury Protection Log) tracks all medical payments made under PIP coverage after a motor vehicle accident. It records expenses, reimbursements, and remaining benefits to ensure accurate accounting of policy limits."
+    },
+    {
+     "type": "h",
+     "text": "Purpose"
+    },
+    {
+     "type": "list",
+     "items": [
+      "The primary purpose of a PIP Log is to record all medical expenses, reimbursements, and remaining benefits under a claimant's PIP policy.",
+      "It helps ensure that medical providers, attorneys, and insurers accurately track payments and determine whether the policy limits have been reached or exhausted."
+     ]
+    },
+    {
+     "type": "h",
+     "text": "Key details include:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Patient and claim info (name, date, policy, claim number)",
+      "Provider and treatment dates",
+      "Billed amounts and payments made",
+      "Adjustments or reductions",
+      "Remaining policy balance"
+     ]
+    }
+   ],
+   "notes": "A PIP Log (Personal Injury Protection Log) is an essential document used to track and manage medical payments made under Personal Injury Protection (PIP) coverage following a motor vehicle accident. It provides a detailed, organized record of all financial activity related to the injured party's PIP benefits.\n\nPurpose: The primary purpose of a PIP Log is to record all medical expenses, reimbursements, and remaining benefits under a claimant's PIP policy. It helps ensure that medical providers, attorneys, and insurers accurately track payments and determine whether the policy limits have been reached or exhausted.\n\nKey Components:\n\nPatient and Claim Information – Includes the injured person's name, date of accident, insurance claim number, and policy details.\n\nProvider and Treatment Details – Lists medical providers, dates of service, and types of treatment received.\n\nBilled Amounts – Shows the total charges submitted to the insurance company for reimbursement.\n\nPayments Made – Records payments issued by the insurer to each provider, including dates and amounts.\n\nAdjustments or Reductions – Notes any reductions due to policy limits, provider agreements, or state fee schedules.\n\nRemaining Balance / Policy Limit – Tracks how much of the PIP policy remains available for future medical care or expenses.",
+   "subtitle": ""
+  },
+  {
+   "layout": "content",
+   "kicker": "Medical Liens, PIP and MedPay",
+   "title": "MedPay",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Medical Payments Coverage (MedPay) is an optional portion of an auto insurance policy that pays for medical and funeral expenses resulting from an auto accident, regardless of who is at fault. It acts as a no-fault benefit, providing immediate financial support for treatment related to injuries sustained in a crash."
+    },
+    {
+     "type": "h",
+     "text": "Who It Covers"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Policyholder – The person listed on the insurance policy.",
+      "Family Members – Residents of the policyholder's household.",
+      "Passengers – Individuals riding in the insured vehicle at the time of the accident.",
+      "Pedestrians – In some policies, injuries to pedestrians hit by the insured vehicle may also be covered."
+     ]
+    },
+    {
+     "type": "h",
+     "text": "What It Covers"
+    },
+    {
+     "type": "p",
+     "text": "MedPay typically covers reasonable and necessary expenses for accident-related injuries:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Medical expenses: Hospital bills, doctor visits, surgery, X-rays, ambulance services, and diagnostic testing.",
+      "Rehabilitation/therapy: Physical therapy, occupational therapy, or chiropractic care related to the accident.",
+      "Funeral expenses: In the event of a fatal accident.",
+      "Other medical services: Some policies may include prosthetics, medical equipment, or prescriptions."
+     ]
+    }
+   ],
+   "notes": "MedPay is an optional, no-fault part of an auto policy that pays medical and funeral expenses from an accident, no matter who caused it. It covers the policyholder, household family members, passengers, and in some policies pedestrians. It pays for reasonable and necessary accident-related care such as hospital bills, doctor visits, imaging, therapy, and funeral costs, up to the policy limit.",
+   "subtitle": ""
+  },
+  {
+   "layout": "content",
+   "kicker": "Medical Liens, PIP and MedPay",
+   "title": "Personal Injury Protection vs. MedPay",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Feature — PIP · MedPay"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Medical Expenses — Yes · Yes",
+      "Lost Wages — Yes · No",
+      "Rehabilitation / Therapy — Yes · Sometimes (depends on policy)",
+      "Essential Services (housekeeping, childcare) — Yes · No",
+      "Funeral Expenses — Sometimes · Yes",
+      "Vehicle / Property Damage — No · No",
+      "Who it Covers — Policyholder, family, passengers, sometimes pedestrians · Policyholder, family, passengers, sometimes pedestrians"
+     ]
+    }
+   ],
+   "notes": "This table compares PIP and MedPay side by side. Both pay medical expenses and neither pays for vehicle or property damage. PIP is broader: it also covers lost wages, rehabilitation and essential services like housekeeping or childcare. MedPay is narrower but does cover funeral expenses, and therapy only depending on the policy.",
+   "subtitle": ""
+  },
+  {
+   "layout": "content",
+   "kicker": "Medical Liens, PIP and MedPay",
+   "title": "How It Works?",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Flow diagram: Accident → Immediate Medical Care → Bills Submitted → PIP / MedPay pays, and a Medical Lien covers unpaid amounts → Settlement."
+    }
+   ],
+   "notes": "The moment a motor vehicle accident occurs, two realities begin: the physical and the financial. The injured person needs immediate medical attention, and at the same time medical bills start accumulating.\n\n1. Insurance Coverage\nOnce initial treatment is stable, the focus shifts to who pays the bills. The answer depends on the injured party's insurance policy and the laws of their state.\n\nA. Personal Injury Protection (PIP): In no-fault states, the first line of defense is typically PIP. This coverage is limited by the specific policy limits. Once these limits are reached, the injured party must seek other avenues for funding their continued care.\n\nB. Medical Payments Coverage (MedPay): Often an optional addition, MedPay is strictly for medical and funeral expenses, paying bills up to its policy limit. It is commonly used to fill gaps, such as covering deductibles or co-pays, or supplementing PIP.\n\nProperty damage operates separately. It is typically covered by the at-fault driver's liability coverage or the injured party's collision coverage, not by PIP or MedPay.\n\n2. The Role of Medical Liens\nWhen injuries are extensive and the PIP/MedPay limits are reached—or if the injured party has no relevant coverage—a medical lien comes into play. Medical providers agree to treat the patient under a lien, a legal claim on the future settlement or judgment. This ensures immediate access to care while protecting the provider's payment.\n\n3. Settlement and Final Resolution\nOnce the settlement or judgment is received, the attorney is paid, then all liens are paid directly from the proceeds. Only after all outstanding legal and medical obligations are met do the remaining funds go to the injured party.\n\nSummary Flow: Accident → Immediate medical care → Bills submitted → PIP/MedPay pays → Medical lien covers unpaid amounts → Settlement pays liens → Remaining settlement to injured party.",
+   "subtitle": ""
+  },
+  {
+   "layout": "section",
+   "kicker": "Medsum and Demand",
+   "title": "Police Report",
+   "blocks": [],
+   "notes": "A police report is an official written document prepared by law enforcement officers that details information about an incident, crime, accident, or other event that required police involvement.",
+   "subtitle": ""
+  },
+  {
+   "layout": "content",
+   "kicker": "Police Report",
+   "title": "Introduction",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "In a motor vehicle accident (MVA), a police report is the official, objective record of what occurred at the scene. It is prepared by the responding officer, who gathers evidence, statements, and observations to document the incident accurately."
+    },
+    {
+     "type": "p",
+     "text": "The report includes key details such as the DATE, TIME, and LOCATION of the crash, WEATHER and ROAD CONDITIONS, and INFORMATION about the drivers, vehicles, and insurance. Its narrative section provides a factual account of how the accident happened, summarizing evidence, witness statements, and any indications of traffic violations, impairment, or distraction."
+    },
+    {
+     "type": "p",
+     "text": "If injuries occurred, the officer records their nature and whether medical aid was provided, often supplemented by photos of the scene. The report may end with the officer's professional assessment of the likely cause or fault, which—though not legally binding—carries weight in insurance and legal determinations."
+    },
+    {
+     "type": "callout",
+     "text": "Ultimately, the police report serves as a comprehensive, unbiased account that connects the events of the accident to how liability, damages, and claims are later evaluated."
+    }
+   ],
+   "notes": "In a motor vehicle accident (MVA), a police report is the official, objective record of what occurred at the scene. It is prepared by the responding officer, who gathers evidence, statements, and observations to document the incident accurately.\n\nThe report includes key details such as the date, time, and location of the crash, weather and road conditions, and information about the drivers, vehicles, and insurance. Its narrative section provides a factual account of how the accident happened.\n\nIf injuries occurred, the officer records their nature and whether medical aid was provided. The report may end with the officer's professional assessment of the likely cause or fault, which—though not legally binding—carries weight in insurance and legal determinations.",
+   "subtitle": ""
+  },
+  {
+   "layout": "content",
+   "kicker": "Police Report",
+   "title": "Significance",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "In a motor vehicle accident (MVA), the police report serves as one of the most influential documents in establishing fault and understanding how the collision occurred. It provides an objective, fact-based account of the incident, prepared by a neutral law enforcement officer who arrives at the scene, evaluates physical evidence, documents vehicle positions and damages, and records statements from drivers, passengers, and witnesses."
+    },
+    {
+     "type": "p",
+     "text": "Essentially, the police report bridges the gap between the immediate aftermath of the accident and the formal determination of liability. Its accuracy, completeness, and neutrality ensure that responsibility is assessed based not on speculation or conflicting recollections, but on contemporaneous, professionally gathered evidence."
+    }
+   ],
+   "notes": "In the context of a motor vehicle accident (MVA), the police report plays a crucial role in establishing fault, serving as a neutral and factual foundation upon which liability is often assessed. While it is not the final word on who is legally at fault, it provides a detailed and contemporaneous account that insurance adjusters, attorneys, and courts rely upon.\n\nThe responding officer observes the scene—damaged vehicles, debris patterns, skid marks, traffic signals, and weather conditions—and speaks with those involved. Because the officer is an impartial third party, their report carries significant weight.\n\nThe report often includes notations of traffic violations, such as speeding, failure to yield, distracted driving, or driving under the influence. When an officer issues a citation or notes a violation, that entry can serve as persuasive evidence of fault.\n\nThe diagram and narrative portions reconstruct the sequence of events leading to impact. Insurance adjusters use this report to decide whose coverage should apply, whether claims are valid, and how compensation should be distributed.\n\nFor legal practitioners, the police report is often the starting point of a liability analysis. Although not always admissible in court as conclusive proof, it guides the investigation and can strongly influence settlement negotiations. In the absence of video evidence or multiple witnesses, it often becomes the most credible record of how the accident occurred and who was responsible.",
+   "subtitle": ""
+  },
+  {
+   "layout": "content",
+   "kicker": "Police Report",
+   "title": "How to Get a Copy",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "After a motor vehicle accident, once law enforcement has completed their investigation and filed their report, that document becomes part of the public record—though it may take several days to a few weeks before it is finalized and available. The first step in obtaining a copy is to determine which agency responded to the scene. This could be the city police department, the county sheriff's office, or, if the accident occurred on a highway, the California Highway Patrol (CHP) or the equivalent state agency."
+    },
+    {
+     "type": "p",
+     "text": "Once the agency is identified, the requesting party—typically a driver, passenger, vehicle owner, attorney, or insurance representative—must file a Request for Release of Collision Report. Most departments now allow these requests to be made in several ways:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "1. Online",
+      "2. By Mail or In Person",
+      "3. Through Your Attorney or Insurance Company"
+     ]
+    }
+   ],
+   "notes": "Once the police report is finalized, which can take several days to a few weeks, it becomes part of the public record. First identify which agency responded: city police, county sheriff, or highway patrol.\n\nThen file a Request for Release of Collision Report:\n\n1. Online: Many agencies provide an online request portal. You'll be asked for the report number (if known), the date and location of the accident, and the names of the involved parties.\n\n2. By Mail or In Person: Complete a written request form and mail it or submit it at the records division. Some agencies may ask for identification to verify your involvement.\n\n3. Through Your Attorney or Insurance Company: Legal representatives and adjusters often request the report directly as part of their case file or claims process.\n\nA nominal fee—typically between $10 and $25—is charged. The agency then provides a certified copy, either printed or as a secure downloadable PDF.",
+   "subtitle": ""
+  },
+  {
+   "layout": "content",
+   "kicker": "Police Report",
+   "title": "Key Points",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "At times, certain details recorded in a police report may not accurately reflect what truly occurred at the scene. Because this document carries significant weight in determining liability and processing claims, accuracy is absolutely essential. Fortunately, if discrepancies are found, there are specific circumstances under which you can formally request an amendment or correction to the report."
+    },
+    {
+     "type": "p",
+     "text": "Every detail listed below is critical to ensure the report reflects the facts of the incident precisely:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "DOL (Date of Loss): The exact date and time of the crash.",
+      "Ejection: Whether any occupant was thrown from the vehicle.",
+      "Restraint: Whether the occupant was properly restrained with a seatbelt.",
+      "Airbag Deployment: Whether the airbag was activated upon impact.",
+      "Seating Position: Identifying the occupant's position — for example, front left (driver) or front right (passenger)."
+     ]
+    }
+   ],
+   "notes": "At times, certain details recorded in a police report may not accurately reflect what truly occurred at the scene. Because this document carries significant weight in determining liability and processing claims, accuracy is essential. If discrepancies are found, you can formally request an amendment or correction.\n\nCheck these details carefully:\n\nDOL (Date of Loss): The exact date and time of the crash.\nEjection: Whether any occupant was thrown from the vehicle.\nRestraint: Whether the occupant was properly restrained with a seatbelt.\nAirbag Deployment: Whether the airbag was activated upon impact.\nSeating Position: The occupant's position — for example, front left (driver) or front right (passenger).",
+   "subtitle": ""
+  },
+  {
+   "layout": "section",
+   "kicker": "Medsum and Demand",
+   "title": "Medical Chronology and Templates",
+   "blocks": [],
+   "notes": "Now, let's talk about Medical Chronology and Templates.",
+   "subtitle": ""
+  },
+  {
+   "layout": "content",
+   "kicker": "Medical Chronology and Templates",
+   "title": "Introduction",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "In personal injury claims, medical record summaries serve as one of the most essential tools for both plaintiffs and defendants. They distill extensive and often complex medical documentation into a clear, organized narrative that highlights the injured party's medical history, the nature and extent of the injuries, the course of treatment received, and the prognosis for recovery. By providing this concise yet comprehensive overview, medical summaries allow attorneys, insurance adjusters, and medical experts to efficiently assess the legitimacy and severity of the claimed injuries."
+    },
+    {
+     "type": "p",
+     "text": "Beyond the clinical details, these summaries also illustrate how the injuries affect the individual's daily life—whether by limiting mobility, restricting employment, or causing ongoing pain and emotional distress. Such insights are crucial in quantifying damages and supporting claims for compensation."
+    },
+    {
+     "type": "p",
+     "text": "For attorneys, a well-prepared medical summary becomes a strategic asset. It helps guide case evaluation, supports negotiation with insurance companies, and strengthens arguments during mediation or trial. In essence, it bridges the gap between medical complexity and legal clarity, ensuring that the medical evidence effectively communicates the true impact of the injury on the plaintiff's life."
+    }
+   ],
+   "notes": "Medical record summaries distill extensive medical documentation into a clear narrative of the client's history, injuries, treatment, and prognosis, so attorneys, adjusters, and experts can assess the claim efficiently.\n\nBeyond the clinical details, they show how the injuries affect daily life—mobility, work, ongoing pain, and emotional distress—which is crucial in quantifying damages.\n\nFor attorneys, a well-prepared summary is a strategic asset that guides case evaluation, supports negotiation, and strengthens arguments at mediation or trial.",
+   "subtitle": ""
+  },
+  {
+   "layout": "content",
+   "kicker": "Medical Chronology and Templates",
+   "title": "Medical Chronology",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "In relation to a medical summary, a medical chronology is a detailed, time-ordered record of all medical events related to an individual's injury or condition. While the summary offers a concise interpretation of the records, the chronology focuses on when each event occurred and what took place at each stage of care."
+    },
+    {
+     "type": "p",
+     "text": "It lists key details—such as treatment dates, providers, diagnoses, and procedures—in chronological order, allowing attorneys and experts to trace the injury's progression from the accident through recovery."
+    },
+    {
+     "type": "callout",
+     "text": "In personal injury cases, the chronology provides the factual timeline, while the medical summary offers the analysis—together ensuring medical accuracy and legal clarity."
+    },
+    {
+     "type": "h",
+     "text": "Inclusions"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Provider/Doctor's Name",
+      "Subjective",
+      "Diagnosis/Assessment",
+      "Treatment done in this encounter",
+      "Plan",
+      "Preoperative Diagnosis",
+      "Postoperative Diagnosis",
+      "Imaging",
+      "Impression"
+     ]
+    }
+   ],
+   "notes": "When preparing a Medical Chronology, attention to clinical detail ensures accuracy and legal value. Each entry should capture not only the date and provider but also the core substance of the encounter—what the patient reported, what the provider found, and what treatment followed. A well-structured chronology typically includes:\n\nProvider/Doctor's Name – Identify the healthcare provider, facility, and specialty (e.g., orthopedic surgeon, neurologist, PT).\n\nSubjective – Note the patient's reported symptoms and complaints, e.g., \"Reports neck pain radiating to left shoulder, worsened with movement.\"\n\nDiagnosis/Assessment – Record the provider's findings or medical conclusions, e.g., \"Cervical strain with possible radiculopathy.\"\n\nTreatment Done – Detail procedures, therapies, or medications performed or prescribed, e.g., \"Trigger point injections to cervical muscles\" or \"Prescribed Ibuprofen 800 mg TID.\"\n\nPlan – Summarize recommended next steps, e.g., \"Continue PT twice weekly; MRI if symptoms persist.\"\n\nPreoperative Diagnosis – State the diagnosis that justified surgery, e.g., \"Right rotator cuff tear.\"\n\nPostoperative Diagnosis – Note the confirmed or updated diagnosis after surgery, e.g., \"Complete supraspinatus tear.\"\n\nImaging – Include imaging studies with dates and key findings, e.g., \"MRI (03/10/2024): Mild L4-L5 disc protrusion.\"\n\nImpression – Provide the radiologist's or provider's interpretation linking findings to the injury, e.g., \"Findings consistent with traumatic cervical disc injury.\"\n\nA well-prepared medical chronology turns raw medical data into a clear, fact-based timeline—showing who treated the patient, what was reported, what was found, what was done, and how the condition progressed over time.",
+   "subtitle": ""
+  },
+  {
+   "layout": "content",
+   "kicker": "Medical Chronology and Templates",
+   "title": "Do's and Don'ts in Preparing a Medical Chronology",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "DOs",
+       "text": "DO organize entries in strict chronological order. DO use consistent headings for each encounter. DO summarize clearly without altering meaning. DO verify records for accuracy. DO highlight key items. DO note medical expenses when relevant. DO maintain objectivity."
+      },
+      {
+       "title": "DON'Ts",
+       "text": "DON'T include personal opinions. DON'T paraphrase diagnoses inaccurately. DON'T merge multiple encounters into one. DON'T omit important medical details. DON'T include irrelevant medical history. DON'T leave abbreviations unexplained. DON'T incorrectly order the timeline. DON'T clutter with long quotes."
+      }
+     ]
+    }
+   ],
+   "notes": "DOs in Preparing a Medical Chronology\n1. Organize entries in strict chronological order, starting from the earliest date of service. This shows the injury, treatment progression, and gaps in care.\n2. Use consistent headings for each encounter: date of service, provider/facility, subjective complaints, assessment/diagnosis, treatment, plan, imaging and lab results, impressions, and pre-op/post-op diagnoses when applicable.\n3. Summarize clearly without altering meaning. Use concise, neutral language and do not change medical facts.\n4. Verify records for accuracy: dates, provider names, duplicated or missing pages, consistency of diagnoses.\n5. Highlight key items such as mechanism of injury, major diagnostic findings, surgeries and hospitalizations, treatment gaps, and improvement or worsening trends.\n6. Note medical expenses when relevant, as cost trends support projections for future care.\n7. Maintain objectivity: the chronology must be fact-based, free from assumptions or legal arguments.\n\nDON'Ts\n1. Don't include personal opinions or speculate on causation or liability.\n2. Don't paraphrase diagnoses inaccurately. If a doctor writes \"cervical radiculopathy\", don't rewrite it as \"neck nerve problem.\"\n3. Don't merge multiple encounters into one. ER visits, follow-ups, imaging, and specialist consults each get their own entry.\n4. Don't omit important details such as pain levels, prescriptions, test results, and functional limitations.\n5. Don't include irrelevant medical history; only what relates to the injury, pre-existing conditions affecting it, or relevant comorbidities.\n6. Don't leave abbreviations like NAD, WNL, or ROM unexplained.\n7. Don't put dates out of sequence; always double-check the order.\n8. Don't clutter with long quotes; extract the essential information.",
+   "subtitle": ""
+  },
+  {
+   "layout": "content",
+   "kicker": "Medical Chronology and Templates",
+   "title": "Itemization",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Tracking medical expenses is essential in determining the value of an accident claim. By recording all medical costs—such as hospital bills, therapy, diagnostic tests, and medications—attorneys and adjusters can clearly assess the injury's financial impact. This documentation supports reimbursement for current expenses and helps project future costs related to ongoing treatment or long-term complications."
+    },
+    {
+     "type": "p",
+     "text": "In personal injury cases, accurate expense tracking defines the economic damages portion of the claim. It enables the legal team to anticipate future care needs, such as surgeries or rehabilitation, ensuring settlement negotiations or trial presentations reflect the full extent of medical care—past, present, and future—and support fair compensation."
+    }
+   ],
+   "notes": "Itemizing medical expenses means recording every medical cost tied to the injury: hospital bills, therapy, diagnostic tests, and medications. This defines the economic damages portion of the claim and helps the team project future care costs. An accurate itemization makes sure the demand reflects the full extent of the client's medical care, past, present, and future.",
+   "subtitle": ""
+  },
+  {
+   "layout": "content",
+   "kicker": "Medical Chronology and Templates",
+   "title": "Do's and Don'ts in Preparing Itemization of Medical Expenses",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "DOs",
+       "text": "DO list expenses in chronological order. DO identify each provider and type of service. DO itemize each charge separately. DO ensure amounts match source documents. DO track both billed and paid amounts. DO include future medical cost estimates when available. DO categorize expenses for clarity. DO maintain supporting documentation."
+      },
+      {
+       "title": "DON'Ts",
+       "text": "DON'T estimate or guess amounts without support. DON'T combine multiple dates of service in one line. DON'T include unrelated medical expenses. DON'T round off numbers. DON'T omit insurance adjustments or write-offs. DON'T use vague descriptions. DON'T mix paid vs. outstanding balances. DON'T forget to update the itemization regularly."
+      }
+     ]
+    }
+   ],
+   "notes": "DOs in Preparing Itemization of Medical Expenses\n1. List expenses in chronological order to show the progression of care and make gaps easy to spot.\n2. Identify each provider and type of service: facility, treating provider, and service type (ER visit, MRI, physical therapy, surgery, medications).\n3. Itemize each charge separately by date, description, CPT code if available, billed amount, paid amount, and outstanding balance.\n4. Ensure amounts match source documents: bills, ledgers, Explanations of Benefits, pharmacy receipts.\n5. Track both billed and paid amounts, since many insurers negotiate lower rates.\n6. Include future medical cost estimates when available, based on provider recommendations or expert evaluations.\n7. Categorize expenses for clarity: emergency care, imaging, specialist care, therapy, surgery, medications, equipment.\n8. Maintain supporting documentation: invoices, receipts, benefit statements, pharmacy logs.\n\nDON'Ts\n1. Don't estimate or guess amounts without support; label any projection as \"Estimated Future Expense\" with its basis.\n2. Don't combine multiple dates of service in one line.\n3. Don't include unrelated expenses such as prior unrelated conditions or routine checkups.\n4. Don't round off numbers; use exact figures.\n5. Don't omit insurance adjustments or write-offs.\n6. Don't use vague descriptions; write \"Lumbar MRI\" rather than \"clinic visit.\"\n7. Don't mix paid and outstanding balances; separate billed, paid by insurance, and patient responsibility.\n8. Don't forget to update the itemization as new bills and late EOBs come in.",
+   "subtitle": ""
+  },
+  {
+   "layout": "content",
+   "kicker": "Medical Chronology and Templates",
+   "title": "Templates Narrating Medical Summaries: Generic",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Name",
+      "DOL",
+      "Claimed Injuries",
+      "Prior Injuries",
+      "Facts",
+      "Narrative Summary – Summary of all the medical facilities the client visited.",
+      "Medical Expenses",
+      "Total Billing Amount"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "When drafting chiropractic or physical therapy summaries, you may list the overall date range of treatment instead of detailing each individual visit. However, if there is any new encounter, significant change in symptoms, new diagnosis, new recommendation, or procedure in between, it should be separated and listed as its own entry to provide complete and accurate information in the medical summary."
+    },
+    {
+     "type": "p",
+     "text": "When creating a medical summary with this template, the initial step is to establish the medical chronology. This will simplify the process of summarizing each visit effectively."
+    }
+   ],
+   "notes": "This generic template guides you in preparing clear, accurate medical summaries.\n\nBegin with basic identifiers: Name; Date of Loss (DOL), which anchors the chronology; Claimed Injuries, what the client reports; and Prior Injuries, which help distinguish pre-existing conditions from new or aggravated injuries.\n\nFacts: a concise explanation of how the incident occurred, for example \"Client was rear-ended while stopped in traffic, resulting in sudden forward-and-backward neck motion.\" This shows the mechanism of injury.\n\nNarrative Summary: the core of the summary, a chronological overview of all facilities and providers that treated the client—symptoms reported, diagnoses, treatments, and whether the client improved, worsened, or plateaued. Keep it factual, neutral, and concise.\n\nFor chiropractic and physical therapy, you may present the overall date range instead of every visit, but any new encounter, significant change, new diagnosis, recommendation, or procedure must be summarized separately.\n\nMedical Expenses: provider name, billed amount, paid amount if available, and outstanding balances, with the Total Billing Amount at the end.\n\nAlways prepare the medical chronology first. Once it is complete, patterns become easier to identify, repetitive treatments can be consolidated, and significant changes are easier to spot.",
+   "subtitle": ""
+  },
+  {
+   "layout": "content",
+   "kicker": "Medical Chronology and Templates",
+   "title": "Sample Templates: Client Firm A",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Sample medical summary template used for this client law firm (linked to a shared template folder in the original deck)."
+    }
+   ],
+   "notes": "This slide points to the sample medical summary template used for one of our client law firms. Each firm may have its own preferred format, so always check which template the firm uses before you start drafting.",
+   "subtitle": ""
+  },
+  {
+   "layout": "content",
+   "kicker": "Medical Chronology and Templates",
+   "title": "Sample Templates: Client Firm B",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Sample medical summary template used for this client law firm (linked to a shared template folder in the original deck)."
+    }
+   ],
+   "notes": "Here is another client firm's sample template. Compare it with the generic template and notice which sections are the same and which are formatted differently. Follow the firm's format exactly when you prepare summaries for them.",
+   "subtitle": ""
+  },
+  {
+   "layout": "content",
+   "kicker": "Medical Chronology and Templates",
+   "title": "Sample Templates: Client Firm C",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Sample medical summary template used for this client law firm (linked to a shared template folder in the original deck)."
+    }
+   ],
+   "notes": "This is a third client firm's sample template. Getting familiar with several formats will help you adapt quickly, while the underlying content—facts, narrative, and expenses—stays the same.",
+   "subtitle": ""
+  },
+  {
+   "layout": "section",
+   "kicker": "Medsum and Demand",
+   "title": "Extraction of Information",
+   "blocks": [],
+   "notes": "Extracting key details from medical records requires accuracy, organization, and efficiency.",
+   "subtitle": ""
+  },
+  {
+   "layout": "content",
+   "kicker": "Extraction of Information",
+   "title": "Introduction",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "A well-crafted Medical Summary for a personal injury case is a clear and concise timeline of the medical treatment received by the injured plaintiff, both prior to and following the incident. It should be articulated in a manner that is easily comprehensible to those without a medical background."
+    }
+   ],
+   "notes": "A well-prepared medical summary for a personal injury case presents a clear and straightforward timeline of the medical treatment the injured plaintiff has undergone, both before and after the incident. It should be communicated in a way that is easy to understand for individuals without a medical background.",
+   "subtitle": ""
+  },
+  {
+   "layout": "content",
+   "kicker": "Extraction of Information",
+   "title": "Understanding Medical Records",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Medical Records document your client's health history, treatments, and care provided."
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Demographics",
+       "text": "Includes name, age, gender, and contact information. Check for accuracy to avoid issues with insurance or care continuity."
+      },
+      {
+       "title": "Problem List",
+       "text": "A summary of current and past medical conditions (e.g., hypertension, diabetes). Helps providers track ongoing issues."
+      },
+      {
+       "title": "Medications",
+       "text": "List of prescribed drugs, including dosage and frequency. Ensure it matches current prescriptions to prevent errors."
+      },
+      {
+       "title": "Visit Notes",
+       "text": "Document specific appointments, diagnoses, test results, and treatment plans. Use to monitor care over time."
+      }
+     ]
+    }
+   ],
+   "notes": "Medical records provide a comprehensive history of a client's health, documenting treatments and care received. Below are key components to review:\n\n1. Demographics: name, age, gender, and contact information. Accuracy is crucial to prevent insurance issues and ensure continuity of care.\n\n2. Problem List: summarizes current and past medical conditions (e.g., hypertension, diabetes). Helps healthcare providers track and manage ongoing health concerns.\n\n3. Medications: lists prescribed drugs, including dosage and frequency. Reviewing ensures accuracy and prevents medication errors.\n\n4. Visit Notes: documents appointments, diagnoses, test results, and treatment plans. Essential for tracking progress, care decisions, and future treatments.",
+   "subtitle": ""
+  },
+  {
+   "layout": "content",
+   "kicker": "Extraction of Information",
+   "title": "Understanding Medical Records",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Imaging and Test Reports",
+       "text": "Results from X-rays, MRIs, blood work, etc. These are often summarized with normal/abnormal findings."
+      },
+      {
+       "title": "Surgical and Hospital Records",
+       "text": "Details of surgeries, admissions, and discharge summaries. Key for understanding past procedures and outcomes."
+      },
+      {
+       "title": "Billing-Related Information",
+       "text": "May include ICD-10 codes (diagnosis) and CPT codes (procedures). These codes are essential for understanding how care was billed."
+      }
+     ]
+    }
+   ],
+   "notes": "Imaging and Test Reports: results from X-rays, MRIs, CT scans, blood work, etc., summarized with normal/abnormal findings to assess health conditions.\n\nSurgical and Hospital Records: details of surgeries, hospital admissions, and discharge summaries. Essential for understanding past procedures and recovery progress.\n\nBilling-Related Information: includes ICD-10 codes (diagnoses) and CPT codes (procedures). These codes are crucial for understanding how medical care was billed.",
+   "subtitle": ""
+  },
+  {
+   "layout": "content",
+   "kicker": "Extraction of Information",
+   "title": "Determining if the Diagnosis is Related or Not",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Gather Relevant Information",
+      "Compare Diagnosis Codes",
+      "Consult Medical Notes",
+      "Analyze Cause and Effect",
+      "Insurance Coverage and Liability",
+      "Seek Expert Opinion"
+     ]
+    }
+   ],
+   "notes": "Medical Record Analysis Process\n1. Gather Relevant Information: collect medical records, imaging reports, prescriptions, and physician notes. Ensure all dates, providers, and treatments are accounted for.\n\n2. Compare Diagnosis Codes: review ICD-10 and CPT codes to verify medical conditions and procedures, and compare with visit notes and test results to ensure consistency.\n\n3. Consult Medical Notes: examine physician's notes, treatment plans, and hospital summaries. Identify any inconsistencies, missed diagnoses, or omitted details.\n\n4. Analyze Cause and Effect: determine whether injuries or conditions are linked to the accident or pre-existing issues, and assess the progression of symptoms and treatments over time.\n\n5. Insurance Coverage and Liability: review policy limits, PIP, MedPay, and medical liens to establish who is financially responsible for medical expenses.\n\n6. Seek Expert Opinion: consult medical experts for insight into complex cases, including treatment necessity, causation, and future prognosis.",
+   "subtitle": ""
+  },
+  {
+   "layout": "content",
+   "kicker": "Extraction of Information",
+   "title": "Determining if the Documents are Related or Not",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Compare DOS and DOL",
+      "Compare Prognosis and Diagnosis",
+      "Consult Medical Notes"
+     ]
+    }
+   ],
+   "notes": "Compare DOS (Date of Service) and DOL (Date of Loss). DOS is when treatment was provided; DOL is when the injury or accident occurred. This helps determine causation and identifies gaps or delays in care that may impact the claim.\n\nCompare Prognosis and Diagnosis. The diagnosis identifies the condition; the prognosis predicts recovery and long-term effects. This ensures treatment aligns with medical expectations and shows the impact on daily life and future medical needs.\n\nConsult Medical Notes. Review physician notes, imaging reports, and surgical records, and cross-check diagnosis, treatment, and symptoms. This confirms whether treatment was necessary and helps detect pre-existing conditions or unrelated medical issues.",
+   "subtitle": ""
+  },
+  {
+   "layout": "content",
+   "kicker": "Extraction of Information",
+   "title": "Understanding Medical Bills",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Medical Bills outline the costs of services provided."
+    },
+    {
+     "type": "list",
+     "items": [
+      "Patient Details",
+      "Date of Service",
+      "Description of Services",
+      "CPT Codes"
+     ]
+    }
+   ],
+   "notes": "Patient Details: name, insurance information, and account number. Ensure details match the insurance card to avoid denied claims.\n\nDate of Service: the day(s) medical services were provided. Check for accuracy to avoid incorrect charges.\n\nDescription of Services: a summary of services (e.g., office visit, lab tests). Ensure all listed services were actually received.\n\nCPT Codes: procedure codes used for billing. These can be cross-referenced with descriptions on the American Medical Association (AMA) website.",
+   "subtitle": ""
+  },
+  {
+   "layout": "content",
+   "kicker": "Extraction of Information",
+   "title": "Understanding Medical Bills",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Charges",
+      "Insurance Payments and Adjustments",
+      "Patient Responsibility"
+     ]
+    }
+   ],
+   "notes": "Charges: the total cost of each service before insurance adjustments. Compare these to the Explanation of Benefits (EOB).\n\nInsurance Payments and Adjustments: the amount insurance covered and adjustments based on contracts with the provider. Verify with the EOB to ensure accuracy.\n\nPatient Responsibility: the amount owed after insurance adjustments, including copays, coinsurance, and deductibles.",
+   "subtitle": ""
+  },
+  {
+   "layout": "content",
+   "kicker": "Extraction of Information",
+   "title": "Understand the Explanation of Benefits (EOB)",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The insurance company supplies this document to clarify how your claim was processed."
+    }
+   ],
+   "notes": "An Explanation of Benefits (EOB) is a document provided by an insurance company that details how a medical claim was processed. It is not a bill, but it helps patients and providers understand what was covered, what was denied, and what the patient may owe.\n\nKey Components of an EOB:\n\nPatient Information: name of the insured individual or policyholder, and the date of service (DOS).\n\nProvider Information: name of the doctor, hospital, or healthcare facility.\n\nClaim Details: medical services received, with CPT codes and ICD-10 codes.\n\nCharges and Adjustments: Billed Amount (what the provider charged), Allowed Amount (what the insurer deems reasonable), Insurance Payment (what the insurer covered), and Patient Responsibility (co-pay, deductible, or coinsurance).\n\nReason for Adjustments or Denials: an explanation code indicates why a claim was denied or reduced (e.g., service not covered, out-of-network provider, missing documentation).\n\nAppeal Rights: if a claim is denied, the EOB outlines how to appeal the decision.",
+   "subtitle": ""
+  },
+  {
+   "layout": "content",
+   "kicker": "Extraction of Information",
+   "title": "Tips for Navigating Records and Bills",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Clarify Unfamiliar Terms",
+       "text": "Use reputable medical dictionaries or consult with the provider."
+      },
+      {
+       "title": "Spot Discrepancies",
+       "text": "Billing mistakes are common. Verify services, charges, and payments match what was received."
+      }
+     ]
+    }
+   ],
+   "notes": "Clarify Unfamiliar Terms: use reputable medical dictionaries or consult with the provider.\n\nSpot Discrepancies: billing mistakes are common. Verify that services, charges, and payments match what was received.",
+   "subtitle": ""
+  },
+  {
+   "layout": "content",
+   "kicker": "Extraction of Information",
+   "title": "Useful Tools",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Client Template",
+      "Google",
+      "ICD-10 Website"
+     ]
+    }
+   ],
+   "notes": "Existing Client Templates.\n\nGoogle: quick research for medical terms, procedures, and treatments, and verifying provider details and medical guidelines.\n\nICD-10 Website: helps identify and verify diagnosis codes, useful for comparing medical conditions with documented injuries.",
+   "subtitle": ""
+  },
+  {
+   "layout": "content",
+   "kicker": "Extraction of Information",
+   "title": "What to Extract?",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Provider",
+       "text": "Name of the hospital, urgent care clinic, or any medical specialist."
+      },
+      {
+       "title": "Chief Complaint",
+       "text": "The reason for encounter, problem on admission or reason for presenting."
+      },
+      {
+       "title": "Date of Service",
+       "text": "The date when a specific healthcare service was provided to the client."
+      },
+      {
+       "title": "Treatment",
+       "text": "The management and care of a patient."
+      },
+      {
+       "title": "Note",
+       "text": "You can annotate anything that you think is relevant."
+      },
+      {
+       "title": "Diagnosis",
+       "text": "Determination of the nature or cause of a disease or injury."
+      }
+     ]
+    }
+   ],
+   "notes": "What to extract from each record:\n\nProvider: name of the hospital, urgent care clinic, or any medical specialist.\n\nChief Complaint: the reason for the encounter, problem on admission, or reason for presenting.\n\nDate of Service: the date when a specific healthcare service was provided to the client.\n\nTreatment: the management and care of the patient.\n\nNote: anything else you think is relevant.\n\nDiagnosis: determination of the nature or cause of a disease or injury.\n\nAlso capture physical exam findings, including negative findings.",
+   "subtitle": ""
+  },
+  {
+   "layout": "content",
+   "kicker": "Extraction of Information",
+   "title": "Summarizing",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "DOS",
+      "Facility",
+      "Provider",
+      "Chief Complaints",
+      "Evaluation Protocols (Diagnostic Imaging, Procedures Performed) + Impressions",
+      "Diagnosis",
+      "Treatments Performed",
+      "Plans and Recommendation"
+     ]
+    }
+   ],
+   "notes": "Once you are done drafting the medical chronology, you may proceed with summarizing or narrating the medical journey of the client. Cover, in order: date of service, facility, provider, chief complaints, evaluation protocols (diagnostic imaging, procedures performed) with impressions, diagnosis, treatments performed, and plans and recommendations.",
+   "subtitle": ""
+  },
+  {
+   "layout": "content",
+   "kicker": "Extraction of Information",
+   "title": "Remember!",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "When summarizing chiropractic, physical therapy, and pain management treatment, just mention the date range rather than each DOS and treatment done in each visit. Just mention the initial visit, last date of treatment and total number of visits."
+    }
+   ],
+   "notes": "When summarizing treatment for chiropractic, physical therapy, and pain management, focus on the date range instead of detailing each date of service and treatment performed during every visit. Simply include the date of the initial visit, the final date of treatment, and the total number of visits.",
+   "subtitle": ""
+  },
+  {
+   "layout": "content",
+   "kicker": "Extraction of Information",
+   "title": "Remember!",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "When drafting the Med Chron, include all DOS, even for chiro / PT."
+    }
+   ],
+   "notes": "This is the difference between the chronology and the summary. In the summary, chiropractic and PT visits can be shown as a date range. In the medical chronology, every single date of service must be listed, including each chiropractic and physical therapy visit.",
+   "subtitle": ""
+  },
+  {
+   "layout": "content",
+   "kicker": "Extraction of Information",
+   "title": "Sample",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "1. Client — [Client Name]",
+      "2. Provider — [Family Practice] – Dr. [Provider Name]",
+      "3. DOS — 08/16/2023",
+      "4. Note — Emergency Department",
+      "5. Chief Complaint — MVA, right lateral neck pain, tingling in the entire right arm down to the fingertips, right buttocks radiating down the right leg to the front of his shin.",
+      "6. Imaging — CT cervical spine without contrast"
+     ]
+    }
+   ],
+   "notes": "A Medical Chronology is a structured timeline of a patient's medical history, documenting injuries, treatments, and healthcare interactions. It is essential in personal injury cases to track the progression of medical conditions and establish causation.\n\nKey components: patient information (name, DOB, case number, date of loss); provider/facility details and specialty; date of service, with each visit listed chronologically; subjective findings (chief complaint, history of present illness); objective findings (physical exam, imaging and test reports); diagnosis and assessment (ICD-10 codes if available, doctor's impression); treatment plan (medications, injections, physical therapy, surgical procedures); prognosis and recommendations; and billing and insurance details (CPT and ICD-10 codes, EOB) if applicable.",
+   "subtitle": ""
+  },
+  {
+   "layout": "content",
+   "kicker": "Extraction of Information",
+   "title": "Sample",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "1. Impression — No fracture is identified",
+      "2. Imaging — XR spine lumbar 2-3 views",
+      "3. Impression — No acute osseous process",
+      "4. Diagnosis — Traumatic musculoskeletal injury secondary to MVA, traumatic injury of the cervical spine, radiculopathy affecting the right arm, and exacerbation of right-sided sciatica in the setting of previous back surgery.",
+      "5. Plan — Rest, drink plenty of water, do gentle stretching/exercise",
+      "6. Recommendation — Tylenol/Ibuprofen prn, return to ER or f/u with your PCP if symptoms worsen."
+     ]
+    }
+   ],
+   "notes": "How to use a Medical Chronology: compare diagnosis and prognosis over time, match the date of loss with injuries to assess accident-related damages, identify gaps or inconsistencies in treatment, and support expert opinions and legal claims in litigation.\n\nThis is an example of a detailed medical chronology entry.",
+   "subtitle": ""
+  },
+  {
+   "layout": "content",
+   "kicker": "Extraction of Information",
+   "title": "Execution",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "On the date of the subject accident, August 16, 2023, [Client] and his son went to [Family Practice] Emergency Department and were seen and examined by [Provider]. He presented with right lateral neck pain, tingling in the entire right arm down to the fingertips and right buttocks radiating down the right leg to the front of his shin. He underwent a CT scan of the cervical spine without contrast and an x-ray of the lumbar spine, two to three views. No fracture was identified, and there was no acute osseous process. He was diagnosed with traumatic musculoskeletal injury secondary to MVC, traumatic injury of the cervical spine, radiculopathy affecting the right arm, and exacerbation of the right-sided sciatica in the setting of previous back surgery. He was then advised to rest, drink plenty of water, and do some gentle stretching and exercises. He was also advised to use ice or a heat pack and was prescribed Tylenol or Ibuprofen as needed. The plan of care was to return or follow-up with his primary care doctor if symptoms worsened."
+    }
+   ],
+   "notes": "This is how you will use the Medical Chronology to execute a medical summary. Notice how each element of the chronology entry—date, facility, provider, complaints, imaging and impressions, diagnosis, and plan—has been turned into a clear narrative paragraph.",
+   "subtitle": ""
+  },
+  {
+   "layout": "section",
+   "kicker": "Medsum and Demand",
+   "title": "Itemization, Insurance Coverage, and Introduction to Demand",
+   "blocks": [],
+   "notes": "Itemization involves breaking down medical expenses, lost wages, and other damages into clear, detailed categories. This ensures transparency and accuracy when presenting a demand for compensation.\n\nInsurance coverage plays a crucial role in determining how medical expenses and damages are paid.\n\nA demand package is a formal request for compensation sent to an insurance company or at-fault party, summarizing the victim's injuries, damages, and financial losses.",
+   "subtitle": ""
+  },
+  {
+   "layout": "content",
+   "kicker": "Itemization",
+   "title": "Itemization: Computation of Bills",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Provider",
+      "DOS",
+      "Note",
+      "Description",
+      "Specials",
+      "Adjustments",
+      "Records",
+      "Bills",
+      "Exhibit Number"
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Shown beside the list: a sample itemization table grouping each provider's dates of service with the CPT codes billed on each date."
+    }
+   ],
+   "notes": "Accurately calculating medical expenses and damages is crucial for building a strong personal injury claim. An accurate medical chronology will help ensure precise information in terms of specials. The itemization lists each provider, date of service, notes, description, specials, adjustments, whether records and bills were received, and the exhibit number.",
+   "subtitle": ""
+  },
+  {
+   "layout": "content",
+   "kicker": "Introduction to Demand",
+   "title": "Medical Summaries and Demand",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The demand includes a medical summary; they complement each other. It is known as medsum and demand for this reason. Once we are done with drafting the medical chronology, have successfully narrated the medical journey of the client, and have itemized their bills, we may proceed with drafting the demand."
+    }
+   ],
+   "notes": "The medical summary (MedSum) and demand letter go hand in hand, forming a complete package that supports the personal injury claim.\n\nMedical Chronology & Summary (MedSum): provides a clear, factual timeline of the client's injuries, treatments, and prognosis, including diagnosis, procedures, imaging results, and physician recommendations, and highlights the cause-effect relationship between the accident and the injuries.\n\nItemization of Medical Bills: lists all incurred medical expenses and ensures accurate computation of damages by distinguishing between billed amounts, insurance payments, and outstanding balances.\n\nDrafting the Demand Letter: once the medical journey is fully narrated, we use the MedSum to justify the requested compensation. The demand includes the liability argument, injury details summarized from the MedSum, the damages and compensation request (economic and non-economic), and the settlement demand amount.",
+   "subtitle": ""
+  },
+  {
+   "layout": "content",
+   "kicker": "Introduction to Demand",
+   "title": "Two Categories of Demand",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Exact Amount",
+       "text": "Demands an exact amount by simply computing all of the damages."
+      },
+      {
+       "title": "Policy Limit",
+       "text": "Demand for a full policy limit."
+      }
+     ]
+    }
+   ],
+   "notes": "In an exact-amount demand, all damages are totaled and the letter presents a clear, justified figure computed from medical expenses and lost wages (economic damages), pain and suffering (non-economic damages), and property damage if applicable.\n\nIn a policy limits demand, the letter must establish that the claimant's injuries and damages exceed or justify the full policy limit, that the insurer has a duty to pay up to the policy's maximum coverage, and that failing to settle when liability is clear may put the insurer at risk for bad faith.",
+   "subtitle": ""
+  },
+  {
+   "layout": "content",
+   "kicker": "Introduction to Demand",
+   "title": "Types of Coverages",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Bodily Injury",
+       "text": "The at-fault party's insurance."
+      },
+      {
+       "title": "UM",
+       "text": "Our client's insurance."
+      }
+     ]
+    }
+   ],
+   "notes": "Bodily Injury Liability (BIL) coverage is part of the at-fault party's auto policy and compensates victims for injuries caused by the negligent driver: medical expenses, lost wages, pain and suffering, disability or permanent injury, and wrongful death.\n\nUninsured Motorist (UM) and Underinsured Motorist (UIM) coverage protect our client when the at-fault driver has no insurance or not enough coverage. It covers medical expenses, lost wages, pain and suffering, and hit-and-run accidents.",
+   "subtitle": ""
+  },
+  {
+   "layout": "content",
+   "kicker": "Introduction to Demand",
+   "title": "Data Gathering",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "1. Bills and records: make a medical summary, medical chronology, itemize the bills, or depending on the client's need.",
+      "2. Identify the damages; this includes tangible and intangible damages.",
+      "3. Demand for compensation."
+     ]
+    }
+   ],
+   "notes": "Data gathering for personal injury claims:\n1. Collect medical records and itemized bills.\n2. Review police reports, witness statements, and accident scene photos.\n3. Verify insurance policies: PIP, MedPay, UM/UIM, and liability, with limits and exclusions.\n4. Compare dates of service with the date of loss.\n5. Analyze diagnosis and prognosis to show injury progression.\n6. Gather wage loss documentation from the employer.\n7. Extract relevant ICD-10 and CPT codes.\n\nThen identify the damages. Tangible (economic) damages are measurable losses: medical expenses, lost wages, property damage, and out-of-pocket expenses. Intangible (non-economic) damages affect quality of life: pain and suffering, loss of enjoyment of life, emotional distress, and loss of consortium.\n\nFinally, the demand for compensation is formally sent to the insurance company or liable party, outlining the injuries, damages, and financial losses suffered.",
+   "subtitle": ""
+  },
+  {
+   "layout": "content",
+   "kicker": "Introduction to Demand",
+   "title": "Age and Mileage Computation: Age",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "You are calculating lost earning capacity based on a person's age."
+    },
+    {
+     "type": "h",
+     "text": "Age Calculation:"
+    },
+    {
+     "type": "p",
+     "text": "Determine the individual's current age and projected work years remaining."
+    },
+    {
+     "type": "h",
+     "text": "Example:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Birth Date: January 1, 1990",
+      "Current Age: 34 years (as of December 19, 2024)",
+      "Retirement Age: 65 years",
+      "Work Years Remaining: 31 years"
+     ]
+    }
+   ],
+   "notes": "Age computation is used to determine the client's age at the time of injury and potential future medical needs. It is typically calculated from the Date of Birth (DOB) and the Date of Loss (DOL). It is important for assessing life expectancy, long-term care, and wage loss claims, because you are assessing lost earning potential by considering the individual's age.",
+   "subtitle": ""
+  },
+  {
+   "layout": "content",
+   "kicker": "Introduction to Demand",
+   "title": "Age and Mileage Computation: Mileage",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Mileage computation can be an important factor in an injury demand, particularly for calculating travel expenses related to medical appointments, therapy, or other required trips. Insurance companies or opposing parties often reimburse mileage as part of damages."
+    },
+    {
+     "type": "list",
+     "items": [
+      "Get the address of the client",
+      "Get the address of the facility (x 2 if roundtrip)",
+      "Get the total visits",
+      "Get the state federal mileage rate"
+     ]
+    }
+   ],
+   "notes": "Mileage computation calculates travel expenses for medical appointments, therapy, and follow-ups. It is typically reimbursed based on standard mileage rates set by the IRS or state guidelines, and requires documentation of travel distance and purpose.",
+   "subtitle": ""
+  },
+  {
+   "layout": "content",
+   "kicker": "Introduction to Demand",
+   "title": "Age and Mileage Computation: Tools",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "To calculate the age of the client at the time of loss, simply go to the calculator.net age calculator and enter the DOB of the client and the DOL."
+    },
+    {
+     "type": "p",
+     "text": "Same goes with mileage computation: use the calculator.net mileage calculator."
+    }
+   ],
+   "notes": "To determine the client's age at the time of loss, simply visit the age calculator website and input the client's date of birth along with the date of loss.\n\nFor mileage calculations, the process is similar; just use the mileage calculator website.",
+   "subtitle": ""
+  },
+  {
+   "layout": "content",
+   "kicker": "Wrap-Up",
+   "title": "Thank You!",
+   "blocks": [],
+   "notes": "Thank you! That concludes Day 1 of Medical Summary training. We covered why medical summaries matter, common MVA injuries and their diagnosis and treatment, medical terminology, liens, PIP and MedPay, police reports, chronologies and templates, extracting information, and an introduction to the demand.",
+   "subtitle": ""
+  }
+ ]
+}

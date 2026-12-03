@@ -1,0 +1,955 @@
+{
+ "title": "Case Management Training Day 4",
+ "course": "Case Management",
+ "source": "canva:DAGnZtc7gLM",
+ "slides": [
+  {
+   "layout": "cover",
+   "kicker": "Case Management",
+   "title": "Case Management Training Day 4",
+   "blocks": [],
+   "notes": "Hi everyone, welcome to Day 4 of our Case Management training."
+  },
+  {
+   "layout": "content",
+   "kicker": "Introduction",
+   "title": "Objective",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "To gain a comprehensive understanding of the side processes involving handling property damage, creating medical chronologies, and managing Bodily Injury (BI) and Uninsured/Underinsured Motorist (UM/UIM) claims."
+    }
+   ],
+   "notes": "Our goal for today is to gain a thorough understanding of the processes involved in managing property damage, creating medical chronologies, and handling Bodily Injury (BI) and Uninsured/Underinsured Motorist (UM/UIM) claims."
+  },
+  {
+   "layout": "content",
+   "kicker": "Introduction",
+   "title": "Table of Contents",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Property Damage Overview",
+      "Medical Chronology",
+      "Health Insurance Subrogation / Liens",
+      "Lost Wages"
+     ]
+    }
+   ],
+   "notes": "Our discussions for today will focus on the property damage overview, medical chronology, health insurance subrogation and liens, and lost wages."
+  },
+  {
+   "layout": "content",
+   "kicker": "Introduction",
+   "title": "Introduction",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The Case Manager plays a key role in coordinating care, tracking progress, and ensuring that the injured party understands their options. However, understanding how personal injury cases work is vital for a Case Manager."
+    }
+   ],
+   "notes": "A Case Manager in personal injury coordinates medical care, tracks progress, and guides clients through the claims process. They must understand liability, medical documentation, insurance negotiations, and settlements to advocate for clients, ensure timely treatment, and secure fair compensation. By facilitating communication between clients, medical providers, and attorneys, Case Managers streamline cases, improve outcomes, and support informed decision-making."
+  },
+  {
+   "layout": "content",
+   "kicker": "Introduction",
+   "title": "Why It Matters?",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "1",
+       "text": "Personal Injury cases involve complex legal and medical systems. A skilled Case Manager helps clients navigate these complexities, ensuring they understand their rights and options."
+      },
+      {
+       "title": "2",
+       "text": "A comprehensive understanding of Personal Injury cases enables the Case Manager to be a vital support system for clients, ensuring they navigate the process smoothly and effectively."
+      }
+     ]
+    }
+   ],
+   "notes": "Personal injury cases are complex, requiring Case Managers to assist clients through legal and medical processes. They help clients understand their rights, treatment options, and claims procedures, ensuring informed decisions. By coordinating care, tracking recovery, and facilitating communication among clients, medical providers, and attorneys, Case Managers enhance client confidence, improve case efficiency, and support successful claim resolutions."
+  },
+  {
+   "layout": "section",
+   "kicker": "Case Management",
+   "title": "Property Damage Overview",
+   "blocks": [],
+   "notes": "Assisting clients with fixing their car is crucial, as many in the US rely heavily on personal transportation for daily activities. Addressing car repairs or payment for totaled cars can ease some of their stress and allow them to focus on recovery and the claims process. Let's talk about Property Damage Claims."
+  },
+  {
+   "layout": "content",
+   "kicker": "Property Damage",
+   "title": "What Is Property Damage?",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Property damage is the harm or destruction of tangible property from incidents like accidents, natural disasters, vandalism, or negligence. It can involve residential, commercial, or personal property."
+    },
+    {
+     "type": "p",
+     "text": "A Property Damage Claim is crucial in personal injury case management, especially when a vehicle accident or similar incident causes damage to a client's property."
+    },
+    {
+     "type": "p",
+     "text": "Understanding Property Damage (PD) is key to managing claims and supporting affected individuals, including damage types, causes, assessments, and legal implications."
+    }
+   ],
+   "notes": "Property damage refers to the harm or destruction of physical property, such as in car accidents, natural disasters, or acts of negligence. It can involve any type of property, including residential, commercial, or personal belongings. When managing a personal injury case, especially those involving accidents, handling property damage claims is crucial. This includes assessing the damage, filing claims, and ensuring the client is compensated for their losses."
+  },
+  {
+   "layout": "content",
+   "kicker": "Property Damage",
+   "title": "Key Aspects of PD Crucial for CMs",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Types of Property Damage"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Physical Damage: Damage to the structure or physical integrity of property (e.g., broken windows, dented vehicles).",
+      "Total Loss: Situations where property is completely destroyed or irreparable (e.g., totaled vehicles, fire-damaged homes).",
+      "Contents Damage: Harm to items within the property, such as furniture, electronics, or personal belongings."
+     ]
+    },
+    {
+     "type": "h",
+     "text": "Causes"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Accidents: Vehicle collisions, falls, or equipment malfunctions.",
+      "Natural Events: Storms, floods, earthquakes, or other environmental factors.",
+      "Negligence: Actions or inactions by individuals or organizations that lead to damage (e.g., leaving a hazardous condition unaddressed)."
+     ]
+    }
+   ],
+   "notes": "These are the key aspects of property damage for case managers. Physical damage covers structural integrity issues like broken windows or dented vehicles; total loss is complete destruction, such as totaled vehicles or severely damaged homes; contents damage is harm to items inside the property, like furniture or electronics. The causes include accidents such as vehicle collisions or equipment malfunctions, natural events like storms or floods, and negligence, such as ignoring hazards."
+  },
+  {
+   "layout": "content",
+   "kicker": "Property Damage",
+   "title": "Key Aspects of PD Crucial for CMs",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Assessment of Damage"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Documentation: Important for claims and legal proceedings. This includes photographs, repair estimates, and witness statements.",
+      "Professional Inspections: May involve appraisers or contractors assessing the extent and cost of repairs."
+     ]
+    },
+    {
+     "type": "h",
+     "text": "Insurance Claims"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Filing Claims: Property owners often file claims with their insurance companies to recover costs for repairs or replacements.",
+      "Coverage: Understanding what types of damages are covered under insurance policies (e.g., liability, comprehensive, collision)."
+     ]
+    }
+   ],
+   "notes": "Assessing property damage involves evaluating the extent of harm caused to the property or belongings. This includes inspecting physical damage, taking photos, and documenting any repairs or replacements needed. For example, in car accidents, a detailed assessment would involve looking at the vehicle's body, engine, and interior to determine the level of damage.\n\nInsurance claims are requests made to an insurance company for compensation after property damage or loss. After an incident, the client files a claim to recover the cost of repairs or replacements. It's important to gather all necessary documentation, such as photos, receipts, and reports, to support the claim. The insurance company then reviews the evidence and determines how much they will pay based on the policy coverage. Properly managing this process ensures clients receive fair compensation for their losses."
+  },
+  {
+   "layout": "content",
+   "kicker": "Property Damage",
+   "title": "Key Aspects of PD Crucial for CMs",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Legal Considerations"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Liability: Determining who is responsible for the damage is crucial for pursuing compensation.",
+      "Negotiation: Settlement discussions may occur between insurance companies and affected parties to agree on compensation."
+     ]
+    },
+    {
+     "type": "h",
+     "text": "Resolution"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Repairs and Replacements: Once claims are settled, property can be repaired or replaced. The time frame and costs involved can vary.",
+      "Disputes: If disagreements arise regarding compensation or liability, legal action may be necessary."
+     ]
+    }
+   ],
+   "notes": "Liability: identifying who is responsible for the damage is key to seeking compensation. Negotiation: insurance companies and affected parties may negotiate to reach a compensation agreement. Repairs and replacements: after settlements, property can be repaired or replaced, with varying time frames and costs. Disputes: if there are disagreements over compensation or liability, legal action may be required."
+  },
+  {
+   "layout": "content",
+   "kicker": "Property Damage",
+   "title": "Key Aspects of PD Crucial for CMs",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Impact on Clients"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Emotional Stress: Dealing with property damage can be emotionally taxing, as it often disrupts daily life and routines.",
+      "Financial Burden: Costs associated with repairs, temporary housing, or loss of use can significantly impact finances."
+     ]
+    },
+    {
+     "type": "h",
+     "text": "Post-Resolution Support"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Ongoing Assistance: After claims are settled, the Case Manager may continue to assist clients in managing repairs or replacements and ensuring that they have received all entitled compensation."
+     ]
+    }
+   ],
+   "notes": "The impact of property damage on clients is both financial and emotional, causing stress over repairs, especially for homes and essential belongings. In personal injury cases, such damage can hinder recovery and daily life, necessitating a smooth claims process for fair compensation to alleviate stress.\n\nPost-resolution support aids clients after settlements, addressing outstanding issues like medical bills and lien reductions. Case managers assist in understanding settlements, following up on repairs, and providing guidance for next steps. This ongoing support helps clients move forward without unresolved complications."
+  },
+  {
+   "layout": "content",
+   "kicker": "Property Damage",
+   "title": "Overview of the PD Process",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "1. Incident Occurrence",
+      "2. Assessment of Coverage: Property Damage Coverage (3P); Comprehensive / Collision Coverage (1P), client to pay deductible",
+      "3. Property Damage Claims Set Up",
+      "4. Property Damage Assessment (Car Inspection)"
+     ]
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Repairable Vehicles",
+       "text": "Car Inspection → Vehicle Estimate → Repairs and Rental → Settlement"
+      },
+      {
+       "title": "Totaled Vehicle",
+       "text": "Car Inspection → Total Loss Valuation → PD Settlement → Assessment of Liens (if applicable)"
+      }
+     ]
+    }
+   ],
+   "notes": "Here's an overview of the Property Damage Claims process. First, the incident occurs. Next, coverage is assessed: property damage coverage from the third party, or comprehensive/collision coverage from the client's own policy, where the client pays the deductible. Then the property damage claim is set up and the car is inspected. For repairable vehicles, we move through the inspection, vehicle estimate, repairs and rental, and settlement. For totaled vehicles, we have the inspection, total loss valuation, PD settlement, and assessment of liens if applicable."
+  },
+  {
+   "layout": "content",
+   "kicker": "Property Damage",
+   "title": "Conclusion",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "A comprehensive understanding of Property Damage is indeed vital for Case Managers in Personal Injury cases. By being well-versed in the various types of property damage, Case Managers can offer clients the support they need to navigate complex insurance processes, understand their rights, and advocate for fair compensation."
+    },
+    {
+     "type": "p",
+     "text": "Their role extends beyond just paperwork; they are essential in educating clients, managing expectations, and ensuring a smooth recovery process. Their contribution ultimately leads to better client outcomes, reducing stress during what can be a very challenging time."
+    }
+   ],
+   "notes": "As we conclude, let's recognize the essential role of Case Managers in personal injury cases. They provide crucial knowledge about property damage and support clients through complex insurance processes. Beyond paperwork, they serve as educators and advocates, managing expectations for fair compensation and easing clients' stress. Their contributions significantly impact clients' recovery journeys."
+  },
+  {
+   "layout": "section",
+   "kicker": "Case Management",
+   "title": "Medical Chronology",
+   "blocks": [],
+   "notes": "Let's talk about Medical Chronology."
+  },
+  {
+   "layout": "content",
+   "kicker": "Medical Chronology",
+   "title": "Overview",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Medical Chronology",
+       "text": "A Medical Chronology is a detailed timeline of a patient's medical history, outlining key events, treatments, and diagnoses related to their health care."
+      },
+      {
+       "title": "Importance",
+       "text": "A Medical Chronology is key in Personal Injury cases, offering a clear overview of a patient’s medical history and treatments. It enhances communication among healthcare providers, legal teams, and clients, leading to better case management and outcomes."
+      }
+     ]
+    }
+   ],
+   "notes": "A Medical Chronology is a detailed timeline of a client's medical history, documenting treatments, diagnoses, and appointments related to their injuries. It organizes the client's medical journey, clarifying the extent of injuries and treatment progress, which is vital in personal injury cases for linking the accident to the injuries and supporting compensation claims. Its importance lies in outlining the timeline of injuries and treatment, demonstrating severity, and ensuring accurate organization of medical evidence for attorneys, insurance companies, and courts, ultimately aiding in fair compensation for medical expenses and suffering."
+  },
+  {
+   "layout": "content",
+   "kicker": "Medical Chronology",
+   "title": "Medical Chronology",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "A well-organized medical chronology serves as a crucial tool for Case Managers, Legal teams, and healthcare providers. It provides a clear narrative of the patient’s journey through the healthcare system and can be instrumental in legal proceedings."
+    }
+   ],
+   "notes": "A well-structured medical chronology is crucial for case managers, legal teams, and healthcare providers. It provides a clear timeline of a patient's healthcare journey, documenting key events, treatments, diagnoses, and interventions. This organized record ensures continuity of care and supports legal proceedings by offering a factual narrative of the patient's medical history, clarifying details, and aiding in the evaluation of injuries or conditions. It serves as a vital resource in both medical and legal contexts."
+  },
+  {
+   "layout": "content",
+   "kicker": "Medical Chronology",
+   "title": "Medical Chronology Structure",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Patient Information",
+       "text": "Name; Date of Birth; Case Number; Date of Injury"
+      },
+      {
+       "title": "Timeline of Events",
+       "text": "Initial Injury Date; Description of the incident (e.g., type of accident); Immediate symptoms reported"
+      },
+      {
+       "title": "Emergency Care",
+       "text": "Date/Time of EMS Response; Details of EMS interventions; Date/Time of ER Visit; Assessments conducted (vital signs, imaging); Initial diagnosis and treatment provided"
+      }
+     ]
+    }
+   ],
+   "notes": "A medical chronology starts with basic patient information, including name, date of birth, and contact details, along with medical history such as pre-existing conditions, allergies, and surgeries. The timeline section lists significant medical events like doctor visits, diagnoses, treatments, and hospitalizations in chronological order. Emergency care provides immediate treatment for acute or life-threatening conditions, usually in an emergency department or via ambulance services."
+  },
+  {
+   "layout": "content",
+   "kicker": "Medical Chronology",
+   "title": "Medical Chronology Structure",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Follow-Up Appointments",
+       "text": "Date of Follow-Up Visits; Date of Specialist Referrals"
+      },
+      {
+       "title": "Treatment Interventions",
+       "text": "Physical Therapy; Chiropractic Care; Pain Management"
+      },
+      {
+       "title": "Surgical Procedures",
+       "text": "Date of Surgery; Type of Procedure; Assessments"
+      }
+     ]
+    }
+   ],
+   "notes": "Follow-up appointments are scheduled post-treatment to monitor recovery, assess healing, address concerns, and adjust treatment plans as needed. Treatment interventions include medications, surgeries, physical therapy, and lifestyle changes. Surgical procedures are used to correct conditions that non-surgical treatments cannot effectively manage, varying from minimally invasive to complex surgeries."
+  },
+  {
+   "layout": "content",
+   "kicker": "Medical Chronology",
+   "title": "Medical Chronology Structure",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Rehabilitation and Recovery",
+       "text": "Post-Operative Care; Long-term Rehabilitation"
+      },
+      {
+       "title": "Ongoing Assessments and Outcomes",
+       "text": "Key Milestones; Final Assessments"
+      },
+      {
+       "title": "Documentation and Reports",
+       "text": "Summaries of visits, treatment notes, and discharge summaries; Imaging reports and lab results; Communication with insurance or legal representatives"
+      }
+     ]
+    }
+   ],
+   "notes": "Rehabilitation and recovery aim to restore a patient's strength and mobility post-surgery or injury through tailored treatments like physical therapy. Ongoing assessments are crucial for tracking progress and making necessary adjustments to the treatment plan. Documentation of diagnoses, treatments, and outcomes is essential for continuity of care, ensuring all healthcare providers are informed about the patient's condition and history."
+  },
+  {
+   "layout": "content",
+   "kicker": "Medical Chronology",
+   "title": "Standard Treatment Map: EMS and Emergency Room",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "01 Emergency Medical Services"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Initial Response: Assessment of vital signs and injuries; stabilization (e.g., airway management, IV fluids)",
+      "Transport to Hospital: Continuous monitoring during transport; communication with the ER about patient condition"
+     ]
+    },
+    {
+     "type": "h",
+     "text": "02 Emergency Room Treatment"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Immediate Assessment: Detailed physical examination and vital signs check",
+      "Diagnostics: Imaging (X-rays, CT scans) to identify injuries, including TBI if suspected",
+      "Initial Treatment: Pain management (analgesics); treatment of wounds and stabilization of fractures; TBI protocols (neurological assessments)"
+     ]
+    }
+   ],
+   "notes": "Emergency Medical Services (EMS) provides immediate care in urgent situations, including ambulance services and paramedics who deliver life-saving treatment and transport patients to hospitals. EMS records are vital in personal injury cases, as they document a client's condition post-accident, establish injury severity, and help build a timeline for compensation claims.\n\nEmergency room treatment involves urgent care for injuries or health issues, including diagnostic tests and stabilization. Emergency room records are crucial for personal injury cases as they document injuries sustained, establish their severity, and serve as essential evidence for medical chronology and claims for compensation."
+  },
+  {
+   "layout": "content",
+   "kicker": "Medical Chronology",
+   "title": "Standard Treatment Map: MRI and EMC",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "03 MRI"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Referral and Consent: A doctor refers the patient for an MRI, and the patient must provide informed consent.",
+      "Scanning: The MRI machine uses a strong magnetic field and radio waves to create images.",
+      "Image Analysis: Radiologists review the images for abnormalities and prepare a report for the referring physician."
+     ]
+    },
+    {
+     "type": "h",
+     "text": "04 EMC"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Assessment: Healthcare providers conduct a quick assessment of the patient's vital signs, medical history, and presenting symptoms to determine the urgency of the condition."
+     ]
+    }
+   ],
+   "notes": "This section covers the MRI referral and imaging process following initial emergency and diagnostic steps. A doctor must refer the patient for an MRI and obtain informed consent. The MRI machine uses a powerful magnetic field and radio waves to produce detailed internal images, and radiologists review them for irregularities and provide a report to guide the referring physician in treatment planning. In summary, this stage connects diagnostics with in-depth analysis, supporting informed treatment decisions."
+  },
+  {
+   "layout": "content",
+   "kicker": "Medical Chronology",
+   "title": "Standard Treatment Map: Chiropractic Care and Physical Therapy",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "05 Chiropractic Care"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Chiropractic Assessment: Evaluation of spinal alignment and function. MRIs are usually required 14 days post-accident.",
+      "Treatment Plan: Spinal adjustments and manipulations; coordination with medical team for integrated care"
+     ]
+    },
+    {
+     "type": "h",
+     "text": "06 Physical Therapy"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Initial PT Assessment: Evaluation of physical limitations and functional ability",
+      "Rehabilitation Goals: Development of personalized exercise and rehabilitation program; focus on strength, flexibility, and mobility",
+      "Collaboration with Chiropractor: Integration of chiropractic care into the PT plan for comprehensive recovery"
+     ]
+    }
+   ],
+   "notes": "Here we explore the roles of chiropractic care and physical therapy in recovery. Chiropractic care focuses on evaluating spinal alignment, with an MRI usually about two weeks post-accident, and a tailored treatment plan with spinal adjustments coordinated with the medical team. Physical therapy begins with assessing physical limitations to set personalized rehabilitation goals for strength, flexibility, and mobility. Close collaboration between physical therapists and chiropractors ensures integrated care for optimal recovery."
+  },
+  {
+   "layout": "content",
+   "kicker": "Medical Chronology",
+   "title": "Standard Treatment Map: Pain Management and Surgical Consultation",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "07 Pain Management"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Initial Pain Assessment: Using pain scales to evaluate severity",
+      "Pain Relief Strategies: Medications (NSAIDs, opioids as needed); non-pharmacological methods (ice, heat)",
+      "Injections (if needed): Corticosteroid or nerve block injections for localized pain relief"
+     ]
+    },
+    {
+     "type": "h",
+     "text": "08 Surgical Consultation (if necessary)"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Assessment by Surgical Specialist: Review of imaging and treatment effectiveness; discussion of surgical options (e.g., repair, decompression)",
+      "Informed Consent: Explanation of risks, benefits, and alternatives"
+     ]
+    }
+   ],
+   "notes": "In pain management, pain severity is assessed to customize relief strategies: medications such as NSAIDs and opioids, non-pharmacological approaches like ice and heat, and injections such as corticosteroids or nerve blocks for severe pain. If pain persists, a surgical consultation may follow, with informed consent covering risks, benefits, and alternatives. The goal is comprehensive, tailored care for each patient."
+  },
+  {
+   "layout": "content",
+   "kicker": "Medical Chronology",
+   "title": "Standard Treatment Map: Pre-operative Preparation and Surgery",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "09 Pre-operative Preparation"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Comprehensive Evaluation: Additional imaging and lab tests as needed; anesthesia consultation and pre-operative instructions",
+      "Patient Education: Discuss surgical process and expected recovery"
+     ]
+    },
+    {
+     "type": "h",
+     "text": "10 Surgery (if indicated)"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Surgical Procedure: Execution of surgical plan (e.g., repair of fractures, decompression for TBI)",
+      "Post-operative Monitoring: Monitoring in recovery room for complications"
+     ]
+    }
+   ],
+   "notes": "Now, the surgical phase, a critical juncture in the treatment map. First comes a comprehensive evaluation with additional imaging and lab tests, plus anesthesia consultations and pre-operative instructions. Patient education sets realistic expectations for the surgical process and recovery. The surgical team then executes the planned surgery, which might include repairs or decompression for traumatic brain injuries, followed by close post-operative monitoring in the recovery room."
+  },
+  {
+   "layout": "content",
+   "kicker": "Medical Chronology",
+   "title": "Standard Treatment Map: Post-operative Care and Long-term Pain Management",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "11 Post-operative Care"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Follow-up Visits: Monitoring healing, pain management, and addressing complications; adjustments to medications and rehabilitation plans",
+      "Rehabilitation Initiation: Begin physical therapy and/or chiropractic care based on surgical outcome; ongoing assessment of recovery progress"
+     ]
+    },
+    {
+     "type": "h",
+     "text": "12 Long-term Pain Management"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Evaluation for Chronic Pain: Continued assessment and management strategies; possible further injections or alternative therapies as needed"
+     ]
+    }
+   ],
+   "notes": "Let's explore how patients are supported following surgery. Follow-up visits monitor healing progress and allow adjustments to medications and rehabilitation plans. Rehabilitation starts with physical therapy or chiropractic care based on the surgical outcome, guided by regular assessments. Long-term pain management uses a personalized plan of medications and non-pharmacological methods to manage pain effectively while minimizing side effects."
+  },
+  {
+   "layout": "content",
+   "kicker": "Medical Chronology",
+   "title": "Application & Implementation",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Tailored Treatment Plan",
+       "text": "With this base knowledge, Case Managers ensure that patients receive coordinated and effective care throughout their recovery process. This not only enhances patient outcomes but also supports legal considerations in personal injury cases."
+      },
+      {
+       "title": "Implementation",
+       "text": "By implementing a comprehensive, data-driven, and targeted approach, case managers can enhance the effectiveness of treatment plans in personal injury cases. This method not only improves patient outcomes but also fosters a collaborative and responsive care environment."
+      }
+     ]
+    }
+   ],
+   "notes": "A tailored treatment plan is designed to meet a patient's specific needs, considering their condition, medical history, and preferences. It may include medications, physical therapy, lifestyle changes, and possibly surgery. The aim is to address both symptoms and root causes, providing effective care. Regular follow-ups ensure the plan adapts as the patient progresses. Implementation involves the patient starting therapies, taking medications, and following lifestyle recommendations."
+  },
+  {
+   "layout": "section",
+   "kicker": "Case Management",
+   "title": "Health Insurance Subrogation / Liens",
+   "blocks": [],
+   "notes": "Health Insurance Subrogation and liens are crucial elements in personal injury case management. These concepts deal with the right of health insurance companies to recover the cost of medical expenses they've paid on behalf of the client if the client ultimately receives a settlement or judgment from the responsible party in a personal injury case."
+  },
+  {
+   "layout": "content",
+   "kicker": "HI Subrogation",
+   "title": "HI Subro",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Health Insurance Subrogation and Liens are crucial in Personal Injury cases, as insurers may seek to recover costs paid for medical treatment if the client receives a settlement."
+    }
+   ],
+   "notes": "Health Insurance Subrogation is a critical component of case management in personal injury cases. It requires careful coordination between healthcare providers, insurers, and legal teams to ensure that all financial aspects are handled appropriately. Proper management of subrogation can lead to successful recovery for insurers while ensuring that patients receive their entitled compensation."
+  },
+  {
+   "layout": "content",
+   "kicker": "HI Subrogation",
+   "title": "HI Subro",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Subrogation is the legal right of an insurer to pursue a third party that caused an insurance loss to recover the amounts paid to the insured. Subrogation typically arises in cases of Personal Injury or property damage where a third party is liable."
+    }
+   ],
+   "notes": "Subrogation is the insurer's right to recover costs from a third party responsible for an insurance loss, typically in personal injury or property damage cases. After compensating the insured, the insurer can pursue the at-fault party to reclaim expenses, shifting the financial burden away from themselves and the insured."
+  },
+  {
+   "layout": "content",
+   "kicker": "HI Subrogation",
+   "title": "HI Subro",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "As a Case Manager, it is essential to recognize the existence of HI Subrogation to guarantee that all expenses are addressed."
+    }
+   ],
+   "notes": "As a case manager, identifying health insurance subrogation is essential for addressing expenses effectively. Recognizing when subrogation applies allows insurers to recover costs from the responsible party, minimizing financial burdens on patients and insurance companies, and ensuring proper reimbursement for medical expenses."
+  },
+  {
+   "layout": "content",
+   "kicker": "HI Subrogation",
+   "title": "Remember!",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "Verifying Subrogation Claims against medical records and bills ensures accuracy and helps identify inconsistencies, protecting the firm from unexpected expenses."
+    }
+   ],
+   "notes": "Verifying subrogation claims against medical records and bills is essential for accuracy. Careful review can uncover discrepancies, preventing future issues and protecting the firm from unexpected costs. This process ensures all expenses are accounted for, mitigating financial risks and maintaining claim integrity."
+  },
+  {
+   "layout": "content",
+   "kicker": "HI Subrogation",
+   "title": "Application & Implementation",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Assessment and Case Identification",
+       "text": "Case managers play a crucial role in managing Health Insurance Subrogation from the onset of a case."
+      },
+      {
+       "title": "Implementation",
+       "text": "Establishing a strict protocol that complies with Health Insurance Subrogation regulations allows Case Managers to improve the efficiency of current procedures, safeguard the interests of both patients and insurers, and simplify the subrogation process."
+      }
+     ]
+    }
+   ],
+   "notes": "Case managers play a crucial role in health insurance subrogation by identifying its applicability, assessing case details, and documenting medical expenses. Early intervention helps avoid complications and allows insurers to recover costs efficiently, benefiting both patients and insurance companies.\n\nImplementing strict protocols aligned with subrogation regulations streamlines procedures, protects interests, prevents disputes, and reduces errors, making the subrogation process more efficient."
+  },
+  {
+   "layout": "content",
+   "kicker": "HI Subrogation",
+   "title": "Health Insurance Subrogation Process",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "1. Incident Assessment: When a claim is filed, the CM assesses whether there is a potential HI subrogation.",
+      "2. Documentation/Data Gathering: Collect information about the incident that led to the injury, including date, time, location, and parties involved.",
+      "3. Identify Liability: Determine if a third party is liable for the costs, as per the policy terms.",
+      "4. Notify the Insurance Company: Inform the health insurance provider of the incident to identify potential subrogation claim as soon as possible."
+     ]
+    }
+   ],
+   "notes": "The Health Insurance Subrogation process involves the insurer recovering costs from a third party responsible for the injury. After the insurer pays medical expenses, they seek reimbursement from the at-fault party, ensuring the financial burden falls on the responsible party. The first steps are incident assessment, documentation and data gathering, identifying liability, and notifying the insurance company."
+  },
+  {
+   "layout": "content",
+   "kicker": "HI Subrogation",
+   "title": "Health Insurance Subrogation Process",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "5. Confirm Subrogation Claim: Maintain regular communication with HI Company or their third-party Subro Company to receive updates on the Subro claim.",
+      "6. Monitor the Claim Process: Monitor the claim status and maintain communication with the subrogation company. Identify discrepancies and areas for cost negotiation.",
+      "7. Documentation: Maintain detailed records of the entire subrogation process, including communications, documentation, and final resolutions.",
+      "8. Final Evaluation and Reduction: Evaluate all relevant facts, including bills and evidence of liability, along with previous correspondence. Consider sending a reduction request to lower costs."
+     ]
+    }
+   ],
+   "notes": "These steps complete the HI Subrogation process: confirm the subrogation claim, monitor the claim process, keep thorough documentation, and carry out the final evaluation and reduction request."
+  },
+  {
+   "layout": "content",
+   "kicker": "Liens",
+   "title": "Liens",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Liens in Personal Injury cases are legal claims that allow insurers, healthcare providers, or other creditors to recover costs incurred due to an injury from the settlement or judgment awarded to the injured party."
+    }
+   ],
+   "notes": "The concept of liens in personal injury cases involves legal claims by insurers, healthcare providers, or creditors to recover costs from settlements awarded to the injured party. Liens are important as they can significantly affect the financial outcomes for the injured individual, making their understanding crucial for effective case management. Next, we cover how to verify and negotiate liens to protect the interests of those involved."
+  },
+  {
+   "layout": "content",
+   "kicker": "Liens",
+   "title": "Liens",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Liens play a significant role in Personal Injury Claims, impacting the financial outcomes for the insured. Understanding how liens work, their implications on settlements, and how to negotiate or resolve them is essential for effective Case Management."
+    }
+   ],
+   "notes": "Liens significantly impact financial outcomes in personal injury claims. Understanding how they work, their effect on settlements, and how to negotiate or resolve them is crucial for effective case management."
+  },
+  {
+   "layout": "content",
+   "kicker": "Liens",
+   "title": "Lien Verification Process",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "1. Gather Documentation: Gather all relevant documentation pertaining to the case.",
+      "2. Identify Liens: Make a list of all known liens, including those from health insurers, healthcare providers, and other potential lienholders.",
+      "3. Review Lien Agreements: Review any notices received from lienholders, ensuring they include the amount being claimed and the basis of the liens.",
+      "4. Verify Liens: Compare the lien amounts with existing records to ensure accuracy."
+     ]
+    }
+   ],
+   "notes": "The lien verification process involves several key steps. First, gather all relevant documentation, including medical bills, insurance records, and any communications related to the injury. Next, identify all potential liens by reviewing the involved parties, such as healthcare providers or insurers. Then review the lien agreements to understand the terms and amounts owed. Finally, verify the accuracy of the liens by cross-referencing them with the documentation."
+  },
+  {
+   "layout": "content",
+   "kicker": "Liens",
+   "title": "Lien Verification Process",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "5. Assess Liability and Coverage: Confirm that the lien reflects the correct liability and any fault determination related to the case.",
+      "6. Contact Lienholders: Reach out to each lienholder for confirmation of the lien amount and any supporting documentation.",
+      "7. Documentation: Maintain thorough records of all communications and responses from lienholders.",
+      "8. Negotiate Liens if Necessary: Negotiate to explore potential reductions in order to decrease payables, thereby increasing the net settlement amount for the client.",
+      "9. Finalize Lien Amounts: Once any negotiations are complete, confirm the final lien amounts that will be deducted from the settlement."
+     ]
+    }
+   ],
+   "notes": "Step 5 is to assess liability and coverage, ensuring that the responsible party and insurance coverage are properly identified. Step 6 is contacting lienholders to confirm their claims and the amounts owed. In step 7, thorough documentation records all communications and lien details. Step 8 involves negotiating liens if needed, aiming to reduce the amount owed. Finally, you finalize lien amounts so the settlement process can proceed smoothly."
+  },
+  {
+   "layout": "section",
+   "kicker": "Case Management",
+   "title": "Lost Wages",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Lost Wages refer to the income an employee loses due to an inability to work as a result of an injury or illness."
+    }
+   ],
+   "notes": "Lost wages refer to the income an individual loses due to an injury or illness, which can significantly affect their financial stability. In personal injury cases, documenting missed work and calculating lost income is crucial for ensuring the injured party is fully compensated for both medical costs and lost wages. Managing this issue is a key part of case management."
+  },
+  {
+   "layout": "content",
+   "kicker": "Lost Wages",
+   "title": "Lost Wages",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Identifying Lost Wage Claims is a fundamental aspect of effective Case Management in Personal Injury cases. It ensures that all aspects of the financial impact of an injury are considered, facilitates fair compensation, and provides essential support for the injured party during their recovery."
+    }
+   ],
+   "notes": "Identifying lost wage claims is vital in case management for personal injury cases. It ensures full compensation for the financial impact of an injury, offering crucial support to the injured party during recovery. Addressing lost wages contributes to the case's success by ensuring fairness and covering the financial challenges faced during healing."
+  },
+  {
+   "layout": "content",
+   "kicker": "Lost Wages",
+   "title": "Lost Wages",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Lost Wages can be compensated through several avenues depending on the circumstances of the injury or illness."
+    }
+   ],
+   "notes": "Lost wages can be compensated through workers' compensation, personal injury settlements, or disability insurance, depending on the injury's cause and available coverage. Case managers need to assess the specifics of the injury, insurance options, and legal context to ensure proper documentation and maximize compensation for lost wages."
+  },
+  {
+   "layout": "content",
+   "kicker": "Lost Wages",
+   "title": "Types of Lost Wage Compensation",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Workers' Compensation Claim",
+       "text": "If an employee is injured on the job, they can file a workers' compensation claim. This insurance provides benefits to cover lost wages during the recovery period, typically at a percentage of the employee’s average wage (often around two-thirds)."
+      },
+      {
+       "title": "Health Insurance",
+       "text": "While health insurance can assist with medical expenses, it does not provide income replacement. However, it can alleviate some financial strain by covering treatment costs."
+      }
+     ]
+    }
+   ],
+   "notes": "In case management, a Workers' Compensation claim helps ensure that injured employees receive appropriate medical and financial support during their recovery. The Case Manager assists the client in filing the claim, coordinating medical treatment, tracking lost wages, and keeping documentation accurate so benefits arrive on time.\n\nHealth insurance plays a crucial role in covering medical expenses for injured clients. Case Managers track and verify coverage, help clients navigate claims and coverage issues, and coordinate with providers. Health insurance also impacts settlement negotiations, as medical expenses may be reimbursed or subtracted from the final award, depending on subrogation rules and liens."
+  },
+  {
+   "layout": "content",
+   "kicker": "Lost Wages",
+   "title": "Types of Lost Wage Compensation",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Personal Injury Protection (PIP)",
+       "text": "Covers medical expenses and lost wages resulting from an auto accident, regardless of who is at fault."
+      },
+      {
+       "title": "Disability Insurance",
+       "text": "If an employee has disability insurance (either through their employer or purchased independently), it can provide income replacement for a portion of lost wages due to a disability that prevents work."
+      }
+     ]
+    }
+   ],
+   "notes": "It is crucial for case managers to understand the available PIP benefits and ensure the injured party maximizes their coverage while pursuing other claims, like for pain and suffering or property damage. Disability insurance ensures that the injured party can maintain financial stability while they recover, helping them focus on healing without the added burden of financial stress."
+  },
+  {
+   "layout": "content",
+   "kicker": "Lost Wages",
+   "title": "Workers' Compensation Claims",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Workers' Compensation is a state-mandated insurance program designed to provide financial benefits and medical care to employees who are injured or become ill as a result of their job."
+    }
+   ],
+   "notes": "Workers' Compensation is a crucial safety net for employees who face injuries or illness due to their job. It is a state-mandated insurance program, designed to ensure all employees have access to necessary financial benefits and medical care when they need it most. It is not just about financial support; it also ensures employees receive medical care to recover and return to work safely. Next, we'll look at the steps for reporting an injury and filing a claim."
+  },
+  {
+   "layout": "content",
+   "kicker": "Lost Wages",
+   "title": "Workers' Compensation Claims",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "1. Injury Occurrence: The process begins when an employee is injured or becomes ill due to work-related activities.",
+      "2. Reporting the Injury: The employee must report the injury to their employer as soon as possible, typically within a specified timeframe (often within 24-72 hours).",
+      "3. Employer Response: The employer investigates the incident to gather information and ensure a safe workplace.",
+      "4. Filing a Claim: The employee completes and submits a workers' compensation claim form to the employer's insurance carrier."
+     ]
+    }
+   ],
+   "notes": "Workers' compensation claims involve several key steps. First, the injury occurs, typically at the workplace, and is documented. Next, the employee reports the injury to their employer so it is officially recognized. The employer then responds, often by providing medical care or notifying their insurance provider. Finally, the employee files a workers' compensation claim to request benefits, which may include coverage for medical expenses and lost wages during recovery."
+  },
+  {
+   "layout": "content",
+   "kicker": "Lost Wages",
+   "title": "Workers' Compensation Claims",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "5. Claim Review: The insurance company reviews the claim, including all submitted documentation and medical reports.",
+      "6. Notification of Decision: The insurance company notifies the employee and employer of its decision. If approved, they outline the benefits provided.",
+      "7. Receiving Benefits: If approved, the employee can begin receiving compensation for lost days at work.",
+      "8. Dispute Resolution: If there are disputes over benefits or if a claim is denied, the employee has the right to appeal the decision. This may involve mediation, hearings, or other legal proceedings."
+     ]
+    }
+   ],
+   "notes": "Step 5 is the claim review, where the insurer evaluates the details of the claim to determine eligibility. Step 6 is the notification of decision, where the employee is informed whether their claim is approved or denied. Step 7 involves receiving benefits, which may include medical coverage and wage replacement. If there is a disagreement, step 8 is dispute resolution, often through mediation or legal action."
+  },
+  {
+   "layout": "content",
+   "kicker": "Summary",
+   "title": "Summary",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Identifying Subrogation, Liens and Lost Wages is essential in Case Management, providing clarity on financial obligations and the overall impact of an injury. This understanding enables better negotiation strategies, ensures legal compliance, and facilitates timely access to necessary benefits, ultimately supporting the injured party’s recovery and financial stability."
+    }
+   ],
+   "notes": "Identifying subrogation, liens, and lost wages is a critical aspect of case management in personal injury cases. Recognizing these factors early allows case managers to clarify financial obligations, improve negotiation strategies, ensure legal compliance, and secure timely benefits."
+  },
+  {
+   "layout": "content",
+   "kicker": "Summary",
+   "title": "Summary",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Failing to recognize these aspects can lead to various negative outcomes, including financial pressure, legal issues, and emotional turmoil for the injured individual. To ensure comprehensive Case Management, it's crucial to prioritize these factors, as this will foster a deeper understanding of the case, support fair compensation, and ease the recovery process."
+    }
+   ],
+   "notes": "To ensure comprehensive Case Management, it's crucial to prioritize these factors. Missing them can lead to financial pressure, legal issues, and emotional turmoil for the injured individual."
+  },
+  {
+   "layout": "content",
+   "kicker": "Summary",
+   "title": "Summary",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Not identifying liens can lead to surprise deductions from settlements, reducing the amount the injured party ultimately receives.",
+      "Failing to account for lost wages can result in inadequate compensation claims, leading to financial hardship during recovery.",
+      "If subrogation claims are overlooked, the injured party may face demands for reimbursement from insurance carriers after settlement, impacting their finances unexpectedly."
+     ]
+    }
+   ],
+   "notes": "Not identifying liens can lead to unexpected deductions from settlements, reducing compensation for the injured party. Overlooking lost wages may result in inadequate claims, causing financial strain during recovery. Ignoring subrogation claims can lead to unexpected reimbursement demands from insurance after settlement. Addressing these issues early is vital for full compensation and avoiding financial surprises."
+  },
+  {
+   "layout": "content",
+   "kicker": "Summary",
+   "title": "Summary",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Unidentified liens and subrogation claims can complicate and prolong settlement negotiations, as disputes may arise over what must be paid before the injured party receives their share.",
+      "On the other hand, late identification of liens and subrogation claims can decrease the total recovery amount, leading to dissatisfaction and potential disputes with clients."
+     ]
+    }
+   ],
+   "notes": "Unidentified liens and subrogation claims can complicate settlement negotiations, potentially reducing the total recovery amount and causing client dissatisfaction. Early identification and management of these claims can prevent delays, ensure proper handling of financial obligations, and maximize recovery, creating a smoother process for clients and legal teams."
+  },
+  {
+   "layout": "content",
+   "kicker": "Summary",
+   "title": "Summary",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "In summary, effective Case Management in Personal Injury cases requires a thorough understanding of liens, lost wages, and subrogation claims as well. Each component plays a vital role in assessing damages, negotiating settlements, and ensuring the financial and legal well-being of the injured party."
+    }
+   ],
+   "notes": "Effective case management in personal injury cases involves understanding liens, lost wages, and subrogation claims. These components are essential for assessing damages, negotiating settlements, and ensuring the injured party's financial and legal well-being. Addressing these factors early secures fair compensation and facilitates a smoother recovery process."
+  },
+  {
+   "layout": "section",
+   "kicker": "Case Management",
+   "title": "Thank You!",
+   "blocks": [],
+   "notes": "Thank you so much!"
+  }
+ ]
+}

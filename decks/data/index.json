@@ -1,10 +1,610 @@
 [
  {
+  "slug": "business-law-training-material",
+  "title": "Business Law Training Material",
+  "course": "Business Law",
+  "slides": 49,
+  "track": "BUSINESS LAW",
+  "pptx": true
+ },
+ {
+  "slug": "calendar-management-training",
+  "title": "Calendar Management Training",
+  "course": "EA / PA",
+  "slides": 44,
+  "track": "EA  PA TRAINING-OUTSOURCED MANP",
+  "pptx": true
+ },
+ {
+  "slug": "case-management-training-day-1",
+  "title": "Case Management Training Day 1",
+  "course": "Case Management",
+  "slides": 44,
+  "track": "CM TRAINING",
+  "pptx": true
+ },
+ {
+  "slug": "case-management-training-day-2",
+  "title": "Case Management Training Day 2",
+  "course": "Case Management",
+  "slides": 44,
+  "track": "CM TRAINING",
+  "pptx": true
+ },
+ {
+  "slug": "case-management-training-day-3",
+  "title": "Case Management Training Day 3",
+  "course": "Case Management",
+  "slides": 41,
+  "track": "CM TRAINING",
+  "pptx": true
+ },
+ {
+  "slug": "case-management-training-day-4",
+  "title": "Case Management Training Day 4",
+  "course": "Case Management",
+  "slides": 52,
+  "track": "CM TRAINING",
+  "pptx": true
+ },
+ {
+  "slug": "case-management-training-day-5",
+  "title": "Case Management Training Day 5",
+  "course": "Case Management",
+  "slides": 42,
+  "track": "CM TRAINING",
+  "pptx": true
+ },
+ {
+  "slug": "claims-specialist-training",
+  "title": "Claims Specialist Training",
+  "course": "Foundational",
+  "slides": 22,
+  "track": "STANDARD TRAINING",
+  "pptx": true
+ },
+ {
+  "slug": "clearpath",
+  "title": "Clearpath",
+  "course": "Other",
+  "slides": 4,
+  "track": "",
+  "pptx": true
+ },
+ {
+  "slug": "day-1-1-common-body-parts-injured-in-an-mva",
+  "title": "Day 1.1 Common Body Parts Injured in an MVA",
+  "course": "Medsum and Demand",
+  "slides": 35,
+  "track": "MEDSUM AND DEMAND",
+  "pptx": true
+ },
+ {
+  "slug": "day-1-2-common-medical-terminologies",
+  "title": "Day 1.2: Common Medical Terminologies",
+  "course": "Medsum and Demand",
+  "slides": 5,
+  "track": "MEDSUM AND DEMAND",
+  "pptx": true
+ },
+ {
+  "slug": "day-1-crossword-puzzle-legal-terms",
+  "title": "Day 1 Crossword Puzzle: Legal Terms",
+  "course": "Foundational",
+  "slides": 34,
+  "track": "STANDARD TRAINING",
+  "pptx": true
+ },
+ {
+  "slug": "day-1-litigation-overview",
+  "title": "Day 1: Litigation Overview",
+  "course": "Litigation",
+  "slides": 31,
+  "track": "LITIGATION",
+  "pptx": true
+ },
+ {
+  "slug": "day-1-medical-summary-training",
+  "title": "Day 1 Medical Summary Training",
+  "course": "Medsum and Demand",
+  "slides": 97,
+  "track": "MEDSUM AND DEMAND",
+  "pptx": true
+ },
+ {
+  "slug": "day-3-courtroom-clues-what-am-i",
+  "title": "Day 3 Courtroom Clues: What am I?",
+  "course": "Foundational",
+  "slides": 27,
+  "track": "STANDARD TRAINING",
+  "pptx": true
+ },
+ {
+  "slug": "day-3-drafting-pleadings",
+  "title": "Day 3: Drafting Pleadings",
+  "course": "Litigation",
+  "slides": 19,
+  "track": "LITIGATION",
+  "pptx": true
+ },
+ {
+  "slug": "day-8-calendaring-cmp-and-cmc",
+  "title": "Day 8: Calendaring, CMP and CMC",
+  "course": "Litigation",
+  "slides": 28,
+  "track": "LITIGATION",
+  "pptx": true
+ },
+ {
+  "slug": "demand-training-day-5",
+  "title": "Demand Training Day 5",
+  "course": "Medsum and Demand",
+  "slides": 100,
+  "track": "MEDSUM AND DEMAND",
+  "pptx": true
+ },
+ {
+  "slug": "documents-and-spreadsheets",
+  "title": "Documents and Spreadsheets",
+  "course": "Foundational",
+  "slides": 175,
+  "track": "STANDARD TRAINING",
+  "pptx": true
+ },
+ {
+  "slug": "ea-pa-training-day-1",
+  "title": "EA / PA Training Day 1",
+  "course": "EA / PA",
+  "slides": 103,
+  "track": "EA  PA TRAINING-OUTSOURCED MANP",
+  "pptx": true
+ },
+ {
+  "slug": "ea-pa-training-day-10",
+  "title": "EA / PA Training Day 10",
+  "course": "EA / PA",
+  "slides": 118,
+  "track": "EA  PA TRAINING-OUTSOURCED MANP",
+  "pptx": true
+ },
+ {
+  "slug": "ea-pa-training-day-2",
+  "title": "EA / PA Training Day 2",
+  "course": "EA / PA",
+  "slides": 101,
+  "track": "EA  PA TRAINING-OUTSOURCED MANP",
+  "pptx": true
+ },
+ {
+  "slug": "ea-pa-training-day-3",
+  "title": "EA / PA Training Day 3",
+  "course": "EA / PA",
+  "slides": 119,
+  "track": "EA  PA TRAINING-OUTSOURCED MANP",
+  "pptx": true
+ },
+ {
+  "slug": "ea-pa-training-day-4",
+  "title": "EA / PA Training Day 4",
+  "course": "EA / PA",
+  "slides": 124,
+  "track": "EA  PA TRAINING-OUTSOURCED MANP",
+  "pptx": true
+ },
+ {
+  "slug": "ea-pa-training-day-5",
+  "title": "EA / PA Training Day 5",
+  "course": "EA / PA",
+  "slides": 113,
+  "track": "EA  PA TRAINING-OUTSOURCED MANP",
+  "pptx": true
+ },
+ {
+  "slug": "ea-pa-training-day-6",
+  "title": "EA / PA Training Day 6: Business Setup & Regulatory Compliance",
+  "course": "EA / PA",
+  "slides": 102,
+  "track": "EA  PA TRAINING-OUTSOURCED MANP",
+  "pptx": true
+ },
+ {
+  "slug": "ea-pa-training-day-7",
+  "title": "EA / PA Training Day 7",
+  "course": "EA / PA",
+  "slides": 76,
+  "track": "EA  PA TRAINING-OUTSOURCED MANP",
+  "pptx": true
+ },
+ {
+  "slug": "ea-pa-training-day-8",
+  "title": "EA / PA Training Day 8",
+  "course": "EA / PA",
+  "slides": 118,
+  "track": "EA  PA TRAINING-OUTSOURCED MANP",
+  "pptx": true
+ },
+ {
+  "slug": "ea-pa-training-day-9",
+  "title": "EA / PA Training Day 9",
+  "course": "EA / PA",
+  "slides": 94,
+  "track": "EA  PA TRAINING-OUTSOURCED MANP",
+  "pptx": true
+ },
+ {
+  "slug": "estate-planning-day-1",
+  "title": "Estate Planning Day 1",
+  "course": "Estate Planning",
+  "slides": 71,
+  "track": "ESTATE PLANNING",
+  "pptx": true
+ },
+ {
+  "slug": "estate-planning-day-3",
+  "title": "Estate Planning Day 3",
+  "course": "Estate Planning",
+  "slides": 60,
+  "track": "ESTATE PLANNING",
+  "pptx": true
+ },
+ {
+  "slug": "family-law-training-day-1",
+  "title": "Family Law Training Day 1",
+  "course": "Family Law",
+  "slides": 92,
+  "track": "FAMILY LAW",
+  "pptx": true
+ },
+ {
+  "slug": "family-law-training-day-4",
+  "title": "Family Law Training Day 4",
+  "course": "Family Law",
+  "slides": 101,
+  "track": "FAMILY LAW",
+  "pptx": true
+ },
+ {
+  "slug": "family-law-training-day-5",
+  "title": "Family Law Training Day 5",
+  "course": "Family Law",
+  "slides": 95,
+  "track": "FAMILY LAW",
+  "pptx": true
+ },
+ {
+  "slug": "health-insurance-subrogation-day-1",
+  "title": "Health Insurance Subrogation Day 1",
+  "course": "Health Subro",
+  "slides": 59,
+  "track": "HEALTH SUBRO",
+  "pptx": true
+ },
+ {
+  "slug": "health-insurance-subrogation-day-2",
+  "title": "Day 2: Health Insurance Subrogation",
+  "course": "Health Subro",
+  "slides": 58,
+  "track": "HEALTH SUBRO",
+  "pptx": true
+ },
+ {
+  "slug": "health-insurance-subrogation-day-3",
+  "title": "Health Insurance Subrogation Day 3",
+  "course": "Health Subro",
+  "slides": 55,
+  "track": "HEALTH SUBRO",
+  "pptx": true
+ },
+ {
+  "slug": "health-insurance-subrogation-day-4",
+  "title": "Health Insurance Subrogation Day 4",
+  "course": "Health Subro",
+  "slides": 83,
+  "track": "HEALTH SUBRO",
+  "pptx": true
+ },
+ {
+  "slug": "health-insurance-subrogation-day-5",
+  "title": "Health Insurance Subrogation Day 5",
+  "course": "Health Subro",
+  "slides": 72,
+  "track": "HEALTH SUBRO",
+  "pptx": true
+ },
+ {
+  "slug": "intellectual-property-law-day-2",
+  "title": "Intellectual Property Law Day 2",
+  "course": "Intellectual Property",
+  "slides": 115,
+  "track": "INTELLECTUAL PROPERTY LAW",
+  "pptx": true
+ },
+ {
+  "slug": "intellectual-property-law-day-3",
+  "title": "Intellectual Property Law Day 3",
+  "course": "Intellectual Property",
+  "slides": 86,
+  "track": "INTELLECTUAL PROPERTY LAW",
+  "pptx": true
+ },
+ {
+  "slug": "intellectual-property-law-day-4",
+  "title": "Intellectual Property Law Day 4",
+  "course": "Intellectual Property",
+  "slides": 120,
+  "track": "INTELLECTUAL PROPERTY LAW",
+  "pptx": true
+ },
+ {
+  "slug": "intellectual-property-law-day-5",
+  "title": "Intellectual Property Law Day 5",
+  "course": "Intellectual Property",
+  "slides": 138,
+  "track": "INTELLECTUAL PROPERTY LAW",
+  "pptx": true
+ },
+ {
+  "slug": "keyboard-shortcuts",
+  "title": "Keyboard Shortcuts",
+  "course": "Foundational",
+  "slides": 14,
+  "track": "STANDARD TRAINING",
+  "pptx": true
+ },
+ {
+  "slug": "law-firm-communication",
+  "title": "Law Firm Communication",
+  "course": "Communication Mastery",
+  "slides": 161,
+  "track": "FREE UPSKILL PROGRAMS",
+  "pptx": true
+ },
+ {
+  "slug": "law-firm-communications-mastery",
+  "title": "Law Firm Communications Mastery",
+  "course": "Communication Mastery",
+  "slides": 50,
+  "track": "FREE UPSKILL PROGRAMS",
+  "pptx": true
+ },
+ {
+  "slug": "lien-balance-verification-day-1",
+  "title": "Lien Balance Verification · Day 1",
+  "course": "Lien Verification",
+  "slides": 70,
+  "track": "LIEN VERIFICATION",
+  "pptx": true
+ },
+ {
+  "slug": "lien-balance-verification-day-3",
+  "title": "Lien Balance Verification Day 3",
+  "course": "Lien Verification",
+  "slides": 52,
+  "track": "LIEN VERIFICATION",
+  "pptx": true
+ },
+ {
   "slug": "lien-negotiator-role-part-1",
   "title": "The Lien Negotiator Role · Part 1",
   "course": "Lien Negotiator",
   "slides": 64,
   "track": "LIEN NEGOTIATION",
+  "pptx": true
+ },
+ {
+  "slug": "lien-negotiator-role-part-2",
+  "title": "The Lien Negotiator Role Part 2",
+  "course": "Lien Negotiator",
+  "slides": 148,
+  "track": "LIEN NEGOTIATION",
+  "pptx": true
+ },
+ {
+  "slug": "mass-tort-camp-lejeune",
+  "title": "Mass Tort: Camp Lejeune",
+  "course": "Mass Tort",
+  "slides": 54,
+  "track": "MASS TORT",
+  "pptx": true
+ },
+ {
+  "slug": "mass-tort-case-digest-3m",
+  "title": "Mass Tort Case Digest: 3M",
+  "course": "Mass Tort",
+  "slides": 77,
+  "track": "MASS TORT",
+  "pptx": true
+ },
+ {
+  "slug": "mass-tort-hernia-mesh-c-r-bard",
+  "title": "Mass Tort: Hernia Mesh (C.R. Bard)",
+  "course": "Mass Tort",
+  "slides": 29,
+  "track": "MASS TORT",
+  "pptx": true
+ },
+ {
+  "slug": "mass-tort-philips-recalled-cpap-bi-level-pap-and-mechanical-ventilator",
+  "title": "Mass Tort: Philips Recalled CPAP, Bi-Level PAP and Mechanical Ventilator",
+  "course": "Mass Tort",
+  "slides": 42,
+  "track": "MASS TORT",
+  "pptx": true
+ },
+ {
+  "slug": "mass-tort-training-day-5",
+  "title": "Mass Tort Training Day 5",
+  "course": "Mass Tort",
+  "slides": 81,
+  "track": "MASS TORT",
+  "pptx": true
+ },
+ {
+  "slug": "mass-tort-zantac-ranitidine",
+  "title": "Zantac (Ranitidine)",
+  "course": "Mass Tort",
+  "slides": 53,
+  "track": "MASS TORT",
+  "pptx": true
+ },
+ {
+  "slug": "medical-lien-balance-verification-day-2",
+  "title": "Medical Lien Balance Verification Day 2",
+  "course": "Lien Verification",
+  "slides": 55,
+  "track": "LIEN VERIFICATION",
+  "pptx": true
+ },
+ {
+  "slug": "medical-records-specialist-training",
+  "title": "Medical Records Specialist Training",
+  "course": "Foundational",
+  "slides": 18,
+  "track": "STANDARD TRAINING",
+  "pptx": true
+ },
+ {
+  "slug": "medical-records-specialist",
+  "title": "Medical Records Specialist",
+  "course": "Foundational",
+  "slides": 152,
+  "track": "STANDARD TRAINING",
+  "pptx": true
+ },
+ {
+  "slug": "medsum-and-demand-day-3-bills-itemization",
+  "title": "Day 3: Bills Itemization",
+  "course": "Medsum and Demand",
+  "slides": 33,
+  "track": "MEDSUM AND DEMAND",
+  "pptx": true
+ },
+ {
+  "slug": "medsum-and-demand-day-3-demand-overview",
+  "title": "Demand Training Day 3",
+  "course": "Medsum and Demand",
+  "slides": 59,
+  "track": "MEDSUM AND DEMAND",
+  "pptx": true
+ },
+ {
+  "slug": "medsum-and-demand-day-4-demand-overview",
+  "title": "Day 4: Demand Overview",
+  "course": "Medsum and Demand",
+  "slides": 33,
+  "track": "MEDSUM AND DEMAND",
+  "pptx": true
+ },
+ {
+  "slug": "mychart",
+  "title": "MyChart",
+  "course": "Other",
+  "slides": 17,
+  "track": "",
+  "pptx": true
+ },
+ {
+  "slug": "personal-injury-workflow-and-reception-training-pi-focused",
+  "title": "Personal Injury Workflow and Reception Training (PI Focused)",
+  "course": "Foundational",
+  "slides": 15,
+  "track": "STANDARD TRAINING",
+  "pptx": true
+ },
+ {
+  "slug": "personal-injury-workflow-and-reception-training",
+  "title": "Personal Injury Workflow and Reception Training",
+  "course": "Foundational",
+  "slides": 11,
+  "track": "STANDARD TRAINING",
+  "pptx": true
+ },
+ {
+  "slug": "personal-injury-workflow",
+  "title": "Personal Injury Workflow",
+  "course": "Foundational",
+  "slides": 21,
+  "track": "STANDARD TRAINING",
+  "pptx": true
+ },
+ {
+  "slug": "settlement-negotiation-day-4",
+  "title": "Settlement Negotiation: Day 4",
+  "course": "Closing Specialist",
+  "slides": 55,
+  "track": "SETTLEMENTS CLOSING",
+  "pptx": true
+ },
+ {
+  "slug": "shadowing-etiquette",
+  "title": "Shadowing Etiquette",
+  "course": "Foundational",
+  "slides": 11,
+  "track": "STANDARD TRAINING",
+  "pptx": true
+ },
+ {
+  "slug": "the-claims-specialist-role",
+  "title": "The Claims Specialist Role",
+  "course": "Foundational",
+  "slides": 128,
+  "track": "STANDARD TRAINING",
+  "pptx": true
+ },
+ {
+  "slug": "the-intake-specialist-role",
+  "title": "The Intake Specialist Role",
+  "course": "Foundational",
+  "slides": 105,
+  "track": "STANDARD TRAINING",
+  "pptx": true
+ },
+ {
+  "slug": "the-receptionist-role",
+  "title": "The Receptionist Role",
+  "course": "Foundational",
+  "slides": 55,
+  "track": "STANDARD TRAINING",
+  "pptx": true
+ },
+ {
+  "slug": "us-immigration-law-day-1",
+  "title": "US Immigration Law Day 1",
+  "course": "Immigration Law",
+  "slides": 70,
+  "track": "IMMIGRATION LAW",
+  "pptx": true
+ },
+ {
+  "slug": "us-immigration-law-day-2",
+  "title": "US Immigration Law Day 2",
+  "course": "Immigration Law",
+  "slides": 65,
+  "track": "IMMIGRATION LAW",
+  "pptx": true
+ },
+ {
+  "slug": "us-immigration-law-day-5",
+  "title": "US Immigration Law Day 5",
+  "course": "Immigration Law",
+  "slides": 58,
+  "track": "IMMIGRATION LAW",
+  "pptx": true
+ },
+ {
+  "slug": "virtual-assistant-essentials",
+  "title": "Virtual Assistant Essentials",
+  "course": "Foundational",
+  "slides": 111,
+  "track": "STANDARD TRAINING",
+  "pptx": true
+ },
+ {
+  "slug": "yocierge",
+  "title": "YoCierge",
+  "course": "Other",
+  "slides": 10,
+  "track": "",
   "pptx": true
  }
 ]

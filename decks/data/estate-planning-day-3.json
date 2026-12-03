@@ -1,0 +1,1086 @@
+{
+ "title": "Estate Planning Day 3",
+ "course": "Estate Planning",
+ "source": "canva:DAGovXVz3eM",
+ "slides": [
+  {
+   "layout": "cover",
+   "kicker": "Estate Planning · Day 3",
+   "title": "Estate Planning Law",
+   "subtitle": "Day 3",
+   "blocks": [],
+   "notes": "Welcome to Day 3 of Estate Planning Law Training."
+  },
+  {
+   "layout": "content",
+   "kicker": "Overview",
+   "title": "Objective",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Equip Legal Virtual Assistants with comprehensive knowledge and practical skills in Estate Planning and Probate Law, enabling them to effectively support legal professionals in tasks related to succession planning, Estate Administration, Trust Management, and Elder Law considerations."
+    }
+   ],
+   "notes": "The goal of this training program is to equip Legal Virtual Assistants with both comprehensive knowledge and hands-on skills in key areas of Estate Planning and Probate Law.\n\nBy the end of this course, participants will be able to effectively support attorneys and legal teams in: Succession Planning (helping prepare wills, trusts, and beneficiary documents); Estate Administration (tracking deadlines, assisting with probate filings, and organizing inventories); Trust Management (supporting fiduciary duties, preparing trust schedules, and handling communication with trustees and beneficiaries); and Elder Law considerations (powers of attorney, advanced healthcare directives, guardianships, and long-term care planning).\n\nThis program blends legal theory, document drafting, compliance awareness, and real-world procedures to help VAs become valuable members of estate planning teams."
+  },
+  {
+   "layout": "content",
+   "kicker": "Overview",
+   "title": "Training Agenda",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Succession Planning and the Uniform Probate Code (UPC)",
+      "Estate Planning for Diverse Family Structures",
+      "Retirement Accounts and Estate Planning",
+      "Elder Law and Healthcare Directives",
+      "Trust funding: retitling assets to align with estate plans"
+     ]
+    }
+   ],
+   "notes": "Today's agenda is packed with crucial topics. First, Succession Planning and the Uniform Probate Code (UPC), a foundation for how estates are managed and distributed after someone's passing. Next, Estate Planning for Diverse Family Structures, since plans must be tailored to evolving family dynamics. We'll also discuss Retirement Accounts and Estate Planning, then Elder Law and Healthcare Directives, covering healthcare decisions and protecting the rights of the elderly. Finally, Trust funding: why retitling assets matters to ensure they align with estate plans."
+  },
+  {
+   "layout": "content",
+   "kicker": "Overview",
+   "title": "Introduction",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Estate Planning is a fundamental aspect of ensuring that an individual's assets and wishes are honored and protected after their passing. With the evolving nature of family structures, financial instruments, and healthcare considerations, it's imperative to have a comprehensive understanding of the various components that constitute effective Estate Planning."
+    }
+   ],
+   "notes": "Estate planning is essential for ensuring that an individual's assets and care decisions align with their wishes after death or incapacity. It involves more than just drafting a will and requires knowledge of wills, trusts, powers of attorney, advance healthcare directives, beneficiary designations, and guardianship provisions. Legal virtual assistants are vital in ensuring accuracy and compliance in the planning process. This course aims to equip participants with the tools to confidently support attorneys and clients."
+  },
+  {
+   "layout": "content",
+   "kicker": "Succession Planning",
+   "title": "Succession Planning",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "When an individual passes away without a Valid Will (a situation known as dying \"Intestate\"), their Estate is distributed according to the Laws of Intestate Succession. These Laws establish a Hierarchy of Heirs and delineate how assets are allocated among them."
+    }
+   ],
+   "notes": "When someone dies without a valid will, called dying intestate, their estate is distributed based on state intestate succession laws. These laws set a legal order of heirs and outline how assets are divided among family members."
+  },
+  {
+   "layout": "content",
+   "kicker": "Succession Planning",
+   "title": "Succession Planning",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Relying only on Intestate Succession Laws can result in unintended exclusions or disputes among heirs. To ensure assets are distributed as desired, engaging in Comprehensive Estate Planning, including a valid will and necessary legal documents, is recommended."
+    }
+   ],
+   "notes": "Relying solely on intestate succession can lead to unintended exclusions or family disputes. To ensure assets go where they're truly intended, it's best to create a comprehensive estate plan, including a valid will and supporting legal documents."
+  },
+  {
+   "layout": "content",
+   "kicker": "Succession Planning",
+   "title": "Succession Planning",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "Intestate Succession Laws do not recognize Non-Relatives, Unmarried Partners, or friends, regardless of the closeness of the relationship. Therefore, without a valid Will, these individuals would not inherit any portion of the Estate."
+    }
+   ],
+   "notes": "Intestate succession laws exclude non-relatives, including unmarried partners and close friends, no matter how strong the relationship. Without a valid will, these individuals won't inherit anything from the estate."
+  },
+  {
+   "layout": "content",
+   "kicker": "Succession Planning",
+   "title": "Order of Inheritance: Surviving Spouse and Descendants",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Intestate Succession Laws vary by Jurisdiction but generally prioritize the decedent's closest relatives. The typical order of inheritance is as follows:"
+    },
+    {
+     "type": "h",
+     "text": "Surviving Spouse and Descendants"
+    },
+    {
+     "type": "p",
+     "text": "If the Decedent is survived by a spouse and children, the Estate is usually divided between them. The exact division depends on whether the children are also the children of the surviving spouse."
+    }
+   ],
+   "notes": "Intestate succession laws differ by state, but generally prioritize the decedent's closest relatives. If there's a surviving spouse and children, the estate is typically split between them. The exact shares often depend on whether the children are also the children of the surviving spouse."
+  },
+  {
+   "layout": "content",
+   "kicker": "Succession Planning",
+   "title": "Order of Inheritance: Descendants",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Intestate Succession Laws vary by Jurisdiction but generally prioritize the decedent's closest relatives. The typical order of inheritance is as follows:"
+    },
+    {
+     "type": "h",
+     "text": "Descendants"
+    },
+    {
+     "type": "p",
+     "text": "In the absence of a Surviving Spouse, the Decedent's children inherit the Estate equally. If a child has predeceased the decedent, that child's share typically passes to their own children (the decedent's grandchildren) by representation."
+    }
+   ],
+   "notes": "While intestate laws vary by jurisdiction, they usually favor the decedent's closest relatives. If there's no surviving spouse, the estate goes to the children equally. If a child has died, their share typically passes to their own children, the decedent's grandchildren, by representation."
+  },
+  {
+   "layout": "content",
+   "kicker": "Succession Planning",
+   "title": "Order of Inheritance: Parents",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Intestate Succession Laws vary by Jurisdiction but generally prioritize the decedent's closest relatives. The typical order of inheritance is as follows:"
+    },
+    {
+     "type": "h",
+     "text": "Parents"
+    },
+    {
+     "type": "p",
+     "text": "If there are no surviving spouse or descendants, the decedent's parents inherit the estate equally."
+    }
+   ],
+   "notes": "When there's no surviving spouse or descendants, the decedent's parents inherit the estate equally. If only one parent is alive, that parent typically receives the entire estate."
+  },
+  {
+   "layout": "content",
+   "kicker": "Succession Planning",
+   "title": "Order of Inheritance: Siblings and Their Descendants",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Intestate Succession Laws vary by Jurisdiction but generally prioritize the decedent's closest relatives. The typical order of inheritance is as follows:"
+    },
+    {
+     "type": "h",
+     "text": "Siblings and Their Descendants"
+    },
+    {
+     "type": "p",
+     "text": "If the Decedent has no surviving spouse, descendants, or parents, the estate passes to siblings. If a sibling has predeceased the decedent, their share goes to their descendants."
+    }
+   ],
+   "notes": "If the decedent has no surviving spouse, children, or parents, the estate passes to their siblings, shared equally. If a sibling has predeceased, their share typically goes to their children, the decedent's nieces and nephews, by representation."
+  },
+  {
+   "layout": "content",
+   "kicker": "Succession Planning",
+   "title": "Order of Inheritance: Extended Relatives",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Intestate Succession Laws vary by Jurisdiction but generally prioritize the decedent's closest relatives. The typical order of inheritance is as follows:"
+    },
+    {
+     "type": "h",
+     "text": "Extended Relatives"
+    },
+    {
+     "type": "p",
+     "text": "In the absence of the above relatives, the estate may be distributed to more distant relatives such as grandparents, aunts, uncles, and cousins, following the specific rules of the jurisdiction."
+    }
+   ],
+   "notes": "If no immediate family survives (no spouse, descendants, parents, or siblings), the estate may pass to more distant relatives like grandparents, aunts, uncles, or cousins. The specific order and eligibility depend on the jurisdiction's intestate succession laws."
+  },
+  {
+   "layout": "content",
+   "kicker": "Uniform Probate Code",
+   "title": "Uniform Probate Code (UPC)",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The Uniform Probate Code (UPC) standardizes probate laws to simplify processes across jurisdictions. Although not fully adopted by all states, it serves as a model for many. The UPC's Intestate Succession Rules reflect the presumed intent of individuals, ensuring fair asset distribution among surviving family members."
+    }
+   ],
+   "notes": "The Uniform Probate Code (UPC) was created to standardize probate and intestate succession laws across states, simplifying estate administration. While not adopted in full by all states, many use it as a model. The UPC's intestacy rules aim to reflect what most people would want: fair distribution among close family members."
+  },
+  {
+   "layout": "content",
+   "kicker": "Uniform Probate Code",
+   "title": "Uniform Probate Code (UPC)",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "The UPC is an act that governs Probate Laws.",
+      "Only 18 states have adopted the UPC in its entirety.",
+      "32 states have only adopted fragments and pieces of the UPC.",
+      "The UPC was originally drafted in 1964 and finalized in 1969.",
+      "The UPC has been updated periodically, with the latest update occurring in 2019.",
+      "The UPC has 8 articles surrounding the Probate process.",
+      "Those 8 UPC articles are broken down into detailed subsections."
+     ]
+    }
+   ],
+   "notes": "The UPC is a model act that governs probate law and estate administration. It was originally drafted in 1964 and finalized in 1969, with the most recent update in 2019. Only 18 states have adopted it in full; 32 states have adopted only parts or specific provisions. The UPC includes 8 main articles, each covering a core area of the probate process, further divided into detailed subsections that guide procedures like intestate succession, wills, and trust administration."
+  },
+  {
+   "layout": "content",
+   "kicker": "Uniform Probate Code",
+   "title": "Article I: General Provisions, Definitions, and Probate Jurisdiction of Court",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Overview of the Uniform Probate Code (UPC): the UPC is a model statute aimed at unifying probate laws in the U.S., focusing on consistency and efficiency in Estate Administration."
+    },
+    {
+     "type": "h",
+     "text": "Quick Guide"
+    },
+    {
+     "type": "p",
+     "text": "Purpose: Establishes foundational definitions and outlines the jurisdictional framework for Probate Courts."
+    },
+    {
+     "type": "list",
+     "items": [
+      "Defines essential terms such as \"Decedent,\" \"Personal Representative,\" and \"Interested Persons.\"",
+      "Determines which state courts have authority over probate matters, especially in cases involving assets in multiple states."
+     ]
+    }
+   ],
+   "notes": "Key elements of Article I: it defines essential terms such as Decedent, Personal Representative, and Interested Persons, and clarifies which state court has authority over probate matters, especially in cases involving multi-state assets or out-of-state decedents."
+  },
+  {
+   "layout": "content",
+   "kicker": "Uniform Probate Code",
+   "title": "Article II: Intestate Succession and Wills",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Purpose: Governs the distribution of estates for individuals who die with or without a valid will."
+    },
+    {
+     "type": "list",
+     "items": [
+      "Outlines the hierarchy of heirs in intestate succession, prioritizing spouses and children.",
+      "Provides rules for the execution, revocation, and contesting of wills.",
+      "Addresses the treatment of adopted children, stepchildren, and other family dynamics."
+     ]
+    }
+   ],
+   "notes": "Article II governs the distribution of estates for individuals who die with or without a valid will. It establishes the hierarchy of heirs in intestate succession, prioritizing spouses and children; sets rules for the execution, revocation, and contesting of wills; and addresses adopted children, stepchildren, and non-traditional family dynamics."
+  },
+  {
+   "layout": "content",
+   "kicker": "Uniform Probate Code",
+   "title": "Article III: Probate of Wills and Administration",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Purpose: Details procedures for the probate process, including the roles and responsibilities of personal representatives."
+    },
+    {
+     "type": "list",
+     "items": [
+      "Describes the steps for initiating probate proceedings.",
+      "Outlines the duties of executors or administrators in managing and distributing the estate.",
+      "Provides guidelines for informal and formal probate processes."
+     ]
+    }
+   ],
+   "notes": "Article III details the procedures for the probate process, including the roles and responsibilities of personal representatives. It explains how to initiate probate proceedings, outlines the duties of executors or administrators in managing and distributing the estate, and provides rules for both informal and formal probate."
+  },
+  {
+   "layout": "content",
+   "kicker": "Uniform Probate Code",
+   "title": "Article IV: Foreign Personal Representatives; Ancillary Administration",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Purpose: Addresses the administration of estates involving out-of-state personal representatives."
+    },
+    {
+     "type": "list",
+     "items": [
+      "Establishes procedures for recognizing and authorizing foreign personal representatives.",
+      "Facilitates the administration of assets located in multiple jurisdictions."
+     ]
+    }
+   ],
+   "notes": "Article IV covers the administration of estates when a personal representative is from another state or jurisdiction. It sets procedures to recognize and authorize foreign personal representatives and enables the administration of assets across multiple states, streamlining cross-jurisdictional probate."
+  },
+  {
+   "layout": "content",
+   "kicker": "Uniform Probate Code",
+   "title": "Article V: Protection of Persons Under Disability and Their Property",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Purpose: Provides guidelines for guardianship and the protection of individuals unable to manage their affairs."
+    },
+    {
+     "type": "list",
+     "items": [
+      "Sets standards for appointing guardians or conservators.",
+      "Defines the responsibilities and limitations of guardianship roles.",
+      "Ensures the rights and best interests of incapacitated individuals are upheld."
+     ]
+    }
+   ],
+   "notes": "Article V of the Uniform Probate Code protects individuals unable to manage their affairs due to age, illness, or disability. It outlines the process for appointing guardians or conservators, defines their responsibilities and limitations, and ensures the rights and interests of those under guardianship are safeguarded and reviewed regularly. This article is particularly relevant in elder law and special needs cases."
+  },
+  {
+   "layout": "content",
+   "kicker": "Uniform Probate Code",
+   "title": "Article VI: Non-probate Transfers on Death",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Purpose: Outlines rules for transfers that bypass the probate process, such as joint tenancies and beneficiary designations."
+    },
+    {
+     "type": "list",
+     "items": [
+      "Recognizes the validity of Non-Probate transfers like payable-on-death accounts and transfer-on-death deeds.",
+      "Provides clarity on the rights of beneficiaries in Non-Probate transfers."
+     ]
+    }
+   ],
+   "notes": "Article VI ensures non-probate transfers, like payable-on-death accounts, transfer-on-death deeds, and joint tenancies, are legally valid and outlines beneficiary rights. These assets transfer automatically at death and don't go through probate, but they're still critical to the estate plan."
+  },
+  {
+   "layout": "content",
+   "kicker": "Uniform Probate Code",
+   "title": "Article VII: Trust Administration",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Purpose: Focuses on the management and administration of trusts."
+    },
+    {
+     "type": "list",
+     "items": [
+      "Defines the duties and powers of trustees.",
+      "Outlines procedures for trust modification, termination, and dispute resolution.",
+      "Ensures that trusts are administered in accordance with the settlor's intent and beneficiaries' interests."
+     ]
+    }
+   ],
+   "notes": "Article VII provides the legal framework for trust administration, outlining what trustees can and must do. It also explains how trusts can be changed or ended, and how conflicts are resolved, all while honoring the settlor's wishes and safeguarding beneficiaries."
+  },
+  {
+   "layout": "content",
+   "kicker": "Uniform Probate Code",
+   "title": "Key Features and Benefits",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Simplification of Probate Process",
+       "text": "Introduces streamlined procedures for faster estate administration with less court involvement."
+      },
+      {
+       "title": "Uniformity Across Jurisdictions",
+       "text": "Creates a consistent legal framework to reduce discrepancies in probate laws between states."
+      },
+      {
+       "title": "Protection for Surviving Family Members",
+       "text": "Safeguards the rights of surviving spouses and children in estate distribution."
+      },
+      {
+       "title": "Emphasis on Decedent's Intent",
+       "text": "Prioritizes honoring the deceased's wishes in Will interpretation."
+      }
+     ]
+    }
+   ],
+   "notes": "The UPC is designed to make probate more efficient, more consistent across states, and more protective of families. It simplifies the probate process, promotes uniformity across states, ensures fair treatment of spouses and children, and focuses on carrying out the wishes expressed in valid wills. It balances speed, fairness, and respect for the decedent's intentions."
+  },
+  {
+   "layout": "content",
+   "kicker": "Uniform Probate Code",
+   "title": "States That Adopted the UPC in Whole",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "While the UPC was intended for nationwide adoption, only a subset of states have enacted it in its entirety. As of the latest updates, the following states have adopted the UPC in whole:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Alaska",
+      "Arizona",
+      "Colorado",
+      "Hawaii",
+      "Idaho",
+      "Maine",
+      "Michigan",
+      "Minnesota",
+      "Montana",
+      "Nebraska",
+      "New Mexico",
+      "North Dakota",
+      "South Carolina",
+      "South Dakota",
+      "Utah"
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Image source: Atticus Resources (weareatticus.com)."
+    }
+   ],
+   "notes": "While the Uniform Probate Code was designed for nationwide use, only a handful of states have adopted it in full. These are the states listed here. In other states you will see only parts of the UPC, so always check the specific state's probate statutes."
+  },
+  {
+   "layout": "content",
+   "kicker": "Diverse Family Structures",
+   "title": "Same-Sex Couples (Married and Unmarried)",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Understanding Diverse Family Structures in Estate Planning: key categories."
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Married",
+       "text": "Same-sex marriages are federally recognized and have equal rights under law in all 50 states. This includes spousal inheritance rights, elective shares, and survivorship."
+      },
+      {
+       "title": "Unmarried",
+       "text": "Couples who live together but are not legally married may not be entitled to inherit under intestate succession laws. Estate planning tools (e.g., wills, trusts, health care proxies) are essential to ensure their rights are protected."
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Tip for Legal VAs: Always clarify the legal status of the couple, as rights and protections differ significantly."
+    }
+   ],
+   "notes": "Married same-sex couples are fully recognized under federal and state law and are entitled to spousal inheritance, elective shares, and survivorship rights. Unmarried couples are not entitled to inherit under intestacy laws and must use estate planning tools like wills, trusts, and health proxies. Always verify marital status, because legal rights vary greatly between married and unmarried couples."
+  },
+  {
+   "layout": "content",
+   "kicker": "Diverse Family Structures",
+   "title": "Unmarried Partners (Opposite-Sex or Same-Sex)",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Unmarried couples, regardless of the duration of the relationship, have no automatic inheritance rights in most jurisdictions.",
+      "Planning must include explicit designation in all documents: wills, trusts, powers of attorney, and health care directives.",
+      "Real property and financial assets must be titled to reflect ownership and survivorship intent."
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Watch for: joint bank accounts, joint tenancy deeds, or beneficiary designations that may contradict the client's wishes."
+    }
+   ],
+   "notes": "Unmarried partners have no automatic inheritance rights, no matter the length of the relationship. They must be named explicitly in wills, trusts, POAs, and health care directives, and real property and financial assets must reflect intent, for example through joint tenancy or TODs. Carefully review joint accounts, deeds, and beneficiary designations, since they can override or conflict with estate plan documents."
+  },
+  {
+   "layout": "content",
+   "kicker": "Diverse Family Structures",
+   "title": "Blended Families with Stepchildren",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Stepchildren do not inherit by default unless they are legally adopted.",
+      "A biological child from a previous relationship may unintentionally be disinherited if the estate plan doesn't address them specifically.",
+      "Legal conflicts often arise when a stepparent inherits everything, excluding the deceased's biological children."
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Legal VA Task: Flag when children from previous relationships are mentioned so they can be properly incorporated into the plan."
+    }
+   ],
+   "notes": "Stepchildren do not inherit unless legally adopted. Biological children from prior relationships can be accidentally disinherited, and without clear planning a stepparent may inherit everything, leading to disputes. Always flag references to children from prior relationships so they're clearly included in wills or trusts."
+  },
+  {
+   "layout": "content",
+   "kicker": "Diverse Family Structures",
+   "title": "Families Formed through Adoption, Surrogacy, or Assisted Reproduction",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Legally adopted children are treated as biological children under the law.",
+      "Children born via surrogacy or assisted reproduction may face legal ambiguity depending on state law and whether the intended parents are listed on the birth certificate.",
+      "There may be a need for court orders of parentage or formal guardianship appointments."
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Be aware: Verify legal parent-child relationships before assuming inheritance rights."
+    }
+   ],
+   "notes": "Legally adopted children have the same rights as biological children. Families formed through surrogacy or assisted reproduction can face legal complexities regarding parent-child recognition, especially if the intended parents are not on the birth certificate, which can affect inheritance rights. Court orders of parentage or guardianship may be needed. Verifying legal relationships is essential for proper estate planning."
+  },
+  {
+   "layout": "content",
+   "kicker": "Diverse Family Structures",
+   "title": "Multi-Generational Households",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Many families live in households with grandparents, aunts/uncles, or adult children all sharing responsibility.",
+      "Property and decision-making authority may be informally shared, but formal documentation is needed to reflect who controls or inherits what.",
+      "In some cases, elderly parents may transfer assets without understanding gift tax or Medicaid implications."
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Legal VA Reminder: Flag households where multiple generations reside or support one another financially. Planning should reflect actual roles, not just legal titles."
+    }
+   ],
+   "notes": "Families often share responsibilities among grandparents, aunts, uncles, and adult children, but formal documentation is essential to define property control and inheritance and prevent disputes. Elderly parents may transfer assets without understanding gift tax or Medicaid implications, which can lead to legal and financial issues. Recognize households with multiple generations and make sure estate plans reflect actual family roles."
+  },
+  {
+   "layout": "content",
+   "kicker": "Diverse Family Structures",
+   "title": "Takeaway for Legal Virtual Assistants",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Understanding the composition of a client's family is not just a social issue; it's a legal necessity. Being proactive in identifying diverse family structures allows you to:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Help prevent litigation and will contests",
+      "Assist attorneys in preparing inclusive, legally sound estate plans",
+      "Provide compassionate and accurate support for clients whose families fall outside the legal \"default\" norms"
+     ]
+    }
+   ],
+   "notes": "Understanding diverse family compositions is essential for legal virtual assistants. Recognizing these dynamics can prevent costly litigation and preserve family harmony, help attorneys create inclusive and legally sound estate plans, and let you provide compassionate support to clients with non-traditional family structures."
+  },
+  {
+   "layout": "content",
+   "kicker": "Retirement Accounts",
+   "title": "Inventory and Document Retirement Accounts",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Begin by compiling a comprehensive list of the client's retirement assets:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Types of Accounts: Identify all retirement accounts, such as Traditional IRAs, Roth IRAs, 401(k)s, 403(b)s, and other tax-advantaged plans.",
+      "Account Details: For each account, record the account number, financial institution, current balance, and any associated plan documents.",
+      "Beneficiary Designations: Obtain and review the latest beneficiary designation forms to ensure they align with the client's current intentions."
+     ]
+    }
+   ],
+   "notes": "When working on retirement accounts, start by getting organized. Compile a comprehensive list of retirement assets, including Traditional IRAs, Roth IRAs, 401(k)s, and 403(b)s. Record key details for each account: account number, financial institution, current balance, and associated plan documents. Review beneficiary designations to ensure they reflect current intentions and prevent future conflicts."
+  },
+  {
+   "layout": "content",
+   "kicker": "Tax-Advantaged Retirement Accounts",
+   "title": "Traditional IRA (Individual Retirement Account)",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Eligibility: Available to individuals with earned income. Deductibility may be limited based on income and participation in employer-sponsored plans.",
+      "Withdrawals: Required Minimum Distributions (RMDs) begin at age 73. Early withdrawals before age 59½ may incur penalties."
+     ]
+    },
+    {
+     "type": "p",
+     "text": "A Traditional IRA is a way to save for retirement that gives you tax advantages. It was established in the United States by the Employee Retirement Income Security Act of 1974 (ERISA) (Pub. L. 93–406, 88 Stat. 829, enacted September 2, 1974, codified in part at 29 U.S.C. ch. 18)."
+    }
+   ],
+   "notes": "The Traditional IRA is a key tax-advantaged retirement account in estate planning. It is available to anyone with earned income, but deductibility may be limited for higher earners or those in an employer-sponsored plan. Required Minimum Distributions start at age 73, and early withdrawals before age 59½ may incur penalties. It was established by the Employee Retirement Income Security Act of 1974."
+  },
+  {
+   "layout": "content",
+   "kicker": "Tax-Advantaged Retirement Accounts",
+   "title": "5 Things to Know About Traditional IRAs",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "An infographic summarizing five points about Traditional IRAs:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "1. Contributions aren't taxed, but withdrawals during retirement are.",
+      "2. Contributions may be tax-deductible.",
+      "3. Investment earnings aren't taxed.",
+      "4. No income limits for contributors.",
+      "5. No contributions are allowed past age 70½."
+     ]
+    }
+   ],
+   "notes": "This infographic recaps the Traditional IRA. It offers tax advantages for those with earned income, though deductibility may be limited for higher earners or those in employer-sponsored plans. Required Minimum Distributions begin at age 73, and early withdrawals before age 59½ may incur penalties, so careful planning matters. Note that the age-70½ contribution cutoff shown on the graphic reflects older rules."
+  },
+  {
+   "layout": "content",
+   "kicker": "Tax-Advantaged Retirement Accounts",
+   "title": "Roth IRA",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Eligibility: Subject to income limits. For 2025, contributions phase out between $146,000 and $161,000 for single filers, and between $230,000 and $240,000 for married couples filing jointly.",
+      "Withdrawals: No RMDs during the account holder's lifetime. Contributions can be withdrawn anytime; earnings can be withdrawn tax-free after age 59½, provided the account has been open for at least five years."
+     ]
+    },
+    {
+     "type": "p",
+     "text": "A Roth IRA is a tax-advantaged individual retirement account in the U.S. that allows for tax-free withdrawals and growth, unlike most retirement plans that provide tax reductions on contributions."
+    }
+   ],
+   "notes": "The Roth IRA has 2025 income eligibility limits of $146,000 to $161,000 for single filers and $230,000 to $240,000 for married couples filing jointly. Benefits include no Required Minimum Distributions during the owner's lifetime, penalty-free withdrawals of contributions, and tax-free withdrawals of earnings after age 59½ if the account has been open for five years. This allows tax-free growth and flexibility in retirement planning."
+  },
+  {
+   "layout": "content",
+   "kicker": "Tax-Advantaged Retirement Accounts",
+   "title": "Roth IRA: How It Works",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "An infographic showing how a Roth IRA works, its benefits, and the main difference from a Traditional IRA."
+    },
+    {
+     "type": "list",
+     "items": [
+      "How it works: open an account, contribute after-tax money, money grows tax-free, withdraw tax-free in retirement.",
+      "Benefits: can withdraw contributions penalty-free anytime; use for a first-time home purchase; many investment choices.",
+      "Main difference: Traditional IRA contributions are pre-tax and taxed on withdrawal; Roth IRA contributions are after-tax with no taxes on withdrawals. Great choice if you're in a low tax bracket now and may be in a higher one in retirement."
+     ]
+    }
+   ],
+   "notes": "Roth IRA quick guide. You open one through a bank or brokerage, contribute after-tax dollars, investments grow tax-free, and you withdraw tax-free in retirement. You can withdraw contributions anytime without penalties, access up to $10,000 of earnings for a first-time home purchase, and there are no required minimum distributions. The Roth offers future tax-free growth while the Traditional IRA gives current tax deductions, so the Roth suits people expecting a higher tax bracket later. The 2025 contribution limit is $7,000, or $8,000 if age 50 or older."
+  },
+  {
+   "layout": "content",
+   "kicker": "Tax-Advantaged Retirement Accounts",
+   "title": "401(k) Plan",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Eligibility: Offered by employers to their employees. Employers may provide matching contributions.",
+      "Contribution Limits: For 2025, the limit is $23,500, with an additional $7,500 catch-up contribution allowed for those aged 50 or older.",
+      "Withdrawals: RMDs begin at age 73 for traditional 401(k)s. Early withdrawals before age 59½ may incur penalties."
+     ]
+    },
+    {
+     "type": "p",
+     "text": "A 401(k) plan is a company-sponsored retirement account in which employees can contribute a percentage of their income. Employers often offer to match at least some of these contributions."
+    }
+   ],
+   "notes": "The 401(k) is a popular tax-advantaged retirement account offered by employers, often with matching contributions. In 2025, employees can contribute up to $23,500, plus a $7,500 catch-up contribution for those 50 or older. Required Minimum Distributions start at age 73, and early withdrawals before 59½ may incur penalties."
+  },
+  {
+   "layout": "content",
+   "kicker": "Tax-Advantaged Retirement Accounts",
+   "title": "Five Rules for Roth 401(k) Withdrawals",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "An infographic listing five rules for Roth 401(k) withdrawals:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "1. Qualified withdrawals are tax-free.",
+      "2. You must follow the five-year rule.",
+      "3. You can roll over a Roth 401(k) to a Roth IRA.",
+      "4. Early withdrawal penalties apply before you're 59½.",
+      "5. You may be able to borrow against your Roth 401(k)."
+     ]
+    }
+   ],
+   "notes": "To withdraw earnings tax-free, you must be at least 59½ and meet the five-year rule, meaning five years from your first contribution. A Roth 401(k) can be rolled into a Roth IRA to consolidate accounts. Withdrawing before 59½ usually triggers a 10% penalty and taxes on the earnings portion. You may be allowed to borrow against the balance, typically up to 50% or $50,000, and pay yourself back with interest."
+  },
+  {
+   "layout": "content",
+   "kicker": "Tax-Advantaged Retirement Accounts",
+   "title": "403(b) Plan",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Eligibility: Available to employees of public schools, certain non-profit organizations, and ministers.",
+      "Contribution Limits: Same as 401(k) plans.",
+      "Withdrawals: Subject to RMDs and early withdrawal penalties, similar to 401(k)s."
+     ]
+    },
+    {
+     "type": "p",
+     "text": "A 403(b) plan (also called a tax-sheltered annuity or TSA plan) is a retirement plan offered by public schools and certain 501(c)(3) tax-exempt organizations. Employees save for retirement by contributing to individual accounts. Employers can also contribute to employees' accounts."
+    }
+   ],
+   "notes": "The 403(b) is a key retirement savings option for public and non-profit sector employees: public school employees, select non-profits, and ministers. Contribution limits match 401(k) plans, and it has Required Minimum Distributions and early withdrawal penalties. Both employees and employers can contribute."
+  },
+  {
+   "layout": "content",
+   "kicker": "Tax-Advantaged Retirement Accounts",
+   "title": "403(b) Quick Facts",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "An infographic of five quick facts about 403(b) accounts:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "1. Withdrawals from a standard 403(b) are taxed at your regular income tax rate.",
+      "2. The Rule of 55: account holders can start taking distributions in the year they leave work as long as they turn 55 or older in that same year.",
+      "3. You can roll over a 403(b) into an IRA, a SEP IRA, a SIMPLE IRA, a 457(b), a 401(k), or another 403(b).",
+      "4. A 403(b) account has required minimum distributions (RMDs) beginning at 72.",
+      "5. You can take a loan of up to $50,000 or 50% of your account balance."
+     ]
+    }
+   ],
+   "notes": "Standard 403(b) withdrawals are taxed as ordinary income, while Roth 403(b) withdrawals are tax-free if you are 59½ and have held the account five years. Under the Rule of 55, penalty-free distributions are available if you leave a job at or after age 55. Assets can be rolled into various retirement accounts. Mandatory withdrawals now begin at age 73 (the graphic shows the older age of 72), and Roth 403(b)s are exempt from RMDs during the owner's lifetime. You can borrow up to $50,000 or 50% of the balance."
+  },
+  {
+   "layout": "content",
+   "kicker": "Tax-Advantaged Retirement Accounts",
+   "title": "Other Tax-Advantaged Plans",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "SIMPLE IRA",
+       "text": "Designed for small businesses; allows both employer and employee contributions with simpler administration."
+      },
+      {
+       "title": "SEP IRA",
+       "text": "Suited for self-employed individuals and small business owners; allows higher contribution limits based on income."
+      },
+      {
+       "title": "457(b) Plan",
+       "text": "Offered to state and local government employees and certain non-profit organizations; allows for additional catch-up contributions."
+      }
+     ]
+    }
+   ],
+   "notes": "Some plans serve small businesses or specific sectors. The SIMPLE IRA is designed for small businesses, with employer and employee contributions and simpler administration. The SEP IRA suits self-employed individuals and small business owners, with higher contribution limits based on income. The 457(b) is for state and local government employees and certain non-profits, with additional catch-up contributions for those nearing retirement."
+  },
+  {
+   "layout": "content",
+   "kicker": "Retirement Accounts",
+   "title": "Review and Update Beneficiary Designations",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Beneficiary designations on retirement accounts supersede instructions in wills or trusts. To ensure consistency:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Primary and Contingent Beneficiaries: Confirm that both primary and contingent beneficiaries are correctly designated.",
+      "Life Events: Advise clients to update beneficiary designations following significant life events such as marriage, divorce, or the birth of a child.",
+      "Avoid Probate: Proper designations help assets pass directly to beneficiaries, bypassing the probate process."
+     ]
+    }
+   ],
+   "notes": "Beneficiary designations on retirement accounts take precedence over wills or trusts. Confirm both primary and contingent beneficiaries are accurately designated, and revisit designations after major life events like marriage, divorce, or childbirth. Proper designations let assets pass directly to beneficiaries, avoiding probate and ensuring a smoother transition."
+  },
+  {
+   "layout": "content",
+   "kicker": "Retirement Accounts",
+   "title": "Understand Tax Implications and Distribution Rules",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Different retirement accounts have varying tax treatments and distribution requirements:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Traditional Accounts: Distributions are typically taxable.",
+      "Roth Accounts: Qualified distributions are generally tax-free.",
+      "Required Minimum Distributions (RMDs): Ensure clients are aware of RMD rules, which mandate withdrawals starting at a certain age, to avoid penalties.",
+      "SECURE Act Considerations: The SECURE Act has altered distribution timelines for beneficiaries, notably requiring most non-spouse beneficiaries to withdraw the entire account within 10 years."
+     ]
+    }
+   ],
+   "notes": "Traditional accounts incur taxes on withdrawals, while Roth accounts allow tax-free qualified withdrawals. Required Minimum Distributions begin at a certain age, with penalties for non-compliance. Under the SECURE Act, most non-spouse beneficiaries must withdraw the entire account within 10 years, which affects estate planning. Knowing these rules helps the team advise clients well."
+  },
+  {
+   "layout": "content",
+   "kicker": "Retirement Accounts",
+   "title": "Coordinate with Estate Planning Documents",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Ensure that retirement account plans are harmonized with other estate planning documents:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Wills and Trusts: Verify that these documents do not conflict with beneficiary designations.",
+      "Trusts as Beneficiaries: If a trust is named as a beneficiary, ensure it qualifies as a \"see-through\" trust to maintain favorable tax treatment."
+     ]
+    }
+   ],
+   "notes": "Wills and trusts should match the beneficiary designations on retirement accounts to avoid unintended consequences. If a trust is named as a beneficiary, it should qualify as a see-through trust for favorable tax treatment. Clear alignment across all documents makes for a seamless asset transition."
+  },
+  {
+   "layout": "content",
+   "kicker": "Retirement Accounts",
+   "title": "Maintain Regular Reviews and Updates",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Estate plans should be dynamic, reflecting changes in laws and personal circumstances:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Periodic Reviews: Schedule regular reviews of all estate planning documents and beneficiary designations.",
+      "Legislative Changes: Stay informed about changes in tax laws and retirement account regulations that may impact estate planning strategies."
+     ]
+    }
+   ],
+   "notes": "Estate plans should be dynamic, evolving with changes in laws and personal circumstances. Schedule regular reviews of all estate planning documents and beneficiary designations so everything stays aligned with current intentions. Stay informed about changes in tax laws and retirement account regulations, since they can significantly affect estate planning strategies."
+  },
+  {
+   "layout": "content",
+   "kicker": "Retirement Accounts",
+   "title": "Utilize Professional Resources",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Enhance your knowledge and stay current with professional resources:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Estate Planning Publications: Consult authoritative guides such as the Estate Planning for Retirement Benefits handbook for in-depth analysis and practical advice.",
+      "Continuing Education: Engage in seminars and courses focused on estate and retirement planning to stay abreast of best practices."
+     ]
+    }
+   ],
+   "notes": "Professional resources matter in estate and retirement planning. Guides like Estate Planning for Retirement Benefits deepen understanding, and seminars and courses keep you current on best practices and regulations."
+  },
+  {
+   "layout": "section",
+   "kicker": "Estate Planning",
+   "title": "Elder Law and Healthcare Directives",
+   "subtitle": "Understanding the Legal Matters for Older Adults",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Elder Law addresses legal concerns pertinent to older adults, such as estate planning, long-term care, and healthcare decision-making. A vital aspect of this field is the creation of healthcare directives: legal documents designed to guarantee that an individual's medical preferences are respected when they can no longer communicate their wishes."
+    }
+   ],
+   "notes": "Elder Law is a legal specialty that supports older adults through estate planning, long-term care, and healthcare decision-making. A key component is creating healthcare directives, documents that ensure an individual's medical wishes are honored when they cannot communicate. These directives give individuals and families clear guidance on medical decisions during challenging times."
+  },
+  {
+   "layout": "content",
+   "kicker": "Elder Law and Healthcare Directives",
+   "title": "Understanding Healthcare Directives",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Healthcare Directives are legal instruments that outline an individual's preferences for medical treatment in situations where they cannot make decisions themselves. These directives guide healthcare providers and family members, ensuring that medical care aligns with the individual's values and desires."
+    }
+   ],
+   "notes": "Healthcare directives are legal documents ensuring a person's medical preferences are honored when they can't communicate them. They serve as a guiding compass for healthcare providers and family, aligning treatment with the person's values. By giving clear instructions to loved ones and medical teams, they eliminate uncertainty in challenging times. Next we'll look at the types of healthcare directives."
+  },
+  {
+   "layout": "content",
+   "kicker": "Types of Healthcare Directives",
+   "title": "Living Will",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Living Will: Specifies the types of medical treatments an individual wishes to receive or avoid in end-of-life situations, such as resuscitation or mechanical ventilation."
+    }
+   ],
+   "notes": "A Living Will is a healthcare directive where a person outlines their preferences for medical treatments in end-of-life situations, such as resuscitation and mechanical ventilation. It ensures medical care aligns with their values even if they can't communicate, and it spares loved ones from tough decision-making."
+  },
+  {
+   "layout": "content",
+   "kicker": "Types of Healthcare Directives",
+   "title": "Healthcare Power of Attorney (Health Care Proxy)",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Healthcare Power of Attorney (Health Care Proxy): Designates a trusted person to make healthcare decisions on the individual's behalf if they become incapacitated."
+    }
+   ],
+   "notes": "The Healthcare Power of Attorney, or Health Care Proxy, lets individuals appoint someone to make medical decisions on their behalf if they are incapacitated, ensuring their wishes are honored. Choosing the right proxy, someone who understands the person's values and can make tough choices, is critical."
+  },
+  {
+   "layout": "content",
+   "kicker": "Types of Healthcare Directives",
+   "title": "Advance Directive",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Advance Directive: A comprehensive document that may combine elements of a living will and healthcare power of attorney, detailing treatment preferences and appointing a decision-maker."
+    }
+   ],
+   "notes": "An Advance Directive combines a living will and a healthcare power of attorney. It specifies treatment preferences and appoints someone to make decisions if needed, so healthcare choices are respected even when the person can't communicate them. It gives loved ones clarity and eases stress during challenging times."
+  },
+  {
+   "layout": "content",
+   "kicker": "Types of Healthcare Directives",
+   "title": "Mental Health Treatment Preference Declaration",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Mental Health Treatment Preference Declaration: Specifies preferences for mental health treatments, such as consent or refusal of certain therapies, in the event of mental incapacity."
+    }
+   ],
+   "notes": "The Mental Health Treatment Preference Declaration lets individuals outline their treatment preferences if they become mentally incapacitated. It empowers them to consent to or refuse specific therapies in line with their values, gives peace of mind to them and their loved ones, and preserves dignity and respect for their choices."
+  },
+  {
+   "layout": "content",
+   "kicker": "Types of Healthcare Directives",
+   "title": "Physician Orders for Life-Sustaining Treatment (POLST)",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Physician Orders for Life-Sustaining Treatment (POLST): A medical order indicating a patient's preferences regarding treatments commonly used in a medical crisis."
+    }
+   ],
+   "notes": "POLST is a medical order that outlines a patient's treatment preferences during a crisis. Unlike general advance directives, it is tailored for people with serious illnesses and is portable across healthcare settings. It helps ensure a patient's wishes are respected when they can't communicate."
+  },
+  {
+   "layout": "content",
+   "kicker": "Legal Considerations in Elder Law",
+   "title": "Legal Considerations in Elder Law",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Elder Law Attorneys help clients create Healthcare Directives that meet State Laws, ensuring proper witnessing and notarization. They recommend regular reviews and updates, particularly after major life events or health changes."
+    }
+   ],
+   "notes": "Elder Law Attorneys guide clients in creating legally compliant Healthcare Directives. Proper witnessing and notarization are essential for validating these documents, and regular review and updates, especially after major life events or health changes, keep them aligned with current circumstances."
+  },
+  {
+   "layout": "content",
+   "kicker": "Legal Considerations in Elder Law",
+   "title": "Legal Considerations in Elder Law",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Properly funding an individual's trust by retitling assets is essential for an effective Estate Plan, as neglecting this can lead to probate issues. Regular reviews and updates of their Trust and Assets ensure alignment with current wishes and circumstances."
+    }
+   ],
+   "notes": "Properly funding a trust by retitling assets is crucial for an effective estate plan. Incorrect or missing retitling can lead to probate issues, which are lengthy and costly. Regular reviews of the trust and assets keep them aligned with current wishes as life changes. Estate planning is a dynamic process that needs ongoing attention."
+  },
+  {
+   "layout": "content",
+   "kicker": "Legal Considerations in Elder Law",
+   "title": "Importance of Communication",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Creating Healthcare Directives is not only a legal process but also an opportunity for individuals to discuss their values and preferences with family members and designated decision-makers. Clear communication can prevent misunderstandings and conflicts during medical emergencies."
+    }
+   ],
+   "notes": "Creating Healthcare Directives isn't just about getting the paperwork right; it's also a chance for meaningful conversations with family and designated decision-makers about values and preferences, so everyone is on the same page. Open communication avoids misunderstandings and conflicts during medical emergencies, when emotions run high."
+  },
+  {
+   "layout": "content",
+   "kicker": "Trust Funding",
+   "title": "Steps to Retitle Assets",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Step 1. Inventory Assets: List all assets you intend to place in the trust.",
+      "Step 2. Consult Professionals: Work with attorneys or financial advisors to understand the implications of transferring each asset.",
+      "Step 3. Execute Transfer Documents: Prepare and sign the necessary documents to transfer ownership to the trust.",
+      "Step 4. Update Records: Ensure all titles, deeds, and account registrations reflect the trust as the owner.",
+      "Step 5. Maintain Documentation: Keep copies of all transfer documents and maintain an updated schedule of trust assets."
+     ]
+    }
+   ],
+   "notes": "To transfer assets into a trust: first, list all assets intended for the trust. Second, consult attorneys or financial advisors on the implications for each asset. Third, execute the transfer documents. Fourth, update records so titles, deeds, and accounts show the trust as owner. Fifth, keep thorough documentation and an updated schedule of trust assets. These steps prevent probate issues and make sure the client's wishes are honored."
+  },
+  {
+   "layout": "content",
+   "kicker": "Trust Funding",
+   "title": "Remember!",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "Properly funding the trust by retitling assets is crucial to the effectiveness of your client's Estate Plan. Neglecting this step can result in assets being subject to probate, contrary to the trust's purpose. Regular reviews and updates to the trust and its assets ensure that the estate plan remains aligned with current wishes and circumstances."
+    }
+   ],
+   "notes": "Retitling assets into a trust is crucial for your client's estate plan. It avoids the time-consuming probate process and supports the trust's intentions. Regular reviews and updates adapt the plan to changes in your client's life or wishes."
+  },
+  {
+   "layout": "content",
+   "kicker": "Trust Funding",
+   "title": "Common Assets to Retitle into a Trust",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Real Estate: Transfer ownership by executing a new deed that names the trust as the owner. This may require recording the deed with the local county recorder's office.",
+      "Bank Accounts: Contact the financial institution to change the account title to the name of the trust. Some banks may require opening a new account under the trust's name.",
+      "Investment Accounts: Work with the brokerage to retitle accounts or designate the trust as the beneficiary.",
+      "Vehicles: Depending on state laws, you may retitle vehicles in the name of the trust or designate the trust as a transfer-on-death beneficiary.",
+      "Personal Property: Items like jewelry, art, or collectibles can be transferred using an Assignment of Property document, which lists and assigns these items to the trust.",
+      "Business Interests: Transfer ownership of business entities, such as LLCs or partnerships, by updating ownership documents to reflect the trust as the new owner."
+     ]
+    }
+   ],
+   "notes": "Common assets to retitle: real estate, by executing and recording a new deed naming the trust; bank accounts, by changing the account title or opening a new account in the trust's name; investment accounts, by retitling or naming the trust as beneficiary; vehicles, by retitling or using a transfer-on-death designation where state law allows; personal property, through an Assignment of Property document; and business interests, by updating LLC or partnership ownership documents."
+  },
+  {
+   "layout": "content",
+   "kicker": "Trust Funding",
+   "title": "Assets Typically Not Retitled",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Retirement Accounts: IRAs and 401(k)s usually cannot be retitled into a trust. Instead, you can name the trust as a primary or contingent beneficiary.",
+      "Life Insurance Policies: Rather than retitling, you can name the trust as the policy's beneficiary to ensure proceeds are managed according to the estate plan."
+     ]
+    }
+   ],
+   "notes": "Some assets, like retirement accounts (IRAs and 401(k)s) and life insurance policies, typically aren't retitled into a trust. Instead, the trust can be named as a beneficiary, so assets are still distributed per the client's wishes and the estate plan stays intact."
+  },
+  {
+   "layout": "content",
+   "kicker": "Contract Automation & Document Generation Tools",
+   "title": "Overview of Common Tools & Platforms",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Tool / Platform — Purpose · Features · Notes"
+    },
+    {
+     "type": "list",
+     "items": [
+      "HotDocs — Complex document automation · Logic-rich templates, custom scripts · Often used in estate planning and corporate work",
+      "Lawyaw — Legal form automation · Client intake to document flow · Great for state-specific forms",
+      "Gavel.io (formerly Documate) — Document workflow builder · Public-facing forms, APIs · Good for firms with client portals",
+      "Woodpecker — MS Word plugin · Fillable fields, clause insertion · Lightweight for Word-heavy firms",
+      "DocuSign CLM — Contract lifecycle + e-signature · Workflow approval, redlining, signatures · Best for mid-to-large firms",
+      "Smokeball / Clio Grow — Case management + doc generation · Integrates with practice management · Small to midsize firms"
+     ]
+    }
+   ],
+   "notes": "These tools streamline estate planning work through contract automation and document generation. They create consistent, accurate documents, minimize manual errors, and make sure the necessary legal language is included. Contract automation tools use customizable templates, and document generation platforms integrate with other systems to keep data current and reduce repetitive data entry."
+  },
+  {
+   "layout": "section",
+   "kicker": "Estate Planning",
+   "title": "Thank You!",
+   "blocks": [],
+   "notes": "Thank you for joining Day 3 of Estate Planning Law training. We covered succession planning and the UPC, diverse family structures, retirement accounts, elder law and healthcare directives, and trust funding. Review today's material before the next session."
+  }
+ ]
+}

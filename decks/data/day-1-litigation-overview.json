@@ -1,0 +1,546 @@
+{
+ "title": "Day 1: Litigation Overview",
+ "course": "Litigation",
+ "source": "canva:DAGUamp_S7A",
+ "slides": [
+  {
+   "layout": "cover",
+   "kicker": "Litigation · Day 1",
+   "title": "Litigation Overview",
+   "subtitle": "Day 1",
+   "blocks": [],
+   "notes": "Welcome to litigation training! Over the next eight days, we will cover the main tasks and skills you need to help attorneys and paralegals handle legal cases.\n\nAs a litigation assistant, your work is essential to keeping everything running smoothly. You will learn how to prepare and submit legal documents, organize case files, schedule court dates, and handle communication between lawyers, clients, and court staff.\n\nBy the end of this training, you will know how to complete these daily tasks and help keep cases moving forward from start to finish."
+  },
+  {
+   "layout": "content",
+   "kicker": "Introduction",
+   "title": "Learning Objectives",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "1. Understand what the Litigation Process is",
+      "2. Familiarize yourself with the Litigation Process",
+      "3. Have an overview and understanding of the relationship of each of the phases of Litigation"
+     ]
+    }
+   ],
+   "notes": "Here are our training objectives:\n\n- Understand the Litigation Process\n- Familiarize Yourself with the Phases of Litigation\n- Understand the Relationship Between Litigation Phases"
+  },
+  {
+   "layout": "content",
+   "kicker": "Introduction",
+   "title": "Why do we need to learn what happens in Litigation?",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Early work in pre-litigation impacts everything that comes later in litigation."
+    },
+    {
+     "type": "list",
+     "items": [
+      "Where are we in the case?",
+      "What has already been done?",
+      "What comes next?",
+      "How does my task help move the case forward?"
+     ]
+    }
+   ],
+   "notes": "Before we jump in, let’s talk about why understanding the full legal process is so important for your work.\n\nIt is essential to learn both pre-litigation (the setup phase) and litigation (the official court phase) because early work impacts everything that comes later.\n\nBefore a lawsuit is filed, we gather facts, collect evidence, talk to the other party or insurance companies, and help build the case.\n\nOnce a lawsuit begins, everything collected early on gets used for sharing evidence, filing court requests, taking witness statements, negotiating settlements, and going to trial. That is why you need to see the big picture, rather than just focusing on one task at a time.\n\nAs you learn, always ask yourself:\n\nWhere are we in the case?\n\nWhat has already been done?\n\nWhat comes next?\n\nHow does my task help move the case forward?\n\nKnowing the answers to these questions will make you more organized, accurate, and confident in your job."
+  },
+  {
+   "layout": "content",
+   "kicker": "Introduction",
+   "title": "Stages of Litigation",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Intake",
+       "text": "Our first review: gathering the basic facts and deciding whether we can help the client."
+      },
+      {
+       "title": "Pre-Litigation",
+       "text": "Trying to resolve the issue without going to court by gathering facts, speaking with the opposing side, and preparing documents."
+      }
+     ]
+    }
+   ],
+   "notes": "Now that we have our roadmap, let’s look at the first two steps: Intake and Pre-Litigation.\n\nThink of the Intake step as our first review. This is more than just filling out forms—it is about getting the basic facts of the case. Our main goal here is to decide if we can actually help the client and what they need from us. Being careful and detailed during intake is crucial. If our initial information is incomplete or inaccurate, the entire case will suffer.\n\nOnce intake is done, we move into Pre-Litigation. Our main goal in this phase is to try to resolve the issue without going to court. We do this by gathering facts, speaking with the opposing side, and preparing official documents. A strong effort in this phase often leads to a quick agreement (a settlement), which saves the client time and money.\n\nIf the other side refuses to settle, this work makes sure we are completely prepared when we officially file the lawsuit."
+  },
+  {
+   "layout": "section",
+   "kicker": "Litigation",
+   "title": "Litigation",
+   "subtitle": "",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "A lawsuit is a formal legal process where a plaintiff sues a defendant in court to resolve a dispute or seek a remedy—such as compensation or an injunction—for an alleged harm or rights violation. It begins with the plaintiff filing a complaint, followed by the defendant’s response, and may proceed through discovery, motions, and trial unless settled earlier."
+    }
+   ],
+   "notes": "So, what happens when negotiating and trying to settle out of court does not work? When both sides cannot reach an agreement, it is time to take official action. By filing a lawsuit, we are officially asking the court system to step in and solve the problem.\n\nDepending on the type of case, filing a lawsuit starts with a Complaint or a Petition—a formal document asking the court for specific help or action.\n\nThe moment the court receives and stamps that document, the case is officially in litigation. From here on, we must follow strict court rules and steps, including filing court responses, exchanging evidence, and submitting pre-trial requests. This structure makes sure the process is fair for both sides.\n\nFor you, this means work will move much faster, and deadlines will become very important. This is where your job of keeping the case files organized and up-to-date becomes critical."
+  },
+  {
+   "layout": "content",
+   "kicker": "Litigation Process",
+   "title": "Standard Litigation Process",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "1. Initiatory Pleadings",
+      "2. Answer and Reply",
+      "3. Discovery",
+      "4. Status Hearing",
+      "5. Alternative Dispute Resolution",
+      "6. Pre-Trial Motions",
+      "7. Pre-Trial Preparation",
+      "8. Trial",
+      "9. Post-Trial Motions"
+     ]
+    }
+   ],
+   "notes": "Once the case is officially filed in court, we enter the most detailed phase of the process. This is where both sides must share their information. By gathering evidence and facts, we are not just collecting data—we are building the story that will help win the case.\n\nHowever, legal cases rarely go smoothly from start to finish. Some cases end quickly with an agreement (a settlement) before going to trial. Other cases require going all the way to a trial in front of a judge or jury. Even after a judge or jury makes a decision, the case might continue through appeals or final payment agreements.\n\nThe main point to remember is this: litigation follows strict court rules, but the outcome is rarely predictable. Strategies change, situations shift, and new evidence can change everything overnight. That is why your job is so important. By staying organized and prepared at every step, you support the attorneys and make sure we are always ready for the next move."
+  },
+  {
+   "layout": "content",
+   "kicker": "Initiatory Pleadings",
+   "title": "Initiatory Pleadings",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Initiatory pleadings are formal legal documents that commence a lawsuit, defining the core issues and legal grounds of the dispute while invoking the court’s authority to adjudicate the matter."
+    }
+   ],
+   "notes": "Now that we are officially in court, let’s talk about the first big step: Initiatory Pleadings.\n\nSimply put, these are the official legal documents that get the case started.\n\nThink of these documents as the map for the entire case. On one side, the person suing (the Plaintiff) files a document—usually called a Complaint. This document explains what the disagreement is about, why they are suing, and what they want the court to do. On the other side, it gives the person being sued (the Defendant) their first chance to respond, defend themselves, or file their own claims back.\n\nThese documents are not just paperwork—they are the foundation of the case. They tell the judge exactly what needs to be decided, and they make sure both sides officially know about the lawsuit. If these documents are not prepared and filed correctly, the case cannot move forward.\n\nThe exact rules and format may change depending on the court, but the main goal is always the same: to define the problem, state what is at risk, and show the court why we are fighting the case."
+  },
+  {
+   "layout": "content",
+   "kicker": "Initiatory Pleadings",
+   "title": "Complaint and Petition",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "A Complaint and a Petition are both initiatory pleadings used to commence legal proceedings, each suited to different legal contexts. Both documents present the underlying facts, assert legal claims, and specify the relief sought from the court. They must adhere to procedural rules governing form, content, and filing, serving as the formal mechanism to invoke the court’s jurisdiction and set litigation in motion."
+    }
+   ],
+   "notes": "While \"pleading\" is the general term for these court forms, you will mainly handle two specific types: The Complaint and The Petition.\n\nThink of these as two different keys that unlock the same door. Both do the same main job—starting a lawsuit—but we use them in different situations depending on the type of case.\n\nNo matter which name is at the top of the page, the basic parts of these documents are almost identical. Both must clearly state three things:\n\nThe Facts: What happened?\n\nThe Legal Claims: Why does the law say we are right?\n\nThe Request for Relief: What exactly do we want the judge to do to fix the problem?\n\nBecause these documents are the court’s first look at our case, there is no room for mistakes. Every document must strictly follow court rules—including details like font size, margins, and how names are written.\n\nAs a litigation assistant, you are the last check. Your job is to make sure these documents are accurate and follow all court rules before they are submitted to the court clerk."
+  },
+  {
+   "layout": "content",
+   "kicker": "Initiatory Pleadings",
+   "title": "Sample Complaint: Damages and Injunctive Relief",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Picture of a sample complaint for damages and injunctive relief filed in a California Superior Court, with a caption naming the plaintiff and defendant, a jury trial demand, and numbered sections beginning with \"The Parties\"."
+    }
+   ],
+   "notes": "If you look at the examples in front of you, you will notice that they do not all look identical.\n\nSome look very formal and traditional, while others look modern. This happens because every law firm uses its own template and design style when creating court documents.\n\nHowever, here is the most important rule: Do not let the design distract you from what the document actually does.\n\nWhether a document uses a classic layout or a modern digital setup, the core parts are always the same:\n\nA Complaint—no matter the font or layout—will always explain the facts, state the legal claims, and ask the court for a specific outcome.\n\nA Petition follows the exact same pattern, regardless of a firm's specific style.\n\nAs you gain experience, you will learn to read right through the layout. You will look past the design to focus on the structure and content.\n\nWhat matters most is not how the document looks, but that it is complete, accurate, and follows all court rules. Once you understand the required parts, handling different designs will become easy."
+  },
+  {
+   "layout": "content",
+   "kicker": "Initiatory Pleadings",
+   "title": "Sample Complaint and Jury Trial Demand",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Picture of a sample Florida circuit court complaint and jury trial demand, with a case caption, an introduction by the plaintiff's counsel, and numbered \"Common Allegations\" paragraphs."
+    }
+   ],
+   "notes": "Here is a second complaint, this time from a Florida circuit court. Notice that the layout and style are different from the first example. Even so, it still states the parties, lays out the facts in numbered paragraphs, and asks the court for relief. Focus on those core parts rather than the design."
+  },
+  {
+   "layout": "content",
+   "kicker": "Initiatory Pleadings",
+   "title": "Sample Petition: Court Form",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Picture of a California Judicial Council petition form for dissolution, legal separation, or nullity, with checkboxes for the legal relationship, residence requirements, statistical facts, and minor children."
+    }
+   ],
+   "notes": "Some petitions are filed on official court forms rather than drafted from a template. This example is a pre-printed California form where the details are filled in using checkboxes and blanks. It still does the same job: it gives the facts, states what is being asked for, and starts the case."
+  },
+  {
+   "layout": "content",
+   "kicker": "Initiatory Pleadings",
+   "title": "Sample Petition: Probate Matter",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Picture of a sample petition filed in a California Superior Court in the matter of an estate, asking for authority to sell real property, with the case caption, the probate code section, and a \"History of Proceedings\" section."
+    }
+   ],
+   "notes": "This last example is a petition filed in a probate matter. Instead of suing someone, the petitioner asks the court for permission to take an action, here to sell property belonging to an estate. It still follows the same pattern: the facts, the legal basis, and the specific request to the court."
+  },
+  {
+   "layout": "content",
+   "kicker": "Initiatory Pleadings",
+   "title": "Preparing and Filing of Initiatory Pleadings",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "1. Prepare the Pleading",
+      "2. Filing to the Court",
+      "3. Pay the Filing Fee"
+     ]
+    }
+   ],
+   "notes": "Now that we know what these documents are, let’s talk about how we actually submit them to the court. This is a step-by-step process where paying attention to detail is essential.\n\nStep 1: Drafting the Documents\nUsually, the attorney or paralegal writes the document, but you might get the chance to draft a complaint using our firm's templates. No matter who writes it, remember this key rule: nothing is submitted without attorney approval. You are the last set of eyes making sure the draft is correct before the lawyer reviews and approves it.\n\nStep 2: Preparing Extra Forms\nAlong with the complaint, you need to prepare two additional forms:\n\nThe Summons: The court's official notice telling the defendant they are being sued.\n\nThe Civil Case Cover Sheet: A form that helps the court classify and organize the case in their system.\n\nStep 3: Filing with the Court\nMost courts today use online filing systems. This means you will need to know how to save files as correct PDFs, use the right file names, and set up digital signatures. However, some courts still require printed copies or specific steps—such as filing the complaint first to get an official stamp before the summons can be created.\n\nStep 4: Paying the Filing Fee\nThe court will not process the case until the filing fee is paid (unless the client qualifies for a fee waiver because of financial hardship).\n\nOnce the court processes the payment, the court clerk assigns a Case Number and stamps your documents. That official stamp is your green light—it proves the case is active and that you are ready to send the paperwork to the defendant."
+  },
+  {
+   "layout": "content",
+   "kicker": "Initiatory Pleadings",
+   "title": "Clerk's Stamps",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Picture of several examples of court clerk stamps and signatures (ink seals, dated deputy clerk signatures, and electronic stamps) alongside a stamped summons."
+    }
+   ],
+   "notes": "If court forms are the roadmap of a case, the Clerk’s Stamp is its passport. Stamps may look different depending on the court—some are traditional ink stamps, while others are digital marks—but they all carry the same legal weight.\n\nThink of this stamp as the court's official approval. Without it, your documents are just plain pieces of paper. With it, they become official legal orders. Never send a document to the defendant until it has been stamped by the court clerk.\n\nHere are the three reasons why this stamp is so important:\n\nProof of Filing: In legal work, timing is everything. The stamp records the exact date and time the court received the document. It is your proof that you met your deadline.\n\nFraud Prevention: It proves that the document officially came from the court and not from an unauthorized source.\n\nLegal Validity: A document without a stamp is not recognized by the court. Sending unstamped forms can cause delays or even get the entire case dismissed.\n\nEven as more courts switch to online filing—where stamps look like digital header text or electronic signatures—your rule stays the same: always check for the clerk's stamp before taking the next step. If it is not stamped, it is not active."
+  },
+  {
+   "layout": "content",
+   "kicker": "Initiatory Pleadings",
+   "title": "Service of Summons & Complaint",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "It is mandatory to serve the defendant with the stamped documents to officially notify them that they are being sued. This step is crucial because if the defendant is not served within the mandated timeframe, the case will automatically be dismissed."
+    },
+    {
+     "type": "callout",
+     "text": "Once the defendant has been served, a Return of Service must be filed with the court as proof that the legal documents were properly delivered. This ensures that due process is followed and that the case can proceed without procedural issues."
+    }
+   ],
+   "notes": "Once the documents are stamped, the defendant must be officially served so they know they are being sued. This is not optional: if the defendant is not served within the required timeframe, the case will be dismissed.\n\nAfter service, we file a Return of Service with the court as proof that the documents were properly delivered. This shows due process was followed and lets the case move forward without procedural problems."
+  },
+  {
+   "layout": "content",
+   "kicker": "Initiatory Pleadings",
+   "title": "Who Serves the Documents?",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Process Servers",
+       "text": "They are responsible for delivering legal documents, such as subpoenas, summons, complaints, and other court documents, to parties involved in legal proceedings. The role of a process server is crucial because the law requires that individuals be properly notified when they are involved in legal action against them, ensuring due process."
+      },
+      {
+       "title": "Sheriff",
+       "text": "The Sheriff is the highest law enforcement officer of the county. Sheriffs and their deputies have official authority granted by the state or county government to serve legal documents, including summonses. Their status as law enforcement officers lends credibility to the service process."
+      }
+     ]
+    }
+   ],
+   "notes": "To get stamped court documents to the defendant, we rely on two main options: Private Process Servers and Sheriffs. Both get the job done, but they have different roles and levels of authority.\n\nPrivate Process Servers: For Speed and Flexibility\nProcess servers handle most of our daily work, such as delivering court notices, medical record requests, and lawsuits.\n\nWhy use them? They are often faster and more flexible than government workers.\n\nTheir specialty: They are great at finding people who are actively hiding or hard to locate.\n\nTheir role: Once they deliver the paperwork, they provide a sworn statement (called a Return of Service) proving the documents were delivered.\n\nThe Sheriff's Office: For Authority and Enforcement\nThink of the Sheriff as the court's enforcement arm. You will choose a Sheriff instead of a private process server in four specific situations:\n\nEnforcing Court Orders: If we need to physically remove a tenant, take part of someone's wages, or seize property to pay a debt, only a Sheriff has the legal power to do so.\n\nHigh-Risk Situations: If we are serving someone with a history of violence or threat of harm, the Sheriff provides the security needed to handle it safely.\n\nRestraining Orders: Protective orders involving domestic violence almost always require a Sheriff to ensure safety and fast compliance.\n\nSpecial Court Rules: Some courts require a Sheriff for cases involving government agencies or specific family and estate matters."
+  },
+  {
+   "layout": "content",
+   "kicker": "Answer and Reply",
+   "title": "Answer to Complaint",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "An answer to a complaint is a formal written response that a defendant files in response to a plaintiff's complaint in a civil lawsuit. The purpose of the answer is for the defendant to address each allegation made by the plaintiff and present any defenses to the claims."
+    }
+   ],
+   "notes": "Once the court papers are delivered to the defendant, the clock starts ticking. They have a limited amount of time to submit their official response, which is called The Answer. This is the document where the defendant responds to our claims.\n\nThe Answer has two main parts:\n\n1. Point-by-Point Response\nThe defendant must go through our Complaint line by line and give one of three responses to every statement:\n\nAdmit: Agree that it is true.\n\nDeny: State that it is not true.\n\nLack Sufficient Knowledge: State that they do not have enough information to agree or disagree.\n\nNote: If the defendant forgets to specifically deny a claim, the court usually counts it as an automatic admission.\n\n2. Legal Defenses (Affirmative Defenses)\nThis is where the defendant explains why they should not be held responsible, even if our facts are true. For example, they might argue that too much time has passed to sue (the statute of limitations) or that the case was filed in the wrong court.\n\nThe Risk of Missing the Deadline: Default Judgment\nIf the defendant misses their deadline to submit an Answer, we do not wait for them. We ask the court for a Default Judgment. This is like winning by forfeit—the court can automatically rule in our client's favor because the other side failed to respond.\n\nAs a litigation assistant, your job is to closely track these response deadlines. If the defendant does not file their Answer on time, you need to alert the attorney immediately so they can ask the court for a default ruling."
+  },
+  {
+   "layout": "content",
+   "kicker": "Answer and Reply",
+   "title": "Ways Defendant Answers the Complaint",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "File an Answer",
+       "text": "The most straightforward response is filing an answer, where the defendant directly addresses each allegation in the complaint, admitting, denying, or stating they lack sufficient information to respond."
+      },
+      {
+       "title": "Affirmative Defenses",
+       "text": "In the answer, the defendant can raise affirmative defenses, which are facts or legal reasons that, if proven, defeat the plaintiff's claim. Examples include waiver, estoppel, self-defense, or comparative fault. These defenses must generally be listed in the answer or may be waived."
+      }
+     ]
+    }
+   ],
+   "notes": "Once the defendant receives the lawsuit, they have several strategic options for how to respond. As a litigation assistant, you need to recognize these responses right away because each one comes with different deadlines and procedures.\n\nTo keep things simple, let’s look at the main ways a defendant can respond:\n\n1. The Answer (The Line-by-Line Response)\nThe most common response is The Answer. Think of this as the defendant’s required reply to our Complaint.\n\nThe defendant cannot just write a general statement saying, \"I didn't do it.\" They must go through every numbered paragraph in our document and choose one of three positions:\n\nAdmit: \"Yes, this is true.\"\n\nDeny: \"No, this is false.\"\n\nLack Knowledge: \"I do not have enough information yet to say yes or no.\"\n\n2. Affirmative Defenses (The \"Yes, But...\" Strategy)\nAlong with their Answer, defendants often raise Affirmative Defenses.\n\nWhile the Answer responds directly to our facts, an Affirmative Defense uses the \"Yes, But...\" strategy. The defendant is saying: \"Even if what you said is completely true, I am still not legally responsible because of this rule.\"\n\nHere is how the difference looks in a car accident case:\n\nThe Answer: \"I admit our cars collided, but I deny that I was speeding.\"\n\nAffirmative Defense (Statute of Limitations): \"Yes, the accident happened, but the plaintiff waited four years to sue, and the legal time limit is three years. Therefore, this case should be dismissed.\"\n\nAffirmative Defense (Comparative Fault): \"Yes, I hit their car, but the plaintiff was not wearing a seatbelt, which caused their injuries to be worse.\""
+  },
+  {
+   "layout": "content",
+   "kicker": "Answer and Reply",
+   "title": "Ways Defendant Answers the Complaint: Motions",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Motion to Dismiss",
+       "text": "Instead of answering right away, the defendant may file a motion to dismiss if they believe the complaint is legally insufficient."
+      },
+      {
+       "title": "Demurrer",
+       "text": "In some jurisdictions, such as California, a defendant may file a demurrer, which challenges the legal sufficiency of the complaint without addressing the facts. It argues that, even if the facts are true, they do not constitute a valid legal claim."
+      },
+      {
+       "title": "Motion to Strike",
+       "text": "The defendant can request that the court remove specific parts of the complaint, such as redundant, immaterial, or scandalous information, or portions that violate procedural rules."
+      },
+      {
+       "title": "Motion for a More Definite Statement",
+       "text": "If the complaint is too vague or ambiguous for the defendant to frame a response, they can file a motion for a more definite statement. This motion asks the court to require the plaintiff to clarify or provide additional detail."
+      }
+     ]
+    }
+   ],
+   "notes": "Sometimes, the defendant does not want to answer the lawsuit right away—they want to try to end it before it even gets started.\n\nThey do this by filing Motions. Think of motions as procedural roadblocks.\n\nHere are four common motions a defendant might file:\n\nMotion to Dismiss (The \"Case Killer\"): The defendant argues that the lawsuit has a major legal flaw. For example, it was filed in the wrong court or the papers were delivered incorrectly. If the judge agrees, the case ends immediately.\n\nDemurrer (The \"So What?\" Motion): Common in states like California, this motion argues: \"Even if every word the plaintiff wrote is true, it does not violate any law.\"\n\nExample: If someone sues you for \"being mean,\" you would file a Demurrer. Being mean is rude, but it is not a valid legal reason to sue.\n\nMotion to Strike (The \"Legal Eraser\"): This does not kill the entire lawsuit, but it cleans up the paperwork. It asks the court to remove parts of the complaint that are improper, irrelevant, offensive, or repetitive.\n\nMotion for a More Definite Statement (The \"Huh?\" Motion): If the complaint is so vague or confusing that the defendant cannot understand what they are being accused of, they ask the court to force the plaintiff to rewrite it clearly."
+  },
+  {
+   "layout": "content",
+   "kicker": "Answer and Reply",
+   "title": "Ways Defendant Answers the Complaint: Other Responses",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Counterclaims and Cross-Claims",
+       "text": "If the defendant has claims against the plaintiff or other defendants, they can assert these in their response. A counterclaim is brought against the plaintiff, while a cross-claim is brought against a co-defendant. These can be related to the original complaint or independent claims."
+      },
+      {
+       "title": "Notice of Removal",
+       "text": "If the case is filed in state court but could be heard in federal court (e.g., diversity of citizenship or federal question jurisdiction), the defendant may file a notice of removal to transfer the case to federal court."
+      },
+      {
+       "title": "Default or No Response",
+       "text": "If the defendant does not respond within the time limit (usually 21 or 30 days depending on the court and jurisdiction), the plaintiff can request a default judgment, which may result in a judgment against the defendant by default."
+      }
+     ]
+    }
+   ],
+   "notes": "Finally, let’s look at the legal moves that can change the direction or location of a case.\n\n1. Counterclaims vs. Cross-Claims (Who is Suing Whom?)\nThese two terms sound similar, but the difference depends on who is suing whom:\n\nCounterclaim (Suing the Plaintiff Back): The defendant turns around and sues the person who originally sued them.\n\nExample: \"You are suing me for breaking our contract? Well, I am suing you because you never paid me!\"\n\nCross-Claim (Suing a Co-Defendant): A defendant sues another defendant on the same side.\n\nExample: \"I didn't cause the warehouse fire; the other company that installed the wiring caused it!\"\n\n2. Notice of Removal (Moving from State Court to Federal Court)\nA Notice of Removal is used to move a case out of a state court and into a federal court.\n\nDefendants usually make this move for strategic reasons:\n\nFederal Law Questions: If the case involves a federal law or constitutional right (such as a federal civil rights or employment claim), it belongs in federal court.\n\nDifferent States and High Dollar Amounts: If the lawsuit involves people or businesses from different states and the claim is for more than $75,000, the defendant can move it to federal court to avoid any local \"home-team advantage.\"\n\nNeutrality and Procedures: Federal judges are appointed for life rather than elected locally, and federal courts follow very strict, predictable rules.\n\nImportant Rule: Defendants cannot move a case just because they bring up a federal defense. The federal issue must be part of the plaintiff’s original claims.\n\n3. Default Judgment (Winning by Forfeit)\nIf the defendant fails to file a response before the court deadline (usually within 21 to 30 days), we can ask the judge for a Default Judgment.\n\nA default judgment is an automatic win for our side—it is like winning a game because the opposing team never showed up to play.\n\nAs a litigation assistant, you are the timekeeper. If the deadline passes and the other side has stayed silent, you need to notify your attorney immediately so we can file for a default judgment."
+  },
+  {
+   "layout": "content",
+   "kicker": "Discovery",
+   "title": "Discovery",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Discovery is the pre-trial phase in which both parties formally gather, exchange, and examine information relevant to the case. This process allows each side to request documents, submit interrogatories, conduct depositions, and obtain other evidence from the opposing party. Discovery is essential for clarifying factual and legal issues, narrowing disputes, and ensuring transparency to minimize surprises at trial."
+    },
+    {
+     "type": "h",
+     "text": "Types of Discovery"
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Written",
+       "text": "Interrogatories · Request for Production · Request for Admission"
+      },
+      {
+       "title": "Verbal",
+       "text": "Deposition"
+      }
+     ]
+    }
+   ],
+   "notes": "Now we move into Discovery. If pleadings were the opening step, discovery is where we actually build our case. During discovery, both sides must share information and evidence ahead of time so there are no surprises at trial.\n\nWe break discovery down into two main categories: Written and Verbal.\n\n1. Written Discovery (The Paperwork Phase)\nThis is where we collect facts and evidence in writing using three main tools:\n\nInterrogatories (Written Questions): A list of questions sent to the other side. They must answer every question in writing and under oath.\n\nExample: \"Who was driving the vehicle at the time of the incident?\"\n\nRequest for Production (Requests for Documents/Items): A formal demand for physical or digital evidence, including documents, emails, photographs, or electronic records.\n\nExample: \"Provide cell phone records from the night of the accident.\"\n\nRequest for Admission (Fact-Lockers): Statements sent to the other side asking them to officially admit or deny a specific fact. Once a fact is admitted, we do not have to prove it later at trial.\n\nExample: \"Admit or deny that the traffic light was red.\"\n\n2. Verbal Discovery (Depositions)\nOnce we have gathered written records and evidence, we interview the people involved.\n\nA Deposition is a formal, in-person interview conducted outside of court. An attorney asks a witness questions under oath for several hours while a court reporter records every word and produces a written transcript.\n\nDepositions lock in a witness's story. If a witness changes their testimony during trial, the attorney can use the deposition transcript to show the judge or jury that their story has changed.\n\nThe Assistant's Role\nAs a litigation assistant, you are the organized backbone of this phase. You will track deadlines for written responses, follow up on missing items, and organize the large volume of evidence coming into the firm. Keeping these files organized ensures the attorney is always ready for every step of the case."
+  },
+  {
+   "layout": "content",
+   "kicker": "Status Hearing",
+   "title": "Status Hearings",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "A Case Management Conference (or Status Hearing) is a court proceeding where the judge and the attorneys—or self-represented parties—review the progress of a case. These meetings are designed to ensure the case proceeds efficiently by addressing preliminary matters, setting deadlines, resolving procedural issues, and planning the next steps toward trial or resolution."
+    }
+   ],
+   "notes": "While we are busy building our case through discovery, the court is watching the clock. To keep the case moving forward, the judge schedules a Status Hearing.\n\nThink of a Status Hearing as an official check-in. It is a brief meeting where the attorneys and the judge review the progress of the case and resolve any delays. Because discovery can get messy—like when the other side is slow to send documents or a witness is hard to schedule—this hearing is where those issues get sorted out.\n\nStatus Hearings serve three main purposes:\n\nKeeping on Schedule: The judge checks that both sides are meeting their required deadlines.\n\nSolving Problems: It gives both sides a chance to resolve small disagreements before they cause major delays.\n\nPlanning Next Steps: The court confirms what comes next—whether that means more discovery, a settlement meeting, or setting an official trial date.\n\nThe Assistant's Role\nFor you, this is a critical calendar update moment.\n\nAfter a Status Hearing, the attorney will usually return with an updated Scheduling Order. This document contains the new deadlines for the rest of the case.\n\nYour job is to take those new dates and immediately add them to our firm's master calendar. In litigation, missing a court deadline can harm our case, so keeping these dates organized protects both the attorney and the client."
+  },
+  {
+   "layout": "content",
+   "kicker": "Alternative Dispute Resolution",
+   "title": "Alternative Dispute Resolution",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Alternative Dispute Resolution (ADR) refers to court-supported methods for resolving conflicts without a full trial. Common forms include mediation, arbitration, and settlement conferences, often encouraged or mandated during litigation. ADR aims to streamline the legal process, reduce costs, and achieve quicker, mutually acceptable outcomes while easing the court’s caseload."
+    }
+   ],
+   "notes": "Building on the Status Hearing we just discussed, this is often the exact moment where the judge gives both sides a \"nudge.\" After checking the progress of the case, the court will frequently direct everyone toward a strategic exit known as Alternative Dispute Resolution (ADR).\n\nNot every legal battle needs to end in a courtroom showdown. In fact, most cases never go to trial. Instead, they are resolved through ADR.\n\nRather than continuing through a long, expensive trial process, ADR allows both sides to sit down and settle their differences in a controlled setting. It is an official process designed to be faster, less expensive, and much less stressful for everyone involved.\n\nCourts often direct parties to try ADR during Status Hearings for three main reasons:\n\nEases Court Calendars: It prevents court schedules from becoming overcrowded with cases.\n\nSaves Time and Money: It saves clients months—or even years—of waiting, as well as thousands of dollars in legal fees.\n\nGives Clients a Say: In a trial, a jury of strangers decides the outcome. In ADR, the parties work together to reach an agreement, which leads to fairer and more cooperative results.\n\nThe Assistant's Role\nWhen a case moves to ADR, your daily focus shifts. Instead of preparing for a full trial, you are preparing for a negotiation.\n\nIn this phase, you will coordinate with neutral third parties (like mediators or arbitrators), organize settlement binders, and make sure any final agreements are properly documented and filed so we can officially inform the court that the case is resolved."
+  },
+  {
+   "layout": "content",
+   "kicker": "Alternative Dispute Resolution",
+   "title": "Types of Alternative Dispute Resolution",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Mediation",
+       "text": "A neutral third party, known as the mediator, facilitates communication between the parties to help them reach a mutually agreeable settlement. The mediator does not make decisions or impose a resolution; instead, they guide the conversation and help the parties explore possible solutions. Mediation is voluntary, and the outcome is not binding unless both parties agree to the terms."
+      },
+      {
+       "title": "Arbitration",
+       "text": "It involves a neutral third-party arbitrator (or panel of arbitrators) who listens to both sides' arguments and evidence and then makes a decision. Unlike mediation, arbitration decisions can be binding or non-binding, depending on what the parties agree to beforehand. In binding arbitration, the arbitrator’s decision is final and enforceable, similar to a court judgment."
+      },
+      {
+       "title": "Settlement Conferences",
+       "text": "Settlement conferences are informal meetings with a judge or a court-appointed mediator (often referred to as a settlement judge) who assists the parties in negotiating a settlement. These conferences are sometimes required, and the judge helps evaluate the strengths and weaknesses of each side’s case, pushing both parties toward a practical resolution."
+      }
+     ]
+    }
+   ],
+   "notes": "So, if ADR is our strategic exit from the court process, how do we actually reach an agreement?\n\nWe primarily use three different types of ADR: Mediation, Arbitration, and Settlement Conferences. While all three share the same goal—ending the legal dispute—they work differently.\n\n1. Mediation (Guided Negotiation)\nIn mediation, both sides meet with a neutral third party called a Mediator. The mediator does not act as a judge and does not decide who wins. Instead, their job is to help both sides communicate, find common ground, and agree on a compromise.\n\nKey Feature: It is non-binding. If both sides cannot reach an agreement, the case simply continues toward trial.\n\nExample: In a property dispute between neighbors, a mediator helps them agree on a shared boundary line so they can avoid paying thousands of dollars in trial costs.\n\n2. Arbitration (A Private Trial)\nArbitration is the closest option to a real trial. Both sides present evidence and arguments to an Arbitrator (or a panel of three arbitrators). Unlike a mediator, the arbitrator acts like a judge and makes the final ruling.\n\nKey Feature: It is usually binding. The arbitrator's decision is final and legally enforceable, just like a court order.\n\nExample: Many consumer, business, or construction contracts include an \"Arbitration Clause.\" If a problem comes up, both sides present their case in a private conference room instead of a courtroom.\n\n3. Settlement Conferences (Court-Supervised Meetings)\nA settlement conference is a meeting ordered and led by a judge (often a different judge than the one assigned to the trial). The judge reviews the evidence and gives both sides a direct, realistic assessment of their chances of winning.\n\nKey Feature: The judge highlights the weaknesses in each side's case to encourage both parties to reach a realistic settlement before going to trial.\n\nExample: Shortly before a trial begins, a judge may sit down with both attorneys and say, \"Your main witness is weak, and their evidence is strong—let's discuss realistic numbers and settle this case today.\"\n\nThe Assistant's Role\nAs a litigation assistant, you will coordinate these resolution sessions. Your main tasks include scheduling the meeting spaces, organizing the supporting documents (such as Mediation Briefs), and helping prepare the client for what to expect.\n\nWhether we are working together in mediation or presenting evidence in arbitration, your work lets the attorney focus completely on getting the best outcome for the client."
+  },
+  {
+   "layout": "content",
+   "kicker": "Pre-Trial Motions",
+   "title": "Common Pretrial Motions",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Pretrial motions are formal requests made to the court before trial asking the judge to rule on legal, procedural, or evidentiary issues. These motions help clarify or limit what will be argued at trial and can even resolve parts—or all—of the case. They are important for shaping strategy and streamlining the trial process."
+    },
+    {
+     "type": "list",
+     "items": [
+      "Motion to Dismiss",
+      "Motion for Summary Judgment",
+      "Motion for Judgment on the Pleadings",
+      "Motion to Compel",
+      "Motion to Strike",
+      "Motion in Limine",
+      "Motion for a More Definite Statement",
+      "Motion for Continuance",
+      "Motion for Change of Venue",
+      "Motion to Stay"
+     ]
+    }
+   ],
+   "notes": "After discovery (where both sides exchange information), the case moves into the legal maneuvering phase—especially if settlement attempts or ADR do not resolve the dispute.\n\nSometimes, the information gathered during discovery shows that:\n\nA full trial may not actually be necessary, or\n\nCertain evidence is too weak, irrelevant, or improper to be shown in court.\n\nThis is where Pretrial Motions come in. These are formal requests asking the judge to make official decisions before the trial begins—such as throwing out weak claims, blocking improper evidence, or even ending the case completely.\n\nThink of these motions as strategic tools to shape the case. We use them to narrow down the issues, protect our client from unfair surprises, and—in the best situations—win the case without ever having to select a jury.\n\nBecause there are many types of motions, here are 10 common examples you will encounter:\n\nMotion to Dismiss: \"This case has major legal flaws.\" (For example, it was filed in the wrong court.)\n\nMotion for Summary Judgment (MSJ): \"The facts are clear, and the law is on our side—end the case now.\" This is one of the most powerful motions we use.\n\nMotion for Judgment on the Pleadings: Similar to an MSJ, but it argues that the judge can decide the case based only on the initial paperwork, without needing discovery.\n\nMotion to Compel: \"The other side is hiding documents—force them to hand them over!\"\n\nMotion to Strike: Asks the judge to remove improper, offensive, or irrelevant statements from court filings.\n\nMotion in Limine (The Gatekeeper): Asks the judge to block the other side from bringing up specific \"bad\" or improper evidence during the trial.\n\nMotion for a More Definite Statement: \"Their claims are so vague and confusing that we cannot understand what they are accusing us of.\"\n\nMotion for Continuance: \"We need more time.\" (For example, if an essential witness is sick.)\n\nMotion for Change of Venue: \"We cannot get a fair trial in this city; move the case to another court.\"\n\nMotion to Stay: \"Pause this case for now.\" (For example, while waiting for a related criminal case to finish first.)\n\nThe Assistant's Role\nAs a litigation assistant, you will help prepare and file these motions. You will organize supporting evidence, format the court documents according to local rules, track response deadlines, and make sure everything is submitted correctly to the judge."
+  },
+  {
+   "layout": "content",
+   "kicker": "Pre-Trial Preparation",
+   "title": "Pretrial Preparation",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Pretrial preparation is the comprehensive process undertaken before a trial to ensure effective presentation and advocacy in court. It involves organizing case files, reviewing evidence, identifying legal issues, preparing witnesses, developing arguments, and anticipating the opposing party’s strategies. This phase is critical to building a coherent and persuasive case, minimizing surprises, and enhancing a party’s readiness to navigate the complexities of trial proceedings."
+    },
+    {
+     "type": "h",
+     "text": "Steps"
+    },
+    {
+     "type": "list",
+     "items": [
+      "1. Case Analysis",
+      "2. Discovery",
+      "3. Pretrial Motions",
+      "4. Witness Preparation",
+      "5. Document and Evidence Preparation",
+      "6. Pretrial Conference",
+      "7. Trial Strategy and Final Preparation",
+      "8. Settlement Considerations"
+     ]
+    }
+   ],
+   "notes": "If the case is not resolved through settlement or ended by a judge’s decision, it moves to the main event: Trial. This is where all the previous work—documents, depositions, and motions—comes together.\n\nTrials are not won at the last minute in the courtroom; they are won through careful preparation in the weeks leading up to the trial date.\n\nTo make sure everything is organized and ready, we follow these eight critical steps of pretrial preparation:\n\nCase Analysis: We review the original Complaint and Answer to confirm the core legal issues and refine our strategy.\n\nFinalizing Discovery: We organize all answers to written questions and deposition transcripts so they are easy for the attorney to access during trial.\n\nPretrial Motions: We submit final legal requests to the judge. This includes Motions in Limine (asking the judge to block improper evidence from the jury) and Protective Orders (protecting sensitive or confidential information).\n\nWitness Preparation: We review facts with witnesses and send out official court orders (Subpoenas) that legally require them to show up. We also coordinate with expert witnesses to explain complicated details to the judge and jury.\n\nDocument and Evidence Organization: We assemble, verify, and label every physical and digital document (exhibits). You will also help create visual aids, such as charts and presentation slides, to make the evidence easy for the jury to understand.\n\nThe Pretrial Conference: We have a final meeting with the judge to confirm trial dates, settle minor evidence disagreements, and make a final attempt to resolve the case.\n\nFinal Trial Strategy (The Trial Notebook): We compile the attorney's Trial Notebook—a master binder containing opening statements, witness lists, and ordered exhibits.\n\nSettlement Considerations: Settlement discussions can continue up to the day of trial. We must always remain ready to negotiate if a good agreement is offered.\n\nThe Assistant's Role\nDuring pretrial preparation, your organizational skills are critical. You will build trial binders, label exhibit documents, send out subpoenas, create exhibit charts, and ensure every detail in the attorney's Trial Notebook is complete and easy to navigate."
+  },
+  {
+   "layout": "content",
+   "kicker": "Trial",
+   "title": "Trial",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Trial is the formal adjudicative process in which opposing parties in a legal dispute present their evidence, examine witnesses, and argue their case before a judge or jury in a court of law. The trial serves as the central forum for resolving contested facts and applying the law to determine liability, guilt, or entitlement. It may take the form of a bench trial, decided solely by a judge, or a jury trial, where a panel of peers renders the verdict based on the evidence and instructions provided by the court."
+    }
+   ],
+   "notes": "At this point, we have finished discovery, filed all pretrial motions, and tried to settle the case—but no agreement was reached. Now, the case must be decided in court.\n\nThis is where both sides present their full case before a judge or jury, testing everything we have prepared so far—our strategy, evidence, and witness testimony.\n\nWhat Happens During a Trial?\nOpening Statements: Each side outlines their story and explains what they plan to prove to the judge or jury.\n\nPresentation of Evidence: Both sides introduce documents, physical exhibits, and witness testimony to support their claims.\n\nCross-Examination: Attorneys question the other side's witnesses to test whether their testimony is clear, reliable, and truthful.\n\nClosing Arguments: Each side summarizes the evidence presented and makes their final argument to convince the judge or jury.\n\nThe Verdict: The judge or jury reviews all the evidence and issues a final decision.\n\nWhy This Matters\nThe trial is the ultimate test of a case. It is where facts are evaluated, evidence is challenged, and legal rules are applied. Careful preparation, reliable evidence, and clear presentation make a significant difference in the outcome.\n\nOnce the verdict is delivered, the case may end—or it may move into post-trial requests or an appeal if one side challenges the decision.\n\nThe Assistant's Role\nDuring a trial, you keep the attorney organized and supported. You will make sure trial binders are updated, track which exhibits have been admitted into evidence, manage logistics for witnesses, and be ready to quickly locate any document the attorney needs in real time."
+  },
+  {
+   "layout": "content",
+   "kicker": "Trial",
+   "title": "Bench Trial vs. Jury Trial",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Bench Trial",
+       "text": "In a bench trial, the judge alone determines the facts, evaluates evidence, and applies the law to render a verdict. These trials are often preferred for complex legal issues, as judges can handle nuanced matters without needing to explain them to a jury. Bench trials are typically faster and less costly, avoiding jury selection and deliberation."
+      },
+      {
+       "title": "Jury Trial",
+       "text": "In a jury trial, citizens decide the facts while the judge manages legal issues and guides the jury on the law. Though more time-consuming and costly than bench trials, jury trials are often chosen for their peer perspective and potential emotional impact."
+      }
+     ]
+    }
+   ],
+   "notes": "When a case goes to court, one of the biggest strategic decisions has already been made: Who will make the final decision?\n\nTo help you understand this, let’s compare the two paths a case can take—a Bench Trial and a Jury Trial—based on who decides, the types of cases involved, and the overall approach.\n\n1. Bench Trial (Decided by a Judge)\nIn a bench trial, our audience is a single person: The Judge. The judge acts as both the referee for court rules and the final decision-maker.\n\nBest Suited For: Complex or technical cases, such as Family Law, Probate (Estates), and Business Contracts.\n\nWhy Use It? These cases often involve long contracts or complex statutes. A judge can evaluate these technical details without being swayed by emotion.\n\n2. Jury Trial (Decided by Citizens)\nIn a jury trial, the decision-makers are a group of 6 to 12 ordinary citizens. The judge still enforces court rules, but the jury decides the final outcome.\n\nBest Suited For: Cases focused on human impact, such as Personal Injury, Employment Discrimination, or Medical Malpractice.\n\nWhy Use It? These cases are about real-life experiences. A jury uses everyday standards of fairness and empathy to evaluate what happened.\n\nThe Assistant's Role\nKnowing the audience changes how you prepare court materials:\n\nFor a Bench Trial: Your focus is on data accuracy and precision. The judge wants organized documents, clear references, and exact details.\n\nFor a Jury Trial: Your focus includes clear visual aids and exhibits. Juries need simple, impactful charts and presentations that make the story easy to understand.\n\nWhether presenting to a judge or a jury, your work keeps the attorney organized so they can present a clear, persuasive case."
+  },
+  {
+   "layout": "content",
+   "kicker": "Trial",
+   "title": "What are the key steps in the final stage of Trial?",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "The Result",
+       "text": "The verdict or judgment (and, in criminal cases, sentencing)."
+      },
+      {
+       "title": "The Collection",
+       "text": "Enforcing the judgment: garnishing wages, seizing assets, or placing liens until the judgment is satisfied."
+      }
+     ]
+    }
+   ],
+   "notes": "You have reached the verdict, the jury has gone home, and the courtroom drama is over—but for a litigation assistant, the job is not quite finished. Winning a case in court is just the first step; turning that court decision into actual results is what counts.\n\nWe call this the Post-Trial Phase. This is where we move from arguing the case to closing it out or collecting what is owed.\n\nWe break this final stage down into two main parts:\n\n1. The Result (Verdicts and Sentences)\nFirst comes the Verdict or Judgment:\n\nIn Civil Cases: The judge or jury decides who wins and how much money (damages) the losing side must pay.\n\nIn Criminal Cases: A guilty verdict leads to a Sentencing Hearing, where the judge determines the punishment—such as fines, probation, or jail time.\n\n2. The Collection (Enforcing the Judgment)\nHere is an important reality: winning a lawsuit does not mean the losing party will automatically hand over a check. If they refuse or fail to pay, we must take legal action to collect the money.\n\nThis is where your paperwork skills become essential. To collect payment, we can use several legal methods:\n\nGarnish Wages: Take a portion of their paycheck directly from their employer.\n\nSeize Assets: Take money directly from their bank accounts or take physical property.\n\nPlace Liens: Put a legal claim on their house or real estate, preventing them from selling or refinancing the property until our client gets paid.\n\nSometimes, the losing side agrees to pay or settle the amount directly to avoid extra fees and enforcement actions. Once the full payment clears, we file documents showing the judgment is officially satisfied.\n\nThe Assistant's Role\nIn the post-trial phase, you will help finalize the case files, prepare collection forms (like wage garnishments and property liens), track incoming payments, and prepare the final settlement releases or satisfaction-of-judgment forms to officially close the file."
+  },
+  {
+   "layout": "content",
+   "kicker": "Post-Trial Motions",
+   "title": "Post-Trial Motions",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Motion for Judgment as a Matter of Law or Renewed JMOL",
+      "Motion for a New Trial",
+      "Motion to Alter or Amend Judgment",
+      "Motion for Remittitur or Additur",
+      "Motion for Relief from a Judgment or Order",
+      "Motion for Costs and Attorneys’ Fees"
+     ]
+    }
+   ],
+   "notes": "The jury has spoken and the verdict is in—but the case is not always over. Before the outcome becomes final, attorneys can file Post-Trial Motions to challenge or adjust the decision.\n\nThink of these motions as a final check to fix major mistakes before taking the case to a higher court.\n\nCommon Post-Trial Motions\nMotion for Judgment as a Matter of Law (JMOL): The strongest post-trial challenge. It argues that no reasonable jury could have reached that decision based on the evidence, so the judge should override the verdict.\n\nMotion for a New Trial (The \"Do-Over\"): Asks for a fresh start because serious problems harmed the trial—such as jury misconduct, improper evidence shown in court, or newly discovered facts.\n\nMotion to Alter or Amend Judgment (The \"Correction\"): Asks the judge to fix specific legal or math mistakes in the final decision without redoing the whole trial.\n\nRemittitur / Additur (Adjusting the Money Award): Used when the dollar amount awarded is unfair:\n\nRemittitur: Lowers a damages payment that is far too high.\n\nAdditur: Raises a payment that is far too low (where state law allows).\n\nMotion for Costs and Fees (The \"Final Bill\"): Asks the court to order the losing side to repay court costs and lawyer fees.\n\nFinal Steps to Close the Case\nEntry of Judgment: Once the judge resolves all post-trial motions, the court issues an official Entry of Judgment. This signed order officially ends the trial phase.\n\nThe Appeal Process: If a party still disagrees with the result, they can file an appeal. However, appeals are only for legal mistakes made by the court—not simply because a party dislikes the outcome. Appeals do not re-try the facts or interview witnesses again.\n\nCase Closure: Once all motions, appeals, and money collections are complete, the case is officially closed and archived.\n\nThe Assistant's Role\nIn this final phase, you will help gather detailed billing records for fee motions, track strict appeal deadlines, format post-trial filings, and prepare the complete case file for final archiving. Missing an appeal deadline can permanently strip a client of their right to challenge a decision, making your timekeeping skills vital to the very end."
+  },
+  {
+   "layout": "content",
+   "kicker": "Wrap-Up",
+   "title": "Thank You!",
+   "blocks": [],
+   "notes": "To wrap things up: we have traveled through the entire lifecycle of a legal case—from the very first moment court papers are served to the final collection of a judgment.\n\nLitigation is often described as a battle, but it is actually a marathon of careful organization. While attorneys speak in the courtroom, you provide the foundation that makes their work possible.\n\nA case is rarely won by a single dramatic moment at trial; it is won by the assistant who tracked every deadline, organized every exhibit, and ensured the team was completely prepared for every step."
+  }
+ ]
+}

@@ -1,0 +1,3031 @@
+{
+ "title": "The Lien Negotiator Role Part 2",
+ "course": "Lien Negotiator",
+ "source": "canva:DAHcoOdaBsg",
+ "slides": [
+  {
+   "layout": "cover",
+   "kicker": "Closing Specialist Training",
+   "title": "The Lien Negotiator Role",
+   "subtitle": "Part 2 · ERISA & Government Plans",
+   "blocks": [],
+   "notes": "Welcome to part two of the lien negotiator role. In part one we looked at how lien negotiation fits into closing a case. Today we focus on the liens that need the most care: ERISA plans and government health plans such as Medicare, Medicaid, the VA and TRICARE. By the end you should be able to spot an ERISA plan, verify it, and know which government liens to chase right away."
+  },
+  {
+   "layout": "section",
+   "kicker": "Lien Negotiator",
+   "title": "ERISA Liens",
+   "subtitle": "Basics · Process · Key Risks",
+   "blocks": [],
+   "notes": "We start with ERISA liens, and we will cover them in three parts: the basics, the process, and the key risks. Keep the three words on the slide in mind as we go. The basics tell you what ERISA is. The process tells you how we confirm and handle the lien. The risks tell you what goes wrong when we treat an ERISA lien like any other health insurance lien."
+  },
+  {
+   "layout": "content",
+   "kicker": "ERISA Liens",
+   "title": "What You Need to Know",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "ERISA = Employee Retirement Income Security Act of 1974",
+      "Governs most Private, Employer-sponsored Health Plans",
+      "ERISA Liens arise when a Plan pays Accident-related Medical Bills"
+     ]
+    }
+   ],
+   "notes": "Here is what you need to know. ERISA stands for the Employee Retirement Income Security Act of 1974. It governs most private, employer-sponsored health plans. An ERISA lien arises when one of those plans pays accident-related medical bills and then demands reimbursement from the settlement, which is subrogation. The warning at the bottom is the key point: ERISA liens are governed by federal law, not state law. That changes how we negotiate them."
+  },
+  {
+   "layout": "content",
+   "kicker": "ERISA Liens",
+   "title": "What You Need to Know",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Plan demands Reimbursement from Settlement (Subrogation)"
+    },
+    {
+     "type": "callout",
+     "text": "⚠️ ERISA Liens are governed by Federal Law, not State Law"
+    },
+    {
+     "type": "h",
+     "text": "How it works"
+    },
+    {
+     "type": "list",
+     "items": [
+      "The employer pays the claims",
+      "The plan documents set the rights",
+      "Federal ERISA rules govern the lien"
+     ]
+    }
+   ],
+   "notes": "Here is what you need to know. ERISA stands for the Employee Retirement Income Security Act of 1974. It governs most private, employer-sponsored health plans. An ERISA lien arises when one of those plans pays accident-related medical bills and then demands reimbursement from the settlement, which is subrogation. The warning at the bottom is the key point: ERISA liens are governed by federal law, not state law. That changes how we negotiate them."
+  },
+  {
+   "layout": "content",
+   "kicker": "ERISA Liens",
+   "title": "Why ERISA Liens Are Different",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "ERISA Plans often have an Absolute Right to reimbursement",
+      "Federal Law can override State Lien Reduction Rules",
+      "Common State Defenses may NOT apply: ❌ Made Whole Doctrine ❌ Common Fund Doctrine"
+     ]
+    }
+   ],
+   "notes": "Here is why ERISA liens are different. ERISA plans often claim an absolute right to reimbursement, and because ERISA is federal law, it can override state lien reduction rules. Two state defenses, the made whole doctrine and the common fund doctrine, may not apply. That means negotiation depends entirely on what the plan documents say. Remember the bottom line: ERISA liens are harder to reduce and carry higher risk if mishandled."
+  },
+  {
+   "layout": "content",
+   "kicker": "ERISA Liens",
+   "title": "Why ERISA Liens Are Different",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Negotiation depends entirely on Plan Documents"
+    },
+    {
+     "type": "callout",
+     "text": "Bottom Line: ERISA = Harder to reduce, Higher Risk if mishandled"
+    }
+   ],
+   "notes": "Here is why ERISA liens are different. ERISA plans often claim an absolute right to reimbursement, and because ERISA is federal law, it can override state lien reduction rules. Two state defenses, the made whole doctrine and the common fund doctrine, may not apply. That means negotiation depends entirely on what the plan documents say. Remember the bottom line: ERISA liens are harder to reduce and carry higher risk if mishandled."
+  },
+  {
+   "layout": "content",
+   "kicker": "State Law Doctrines vs. ERISA",
+   "title": "Made Whole Doctrine",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Rule: Health Plan gets reimbursed only after Client is made whole (all Losses covered)"
+    },
+    {
+     "type": "callout",
+     "text": "Note: Protects Client first, but does not apply to ERISA Liens"
+    },
+    {
+     "type": "h",
+     "text": "Example"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Medical Bills = $6,000",
+      "Total Losses = $10,000",
+      "Settlement = $8,000 → Plan may get reduced Repayment"
+     ]
+    }
+   ],
+   "notes": "The made whole doctrine says a health plan gets reimbursed only after the client is made whole, meaning all of their losses are covered. In the example, medical bills are six thousand, total losses are ten thousand, and the case settles for eight thousand. The client has not been made whole, so the plan may get a reduced repayment. It protects the client first, but notice the note: it does not apply to ERISA liens."
+  },
+  {
+   "layout": "content",
+   "kicker": "State Law Doctrines vs. ERISA",
+   "title": "Common Fund Doctrine",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Rule: If Attorney creates a Settlement, Plan may have to pay a Share of Legal Fees"
+    },
+    {
+     "type": "callout",
+     "text": "Note: ERISA Plans usually ignore this Doctrine"
+    },
+    {
+     "type": "h",
+     "text": "Example"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Settlement = $50,000",
+      "Attorney Fees = $10,000",
+      "Plan owed = $20,000 → May reduce Repayment for Attorney Fees"
+     ]
+    }
+   ],
+   "notes": "The common fund doctrine says that if the attorney's work creates the settlement, the plan may have to pay a share of the legal fees, because it benefits from that work. In the example, the settlement is fifty thousand, attorney fees are ten thousand, and the plan is owed twenty thousand, so the repayment may be reduced for attorney fees. But the note matters most: ERISA plans usually ignore this doctrine, so do not count on it."
+  },
+  {
+   "layout": "content",
+   "kicker": "ERISA Liens",
+   "title": "Self-Funded vs. Fully Insured Plans",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Plan Type — Who Pays · Governing Law · Lien Difficulty"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Self-Funded (ERISA) — Employer directly · Federal ERISA · Hardest",
+      "Fully Insured (Non-ERISA) — Insurance Company · State Law · Easier"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Note: Logos like BCBS or UHC do not automatically mean non-ERISA."
+    }
+   ],
+   "notes": "This table is the core distinction. A self-funded plan is paid directly by the employer, is governed by federal ERISA, and is the hardest lien to reduce. A fully insured plan is paid by an insurance company, is governed by state law, and is easier. Now the note: a logo like BCBS or UHC does not automatically mean non-ERISA. Big carriers often just administer self-funded employer plans, so never decide the plan type from the card alone."
+  },
+  {
+   "layout": "content",
+   "kicker": "Identifying and Confirming ERISA Liens",
+   "title": "Simple ERISA Spotting Checklist",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "A Health Plan is most likely ERISA (Self-funded) if you see any of the Following:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "✔ Employer's Name or Logo on Plan Documents",
+      "✔ Employer listed as the Plan Sponsor",
+      "✔ Summary Plan Description (SPD) says \"Self-funded\" or \"ERISA Plan\""
+     ]
+    }
+   ],
+   "notes": "Here is a simple checklist for spotting a likely ERISA self-funded plan. Look for the employer's name or logo on the plan documents, the employer listed as Plan Sponsor, a Summary Plan Description that says self-funded or ERISA plan, language saying the plan is not subject to state insurance laws, or payments coming from an employer benefit fund. Any one of these is a strong signal, so request the Summary Plan Description early."
+  },
+  {
+   "layout": "content",
+   "kicker": "Identifying and Confirming ERISA Liens",
+   "title": "Simple ERISA Spotting Checklist",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "✔ Plan States it is NOT subject to State Insurance Laws",
+      "✔ Payments come from an Employer Benefit Fund"
+     ]
+    },
+    {
+     "type": "h",
+     "text": "How it works"
+    },
+    {
+     "type": "list",
+     "items": [
+      "The employer pays the claims",
+      "The plan documents set the rights",
+      "Federal ERISA rules govern the lien"
+     ]
+    }
+   ],
+   "notes": "Here is a simple checklist for spotting a likely ERISA self-funded plan. Look for the employer's name or logo on the plan documents, the employer listed as Plan Sponsor, a Summary Plan Description that says self-funded or ERISA plan, language saying the plan is not subject to state insurance laws, or payments coming from an employer benefit fund. Any one of these is a strong signal, so request the Summary Plan Description early."
+  },
+  {
+   "layout": "content",
+   "kicker": "Identifying and Confirming ERISA Liens",
+   "title": "Simple ERISA Spotting Checklist",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "✔ The Plan is administered by a Third-Party Administrator (TPA) or Administrative Services Only (ASO), such as:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "UMR",
+      "Meritain Health",
+      "Optum / Rawlings / Equian",
+      "Aetna ASO",
+      "Cigna ASO",
+      "BCBS Admin-Only"
+     ]
+    }
+   ],
+   "notes": "Another checkmark on the list: the plan is administered by a third-party administrator, a TPA, or through an administrative services only arrangement, called ASO. The names on the slide are the ones you will see most often: UMR, Meritain Health, Optum, Rawlings or Equian, Aetna ASO, Cigna ASO and BCBS admin-only. When one of these names shows up on an EOB or a lien letter, treat it as a signal to check for ERISA."
+  },
+  {
+   "layout": "content",
+   "kicker": "Identifying and Confirming ERISA Liens",
+   "title": "Simple ERISA Spotting Checklist",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "📌 Critical Rule: TPA or ASO = Employer pays the Claims → ERISA applies"
+    },
+    {
+     "type": "callout",
+     "text": "📌 Important Reminder: A Claim handled by Aetna, Cigna, or BCBS does NOT mean they paid the Claim. Many ERISA plans only act as Administrators."
+    }
+   ],
+   "notes": "Two points to pin to your desk. The critical rule: if there is a TPA or an ASO arrangement, the employer pays the claims, and ERISA applies. The important reminder: a claim handled by Aetna, Cigna or BCBS does not mean that company paid the claim. Many of these carriers only act as administrators for an employer's plan. The name on the paperwork tells you who processed the claim, not who paid it."
+  },
+  {
+   "layout": "content",
+   "kicker": "Identifying and Confirming ERISA Liens",
+   "title": "Actionable Checklist (What You Must Do)",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "✅ Request the Summary Plan Description (SPD)",
+      "✅ Request the Master Plan Document",
+      "✅ Confirm Employer Sponsorship"
+     ]
+    }
+   ],
+   "notes": "This is your action list once you suspect ERISA. Request the Summary Plan Description and the Master Plan Document. Confirm the employer sponsors the plan. Escalate to the attorney before any negotiation. And flag it as an ERISA lien in Smart Advocate right away, so the settlement is not delayed later. The last sentence is the habit to build: treat it as ERISA until it is confirmed otherwise."
+  },
+  {
+   "layout": "content",
+   "kicker": "Identifying and Confirming ERISA Liens",
+   "title": "Actionable Checklist (What You Must Do)",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "✅ Escalate to Attorney before Negotiation",
+      "✅ Flag as ERISA Lien in Smart Advocate immediately to prevent Settlement Delays. Treat it as ERISA until confirmed."
+     ]
+    }
+   ],
+   "notes": "This is your action list once you suspect ERISA. Request the Summary Plan Description and the Master Plan Document. Confirm the employer sponsors the plan. Escalate to the attorney before any negotiation. And flag it as an ERISA lien in Smart Advocate right away, so the settlement is not delayed later. The last sentence is the habit to build: treat it as ERISA until it is confirmed otherwise."
+  },
+  {
+   "layout": "content",
+   "kicker": "ERISA Verification Flowchart",
+   "title": "Step 1: Identify the Source Document",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "What Document do you have?"
+    },
+    {
+     "type": "list",
+     "items": [
+      "☐ EOB",
+      "☐ Lien / Reimbursement Letter",
+      "☐ Subrogation Notice"
+     ]
+    }
+   ],
+   "notes": "Now the verification flowchart. Step one is identifying your source document. What do you actually have in hand? It might be an EOB, a lien or reimbursement letter, a subrogation notice, or a demand from a recovery vendor such as Rawlings, Equian or Optum. Each one points you to who to contact next. Note in the file which document triggered the lien, then proceed to step two."
+  },
+  {
+   "layout": "content",
+   "kicker": "ERISA Verification Flowchart",
+   "title": "Step 1: Identify the Source Document",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "☐ Demand from Rawlings / Equian / Optum"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "➡️ Proceed to Step 2"
+    },
+    {
+     "type": "h",
+     "text": "How it works"
+    },
+    {
+     "type": "list",
+     "items": [
+      "The employer pays the claims",
+      "The plan documents set the rights",
+      "Federal ERISA rules govern the lien"
+     ]
+    }
+   ],
+   "notes": "Now the verification flowchart. Step one is identifying your source document. What do you actually have in hand? It might be an EOB, a lien or reimbursement letter, a subrogation notice, or a demand from a recovery vendor such as Rawlings, Equian or Optum. Each one points you to who to contact next. Note in the file which document triggered the lien, then proceed to step two."
+  },
+  {
+   "layout": "content",
+   "kicker": "ERISA Verification Flowchart",
+   "title": "Step 2: Identify the Named Entity on the Document",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Who is listed most prominently?"
+    },
+    {
+     "type": "list",
+     "items": [
+      "A. UMR / Meritain / Allegiance / HealthComp ➡️ Go to Step 3A",
+      "B. Aetna / Cigna / BCBS / UnitedHealthcare ➡️ Go to Step 3B",
+      "C. Rawlings / Equian / Optum / Other Recovery Vendor ➡️ Go to Step 3C"
+     ]
+    }
+   ],
+   "notes": "Step two: who is listed most prominently on the document? If it is UMR, Meritain, Allegiance or HealthComp, go to step 3A, independent administrators. If it is Aetna, Cigna, BCBS or UnitedHealthcare, go to step 3B, major carriers. If it is Rawlings, Equian, Optum or another recovery vendor, go to step 3C. The name tells you which path to follow, not the final answer."
+  },
+  {
+   "layout": "content",
+   "kicker": "ERISA Verification Flowchart",
+   "title": "Step 3A: Independent Administrator Listed",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Indicators: \"Administered by UMR\" · \"Self-Funded Plan\" · Employer Name listed"
+    },
+    {
+     "type": "callout",
+     "text": "✅ Conclusion: This is a TPA-administered, Self-funded Plan · ERISA applies"
+    },
+    {
+     "type": "p",
+     "text": "➡️ Action Items: Request SPD & Plan Document from the TPA · Confirm Plan Sponsor (Employer)"
+    }
+   ],
+   "notes": "Step 3A covers an independent administrator. Indicators include wording like administered by UMR, self-funded plan, and an employer name listed. The conclusion is that this is a TPA-administered, self-funded plan, so ERISA applies. Your action items are to request the Summary Plan Description and the plan document from the TPA, and to confirm the plan sponsor, which is the employer."
+  },
+  {
+   "layout": "content",
+   "kicker": "ERISA Verification Flowchart",
+   "title": "Step 3B: Major Carrier Listed (Aetna/Cigna/BCBS/UHC)",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Ask the Critical Question: ❓ Is the Plan Fully Insured or ASO/Self-Funded?"
+    },
+    {
+     "type": "h",
+     "text": "Look for these Words:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "\"ASO\""
+     ]
+    }
+   ],
+   "notes": "Step 3B is when a major carrier is listed: Aetna, Cigna, BCBS or UnitedHealthcare. Ask the critical question: is the plan fully insured, or is it ASO or self-funded? Look for the words ASO, administrative services only, self-funded or self-insured on the paperwork. Any of those tells you the carrier is only administering an employer's plan."
+  },
+  {
+   "layout": "content",
+   "kicker": "ERISA Verification Flowchart",
+   "title": "Step 3B: Major Carrier Listed (Aetna/Cigna/BCBS/UHC)",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "\"Administrative Services Only\"",
+      "\"Self-Funded\" / \"Self-Insured\""
+     ]
+    }
+   ],
+   "notes": "Step 3B is when a major carrier is listed: Aetna, Cigna, BCBS or UnitedHealthcare. Ask the critical question: is the plan fully insured, or is it ASO or self-funded? Look for the words ASO, administrative services only, self-funded or self-insured on the paperwork. Any of those tells you the carrier is only administering an employer's plan."
+  },
+  {
+   "layout": "content",
+   "kicker": "ERISA Verification Flowchart",
+   "title": "Step 3B: Major Carrier Listed (Aetna/Cigna/BCBS/UHC)",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "If YES → ASO/Self-Funded",
+       "text": "✅ ERISA applies ➡️ Treat Carrier as TPA-equivalent"
+      },
+      {
+       "title": "If NO → Fully Insured",
+       "text": "❌ Not ERISA (state-regulated) ➡️ Handle as Traditional Insurance Lien"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "⚠️ If unclear: ➡️ Call Carrier and ask: \"Is this an ASO/Self-funded Employer Plan?\""
+    }
+   ],
+   "notes": "If the answer is yes, it is ASO or self-funded, so ERISA applies and you treat the carrier like a TPA. If the answer is no, it is fully insured, not ERISA, and state-regulated, so you handle it as a traditional insurance lien. If it is unclear, do not guess. Call the carrier and ask the exact question on the slide: is this an ASO or self-funded employer plan?"
+  },
+  {
+   "layout": "content",
+   "kicker": "ERISA Verification Flowchart",
+   "title": "Step 3C: Recovery / Subrogation Vendor Listed",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Examples: Rawlings · Equian · Optum Recovery"
+    },
+    {
+     "type": "callout",
+     "text": "❌ They are NOT the Plan Administrator"
+    }
+   ],
+   "notes": "Step 3C is when a recovery or subrogation vendor is listed, such as Rawlings, Equian or Optum Recovery. They are not the plan administrator. So ask the vendor three questions: who is the plan sponsor, who is the TPA or ASO administrator, and is the plan self-funded under ERISA? Write down the answers, then proceed to step four."
+  },
+  {
+   "layout": "content",
+   "kicker": "ERISA Verification Flowchart",
+   "title": "Step 3C: Recovery / Subrogation Vendor Listed",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "➡️ Ask the Vendor:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Who is the Plan Sponsor (Employer)?",
+      "Who is the TPA / ASO Administrator?",
+      "Is the Plan self-funded under ERISA?"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "➡️ Proceed to Step 4"
+    }
+   ],
+   "notes": "Step 3C is when a recovery or subrogation vendor is listed, such as Rawlings, Equian or Optum Recovery. They are not the plan administrator. So ask the vendor three questions: who is the plan sponsor, who is the TPA or ASO administrator, and is the plan self-funded under ERISA? Write down the answers, then proceed to step four."
+  },
+  {
+   "layout": "content",
+   "kicker": "ERISA Verification Flowchart",
+   "title": "Step 4: Identify the Plan Sponsor",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Who pays the Claims?"
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Employer Pays Claims",
+       "text": "Employer → Self-Funded · ✅ ERISA Plan"
+      },
+      {
+       "title": "Insurance Company Pays Claims",
+       "text": "Insurance Company → Fully Insured · ❌ Not ERISA"
+      }
+     ]
+    }
+   ],
+   "notes": "Step four is identifying the plan sponsor, and it comes down to one question: who pays the claims? If the employer pays, the plan is self-funded, and it is an ERISA plan. If an insurance company pays, the plan is fully insured, and it is not ERISA. This is the same rule you will keep hearing: follow the money to find out who carries the risk."
+  },
+  {
+   "layout": "content",
+   "kicker": "ERISA Verification Flowchart",
+   "title": "Step 5: Confirm ERISA Language",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Look for:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "\"This Plan is governed by ERISA\"",
+      "\"Employer-Sponsored Health Plan\"",
+      "\"Summary Plan Description (SPD)\""
+     ]
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "ERISA Language Present",
+       "text": "✅ ERISA Confirmed"
+      },
+      {
+       "title": "ERISA Language Absent",
+       "text": "⚠️ Request Plan Documents for Confirmation"
+      }
+     ]
+    }
+   ],
+   "notes": "Step five is confirming the ERISA language. Look for phrases like this plan is governed by ERISA, employer-sponsored health plan, or a reference to a Summary Plan Description. If that language is present, ERISA is confirmed. If it is absent, that does not settle it. Request the plan documents for confirmation before you treat the lien as non-ERISA."
+  },
+  {
+   "layout": "content",
+   "kicker": "ERISA Verification Flowchart",
+   "title": "Step 6: Final Classification",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "✅ ERISA Plan",
+       "text": "Self-funded · Employer is Plan Sponsor · Administered by TPA or ASO Carrier"
+      },
+      {
+       "title": "❌ Non-ERISA Plan",
+       "text": "Fully insured · Insurance Company bears Risk"
+      }
+     ]
+    }
+   ],
+   "notes": "Step six is the final classification. An ERISA plan is self-funded, the employer is the plan sponsor, and it is administered by a TPA or an ASO carrier. Next you request the plan documents, analyze the reimbursement and subrogation rights, and apply ERISA preemption rules. A non-ERISA plan is fully insured, the insurance company bears the risk, and you apply state law with standard lien negotiation."
+  },
+  {
+   "layout": "content",
+   "kicker": "ERISA Verification Flowchart",
+   "title": "Step 6: Final Classification",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "✅ ERISA Plan — Next Actions",
+       "text": "Request SPD & Plan Document · Analyze Reimbursement & Subrogation Rights · Apply ERISA Preemption Rules"
+      },
+      {
+       "title": "❌ Non-ERISA Plan — Next Actions",
+       "text": "Apply State Law · Standard Lien Negotiation"
+      }
+     ]
+    }
+   ],
+   "notes": "Step six is the final classification. An ERISA plan is self-funded, the employer is the plan sponsor, and it is administered by a TPA or an ASO carrier. Next you request the plan documents, analyze the reimbursement and subrogation rights, and apply ERISA preemption rules. A non-ERISA plan is fully insured, the insurance company bears the risk, and you apply state law with standard lien negotiation."
+  },
+  {
+   "layout": "content",
+   "kicker": "ERISA Verification",
+   "title": "Quick Decision Rules",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "TPA or ASO = usually ERISA",
+      "ASO ≠ Non-ERISA",
+      "Rawlings/Equian ≠ Administrator"
+     ]
+    }
+   ],
+   "notes": "These quick decision rules help you classify a plan fast. A TPA or ASO arrangement usually means ERISA. ASO does not mean non-ERISA, because the carrier is administering, not insuring. Rawlings and Equian are not the administrator; they are recovery vendors. And the simplest test: if the employer pays, it is ERISA; if the carrier pays, it is not. Use these as starting rules and confirm with the plan documents."
+  },
+  {
+   "layout": "content",
+   "kicker": "ERISA Verification",
+   "title": "Quick Decision Rules",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Employer pays = ERISA",
+      "Carrier pays = not ERISA"
+     ]
+    },
+    {
+     "type": "h",
+     "text": "How it works"
+    },
+    {
+     "type": "list",
+     "items": [
+      "The employer pays the claims",
+      "The plan documents set the rights",
+      "Federal ERISA rules govern the lien"
+     ]
+    }
+   ],
+   "notes": "These quick decision rules help you classify a plan fast. A TPA or ASO arrangement usually means ERISA. ASO does not mean non-ERISA, because the carrier is administering, not insuring. Rawlings and Equian are not the administrator; they are recovery vendors. And the simplest test: if the employer pays, it is ERISA; if the carrier pays, it is not. Use these as starting rules and confirm with the plan documents."
+  },
+  {
+   "layout": "content",
+   "kicker": "ERISA Verification",
+   "title": "Common Pitfalls",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "❌ \"Aetna means it's Insurance\" → ✅ Aetna ASO = ERISA",
+      "❌ \"No ERISA mentioned, so not ERISA\" → ✅ ERISA can still apply — Request Documents",
+      "❌ \"Recovery Vendor controls the Lien\" → ✅ Rights come from the Plan Document"
+     ]
+    }
+   ],
+   "notes": "These are the pitfalls we see most. First, Aetna means it's insurance. Not necessarily, because Aetna ASO is ERISA. Second, no ERISA mentioned, so it is not ERISA. Wrong, ERISA can still apply, so request the documents. Third, the recovery vendor controls the lien. No, the plan's rights come from the plan document, not the vendor's letter. In every case the fix is the same: get and read the plan documents."
+  },
+  {
+   "layout": "content",
+   "kicker": "Entities on EOBs, Liens & Subrogation Letters",
+   "title": "Primary ERISA TPAs / ASO Administrators: UMR",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "EOB may show: \"UMR\" · \"Administered by UMR\" · \"Self-Funded Plan\"",
+      "Key Indicators: Employer listed as Plan Sponsor · ERISA Language present",
+      "How to treat: ✅ ERISA TPA · Request ERISA Plan Documents from UMR or Employer"
+     ]
+    }
+   ],
+   "notes": "Now let's see how these names actually appear on paperwork. UMR is a primary ERISA TPA. The EOB may show UMR, administered by UMR, or self-funded plan. Key indicators are the employer listed as plan sponsor and ERISA language. Treat UMR as an ERISA TPA and request the ERISA plan documents from UMR or from the employer."
+  },
+  {
+   "layout": "content",
+   "kicker": "Entities on EOBs, Liens & Subrogation Letters",
+   "title": "Primary ERISA TPAs / ASO Administrators: Meritain Health",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "EOB may show: \"Meritain Health\" · \"Meritain Health – Aetna Network\"",
+      "Key Indicators: Self-funded Employer Plan · ASO Language",
+      "How to treat: ✅ ERISA TPA · Uses Aetna Network, but Meritain is the Administrator"
+     ]
+    }
+   ],
+   "notes": "Meritain Health is another primary ERISA TPA. The EOB may say Meritain Health, or Meritain Health, Aetna Network. Key indicators are a self-funded employer plan and ASO language. Treat it as an ERISA TPA. Do not be thrown by the Aetna network wording. Meritain uses the Aetna network of providers, but Meritain is the administrator."
+  },
+  {
+   "layout": "content",
+   "kicker": "Entities on EOBs, Liens & Subrogation Letters",
+   "title": "Insurance Carriers Acting as ASO: Aetna (ASO/Self-Funded)",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "EOB may show: \"Aetna\" · \"Administrative Services Only (ASO)\"",
+      "Key Indicators: Employer listed as Plan Sponsor · \"Self-Funded\" Wording"
+     ]
+    },
+    {
+     "type": "h",
+     "text": "How it works"
+    },
+    {
+     "type": "list",
+     "items": [
+      "The employer pays the claims",
+      "The plan documents set the rights",
+      "Federal ERISA rules govern the lien"
+     ]
+    }
+   ],
+   "notes": "Now carriers acting as ASO, starting with Aetna. The EOB may show Aetna, or administrative services only. Key indicators are the employer listed as plan sponsor and self-funded wording. Treat it as ERISA only if it is ASO. A fully insured Aetna policy is not ERISA. Because the name alone does not tell you, always confirm by asking: is this an ASO or self-funded ERISA plan?"
+  },
+  {
+   "layout": "content",
+   "kicker": "Entities on EOBs, Liens & Subrogation Letters",
+   "title": "Insurance Carriers Acting as ASO: Aetna (ASO/Self-Funded)",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "How to treat: ✅ ERISA only if ASO · ❌ NOT ERISA if fully Insured Aetna Policy"
+    },
+    {
+     "type": "callout",
+     "text": "⚠️ Always confirm: \"Is this an ASO/Self-funded ERISA Plan?\""
+    }
+   ],
+   "notes": "Now carriers acting as ASO, starting with Aetna. The EOB may show Aetna, or administrative services only. Key indicators are the employer listed as plan sponsor and self-funded wording. Treat it as ERISA only if it is ASO. A fully insured Aetna policy is not ERISA. Because the name alone does not tell you, always confirm by asking: is this an ASO or self-funded ERISA plan?"
+  },
+  {
+   "layout": "content",
+   "kicker": "Entities on EOBs, Liens & Subrogation Letters",
+   "title": "Insurance Carriers Acting as ASO: Cigna / Cigna Healthcare",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "EOB may show: \"Cigna\" · \"Cigna ASO\" · \"Self-Insured Employer Plan\"",
+      "How to treat: ✅ ERISA when ASO · ❌ Fully Insured Plans are not ERISA"
+     ]
+    }
+   ],
+   "notes": "Cigna works the same way. The EOB may show Cigna, Cigna ASO, or self-insured employer plan. When it is an ASO arrangement, it is ERISA. When it is a fully insured Cigna plan, it is not ERISA. As with Aetna, the carrier's name only tells you who processed the claim, so look for the ASO or self-insured wording before you classify the lien."
+  },
+  {
+   "layout": "content",
+   "kicker": "Entities on EOBs, Liens & Subrogation Letters",
+   "title": "Insurance Carriers Acting as ASO: Blue Cross Blue Shield (BCBS)",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "EOB may show: \"BCBS of [State]\" · \"Administered by BCBS\"",
+      "Key Indicators: Employer is Plan Sponsor · ASO / Self-funded Language",
+      "How to treat: ✅ ERISA only if ASO/Self-funded · ❌ Fully Insured BCBS = State-regulated"
+     ]
+    }
+   ],
+   "notes": "Blue Cross Blue Shield is the third carrier. The EOB may say BCBS of a particular state, or administered by BCBS. Key indicators are the employer as plan sponsor and ASO or self-funded language. It is ERISA only if it is ASO or self-funded. A fully insured BCBS plan is state-regulated, so state lien rules apply instead."
+  },
+  {
+   "layout": "content",
+   "kicker": "Entities on EOBs, Liens & Subrogation Letters",
+   "title": "Recovery & Subrogation Vendors: Rawlings Company",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Letters may say: \"On Behalf of the Health Plan\" · \"Subrogation / Reimbursement\"",
+      "Role: Recovery & Subrogation Vendor",
+      "How to treat: ❌ Not the ERISA Plan Administrator · ✅ Request Plan Documents from Actual TPA or Employer"
+     ]
+    }
+   ],
+   "notes": "Now the recovery vendors, starting with the Rawlings Company. Their letters may say on behalf of the health plan, or subrogation and reimbursement. Rawlings is a recovery and subrogation vendor, not the ERISA plan administrator. Request the plan documents from the actual TPA or the employer. The negotiation tip is worth remembering: they enforce liens, but they do not control the ERISA rules."
+  },
+  {
+   "layout": "content",
+   "kicker": "Entities on EOBs, Liens & Subrogation Letters",
+   "title": "Recovery & Subrogation Vendors: Rawlings Company",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Negotiation Tip: They enforce Liens, but do not control ERISA Rules"
+    },
+    {
+     "type": "callout",
+     "text": "⚠️ NOT the ERISA Plan Administrator"
+    },
+    {
+     "type": "h",
+     "text": "How it works"
+    },
+    {
+     "type": "list",
+     "items": [
+      "The health plan pays the accident bills",
+      "The client settles with the at-fault party",
+      "The plan is repaid from the settlement"
+     ]
+    }
+   ],
+   "notes": "Now the recovery vendors, starting with the Rawlings Company. Their letters may say on behalf of the health plan, or subrogation and reimbursement. Rawlings is a recovery and subrogation vendor, not the ERISA plan administrator. Request the plan documents from the actual TPA or the employer. The negotiation tip is worth remembering: they enforce liens, but they do not control the ERISA rules."
+  },
+  {
+   "layout": "content",
+   "kicker": "Entities on EOBs, Liens & Subrogation Letters",
+   "title": "Recovery & Subrogation Vendors: Equian",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Letters may say: \"Equian, LLC\" · \"Recovery Services\"",
+      "Role: Claims Recovery / Overpayment Vendor",
+      "How to treat: ❌ Not ERISA TPA · ❌ Not Plan Administrator"
+     ]
+    }
+   ],
+   "notes": "Equian letters may say Equian, LLC, or recovery services. Equian is a claims recovery and overpayment vendor. It is not an ERISA TPA and not the plan administrator. The best practice question to ask them is on the slide: who is the ERISA plan administrator and plan sponsor? Their answer tells you where to send your request for the plan documents."
+  },
+  {
+   "layout": "content",
+   "kicker": "Entities on EOBs, Liens & Subrogation Letters",
+   "title": "Recovery & Subrogation Vendors: Equian",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Best Practice Question: \"Who is the ERISA Plan Administrator and Plan Sponsor?\""
+    },
+    {
+     "type": "callout",
+     "text": "⚠️ NOT the ERISA Plan Administrator"
+    }
+   ],
+   "notes": "Equian letters may say Equian, LLC, or recovery services. Equian is a claims recovery and overpayment vendor. It is not an ERISA TPA and not the plan administrator. The best practice question to ask them is on the slide: who is the ERISA plan administrator and plan sponsor? Their answer tells you where to send your request for the plan documents."
+  },
+  {
+   "layout": "content",
+   "kicker": "Entities on EOBs, Liens & Subrogation Letters",
+   "title": "Recovery & Subrogation Vendors: Optum",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "May appear as: OptumRx · Optum Health · Optum Recovery",
+      "Role: Pharmacy Benefits / Analytics / Recovery Services",
+      "How to treat: ❌ Usually NOT ERISA TPA · Often supports Employer or UHC Plan"
+     ]
+    }
+   ],
+   "notes": "Optum may appear as OptumRx, Optum Health or Optum Recovery. Its role is pharmacy benefits, analytics and recovery services. It is usually not the ERISA TPA, and it often supports an employer or UnitedHealthcare plan. So your next step is to find out whether UnitedHealthcare or the employer is the administrator, and request the plan documents from them."
+  },
+  {
+   "layout": "content",
+   "kicker": "Entities on EOBs, Liens & Subrogation Letters",
+   "title": "Recovery & Subrogation Vendors: Optum",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Next Step: Identify if UnitedHealthcare or Employer is the Administrator"
+    },
+    {
+     "type": "callout",
+     "text": "⚠️ NOT the ERISA Plan Administrator"
+    }
+   ],
+   "notes": "Optum may appear as OptumRx, Optum Health or Optum Recovery. Its role is pharmacy benefits, analytics and recovery services. It is usually not the ERISA TPA, and it often supports an employer or UnitedHealthcare plan. So your next step is to find out whether UnitedHealthcare or the employer is the administrator, and request the plan documents from them."
+  },
+  {
+   "layout": "content",
+   "kicker": "Quick Reference",
+   "title": "Quick Reference - ERISA Administrator Guide",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Entity — ERISA TPA? · Typical Role"
+    },
+    {
+     "type": "list",
+     "items": [
+      "UMR — ✅ Yes · Primary ERISA TPA",
+      "Meritain — ✅ Yes · Primary ERISA TPA",
+      "Aetna (ASO) — ✅ Yes · ERISA Administrator",
+      "Cigna (ASO) — ✅ Yes · ERISA Administrator"
+     ]
+    }
+   ],
+   "notes": "This is a quick reference for the names you will see on lien paperwork. UMR and Meritain are primary ERISA TPAs. Aetna, Cigna and BCBS, when acting as ASO, are ERISA administrators. Optum is usually not, since it is typically a pharmacy benefit manager or service provider. Rawlings and Equian are subrogation and recovery vendors. Keep this page handy when you open a new lien."
+  },
+  {
+   "layout": "content",
+   "kicker": "Quick Reference",
+   "title": "Quick Reference - ERISA Administrator Guide",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Entity — ERISA TPA? · Typical Role"
+    },
+    {
+     "type": "list",
+     "items": [
+      "BCBS (ASO) — ✅ Yes · ERISA Administrator",
+      "Optum — ❌ Usually No · PBM or Pharmacy Benefit Manager/Services",
+      "Rawlings — ❌ No · Subrogation Vendor",
+      "Equian — ❌ No · Recovery Vendor"
+     ]
+    }
+   ],
+   "notes": "This is a quick reference for the names you will see on lien paperwork. UMR and Meritain are primary ERISA TPAs. Aetna, Cigna and BCBS, when acting as ASO, are ERISA administrators. Optum is usually not, since it is typically a pharmacy benefit manager or service provider. Rawlings and Equian are subrogation and recovery vendors. Keep this page handy when you open a new lien."
+  },
+  {
+   "layout": "content",
+   "kicker": "TPA vs. ASO",
+   "title": "TPA - Third-Party Administrator",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "What it is: A Company hired to administer a Self-funded Employer Health Plan.",
+      "Key Point: 👉 TPA is the Administrator.",
+      "Who pays the Claims? Employer"
+     ]
+    }
+   ],
+   "notes": "Let's separate two terms people mix up. A TPA, a third-party administrator, is a company hired to administer a self-funded employer health plan. The TPA is the administrator, but the employer pays the claims. TPAs process claims, issue EOBs, apply the plan rules and provide plan documents. Common TPAs are UMR, Meritain, Allegiance and HealthComp, and a TPA plan is almost always ERISA."
+  },
+  {
+   "layout": "content",
+   "kicker": "TPA vs. ASO",
+   "title": "TPA - Third-Party Administrator",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "What TPAs do: Process claims · Issue EOBs · Apply Plan Rules · Provide Plan Documents",
+      "Common TPAs: UMR · Meritain · Allegiance · HealthComp",
+      "ERISA Relevance: ✅ Almost always ERISA"
+     ]
+    }
+   ],
+   "notes": "Let's separate two terms people mix up. A TPA, a third-party administrator, is a company hired to administer a self-funded employer health plan. The TPA is the administrator, but the employer pays the claims. TPAs process claims, issue EOBs, apply the plan rules and provide plan documents. Common TPAs are UMR, Meritain, Allegiance and HealthComp, and a TPA plan is almost always ERISA."
+  },
+  {
+   "layout": "content",
+   "kicker": "TPA vs. ASO",
+   "title": "ASO - Administrative Services Only",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "What it is: A Service Arrangement, not a Company.",
+      "Key Point: 👉 ASO describes how an Insurer is being used.",
+      "Who pays the Claims? Employer"
+     ]
+    }
+   ],
+   "notes": "ASO, administrative services only, is different. It is a service arrangement, not a company. It describes how an insurer is being used: the carrier administers the plan, but the employer still pays the claims. Aetna, Cigna, BCBS and UnitedHealthcare can all act as ASO administrators, and the plan is still ERISA. The rule to remember: if the employer pays the claims, ERISA applies."
+  },
+  {
+   "layout": "content",
+   "kicker": "TPA vs. ASO",
+   "title": "ASO - Administrative Services Only",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "ASO Administrators: Aetna (ASO) · Cigna (ASO) · BCBS (ASO) · UnitedHealthcare (ASO)",
+      "ERISA Relevance: ✅ Still ERISA"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "📌 Rule to remember: If the Employer pays the Claims → ERISA applies"
+    }
+   ],
+   "notes": "ASO, administrative services only, is different. It is a service arrangement, not a company. It describes how an insurer is being used: the carrier administers the plan, but the employer still pays the claims. Aetna, Cigna, BCBS and UnitedHealthcare can all act as ASO administrators, and the plan is still ERISA. The rule to remember: if the employer pays the claims, ERISA applies."
+  },
+  {
+   "layout": "content",
+   "kicker": "ERISA Negotiation Strategy",
+   "title": "1. Reviewing Plan Language for Ambiguity",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Even though ERISA Liens are strong, Reductions may be possible by:"
+    },
+    {
+     "type": "h",
+     "text": "How it works"
+    },
+    {
+     "type": "list",
+     "items": [
+      "The employer pays the claims",
+      "The plan documents set the rights",
+      "Federal ERISA rules govern the lien"
+     ]
+    }
+   ],
+   "notes": "Even though ERISA liens are strong, reductions may be possible. The first strategy is reviewing plan language for ambiguity. In the example, the SPD mentions a reimbursement right, but the full plan document is missing or does not match. Pointing out that ERISA enforcement requires clear and consistent plan terms led to a reduction. Your job is to gather both documents and flag differences for the attorney."
+  },
+  {
+   "layout": "content",
+   "kicker": "ERISA Negotiation Strategy",
+   "title": "1. Reviewing Plan Language for Ambiguity",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Example"
+    },
+    {
+     "type": "p",
+     "text": "The Summary Plan Description (SPD) references a Reimbursement Right, but the Full Plan Document is missing or does not match the SPD Language. You point out that under ERISA, Enforcement requires Clear and Consistent Plan Terms, and the Administrator agrees to reduce the Lien due to the Lack of Definitive Language."
+    }
+   ],
+   "notes": "Even though ERISA liens are strong, reductions may be possible. The first strategy is reviewing plan language for ambiguity. In the example, the SPD mentions a reimbursement right, but the full plan document is missing or does not match. Pointing out that ERISA enforcement requires clear and consistent plan terms led to a reduction. Your job is to gather both documents and flag differences for the attorney."
+  },
+  {
+   "layout": "content",
+   "kicker": "ERISA Negotiation Strategy",
+   "title": "2. Challenging Unrelated or Non-accident Treatment",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Even though ERISA Liens are strong, Reductions may be possible by:"
+    },
+    {
+     "type": "h",
+     "text": "Example"
+    },
+    {
+     "type": "p",
+     "text": "The Lien includes Charges for Ongoing Chiropractic Treatment Months after the Accident, but the Medical Records show the Visits were for Chronic Back Pain the Client had before the Incident. You submit Records showing the Treatment was not Accident-related, and the Plan removes those Charges from the Lien Total."
+    }
+   ],
+   "notes": "The second strategy is challenging unrelated or non-accident treatment. In the example, the lien includes chiropractic visits months after the accident, but the records show they were for chronic back pain the client had before the incident. Submitting those records got the charges removed. So always compare the itemized lien against the medical records, line by line, before you accept the total."
+  },
+  {
+   "layout": "content",
+   "kicker": "ERISA Negotiation Strategy",
+   "title": "3. Presenting Settlement Hardship Arguments",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Even though ERISA Liens are strong, Reductions may be possible by presenting Settlement Hardship Arguments."
+    }
+   ],
+   "notes": "The third strategy is presenting a settlement hardship argument. In the example, after fees, costs and provider liens, the ERISA lien would leave the client with zero. A clear financial breakdown showed that enforcing the full lien defeats the purpose of the settlement, and the plan agreed to a modest reduction. The breakdown is what persuades, so build it carefully from the actual numbers."
+  },
+  {
+   "layout": "content",
+   "kicker": "ERISA Negotiation Strategy",
+   "title": "3. Presenting Settlement Hardship Arguments",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Example"
+    },
+    {
+     "type": "p",
+     "text": "After Attorney's Fees, Costs, and Medical Provider Liens, the ERISA Lien would consume the Entire Settlement, leaving the Client with $0. You present a Financial Breakdown and argue that enforcing the Full Lien defeats the Purpose of the Settlement. The Plan agrees to a Modest Reduction to allow the Client to receive a Small Net Recovery."
+    }
+   ],
+   "notes": "The third strategy is presenting a settlement hardship argument. In the example, after fees, costs and provider liens, the ERISA lien would leave the client with zero. A clear financial breakdown showed that enforcing the full lien defeats the purpose of the settlement, and the plan agreed to a modest reduction. The breakdown is what persuades, so build it carefully from the actual numbers."
+  },
+  {
+   "layout": "content",
+   "kicker": "ERISA Negotiation Strategy",
+   "title": "4. Escalating when the Lien threatens Case Viability",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Even though ERISA Liens are strong, Reductions may be possible by escalating when the Lien threatens Case Viability."
+    }
+   ],
+   "notes": "The fourth strategy is escalating when the lien threatens the case itself. In the example, the lien is more than the client's net settlement, and the client might reject the settlement entirely. You notify the attorney with supporting documents, and the attorney decides the next move, here delaying settlement and filing formal written objections. Your part is to spot the problem early and document it."
+  },
+  {
+   "layout": "content",
+   "kicker": "ERISA Negotiation Strategy",
+   "title": "4. Escalating when the Lien threatens Case Viability",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Example"
+    },
+    {
+     "type": "p",
+     "text": "The Lien Amount exceeds the Client's Net Settlement and could cause the Client to reject Settlement entirely. You notify the Attorney with supporting Documentation, and the Attorney decides to delay Settlement and apply Additional Legal Pressure, including Formal Written Objections to the Lien Enforcement."
+    }
+   ],
+   "notes": "The fourth strategy is escalating when the lien threatens the case itself. In the example, the lien is more than the client's net settlement, and the client might reject the settlement entirely. You notify the attorney with supporting documents, and the attorney decides the next move, here delaying settlement and filing formal written objections. Your part is to spot the problem early and document it."
+  },
+  {
+   "layout": "content",
+   "kicker": "ERISA vs Non-ERISA",
+   "title": "State Differences in Negotiation",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "ERISA Plans (Federal Law)",
+       "text": "ERISA Rules are the same in all states / nationwide · Same Rights to reimbursement · Same Legal Basis for Negotiation"
+      },
+      {
+       "title": "Non-ERISA Plans (State Law)",
+       "text": "Each State has its Own Rules · Lien Reduction depends on State Laws · Examples: SC, FL, GA, TX with Unique Lien Rules"
+      }
+     ]
+    }
+   ],
+   "notes": "This slide compares how geography affects negotiation. ERISA plans follow federal law, so the rules are the same in every state, with the same reimbursement rights and the same legal basis for negotiation. Non-ERISA plans follow state law, so each state has its own rules and reductions depend on that state. South Carolina, Florida, Georgia and Texas each have unique lien rules, which we look at next."
+  },
+  {
+   "layout": "content",
+   "kicker": "ERISA vs Non-ERISA",
+   "title": "State Differences in Negotiation",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "South Carolina",
+       "text": "LOPs Common → Easier Reductions · State Doctrine favors \"Made Whole\" Doctrine Interpretation · Subrogation Rights depend on Strict Plan Wording · Many Hospitals willing to negotiate"
+      },
+      {
+       "title": "Florida",
+       "text": "Strong PIP System affects Medical Billing · LOP Providers may overcharge significantly → High Potential Reductions · State Medicaid Lien Rules are strict · Fully Insured Plans follow Florida's Subrogation Laws, NOT ERISA Federal Rules"
+      }
+     ]
+    }
+   ],
+   "notes": "Here are two states side by side. In South Carolina, letters of protection are common, which makes reductions easier, state doctrine favors the made whole interpretation, subrogation depends on strict plan wording, and many hospitals will negotiate. In Florida, the strong PIP system affects billing, LOP providers may overcharge, which means room for reductions, Medicaid lien rules are strict, and fully insured plans follow Florida subrogation law."
+  },
+  {
+   "layout": "content",
+   "kicker": "ERISA vs Non-ERISA",
+   "title": "State Differences in Negotiation",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Georgia",
+       "text": "Very Hospital-friendly Lien Statute · Hospital Liens must be satisfied before Client Money · Medicaid liens negotiable but Paperwork-heavy"
+      },
+      {
+       "title": "Texas",
+       "text": "Hospital liens extremely powerful · LOP Providers often refuse Reductions unless Settlement is very low · Medicaid Reimbursements set by State Schedule"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "ERISA = Same Rules across all States (federal). Non-ERISA = State Rules vary; you must know each State's Lien and Subrogation Laws."
+    }
+   ],
+   "notes": "Georgia has a very hospital-friendly lien statute; hospital liens must be paid before the client, and Medicaid liens are negotiable but paperwork-heavy. In Texas, hospital liens are extremely powerful, LOP providers often refuse reductions unless the settlement is very low, and Medicaid uses a state schedule. The summary: ERISA rules are the same everywhere, but for non-ERISA plans you must know each state's laws."
+  },
+  {
+   "layout": "content",
+   "kicker": "Handling an ERISA Denial",
+   "title": "Step 1: Review Why They Denied",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Most Common Reasons:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "\"Plan requires 100% Reimbursement.\"",
+      "\"Not Enough Hardship demonstrated.\"",
+      "\"Settlement Amount does not justify a Reduction.\""
+     ]
+    }
+   ],
+   "notes": "Now, what to do when an ERISA plan denies a reduction. Step one is reviewing why they denied it. The most common reasons are that the plan requires one hundred percent reimbursement, that not enough hardship was shown, or that the settlement amount does not justify a reduction. Knowing the reason tells you what your next call and your written response need to address."
+  },
+  {
+   "layout": "content",
+   "kicker": "Handling an ERISA Denial",
+   "title": "Step 2: Immediate Phone Call (Same Day as Denial)",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Your Purpose: remind them of Economic Reality."
+    },
+    {
+     "type": "callout",
+     "text": "Script: \"We cannot give the Client zero Recovery. If we cannot offer the Client Meaningful Compensation, the Attorney will withdraw the Case. If that happens, you will receive nothing.\""
+    },
+    {
+     "type": "p",
+     "text": "Why this works: ERISA Plans prefer something over nothing."
+    }
+   ],
+   "notes": "Step two is an immediate phone call, the same day as the denial. Your purpose is to remind them of economic reality. Use the script on the slide: we cannot give the client zero recovery, and if we cannot offer meaningful compensation, the attorney will withdraw and the plan receives nothing. It works because ERISA plans prefer something over nothing. Make sure the attorney has approved this position before you use it."
+  },
+  {
+   "layout": "content",
+   "kicker": "Handling an ERISA Denial",
+   "title": "Step 3: Request Supervisor Review",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "If Adjuster refuses:"
+    },
+    {
+     "type": "callout",
+     "text": "\"I need this reviewed by your Supervisor. This is a Final Attempt before the Attorney withdraws the Case.\""
+    },
+    {
+     "type": "p",
+     "text": "Supervisors have More Flexibility."
+    },
+    {
+     "type": "h",
+     "text": "How it works"
+    },
+    {
+     "type": "list",
+     "items": [
+      "The employer pays the claims",
+      "The plan documents set the rights",
+      "Federal ERISA rules govern the lien"
+     ]
+    }
+   ],
+   "notes": "Step three: if the adjuster still refuses, ask for a supervisor review. The wording on the slide is polite but firm: I need this reviewed by your supervisor; this is a final attempt before the attorney withdraws the case. Supervisors have more flexibility than front-line adjusters, so this step often moves a file that seemed stuck. Note the name and date of every call."
+  },
+  {
+   "layout": "content",
+   "kicker": "Handling an ERISA Denial",
+   "title": "Step 4: Final Written Justification to Supervisor",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Include:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Settlement Amount",
+      "Medical Bills",
+      "Firm Fees"
+     ]
+    }
+   ],
+   "notes": "Step four is a final written justification to the supervisor. Include the settlement amount, the medical bills, the firm fees, the client's net showing the client gets zero without a reduction, and the hardship details. Then the argument on the slide: as written, the policy leaves the client with nothing, which is not a fair and equitable allocation under federal common law. Have the attorney review it before it goes out."
+  },
+  {
+   "layout": "content",
+   "kicker": "Handling an ERISA Denial",
+   "title": "Step 4: Final Written Justification to Supervisor",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Client Net (Showing Client gets $0 without Reduction)",
+      "Hardship Details"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Powerful Argument: \"As written, your Policy will cause the Client to walk away with nothing. That is not a Fair and Equitable Allocation under Federal Common Law.\""
+    }
+   ],
+   "notes": "Step four is a final written justification to the supervisor. Include the settlement amount, the medical bills, the firm fees, the client's net showing the client gets zero without a reduction, and the hardship details. Then the argument on the slide: as written, the policy leaves the client with nothing, which is not a fair and equitable allocation under federal common law. Have the attorney review it before it goes out."
+  },
+  {
+   "layout": "content",
+   "kicker": "Handling an ERISA Denial",
+   "title": "Step 5: Attorney Escalation",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "If still denied, Attorney sends a Direct Email or call."
+    },
+    {
+     "type": "callout",
+     "text": "Attorneys often get Reductions that VAs cannot."
+    }
+   ],
+   "notes": "Step five is attorney escalation. If the plan still denies the request, the attorney sends a direct email or makes a call. Attorneys often get reductions that VAs cannot, because they speak with legal authority on the case. Your job is to hand the attorney a clean file: the denial, your call notes, and the written justification, so they can act quickly."
+  },
+  {
+   "layout": "content",
+   "kicker": "Handling an ERISA Denial",
+   "title": "Step 6: File Final Documentation in CMS",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Record all attempts",
+      "Mark \"Lien Final/Revised\" Amount",
+      "Update Lien Tracking Module"
+     ]
+    }
+   ],
+   "notes": "Step six is filing the final documentation in the case management system. Record every attempt you made, mark the lien final or revised amount, and update the lien tracking module. Whether or not you got a reduction, the file must show exactly what was tried and what was agreed, so the closing statement and disbursement use the right number."
+  },
+  {
+   "layout": "content",
+   "kicker": "ERISA Workflow",
+   "title": "ERISA Lien Processing Workflow (Step by Step)",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "1. Identify ERISA Coverage",
+      "2. Gather Client Authorizations",
+      "3. Review and Analyze the Lien",
+      "4. Request the Payoff or Demand Statement",
+      "5. Negotiate the Lien",
+      "6. Confirm the Lien Amount",
+      "7. Prepare the Settlement Documents",
+      "8. Disbursement and Case Closure"
+     ]
+    }
+   ],
+   "notes": "This graphic lays out the ERISA lien processing workflow in eight steps: identify ERISA coverage, gather client authorizations, review and analyze the lien, request the payoff or demand statement, negotiate the lien, confirm the lien amount, prepare the settlement documents, and handle disbursement and case closure. A fixed workflow means nothing gets skipped when you are juggling many files. Walk through each box in order."
+  },
+  {
+   "layout": "content",
+   "kicker": "ERISA Workflow",
+   "title": "ERISA Do's and Don'ts",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "➡️ Prevents Mistakes in Real-world Lien Negotiation"
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "DO:",
+       "text": "Identify ERISA early · Gather Plan Documents · Escalate to Attorney · Narrow Unrelated Charges"
+      },
+      {
+       "title": "DO NOT:",
+       "text": "Promise Reductions · Apply State Law Arguments · Negotiate without Approval · Communicate ERISA Opinions to Clients"
+      }
+     ]
+    }
+   ],
+   "notes": "Here are the do's and don'ts. Do identify ERISA early, gather the plan documents, escalate to the attorney, and narrow unrelated charges. Do not promise reductions, apply state law arguments, negotiate without approval, or share ERISA opinions with clients. If a client asks whether their lien will be reduced, the answer is that the attorney is reviewing it. Following these rules prevents real-world negotiation mistakes."
+  },
+  {
+   "layout": "content",
+   "kicker": "ERISA Workflow",
+   "title": "ERISA Lien Handling – Team Roles & Workflow",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Role — Responsibility"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Intake Specialist — Flags Possible Employer-sponsored Insurance; collects Plan Info",
+      "Paralegal / P-Lit — Captures Insurance Details; uploads Lien Letters",
+      "Lien Negotiator — Confirms ERISA Status; requests SPD/Master Plan Documents; prepares for Negotiation",
+      "Attorney — Reviews Lien; sets Negotiation Limits and Legal Strategy; Escalates as needed",
+      "System (e.g. SA) — Tracks Lien Type, Amount paid, Reductions, and Settlement Status"
+     ]
+    }
+   ],
+   "notes": "This table shows who does what on an ERISA lien. Intake flags possible employer-sponsored insurance and collects plan information. The paralegal captures insurance details and uploads lien letters. The lien negotiator confirms ERISA status, requests the plan documents and prepares for negotiation. The attorney reviews the lien, sets limits and strategy, and escalates. The system, Smart Advocate, tracks the lien type, payments, reductions and settlement status."
+  },
+  {
+   "layout": "content",
+   "kicker": "ERISA Workflow",
+   "title": "Real-World Negotiation Tips",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "Reductions are limited but possible"
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Strategies:",
+       "text": "Challenge Unrelated Charges · Use Proportional Allocation · Present Settlement Hardship"
+      },
+      {
+       "title": "Escalation Flow if denied:",
+       "text": "1. Phone Call to adjuster · 2. Supervisor Review · 3. Written Justification · 4. Attorney Escalation"
+      }
+     ]
+    }
+   ],
+   "notes": "Reductions on ERISA liens are limited but possible. Three strategies: challenge unrelated charges, use proportional allocation, and present settlement hardship. If a request is denied, follow the escalation flow: a phone call to the adjuster, then supervisor review, then a written justification, then attorney escalation. Document each step so the attorney sees what was already tried, and do not give up after the first no."
+  },
+  {
+   "layout": "content",
+   "kicker": "ERISA Workflow",
+   "title": "Common ERISA Plan Administrators / TPAs",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "UMR, Meritain Health, Optum, Rawlings, Equian, UnitedHealthcare",
+      "Aetna TPA, Cigna TPA, BCBS ASO (Blue Cross Blue Shield)"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Note: You can flag Red Flags quickly by recognizing these Names."
+    }
+   ],
+   "notes": "These are the names to recognize. UMR, Meritain Health, Optum, Rawlings, Equian and UnitedHealthcare, plus Aetna, Cigna and BCBS when they act as a TPA or ASO. When one of these names appears on an EOB or a lien letter, it is a red flag to check for ERISA. Recognizing them quickly means the lien gets flagged early, before it can delay the settlement."
+  },
+  {
+   "layout": "content",
+   "kicker": "ERISA vs Government Health Plans",
+   "title": "Section 1 – Government Health Plans",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "1. Medicare"
+    },
+    {
+     "type": "p",
+     "text": "Full Name: Medicare"
+    },
+    {
+     "type": "h",
+     "text": "Who It Covers / Qualifiers"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Age 65+",
+      "Disabled Individuals (under 65, must receive SSDI for ≥24 Months)",
+      "ESRD (End-Stage Renal Disease, requires Dialysis or Transplant)",
+      "ALS (Amyotrophic Lateral Sclerosis, Coverage begins immediately)"
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Type of Program: Federal Health Insurance Program"
+    }
+   ],
+   "notes": "Now we compare ERISA with government health plans, starting with Medicare. Medicare covers people sixty-five and older, disabled people under sixty-five who have received SSDI for at least twenty-four months, and people with ESRD or ALS. It is a federal program with a statutory lien, and it is not ERISA. It must be reimbursed under the Medicare Secondary Payer Act. It is the strongest lien and non-negotiable."
+  },
+  {
+   "layout": "content",
+   "kicker": "ERISA vs Government Health Plans",
+   "title": "Section 1 – Government Health Plans",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "1. Medicare"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Lien Type: Statutory Lien",
+      "ERISA Relevant? No",
+      "Notes: Must be reimbursed under the Medicare Secondary Payer (MSP) Act; Strongest Lien, Non-negotiable"
+     ]
+    }
+   ],
+   "notes": "Now we compare ERISA with government health plans, starting with Medicare. Medicare covers people sixty-five and older, disabled people under sixty-five who have received SSDI for at least twenty-four months, and people with ESRD or ALS. It is a federal program with a statutory lien, and it is not ERISA. It must be reimbursed under the Medicare Secondary Payer Act. It is the strongest lien and non-negotiable."
+  },
+  {
+   "layout": "content",
+   "kicker": "ERISA vs Government Health Plans",
+   "title": "Section 1 – Government Health Plans",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "2. Medicaid"
+    },
+    {
+     "type": "p",
+     "text": "Full Name: Medicaid"
+    },
+    {
+     "type": "h",
+     "text": "Who It Covers / Qualifiers"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Low-income Individuals/Families (Income/Assets below State-specific Thresholds)",
+      "Children: Age-based, Low-income Household, EPSDT provides Preventive, Diagnostic, and Treatment Services",
+      "Pregnant Women: must be pregnant, Household Income below State-specific Limit; includes Prenatal, Delivery, Postpartum Care",
+      "Disabled Individuals: must meet SSA or State Disability Criteria + Low-income"
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Type of Program: Federal + State Joint Assistance Program"
+    }
+   ],
+   "notes": "Medicaid covers low-income individuals and families, children through EPSDT, pregnant women below the state income limit, and disabled people who meet the disability criteria and are low-income. It is a joint federal and state program with a statutory lien or mandatory reimbursement, and it is not ERISA. Medicaid is the payer of last resort, and each state enforces its own statutory lien."
+  },
+  {
+   "layout": "content",
+   "kicker": "ERISA vs Government Health Plans",
+   "title": "Section 1 – Government Health Plans",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "2. Medicaid"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Lien Type: Statutory Lien / Mandatory Reimbursement",
+      "ERISA Relevant? No",
+      "Notes: Medicaid is Payer of Last Resort; States enforce Statutory Liens; EPSDT ensures Children receive Comprehensive Care even without Existing Diagnosis"
+     ]
+    }
+   ],
+   "notes": "Medicaid covers low-income individuals and families, children through EPSDT, pregnant women below the state income limit, and disabled people who meet the disability criteria and are low-income. It is a joint federal and state program with a statutory lien or mandatory reimbursement, and it is not ERISA. Medicaid is the payer of last resort, and each state enforces its own statutory lien."
+  },
+  {
+   "layout": "content",
+   "kicker": "ERISA vs Government Health Plans",
+   "title": "Section 1 – Government Health Plans",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "3. TRICARE"
+    },
+    {
+     "type": "p",
+     "text": "Full Name: TRICARE"
+    },
+    {
+     "type": "h",
+     "text": "Who It Covers / Qualifiers"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Active Duty Military",
+      "Retired Military Personnel and their Families",
+      "National Guard / Reserves"
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Type of Program: Federal Military Health Program"
+    }
+   ],
+   "notes": "TRICARE is the federal military health program. It covers active duty military, retired military personnel and their families, and the National Guard and Reserves. It carries a statutory lien and is not ERISA. TRICARE is managed by the Defense Health Agency, and its statutory lien applies to accident-related care, so it must be identified and resolved before disbursement."
+  },
+  {
+   "layout": "content",
+   "kicker": "ERISA vs Government Health Plans",
+   "title": "Section 1 – Government Health Plans",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "3. TRICARE"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Lien Type: Statutory Lien",
+      "ERISA Relevant? No",
+      "Notes: Managed by Defense Health Agency (DHA); Statutory Lien applies for Accident-related Care"
+     ]
+    }
+   ],
+   "notes": "TRICARE is the federal military health program. It covers active duty military, retired military personnel and their families, and the National Guard and Reserves. It carries a statutory lien and is not ERISA. TRICARE is managed by the Defense Health Agency, and its statutory lien applies to accident-related care, so it must be identified and resolved before disbursement."
+  },
+  {
+   "layout": "content",
+   "kicker": "ERISA vs Government Health Plans",
+   "title": "Section 1 – Government Health Plans",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "4. VA Health Care"
+    },
+    {
+     "type": "p",
+     "text": "Full Name: Veterans Affairs Health Care"
+    },
+    {
+     "type": "h",
+     "text": "Who It Covers / Qualifiers"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Enrolled U.S. Veterans",
+      "Some Dependent Programs"
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Type of Program: Federal Veterans Health Program"
+    }
+   ],
+   "notes": "VA Health Care, Veterans Affairs Health Care, covers enrolled U.S. veterans and some dependent programs. It is a federal veterans health program with a statutory lien, and it is not ERISA. The VA's right comes from 38 U.S.C. section 1729, and care related to the personal injury must be reimbursed. We will walk through the VA workflow later in this module."
+  },
+  {
+   "layout": "content",
+   "kicker": "ERISA vs Government Health Plans",
+   "title": "Section 1 – Government Health Plans",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "4. VA Health Care"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Lien Type: Statutory Lien",
+      "ERISA Relevant? No",
+      "Notes: Under 38 U.S.C. §1729; must reimburse for PI-related Care"
+     ]
+    }
+   ],
+   "notes": "VA Health Care, Veterans Affairs Health Care, covers enrolled U.S. veterans and some dependent programs. It is a federal veterans health program with a statutory lien, and it is not ERISA. The VA's right comes from 38 U.S.C. section 1729, and care related to the personal injury must be reimbursed. We will walk through the VA workflow later in this module."
+  },
+  {
+   "layout": "content",
+   "kicker": "ERISA vs Government Health Plans",
+   "title": "Section 1 – Government Health Plans",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "5. CHAMPVA"
+    },
+    {
+     "type": "p",
+     "text": "Full Name: Civilian Health and Medical Program of the Department of Veterans Affairs"
+    },
+    {
+     "type": "h",
+     "text": "Who It Covers / Qualifiers"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Spouses, Children, Survivors of Qualifying Veterans not eligible for TRICARE"
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Type of Program: Federal Dependent Health Program"
+    }
+   ],
+   "notes": "CHAMPVA is the Civilian Health and Medical Program of the Department of Veterans Affairs. It covers spouses, children and survivors of qualifying veterans who are not eligible for TRICARE. It is a federal dependent health program with mandatory reimbursement, not ERISA. It operates like subrogation and is occasionally negotiable, so it is one of the few government plans where a reduction request may be worth making."
+  },
+  {
+   "layout": "content",
+   "kicker": "ERISA vs Government Health Plans",
+   "title": "Section 1 – Government Health Plans",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "5. CHAMPVA"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Lien Type: Mandatory Reimbursement",
+      "ERISA Relevant? No",
+      "Notes: Operates like Subrogation; occasionally negotiable"
+     ]
+    }
+   ],
+   "notes": "CHAMPVA is the Civilian Health and Medical Program of the Department of Veterans Affairs. It covers spouses, children and survivors of qualifying veterans who are not eligible for TRICARE. It is a federal dependent health program with mandatory reimbursement, not ERISA. It operates like subrogation and is occasionally negotiable, so it is one of the few government plans where a reduction request may be worth making."
+  },
+  {
+   "layout": "content",
+   "kicker": "ERISA vs Government Health Plans",
+   "title": "Section 1 – Government Health Plans",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "6. Indian Health Service (IHS)"
+    },
+    {
+     "type": "p",
+     "text": "Full Name: Indian Health Service"
+    },
+    {
+     "type": "h",
+     "text": "Who It Covers / Qualifiers"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Native Americans",
+      "Alaska Natives"
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Type of Program: Federal/Tribal Health Program"
+    }
+   ],
+   "notes": "The Indian Health Service covers Native Americans and Alaska Natives. It is a federal and tribal health program with a statutory lien, and it is not ERISA. Its recovery right is authorized under 25 U.S.C. section 1621e, and the recovery goes to the tribe or to IHS. If a client received care through IHS, flag it early so the right party is notified."
+  },
+  {
+   "layout": "content",
+   "kicker": "ERISA vs Government Health Plans",
+   "title": "Section 1 – Government Health Plans",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "6. Indian Health Service (IHS)"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Lien Type: Statutory Lien",
+      "ERISA Relevant? No",
+      "Notes: Authorized under 25 U.S.C. §1621e; Recovery goes to tribe or IHS"
+     ]
+    }
+   ],
+   "notes": "The Indian Health Service covers Native Americans and Alaska Natives. It is a federal and tribal health program with a statutory lien, and it is not ERISA. Its recovery right is authorized under 25 U.S.C. section 1621e, and the recovery goes to the tribe or to IHS. If a client received care through IHS, flag it early so the right party is notified."
+  },
+  {
+   "layout": "content",
+   "kicker": "ERISA vs Government Health Plans",
+   "title": "Section 1 – Government Health Plans",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "7. FEHBP"
+    },
+    {
+     "type": "p",
+     "text": "Full Name: Federal Employees Health Benefits Program"
+    },
+    {
+     "type": "h",
+     "text": "Who It Covers / Qualifiers"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Federal Civilian Employees",
+      "Retirees",
+      "Eligible Dependents"
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Type of Program: Federal Dependent Health Program"
+    }
+   ],
+   "notes": "FEHBP, the Federal Employees Health Benefits Program, covers federal civilian employees, retirees and eligible dependents. It has mandatory reimbursement, and the slide marks it as ERISA relevant: the subrogation provisions are in the plan contracts, and the slide describes it as ERISA governed. So request the plan contract and handle it with the same care as an ERISA lien."
+  },
+  {
+   "layout": "content",
+   "kicker": "ERISA vs Government Health Plans",
+   "title": "Section 1 – Government Health Plans",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "7. FEHBP"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Lien Type: Mandatory Reimbursement",
+      "ERISA Relevant? Yes",
+      "Notes: Subrogation Provisions in Plan Contracts; ERISA governed"
+     ]
+    }
+   ],
+   "notes": "FEHBP, the Federal Employees Health Benefits Program, covers federal civilian employees, retirees and eligible dependents. It has mandatory reimbursement, and the slide marks it as ERISA relevant: the subrogation provisions are in the plan contracts, and the slide describes it as ERISA governed. So request the plan contract and handle it with the same care as an ERISA lien."
+  },
+  {
+   "layout": "content",
+   "kicker": "ERISA vs Government Health Plans",
+   "title": "Section 1 – Government Health Plans",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "8. Railroad Medicare / RRB Health Benefits"
+    },
+    {
+     "type": "p",
+     "text": "Full Name: Railroad Retirement Board Health Benefits Program"
+    },
+    {
+     "type": "h",
+     "text": "Who It Covers / Qualifiers"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Railroad Employees & Retirees",
+      "Dependents",
+      "Medicare Portion: follows MSP Rules",
+      "Private RRB Portion: may fall under ERISA"
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Type of Program: Federal Health Program for Railroad Workers"
+    }
+   ],
+   "notes": "Railroad Medicare and RRB health benefits cover railroad employees, retirees and dependents. It is a dual system. The Medicare portion follows Medicare Secondary Payer rules and carries a statutory lien. The private RRB portion has mandatory reimbursement and may fall under ERISA. So you need to know which portion paid the bills before you decide how to handle the lien."
+  },
+  {
+   "layout": "content",
+   "kicker": "ERISA vs Government Health Plans",
+   "title": "Section 1 – Government Health Plans",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "8. Railroad Medicare / RRB Health Benefits"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Lien Type: Statutory Lien (Medicare Portion) / Mandatory Reimbursement (Private Portion)",
+      "ERISA Relevant? Yes (if Private Plan)",
+      "Notes: Dual System: Medicare follows Statutory Rules, Private RRB Plans are ERISA governed"
+     ]
+    }
+   ],
+   "notes": "Railroad Medicare and RRB health benefits cover railroad employees, retirees and dependents. It is a dual system. The Medicare portion follows Medicare Secondary Payer rules and carries a statutory lien. The private RRB portion has mandatory reimbursement and may fall under ERISA. So you need to know which portion paid the bills before you decide how to handle the lien."
+  },
+  {
+   "layout": "content",
+   "kicker": "ERISA vs Government Health Plans",
+   "title": "Section 1 – Government Health Plans",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "9. CHIP"
+    },
+    {
+     "type": "p",
+     "text": "Full Name: Children's Health Insurance Program"
+    },
+    {
+     "type": "h",
+     "text": "Who It Covers / Qualifiers"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Children not eligible for Medicaid",
+      "Families with Income slightly above Medicaid Threshold"
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Type of Program: State + Federal Health Assistance Program"
+    }
+   ],
+   "notes": "CHIP, the Children's Health Insurance Program, covers children who are not eligible for Medicaid, in families with income slightly above the Medicaid threshold. It is a state and federal program with mandatory reimbursement that varies by state, and the slide lists it as ERISA relevant. Some states enforce a statutory lien similar to Medicaid, so check the state's rules."
+  },
+  {
+   "layout": "content",
+   "kicker": "ERISA vs Government Health Plans",
+   "title": "Section 1 – Government Health Plans",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "9. CHIP"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Lien Type: Mandatory Reimbursement (Varies)",
+      "ERISA Relevant? Yes",
+      "Notes: Some States enforce Statutory Lien similar to Medicaid; covers Preventive and medically Necessary Care"
+     ]
+    }
+   ],
+   "notes": "CHIP, the Children's Health Insurance Program, covers children who are not eligible for Medicaid, in families with income slightly above the Medicaid threshold. It is a state and federal program with mandatory reimbursement that varies by state, and the slide lists it as ERISA relevant. Some states enforce a statutory lien similar to Medicaid, so check the state's rules."
+  },
+  {
+   "layout": "content",
+   "kicker": "ERISA vs Government Health Plans",
+   "title": "Section 1 – Government Health Plans: Summary",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "1. Medicare: Federal, Non-negotiable Statutory Lien; covers Elderly, Disabled, ESRD, ALS.",
+      "2. Medicaid: Income-based; EPSDT ensures Comprehensive Care for Children; Prenatal/Postpartum Coverage for Pregnant Women; Statutory Lien applies."
+     ]
+    },
+    {
+     "type": "h",
+     "text": "How it works"
+    },
+    {
+     "type": "list",
+     "items": [
+      "The employer pays the claims",
+      "The plan documents set the rights",
+      "Federal ERISA rules govern the lien"
+     ]
+    }
+   ],
+   "notes": "Here is the summary of section one. Medicare is a federal, non-negotiable statutory lien covering the elderly, disabled, ESRD and ALS. Medicaid is income-based and its statutory lien applies. ERISA relevance only applies to FEHBP and private RRB benefits. And lien strength: a statutory lien is mandatory and very difficult to reduce, while mandatory reimbursement or subrogation is potentially negotiable, especially for ERISA plans."
+  },
+  {
+   "layout": "content",
+   "kicker": "ERISA vs Government Health Plans",
+   "title": "Section 1 – Government Health Plans: Summary",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "3. ERISA Relevance: Only applies to FEHBP and Private RRB Health Benefits.",
+      "4. Lien Strength: Statutory Lien = mandatory, very difficult to reduce · Mandatory Reimbursement / Subrogation = potentially Negotiable, especially ERISA Plans"
+     ]
+    }
+   ],
+   "notes": "Here is the summary of section one. Medicare is a federal, non-negotiable statutory lien covering the elderly, disabled, ESRD and ALS. Medicaid is income-based and its statutory lien applies. ERISA relevance only applies to FEHBP and private RRB benefits. And lien strength: a statutory lien is mandatory and very difficult to reduce, while mandatory reimbursement or subrogation is potentially negotiable, especially for ERISA plans."
+  },
+  {
+   "layout": "content",
+   "kicker": "ERISA vs Government Health Plans",
+   "title": "Section 2 – Private ERISA Plans",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Private ERISA Plan — Who It Covers / Qualifiers"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Employees of the Sponsoring Company, Retirees, and Dependents as defined by the Plan.",
+      "Eligibility and Coverage are defined by the Plan Contract, not by Age or Disability Statutes."
+     ]
+    },
+    {
+     "type": "h",
+     "text": "Type of Program"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Employer-sponsored Health Plans for Private Companies (could include Large Corporations, Small Businesses, or Union Plans).",
+      "Governed under ERISA (Employee Retirement Income Security Act of 1974)."
+     ]
+    }
+   ],
+   "notes": "Section two is private ERISA plans. They cover employees of the sponsoring company, retirees and dependents, as the plan defines. They are employer-sponsored plans governed by ERISA. There is no statutory lien; the plan documents and subrogation clauses define the right to reimbursement. Unlike Medicare and Medicaid, ERISA plans can sometimes reduce liens if charges are unrelated, there is hardship, or the plan language is ambiguous or restrictive."
+  },
+  {
+   "layout": "content",
+   "kicker": "ERISA vs Government Health Plans",
+   "title": "Section 2 – Private ERISA Plans",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Private ERISA Plan — Lien / Subrogation Rules"
+    },
+    {
+     "type": "list",
+     "items": [
+      "No Statutory Lien like Medicare or Medicaid.",
+      "The Plan's Plan Documents and Subrogation Clauses define the Right to reimbursement.",
+      "Lien Recovery depends on: whether the Treatment was related to the Accident; whether the Plan's Subrogation/Reimbursement Clauses are enforceable.",
+      "Negotiation is possible and often necessary."
+     ]
+    },
+    {
+     "type": "h",
+     "text": "Negotiation Potential"
+    },
+    {
+     "type": "p",
+     "text": "Unlike Medicare/Medicaid, ERISA Plans can sometimes reduce Liens IF:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Charges are unrelated to the Accident.",
+      "There is a Hardship Situation (Client would receive nothing otherwise).",
+      "The Plan Language is ambiguous or restrictive."
+     ]
+    }
+   ],
+   "notes": "Section two is private ERISA plans. They cover employees of the sponsoring company, retirees and dependents, as the plan defines. They are employer-sponsored plans governed by ERISA. There is no statutory lien; the plan documents and subrogation clauses define the right to reimbursement. Unlike Medicare and Medicaid, ERISA plans can sometimes reduce liens if charges are unrelated, there is hardship, or the plan language is ambiguous or restrictive."
+  },
+  {
+   "layout": "content",
+   "kicker": "ERISA vs Government Health Plans",
+   "title": "Section 3 – Quick Comparison Table",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Feature — Private ERISA Plan · Government Plan (e.g., Medicare/Medicaid)"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Governing Law — Federal ERISA Rules · Federal Statutes + State Regulations",
+      "Subrogation — Enforceable via Plan Terms · Statutory Recovery Rules; often mandatory",
+      "Flexibility in Negotiation — Moderate; Lien Reductions possible · Limited; Strict Recovery Formulas",
+      "Coverage Scope — Based on Plan Documents · Broad Statutory Coverage; Uniform Rules",
+      "Coordination with Other Insurance — Allowed, but Plan Rules apply · Often preempts Other Insurance (Medicare Secondary Payer Rules)"
+     ]
+    }
+   ],
+   "notes": "This table compares private ERISA plans with government plans like Medicare and Medicaid. ERISA plans follow federal ERISA rules and enforce subrogation through plan terms. Government plans run on federal statutes and state regulations, with statutory recovery that is often mandatory. Negotiation flexibility is moderate for ERISA and limited for government plans. Coverage depends on plan documents for ERISA, versus broad uniform statutory rules for government plans."
+  },
+  {
+   "layout": "content",
+   "kicker": "Reference",
+   "title": "Cheat Sheets",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Government Health Plans and Lien Cheat Sheet",
+       "text": "A quick reference of each plan, who it covers, its lien type and whether ERISA applies."
+      },
+      {
+       "title": "Private ERISA Health Plans Cheat Sheet",
+       "text": "Coverage rules, subrogation rights, negotiation strategies and a comparison with government plans."
+      }
+     ]
+    }
+   ],
+   "notes": "Here are two cheat sheets to keep at your desk. On the left, the Government Health Plans and Lien Cheat Sheet gives a quick reference of each plan, who it covers, its lien type and whether ERISA applies. On the right, the Private ERISA Health Plans Cheat Sheet summarizes coverage rules, subrogation rights, negotiation strategies and a comparison with government plans. Use them as a quick check, not a replacement for the plan documents."
+  },
+  {
+   "layout": "content",
+   "kicker": "Wrap-Up",
+   "title": "Key Takeaways",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Early Identification prevents Settlement Delays",
+      "ERISA Liens Override State Law",
+      "Documentation & Authorization are essential"
+     ]
+    }
+   ],
+   "notes": "Let's lock in the takeaways. Early identification prevents settlement delays. ERISA liens override state law. Documentation and authorization are essential. Negotiation is possible but limited, so always escalate to the attorney. And compliance ensures smooth disbursement. If you remember one thing, it is that finding ERISA late is what causes held settlements. Next, we look at some real sample documents."
+  },
+  {
+   "layout": "content",
+   "kicker": "Wrap-Up",
+   "title": "Key Takeaways",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Negotiation is possible but limited → always escalate to Attorney",
+      "Compliance ensures Smooth Disbursement"
+     ]
+    }
+   ],
+   "notes": "Let's lock in the takeaways. Early identification prevents settlement delays. ERISA liens override state law. Documentation and authorization are essential. Negotiation is possible but limited, so always escalate to the attorney. And compliance ensures smooth disbursement. If you remember one thing, it is that finding ERISA late is what causes held settlements. Next, we look at some real sample documents."
+  },
+  {
+   "layout": "content",
+   "kicker": "Sample",
+   "title": "Sample: ERISA Reduction Form to Complete",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "A sample ERISA reduction form. The highlighted section lists what the plan wants before it will consider a reduction: global settlement details, policy limits, an itemized list of medical liens, case costs, out-of-pocket expenses, attorney fees, whether treatment is ongoing, wage loss, and a synopsis of why the plan should reduce."
+    }
+   ],
+   "notes": "This is a sample ERISA reduction form. The highlighted section lists what the plan wants before it will consider a reduction: the global settlement details, policy limits, an itemized list of medical liens, case costs, out-of-pocket expenses, attorney fees, whether treatment is ongoing, wage loss and a synopsis of why the plan should reduce. Gather every item before you submit, because missing information means the request is not considered."
+  },
+  {
+   "layout": "content",
+   "kicker": "Sample",
+   "title": "Sample: Optum Final Lien with Updated Claims List",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "A sample Optum final lien package: a fax cover sheet and the letter stating the final lien amount, with an updated claims list."
+    }
+   ],
+   "notes": "This sample shows an Optum final lien package, starting with the fax cover sheet and the letter stating the final amount. When a final lien arrives, compare it against the earlier figures and the claims list, confirm the amount and any deadline, and upload it to the file. The final lien is the number that goes on the closing statement, so check it carefully."
+  },
+  {
+   "layout": "content",
+   "kicker": "Sample",
+   "title": "Sample: Optum Final Lien with Updated Claims List",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Continuation of the Optum final lien sample: the updated claims list itemizing each paid claim behind the final lien amount."
+    }
+   ],
+   "notes": "This page continues the Optum final lien with the updated claims list. Review each line against the medical records and the accident date. Any charge that is not accident-related is something to flag for the attorney before payment. Once the final amount is confirmed, record it in the lien tracking module so the net sheet and closing statement use the right figure."
+  },
+  {
+   "layout": "content",
+   "kicker": "Sample",
+   "title": "Sample Medical Benefit – Menasha Corporation (Anthem)",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "A sample employer medical benefit booklet administered by Anthem. Its plan administration page names the plan sponsor and the type of administration, the information needed to decide whether the plan is self-funded and governed by ERISA."
+    }
+   ],
+   "notes": "This is a sample medical benefit booklet for Menasha Corporation, administered by Anthem. Look at the plan administration page on the right. It names the plan sponsor and the type of administration, which is exactly the information you need to decide whether the plan is self-funded and governed by ERISA. This is why we request the plan documents instead of relying on the insurance card."
+  },
+  {
+   "layout": "section",
+   "kicker": "Lien Negotiator",
+   "title": "Government Health Plans & Lien Management",
+   "subtitle": "How Medicare, Medicaid, VA, and ERISA Plans are Processed in PI Cases",
+   "blocks": [],
+   "notes": "Now we shift to government health plans and lien management: how Medicare, Medicaid, the VA and ERISA plans are processed in personal injury cases. Each has its own workflow. As we go, notice the shared pattern of identify, notify, get the amount, resolve and close with proof of release, and notice where each plan differs."
+  },
+  {
+   "layout": "content",
+   "kicker": "Government Health Plans & Lien Management",
+   "title": "ERISA vs Government Health Plan Liens",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Feature — ERISA Plans · Government Health Plans"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Governing Law — Federal ERISA + Plan Contract · Federal Statutes",
+      "Who Controls Rights — Employer Plan Documents · Government Agency",
+      "Negotiation Flexibility — Moderate – Case Law, Equity · Limited – Formula-based or statutory",
+      "Reduction Authority — Sometimes · Rare / strict",
+      "Documentation Driven — Yes · Yes – Strict Deadlines"
+     ]
+    }
+   ],
+   "notes": "This table sets ERISA liens against government plan liens. ERISA rights come from federal law plus the plan contract, controlled by the employer's plan documents. Government rights come from federal statutes, controlled by a government agency. Negotiation is moderate for ERISA and limited for government plans, which are formula-based or statutory. Both are documentation driven, but government plans add strict deadlines, so watch the dates."
+  },
+  {
+   "layout": "content",
+   "kicker": "Government Health Plan Lien Prioritization",
+   "title": "Big Four vs. Non-Priority Plans",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Category — Plan Types · Receptionist/VA Action · Notes"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Priority (Chase Immediately) — ERISA (Private), Medicare, VA, Tricare · Send Letter of Representation automatically, regardless of whether a Lien Notice is received · These Plans have Absolute Rights to recover. Early Action prevents Settlement Delays.",
+      "Non-Priority (Wait & Review) — Medicaid, PEBA (SC), Marketplace (Ambetter) · Do not proactively Chase. Wait for a Lien Notice from the Plan · These Plans may send Notices late. If no Notice is received, generally not liable to pay. PEBA is SC-specific. Minor Settlements may require Early Attention"
+     ]
+    }
+   ],
+   "notes": "This slide tells you which plans to chase. The big four, private ERISA, Medicare, the VA and TRICARE, are priority: send a letter of representation automatically, whether or not a lien notice arrives, because they have absolute recovery rights. Medicaid, PEBA in South Carolina and Marketplace plans like Ambetter are non-priority: wait for a lien notice. Minor settlements may still need early attention."
+  },
+  {
+   "layout": "content",
+   "kicker": "Government Health Plans & Lien Management",
+   "title": "Medicare Lien Workflow – Step by Step",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "1. Identify Medicare Involvement – Age 65+, SSDI, ESRD, ALS",
+      "2. Report PI Claim to BCRC (Benefits Coordination & Recovery Center) – provide Accident and Client Info",
+      "3. Conditional Payment Letter (CPL) – Review for Unrelated Services"
+     ]
+    }
+   ],
+   "notes": "Here is the Medicare lien workflow at a glance. Identify Medicare involvement, report the claim to the BCRC, receive and review the Conditional Payment Letter, dispute unrelated charges, receive the Final Demand Letter, and then pay and close the case with proof of satisfaction. The next six slides take each step in turn. Remember we pay from the final demand, not the conditional payment letter."
+  },
+  {
+   "layout": "content",
+   "kicker": "Government Health Plans & Lien Management",
+   "title": "Medicare Lien Workflow – Step by Step",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "4. Review & Dispute Unrelated Charges – submit Records or Physician Letters",
+      "5. Final Demand Letter – receive Final Amount owed",
+      "6. Payment & Case Closure – Payment, Proof of Satisfaction, upload to Case File"
+     ]
+    }
+   ],
+   "notes": "Here is the Medicare lien workflow at a glance. Identify Medicare involvement, report the claim to the BCRC, receive and review the Conditional Payment Letter, dispute unrelated charges, receive the Final Demand Letter, and then pay and close the case with proof of satisfaction. The next six slides take each step in turn. Remember we pay from the final demand, not the conditional payment letter."
+  },
+  {
+   "layout": "content",
+   "kicker": "Medicare Lien Workflow",
+   "title": "Step 1: Identify Medicare Involvement",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Client is:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "65+",
+      "Disabled (SSDI)"
+     ]
+    },
+    {
+     "type": "h",
+     "text": "How it works"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Report the claim to the BCRC",
+      "Review the Conditional Payment Letter",
+      "Pay the final demand; get it closed"
+     ]
+    }
+   ],
+   "notes": "Step one is identifying Medicare involvement. The client is on Medicare if they are sixty-five or older, disabled and receiving SSDI, or have end-stage renal disease or ALS. Look for Medicare EOBs in the file. If any of these apply, Medicare is involved, and its lien must be reported and resolved before any money goes to the client."
+  },
+  {
+   "layout": "content",
+   "kicker": "Medicare Lien Workflow",
+   "title": "Step 1: Identify Medicare Involvement",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "ESRD or ALS",
+      "Look for Medicare EOBs"
+     ]
+    }
+   ],
+   "notes": "Step one is identifying Medicare involvement. The client is on Medicare if they are sixty-five or older, disabled and receiving SSDI, or have end-stage renal disease or ALS. Look for Medicare EOBs in the file. If any of these apply, Medicare is involved, and its lien must be reported and resolved before any money goes to the client."
+  },
+  {
+   "layout": "content",
+   "kicker": "Medicare Lien Workflow",
+   "title": "Step 2: Report PI Claim to BCRC",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Report PI Claim to Benefits Coordination & Recovery Center (BCRC). Provide:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Accident Details",
+      "Attorney Information"
+     ]
+    }
+   ],
+   "notes": "Step two is reporting the personal injury claim to the Benefits Coordination and Recovery Center, the BCRC. Provide the accident details, attorney information and insurance information. The pinned note explains why: Medicare is a secondary payer by law, so when another party is responsible for the injury, Medicare expects to be repaid from the settlement."
+  },
+  {
+   "layout": "content",
+   "kicker": "Medicare Lien Workflow",
+   "title": "Step 2: Report PI Claim to BCRC",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Insurance Information"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "📌 Medicare is a Secondary Payer by Law"
+    }
+   ],
+   "notes": "Step two is reporting the personal injury claim to the Benefits Coordination and Recovery Center, the BCRC. Provide the accident details, attorney information and insurance information. The pinned note explains why: Medicare is a secondary payer by law, so when another party is responsible for the injury, Medicare expects to be repaid from the settlement."
+  },
+  {
+   "layout": "content",
+   "kicker": "Medicare Lien Workflow",
+   "title": "Step 3: Conditional Payment Letter (CPL)",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Medicare issues a Conditional Payment Letter. Includes:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "List of Accident-related Medical Payments",
+      "Dates of Service"
+     ]
+    }
+   ],
+   "notes": "Step three: Medicare issues a Conditional Payment Letter, the CPL. It includes a list of the medical payments Medicare thinks are accident-related, the dates of service and the provider names. The pinned note is important. The CPL is a preliminary lien, not the final amount, so never pay from it and never put it on the closing statement as the final figure."
+  },
+  {
+   "layout": "content",
+   "kicker": "Medicare Lien Workflow",
+   "title": "Step 3: Conditional Payment Letter (CPL)",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Provider Names"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "📌 This is a Preliminary Lien, not the Final Amount"
+    }
+   ],
+   "notes": "Step three: Medicare issues a Conditional Payment Letter, the CPL. It includes a list of the medical payments Medicare thinks are accident-related, the dates of service and the provider names. The pinned note is important. The CPL is a preliminary lien, not the final amount, so never pay from it and never put it on the closing statement as the final figure."
+  },
+  {
+   "layout": "content",
+   "kicker": "Medicare Lien Workflow",
+   "title": "Step 4: Review & Dispute Unrelated Charges",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "📌 This is the ONLY Stage where Reductions are possible"
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Carefully review CPL for:",
+       "text": "Unrelated Medical Treatment · Pre-existing Conditions · Incorrect Dates of Service"
+      },
+      {
+       "title": "If needed, submit Disputes with:",
+       "text": "Medical Records · Physician Statements · Timeline Clarification"
+      }
+     ]
+    }
+   ],
+   "notes": "Step four is reviewing and disputing unrelated charges. Carefully review the CPL for unrelated treatment, pre-existing conditions and incorrect dates of service. If needed, submit disputes with medical records, physician statements or a timeline clarification. The pinned note is the one to remember: this is the only stage where reductions are possible, so do the review thoroughly before the final demand is issued."
+  },
+  {
+   "layout": "content",
+   "kicker": "Medicare Lien Workflow",
+   "title": "Step 5: Final Demand Letter",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Issued after Settlement is finalized. States:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Final Lien Amount owed",
+      "Payment Deadline (usually 60 Days)"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "📌 Failure to pay on Time may result in Penalties and Interest"
+    }
+   ],
+   "notes": "Step five is the Final Demand Letter. It is issued after the settlement is finalized, and it states the final lien amount owed and the payment deadline, usually sixty days. Put that deadline on the calendar the day the letter arrives, because failure to pay on time may result in penalties and interest, which come out of the client's money."
+  },
+  {
+   "layout": "content",
+   "kicker": "Medicare Lien Workflow",
+   "title": "Step 6: Payment & Case Closure",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Submit Payment to Medicare"
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Obtain:",
+       "text": "Proof of Payment · Case Closure Confirmation"
+      },
+      {
+       "title": "Upload Documentation to:",
+       "text": "Case Management System · Lien Tracking Module"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "📌 Case is not closed until Medicare confirms Satisfaction"
+    }
+   ],
+   "notes": "Step six is payment and case closure. Submit payment to Medicare, then obtain proof of payment and the case closure confirmation. Upload that documentation to the case management system and the lien tracking module. The case is not closed until Medicare confirms satisfaction, so follow up until you have that confirmation in the file."
+  },
+  {
+   "layout": "content",
+   "kicker": "Medicaid Lien Workflow",
+   "title": "Step 1: Identify Medicaid Coverage",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "📌 Medicaid is the Payer of Last Resort"
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Client qualifies as:",
+       "text": "Low-income · Child (EPSDT Coverage) · Disabled · Pregnant"
+      },
+      {
+       "title": "Look for:",
+       "text": "State Medicaid Cards · Medicaid EOBs"
+      }
+     ]
+    }
+   ],
+   "notes": "Now the Medicaid workflow. Step one is identifying Medicaid coverage. The client may qualify as low-income, as a child under EPSDT coverage, as disabled, or as pregnant. Look for state Medicaid cards and Medicaid EOBs. Remember that Medicaid is the payer of last resort, which means other coverage, including the settlement, is expected to pay first."
+  },
+  {
+   "layout": "content",
+   "kicker": "Medicaid Lien Workflow",
+   "title": "Step 2: Notify the State Medicaid Agency",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Notify the State Medicaid Recovery Unit. Provide:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Accident Details",
+      "Attorney Information"
+     ]
+    },
+    {
+     "type": "h",
+     "text": "How it works"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Report the claim to the BCRC",
+      "Review the Conditional Payment Letter",
+      "Pay the final demand; get it closed"
+     ]
+    }
+   ],
+   "notes": "Step two is notifying the state Medicaid agency's recovery unit. Provide the accident details, attorney information and the claim status. Each state has its own Medicaid recovery process, so check which unit handles recovery in the client's state and what forms it requires before you send anything."
+  },
+  {
+   "layout": "content",
+   "kicker": "Medicaid Lien Workflow",
+   "title": "Step 2: Notify the State Medicaid Agency",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Claim Status"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "📌 Each State has its Own Medicaid Recovery Process"
+    }
+   ],
+   "notes": "Step two is notifying the state Medicaid agency's recovery unit. Provide the accident details, attorney information and the claim status. Each state has its own Medicaid recovery process, so check which unit handles recovery in the client's state and what forms it requires before you send anything."
+  },
+  {
+   "layout": "content",
+   "kicker": "Medicaid Lien Workflow",
+   "title": "Step 3: Request Medicaid Lien Amount",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Request Statutory Lien Calculation. Medicaid provides:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Accident-related Medical Payments",
+      "Total Lien Amount claimed"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "📌 Medicaid Liens are limited to Medical Expenses only"
+    }
+   ],
+   "notes": "Step three is requesting the Medicaid lien amount. Ask for the statutory lien calculation. Medicaid provides the accident-related medical payments and the total lien amount it claims. Medicaid liens are limited to medical expenses only, so review the list and make sure nothing else has been included in the amount claimed."
+  },
+  {
+   "layout": "content",
+   "kicker": "Medicaid Lien Workflow",
+   "title": "Step 4: Apply State-Specific Rules",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Medicaid Lien Rules vary by State. Some States allow:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Proportional Reductions",
+      "Attorney Fee Offsets"
+     ]
+    }
+   ],
+   "notes": "Step four is applying the state-specific rules. Medicaid lien rules vary by state. Some states allow proportional reductions, attorney fee offsets or client hardship considerations. State law controls how any reduction is calculated, so the attorney decides which rule applies to the file. Your job is to know the state and gather the numbers."
+  },
+  {
+   "layout": "content",
+   "kicker": "Medicaid Lien Workflow",
+   "title": "Step 4: Apply State-Specific Rules",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Client Hardship Considerations"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "📌 State Law controls how Reductions are calculated"
+    }
+   ],
+   "notes": "Step four is applying the state-specific rules. Medicaid lien rules vary by state. Some states allow proportional reductions, attorney fee offsets or client hardship considerations. State law controls how any reduction is calculated, so the attorney decides which rule applies to the file. Your job is to know the state and gather the numbers."
+  },
+  {
+   "layout": "content",
+   "kicker": "Medicaid Lien Workflow",
+   "title": "Step 5: Negotiate (If Allowed)",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Negotiation depends on State Statute. Consider:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Settlement Amount",
+      "Attorney Fees and Costs"
+     ]
+    }
+   ],
+   "notes": "Step five is negotiating, if the state allows it. Negotiation depends on the state statute. Consider the settlement amount, the attorney fees and costs, and the client's net recovery when building the request. The warning matters: not all states allow negotiation, so confirm with the attorney before you ask for a reduction."
+  },
+  {
+   "layout": "content",
+   "kicker": "Medicaid Lien Workflow",
+   "title": "Step 5: Negotiate (If Allowed)",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Client's Net Recovery"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "⚠️ Not all States allow Negotiation"
+    }
+   ],
+   "notes": "Step five is negotiating, if the state allows it. Negotiation depends on the state statute. Consider the settlement amount, the attorney fees and costs, and the client's net recovery when building the request. The warning matters: not all states allow negotiation, so confirm with the attorney before you ask for a reduction."
+  },
+  {
+   "layout": "content",
+   "kicker": "Medicaid Lien Workflow",
+   "title": "Step 6: Payment & Case Closure",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Submit Payment to State Medicaid Agency. Obtain:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Lien Release",
+      "Satisfaction Confirmation"
+     ]
+    }
+   ],
+   "notes": "Step six is payment and case closure. Submit payment to the state Medicaid agency and obtain the lien release and satisfaction confirmation. Upload the documents to the case file and the lien tracking system. The case is not closed until the lien release is confirmed, so keep following up until it is in the file."
+  },
+  {
+   "layout": "content",
+   "kicker": "Medicaid Lien Workflow",
+   "title": "Step 6: Payment & Case Closure",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Upload Documents to: Case File · Lien Tracking System"
+    },
+    {
+     "type": "callout",
+     "text": "📌 Case is not closed until Lien Release is confirmed"
+    }
+   ],
+   "notes": "Step six is payment and case closure. Submit payment to the state Medicaid agency and obtain the lien release and satisfaction confirmation. Upload the documents to the case file and the lien tracking system. The case is not closed until the lien release is confirmed, so keep following up until it is in the file."
+  },
+  {
+   "layout": "content",
+   "kicker": "VA Health Care Lien Workflow",
+   "title": "Step 1: Identify VA Coverage",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Determine if the Client received Care at:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "VA Hospital",
+      "VA Clinic"
+     ]
+    },
+    {
+     "type": "h",
+     "text": "How it works"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Report the claim to the BCRC",
+      "Review the Conditional Payment Letter",
+      "Pay the final demand; get it closed"
+     ]
+    }
+   ],
+   "notes": "Now the VA workflow. Step one is identifying VA coverage. Determine whether the client received care at a VA hospital or VA clinic. Only accident-related care is subject to the lien. Check EOBs, VA medical records or provider letters to find out where the client was treated."
+  },
+  {
+   "layout": "content",
+   "kicker": "VA Health Care Lien Workflow",
+   "title": "Step 1: Identify VA Coverage",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "📌 Only Accident-related Care is subject to Lien"
+    },
+    {
+     "type": "callout",
+     "text": "📌 Check EOBs, VA Medical Records, or Provider Letters"
+    }
+   ],
+   "notes": "Now the VA workflow. Step one is identifying VA coverage. Determine whether the client received care at a VA hospital or VA clinic. Only accident-related care is subject to the lien. Check EOBs, VA medical records or provider letters to find out where the client was treated."
+  },
+  {
+   "layout": "content",
+   "kicker": "VA Health Care Lien Workflow",
+   "title": "Step 2: VA Assertion of Claim",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "VA asserts Lien under 38 U.S.C. §1729",
+      "Claims Reimbursement from Client Settlement"
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Provide to VA: Accident Details · Attorney Information · Insurance Details"
+    }
+   ],
+   "notes": "Step two is the VA's assertion of its claim. The VA asserts its lien under 38 U.S.C. section 1729 and claims reimbursement from the client's settlement. Provide the VA with the accident details, attorney information and insurance details. The VA must be notified of the personal injury claim, and timely reporting prevents disputes or delays later."
+  },
+  {
+   "layout": "content",
+   "kicker": "VA Health Care Lien Workflow",
+   "title": "Step 2: VA Assertion of Claim",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "📌 VA must be notified of the PI Claim"
+    },
+    {
+     "type": "callout",
+     "text": "📌 Timely Reporting prevents Disputes or Delays"
+    }
+   ],
+   "notes": "Step two is the VA's assertion of its claim. The VA asserts its lien under 38 U.S.C. section 1729 and claims reimbursement from the client's settlement. Provide the VA with the accident details, attorney information and insurance details. The VA must be notified of the personal injury claim, and timely reporting prevents disputes or delays later."
+  },
+  {
+   "layout": "content",
+   "kicker": "VA Health Care Lien Workflow",
+   "title": "Step 3: Request Itemized Charges",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Request Detailed Breakdown of Charges from VA. Review carefully for:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Accident Relation",
+      "Dates of Service",
+      "Services not covered or unrelated"
+     ]
+    }
+   ],
+   "notes": "Step three is requesting itemized charges. Ask the VA for a detailed breakdown of charges and review it carefully for accident relation, dates of service, and services that are not covered or unrelated. Only accident-related treatment can be reimbursed, and documentation is key for both the review and any negotiation."
+  },
+  {
+   "layout": "content",
+   "kicker": "VA Health Care Lien Workflow",
+   "title": "Step 3: Request Itemized Charges",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "📌 Only Accident-related Treatment can be reimbursed"
+    },
+    {
+     "type": "callout",
+     "text": "📌 Documentation is key for Review and Negotiation"
+    }
+   ],
+   "notes": "Step three is requesting itemized charges. Ask the VA for a detailed breakdown of charges and review it carefully for accident relation, dates of service, and services that are not covered or unrelated. Only accident-related treatment can be reimbursed, and documentation is key for both the review and any negotiation."
+  },
+  {
+   "layout": "content",
+   "kicker": "VA Health Care Lien Workflow",
+   "title": "Step 4: Limited Negotiation",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "VA may allow:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Reductions based on Hardship",
+      "Adjustments according to Statutory Formulas"
+     ]
+    }
+   ],
+   "notes": "Step four is limited negotiation. The VA may allow reductions based on hardship, or adjustments according to statutory formulas. But negotiation is very limited compared to ERISA, and most reductions require attorney review. So prepare the hardship facts and the numbers, and let the attorney decide whether to make the request."
+  },
+  {
+   "layout": "content",
+   "kicker": "VA Health Care Lien Workflow",
+   "title": "Step 4: Limited Negotiation",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "⚠️ Negotiation is very limited compared to ERISA"
+    },
+    {
+     "type": "callout",
+     "text": "📌 Most Reductions require Attorney Review"
+    }
+   ],
+   "notes": "Step four is limited negotiation. The VA may allow reductions based on hardship, or adjustments according to statutory formulas. But negotiation is very limited compared to ERISA, and most reductions require attorney review. So prepare the hardship facts and the numbers, and let the attorney decide whether to make the request."
+  },
+  {
+   "layout": "content",
+   "kicker": "VA Health Care Lien Workflow",
+   "title": "Step 5: Payment & Case Closure",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Submit Payment to VA for Final Lien Amount",
+      "Obtain Proof of Satisfaction / Release",
+      "Upload to Case File and Lien Tracking System"
+     ]
+    }
+   ],
+   "notes": "The last step is payment and case closure. Submit payment to the VA for the final lien amount, obtain proof of satisfaction or a release, and upload it to the case file and the lien tracking system. The lien is not closed until the release is confirmed, and good documentation keeps the firm compliant and avoids liability."
+  },
+  {
+   "layout": "content",
+   "kicker": "VA Health Care Lien Workflow",
+   "title": "Step 5: Payment & Case Closure",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "📌 Lien is not considered closed until Release is confirmed"
+    },
+    {
+     "type": "callout",
+     "text": "📌 Documentation ensures Compliance and avoids Liability"
+    }
+   ],
+   "notes": "The last step is payment and case closure. Submit payment to the VA for the final lien amount, obtain proof of satisfaction or a release, and upload it to the case file and the lien tracking system. The lien is not closed until the release is confirmed, and good documentation keeps the firm compliant and avoids liability."
+  },
+  {
+   "layout": "content",
+   "kicker": "TRICARE / Other Rare Government Plans",
+   "title": "Other Rare Government Plans",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "TRICARE"
+    },
+    {
+     "type": "p",
+     "text": "Full Name: TRICARE"
+    },
+    {
+     "type": "h",
+     "text": "Who It Covers / Qualifiers"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Active Duty Service Members",
+      "Retired Military Personnel",
+      "National Guard and Reserve Members",
+      "Eligible Family Members of active/retired military",
+      "Survivors of Deceased Service Members"
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Notes: Subrogation via Humana Military; Process similar to ERISA in Documentation but Federal Statutory Rules apply"
+    }
+   ],
+   "notes": "These next slides cover TRICARE and other rare government plans. TRICARE covers active duty service members, retired military, National Guard and Reserve members, eligible family members, and survivors of deceased service members. Subrogation runs through Humana Military. The documentation process is similar to ERISA, but federal statutory rules apply, so treat it as a priority lien."
+  },
+  {
+   "layout": "content",
+   "kicker": "TRICARE / Other Rare Government Plans",
+   "title": "Other Rare Government Plans",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "CHAMPVA"
+    },
+    {
+     "type": "p",
+     "text": "Full Name: Civilian Health and Medical Program of the Department of Veterans Affairs"
+    },
+    {
+     "type": "h",
+     "text": "Who It Covers / Qualifiers"
+    },
+    {
+     "type": "p",
+     "text": "Spouses, Children, and Survivors of Veterans who:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Are not eligible for TRICARE",
+      "Had a Service-connected Disability or died from a Service-connected Condition"
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Notes: Operates like a Dependent VA Plan; Statutory Reimbursement; rarely negotiable, typically handled via Claim Submission and Itemized Review"
+    }
+   ],
+   "notes": "CHAMPVA covers spouses, children and survivors of veterans who are not eligible for TRICARE and whose veteran had a service-connected disability or died from a service-connected condition. It operates like a dependent VA plan with statutory reimbursement. It is rarely negotiable and is typically handled through claim submission and an itemized review."
+  },
+  {
+   "layout": "content",
+   "kicker": "TRICARE / Other Rare Government Plans",
+   "title": "Other Rare Government Plans",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "IHS"
+    },
+    {
+     "type": "p",
+     "text": "Full Name: Indian Health Service Health Program"
+    },
+    {
+     "type": "h",
+     "text": "Who It Covers / Qualifiers"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Native Americans",
+      "Alaska Natives",
+      "Must meet Tribal Enrollment or Eligibility Criteria",
+      "Provides Care at IHS Facilities, Tribal Health Programs, and Urban Indian Health Programs"
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Notes: Recovery Rights go to the Tribe or IHS; often statutory and non-negotiable; may require tribal-specific Forms"
+    }
+   ],
+   "notes": "The Indian Health Service program covers Native Americans and Alaska Natives who meet tribal enrollment or eligibility criteria, with care at IHS facilities, tribal programs and urban Indian health programs. Recovery rights go to the tribe or IHS, are often statutory and non-negotiable, and may require tribal-specific forms, so confirm which forms apply early."
+  },
+  {
+   "layout": "content",
+   "kicker": "TRICARE / Other Rare Government Plans",
+   "title": "Other Rare Government Plans",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "FEHBP"
+    },
+    {
+     "type": "p",
+     "text": "Full Name: Federal Employees Health Benefits Program"
+    },
+    {
+     "type": "h",
+     "text": "Who It Covers / Qualifiers"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Federal Civilian Employees",
+      "Retired Federal Employees",
+      "Eligible Dependents of Federal Employees or Retirees"
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Notes: ERISA-governed for Private Plans; Subrogation Rules in Plan Contracts; some Plans allow Negotiation; treat like ERISA if Self-funded"
+    }
+   ],
+   "notes": "FEHBP covers federal civilian employees, retired federal employees and their eligible dependents. The slide describes it as ERISA-governed for private plans, with the subrogation rules in the plan contracts. Some plans allow negotiation. The practical instruction is to treat it like ERISA if it is self-funded, so request the plan contract."
+  },
+  {
+   "layout": "content",
+   "kicker": "TRICARE / Other Rare Government Plans",
+   "title": "Other Rare Government Plans",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "PEBA"
+    },
+    {
+     "type": "p",
+     "text": "Full Name: Public Employee Benefit Authority (South Carolina)"
+    },
+    {
+     "type": "h",
+     "text": "Who It Covers / Qualifiers"
+    },
+    {
+     "type": "list",
+     "items": [
+      "South Carolina State Employees",
+      "Public School Employees",
+      "Retirees of State and Public Agencies",
+      "Eligible Dependents"
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Notes: Treated like Medicaid in Practice; do not proactively chase unless Lien Notice received; State-specific Procedures"
+    }
+   ],
+   "notes": "PEBA, the Public Employee Benefit Authority in South Carolina, covers state employees, public school employees, retirees of state and public agencies, and eligible dependents. In practice it is treated like Medicaid: do not proactively chase it unless a lien notice is received, and follow the state-specific procedures when one arrives."
+  },
+  {
+   "layout": "content",
+   "kicker": "Sample",
+   "title": "Sample: TRICARE Subrogation Acknowledgment & Referral Letter",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "A sample letter from Humana Military confirming the subrogation inquiry was received and that the claim has been referred to the appropriate military claims office for recovery."
+    }
+   ],
+   "notes": "This is a sample TRICARE subrogation acknowledgment and referral letter from Humana Military. It confirms the subrogation inquiry was received and explains that the claim has been referred to the appropriate military claims office for recovery. Note who the letter tells you to contact next and record it in the file, because that office, not Humana, handles the recovery from here."
+  },
+  {
+   "layout": "content",
+   "kicker": "Sample",
+   "title": "Sample: TRICARE Information Form (Blank)",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "A blank TRICARE information form that collects the accident details, the beneficiary's information and the attorney's information TRICARE needs to open its recovery file."
+    }
+   ],
+   "notes": "This is a blank sample of the TRICARE information form. Forms like this collect the accident details, the beneficiary's information and the attorney's information that TRICARE needs to open its recovery file. Fill in every field accurately, keep a copy, and upload the completed form to the case file so the team can see what was sent and when."
+  },
+  {
+   "layout": "content",
+   "kicker": "Sample",
+   "title": "Sample: VA Lien Discovery & LOR Package",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The first part of a sample VA lien package: the lien discovery request letter, which tells the VA about the claim and asks for its lien information, and a signed HIPAA authorization allowing the VA to release the client's health information to the firm."
+    }
+   ],
+   "notes": "This sample VA lien discovery and letter of representation package starts with two pieces: the lien discovery request letter, which tells the VA about the claim and asks for its lien information, and a signed HIPAA authorization, which allows the VA to release the client's health information to the firm. Both go out together so the VA can respond without delay."
+  },
+  {
+   "layout": "content",
+   "kicker": "Sample",
+   "title": "Sample: VA Lien Discovery & LOR Package",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The package continues with the Request for VA Billing form, used to ask the VA for the billing records behind its lien."
+    }
+   ],
+   "notes": "The package continues with the request for VA billing form. This is how we ask the VA for the billing records behind its lien, so we can review the dates of service and confirm which charges are accident-related. Keep the request and the VA's response together in the file, since they support any review the attorney decides to make."
+  },
+  {
+   "layout": "content",
+   "kicker": "Sample",
+   "title": "Subrogation Lien Packet",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "A sample subrogation lien packet, starting with the Notice of Lien Claim, where the recovery vendor puts the firm on notice of the health plan's claim, and the Request for Lien Information form."
+    }
+   ],
+   "notes": "This is a sample subrogation lien packet. The first two documents are the notice of lien claim, where the recovery vendor puts the firm on notice of the health plan's claim, and the request for lien information, a form asking us for the claim details. Respond promptly and accurately, and note in the file that the lien has been asserted."
+  },
+  {
+   "layout": "content",
+   "kicker": "Sample",
+   "title": "Subrogation Lien Packet",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Next in the packet: the subrogation demand letter, stating what the plan wants repaid, and the Summary of Medical Expenses (lien itemization) listing the charges behind it."
+    }
+   ],
+   "notes": "Next in the packet are the subrogation demand letter and the summary of medical expenses, also called the lien itemization. The demand states what the plan wants repaid, and the itemization lists the charges behind it. Compare the itemization against the medical records and the accident date, and flag anything unrelated for the attorney."
+  },
+  {
+   "layout": "content",
+   "kicker": "Sample",
+   "title": "Subrogation Lien Packet",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Further pages of the Summary of Medical Expenses (lien itemization), listing dates of service, providers and amounts line by line."
+    }
+   ],
+   "notes": "This page shows more of the summary of medical expenses, the lien itemization. Itemizations often run several pages, so go through every line, not just the total. Check the dates of service, providers and amounts against the records. This line-by-line review is where unrelated charges are found and where most legitimate reductions start."
+  },
+  {
+   "layout": "section",
+   "kicker": "Lien Negotiator Role · Part 2",
+   "title": "Thank You",
+   "blocks": [],
+   "notes": "Thank you. That completes part two of the lien negotiator role, covering ERISA liens and government health plan liens. Before your next file, review the verification flowchart, the quick decision rules and the cheat sheets. When in doubt, treat a plan as ERISA until it is confirmed, flag it early, and bring the attorney in before any negotiation."
+  }
+ ]
+}

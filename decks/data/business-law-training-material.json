@@ -1,0 +1,1016 @@
+{
+ "title": "Business Law Training Material",
+ "course": "Business Law",
+ "source": "canva:DAGn-M0Q4xw",
+ "slides": [
+  {
+   "layout": "cover",
+   "kicker": "Business Law",
+   "title": "Business Law Training Material",
+   "subtitle": "Business Law in the U.S.",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Business law in the U.S. refers to the laws governing the rights, relations, and conduct of individuals and organizations involved in commerce, trade, and sales. It encompasses a wide range of legal disciplines."
+    }
+   ],
+   "notes": "Welcome to Business Law training. Business law in the U.S. covers the laws governing the rights, relations, and conduct of individuals and organizations involved in commerce, trade, and sales. It spans a wide range of legal disciplines, which we will walk through practice area by practice area."
+  },
+  {
+   "layout": "section",
+   "kicker": "Business Law",
+   "title": "Practice Areas in Business Law",
+   "blocks": [],
+   "notes": "Let's look at the main practice areas in business law. For each one, focus on what it is and what the legal team needs from you to support it."
+  },
+  {
+   "layout": "content",
+   "kicker": "Practice Areas",
+   "title": "Business Formation (in Florida)",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Business formation refers to the legal process of creating a new business entity recognized by the state. It involves choosing a business structure (like an LLC or corporation), registering it with the Florida Department of State, and complying with other legal and tax requirements."
+    },
+    {
+     "type": "h",
+     "text": "Common Business Structures in Florida"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Sole Proprietorship – simplest form; only has one owner of an entity",
+      "Partnership – shared ownership between two or more individuals",
+      "Limited Liability Company (LLC) – offers liability protection and flexibility in taxation"
+     ]
+    }
+   ],
+   "notes": "Business formation is the legal process of creating a new business entity recognized by the state. In Florida, that means choosing a structure, registering with the Florida Department of State, and meeting other legal and tax requirements. The simplest structures are the sole proprietorship, the partnership, and the LLC, which offers liability protection and flexibility in taxation."
+  },
+  {
+   "layout": "content",
+   "kicker": "Practice Areas",
+   "title": "Common Business Structures in Florida",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Corporation (C-Corp or S-Corp) – suitable for larger or more complex businesses, offering liability protection and options for shareholders",
+      "Nonprofit Organization – formed for charitable, educational, or religious purposes"
+     ]
+    }
+   ],
+   "notes": "Two more structures complete the list. Corporations, either C-Corp or S-Corp, suit larger or more complex businesses and offer liability protection and shareholder options. Nonprofit organizations are formed for charitable, educational, or religious purposes."
+  },
+  {
+   "layout": "content",
+   "kicker": "Practice Areas",
+   "title": "Contract Drafting and Land Trust",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Contract Drafting"
+    },
+    {
+     "type": "p",
+     "text": "Contract drafting involves creating legally binding agreements that define the rights and obligations of parties in a business relationship. This process is crucial for ensuring clarity, minimizing disputes, and facilitating smooth business operations. A well-drafted contract should be precise, clear, and consistent to avoid ambiguity and potential legal issues."
+    },
+    {
+     "type": "h",
+     "text": "Land Trust"
+    },
+    {
+     "type": "p",
+     "text": "A land trust is a legal arrangement that allows an individual or entity to hold real estate or personal property with a high degree of privacy and flexibility. It involves a trustee who holds legal title to the property, while a beneficiary retains the beneficial ownership and control. This structure separates the legal ownership from the beneficial ownership, offering privacy benefits as the beneficiary's name is not typically public record."
+    }
+   ],
+   "notes": "Contract drafting means creating binding agreements that set out each party's rights and obligations; a good contract is precise, clear, and consistent. A land trust lets a person or entity hold property privately: a trustee holds legal title while the beneficiary keeps ownership and control, and the beneficiary's name is not typically public record."
+  },
+  {
+   "layout": "content",
+   "kicker": "Practice Areas",
+   "title": "Contract Review",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Contract review involves ensuring a contract is valid and enforceable under Florida law. A lawyer will assess if the contract meets the four essential elements: an offer, an acceptance, consideration (something of value exchanged), and legality. They'll also look for ambiguities, inconsistencies, and potential business, financial, or legal risks."
+    },
+    {
+     "type": "callout",
+     "text": "Before a contract review is conducted, the legal assistant or intake specialist must ensure that the contract is governed by the firm's specific state. If not, the PNC (lead) must be directed to contact a business attorney where the contract is legally enforceable."
+    }
+   ],
+   "notes": "In a contract review, the lawyer checks that the contract is valid and enforceable under Florida law, with an offer, acceptance, consideration, and legality, and looks for ambiguities and risks. Your key job comes first: confirm the contract is governed by the firm's state. If it is not, direct the lead to a business attorney in the state where the contract is enforceable."
+  },
+  {
+   "layout": "content",
+   "kicker": "Practice Areas",
+   "title": "Most Common Contracts for Review",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "NDA (Non-Disclosure Agreement) – a legally enforceable contract, but it must be reasonable in scope, time, and geography.",
+      "Employment Contracts – used to specify terms and conditions of employment.",
+      "Lease Agreement – a contract used by landlords and tenants to lay out the terms of a rental arrangement.",
+      "Sales Agreement – a legally binding contract between a buyer and a seller that outlines the terms and conditions of a transaction. It details what is being sold, the price, payment methods, delivery schedules, and other relevant specifics, ensuring both parties understand their obligations and rights."
+     ]
+    }
+   ],
+   "notes": "These are the contracts most often sent for review. NDAs must be reasonable in scope, time, and geography. Employment contracts set terms of employment, lease agreements set rental terms, and sales agreements spell out what is sold, the price, payment, and delivery."
+  },
+  {
+   "layout": "content",
+   "kicker": "Practice Areas",
+   "title": "Most Common Contracts for Review (cont.)",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Services Agreement – a legally binding contract outlining the terms and conditions under which one party (the service provider) will provide services to another party (the client).",
+      "Vendor/Supplier Contracts – a business agreement outlining the terms for a business to purchase goods or services from an external party. It establishes the conditions, including pricing, quantity, delivery, quality, payment terms, and dispute resolution."
+     ]
+    }
+   ],
+   "notes": "Two more common contract types. A services agreement sets the terms under which a provider serves a client. Vendor or supplier contracts cover buying goods or services from an outside party, including pricing, quantity, delivery, quality, payment, and dispute resolution."
+  },
+  {
+   "layout": "content",
+   "kicker": "Practice Areas",
+   "title": "Demand Letter and Business Permit",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Demand Letter"
+    },
+    {
+     "type": "p",
+     "text": "Also known as a pre-litigation demand letter, it is a formal written document sent by one party to another in an attempt to resolve a dispute before initiating a lawsuit."
+    },
+    {
+     "type": "h",
+     "text": "Business Permit"
+    },
+    {
+     "type": "p",
+     "text": "An official authorization issued by a government or local authority that allows an individual or company to operate a business within a specific jurisdiction. It ensures that the business complies with local laws, zoning regulations, health and safety codes, and tax requirements."
+    }
+   ],
+   "notes": "A demand letter is a formal pre-litigation letter that tries to resolve a dispute before a lawsuit is filed. A business permit is official government authorization to operate in a jurisdiction, confirming compliance with local laws, zoning, health and safety codes, and tax requirements."
+  },
+  {
+   "layout": "content",
+   "kicker": "Practice Areas",
+   "title": "Business Registration Renewal (in Florida)",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Renewal is done through Annual Report Filing with Sunbiz. If the business is a corporation, LLC, or partnership, you're required to file an annual report with the Florida Department of State's Division of Corporations to maintain an \"active\" status."
+    },
+    {
+     "type": "list",
+     "items": [
+      "Deadline for filing: May 1st of every year",
+      "Late Fee: $400",
+      "Filing Portal: Sunbiz Annual Report Filing (dos.fl.gov/sunbiz/manage-business/efile/annual-report/)"
+     ]
+    }
+   ],
+   "notes": "In Florida, corporations, LLCs, and partnerships stay active by filing an annual report with the Division of Corporations through Sunbiz. The deadline is May 1st every year, and a late filing costs $400, so calendar it for every business client."
+  },
+  {
+   "layout": "content",
+   "kicker": "Practice Areas",
+   "title": "Trademark",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "A trademark is a legally registered word, name, symbol, or device used by a business to identify and distinguish its goods or services from those of others. Trademarks help protect brand identity and prevent others from using confusingly similar marks."
+    }
+   ],
+   "notes": "A trademark is a registered word, name, symbol, or device that identifies a business's goods or services. Its purpose is to protect brand identity and stop others from using confusingly similar marks."
+  },
+  {
+   "layout": "content",
+   "kicker": "Practice Areas",
+   "title": "Types of Trademark",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "State Trademark",
+       "text": "Registered only in a specific state. Provides protection within state boundaries. Faster and cheaper than federal registration. (i.e.) Handled by the Florida Department of State, Division of Corporations."
+      },
+      {
+       "title": "Federal Trademark",
+       "text": "Registered with the U.S. Patent and Trademark Office (USPTO). Provides protection across the entire U.S. and has more legal advantages."
+      }
+     ]
+    }
+   ],
+   "notes": "There are two types of trademark registration. A state trademark protects the mark only within that state and is faster and cheaper; in Florida it is handled by the Division of Corporations. A federal trademark is registered with the USPTO, protects the mark nationwide, and carries more legal advantages."
+  },
+  {
+   "layout": "content",
+   "kicker": "Practice Areas",
+   "title": "Business Litigation and Registered Agent Services",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Business Litigation"
+    },
+    {
+     "type": "p",
+     "text": "Business litigation refers to the legal process involving disputes arising from commercial and business relationships. These cases are typically resolved in civil court and may involve businesses of all sizes, from small local companies to large corporations."
+    },
+    {
+     "type": "h",
+     "text": "Registered Agent Services"
+    },
+    {
+     "type": "p",
+     "text": "A registered agent is a third-party individual or company authorized to receive legal and official documents on behalf of a business entity. All business entities are legally required to designate a registered agent when forming or maintaining their business."
+    }
+   ],
+   "notes": "Business litigation covers disputes from commercial relationships, usually resolved in civil court, for businesses of any size. A registered agent is a third party authorized to receive legal and official documents for a business, and every business entity must designate one."
+  },
+  {
+   "layout": "content",
+   "kicker": "Practice Areas",
+   "title": "Legal Advisory Services Program",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "A service offered by a law firm, requiring a six-month commitment with a monthly fee. Clients receive access to legal counsel from an attorney via email or scheduled phone calls."
+    },
+    {
+     "type": "p",
+     "text": "The program also includes Registered Agent Services and a 50% discount on new legal matters initiated by the enrolled client."
+    }
+   ],
+   "notes": "The Legal Advisory Services Program is a six-month commitment with a monthly fee. Enrolled clients get attorney counsel by email or scheduled calls, Registered Agent Services, and a 50% discount on new legal matters they bring to the firm."
+  },
+  {
+   "layout": "section",
+   "kicker": "Business Law",
+   "title": "Legal Assistant Roles",
+   "subtitle": "What does a legal assistant do in a small law firm?",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "A small law firm is defined as having 1–10 lawyers in a firm. A legal assistant's tasks range from administrative to executive assistant roles."
+    }
+   ],
+   "notes": "Now we move to the legal assistant's role. A small law firm has one to ten lawyers, and in that setting a legal assistant's tasks range from administrative work all the way to executive assistant duties."
+  },
+  {
+   "layout": "content",
+   "kicker": "Legal Assistant Roles",
+   "title": "What Are the Roles of a Legal Assistant?",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Reception – handles phone calls both outbound and inbound, sends an email for every call",
+      "Intake Specialist – a professional who handles the initial interaction with potential clients, gathers information, and assesses the suitability of the case for the firm",
+      "CRM/CMS Management – refers to the software tools used for managing client information",
+      "Appointment Scheduling – responsible for scheduling meetings",
+      "Email Management – handles the firm's general email and manages attorneys' emails",
+      "Calendar Management – organizing and scheduling various legal activities, including court dates, deadlines, meetings, and other events",
+      "Create Reports – generate weekly & monthly leads report and marketing report, and post a summary of minutes for all firm meetings"
+     ]
+    }
+   ],
+   "notes": "These are the core roles of a legal assistant. You handle reception and send an email for every call, act as intake specialist for potential clients, and manage the CRM or CMS. You also schedule appointments, manage the firm's and attorneys' email and calendars, and create weekly and monthly reports plus meeting minutes."
+  },
+  {
+   "layout": "content",
+   "kicker": "Legal Assistant Roles",
+   "title": "Reception: Types of Calls / SOP",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "PNC (Potential New Client) – upon receipt of the call, once it is identified that the caller's legal concern falls under the firm's practice area, the caller is transferred to an intake specialist. As both receptionist and intake specialist, continue by asking intake questions to get more details on the matter, then proceed to schedule a consultation and process consultation payment.",
+      "General Inquiry – upon receiving the call and identifying that the matter falls outside the practice area, obtain the caller's email address and inform them that you will send an email for a referral if we have any available."
+     ]
+    }
+   ],
+   "notes": "When a potential new client calls and the matter fits the firm's practice area, move to intake: ask the intake questions, schedule a consultation, and process the consultation payment. If the matter falls outside the practice area, take the caller's email and let them know you'll email a referral if one is available."
+  },
+  {
+   "layout": "content",
+   "kicker": "Legal Assistant Roles",
+   "title": "Types of Calls / SOP (cont.)",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Rescheduling Appointment – the caller can be a PNC or a past client calling to reschedule their consultation, or a business contact calling to reschedule a set meeting. Proceed to reschedule unless otherwise instructed by the attorney not to.",
+      "Marketing – the caller usually works for a company that offers services and usually implies he/she knows the attorney. Always ask if he/she has a scheduled appointment; if not, let them know you will forward information or he/she can send an email to the attorney."
+     ]
+    }
+   ],
+   "notes": "Rescheduling calls can come from potential clients, past clients, or business contacts; reschedule unless the attorney has told you not to. Marketing callers often imply they know the attorney, so always ask if they have an appointment. If not, offer to forward their information or have them email the attorney."
+  },
+  {
+   "layout": "content",
+   "kicker": "Legal Assistant Roles",
+   "title": "Appointment Types",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Internal firm meetings – i.e., team meetings, quarterly meetings: Weekly Team Meeting via Zoom Call every Monday at 9–9:30 AM; Litigation Overview via Zoom Call every 2nd Monday at 9:30–10:30 AM",
+      "Consultations for potential clients (PNC) – schedule a consultation with an attorney via Zoom Meeting / Phone Call for 30 minutes",
+      "Attorney/Paralegal and client calls – i.e., attorney or paralegal meets with client for initial contract review after drafting: 1 hour via Zoom",
+      "Attorney and Opposing Counsel (for litigation) – usually for confirmation of response to a filed court document that they may need to initially agree upon: 30-minute phone call"
+     ]
+    }
+   ],
+   "notes": "Know the standard appointment types and their lengths. Internal meetings include the Monday team meeting and the litigation overview every second Monday. PNC consultations are 30 minutes by Zoom or phone, client contract-review calls are one hour by Zoom, and calls with opposing counsel are 30-minute phone calls."
+  },
+  {
+   "layout": "content",
+   "kicker": "Legal Assistant Roles",
+   "title": "Appointment Types (cont.)",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Attorney and Third-party contacts (for litigation) – i.e., witness interview for a court case: 1 hour via phone call",
+      "Attorney and Marketing Contacts – professionals with whom the attorneys would want to do business or establish a connection: 30 minutes via phone call",
+      "In-Person Meetings of Attorney and Client/s – schedule and book a reservation at the firm's virtual office. Provide instructions on how to reach the office: 261 North University Drive, Suite 500, Plantation, FL 33324"
+     ]
+    }
+   ],
+   "notes": "Third-party litigation contacts, such as witness interviews, get one-hour phone calls. Marketing contacts get 30-minute calls. For in-person attorney and client meetings, book the firm's virtual office and send the client directions to reach it."
+  },
+  {
+   "layout": "content",
+   "kicker": "Legal Assistant Roles",
+   "title": "Other Roles of a Legal Assistant",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Call restaurants and make reservations",
+      "Schedule medical appointments for attorneys",
+      "Update the firm handbook for changes in operation specifics, and/or service fee upgrades",
+      "Update fee agreement templates",
+      "Research the judges' website for specific instructions on court hearings (Litigation)",
+      "Set calendar schedules of Uniform Trial Order or Case Management Order, and put reminders on the assigned attorneys' calendar (Litigation)"
+     ]
+    }
+   ],
+   "notes": "Beyond the core duties, legal assistants handle a range of other tasks: restaurant reservations, attorneys' medical appointments, and keeping the firm handbook and fee agreement templates up to date. On litigation matters, you'll also research judges' websites for hearing instructions and calendar the deadlines from Uniform Trial Orders and Case Management Orders."
+  },
+  {
+   "layout": "content",
+   "kicker": "Legal Assistant Roles",
+   "title": "Research the Judge's Instructions",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Research the judge's instructions on the website page for the following:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "WEBEX link or Zoom link for hearings",
+      "How to schedule hearings, what documents to file, and where to file",
+      "Check the docket for scheduled hearings (sample only)"
+     ]
+    },
+    {
+     "type": "p",
+     "text": "The slide shows a sample judge's division page from the circuit court website."
+    }
+   ],
+   "notes": "Each judge publishes instructions on the court website. Look up the Webex or Zoom link for hearings, how to schedule hearings, what documents to file and where, and check the docket for scheduled hearings. The screenshot on this slide is a sample division page."
+  },
+  {
+   "layout": "content",
+   "kicker": "Legal Assistant Roles",
+   "title": "Sample: Judge's Division Page",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "As of January 1, 2025, Judge Chad K. Alvaro has rotated into the Complex Litigation Division of Orange and Osceola Counties. We ask for patience as we upload Division 43 and Division 23 Guidelines, which will supplement or modify the current Circuit-wide Business Court Procedures."
+    },
+    {
+     "type": "p",
+     "text": "Parties may find the Business Court Procedures on the Divisions of the Court page under \"Business Court\": https://ninthcircuit.org/divisions"
+    },
+    {
+     "type": "p",
+     "text": "Business Court Webex (static link for all remote appearances): https://ninthcircuit.webex.com/join/BusinessCourt"
+    },
+    {
+     "type": "h",
+     "text": "Courtroom Decorum for Virtual Meeting Space"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Attendee cameras must be activated.",
+      "Parties are expected to comport themselves as though present in person in the courtroom.",
+      "AI-assisted note-taking applications are not permitted in the meeting space."
+     ]
+    }
+   ],
+   "notes": "Here is a sample of what you'll find on a judge's page: division updates, where to find the court's procedures, and the static Webex link for remote appearances. Pay attention to decorum rules for virtual hearings, such as cameras on, behaving as if in the courtroom, and no AI note-taking apps."
+  },
+  {
+   "layout": "content",
+   "kicker": "Legal Assistant Roles",
+   "title": "Calendaring the Case Management Plan",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Upon receipt of this court document, the deadlines must be scheduled in the firm calendar and synced with the attorney's email calendar.",
+      "Deadlines should follow the firm's color coding for \"court deadline\" and \"firm deadline.\"",
+      "Tasks should also be assigned to a specific attorney handling the case. Normally, an email notification is sent 2 weeks before the court deadline and a week before the firm deadline.",
+      "This is done to ensure no court-mandated deadlines are missed."
+     ]
+    },
+    {
+     "type": "p",
+     "text": "See the sample document in the following slides."
+    }
+   ],
+   "notes": "When a Case Management Plan arrives, put every deadline in the firm calendar and sync it to the attorney's email calendar. Use the firm's color coding for court deadlines and firm deadlines, assign tasks to the handling attorney, and set notifications two weeks before court deadlines and one week before firm deadlines so nothing court-mandated is missed."
+  },
+  {
+   "layout": "content",
+   "kicker": "Legal Assistant Roles",
+   "title": "Sample: County Civil Case Management Plan and Order",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "In the County Court of the Ninth Judicial Circuit, in and for Orange and Osceola County, Florida. In re: County Civil Case Management Plan and Order — County Civil Standing Case Management Plan/Order (General Track)."
+    },
+    {
+     "type": "p",
+     "text": "Pursuant to In re: Comprehensive COVID-19 Emergency Measures for Florida Trial Courts, Fla. Admin. Order No. AOSC20-23 (Amendment 12) (April 13, 2021), and Ninth Judicial Circuit Court Administrative Order No. 2021-04 as amended (collectively the \"Case Management Administrative Orders\"), the Court establishes a case management plan. It is hereby ORDERED that:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "1. Compliance with this Case Management Plan/Order: The parties shall strictly comply with the terms of this Order, unless otherwise ordered by the Court. Failure to comply with all requirements of this Order will result in the imposition of sanctions.",
+      "2. Additional Ninth Circuit and division-specific guidelines: All counsel and unrepresented parties shall familiarize themselves and comply with (i) the Circuit Civil Court Guidelines (AO 2012-03-01); (ii) the Courtroom Decorum Policy (AO 2003-07-02); (iii) the County Civil Court Guidelines, Orange County (AO 2017-04-01); and (iv) any division-specific guidelines that may be applicable."
+     ]
+    }
+   ],
+   "notes": "This is page one of a sample County Civil Case Management Plan and Order. Note that the parties must strictly comply with the order or face sanctions, and must follow the circuit's administrative orders and any division-specific guidelines."
+  },
+  {
+   "layout": "content",
+   "kicker": "Legal Assistant Roles",
+   "title": "Sample: Case Management Plan – General Track",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "3. Modification of this Order: The parties may not, individually or by agreement, alter or extend the deadlines in this Order, or waive any of its provisions. It may be modified only upon motion/stipulation and Court order.",
+      "4. Service of this Order with initial process: The Plaintiff shall file a copy of this Order in the case. Any party serving an initial pleading shall serve a copy of this Order together with initial service of process."
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Note: All dates are to be calculated from the date of filing of the initial complaint unless otherwise noted."
+    },
+    {
+     "type": "h",
+     "text": "Deadline — Timing"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Deadline for Service of Process — 120 days",
+      "Deadline for Service of Process extended if not accomplished within 120 days — 150 days; failing same, all unserved defendants are dismissed without prejudice",
+      "Deadline for Leave to Add Parties and Amend Pleadings — Motions must be set for hearing and heard within 90 days from service on the last defendant, or deemed abandoned and denied",
+      "Motions to Dismiss, for More Definite Statement, to Strike, and objections to the pleadings — Must be set for hearing and heard within 60 days from filing, or deemed abandoned and denied; non-movant shall timely submit a proposed order if so",
+      "Deadline for Completion of Fact and Expert Discovery — 450 days (additional disclosure and discovery deadlines set by the Uniform Order Setting Pre-Trial and Trial)",
+      "Pre-trial Motions, including Dispositive and Daubert Motions — Filed no later than 15 days after completion of discovery and heard no later than 7 days before the pre-trial conference, or deemed abandoned and denied",
+      "Mediation/Alternative Dispute Resolution — Within 30 days after depositions of all parties, counsel meet and confer on early mediation; final mediation no later than 30 days after completion of all discovery"
+     ]
+    }
+   ],
+   "notes": "Page two holds the deadlines you will calendar. All dates run from the filing of the initial complaint. Note service of process at 120 days, discovery completion at 450 days, and the hearing windows for motions, because motions not heard in time are deemed abandoned and denied."
+  },
+  {
+   "layout": "content",
+   "kicker": "Legal Assistant Roles",
+   "title": "Sample: Trial, Discovery and Settlement Provisions",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Approximate Pre-Trial Conference — 17 months (actual date to be set by Trial Order)",
+      "Approximate Trial Date — 18 months (actual date to be set by Trial Order)"
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      "5. Notices for Trial: Within ten (10) days of the case being at issue (Rule 1.440, Fla. R. Civ. P.), the Plaintiff shall confer with opposing counsel/party about the anticipated length of trial and file a Notice for Trial, and forward a copy to the Judicial Assistant at the Division email address on the Ninth Circuit website.",
+      "6. Discovery: All counsel and unrepresented parties shall familiarize themselves with the current Florida Handbook on Civil Discovery Practice and seek to resolve discovery issues without court intervention whenever possible.",
+      "7. Settlement: The case will not be removed from the docket until all documents necessary for closure are filed with the Clerk and the judicial assistant is notified. A notice of settlement is not sufficient to remove the case from the trial docket."
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Done and Ordered by the Chief Judge in Orange/Osceola County, Florida. The order closes with the ADA accommodation notice and the county court administration contacts."
+    }
+   ],
+   "notes": "The last page sets the approximate pre-trial conference at 17 months and trial at 18 months, with actual dates set by the Trial Order. Remember the ten-day window to file a Notice for Trial, and that a notice of settlement alone does not take a case off the trial docket."
+  },
+  {
+   "layout": "content",
+   "kicker": "Tools & Intake",
+   "title": "Tools",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Tools used by the legal assistant:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "RingCentral",
+      "LastPass",
+      "Slack",
+      "Lawmatics",
+      "Clio Manage",
+      "Airtable",
+      "LawPay",
+      "Gmail",
+      "Google Sheets",
+      "Zoom",
+      "Google Docs"
+     ]
+    }
+   ],
+   "notes": "These are the tools you'll use every day: RingCentral for calls, Slack for team chat, Lawmatics and Clio Manage for client and case management, LawPay for payments, LastPass for passwords, plus Airtable, Gmail, Google Sheets, Google Docs, and Zoom."
+  },
+  {
+   "layout": "content",
+   "kicker": "Tools & Intake",
+   "title": "How to Receive PNC or Potential New Clients",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Website sign-up – PNC fills out the form on the website to schedule a consultation",
+      "Referrals who email the firm – PNC either emails the firm or calls and states they are being referred by a former or current client, someone from social media, a family member, or another law firm",
+      "Leads calling the firm – random callers who inquire about services"
+     ]
+    },
+    {
+     "type": "h",
+     "text": "Process on How to Respond"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Upon receipt of the email of the filled-out website form, create a matter in Lawmatics and proceed to contact the PNC via call or email for an intake call.",
+      "Upon receiving the referral inquiry, contact the PNC to verify if the concern falls under the practice areas. Upon confirming, create a matter in Lawmatics and proceed with the intake call.",
+      "Upon receiving the call from a PNC, verify the practice area; once confirmed, create the matter and proceed with the intake call."
+     ]
+    }
+   ],
+   "notes": "Potential new clients reach us three ways: the website form, referrals, and direct calls. For each, confirm the concern falls within the practice areas, create a matter in Lawmatics, and move to the intake call."
+  },
+  {
+   "layout": "content",
+   "kicker": "Tools & Intake",
+   "title": "Intake Process",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "1. The PNC calls the firm, pays the consultation fee, and schedules a consultation. The PNC attends the consultation and agrees to hire the firm.",
+      "2. The attorney sends the legal assistant a task to send the fee agreement and pay link, and provides additional notes.",
+      "3. The legal assistant updates the tags in the matter in Lawmatics and makes sure the physical address is on file; if not, contact the lead and get the information.",
+      "4. The legal assistant edits the templated Fee Agreement and sends it to the lead, and sends a separate email for the payment link."
+     ]
+    }
+   ],
+   "notes": "Here is the intake flow from consultation to engagement. Once the client agrees to hire the firm, the attorney assigns you a task to send the fee agreement and pay link. Update the Lawmatics tags, confirm the physical address is on file, then send the edited fee agreement and a separate email with the payment link."
+  },
+  {
+   "layout": "content",
+   "kicker": "Tools & Intake",
+   "title": "Helpful Videos for Reference",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Creating Zoom Meetings for the firm (https://www.loom.com/share/dc726d87ea464852999e3e7d8bf6b730)",
+      "Scheduling a call with a client (https://www.loom.com/share/e0407ad7368043338deb112a7211c498)",
+      "Responding to emails from referral sources introducing a new lead (https://www.loom.com/share/7e77e4674ef241dcbcb49a4314c28f36)",
+      "Scheduling a consultation through email and attaching a payment link (https://www.loom.com/share/646c359b793e4fa192e1055bb8565d8d)",
+      "Creating Matter and Scheduling in Lawmatics (https://www.loom.com/share/158d736953de45e58ea51a8fd42bfe9d)"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Ask your supervisor before sharing the Zoom meetings video, as it shows a Zoom password."
+    }
+   ],
+   "notes": "These short Loom videos walk through everyday tasks: creating Zoom meetings, scheduling client calls, answering referral emails, scheduling consultations with a payment link, and creating matters in Lawmatics. Check with your supervisor before sharing the Zoom video, because it shows a login password."
+  },
+  {
+   "layout": "content",
+   "kicker": "Tools & Intake",
+   "title": "How to Send a Fee Agreement in Lawmatics",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "You will receive a task from the attorney to send a fee agreement and a payment link after a consultation where the PNC agreed to sign with the firm."
+    },
+    {
+     "type": "list",
+     "items": [
+      "1st Step – Update the tags in the matter and change the stage to Ready, and Lawmatics will send a task to send a fee agreement.",
+      "2nd Step – Go to the Document icon, then choose the corresponding Fee Agreement. Edit the Fee Agreement: update the corresponding signers, check the name, the physical address, and the practice area. Add the amount in the Flat Fee section, and add additional notes if any. Check the signature section and update if needed.",
+      "3rd Step – Send the fee agreement and send an email with a payment link from Clio Manage."
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Watch video for reference: Onboarding Matter from Lawmatics to Clio Manage (https://www.loom.com/share/fb1ad7999c074370ad735188b1491eb2)"
+    }
+   ],
+   "notes": "After a successful consultation, the attorney will task you to send the fee agreement and payment link. Update the matter tags and set the stage to Ready, pick the right fee agreement template, and carefully check signers, name, address, practice area, the flat fee amount, and the signature block. Then send it and email the payment link from Clio Manage."
+  },
+  {
+   "layout": "content",
+   "kicker": "Tools & Intake",
+   "title": "Onboarding Process from Lawmatics to Clio Manage",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "After the PNC signs the fee agreement and pays the retainer, the legal assistant will onboard the matter."
+    },
+    {
+     "type": "list",
+     "items": [
+      "1st Step – Click Convert to Hired. This will create a Conversion Date in the Details tab and change the Status to Hired; the banner color turns green.",
+      "2nd Step – On the dashboard, under the client's name, update the Matter At Stage to Onboarding.",
+      "3rd Step – This will automatically create the new client matter in Clio Manage, and you need to update the Clio matter."
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Watch video for reference: Onboarding Matter from Lawmatics to Clio Manage (https://www.loom.com/share/fb1ad7999c074370ad735188b1491eb2)"
+    }
+   ],
+   "notes": "Once the fee agreement is signed and the retainer paid, onboard the matter. Click Convert to Hired so the status turns green, set the matter stage to Onboarding, and then update the new matter that is automatically created in Clio Manage."
+  },
+  {
+   "layout": "content",
+   "kicker": "Business Law Documents",
+   "title": "Different Types of Documents in Business Law",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Fee Agreement – a binding contract that details how the law firm represents the client and the monetary terms during representation",
+      "Business Formation – shows the registration page in Sunbiz and is publicly available",
+      "Demand Letter – a document that's meant to resolve a conflict to avoid litigation, usually a party asking for payment from another person or entity",
+      "Conflict of Interest Waiver – a document that states that the attorney will not represent either of the clients/parties in the event of a conflict arising from the representation"
+     ]
+    }
+   ],
+   "notes": "You will handle several document types. The fee agreement sets the terms of representation and payment, the business formation record is the public Sunbiz registration, a demand letter tries to resolve a dispute without litigation, and a conflict of interest waiver addresses joint representation if a conflict arises."
+  },
+  {
+   "layout": "content",
+   "kicker": "Business Law Documents",
+   "title": "Sample Documents for Reference",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Limited Representation Engagement Agreement – used when there are two or more clients represented in a matter to clearly define the parameters of representation",
+      "Closing Letter – a document sent to the client to inform them of the conclusion of the representation",
+      "Uniform Trial Order (Litigation) – a court-issued document that outlines the rules, deadlines, and procedures the parties must follow leading up to a trial. It is sometimes called the Case Management Order or Order Setting Trial Procedures",
+      "Intake Form (i.e. Service Provider) – a document sent to the client to capture every detail required in their contracts, to avoid making edits that are not covered by the fee agreement"
+     ]
+    },
+    {
+     "type": "p",
+     "text": "See the sample documents in the following slides."
+    }
+   ],
+   "notes": "More document types: a limited representation engagement agreement for matters with multiple clients, a closing letter when representation ends, the Uniform Trial Order in litigation, and the intake form that captures every contract detail up front. The next slides show sample documents."
+  },
+  {
+   "layout": "content",
+   "kicker": "Business Law Documents",
+   "title": "Sample: Attorney Fee Agreement (Business Transactions), Page 1",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "This contract is made between the client and the law firm (\"ATTORNEY\"). The CLIENT retains the ATTORNEYS to represent them in regard to BUSINESS TRANSACTIONS and gives them the exclusive right to take all legal steps to represent the CLIENT's interests."
+    },
+    {
+     "type": "list",
+     "items": [
+      "1. Legal Services – ATTORNEYS shall provide legal advice to CLIENT in the matter described on the last page of this Agreement.",
+      "2. Employment of Attorneys – representation commences upon execution of the agreement and payment of any Flat Fee, paid in full unless a payment plan is agreed. All Flat Fees are non-refundable and become the property of ATTORNEYS upon payment.",
+      "3. Calculation of Fees – per Florida Bar Rules, factors include: time and labor; novelty, complexity and difficulty; significance of the amount involved; experience, reputation and skill of ATTORNEYS; third-party costs (i.e. filing fees); preclusion of other employment; urgency and timing; number of people communicating on behalf of CLIENT; and whether ATTORNEYS must negotiate with third parties.",
+      "4. Fee Modifications – fees are based on facts given at the initial case assessment; ATTORNEYS may modify the fee if those facts change, by mutual agreement.",
+      "5. Billing and Payment – invoices are sent by ATTORNEYS; CLIENT may pay via check, credit or debit card.",
+      "6. Retaining Lien – ATTORNEYS hold a lien on CLIENT's books, records, documents and funds in their possession to secure unpaid amounts."
+     ]
+    }
+   ],
+   "notes": "This is the first page of a sample business transactions fee agreement. Note that flat fees are non-refundable once paid, and that the fee is calculated using Florida Bar factors such as complexity, urgency, and third-party costs. These are the sections you check when editing the template."
+  },
+  {
+   "layout": "content",
+   "kicker": "Business Law Documents",
+   "title": "Sample: Attorney Fee Agreement, Page 2",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "7. Non-Disparagement – neither party shall make statements intended to disparage the other; doing so is a material breach.",
+      "8. Other Matters – this Agreement applies to other matters unless a separate fee agreement is signed.",
+      "9. Corporate Authority – anyone signing for an entity warrants they have authority to do so.",
+      "10. Effective upon Execution/Funding – ATTORNEYS are not retained until the Agreement is signed and any initial retainer is paid.",
+      "11. No Guarantees – legal opinions are not promises or guarantees of any outcome.",
+      "12. Communication – business hours are Monday–Friday, 9:00am–5:00pm EST. E-mail is the best way to reach the firm; attorneys check email twice a day (11am–12pm and 3–4pm) and generally respond within 72 business hours. The firm does not accept unscheduled phone calls; calls are scheduled by emailing the firm or the assistant assigned to the file. The receptionist takes messages and attorneys call back when prepared.",
+      "13. Emergencies vs. Very Important vs. Routine – emergencies are threats to life, liberty, or property (call 9-1-1). Legal emergencies include: a business partner locking you out of the business account with no means to operate; receiving a summons or demand letter for a business law matter."
+     ]
+    }
+   ],
+   "notes": "Page two covers the communication policy you will enforce as the assistant: email first, attorney email windows twice a day, and no unscheduled calls, so you take messages and schedule calls. It also defines what counts as a legal emergency."
+  },
+  {
+   "layout": "content",
+   "kicker": "Business Law Documents",
+   "title": "Sample: Attorney Fee Agreement, Page 3",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Legal emergencies (cont.) – the police are at your door regarding a business law issue.",
+      "Not emergencies – a notice from the IRS, the state, or a third party you don't understand; wanting clarification on an email update; a question about your bill.",
+      "For a true emergency, send a detailed email with \"EMERGENCY – YOUR NAME\" in the subject line.",
+      "14. Termination of Services – either party can terminate at any time; any required refund is calculated case by case.",
+      "15. Protracted Delinquency – if CLIENT is unresponsive for 30+ days despite at least 3 attempts to reach them, ATTORNEYS may terminate and the scope is considered completed; CLIENT's financial obligations remain.",
+      "16. Revisions to Deliverables – revisions beyond the standard policy are subject to an additional fee.",
+      "17. Duration of Services – ends at the earlier of the final draft or 90 days from the start of representation; delays caused solely by ATTORNEYS are not charged."
+     ]
+    },
+    {
+     "type": "h",
+     "text": "Additional Notes"
+    },
+    {
+     "type": "p",
+     "text": "Flat Fee: a non-refundable fee of $11,250.00 for limited services. Scope of Services includes: registration/revival of the client's LLC with the Florida Department of State (including EIN and BOI report), Medical Director Agreement, Independent Contractor Agreement for Nurse Practitioner, HIPAA Disclosure and Consent Form, and Patient Information and Consent Form."
+    }
+   ],
+   "notes": "Page three finishes the emergency definitions and covers termination, client unresponsiveness after 30 days, revisions, and the 90-day duration. The Additional Notes section is where you enter the flat fee and the scope of services for each client."
+  },
+  {
+   "layout": "content",
+   "kicker": "Business Law Documents",
+   "title": "Sample: Attorney Fee Agreement, Page 4",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Scope of Services (cont.)"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Operating Agreement",
+      "Lease Review for commercial space",
+      "Website Terms of Use, Privacy Policy and Disclaimers",
+      "Review of the Medi Spa's protocols for various procedures and guidance/revisions, if needed",
+      "Legal counsel regarding compliance and structure for medical procedures for 90 days from execution",
+      "One Business Audit within ninety (90) days after conclusion of services",
+      "Registered Agent services for one (1) year",
+      "Email communications and scheduled phone calls during representation",
+      "Initial, intermediate and final drafts of contracts or documents drafted"
+     ]
+    },
+    {
+     "type": "p",
+     "text": "One-Year Contract Update Guarantee: if laws, rules, or regulations change and require an update to a contract the firm prepared, it will be updated at no charge for one year."
+    },
+    {
+     "type": "h",
+     "text": "Out of Scope"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Additional edits after final draft and after the duration of representation has ended",
+      "Notarization of documents",
+      "Expedited filings",
+      "Amendments to documents registered with a state or federal agency that are NOT a result of a mistake by ATTORNEYS"
+     ]
+    },
+    {
+     "type": "p",
+     "text": "The page ends with the signature blocks for the firm and the client."
+    }
+   ],
+   "notes": "The last page lists the rest of the scope, the one-year contract update guarantee, and what is out of scope, such as notarization and expedited filings. Always check the signature section, the signers, and the client details before sending."
+  },
+  {
+   "layout": "content",
+   "kicker": "Business Law Documents",
+   "title": "Sample: Conflict of Interest Notice & Waiver",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The Parties/Clients have asked the firm to jointly represent them in connection with Business Litigation. Although their interests are generally consistent, differences may exist or become evident during representation."
+    },
+    {
+     "type": "p",
+     "text": "Potential conflicts include: \"Lawsuits, legal actions, or any adversarial proceeding initiated by any of the above-named Clients against any other above-named Client.\""
+    },
+    {
+     "type": "list",
+     "items": [
+      "If continuing would adversely affect one client, the firm may have to terminate representation of all Parties, and each would need independent lawyers.",
+      "The firm recommends each party seek independent legal advice before consenting; the Parties agree to waive any conflict of interest and elect joint representation.",
+      "Nothing said to the firm about the matter is held in confidence from the other parties; conversations are not privileged as between the Parties."
+     ]
+    }
+   ],
+   "notes": "This sample conflict of interest waiver is used when the firm jointly represents more than one client. It explains the possible conflicts, that the firm may have to withdraw from representing everyone, and that information shared by one client is not confidential from the others."
+  },
+  {
+   "layout": "content",
+   "kicker": "Business Law Documents",
+   "title": "Sample: Uniform Trial Order",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "In the Circuit Court of the Seventeenth Judicial Circuit in and for Broward County, Florida — Uniform Trial Order and Order for Mandatory Calendar Call (case number, division, judge, plaintiff(s)/petitioner(s) v. defendant(s)/respondent(s))."
+    },
+    {
+     "type": "callout",
+     "text": "The uniform trial date listed herein is a firm trial date and deadlines will be strictly enforced by the Court. Strict compliance means no continuances or extensions will be granted without court order upon written motion setting forth good cause, pursuant to AOSC20-23, Amendment 13 (May 6, 2021), and Fla. R. Gen. Prac. & Jud. Admin. 2.545(e)."
+    },
+    {
+     "type": "p",
+     "text": "Failure to attend calendar call may result in either this case being dismissed or a default being entered."
+    },
+    {
+     "type": "list",
+     "items": [
+      "Trial period commencing: ____ (a ___ week calendar)",
+      "Calendar call: ____",
+      "Days: ___ · Jury / Non-Jury"
+     ]
+    }
+   ],
+   "notes": "This is a sample Uniform Trial Order from Broward County. The trial date is firm and deadlines are strictly enforced, with no continuances without a court order on a written motion showing good cause. Missing calendar call can mean dismissal or a default, so calendar the trial period and calendar call immediately."
+  },
+  {
+   "layout": "content",
+   "kicker": "Business Law Documents",
+   "title": "Sample: Conflict of Interest Waiver Audit Trail",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The Lawmatics audit trail for a signed Conflict of Interest Waiver. It records the creation date, transaction ID, status, and a document timeline of when the document was sent to the parties, viewed by each client and the attorney, and submitted by each client, with the date, time, and IP location of each action."
+    }
+   ],
+   "notes": "When a document is signed through Lawmatics, an audit trail is generated. It shows when the document was sent, viewed, and submitted by each party. Keep it with the signed document in the client file as proof of execution."
+  },
+  {
+   "layout": "content",
+   "kicker": "Business Law Documents",
+   "title": "Sample: Business Formation Record (Sunbiz)",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Screenshot of the Florida Division of Corporations (Sunbiz) \"Detail by Entity Name\" page for a Florida limited liability company, showing filing information: document number, FEI/EIN number, date filed, effective date, state, and status (ACTIVE), followed by the principal and mailing addresses."
+    }
+   ],
+   "notes": "This is what a business formation record looks like on Sunbiz. The Detail by Entity Name page shows the entity's document number, EIN, filing and effective dates, state, and active status, along with the principal and mailing addresses. This record is publicly available."
+  },
+  {
+   "layout": "content",
+   "kicker": "Business Law Documents",
+   "title": "Sample: Business Formation Record (cont.)",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The lower part of the Sunbiz entity page, showing the registered agent name and address, authorized person details, annual reports, and the document images (filed documents) available to view."
+    }
+   ],
+   "notes": "The rest of the Sunbiz page lists the registered agent, the authorized persons, the annual reports filed, and images of the filed documents. Use this to confirm annual report status and registered agent details for business clients."
+  },
+  {
+   "layout": "content",
+   "kicker": "Business Law Documents",
+   "title": "Sample: Limited Representation Engagement Agreement, Page 1",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "This Engagement Agreement is entered into by and between the law firm (\"Attorney\") and the clients."
+    },
+    {
+     "type": "list",
+     "items": [
+      "1. Scope of Representation – 1.1 Client retains the Attorney to provide limited legal services as specifically described: 1 hour Strategy Session. 1.2 The Attorney's services are limited to the matters explicitly stated. Attorney will not: (a) represent Client in court or administrative proceedings; (b) negotiate on behalf of Client unless specified; (c) provide services beyond the scope without a separate written agreement. 1.3 Any other legal needs require a separate agreement and may incur additional fees.",
+      "2. Attorney's Responsibilities – (a) exercise professional skill and diligence; (b) keep Client informed of significant developments; (c) maintain the confidentiality of all Client information.",
+      "3. Client's Responsibilities – (a) provide complete, accurate, and timely information; (b) respond promptly to requests for information or documentation; (c) understand that limited representation restricts Attorney's involvement to the matters in Section 1.",
+      "4. Fees and Costs – 4.1 Fees: One-time $450 fee."
+     ]
+    }
+   ],
+   "notes": "This sample limited representation engagement agreement covers a one-hour strategy session for a one-time $450 fee. Notice how tightly the scope is defined: no court appearances, no negotiation unless specified, and anything else needs a separate agreement."
+  },
+  {
+   "layout": "content",
+   "kicker": "Business Law Documents",
+   "title": "Sample: Limited Representation Engagement Agreement, Page 2",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "5. Termination of Representation – 5.1 The Agreement terminates upon completion of the services in Section 1. 5.2 Either party may terminate at any time with written notice; if terminated by Client, Attorney is compensated for work performed to date.",
+      "6. Disclaimer of Guarantees – no guarantees regarding the outcome; legal matters involve risks and uncertainties.",
+      "7. Entire Agreement and Amendments – amendments must be in writing and signed by both parties.",
+      "8. Governing Law – governed by the laws of the State of Florida.",
+      "9. Acknowledgment and Acceptance – by signing, Client acknowledges they have read and understood the terms and voluntarily agree."
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Signature blocks for the Attorney and each Client (signature, name, date)."
+    }
+   ],
+   "notes": "Page two covers termination, no guarantees, written amendments, Florida governing law, and acknowledgment. Make sure there is a signature block for the attorney and for every client on the matter."
+  },
+  {
+   "layout": "content",
+   "kicker": "Mindset",
+   "title": "Mindset of a Legal Virtual Assistant",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Professionalism in Communication",
+       "text": "Always maintain a calm, respectful, and formal tone in emails, messages, and calls. Be assertive but never aggressive; clarity and diplomacy are key. Respond promptly and clearly."
+      },
+      {
+       "title": "Being a Team Player",
+       "text": "You may occasionally receive tasks that seem beyond your usual responsibilities, but try to accommodate them when possible. Understanding the firm's overall processes and each team member's role and communication style will work to your advantage. Be proactive in suggesting ways to help the firm improve certain processes."
+      },
+      {
+       "title": "Confidentiality is Crucial",
+       "text": "Handle every client file and communication with the utmost discretion. Always follow the step-by-step protocols the attorney provides, especially when communicating with third-party contacts and/or the opposing party."
+      }
+     ]
+    }
+   ],
+   "notes": "Let's close with the mindset of a legal virtual assistant. Communicate professionally, calm, formal, and clear. Be a team player who learns how the firm works and suggests improvements. And treat confidentiality as non-negotiable, following the attorney's protocols with third parties and opposing parties."
+  },
+  {
+   "layout": "content",
+   "kicker": "Mindset",
+   "title": "Mindset of a Legal Virtual Assistant (cont.)",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Detail-Oriented Thinking",
+       "text": "Accuracy is essential; attorneys are especially particular about spelling and formatting in legal documents and communications. Always double-check deadlines and proactively send reminders to attorneys or staff to ensure nothing is missed."
+      },
+      {
+       "title": "Commitment to Continuous Learning",
+       "text": "Be open to handling a variety of tasks from law firm staff. At times, attorneys may assign urgent or unfamiliar duties. Don't hesitate to ask for clarification if a task is unclear. Be resourceful and seek out the tools or information needed to complete the assignment effectively."
+      }
+     ]
+    }
+   ],
+   "notes": "Two more qualities. Be detail-oriented: attorneys notice spelling and formatting, and every deadline must be double-checked with reminders sent ahead. And stay committed to learning: take on unfamiliar tasks, ask when something is unclear, and find the resources you need."
+  },
+  {
+   "layout": "section",
+   "kicker": "Business Law",
+   "title": "Thank You",
+   "subtitle": "Thank you for completing this business law training material.",
+   "blocks": [],
+   "notes": "Thank you for completing the business law training material. Review the sample documents and reference videos as you start handling real matters, and ask your supervisor whenever a task is unclear."
+  }
+ ]
+}

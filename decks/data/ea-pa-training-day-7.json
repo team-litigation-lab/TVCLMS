@@ -1,0 +1,1414 @@
+{
+ "title": "EA / PA Training Day 7",
+ "course": "EA / PA",
+ "source": "canva:DAGnZ3Ij5r4",
+ "slides": [
+  {
+   "layout": "cover",
+   "kicker": "EA / PA · Day 7",
+   "title": "EA / PA Training",
+   "subtitle": "Day 7",
+   "blocks": [],
+   "notes": "Good day, all! Welcome to Day 7 of our EA and PA Training."
+  },
+  {
+   "layout": "content",
+   "kicker": "Introduction",
+   "title": "Training Agenda",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Preparing meeting agendas, minutes, and follow-ups",
+      "Video transcription",
+      "Productivity tools industry-based",
+      "Administrative and Data Management",
+      "Account creating, saving information, and reset",
+      "Password Management - Company Tools",
+      "Records and folder management",
+      "Renaming and saving files"
+     ]
+    }
+   ],
+   "notes": "Today we are talking about preparing meeting agendas, minutes, and follow-ups; video transcription; industry-based productivity tools; administrative and data management, including account creation, saving information, and resets; password management for company tools; records and folder management; and renaming and saving files."
+  },
+  {
+   "layout": "section",
+   "kicker": "EA / PA",
+   "title": "Meeting Management Essentials",
+   "blocks": [],
+   "notes": "Let's talk about Meeting Management Essentials."
+  },
+  {
+   "layout": "content",
+   "kicker": "Meeting Management",
+   "title": "Preparing Meeting Agendas and Minutes: Structure of a Good Agenda",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Header: Meeting title, date, time, and location.",
+      "Purpose: A brief overview of the meeting's objective.",
+      "Topics: Ordered by priority, with assigned time limits.",
+      "Participants: Key contributors for each topic."
+     ]
+    }
+   ],
+   "notes": "An agenda includes a header, purpose, prioritized topics with time limits, and key participants."
+  },
+  {
+   "layout": "content",
+   "kicker": "Meeting Management",
+   "title": "Record-Keeping and Note-Taking",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Provides a reliable reference for decisions and discussions.",
+      "Ensures accountability by documenting action items and deadlines.",
+      "Helps absent members stay informed and aligned."
+     ]
+    },
+    {
+     "type": "h",
+     "text": "Real-World Impact"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Prevents misunderstandings and reduces repetitive discussions.",
+      "Supports compliance and audit requirements in regulated industries."
+     ]
+    }
+   ],
+   "notes": "Reliable records ensure clarity, accountability, and efficient tracking of action items. They keep absent members informed and maintain project continuity.\n\nIn the real world, clear documentation prevents misunderstandings, reduces repetition, and supports compliance in regulated industries, ensuring transparency and legal protection."
+  },
+  {
+   "layout": "content",
+   "kicker": "Meeting Management",
+   "title": "Techniques for Effective Note-Taking: Shorthand Methods",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Use common abbreviations to write faster without losing detail (e.g., \"w/\" for \"with,\" \"dec\" for \"decision\").",
+      "Practice active listening to focus on key points rather than verbatim recording."
+     ]
+    }
+   ],
+   "notes": "Using abbreviations helps you write faster without losing key details, for example \"w/\" for \"with\". Active listening lets you capture the essential points instead of transcribing everything."
+  },
+  {
+   "layout": "content",
+   "kicker": "Meeting Management",
+   "title": "Techniques for Effective Note-Taking: Tips",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Capture who, what, and when for every action item.",
+      "Highlight critical information with bold text or symbols (action item, decision)."
+     ]
+    }
+   ],
+   "notes": "Record key details like who, what, and when for each action item. Use bold text or symbols to highlight critical information such as decisions and tasks."
+  },
+  {
+   "layout": "content",
+   "kicker": "Meeting Management",
+   "title": "Templates for Meeting Notes: Basic Notes Template",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Header: Meeting title, date, attendees.",
+      "Sections: Agenda items; Key decisions; Assigned tasks with deadlines."
+     ]
+    }
+   ],
+   "notes": "Include a header with the meeting title, date, and attendees. Organize notes into sections for agenda items, key decisions, and assigned tasks with deadlines."
+  },
+  {
+   "layout": "content",
+   "kicker": "Meeting Management",
+   "title": "Templates for Meeting Notes: Summary Template",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Key Points Discussed:",
+      "Decisions Made:",
+      "Next Steps:"
+     ]
+    }
+   ],
+   "notes": "Summarize key points, decisions, and next steps for clear follow-up."
+  },
+  {
+   "layout": "content",
+   "kicker": "Meeting Management",
+   "title": "Templates for Meeting Notes: Example",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Meeting Title: Team Strategy Session · Date: December 1, 2024 · Attendees: Alice, Bob, Charlie"
+    },
+    {
+     "type": "list",
+     "items": [
+      "1. Budget Review — Decision: Reduce Q2 expenses by 10%. Action: Alice to draft revised budget by Dec 5.",
+      "2. Marketing Campaign — Task: Charlie to create campaign plan by Dec 10."
+     ]
+    }
+   ],
+   "notes": "In this example, a team strategy session set clear decisions and tasks, assigning Alice to revise the budget and Charlie to plan a marketing campaign. Notice that each action item names who, what, and by when."
+  },
+  {
+   "layout": "content",
+   "kicker": "Meeting Management",
+   "title": "Purpose and Structure of an Agenda",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Why Create Agendas?"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Keeps meetings focused and ensures time is used effectively.",
+      "Communicates the meeting purpose to participants in advance."
+     ]
+    }
+   ],
+   "notes": "Agendas improve focus, time management, and participant preparation."
+  },
+  {
+   "layout": "content",
+   "kicker": "Meeting Management",
+   "title": "Digital Tools for Note-Taking",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Evernote/OneNote: Organize notes by project or team.",
+      "Otter.ai: Real-time transcription for more detailed records.",
+      "Google Docs: Collaborative note-taking in real-time during meetings."
+     ]
+    }
+   ],
+   "notes": "Use Evernote, OneNote, Otter.ai, and Google Docs for organized, real-time, and collaborative note-taking."
+  },
+  {
+   "layout": "content",
+   "kicker": "Meeting Management",
+   "title": "Sample Meeting Agenda",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Meeting Title: Marketing Strategy Kickoff · Date: December 2, 2024 · Time: 10:00 AM - 11:30 AM · Location: Zoom"
+    },
+    {
+     "type": "p",
+     "text": "Purpose: Define key objectives and roles for Q1 marketing campaigns."
+    },
+    {
+     "type": "list",
+     "items": [
+      "1. Introduction (10 mins) – Led by Manager",
+      "2. Campaign Objectives (20 mins) – Brainstorming",
+      "3. Budget Allocation (30 mins) – Discussion and decision",
+      "4. Next Steps and Closing (10 mins)"
+     ]
+    }
+   ],
+   "notes": "This agenda ensures a structured meeting with clear objectives, time limits, and assigned roles for efficiency."
+  },
+  {
+   "layout": "content",
+   "kicker": "Meeting Management",
+   "title": "Writing Clear, Actionable Meeting Minutes",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Key Components"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Decisions: Summarize what was agreed upon.",
+      "Action Items: Clearly state tasks, assignees, and deadlines.",
+      "Follow-Ups: Highlight items to revisit in the next meeting."
+     ]
+    },
+    {
+     "type": "h",
+     "text": "Do's and Don'ts"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Do use concise, neutral language.",
+      "Don't include unnecessary details or personal opinions."
+     ]
+    }
+   ],
+   "notes": "Here are the key components and the do's and don'ts of writing clear, actionable meeting minutes. Capture decisions, action items with assignees and deadlines, and follow-ups. Use concise, neutral language and avoid unnecessary details or personal opinions."
+  },
+  {
+   "layout": "content",
+   "kicker": "Meeting Management",
+   "title": "Follow-Up Strategies to Ensure Accountability",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Email Summary",
+       "text": "Send a concise summary with action items immediately after the meeting."
+      },
+      {
+       "title": "Task Management Tools",
+       "text": "Assign tasks in a shared platform like Asana, Trello, or Notion."
+      },
+      {
+       "title": "Post-Email Follow-Ups",
+       "text": "Schedule quick status updates to review progress on assigned tasks."
+      }
+     ]
+    }
+   ],
+   "notes": "Send a concise recap with action items immediately after the meeting to ensure clarity and accountability. Use platforms like Asana, Trello, or Notion to assign and track tasks efficiently. Schedule quick status updates to review progress on assigned tasks and keep the team aligned."
+  },
+  {
+   "layout": "section",
+   "kicker": "EA / PA",
+   "title": "Video Transcription (Transcribing)",
+   "blocks": [],
+   "notes": "Let's talk about video transcription, or transcribing."
+  },
+  {
+   "layout": "content",
+   "kicker": "Video Transcription",
+   "title": "Keyboard Shortcuts",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Play/Pause: Spacebar",
+      "Rewind: Ctrl + J (Windows) / Cmd + J (Mac)",
+      "Forward: Ctrl + L (Windows) / Cmd + L (Mac)",
+      "Slow Down Speed: Ctrl + - (Windows) / Cmd + - (Mac)",
+      "Speed Up Playback: Ctrl + + (Windows) / Cmd + + (Mac)"
+     ]
+    }
+   ],
+   "notes": "Here are some keyboard shortcuts that you can use to make video transcriptions easier: Spacebar to play or pause, Ctrl or Cmd + J to rewind, Ctrl or Cmd + L to go forward, and Ctrl or Cmd with minus or plus to slow down or speed up playback."
+  },
+  {
+   "layout": "content",
+   "kicker": "Video Transcription",
+   "title": "Transcription Guidelines",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Accuracy & Formatting Best Practices"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Use proper punctuation to maintain clarity.",
+      "Identify speakers (if applicable, e.g., [Speaker 1], [Speaker 2]).",
+      "Use timestamps (e.g., [00:02:15] for important sections).",
+      "Indicate non-verbal sounds (e.g., [laughter], [music playing]).",
+      "Maintain consistent formatting (paragraphs, headings, bullet points)."
+     ]
+    }
+   ],
+   "notes": "Use proper punctuation for clarity. Identify speakers when applicable, for example [Speaker 1]. Add timestamps for key sections, such as [00:02:15]. Note non-verbal sounds like [laughter] or [music playing]. Keep formatting consistent with paragraphs, headings, and bullet points."
+  },
+  {
+   "layout": "content",
+   "kicker": "Video Transcription",
+   "title": "Quality Check & Editing: Proofreading Tips",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Read the transcript out loud.",
+      "Cross-check against the video/audio.",
+      "Use spell-check tools.",
+      "Ensure correct timestamps and speaker labels."
+     ]
+    }
+   ],
+   "notes": "Read the transcript aloud for accuracy and flow. Cross-check with the video or audio to verify content. Use spell-check tools to catch errors. Ensure timestamps and speaker labels are correct."
+  },
+  {
+   "layout": "content",
+   "kicker": "Video Transcription",
+   "title": "Quality Check & Editing: Finalizing the Transcript",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Save in preferred format (Word, PDF, SRT for captions).",
+      "Deliver according to the client's specifications."
+     ]
+    }
+   ],
+   "notes": "Once proofreading is done, save the transcript in the preferred format, such as Word, PDF, or SRT for captions. Then deliver it exactly according to the client's specifications."
+  },
+  {
+   "layout": "content",
+   "kicker": "Video Transcription",
+   "title": "Common Challenges & Solutions",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Challenge — Solution"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Poor audio quality — Use noise-canceling headphones, adjust playback speed",
+      "Accents & unclear speech — Replay sections, use AI tools for first pass",
+      "Overlapping dialogue — Identify speakers clearly, use brackets for simultaneous speech",
+      "Industry-specific terminology — Research terms, create a glossary"
+     ]
+    }
+   ],
+   "notes": "Here are some common challenges we may encounter in transcribing videos, and some fixes. For poor audio quality, use noise-canceling headphones and adjust playback speed. For accents and unclear speech, replay sections and use AI tools for a first pass. For overlapping dialogue, identify speakers clearly and use brackets for simultaneous speech. For industry-specific terminology, research the terms and create a glossary."
+  },
+  {
+   "layout": "content",
+   "kicker": "Video Transcription",
+   "title": "Tools for Efficiency",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Otter.ai (AI-assisted transcription)",
+      "Sonix.ai (Automatic transcription with editing tools)"
+     ]
+    }
+   ],
+   "notes": "These are tools we can use to deliver the task efficiently: Otter.ai for AI-assisted transcription, and Sonix.ai for automatic transcription with editing tools."
+  },
+  {
+   "layout": "content",
+   "kicker": "Video Transcription",
+   "title": "Practice Makes Perfect!",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "A practice video for transcription."
+    }
+   ],
+   "notes": "Let's practice. Transcribe this video in 15 minutes and let's discuss after."
+  },
+  {
+   "layout": "content",
+   "kicker": "Video Transcription",
+   "title": "Activity",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Mission"
+    },
+    {
+     "type": "callout",
+     "text": "From the video on the recent slide, prepare a VIDEO TRANSCRIPTION and MEETING MINUTES. Follow the previously discussed formats."
+    }
+   ],
+   "notes": "From the video on the previous slide, prepare a video transcription and meeting minutes. Follow the formats we discussed earlier."
+  },
+  {
+   "layout": "section",
+   "kicker": "EA / PA",
+   "title": "Productivity Tools Industry-Based",
+   "blocks": [],
+   "notes": "Let's talk about industry-based productivity tools."
+  },
+  {
+   "layout": "content",
+   "kicker": "Productivity Tools",
+   "title": "Tasks and Productivity Tools: Mind Mapping Tools",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "MindMeister",
+      "XMind"
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Apps like these help assistants track their goals and stay motivated to complete daily tasks."
+    }
+   ],
+   "notes": "These apps help assistants track their goals and stay motivated to complete daily tasks efficiently."
+  },
+  {
+   "layout": "content",
+   "kicker": "Productivity Tools",
+   "title": "Customer Support Tools: Help Desk Software",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Zendesk",
+      "Freshdesk"
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Apps like these enable assistants to handle customer inquiries and support tickets."
+    }
+   ],
+   "notes": "These apps help assistants manage customer inquiries and support tickets efficiently."
+  },
+  {
+   "layout": "content",
+   "kicker": "Productivity Tools",
+   "title": "Customer Support Tools: Live Chat Tools",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Intercom",
+      "Tidio",
+      "Freshdesk",
+      "Drift"
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Apps like these enable assistants to handle customer inquiries and support tickets."
+    }
+   ],
+   "notes": "These apps allow assistants to efficiently manage customer inquiries and support tickets through live chat."
+  },
+  {
+   "layout": "content",
+   "kicker": "Productivity Tools",
+   "title": "Personal Productivity Tools: Habit Trackers",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Streaks"
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Apps like these help cultivate positive habits by allowing users to maintain daily task streaks. Users can choose or create up to 24 tasks."
+    }
+   ],
+   "notes": "These apps help build positive habits by enabling users to maintain daily task streaks and manage up to 24 tasks."
+  },
+  {
+   "layout": "content",
+   "kicker": "Productivity Tools",
+   "title": "Customer Support Tools: Survey Tools",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "SurveyMonkey",
+      "Google Forms"
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Apps like these enable assistants to collect feedback, conduct polls, and create surveys for clients or employees."
+    }
+   ],
+   "notes": "These apps help assistants gather feedback, conduct polls, and create surveys for clients or employees."
+  },
+  {
+   "layout": "section",
+   "kicker": "EA / PA",
+   "title": "Administrative and Data Management (Data Entry)",
+   "blocks": [],
+   "notes": "Let us talk about Administrative and Data Management, specifically data entry."
+  },
+  {
+   "layout": "content",
+   "kicker": "Data Entry",
+   "title": "Importance of Data Entry",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Definition: The process of entering, updating, and managing data in digital formats such as databases, spreadsheets, and systems."
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Role in Operations",
+       "text": "Supports decision-making by providing accurate data. Enhances operational efficiency through organized records. Forms the backbone of analytics and reporting."
+      },
+      {
+       "title": "Common Challenges",
+       "text": "Maintaining accuracy and consistency. Managing large volumes of data. Handling sensitive information securely."
+      }
+     ]
+    }
+   ],
+   "notes": "Data entry involves inputting, updating, and managing information in digital formats like databases and spreadsheets. Accurate data supports decision-making, improves efficiency, and serves as the foundation for analytics and reporting. The common challenges are ensuring accuracy, managing large data volumes, and securely handling sensitive information."
+  },
+  {
+   "layout": "content",
+   "kicker": "Data Entry",
+   "title": "Skills Required for Effective Data Entry",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Technical Skills",
+       "text": "Proficiency in tools like Microsoft Excel, Google Sheets, and database systems. Knowledge of basic keyboard shortcuts to enhance speed."
+      },
+      {
+       "title": "Soft Skills",
+       "text": "Attention to detail to minimize errors. Organizational skills for managing data efficiently. Time management to meet deadlines."
+      }
+     ]
+    }
+   ],
+   "notes": "Technical skills include proficiency in Microsoft Excel, Google Sheets, and databases, plus keyboard shortcuts for efficiency. Key soft skills are attention to detail to reduce errors, strong organizational skills for data management, and time management to meet deadlines."
+  },
+  {
+   "layout": "content",
+   "kicker": "Data Entry",
+   "title": "Data Entry Tools: Spreadsheet Software",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Microsoft Excel, Google Sheets.",
+      "Features: Data validation, formulas, filters, and pivot tables."
+     ]
+    }
+   ],
+   "notes": "Microsoft Excel and Google Sheets are essential tools for data entry and management. Data validation ensures accuracy, formulas automate calculations, filters sort and organize information, and pivot tables support in-depth analysis."
+  },
+  {
+   "layout": "content",
+   "kicker": "Data Entry",
+   "title": "Data Entry Tools: Database Systems",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Microsoft Access, MySQL, or online platforms like Airtable.",
+      "Structured storage and advanced querying capabilities."
+     ]
+    }
+   ],
+   "notes": "Microsoft Access, MySQL, and online platforms like Airtable provide structured data storage and advanced querying capabilities, so users can organize, retrieve, and analyze large datasets efficiently."
+  },
+  {
+   "layout": "content",
+   "kicker": "Data Entry",
+   "title": "Data Entry Tools: Automation Tools",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Data entry automation with Python, macros, or Zapier.",
+      "Optical Character Recognition (OCR) for digitizing physical documents."
+     ]
+    }
+   ],
+   "notes": "Data entry automation with Python, macros, or Zapier streamlines repetitive tasks and reduces errors. Optical Character Recognition (OCR) converts printed or handwritten text into editable digital formats for easier data management."
+  },
+  {
+   "layout": "content",
+   "kicker": "Data Entry",
+   "title": "Common Risks Without Proper Management",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Data breaches from weak or reused passwords.",
+      "Account lockouts and operational disruptions.",
+      "Financial and reputational damage."
+     ]
+    }
+   ],
+   "notes": "Without proper data management, organizations face data breaches from weak or reused passwords, account lockouts that disrupt operations, and ultimately significant financial losses and reputational damage."
+  },
+  {
+   "layout": "content",
+   "kicker": "Data Entry",
+   "title": "Activity: Mission 1",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Ms. Lei Mysterio, owner of LM Advertising Inc., asked her Personal Assistant to prepare an invoice journal, invoice ledger, and to analyze the data from thereof for the month ended January 2025."
+    },
+    {
+     "type": "p",
+     "text": "See the next slide."
+    }
+   ],
+   "notes": "Let's do an activity. Ms. Lei Mysterio, owner of LM Advertising Inc., asked her Personal Assistant to prepare an invoice journal and invoice ledger, and to analyze the data for the month ended January 2025."
+  },
+  {
+   "layout": "content",
+   "kicker": "Data Entry",
+   "title": "Activity: Mission 1.1",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Create an Excel file and do the following:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Sheet 1: Rename the sheet to \"INVOICE JOURNAL SHEET\"",
+      "Follow this given format:"
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Format: [Company Name] / Invoice Journal / For the month ended [Month] [Year]"
+    },
+    {
+     "type": "h",
+     "text": "Invoice Date — Description · Invoice Number · Invoice Type · Invoice Amount"
+    },
+    {
+     "type": "list",
+     "items": [
+      "1/2/2025 — Social Media Advertising Campaign · AB2025463 · Revenue · $5,000.00",
+      "1/2/2025 — Utilities Payable · ABCDE12345 · Expense · $(1,200.00)",
+      "1/2/2025 — Accounts Receivable From Advertisement Services · AB102133406 · Accounts Receivable · $4,000.00",
+      "Total — $7,800.00"
+     ]
+    }
+   ],
+   "notes": "Create an Excel file. Rename Sheet 1 to \"INVOICE JOURNAL SHEET\" and follow the format shown: a title block with the company name, Invoice Journal, and the month, then columns for invoice date, description, invoice number, invoice type, and invoice amount, with a total at the bottom."
+  },
+  {
+   "layout": "content",
+   "kicker": "Data Entry",
+   "title": "Activity: Mission 1.2",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Continuation: Create another sheet."
+    },
+    {
+     "type": "list",
+     "items": [
+      "Sheet 2: Rename the sheet to \"INVOICE LEDGER SHEET\"",
+      "Refer to INVOICE JOURNAL for reference.",
+      "Follow this given format: [Company Name] / Invoice Ledger / For the month ended [Month] [Year], with columns Invoice Date, [Invoice Type], Invoice Number, Invoice Amount, and a Total."
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "NOTE: The invoice ledger summarizes all the invoices of the same type."
+    }
+   ],
+   "notes": "Continue by creating another sheet. Rename Sheet 2 to \"INVOICE LEDGER SHEET\" and use the invoice journal as your reference. Remember that the invoice ledger summarizes all the invoices of the same type, with its own total."
+  },
+  {
+   "layout": "content",
+   "kicker": "Data Entry",
+   "title": "Activity: Mission 1.3",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Continuation: Create another sheet."
+    },
+    {
+     "type": "list",
+     "items": [
+      "Sheet 3: Rename the sheet to \"INVOICE REPORT SHEET\"",
+      "Refer to INVOICE LEDGER for reference."
+     ]
+    },
+    {
+     "type": "h",
+     "text": "Create the following:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Total Expenses",
+      "Total Accounts Receivable",
+      "Total Revenues",
+      "Total Balance (Revenues + Account Receivables - Expenses)",
+      "A Pie Chart showing the percentage of each invoice type",
+      "A data analysis and a narrative report"
+     ]
+    }
+   ],
+   "notes": "Create another sheet and rename Sheet 3 to \"INVOICE REPORT SHEET\", using the invoice ledger as your reference. Create the following: total expenses, total accounts receivable, total revenues, total balance (revenues plus accounts receivable minus expenses), a pie chart showing the percentage of each invoice type, and a data analysis with a narrative report."
+  },
+  {
+   "layout": "content",
+   "kicker": "Data Entry",
+   "title": "Activity: Mission Materials",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Invoices: Sample Invoices for Day 7 Activity (https://drive.google.com/file/d/1b59LWT8YPeAf9elj3T78eyHKMmbzBRyI/view?usp=drive_link)",
+      "Excel Sample/Reference: Sample/Reference Workbook for Day 7 Activity (https://docs.google.com/spreadsheets/d/1L8TiyoeTR0bgNRIHtAl9A5bwmmlL4w4u/edit?usp=drive_link)"
+     ]
+    },
+    {
+     "type": "h",
+     "text": "General Instruction/Format"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Title: Arial, size 14",
+      "Body: Arial, size 12",
+      "Numbers: Arial, size 12, Accounting, two decimal points",
+      "All invoices shall be posted in chronological order based on the invoice date.",
+      "Percentage and amount in the pie chart should be absolute (no negative numbers)."
+     ]
+    }
+   ],
+   "notes": "Here are the materials: the sample invoices and the reference workbook. Format titles in Arial size 14, body text in Arial size 12, and numbers in Arial size 12 using Accounting format with two decimal points. Post all invoices in chronological order by invoice date, and make sure percentages and amounts in the pie chart are absolute, with no negative numbers."
+  },
+  {
+   "layout": "section",
+   "kicker": "EA / PA",
+   "title": "Password Management - Company Tools",
+   "blocks": [],
+   "notes": "Moving forward to password management for company tools."
+  },
+  {
+   "layout": "content",
+   "kicker": "Password Management",
+   "title": "Password Management",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "What is Password Management?"
+    },
+    {
+     "type": "p",
+     "text": "The process of creating, storing, and maintaining passwords securely."
+    },
+    {
+     "type": "h",
+     "text": "Why is Password Security Important?"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Prevents unauthorized access to sensitive information.",
+      "Protects against cybersecurity threats (phishing, hacking, credential stuffing).",
+      "Ensures compliance with data protection regulations."
+     ]
+    }
+   ],
+   "notes": "Password management involves creating, storing, and maintaining passwords securely to protect sensitive information. Strong password security prevents unauthorized access, safeguards against cyber threats like phishing and hacking, and ensures compliance with data protection regulations."
+  },
+  {
+   "layout": "content",
+   "kicker": "Password Management",
+   "title": "What Makes a Password Strong?",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "At least 12 characters in length.",
+      "Combination of uppercase and lowercase letters, numbers, and special characters.",
+      "Avoids common words, phrases, and personal information."
+     ]
+    }
+   ],
+   "notes": "A strong password is at least 12 characters long and includes a mix of uppercase and lowercase letters, numbers, and special characters. It should avoid common words, phrases, and personal information to reduce the risk of being guessed or hacked."
+  },
+  {
+   "layout": "content",
+   "kicker": "Password Management",
+   "title": "Best Practices for Password Management",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Regular Updates",
+       "text": "Change passwords every 90-180 days or immediately after a breach."
+      },
+      {
+       "title": "Unique Passwords for Every Account",
+       "text": "Prevents one breach from compromising multiple accounts."
+      },
+      {
+       "title": "Recognizing Phishing Attempts",
+       "text": "Look for suspicious links in password reset emails. Verify email authenticity before providing sensitive information."
+      }
+     ]
+    }
+   ],
+   "notes": "Regularly updating passwords every 90 to 180 days or after a breach helps maintain security. Using unique passwords for each account prevents a single breach from compromising multiple accounts. To recognize phishing attempts, always check for suspicious links in password reset emails and verify the sender's authenticity before sharing sensitive information."
+  },
+  {
+   "layout": "content",
+   "kicker": "Password Management",
+   "title": "Enhancing Security with Two-Factor Authentication (2FA)",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "What is 2FA?"
+    },
+    {
+     "type": "p",
+     "text": "An additional security layer requiring a secondary verification method."
+    },
+    {
+     "type": "h",
+     "text": "Types of 2FA"
+    },
+    {
+     "type": "list",
+     "items": [
+      "SMS-based codes.",
+      "Authentication apps (Google Authenticator, Authy).",
+      "Biometric authentication (fingerprints, facial recognition)."
+     ]
+    },
+    {
+     "type": "h",
+     "text": "How to Enable 2FA"
+    },
+    {
+     "type": "p",
+     "text": "Step-by-step guide for popular platforms like Gmail and Microsoft."
+    }
+   ],
+   "notes": "Two-Factor Authentication adds an extra security layer by requiring a secondary verification method beyond just a password. Common methods include SMS-based codes, authentication apps like Google Authenticator and Authy, and biometrics such as fingerprints or facial recognition. Most platforms, like Gmail and Microsoft, offer step-by-step guides to enable 2FA in their security settings."
+  },
+  {
+   "layout": "content",
+   "kicker": "Password Management",
+   "title": "Examples of Strong Passwords",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Weak: password123",
+      "Strong: D@rkR!v3r2024$"
+     ]
+    },
+    {
+     "type": "h",
+     "text": "Mnemonic Techniques"
+    },
+    {
+     "type": "p",
+     "text": "Example: Convert a memorable phrase like \"I love to travel in 2024!\" into a strong password: I<3tT!2024."
+    }
+   ],
+   "notes": "Creating strong passwords is easier with mnemonic techniques. For example, the memorable phrase \"I love to travel in 2024!\" becomes I<3tT!2024, combining letters, numbers, and symbols for added security. Compare a weak password like password123 with a strong one like D@rkR!v3r2024$."
+  },
+  {
+   "layout": "content",
+   "kicker": "Password Management",
+   "title": "Common Password Mistakes to Avoid",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Using the same password across multiple accounts.",
+      "Choosing predictable passwords like \"admin123\" or \"qwerty\".",
+      "Storing passwords in unsecured locations (e.g., sticky notes or plain text files)."
+     ]
+    }
+   ],
+   "notes": "Reusing passwords across multiple accounts increases vulnerability in case of a breach. Predictable passwords like \"admin123\" or \"qwerty\" are easy to crack. Storing passwords in unsecured locations, such as sticky notes or plain text files, exposes sensitive information to unauthorized access."
+  },
+  {
+   "layout": "content",
+   "kicker": "Password Management",
+   "title": "Tools for Password Management",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Password Managers"
+    },
+    {
+     "type": "p",
+     "text": "Encrypted tools that store and generate passwords securely. Examples: LastPass, Dashlane, 1Password, Bitwarden."
+    },
+    {
+     "type": "h",
+     "text": "Features of Password Managers"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Auto-generating strong passwords.",
+      "Secure autofill for login credentials.",
+      "Centralized storage with cloud synchronization."
+     ]
+    }
+   ],
+   "notes": "Encrypted password managers like LastPass, Dashlane, 1Password, and Bitwarden securely store and generate strong passwords. They offer auto-generated passwords, secure autofill for logins, and centralized storage with cloud synchronization for easy access across devices."
+  },
+  {
+   "layout": "content",
+   "kicker": "Password Management",
+   "title": "Best Practices: Password Managers and Recovery Information",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Use a Password Manager"
+    },
+    {
+     "type": "h",
+     "text": "Secure Backup of Recovery Information"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Maintain updated recovery emails and security questions.",
+      "Avoid storing this data openly or in shared locations."
+     ]
+    }
+   ],
+   "notes": "Use a password manager, and keep recovery emails and security questions updated so you can regain access if credentials are lost. Avoid storing this information in openly accessible or shared locations to prevent unauthorized access."
+  },
+  {
+   "layout": "content",
+   "kicker": "Password Management",
+   "title": "Organizational Passwords",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Guidelines for Teams",
+       "text": "Mandatory use of password managers. Enforced password complexity rules. Periodic audits to ensure compliance."
+      },
+      {
+       "title": "Centralized Credential Management",
+       "text": "Use enterprise solutions like LastPass Teams or Bitwarden. Assign role-based access controls and monitor usage."
+      }
+     ]
+    }
+   ],
+   "notes": "For teams, require the use of password managers, enforce strong password complexity rules, and conduct periodic audits to ensure compliance. Enterprise solutions like LastPass Teams or Bitwarden streamline credential storage and access; implement role-based access controls and monitor usage."
+  },
+  {
+   "layout": "content",
+   "kicker": "Password Management",
+   "title": "Recovery and Emergency Procedures",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "How to Reset Passwords Safely",
+       "text": "Use official account recovery tools and avoid third-party services."
+      },
+      {
+       "title": "Handling Breaches",
+       "text": "Immediately change all compromised passwords. Notify affected parties and follow organizational incident protocols."
+      }
+     ]
+    }
+   ],
+   "notes": "Always use official account recovery tools and avoid third-party services to prevent security risks. If a breach occurs, immediately update compromised passwords, notify affected parties, and follow established security protocols."
+  },
+  {
+   "layout": "section",
+   "kicker": "EA / PA",
+   "title": "Account Creating, Saving Information, and Reset",
+   "blocks": [],
+   "notes": "Let's talk about account creation, saving information, and resets."
+  },
+  {
+   "layout": "content",
+   "kicker": "Account Management",
+   "title": "Steps for Account Creation",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Use a company-approved email address when signing up.",
+      "Choose a strong password (minimum 12-16 characters, mix of letters, numbers, and symbols).",
+      "Enable Multi-Factor Authentication (MFA) for added security.",
+      "Set up security questions with unique, non-public answers.",
+      "Verify the account through email or phone authentication."
+     ]
+    }
+   ],
+   "notes": "Use a company-approved email for sign-up and create a strong password with at least 12 to 16 characters, including letters, numbers, and symbols. Enable Multi-Factor Authentication for extra security, set up unique security questions, and complete verification via email or phone."
+  },
+  {
+   "layout": "content",
+   "kicker": "Account Management",
+   "title": "Common Mistakes to Avoid",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Using personal emails for work-related accounts.",
+      "Setting weak or reused passwords.",
+      "Skipping MFA setup.",
+      "Using easily guessed security question answers (e.g., \"What's your mother's maiden name?\")."
+     ]
+    }
+   ],
+   "notes": "Avoid using personal emails for work accounts and setting weak or reused passwords. Always enable Multi-Factor Authentication, and choose security question answers that are difficult to guess, rather than common ones like a mother's maiden name."
+  },
+  {
+   "layout": "content",
+   "kicker": "Account Management",
+   "title": "Saving and Managing Account Information",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Best Practices for Securely Storing Account Details"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Use a password manager (e.g., LastPass, 1Password, Bitwarden) to store credentials securely.",
+      "Avoid writing passwords down on paper or digital notes.",
+      "Regularly update login information for security.",
+      "Use encrypted storage for sensitive data."
+     ]
+    }
+   ],
+   "notes": "To securely store account details, use a password manager like LastPass, 1Password, or Bitwarden instead of writing passwords on paper or in unsecured digital notes. Regularly update login credentials and use encrypted storage for sensitive data."
+  },
+  {
+   "layout": "content",
+   "kicker": "Account Management",
+   "title": "Saving and Managing Account Information: Updates",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "How to Update Stored Information"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Access your password manager or secured document.",
+      "Modify credentials and update security settings.",
+      "Inform relevant IT personnel if account details are changed for shared tools."
+     ]
+    }
+   ],
+   "notes": "Access your password manager or secured document to modify credentials and update security settings. If account details change for shared tools, notify the relevant IT personnel to ensure seamless access and security."
+  },
+  {
+   "layout": "content",
+   "kicker": "Account Management",
+   "title": "Resetting Passwords: When to Reset",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Forgotten password.",
+      "Suspicious account activity.",
+      "Routine security updates (every 60-90 days).",
+      "Company security policy requires a change."
+     ]
+    }
+   ],
+   "notes": "Reset your password if you've forgotten it, notice suspicious activity, or as part of routine security updates every 60 to 90 days. Follow company security policies for mandatory changes."
+  },
+  {
+   "layout": "content",
+   "kicker": "Account Management",
+   "title": "Resetting Passwords: Steps to Reset",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Go to the login page and click \"Forgot Password.\"",
+      "Follow the reset link sent via email or SMS.",
+      "Enter a new strong password (not previously used).",
+      "Confirm changes and re-login.",
+      "Update stored credentials in a password manager."
+     ]
+    }
+   ],
+   "notes": "Navigate to the login page and select Forgot Password. Use the reset link sent via email or SMS to create a new, strong password that hasn't been used before. Confirm the changes, log in again, and update the new credentials in your password manager."
+  },
+  {
+   "layout": "content",
+   "kicker": "Account Management",
+   "title": "What to Do If Account Recovery Fails",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Contact the IT department or support team.",
+      "Verify identity through alternative authentication.",
+      "Request manual account recovery assistance."
+     ]
+    }
+   ],
+   "notes": "If standard recovery methods don't work, contact the IT department or support team. Verify your identity using alternative authentication methods and request manual account recovery if necessary."
+  },
+  {
+   "layout": "content",
+   "kicker": "Account Management",
+   "title": "Security Measures for Account Protection",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Enable MFA for all company accounts.",
+      "Regularly monitor login activity for unauthorized access.",
+      "Log out from shared devices after use.",
+      "Report security breaches immediately to IT."
+     ]
+    }
+   ],
+   "notes": "Enable Multi-Factor Authentication for all company accounts and regularly monitor login activity for unauthorized access. Always log out from shared devices after use and report any security breaches to IT immediately."
+  },
+  {
+   "layout": "section",
+   "kicker": "EA / PA",
+   "title": "Records and Folder Management",
+   "blocks": [],
+   "notes": "Next, let's move on to records and folder management: how we keep files organized, findable, and secure throughout their lifecycle."
+  },
+  {
+   "layout": "content",
+   "kicker": "Records Management",
+   "title": "Importance of File and Record Management",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Definition: The systematic control of documents and records throughout their lifecycle, from creation or receipt to disposal or archival."
+    }
+   ],
+   "notes": "File and record management involves systematically controlling documents throughout their lifecycle, from creation or receipt to storage, retrieval, and eventual disposal or archival. Proper management ensures efficiency, security, and compliance with organizational policies."
+  },
+  {
+   "layout": "content",
+   "kicker": "Records Management",
+   "title": "Importance of File and Record Management: Benefits",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Enhances operational efficiency and decision-making.",
+      "Ensures compliance with legal and regulatory requirements.",
+      "Protects sensitive information and organizational data.",
+      "Reduces costs associated with storage and retrieval."
+     ]
+    }
+   ],
+   "notes": "Good file and record management enhances efficiency and decision-making, ensures compliance with legal and regulatory requirements, protects sensitive information, and reduces storage and retrieval costs."
+  },
+  {
+   "layout": "content",
+   "kicker": "Records Management",
+   "title": "Types of Files and Records",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Physical Files",
+       "text": "Hard copies such as contracts, receipts, and blueprints."
+      },
+      {
+       "title": "Digital Files",
+       "text": "Soft copies stored in computers or cloud systems (e.g., PDFs, spreadsheets)."
+      },
+      {
+       "title": "Active Records",
+       "text": "Frequently accessed files used in day-to-day operations."
+      },
+      {
+       "title": "Inactive Records",
+       "text": "Archived files retained for legal, historical, or compliance purposes."
+      }
+     ]
+    }
+   ],
+   "notes": "Physical files include hard copies like contracts, receipts, and blueprints. Digital files are stored electronically in computers or cloud systems, such as PDFs and spreadsheets. Active records are used frequently in daily operations, while inactive records are archived for legal, historical, or compliance purposes."
+  },
+  {
+   "layout": "content",
+   "kicker": "Records Management",
+   "title": "File and Record Management Systems: Digital Systems",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Shared drives (e.g., Google Drive, OneDrive).",
+      "Record management software (e.g., Microsoft SharePoint, DocuWare).",
+      "Cloud-based systems for scalability and remote access."
+     ]
+    }
+   ],
+   "notes": "Shared drives like Google Drive and OneDrive enable collaborative storage, while record management software such as Microsoft SharePoint and DocuWare helps organize and secure documents. Cloud-based systems provide scalability and remote access for seamless file management."
+  },
+  {
+   "layout": "content",
+   "kicker": "Records Management",
+   "title": "File and Record Management Systems: File Names",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Keep file names concise and consistent.",
+      "Include key details like dates, project names, or identifiers."
+     ]
+    }
+   ],
+   "notes": "Within any digital system, how you name files matters. Keep file names concise and consistent, and include key details like dates, project names, or identifiers so anyone can find the right file quickly."
+  },
+  {
+   "layout": "content",
+   "kicker": "Records Management",
+   "title": "File and Record Management Systems: Naming Conventions",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Keep file names concise and consistent.",
+      "Include key details like dates, project names, or identifiers."
+     ]
+    }
+   ],
+   "notes": "This is what we call a naming convention: an agreed, consistent way of naming files. Keep names concise, and always include key details like dates, project names, or identifiers. When everyone follows the same convention, files are easier to search, sort, and share."
+  },
+  {
+   "layout": "content",
+   "kicker": "Records Management",
+   "title": "File and Record Management Systems: Folder Structure",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Create a hierarchy of folders for logical organization.",
+      "Avoid overloading single folders; subdivide where necessary."
+     ]
+    }
+   ],
+   "notes": "Create a hierarchy of folders so files are organized logically. Avoid putting too many files in a single folder; subdivide it where necessary so things stay easy to find."
+  },
+  {
+   "layout": "content",
+   "kicker": "Records Management",
+   "title": "File and Record Management Systems: Version Control",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Use tools or naming methods to track file versions (e.g., _v1, _Final)."
+     ]
+    }
+   ],
+   "notes": "Track file versions with tools or simple naming methods, such as adding _v1, _v2, or _Final to the file name. This prevents people from working on outdated copies."
+  },
+  {
+   "layout": "content",
+   "kicker": "Records Management",
+   "title": "Record Lifecycle Management",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Creation/Receipt: Capture files and records in a consistent format.",
+      "Usage: Establish access protocols to ensure data security.",
+      "Storage: Use secure systems for physical and digital storage.",
+      "Archival: Move inactive records to an archive for long-term storage.",
+      "Disposal: Shred physical documents and securely delete digital files when no longer needed."
+     ]
+    }
+   ],
+   "notes": "The record lifecycle ensures documents are handled securely and efficiently. Standardized formats keep creation consistent, while access controls protect data during use. Secure storage safeguards both physical and digital files, and inactive records are moved to archives for long-term retention. When no longer needed, documents are shredded or securely deleted."
+  },
+  {
+   "layout": "content",
+   "kicker": "Records Management",
+   "title": "File and Record Security",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Protecting Sensitive Information",
+       "text": "Implement access controls for digital files. Use locked cabinets for physical records."
+      },
+      {
+       "title": "Encryption and Backup",
+       "text": "Encrypt sensitive digital files to prevent unauthorized access. Schedule regular backups to protect against data loss."
+      },
+      {
+       "title": "Compliance with Privacy Laws",
+       "text": "Understand regulations like GDPR, HIPAA, or CCPA."
+      }
+     ]
+    }
+   ],
+   "notes": "Use access controls for digital files and locked cabinets for physical records. Encrypt sensitive files and schedule regular backups to prevent unauthorized access and data loss. Adhere to regulations such as GDPR, HIPAA, and CCPA to ensure legal data management."
+  },
+  {
+   "layout": "content",
+   "kicker": "Records Management",
+   "title": "Data Privacy and Security",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Best Practices"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Schedule periodic reviews to remove outdated or incorrect entries.",
+      "Cross-check duplicates and merge records.",
+      "Update notes after every interaction."
+     ]
+    },
+    {
+     "type": "h",
+     "text": "Automated Updates"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Sync contact data with email and CRM systems for real-time updates."
+     ]
+    }
+   ],
+   "notes": "Regularly review records to remove outdated or incorrect entries. Cross-check and merge duplicate records for accuracy, and update notes after every interaction. Integrate contact data with email and CRM systems to keep everything synchronized in real time."
+  },
+  {
+   "layout": "content",
+   "kicker": "Records Management",
+   "title": "Activity: Target Goals",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "Practice organizing your documents within your drives. Utilize all the activities from previous training sessions as sample documents to store in your drive. Apply everything you've learned today, such as creating secure folders, adhering to naming conventions, and more."
+    }
+   ],
+   "notes": "For this activity, organize your own drive. Use the activities from previous training sessions as your sample documents. Apply everything you learned today: build a logical folder structure, create secure folders, follow naming conventions, and use version control where needed."
+  },
+  {
+   "layout": "content",
+   "kicker": "Wrap-Up",
+   "title": "Thank You!",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Thank you!"
+    }
+   ],
+   "notes": "Thank you, everyone. Today we covered meeting management, video transcription, productivity tools, data entry, password and account management, and records and folder management. See you in the next session."
+  }
+ ]
+}

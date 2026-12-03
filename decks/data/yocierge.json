@@ -1,0 +1,146 @@
+{
+ "title": "YoCierge",
+ "course": "Other",
+ "source": "canva:DAHJjXsZafo",
+ "slides": [
+  {
+   "layout": "cover",
+   "kicker": "E-Portal Requests · Medical Bills & Records",
+   "title": "YoCierge",
+   "subtitle": "Requesting Bills and Records",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "1. Log in to the YoCierge website (yocierge.com)."
+     ]
+    }
+   ],
+   "notes": "Log in to the YoCierge website at yocierge.com. This is the e-portal we use to request medical bills and records from providers, and to check on the status of those requests."
+  },
+  {
+   "layout": "content",
+   "kicker": "Requesting Bills and Records",
+   "title": "Order Records",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Click \"Order Records\" and search for the client's name."
+    }
+   ],
+   "notes": "Search for the client's full name and select the correct profile. If multiple results appear, verify using date of birth or case reference to avoid cross-case contamination."
+  },
+  {
+   "layout": "content",
+   "kicker": "Requesting Bills and Records",
+   "title": "Uncheck the YIPAA Box",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Uncheck the box labeled \"Check if using YIPAA form.\""
+    }
+   ],
+   "notes": "Uncheck the box labeled \"Check if using YIPAA form.\" We upload our own signed HIPAA authorization instead, which comes in a later step."
+  },
+  {
+   "layout": "content",
+   "kicker": "Requesting Bills and Records",
+   "title": "Enter the Patient's Details",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Enter all the patient's details accurately."
+    }
+   ],
+   "notes": "Input all patient information accurately and completely as prompted. Even minor errors (middle initial, suffix, or spacing issues) may prevent provider systems from matching records correctly."
+  },
+  {
+   "layout": "content",
+   "kicker": "Requesting Bills and Records",
+   "title": "Upload the Signed HIPAA",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Upload the signed HIPAA."
+    },
+    {
+     "type": "list",
+     "items": [
+      "Fully executed",
+      "Legible",
+      "Within valid authorization dates"
+     ]
+    }
+   ],
+   "notes": "Upload the signed HIPAA authorization form. Ensure the document is fully executed, legible, and within valid authorization dates. Expired or incomplete HIPAA forms will halt processing."
+  },
+  {
+   "layout": "content",
+   "kicker": "Requesting Bills and Records",
+   "title": "Select the Provider and Dates of Service",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Search for and select the correct provider and input the correct dates of service."
+    }
+   ],
+   "notes": "Search for and select the correct provider from the system database. Many providers operate under similar corporate names, so always confirm using location, specialty, or prior billing information when available. Enter the correct Date(s) of Service (DOS) for the request. Incorrect or overly broad date ranges may delay processing or result in incomplete production; precision improves turnaround time and reduces follow-up cycles."
+  },
+  {
+   "layout": "content",
+   "kicker": "Requesting Bills and Records",
+   "title": "Review and Submit",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Review and hit Submit."
+    },
+    {
+     "type": "callout",
+     "text": "Always perform a final audit before submission. Most record delays are preventable input errors."
+    }
+   ],
+   "notes": "Review all entries carefully for accuracy, then click Submit. Always perform a final audit before submission. Most record delays are not system failures; they are preventable input errors."
+  },
+  {
+   "layout": "content",
+   "kicker": "Checking Status",
+   "title": "Open the Client's Profile",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "To check status, go to the Home Tab and click the client's name."
+    }
+   ],
+   "notes": "Go to the Home Tab and click the client's name. Always verify you are selecting the correct client profile, especially in cases with similar names or multiple active matters. A wrong selection can lead to reviewing an entirely different records file."
+  },
+  {
+   "layout": "content",
+   "kicker": "Checking Status",
+   "title": "Select the Records Matrix",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Select the Records Matrix."
+    }
+   ],
+   "notes": "Within the client profile, select the Records Matrix. The Records Matrix is the central tracking hub. It reflects request status, received documents, and pending provider responses."
+  },
+  {
+   "layout": "content",
+   "kicker": "Checking Status and Downloading",
+   "title": "View and Print a Document",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Select a document to view and print."
+    },
+    {
+     "type": "callout",
+     "text": "Confirm the record is complete before printing: some providers upload records in separate batches."
+    }
+   ],
+   "notes": "Select the relevant document from the Records Matrix to view it. From there, you may download or print the record as needed. Always confirm document completeness before printing. Some providers upload records in segmented batches (for example, progress notes separate from imaging or billing), so a single file does not always represent full production."
+  }
+ ]
+}

@@ -1,0 +1,865 @@
+{
+ "title": "Calendar Management Training",
+ "course": "EA / PA",
+ "source": "canva:DAGW71bRci4",
+ "slides": [
+  {
+   "layout": "cover",
+   "kicker": "EA / PA",
+   "title": "Calendar Management Training",
+   "blocks": [],
+   "notes": "Welcome to Calendar Management Training. Today we will look at how to set up and run a calendar so that meetings, deadlines and personal commitments all fit together. By the end of the session you should be able to manage a calendar confidently on behalf of yourself and the people you support."
+  },
+  {
+   "layout": "content",
+   "kicker": "Calendar Management",
+   "title": "Training Objective",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "To provide participants with a structured approach to mastering calendar management, which will boost their productivity, organization, and time management abilities. By the end of the training, participants will be capable of effectively using digital calendars, implementing time-blocking strategies, managing recurring events, and addressing common obstacles to optimize their workflow."
+    }
+   ],
+   "notes": "The training aims to help participants master calendar management, enhancing productivity, organization, and time management skills. By the end, they will effectively use digital calendars, implement time-blocking strategies, manage recurring events, and overcome common workflow obstacles."
+  },
+  {
+   "layout": "content",
+   "kicker": "Calendar Management",
+   "title": "Training Agenda",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "The Basics of Calendar Management",
+      "Calendar Organization and Setup",
+      "Scheduling Best Practices",
+      "Managing Interruptions and Flexibility",
+      "Advanced Calendar Techniques",
+      "Time Management Strategies",
+      "Troubleshooting Common Challenges"
+     ]
+    }
+   ],
+   "notes": "Here is our agenda for today. We start with the basics of calendar management and how to organize and set up a calendar, then move into scheduling best practices and handling interruptions. We finish with advanced techniques, time management strategies and how to troubleshoot common challenges."
+  },
+  {
+   "layout": "content",
+   "kicker": "The Basics",
+   "title": "Introduction to Calendar Management",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Effective calendar management is key to staying organized, meeting deadlines, and balancing both personal and professional commitments. A well-managed calendar can increase productivity, reduce stress, and ensure that your time is being used efficiently."
+    }
+   ],
+   "notes": "Effective calendar management is essential for maintaining organization, meeting deadlines, and balancing personal and professional obligations. A well-organized calendar can boost productivity, minimize stress, and guarantee that your time is utilized efficiently."
+  },
+  {
+   "layout": "content",
+   "kicker": "The Basics",
+   "title": "The Importance of Calendar Management",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Time Management",
+       "text": "Organize your tasks and meetings effectively to optimize your time."
+      },
+      {
+       "title": "Avoiding Overlaps",
+       "text": "Prevent double-booking and over-scheduling."
+      },
+      {
+       "title": "Task Prioritization",
+       "text": "Ensures you focus on the most important tasks."
+      },
+      {
+       "title": "Stress Reduction",
+       "text": "A clear plan reduces decision fatigue and last-minute scrambling."
+      }
+     ]
+    }
+   ],
+   "notes": "Arrange your tasks and meetings efficiently to make the most of your time.\n\nAvoid double-booking and prevent over-scheduling.\n\nIt helps you concentrate on the tasks that matter most.\n\nA well-defined plan minimizes decision fatigue and helps avoid last-minute rushes."
+  },
+  {
+   "layout": "content",
+   "kicker": "Digital Calendars",
+   "title": "Calendars We Use",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Google Calendar",
+       "text": "Cloud-based, integrates with other Google tools and devices."
+      },
+      {
+       "title": "Outlook Calendar",
+       "text": "Common in corporate settings; integrates with email and task management."
+      },
+      {
+       "title": "Apple Calendar",
+       "text": "Syncs across Apple devices for personal and professional use."
+      },
+      {
+       "title": "Calendar Apps",
+       "text": "Advanced features like natural language input and task integration."
+      }
+     ]
+    }
+   ],
+   "notes": "Google Calendar is cloud-based and compatible with various Google tools and devices.\n\nOutlook is widespread in corporate environments and seamlessly integrates with email and task management systems.\n\nApple Calendar synchronizes seamlessly across Apple devices for both personal and professional purposes.\n\nOther calendar apps offer enhanced capabilities such as natural language input and task integration."
+  },
+  {
+   "layout": "content",
+   "kicker": "Digital Calendars",
+   "title": "Types of Digital Calendars",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Single vs. Multiple Calendars",
+       "text": "Deciding whether to consolidate all events into one calendar or manage separate calendars (personal, work, school, etc.)."
+      },
+      {
+       "title": "Shared Calendars",
+       "text": "Ideal for team settings, allowing visibility into colleagues' schedules and easier meeting coordination."
+      }
+     ]
+    }
+   ],
+   "notes": "First, decide whether to keep every event in one calendar or to manage separate calendars for personal, work, school and so on.\n\nShared calendars are perfect for team environments: they give visibility into your colleagues' schedules and simplify meeting coordination."
+  },
+  {
+   "layout": "content",
+   "kicker": "Calendar Organization and Setup",
+   "title": "Basic Calendar Tools and Features",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Creating Events",
+       "text": "How to add events and meetings."
+      },
+      {
+       "title": "Recurring Events",
+       "text": "Setting up recurring meetings (e.g., weekly meetings, monthly check-ins)."
+      },
+      {
+       "title": "Time Zones",
+       "text": "Handling different time zones when scheduling cross-country or international meetings."
+      },
+      {
+       "title": "Notifications and Alerts",
+       "text": "Setting up reminders for events or tasks."
+      },
+      {
+       "title": "Color Coding",
+       "text": "Use different colors for various types of events or categories (e.g., work, personal, health)."
+      }
+     ]
+    }
+   ],
+   "notes": "To create an event in Google Calendar:\nOpen Google Calendar.\nClick the \"+\" button (Create) in the top-left corner.\nEnter event details:\n- Title (Meeting with Client, Team Training, etc.)\n- Date & Time (choose the correct date and duration)\n- Location (Office, Zoom link, Google Meet, etc.)\n- Guests (add email addresses to send invites)\n- Description (agenda, case details, notes, etc.)\nClick \"Save\" and send invitations if required."
+  },
+  {
+   "layout": "section",
+   "kicker": "EA / PA",
+   "title": "Calendar Organization and Setup",
+   "subtitle": "Setting up and organizing a calendar efficiently can help you stay on top of your tasks and make sure you don't miss any important deadlines or events.",
+   "blocks": [],
+   "notes": "Effectively setting up and organizing a calendar can keep you on track with your tasks, ensuring that you don't overlook any crucial deadlines or events."
+  },
+  {
+   "layout": "content",
+   "kicker": "Organization and Setup",
+   "title": "Step-by-Step Guide",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "1. Set Up Your Calendar"
+    },
+    {
+     "type": "p",
+     "text": "Use a digital calendar (e.g., Google Calendar, Outlook, Apple Calendar)."
+    },
+    {
+     "type": "callout",
+     "text": "Digital Calendar: Ideal for syncing across devices, setting reminders, and sharing with others. It's flexible and can be accessed anywhere."
+    },
+    {
+     "type": "h",
+     "text": "2. Define Your Categories"
+    },
+    {
+     "type": "p",
+     "text": "Organize your client's calendar into categories so you can quickly differentiate between various types of events or tasks."
+    },
+    {
+     "type": "list",
+     "items": [
+      "Attorney's Schedule",
+      "Court Schedule",
+      "Urgent Tasks",
+      "Personal"
+     ]
+    }
+   ],
+   "notes": "Effectively setting up and organizing a calendar can keep you on track with your tasks, ensuring that you don't overlook any crucial deadlines or events.\n\nSegment your client's calendar into distinct categories to easily distinguish between different types of events and tasks."
+  },
+  {
+   "layout": "content",
+   "kicker": "Organization and Setup",
+   "title": "Step-by-Step Guide",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "3. Include Deadlines & Events"
+    },
+    {
+     "type": "p",
+     "text": "Now, start populating your client's calendar with specific dates and deadlines."
+    },
+    {
+     "type": "list",
+     "items": [
+      "Court Schedule",
+      "Appointments (Deposition, Client Calls)",
+      "Social Events (parties, outings, holidays)",
+      "Travel plans (flights, hotel check-ins)"
+     ]
+    },
+    {
+     "type": "h",
+     "text": "4. Add Recurring Events"
+    },
+    {
+     "type": "p",
+     "text": "Consider any regular events you need to track, such as:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Daily routines (e.g., morning workout)",
+      "Weekly meetings",
+      "Monthly reminders (e.g., bill payments, recurring expenses)",
+      "Special dates (birthdays, holidays)"
+     ]
+    }
+   ],
+   "notes": "Step three is to populate your client's calendar with specific dates and deadlines: court schedules, appointments such as depositions and client calls, social events, and travel plans. Step four is to add recurring events, from daily routines and weekly meetings to monthly reminders and special dates like birthdays and holidays, so nothing regular has to be re-entered or remembered by hand."
+  },
+  {
+   "layout": "content",
+   "kicker": "Organization and Setup",
+   "title": "Step-by-Step Guide",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "5. Time Blocking (Optional)"
+    },
+    {
+     "type": "p",
+     "text": "If your client has a busy schedule, consider using time blocking. This technique involves setting aside specific time blocks for focused work, meetings, and personal time."
+    },
+    {
+     "type": "list",
+     "items": [
+      "Morning: Work on the project",
+      "Afternoon: Respond to emails, attend meetings",
+      "Evening: Gym, relax, personal time"
+     ]
+    },
+    {
+     "type": "h",
+     "text": "6. Review Weekly & Monthly"
+    },
+    {
+     "type": "p",
+     "text": "Take a few minutes at the start of each week or month to review your client's calendar and make adjustments as necessary:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Add any new events or tasks",
+      "Ensure you're staying on track with deadlines"
+     ]
+    }
+   ],
+   "notes": "If your client has a hectic schedule, consider implementing time blocking. This method entails allocating specific time slots for concentrated work, meetings, and personal activities.\n\nSet aside a few minutes at the beginning of each week or month to assess your client's calendar and make any necessary adjustments."
+  },
+  {
+   "layout": "content",
+   "kicker": "Organization and Setup",
+   "title": "Step-by-Step Guide",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "7. Set Reminders"
+    },
+    {
+     "type": "p",
+     "text": "Setting reminders is an effective method for time management and organization, helping to ensure important tasks or events, such as appointments and deadlines, are not overlooked."
+    },
+    {
+     "type": "list",
+     "items": [
+      "Digital reminders are alerts set on electronic devices like smartphones, tablets, or computers.",
+      "Voice reminders allow you to create task notifications by speaking, using various apps and smart devices.",
+      "Physical Reminders: These can include sticky notes, written agendas, planners, or any tangible object you use to note important tasks."
+     ]
+    },
+    {
+     "type": "h",
+     "text": "8. Stay Flexible"
+    },
+    {
+     "type": "p",
+     "text": "Being flexible in calendar management is crucial for effective time management. It allows adaptation to changing circumstances while maintaining organization and productivity. While structure is essential, a rigid schedule can cause stress during unexpected events. Flexibility helps manage disruptions with minimal impact on overall goals."
+    }
+   ],
+   "notes": "Establishing reminders is a powerful strategy for managing time and staying organized. It helps ensure that important tasks or events, including appointments and deadlines, are not missed.\n\nBeing adaptable in managing your calendar is vital for successful time management. It facilitates adjustments to evolving situations while ensuring organization and productivity are upheld. Although having a structure is important, an inflexible schedule can lead to stress when unforeseen events occur. Embracing flexibility enables you to handle interruptions with minimal effect on your overall objectives."
+  },
+  {
+   "layout": "content",
+   "kicker": "Organization and Setup",
+   "title": "Tips for Managing Reminders",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Avoid Overloading",
+       "text": "Too many reminders can become overwhelming, so prioritize and categorize them (e.g., work-related, personal, urgent)."
+      },
+      {
+       "title": "Use Multiple Platforms",
+       "text": "If necessary, use a combination of digital and physical reminders for added effectiveness."
+      },
+      {
+       "title": "Review Regularly",
+       "text": "Check your reminders often to ensure they're still relevant and accurate. Clear out completed or outdated tasks to keep your system efficient."
+      }
+     ]
+    }
+   ],
+   "notes": "Prevent overwhelm: excessive reminders can be daunting, so it's essential to prioritize and categorize them, such as by work-related, personal, or urgent matters.\n\nUtilize various platforms: when needed, employ a mix of digital and physical reminders to enhance effectiveness.\n\nConduct regular reviews: frequently review your reminders to verify their relevance and accuracy. Remove completed or outdated tasks to maintain the efficiency of your system."
+  },
+  {
+   "layout": "content",
+   "kicker": "Organization and Setup",
+   "title": "Tools for Setting Reminders",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Smartphone Apps: Apps like Google Keep, Apple Reminders, Microsoft To-Do, or Todoist allow for setting simple reminders, organizing tasks, and syncing across devices.",
+      "Virtual Assistant: Use Siri, Google Assistant, or Amazon Alexa to set voice-activated reminders.",
+      "Calendar Apps: Google Calendar, Apple Calendar, and Outlook Calendar can be used to set date-based reminders for events, appointments, or meetings.",
+      "Task Management Tools: For more complex projects, tools like Asana, Trello, or Notion can help with setting reminders within the context of larger tasks or projects."
+     ]
+    }
+   ],
+   "notes": "There are many tools for setting reminders. Smartphone apps such as Google Keep, Apple Reminders, Microsoft To-Do or Todoist handle simple reminders and sync across devices, while voice assistants like Siri, Google Assistant or Alexa let you set reminders by speaking. Calendar apps cover date-based reminders for meetings and appointments, and task tools like Asana, Trello or Notion keep reminders inside larger projects."
+  },
+  {
+   "layout": "content",
+   "kicker": "Organization and Setup",
+   "title": "Suggestions for Keeping Your Calendar Up to Date",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Consistency: Make it a habit to review and update your client's calendar regularly.",
+      "Color Coding: Use colors to categorize your client's tasks and events for easy identification.",
+      "Syncing: Sync your client's calendar across multiple devices so you can access it from anywhere.",
+      "Set Boundaries: Block out time for rest, breaks, and self-care to avoid burnout."
+     ]
+    }
+   ],
+   "notes": "Keeping a calendar current comes down to a few habits. Review and update your client's calendar consistently, use color coding so event types stand out, and sync the calendar across devices so you can reach it anywhere. Finally, block out time for rest and breaks to avoid burnout."
+  },
+  {
+   "layout": "content",
+   "kicker": "Organization and Setup",
+   "title": "Setting Up for Success",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Choosing Your Platform: Whether Google Calendar, Outlook, or Apple Calendar, ensure the platform syncs across devices.",
+      "Weekly Reviews: Set aside time each week (e.g., Sunday evening or Monday morning) to review your upcoming events and tasks.",
+      "Buffer Times: Leave short breaks between meetings or tasks to handle overflows or simply to reset your client's focus."
+     ]
+    }
+   ],
+   "notes": "Setting up for success starts with choosing a platform, whether Google Calendar, Outlook or Apple Calendar, that syncs across devices. Schedule a weekly review, for example Sunday evening or Monday morning, to look over upcoming events and tasks. And leave buffer time between meetings so overflows can be absorbed and your client can reset."
+  },
+  {
+   "layout": "content",
+   "kicker": "Organization and Setup",
+   "title": "Setting Up Your Calendar",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Time Blocks and Themes: Assign time blocks for different types of tasks (deep work, meetings, breaks). This helps create a more structured, focused day.",
+      "Linking with Other Tools: Integrate with apps like task managers (Trello, Todoist) or communication tools (Slack, Microsoft Teams)."
+     ]
+    }
+   ],
+   "notes": "When setting up the calendar, assign time blocks and themes for different types of work, such as deep work, meetings and breaks, to give the day structure. Then link the calendar with the other tools you use, such as task managers like Trello or Todoist and communication tools like Slack or Microsoft Teams."
+  },
+  {
+   "layout": "content",
+   "kicker": "Organization and Setup",
+   "title": "Categorizing Events: Color-Coding",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Assign colors for different categories like meetings, personal tasks, deadlines, exercise, etc."
+    },
+    {
+     "type": "p",
+     "text": "To create a new color label, you can:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Open Google Calendar",
+      "Click More insights on the left",
+      "Click Edit next to Time breakdown on the right",
+      "Click Add a new color label at the bottom left"
+     ]
+    }
+   ],
+   "notes": "Color-coding lets you see at a glance what kind of event each block is, whether a meeting, a personal task, a deadline or exercise. To create a new color label in Google Calendar, open it, click More insights on the left, click Edit next to Time breakdown on the right, and then click Add a new color label at the bottom left."
+  },
+  {
+   "layout": "content",
+   "kicker": "Organization and Setup",
+   "title": "Categorizing Events: Labels and Descriptions",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Provide clear descriptions for each event to avoid ambiguity."
+    },
+    {
+     "type": "list",
+     "items": [
+      "Open the Google Calendar App",
+      "Create a new event or tap an existing event",
+      "Tap Edit",
+      "Select your current calendar color near the bottom",
+      "Select an existing color label",
+      "Tap Save"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "To assign a color label to an event: Click Time insights in the left side panel, then click More insights."
+    }
+   ],
+   "notes": "Every event should carry a clear description so nobody has to guess what it is for. In the Google Calendar app, open or create the event, tap Edit, select the calendar color near the bottom, choose an existing color label and tap Save. On the desktop, the color labels are reached through Time insights and then More insights in the left side panel."
+  },
+  {
+   "layout": "content",
+   "kicker": "Organization and Setup",
+   "title": "Categorizing Events by Priority",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Use categories such as High Priority, Medium Priority and Low Priority to distinguish between urgent and non-urgent tasks."
+    },
+    {
+     "type": "h",
+     "text": "Action Priority Matrix — Low effort · High effort"
+    },
+    {
+     "type": "list",
+     "items": [
+      "High impact — Quick wins · Major projects",
+      "Low impact — Fill-ins · Thankless tasks"
+     ]
+    }
+   ],
+   "notes": "Sorting events into high, medium and low priority makes it easy to tell urgent work from tasks that can wait. The Action Priority Matrix adds a second lens: compare impact against effort. High-impact, low-effort tasks are quick wins, high-impact, high-effort tasks are major projects, low-impact, low-effort tasks are fill-ins, and low-impact, high-effort tasks are thankless tasks to minimize."
+  },
+  {
+   "layout": "content",
+   "kicker": "Scheduling Best Practices",
+   "title": "Time Blocking and Prioritization",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "What is Time Blocking?"
+    },
+    {
+     "type": "p",
+     "text": "Time blocking is a technique where you allocate specific chunks of time for particular tasks."
+    },
+    {
+     "type": "callout",
+     "text": "Example: Block 9:00 AM - 11:00 AM for \"Deep Work\" and 2:00 PM - 3:00 PM for meetings."
+    }
+   ],
+   "notes": "Time blocking means reserving specific chunks of the day for particular kinds of work. For example, you might block 9:00 to 11:00 AM for deep work and 2:00 to 3:00 PM for meetings. Protecting those blocks keeps focused work from being swallowed by meetings."
+  },
+  {
+   "layout": "content",
+   "kicker": "Scheduling Best Practices",
+   "title": "Prioritization Techniques",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Eisenhower Matrix",
+       "text": "Classify tasks into four categories: urgent & important, important but not urgent, urgent but not important, neither urgent nor important."
+      },
+      {
+       "title": "ABC Method",
+       "text": "Assign A, B, or C priority levels to tasks: A for most critical, B for important but not urgent, and C for lower priority."
+      }
+     ]
+    }
+   ],
+   "notes": "Two simple techniques help decide what goes on the calendar first. The Eisenhower Matrix sorts tasks by urgency and importance into four groups. The ABC Method labels tasks A for most critical, B for important but not urgent, and C for lower priority."
+  },
+  {
+   "layout": "content",
+   "kicker": "Scheduling Best Practices",
+   "title": "Scheduling Meetings",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Avoiding Over-Scheduling: Don't schedule too many meetings back-to-back. Leave at least 10-15 minutes between meetings for transition time.",
+      "Best Time for Meetings: Consider the energy levels of participants. Morning tends to be better for focused discussions; afternoons for catch-ups.",
+      "Setting Agenda and Goals: Always attach a meeting agenda to each event. Be clear about the objective (e.g., \"Discuss Q4 Marketing Strategy\").",
+      "Time Zones: Use tools like World Time Buddy or built-in calendar tools to manage time zone differences."
+     ]
+    }
+   ],
+   "notes": "When scheduling meetings, avoid stacking them back-to-back and leave 10 to 15 minutes between them. Think about energy levels: mornings suit focused discussions and afternoons suit catch-ups. Always attach an agenda with a clear objective, and use tools like World Time Buddy or the calendar's own features to handle time zones."
+  },
+  {
+   "layout": "content",
+   "kicker": "Interruptions and Flexibility",
+   "title": "Managing Interruptions and Flexibility",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Buffer Time",
+       "text": "When planning your client's calendar, always include some flexible time in case meetings run over or urgent tasks arise."
+      },
+      {
+       "title": "Delegation",
+       "text": "If possible, delegate tasks or reschedule non-critical events to avoid overwhelming your calendar."
+      },
+      {
+       "title": "Self-Discipline",
+       "text": "Stick to the time blocks and resist the temptation to drift into other tasks or meetings outside of the designated time."
+      }
+     ]
+    }
+   ],
+   "notes": "Interruptions will happen, so plan for them. Build buffer time into your client's calendar in case meetings run over or something urgent comes up. Delegate or reschedule non-critical items when the calendar gets too full, and practice the self-discipline to stay inside the time blocks you set."
+  },
+  {
+   "layout": "content",
+   "kicker": "Scheduling Best Practices",
+   "title": "Schedule Buffer Time",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Schedule Buffer Time refers to intentionally allocated extra time within one's schedule to absorb delays, manage unforeseen circumstances, or simply provide a pause between tasks."
+    },
+    {
+     "type": "callout",
+     "text": "This concept is pivotal in creating a more resilient and less stressful approach to time management by accounting for the unpredictable nature of daily activities."
+    }
+   ],
+   "notes": "Schedule Buffer Time is the deliberate inclusion of extra time in your calendar to accommodate delays, handle unexpected situations, or simply allow for a brief pause between tasks.\n\nThis idea is crucial for developing a more resilient and less stressful method of time management, as it takes into consideration the unpredictable nature of everyday tasks."
+  },
+  {
+   "layout": "content",
+   "kicker": "Advanced Techniques",
+   "title": "Multi-Calendar Management",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Separate Personal & Professional Calendars: Use different calendars for work-related and personal events.",
+      "Delegation: For busy executives or teams, delegate calendar management to assistants using shared calendar features.",
+      "Visibility & Privacy: Ensure your calendar is visible to the right people and that private events are protected."
+     ]
+    }
+   ],
+   "notes": "Many people juggle more than one calendar. Keep personal and professional events in separate calendars, and for busy executives, use shared calendar features so an assistant can manage them. Always check that the right people can see the calendar and that private events stay protected."
+  },
+  {
+   "layout": "content",
+   "kicker": "Advanced Techniques",
+   "title": "Mastering Recurring Events",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Setting Recurring Events: For daily, weekly, or monthly tasks, create a recurring event. Understand the frequency options available (daily, weekly, monthly, yearly) and how to adjust for holidays or exceptions.",
+      "Dealing with Multiple Time Zones: Use scheduling assistants like Calendly to automatically adjust for time zone differences when setting up recurring international meetings."
+     ]
+    }
+   ],
+   "notes": "For anything that repeats daily, weekly or monthly, create a recurring event instead of entering it by hand, and learn how to adjust a series for holidays and exceptions. For recurring international meetings, scheduling assistants like Calendly adjust automatically for time zone differences."
+  },
+  {
+   "layout": "content",
+   "kicker": "Advanced Techniques",
+   "title": "Syncing Across Devices and Platforms",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Syncing Tools: Use cloud-based calendars like Google Calendar or Outlook for real-time syncing between devices (phone, tablet, desktop).",
+      "Integrating Other Platforms: Sync your calendar with your email platform (e.g., Outlook or Gmail) and task management apps (e.g., Asana, Trello).",
+      "Cross-Platform Syncing: If you're using multiple platforms (e.g., Google Calendar for work, Apple Calendar for personal events), ensure they sync to avoid missing events."
+     ]
+    }
+   ],
+   "notes": "Cloud-based calendars like Google Calendar and Outlook sync in real time across phone, tablet and desktop. Connect the calendar to your email and task apps such as Asana or Trello. If you use more than one platform, for example Google for work and Apple for personal events, make sure they sync so nothing is missed."
+  },
+  {
+   "layout": "content",
+   "kicker": "Time Management Strategies",
+   "title": "The Pomodoro Technique",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The Pomodoro® Technique is a time management strategy created by Francesco Cirillo in the late 1980s. This systematic approach consists of processes, tools, principles, and values designed to help individuals manage their time effectively, transforming it from a daunting opponent into a supportive ally that enhances productivity. Rooted in self-observation and awareness, this technique fosters the development of skills that allow us to reshape our relationship with time, enabling us to achieve our goals with reduced effort and stress."
+    },
+    {
+     "type": "callout",
+     "text": "The Pomodoro® Technique is an easy and fun way to get the most out of time management. Turn time into a valuable ally to accomplish tasks while keeping track of your progress."
+    }
+   ],
+   "notes": "The Pomodoro Technique was created by Francesco Cirillo in the late 1980s. It is a simple system of processes, tools and principles that helps you treat time as an ally rather than an opponent. Built on self-observation and awareness, it helps you reach your goals with less effort and stress while keeping track of progress."
+  },
+  {
+   "layout": "content",
+   "kicker": "Time Management Strategies",
+   "title": "Time Management Strategies Using Your Calendar",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Time is limited and uncontrollable, causing anxiety and overwhelm. Common responses, such as trying to \"run faster\" or \"find shortcuts,\" often lead to frustration and procrastination. The Pomodoro® Technique aids individuals in recognizing and managing these challenges, helping them find effective solutions and achieve their goals."
+    }
+   ],
+   "notes": "Because time is limited and outside our control, it easily causes anxiety and overwhelm. Trying to run faster or find shortcuts usually leads to frustration and procrastination. The Pomodoro Technique helps people recognize these patterns and find practical ways to reach their goals."
+  },
+  {
+   "layout": "content",
+   "kicker": "Time Management Strategies",
+   "title": "How Does the Pomodoro Technique Work?",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Work in blocks of 25 minutes followed by a 5-minute break. After four \"Pomodoros\", take a 15-30 minute break."
+    },
+    {
+     "type": "callout",
+     "text": "How to Use Your Calendar: Schedule Pomodoro sessions as recurring events or color-code them to distinguish work blocks from meetings."
+    }
+   ],
+   "notes": "The technique is simple: work for 25 minutes, then take a 5-minute break. After four of these Pomodoros, take a longer break of 15 to 30 minutes. In the calendar, schedule Pomodoro sessions as recurring events or give them their own color so work blocks stand apart from meetings."
+  },
+  {
+   "layout": "content",
+   "kicker": "Time Management Strategies",
+   "title": "The Two-Minute Rule",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "What It Is: If a task will take less than two minutes, do it immediately."
+    },
+    {
+     "type": "callout",
+     "text": "How to Use Your Calendar: Block time for tasks that need to be done immediately, then move on. This can prevent tasks from piling up."
+    }
+   ],
+   "notes": "The two-minute rule says that if a task takes less than two minutes, do it right away. In the calendar, keep a block for these quick tasks, clear them and move on. This stops small items from piling up into a big backlog."
+  },
+  {
+   "layout": "content",
+   "kicker": "Time Management Strategies",
+   "title": "The 80/20 Rule (Pareto Principle)",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Focus on the Important 20%: Identify the top 20% of your client's tasks that yield 80% of your results. Ensure these high-priority tasks take up the majority of your time blocks."
+    }
+   ],
+   "notes": "The Pareto Principle suggests that roughly 20 percent of tasks produce 80 percent of results. Identify that top 20 percent for your client and make sure those high-priority tasks get most of the time blocks in the calendar."
+  },
+  {
+   "layout": "content",
+   "kicker": "Troubleshooting",
+   "title": "Dealing with Last-Minute Changes",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Stay Flexible: Set aside buffer time in your client's schedule to account for unexpected changes or urgent tasks.",
+      "Use Notifications: Set notifications for upcoming events and last-minute schedule updates."
+     ]
+    }
+   ],
+   "notes": "Last-minute changes are one of the most common calendar challenges. Keep buffer time in your client's schedule so unexpected changes or urgent tasks can be absorbed, and set notifications so you are alerted to upcoming events and late schedule updates."
+  },
+  {
+   "layout": "content",
+   "kicker": "Troubleshooting",
+   "title": "Managing Work-Life Balance",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Avoid Overcommitment: Learn to say no when your client's calendar is too full. Reschedule or delegate when necessary.",
+      "Setting Boundaries: Block out time for personal activities (exercise, family time, etc.) to ensure your client has a balanced life. (This is the Attorney's prerogative.)"
+     ]
+    }
+   ],
+   "notes": "Part of managing a calendar is protecting balance. Learn to say no when your client's calendar is already full, and reschedule or delegate when needed. Block out time for personal activities such as exercise and family time, keeping in mind that these choices are ultimately the attorney's prerogative."
+  },
+  {
+   "layout": "content",
+   "kicker": "Troubleshooting",
+   "title": "Preventing Over-Scheduling",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Realistic Scheduling: Be mindful of how long tasks and meetings typically take. Avoid stacking too many appointments in one day.",
+      "Leave White Space: Ensure your client's calendar has free time for flexibility and relaxation."
+     ]
+    }
+   ],
+   "notes": "To prevent over-scheduling, be realistic about how long tasks and meetings actually take and avoid stacking too many appointments into one day. Leave white space in your client's calendar so there is room for flexibility and rest."
+  },
+  {
+   "layout": "content",
+   "kicker": "Advanced Schedule Management",
+   "title": "The Do/Build Method",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The do/build method involves scheduling dedicated time for 'doing' tasks, which include activities like responding to emails, participating in meetings, or drafting reports. Additionally, it emphasizes setting aside time for 'building' tasks, such as training, brainstorming, networking, and engaging in strategic thinking."
+    },
+    {
+     "type": "callout",
+     "text": "Each day, executives should allocate time for both execution and development. Ideally, this should occur at the same time every day."
+    }
+   ],
+   "notes": "The do/build method splits the day into doing and building. Doing tasks are things like answering emails, attending meetings and drafting reports; building tasks are training, brainstorming, networking and strategic thinking. Executives should have time for both every day, ideally at the same time each day."
+  },
+  {
+   "layout": "content",
+   "kicker": "Advanced Schedule Management",
+   "title": "Maintain a Routine",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "It's evident that a degree of flexibility is essential in any routine. If a meeting needs to take place at a specific time, it might be necessary to modify the executive's schedule, but this should be viewed as an exception rather than the norm."
+    },
+    {
+     "type": "p",
+     "text": "Maintain your routine as consistently as you can. Numerous studies indicate that having a routine is essential for effective time management, and it will undoubtedly help keep executives focused and productive."
+    }
+   ],
+   "notes": "Some flexibility is always needed, and occasionally a meeting will force a change to the executive's schedule. Treat that as the exception, not the rule. Keep the routine as consistent as possible, because a steady routine keeps executives focused and productive."
+  },
+  {
+   "layout": "content",
+   "kicker": "Advanced Schedule Management",
+   "title": "E-mail Management",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "There's a saying that if you don't take charge of your emails, they will take charge of you. It's essential to take every possible step to minimize the number of emails your attorney receives right from the start."
+    },
+    {
+     "type": "p",
+     "text": "After gaining control of the inbox, you can arrange a time for your executive to address and respond to the messages."
+    }
+   ],
+   "notes": "If you don't take charge of email, it will take charge of you. Do everything you can to reduce the number of emails reaching your attorney in the first place. Once the inbox is under control, schedule a set time in the calendar for your executive to review and respond."
+  },
+  {
+   "layout": "content",
+   "kicker": "Advanced Schedule Management",
+   "title": "Work in Progress",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The schedule of your executive is continually evolving and should be assessed on a regular basis."
+    },
+    {
+     "type": "list",
+     "items": [
+      "Can you adjust the schedule for specific activities or upcoming events?",
+      "Does your executive require additional time for extracurricular pursuits?",
+      "What's working well, and what needs improvement?",
+      "How can you assist them in saving even more time?"
+     ]
+    }
+   ],
+   "notes": "An executive's schedule is never finished; it keeps changing and should be reviewed regularly. Ask whether the schedule can be adjusted for upcoming events, whether your executive needs more time for activities outside work, what is working and what is not, and how you can save them even more time."
+  },
+  {
+   "layout": "content",
+   "kicker": "Advanced Schedule Management",
+   "title": "Work in Progress",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "You are responsible for managing your executive's time, so ensure you schedule regular meetings in their calendar to assess how things are progressing."
+    },
+    {
+     "type": "callout",
+     "text": "Establishing a productive routine with your attorney takes time, but the effort is worthwhile. Your executive will excel in their role, and you'll truly shine in your own responsibilities."
+    }
+   ],
+   "notes": "Because you are responsible for your executive's time, put regular check-in meetings in their calendar to review how things are going. Building a productive routine with your attorney takes time, but it pays off: they excel in their role and you shine in yours."
+  },
+  {
+   "layout": "content",
+   "kicker": "Conclusion",
+   "title": "Conclusion: Mastering Calendar Management",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The tools and strategies outlined in this training will help you gain control of your time, reduce stress, and increase productivity. The key is consistency and fine-tuning your approach as your needs and goals evolve."
+    },
+    {
+     "type": "p",
+     "text": "By incorporating smart scheduling techniques, setting up recurring events, and using time-blocking methods, you'll be able to take full advantage of your calendar and manage your time effectively."
+    }
+   ],
+   "notes": "To wrap up, the tools and strategies from today will help you take control of time, reduce stress and increase productivity. The key is consistency and adjusting your approach as needs change. Smart scheduling, recurring events and time blocking together let you get the most out of the calendar."
+  },
+  {
+   "layout": "content",
+   "kicker": "Calendar Management",
+   "title": "Thank You",
+   "subtitle": "for your attention",
+   "blocks": [],
+   "notes": "Thank you for your attention. Take a moment to think about one change you will make to your client's calendar this week, and let's open the floor for any questions."
+  }
+ ]
+}

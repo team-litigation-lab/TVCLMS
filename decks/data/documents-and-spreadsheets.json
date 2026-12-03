@@ -1,0 +1,3068 @@
+{
+ "title": "Documents and Spreadsheets",
+ "course": "Foundational",
+ "source": "canva:DAGnZqHlj6U",
+ "slides": [
+  {
+   "layout": "cover",
+   "kicker": "Foundational",
+   "title": "Documents and Spreadsheets",
+   "blocks": [],
+   "notes": "Hello, welcome to your Documents and Spreadsheets Training.",
+   "subtitle": "Training"
+  },
+  {
+   "layout": "section",
+   "kicker": "Documents and Spreadsheets",
+   "title": "Documents",
+   "blocks": [],
+   "notes": "We start with documents: how to create, format and share them in Microsoft Word and Google Docs."
+  },
+  {
+   "layout": "content",
+   "kicker": "Documents",
+   "title": "Introduction",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Communication in the workplace is crucial. Whether you're a Solo Freelancer or part of a large organization, the ability to read and write documents on a computer is an essential skill."
+    }
+   ],
+   "notes": "Communication is at the heart of every workplace. Whether you work on your own or in a large organization, you need to be able to read and write documents on a computer. This training builds that essential skill."
+  },
+  {
+   "layout": "content",
+   "kicker": "Documents",
+   "title": "Introduction: Microsoft Word",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Microsoft Word is the most popular word processing program and is considered the standard word processor for most businesses. Word can help you create documents, save them, print them, and share them with others."
+    }
+   ],
+   "notes": "Microsoft Word is the most widely used word processor and the standard in most businesses. With Word you can create documents, save them, print them and share them with others."
+  },
+  {
+   "layout": "content",
+   "kicker": "Documents",
+   "title": "Introduction: What You Can Create",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Reports, Brochures, Flyers, and Memos are examples of documents you can create in Microsoft Word."
+    }
+   ],
+   "notes": "Word is not only for letters. Reports, brochures, flyers and memos are all examples of documents you can create with it."
+  },
+  {
+   "layout": "content",
+   "kicker": "Documents",
+   "title": "Introduction: Google Docs",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Google Docs lets users create and edit documents online, enabling real-time collaboration. Edits are tracked by the user making the changes, and a revision history shows all modifications."
+    }
+   ],
+   "notes": "Google Docs works online, so several people can edit the same document at the same time. Every edit is tracked by the user who made it, and the revision history shows every change."
+  },
+  {
+   "layout": "content",
+   "kicker": "Documents",
+   "title": "Introduction: Collaboration and Formats",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "In Google Docs, editors are highlighted with a unique color and cursor, with permissions controlling user actions. Documents can be saved in multiple formats, including OpenDocument, RTF, plain text, HTML, Word, PDF, and EPUB."
+    }
+   ],
+   "notes": "When several people edit a Google Doc, each editor has their own color and cursor, and permissions control what each user can do. You can also save or download documents in many formats, including Word, PDF, plain text, HTML, RTF, OpenDocument and EPUB."
+  },
+  {
+   "layout": "content",
+   "kicker": "Line and Paragraph Spacing",
+   "title": "Line and Paragraph Spacing",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Business Communications, unlike writing intended for an academic setting, use single line spacing."
+    }
+   ],
+   "notes": "Business writing is different from academic writing. Business documents use single line spacing, not the double spacing you may have used in school."
+  },
+  {
+   "layout": "content",
+   "kicker": "Line and Paragraph Spacing",
+   "title": "Alignment and Justification",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Both kinds of documents use a left alignment or justification, while business documents might have an unjustified right edge (which leaves line-ends ragged) or fully justified blocks, which are nice and neat on both right and left but might do some funky things with internal spacing to achieve the neatness."
+    }
+   ],
+   "notes": "Both academic and business documents are aligned to the left. Business documents may leave the right edge ragged, or be fully justified so both edges are neat. Be aware that full justification can create odd gaps between words."
+  },
+  {
+   "layout": "content",
+   "kicker": "Line and Paragraph Spacing",
+   "title": "Avoid: 2.0 Line Spacing",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "AVOID: 2.0 Line Spacing"
+    }
+   ],
+   "notes": "This example shows a business document with double, 2.0 line spacing. It looks stretched out and wastes space, so avoid it in business communication."
+  },
+  {
+   "layout": "content",
+   "kicker": "Line and Paragraph Spacing",
+   "title": "Try: 1.0 Line Spacing",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "Try: 1.0 Line Spacing"
+    }
+   ],
+   "notes": "Here is the same kind of document with single, 1.0 line spacing. It is more compact and easier to read, which is what we want in business documents."
+  },
+  {
+   "layout": "content",
+   "kicker": "Line and Paragraph Spacing",
+   "title": "Changing the Line Spacing",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "1. Select the lines you want to change.",
+      "2. Go to the Home tab and find the line spacing button in the Paragraph section.",
+      "3. Select a line spacing from the dropdown menu."
+     ]
+    }
+   ],
+   "notes": "To change the line spacing, first select the lines you want to change. Then go to the Home tab and find the line spacing button in the Paragraph section. Clicking it opens a dropdown menu where you choose the spacing you want."
+  },
+  {
+   "layout": "content",
+   "kicker": "Line and Paragraph Spacing",
+   "title": "Line Spacing Values and Paragraph Spacing",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The numbers in the line spacing dropdown menu reflect how much the line spacing will increase relative to the size of the line."
+    },
+    {
+     "type": "p",
+     "text": "You may have noticed that by default, Word adds a space between each paragraph. You can change the size of that space or eliminate it completely by changing the paragraph spacing. There is an option to Add Space Before Paragraph or Remove Space After Paragraph in the line spacing menu."
+    }
+   ],
+   "notes": "The numbers in the line spacing menu are relative to the size of the line, so 2.0 means twice the normal spacing. Word also adds space between paragraphs by default. You can change or remove that space using Add Space Before Paragraph or Remove Space After Paragraph in the same menu."
+  },
+  {
+   "layout": "content",
+   "kicker": "Headers and Footers",
+   "title": "Headers and Footers",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Headers and Footers are the top-most and bottom-most sections of the document respectively."
+    },
+    {
+     "type": "p",
+     "text": "They are formatted as separate sections from the main document, and are often used to hold footnotes, page numbers, titles, and other information."
+    }
+   ],
+   "notes": "Headers and footers are the very top and very bottom sections of each page. They are formatted separately from the main text and usually hold page numbers, titles, footnotes and similar information."
+  },
+  {
+   "layout": "content",
+   "kicker": "Headers and Footers",
+   "title": "Header and Footer Guidelines",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Your client likely has conventions and rules in place for the content of headers and footers and also for where page numbers are to be placed. There are a few standard guidelines to note:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Page numbers go in the header or footer. Once you decide where to put the page number, Word will keep track of it for you.",
+      "Business letters do not have headers, and they get page numbers only if they run to three or more pages.",
+      "Footers containing page numbers can start on the first page."
+     ]
+    }
+   ],
+   "notes": "Always check the client's own rules for headers, footers and page numbers first. Beyond that, a few standard guidelines apply: page numbers go in the header or footer and Word keeps track of them, business letters have no header and only get page numbers at three or more pages, and footers with page numbers can start on the first page."
+  },
+  {
+   "layout": "content",
+   "kicker": "Headers and Footers",
+   "title": "Where to Find the Controls",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The Header and Footer controls are in the Header & Footer group of the Insert tab. (Insert > Header & Footer)"
+    }
+   ],
+   "notes": "To work with headers and footers, go to the Insert tab and look for the Header & Footer group. That is where all the controls live."
+  },
+  {
+   "layout": "content",
+   "kicker": "Headers and Footers",
+   "title": "Inserting or Editing a Header or Footer",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The Header and Footer options each contain a dropdown menu. Click one of the Built-in options to insert it, or select Edit Header (or Edit Footer) to edit the header (or footer)."
+    }
+   ],
+   "notes": "Both the Header and Footer buttons open a dropdown menu. You can pick one of the built-in designs to insert it, or choose Edit Header or Edit Footer to change an existing one."
+  },
+  {
+   "layout": "content",
+   "kicker": "Headers and Footers",
+   "title": "Header and Footer Mode",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The Header/Footer will be represented by a dotted line. While in header/footer mode (when the dotted lines are visible), you cannot edit the main text. You can go back to editing the main text by selecting the Close Header and Footer option on the right side of the ribbon."
+    }
+   ],
+   "notes": "When you are editing a header or footer, a dotted line marks its area and the main text is locked. To go back to the main text, click Close Header and Footer on the right side of the ribbon."
+  },
+  {
+   "layout": "content",
+   "kicker": "Headers and Footers",
+   "title": "Different First Page and Section Breaks",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The information in the header or footer is repeated in every header or footer in the document unless you check “Different First Page,” which allows you to format the first page differently from the rest of your document. You can also create a break in your document where the header and/or footer change to accommodate a new section."
+    }
+   ],
+   "notes": "Whatever you put in a header or footer repeats on every page. If the first page should look different, check Different First Page. You can also insert a section break so the header or footer changes for a new section of the document."
+  },
+  {
+   "layout": "content",
+   "kicker": "Spell Check and Grammar Check",
+   "title": "Red Wavy Lines",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Red Wavy Lines often appear under misspelled words while typing. They can help catch typos but can also be distracting. The spell checker compares your words to Word's dictionary, flagging any that don't match with a red underline."
+    }
+   ],
+   "notes": "While you type, Word underlines possible misspellings with a red wavy line. These lines help you catch typos, although they can be distracting. They appear whenever a word does not match Word's dictionary."
+  },
+  {
+   "layout": "content",
+   "kicker": "Spell Check and Grammar Check",
+   "title": "How the Spell Checker Works",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The spell checker tool compares every word you type against Word’s dictionary or database of words. If a word isn’t in this dictionary, the word is marked misspelled with a red underline."
+    }
+   ],
+   "notes": "The spell checker compares every word you type against Word's dictionary. Any word that is not in that dictionary is marked as misspelled with a red underline."
+  },
+  {
+   "layout": "content",
+   "kicker": "Spell Check and Grammar Check",
+   "title": "Words That Are Not in the Dictionary",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "This means words that are correctly spelled may be marked as misspelled, especially brand names, specialized industry or scientific terms, and words in another language. With a little tweaking, you can teach Microsoft Word (and other Office programs) how to spell uncommon words and names you use regularly. That way, genuine mistakes are not lost in a sea of red underlines."
+    }
+   ],
+   "notes": "Because the checker only knows its dictionary, correct words like brand names, technical terms and foreign words can be flagged. You can add the words and names you use often to the dictionary, so real mistakes stand out instead of getting lost among the red lines."
+  },
+  {
+   "layout": "content",
+   "kicker": "Spell Check and Grammar Check",
+   "title": "Running Spell and Grammar Check",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Most word processing software has spell and grammar check automatically turned on, so your errors are marked as you work. However, you can also run spell and grammar check manually by pressing F7, or by locating the Spelling and Grammar Check in the Review tab in the ribbon."
+    }
+   ],
+   "notes": "Spell and grammar check usually run automatically as you type. You can also run a full check at any time by pressing F7 or by clicking Spelling and Grammar in the Review tab. It is good practice to run it before sending any document."
+  },
+  {
+   "layout": "content",
+   "kicker": "Find and Replace",
+   "title": "Find and Replace",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Find and Replace helps you to find words or formats in a document and can let you replace all instances of a word or format. This is particularly handy in long documents."
+    },
+    {
+     "type": "p",
+     "text": "To use Find and Replace, use the shortcut Ctrl+H or navigate to Editing in the Home tab of the ribbon, then choose Replace. To just quickly find something, use the shortcut Ctrl+F (Cmd+F) or navigate to Home > Editing > Find."
+    }
+   ],
+   "notes": "Find and Replace locates words or formatting in a document and can change every instance at once, which saves a lot of time in long documents. Use Ctrl+H, or Home, Editing, Replace, to open it. If you only need to find something, use Ctrl+F, or Cmd+F on a Mac."
+  },
+  {
+   "layout": "content",
+   "kicker": "Find and Replace",
+   "title": "Opening the Find and Replace Dialog",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Use the shortcut Ctrl+H or navigate to Home > Editing > Replace to reach the Find and Replace dialog box."
+    }
+   ],
+   "notes": "To open the Find and Replace dialog box, press Ctrl+H or go to Home, Editing, Replace."
+  },
+  {
+   "layout": "content",
+   "kicker": "Find and Replace",
+   "title": "Find What, Replace With and Find Next",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Type what you want to find in the Find what field, and the replacement in the Replace with field. (Note that you can move the Find and Replace dialog box by clicking the title bar and dragging it elsewhere so you can see what was behind it.)"
+    },
+    {
+     "type": "p",
+     "text": "Find Next highlights the first occurrence of the Find word. Clicking Find Next again will highlight the second occurrence, clicking Find Next again will highlight the next occurrence, and so on."
+    }
+   ],
+   "notes": "Type the word you are looking for in Find what, and its replacement in Replace with. Find Next highlights each occurrence in turn. If the dialog box covers your text, drag it by its title bar to move it out of the way."
+  },
+  {
+   "layout": "content",
+   "kicker": "Find and Replace",
+   "title": "Replace",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Find Next. The first word is highlighted."
+    },
+    {
+     "type": "p",
+     "text": "Clicking Replace replaces only the highlighted occurrence of the Find word."
+    }
+   ],
+   "notes": "After Find Next highlights a word, clicking Replace changes only that one highlighted occurrence. This lets you check each change before you make it."
+  },
+  {
+   "layout": "content",
+   "kicker": "Find and Replace",
+   "title": "Replace All",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Replace. The first word is replaced with the second word. The other words remain the same."
+    },
+    {
+     "type": "p",
+     "text": "Replace All replaces every instance of the Find word with the Replace word. A small dialog box will appear to tell you how many replacements were made."
+    }
+   ],
+   "notes": "Replace changes only the highlighted word and leaves the others alone. Replace All changes every instance in the document at once, and a small box then tells you how many replacements were made. Use Replace All carefully, because it does not ask you to confirm each change."
+  },
+  {
+   "layout": "content",
+   "kicker": "Find and Replace",
+   "title": "More Options",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Click the More>>> button in the bottom-left corner of the Find and Replace dialog box to find more options. There are many options here, but we will focus on three."
+    }
+   ],
+   "notes": "The More button in the bottom-left corner of the dialog box opens extra search options. There are many, but we will focus on three of them."
+  },
+  {
+   "layout": "content",
+   "kicker": "Find and Replace",
+   "title": "Special Characters",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Special refers to special characters, or characters that are not on the typical keyboard. In Find and Replace, some of these characters can also be things like “any digit” or “any letter.”"
+    }
+   ],
+   "notes": "The Special button lets you search for characters that are not on a normal keyboard, such as paragraph marks or tabs. It also includes wildcards like any digit or any letter."
+  },
+  {
+   "layout": "content",
+   "kicker": "Find and Replace",
+   "title": "Format, Match Case and Special",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Format",
+       "text": "Click the Format button to select from a variety of formatting options such as Font, Paragraph, and so on. When a formatting style is selected for Find, the Find term must have that formatting to be found."
+      },
+      {
+       "title": "Match Case",
+       "text": "Case is whether a letter is uppercase or lowercase. If the Match case box is checked, then Find and Replace becomes case-sensitive."
+      },
+      {
+       "title": "Special",
+       "text": "Special refers to special characters, or characters that are not on the typical keyboard. In Find and Replace, some of these characters can also be things like “any digit” or “any letter.”"
+      }
+     ]
+    }
+   ],
+   "notes": "These are the three options we focus on. Format lets you find text with specific formatting, such as a font or paragraph style. Match Case makes the search case-sensitive, so capital and lowercase letters must match. Special finds characters that are not on the keyboard, or wildcards such as any digit."
+  },
+  {
+   "layout": "content",
+   "kicker": "Lists",
+   "title": "Lists",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "There are two kinds of lists: bulleted and numbered lists. The buttons for both are found in the Paragraph group (bulleted to the left, numbered to the right)."
+    }
+   ],
+   "notes": "Word has two kinds of lists: bulleted and numbered. You will find both buttons in the Paragraph group on the Home tab, with bullets on the left and numbers on the right."
+  },
+  {
+   "layout": "content",
+   "kicker": "Lists",
+   "title": "Starting a List",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "To start, select the text you want to change, then click either the bulleted or numbered list button. Alternatively, you can click the bulleted or numbered list button and then start typing."
+    }
+   ],
+   "notes": "You can turn existing text into a list by selecting it and clicking the bullet or number button. Or click the button first and start typing your list."
+  },
+  {
+   "layout": "content",
+   "kicker": "Lists",
+   "title": "More List Options",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "If you click and hold either of the list buttons, more options will appear."
+    }
+   ],
+   "notes": "Each list button has more options. Click the small arrow next to the button to see them."
+  },
+  {
+   "layout": "content",
+   "kicker": "Lists",
+   "title": "Bullet Options",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "In the bulleted options, you can select a new bullet from the bullet library. At the bottom, the Define New Bullet… option will let you pick any symbol or even a picture from your computer to be the bullets."
+    }
+   ],
+   "notes": "In the bullet options you can choose a different bullet from the library. Define New Bullet lets you use any symbol, or even a picture, as your bullet."
+  },
+  {
+   "layout": "content",
+   "kicker": "Lists",
+   "title": "Numbering Options",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "In the numbered options, you can choose what kind of numbering to give your numbered list. For example, you can use letters or Roman numerals. At the bottom, the Define New Number Format option opens a dialog box that will let you further customize how your numbered lists appear."
+    }
+   ],
+   "notes": "In the numbering options you choose the numbering style, such as letters or Roman numerals. Define New Number Format lets you customize the numbering even further."
+  },
+  {
+   "layout": "content",
+   "kicker": "Lists",
+   "title": "Changing the List Level",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The quickest way to increase the list level of a single line is to hit the Tab key once. To increase and decrease multiple lines, select the text you want to change, then click the increase or decrease list level button."
+    }
+   ],
+   "notes": "To indent a single list item one level, press Tab. To change the level of several lines at once, select them and click the increase or decrease indent button."
+  },
+  {
+   "layout": "content",
+   "kicker": "Lists",
+   "title": "Change List Level and List Level Options",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "You can also use the Change List Level option at the bottom of the numbered options. To customize how the list levels look, go to the list level options."
+    }
+   ],
+   "notes": "You can also change the level with Change List Level at the bottom of the numbering options. To change how each level looks, use the list level options."
+  },
+  {
+   "layout": "content",
+   "kicker": "Lists",
+   "title": "Multilevel List Styles",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "You can choose one of the different multilevel list styles available in the menu, or you can customize your own by choosing:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Define New List Style",
+      "Define New Multilevel List"
+     ]
+    },
+    {
+     "type": "p",
+     "text": "You can also change the list level of a line here by selecting Change List Level, then selecting a new level in the menu."
+    }
+   ],
+   "notes": "The multilevel list menu offers ready-made styles, or you can create your own with Define New List Style or Define New Multilevel List. Change List Level is available here too."
+  },
+  {
+   "layout": "content",
+   "kicker": "Watermarks",
+   "title": "Watermarks",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "You can add a watermark to documents in Word by going to Design > Watermark. (In older versions of Word, it is often found in the Page Layout tab rather than the Design tab.)"
+    }
+   ],
+   "notes": "A watermark is faint text or an image behind the page content, such as DRAFT or CONFIDENTIAL. In Word, go to Design, Watermark. In older versions it is under Page Layout."
+  },
+  {
+   "layout": "content",
+   "kicker": "Watermarks",
+   "title": "Applying and Customizing a Watermark",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Choosing a watermark from the menu will apply it to every page in the document. To change the text of the watermark, click Custom Watermark at the bottom of the Watermark menu to open the Printed Watermark dialog box."
+    }
+   ],
+   "notes": "Picking a watermark from the menu applies it to every page. To use your own text, click Custom Watermark at the bottom of the menu to open the Printed Watermark dialog box."
+  },
+  {
+   "layout": "content",
+   "kicker": "Watermarks",
+   "title": "Printed Watermark Settings",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Here, you can customize the text and appearance of the watermark. Unchecking the semitransparent box will make the watermark more visible (although the watermark will still not obscure the text)."
+    },
+    {
+     "type": "p",
+     "text": "To add an image as a watermark, go to Design > Watermark > Custom Watermark and select the Picture watermark in the Printed Watermark dialog box."
+    }
+   ],
+   "notes": "In the Printed Watermark dialog box you set the text and how it looks. Unchecking Semitransparent makes it darker, but it still will not hide the text. To use an image, choose Picture watermark in the same dialog box."
+  },
+  {
+   "layout": "content",
+   "kicker": "Watermarks",
+   "title": "Picture Watermark",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "1. Click Select Picture, then Browse to choose an image on your computer.",
+      "2. Uncheck the Washout box if you want a darker, more visible watermark.",
+      "3. Click OK in the Printed Watermark dialog box."
+     ]
+    }
+   ],
+   "notes": "To use a picture as a watermark, click Select Picture and browse to the image on your computer. Uncheck Washout if you want it darker and more visible, then click OK."
+  },
+  {
+   "layout": "content",
+   "kicker": "Page Break",
+   "title": "Page Break",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Word automatically adds a break at the end of each page. You can also insert a manual page break anytime you want to start a new page in your document."
+    },
+    {
+     "type": "list",
+     "items": [
+      "1. Put your cursor where you want one page to end and the next to begin.",
+      "2. Go to Insert > Page Break."
+     ]
+    }
+   ],
+   "notes": "Word starts a new page automatically when a page is full. When you want a new page to start at a specific point, place your cursor there and go to Insert, Page Break. This is better than pressing Enter many times, because the layout stays correct when text changes."
+  },
+  {
+   "layout": "content",
+   "kicker": "Table of Contents",
+   "title": "Creating a Table of Contents",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "A Table of Contents in Word is based on the headings in your document."
+    },
+    {
+     "type": "h",
+     "text": "To create a Table of Contents:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "1. Put your cursor where you want to add the table of contents.",
+      "2. Go to References > Table of Contents and choose an automatic style."
+     ]
+    }
+   ],
+   "notes": "Word builds a table of contents from the headings in your document. Place your cursor where you want it, go to References, Table of Contents, and choose one of the automatic styles."
+  },
+  {
+   "layout": "content",
+   "kicker": "Table of Contents",
+   "title": "Updating the Table of Contents",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "If you make changes to your document that affect the table of contents, update the table of contents by right-clicking the table of contents and choosing Update Field."
+    },
+    {
+     "type": "h",
+     "text": "To update the table manually:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "1. Go to References > Update Table.",
+      "2. Select one of the following: Update page numbers only (this only updates the pages that the headings are on, and ignores any changes to the heading text) or Update entire table (this will reflect any updates to the heading text, as well as any page changes).",
+      "3. Select OK."
+     ]
+    }
+   ],
+   "notes": "The table of contents does not update itself. After changes, right-click it and choose Update Field, or go to References, Update Table. Choose Update page numbers only if only the pages moved, or Update entire table if heading text changed too."
+  },
+  {
+   "layout": "content",
+   "kicker": "Table of Contents",
+   "title": "Missing Entries",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "Missing entries often happen because headings aren't formatted as headings."
+    },
+    {
+     "type": "list",
+     "items": [
+      "1. For each heading that you want in the table of contents, select the heading text.",
+      "2. Go to Home > Styles, and then choose Heading 1.",
+      "3. Update your table of contents."
+     ]
+    }
+   ],
+   "notes": "If a heading is missing from the table of contents, it is usually because it was not formatted as a heading. Select the heading text, apply Heading 1 from Home, Styles, and then update the table."
+  },
+  {
+   "layout": "content",
+   "kicker": "Redaction",
+   "title": "Redaction: Save as PDF",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Save the document as a PDF file, either by saving a copy or by printing to PDF."
+    }
+   ],
+   "notes": "Redaction permanently removes sensitive information from a document. The first step is to save the Word document as a PDF, either with Save as Adobe PDF or by printing to the Adobe PDF printer."
+  },
+  {
+   "layout": "content",
+   "kicker": "Redaction",
+   "title": "Redaction: Open the Redact Tool",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Open the new .pdf in Adobe Acrobat.",
+      "In Adobe Acrobat, find and click on the search box (which may be minimized, so click on the magnifying glass icon to reveal the search box).",
+      "Then in the ‘Search tools’ field enter redact."
+     ]
+    }
+   ],
+   "notes": "Open the new PDF in Adobe Acrobat. Find the search box, which may be hidden behind a magnifying glass icon, and type redact in the Search tools field to open the redaction tool."
+  },
+  {
+   "layout": "content",
+   "kicker": "Redaction",
+   "title": "Redaction: Mark for Redaction",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Select 'Mark for Redaction'."
+    }
+   ],
+   "notes": "In the redaction tool, choose Mark for Redaction. This lets you mark the text you want to remove before anything is deleted."
+  },
+  {
+   "layout": "content",
+   "kicker": "Redaction",
+   "title": "Redaction: Highlight the Text",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Highlight the items of text you want to redact by moving the cursor over the text and highlighting it."
+    }
+   ],
+   "notes": "Move your cursor over each piece of text you want to redact and highlight it. Take your time and check that you have marked everything sensitive."
+  },
+  {
+   "layout": "content",
+   "kicker": "Redaction",
+   "title": "Redaction: Apply Redactions",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Click on Apply to save your changes when you have finished marking up text for redaction."
+    },
+    {
+     "type": "callout",
+     "text": "This will permanently remove all content that has been marked for redaction. Once the document is saved, this operation cannot be undone."
+    }
+   ],
+   "notes": "When all the text is marked, click Apply. This permanently removes the marked content, and once the document is saved it cannot be undone, so check your marks carefully first."
+  },
+  {
+   "layout": "content",
+   "kicker": "Redaction",
+   "title": "Redaction: Sanitize the Document",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Sanitizing your document will delete metadata, attached files, and embedded content. This will delete any hidden sensitive information. Adobe Acrobat will automatically ask if you wish to sanitize your document when you save your redactions."
+    }
+   ],
+   "notes": "Sanitizing removes hidden information such as metadata, attachments and embedded content, which could still contain sensitive details. Acrobat will ask whether to sanitize when you save your redactions."
+  },
+  {
+   "layout": "content",
+   "kicker": "Redaction",
+   "title": "Redaction: Save Changes",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Once the redaction is completed, you will automatically be prompted to save the changes. You can continue to make further redactions and save them as newer versions; you will not be able to remove the redaction from previously redacted text."
+    }
+   ],
+   "notes": "After redacting, Acrobat prompts you to save. You can keep making further redactions and save new versions, but text that has already been redacted cannot be restored."
+  },
+  {
+   "layout": "section",
+   "kicker": "Documents and Spreadsheets",
+   "title": "Spreadsheets",
+   "blocks": [],
+   "notes": "Now we move on to spreadsheets, starting with Microsoft Excel."
+  },
+  {
+   "layout": "content",
+   "kicker": "Excel",
+   "title": "Excel: Introduction",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Excel is more than just a spreadsheet tool; it’s a powerful platform for data management, analysis, and decision-making. Whether you're managing financial data, tracking inventory, or analyzing trends, Excel proficiency is an essential skill for any professional in today’s data-driven world."
+    },
+    {
+     "type": "p",
+     "text": "Excel proficiency not only enhances productivity but also builds confidence in presenting and analyzing data in a professional setting. By the end of this training, you’ll have the skills to leverage Excel’s full potential, turning data into actionable insights with ease."
+    }
+   ],
+   "notes": "Excel is much more than a grid of cells. It is a platform for managing, analyzing and making decisions with data, whether that is financial figures, inventory or trends. By the end of this training you should feel confident using Excel to turn data into useful information."
+  },
+  {
+   "layout": "content",
+   "kicker": "Excel",
+   "title": "Why Excel Proficiency Matters",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Efficiency",
+       "text": "Mastering Excel allows you to perform tasks quickly and accurately, saving time on everyday data-related tasks."
+      },
+      {
+       "title": "Data Analysis",
+       "text": "With features like formulas, pivot tables, and data visualization, Excel helps you extract insights from complex datasets."
+      },
+      {
+       "title": "Versatility",
+       "text": "Excel is used across industries—from finance to project management—making proficiency a valuable asset in almost any career."
+      },
+      {
+       "title": "Collaboration",
+       "text": "Excel’s sharing and collaboration features ensure that teams can work together on the same data seamlessly."
+      }
+     ]
+    }
+   ],
+   "notes": "Excel skills matter for four reasons. They make you faster and more accurate, they let you analyze data with formulas, pivot tables and charts, they are useful in almost every industry, and they let teams work together on the same data."
+  },
+  {
+   "layout": "content",
+   "kicker": "The Formula Bar",
+   "title": "The Formula Bar",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The Formula Bar in Excel is a key feature that displays the contents of the active cell, whether it's a value, text, or formula."
+    },
+    {
+     "type": "h",
+     "text": "What is the Formula Bar?"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Located at the top of the worksheet, just below the Ribbon.",
+      "Displays the formula or value of the selected cell.",
+      "You can edit the contents of a cell directly in the Formula Bar."
+     ]
+    }
+   ],
+   "notes": "The Formula Bar sits at the top of the worksheet, just below the Ribbon. It shows what is really inside the selected cell, whether that is a value, text or a formula, and you can edit the cell's contents right there."
+  },
+  {
+   "layout": "content",
+   "kicker": "The Formula Bar",
+   "title": "Formula Bar: Key Functions",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "View and Edit Formulas/Values: If a cell contains a formula (e.g., =SUM(A1:A10)), the Formula Bar shows the formula. You can click the Formula Bar to edit it.",
+      "Enter Formulas: You can also enter or edit formulas directly in the Formula Bar, instead of typing them into the cell.",
+      "Shows Cell Reference: The active cell reference (e.g., A1, B5) is also visible when you select a cell."
+     ]
+    }
+   ],
+   "notes": "A cell shows the result of a formula, but the Formula Bar shows the formula itself, such as =SUM(A1:A10). You can type or edit formulas there instead of in the cell, and you can see which cell is active, for example A1 or B5."
+  },
+  {
+   "layout": "content",
+   "kicker": "The Formula Bar",
+   "title": "Formula Bar: Why It's Useful",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Why It's Useful"
+    },
+    {
+     "type": "list",
+     "items": [
+      "It helps you view and edit formulas without altering the content of the cell itself.",
+      "Easier for managing complex formulas and checking references."
+     ]
+    },
+    {
+     "type": "h",
+     "text": "Why It Matters"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Flexibility: Update data in one place, and all linked formulas recalculate instantly.",
+      "Efficiency: Copy and reuse formulas without manually updating each one.",
+      "Accuracy: Helps avoid hardcoding values, reducing the risk of errors."
+     ]
+    }
+   ],
+   "notes": "The Formula Bar makes long formulas easier to read, edit and check. Because formulas refer to cells, you can update data in one place and every linked formula recalculates. You can reuse formulas and avoid typing fixed numbers, which reduces errors."
+  },
+  {
+   "layout": "content",
+   "kicker": "Cell References",
+   "title": "Types of Cell References",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Cell references tell Excel which cell(s) to use in a formula or function. Instead of typing numbers, you refer to the cell where the data is stored."
+    },
+    {
+     "type": "h",
+     "text": "Type — What It Does"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Relative — Changes when copied to another cell. Default reference type.",
+      "Absolute — Stays fixed when copied. Use $ to lock row and column.",
+      "Mixed — Part of the reference stays fixed (either row or column).",
+      "3D Reference — Refers to a cell on a different worksheet.",
+      "Named Range — Uses a defined name instead of the cell address."
+     ]
+    }
+   ],
+   "notes": "A cell reference tells Excel where to find the data for a formula. There are five types. Relative references change when copied, absolute references use dollar signs to stay fixed, mixed references fix only the row or the column, 3D references point to another worksheet, and named ranges use a name instead of an address."
+  },
+  {
+   "layout": "content",
+   "kicker": "Cell References",
+   "title": "Types of Cell References (review)",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Cell references tell Excel which cell(s) to use in a formula or function. Instead of typing numbers, you refer to the cell where the data is stored."
+    },
+    {
+     "type": "h",
+     "text": "Type — What It Does"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Relative — Changes when copied to another cell. Default reference type.",
+      "Absolute — Stays fixed when copied. Use $ to lock row and column.",
+      "Mixed — Part of the reference stays fixed (either row or column).",
+      "3D Reference — Refers to a cell on a different worksheet.",
+      "Named Range — Uses a defined name instead of the cell address."
+     ]
+    }
+   ],
+   "notes": "Let's review the five types once more. Relative is the default and changes when copied. Absolute stays fixed with dollar signs. Mixed locks either the row or the column. 3D references reach across worksheets, and named ranges replace the cell address with a meaningful name."
+  },
+  {
+   "layout": "content",
+   "kicker": "Cell References",
+   "title": "Referencing Cells on Other Sheets",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Syntax"
+    },
+    {
+     "type": "p",
+     "text": "='[WorkbookName.xlsx]SheetName'!Cell"
+    },
+    {
+     "type": "h",
+     "text": "Example"
+    },
+    {
+     "type": "p",
+     "text": "='[Budget2025.xlsx]Q1'!C3"
+    },
+    {
+     "type": "h",
+     "text": "Important Notes"
+    },
+    {
+     "type": "list",
+     "items": [
+      "File must be open to show real-time updates",
+      "When closed, Excel shows the last saved value",
+      "Risk of #REF! errors if file is moved or renamed"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Security Tip: Always store linked workbooks in the same shared folder to avoid broken links."
+    }
+   ],
+   "notes": "You can refer to a cell in another workbook using the workbook name in square brackets, the sheet name and the cell, for example Budget2025, sheet Q1, cell C3. The linked file must be open for live updates; otherwise Excel shows the last saved value. Moving or renaming the file can cause #REF! errors, so keep linked workbooks in the same shared folder."
+  },
+  {
+   "layout": "content",
+   "kicker": "Cell References",
+   "title": "3D Referencing (Across Sheets)",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Syntax"
+    },
+    {
+     "type": "p",
+     "text": "=SUM(Sheet1:Sheet3!B2)"
+    },
+    {
+     "type": "p",
+     "text": "3D References summarize the same cell across multiple sheets."
+    },
+    {
+     "type": "p",
+     "text": "Real-life Example: Monthly sales data in Jan, Feb, Mar sheets. Use a 3D reference in a “Total” sheet to sum B2 from each."
+    },
+    {
+     "type": "h",
+     "text": "Benefits"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Reduces repetitive formulas",
+      "Keeps data clean and centralized"
+     ]
+    }
+   ],
+   "notes": "A 3D reference adds up the same cell across several sheets. For example, if January, February and March each have sales in B2, a Total sheet can use =SUM(Sheet1:Sheet3!B2) to add them in one formula. This avoids repetitive formulas and keeps data organized."
+  },
+  {
+   "layout": "content",
+   "kicker": "Range Names",
+   "title": "Ranges",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "A Range is a group of neighboring cells. To write a range, use: FirstCell:LastCell"
+    },
+    {
+     "type": "p",
+     "text": "Example: A1:F1 refers to A1, B1, C1, D1, E1, and F1."
+    }
+   ],
+   "notes": "A range is a group of cells next to each other. You write it as the first cell, a colon, and the last cell. For example, A1:F1 means every cell from A1 to F1."
+  },
+  {
+   "layout": "content",
+   "kicker": "Range Names",
+   "title": "Range Names",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Assign a meaningful name to a cell or range to use in formulas instead of coordinates."
+    },
+    {
+     "type": "h",
+     "text": "How to do it"
+    },
+    {
+     "type": "list",
+     "items": [
+      "1. Select range B2:B10",
+      "2. Go to Formulas > Define Name",
+      "3. Enter: ProductList"
+     ]
+    }
+   ],
+   "notes": "You can give a cell or range a meaningful name and use that name in formulas instead of its address. Select the range, go to Formulas, Define Name, and type the name, for example ProductList."
+  },
+  {
+   "layout": "content",
+   "kicker": "Range Names",
+   "title": "Range Names: Benefits",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Benefits"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Easier to remember than cell locations",
+      "Prevents errors when moving cells",
+      "Helpful when sharing workbooks"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Best Practice: Use descriptive, consistent names (e.g., TotalSales_Q1)"
+    }
+   ],
+   "notes": "Named ranges are easier to remember than cell addresses, they reduce errors when cells move, and they make shared workbooks easier to understand. Use descriptive, consistent names such as TotalSales_Q1."
+  },
+  {
+   "layout": "content",
+   "kicker": "Cell References",
+   "title": "Troubleshooting Cell References",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Helpful Tools"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Formulas > Error Checking",
+      "Use Trace Precedents/Dependents to see which cells are linked."
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Tip: Use Ctrl + ` to toggle and view all formulas in the sheet."
+    }
+   ],
+   "notes": "When a formula gives an unexpected result, use Formulas, Error Checking. Trace Precedents and Trace Dependents draw arrows showing which cells feed into or depend on a cell. Press Ctrl and the grave accent key to show all formulas in the sheet at once."
+  },
+  {
+   "layout": "content",
+   "kicker": "Basic Formulas in Excel",
+   "title": "Understanding Formulas",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Formulas are entered into cells in Excel whenever you need to perform mathematical calculations such as addition, subtraction, multiplication, division, or other operations."
+    },
+    {
+     "type": "p",
+     "text": "The formula should be entered in the cell where you want the result of the calculation to appear. To do this, click on the desired cell and type in the formula directly."
+    }
+   ],
+   "notes": "Formulas let Excel do calculations such as adding, subtracting, multiplying and dividing. Click the cell where you want the result to appear and type the formula directly into it."
+  },
+  {
+   "layout": "content",
+   "kicker": "Basic Formulas in Excel",
+   "title": "Understanding Formulas (review)",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Formulas are entered into cells in Excel whenever you need to perform mathematical calculations such as addition, subtraction, multiplication, division, or other operations."
+    },
+    {
+     "type": "p",
+     "text": "The formula should be entered in the cell where you want the result of the calculation to appear. To do this, click on the desired cell and type in the formula directly."
+    }
+   ],
+   "notes": "To repeat the key point: a formula always goes in the cell where you want the answer. Click that cell first, then type the formula."
+  },
+  {
+   "layout": "content",
+   "kicker": "Basic Formulas in Excel",
+   "title": "Formula Basics",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Excel Formulas work like written math but start with =. Example: To add D2, D3, and D4, type =D2+D3+D4 in the result cell."
+    },
+    {
+     "type": "list",
+     "items": [
+      "Enter the formula in the cell where you want the result to appear.",
+      "Always begin the formula with an equal sign =.",
+      "Do not include any spaces in the formula."
+     ]
+    }
+   ],
+   "notes": "Excel formulas look like written math, but they always start with an equal sign. To add D2, D3 and D4, type =D2+D3+D4 in the result cell. Remember three rules: put it in the result cell, start with =, and use no spaces."
+  },
+  {
+   "layout": "content",
+   "kicker": "Basic Formulas in Excel",
+   "title": "Basic Parts of a Formula",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Equal Sign (=)",
+       "text": "This tells Excel that what follows is a formula, not just text. Every formula must begin with an equal sign."
+      },
+      {
+       "title": "Cell References or Values",
+       "text": "These are the inputs for your calculation. They can be cell references like A1, B2, etc., or constants like 5, 10, or \"Text\"."
+      },
+      {
+       "title": "Mathematical Operators",
+       "text": "+ for addition, - for subtraction, * for multiplication, / for division, ^ for exponentiation."
+      }
+     ]
+    }
+   ],
+   "notes": "Every formula has three basic parts. The equal sign tells Excel it is a formula. The inputs are cell references or constant values. The operators do the math: plus, minus, asterisk for multiply, slash for divide and caret for powers."
+  },
+  {
+   "layout": "content",
+   "kicker": "Basic Formulas in Excel",
+   "title": "Order of Operations: Operators",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Formulas can be simple or complex. For multiple operations, follow the rules of math order."
+    },
+    {
+     "type": "p",
+     "text": "Use these operators in Excel formulas (assuming A1 = 8 and B1 = 2):"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Addition (+): =A1+B1 → 10",
+      "Subtraction (−): =A1-B1 → 6",
+      "Multiplication (*): =A1*B1 → 16"
+     ]
+    }
+   ],
+   "notes": "Let's look at the operators with real numbers. If A1 is 8 and B1 is 2, then A1 plus B1 is 10, A1 minus B1 is 6, and A1 times B1 is 16."
+  },
+  {
+   "layout": "content",
+   "kicker": "Basic Formulas in Excel",
+   "title": "Order of Operations: More Operators",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Formulas can be simple or complex. For multiple operations, follow the rules of math order."
+    },
+    {
+     "type": "p",
+     "text": "Use these operators in Excel formulas (assuming A1 = 8 and B1 = 2):"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Division (/): =A1/B1 → 4",
+      "Exponentiation (^): =A1^2 → 64"
+     ]
+    }
+   ],
+   "notes": "Continuing with A1 as 8 and B1 as 2: A1 divided by B1 is 4, and A1 to the power of 2 is 64."
+  },
+  {
+   "layout": "content",
+   "kicker": "Basic Formulas in Excel",
+   "title": "Excel Order of Operations: PEMDAS",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "P – Parentheses: Calculations inside parentheses are done first",
+      "E – Exponents: Includes powers like ^2",
+      "MD – Multiplication and Division: Done from left to right.",
+      "AS – Addition and Subtraction: Also done from left to right."
+     ]
+    },
+    {
+     "type": "h",
+     "text": "Example: If A1 = 8, B1 = 2, and C1 = 3:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "=A1+B1*C1 → 14 (B1×C1 = 6, then 8+6)",
+      "=(A1+B1)*C1 → 30 (8+2 = 10, then ×3)"
+     ]
+    }
+   ],
+   "notes": "Excel follows the same order of operations as math, remembered as PEMDAS: parentheses, exponents, multiplication and division, then addition and subtraction. The example shows why it matters: the same numbers give 14 without parentheses and 30 with them. Use parentheses to make Excel calculate in the order you intend."
+  },
+  {
+   "layout": "content",
+   "kicker": "Range",
+   "title": "Types of Ranges",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "In Microsoft Excel, a range refers to one or more cells selected or referenced for use in formulas, formatting, or functions. There are several types of ranges in Excel, depending on how the cells are grouped or used:"
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Single Cell Range",
+       "text": "Refers to just one cell. Example: A1"
+      },
+      {
+       "title": "Contiguous Range",
+       "text": "A block of adjacent (connected) cells. Example: A1:C3 (includes all cells from A1 to C3)"
+      },
+      {
+       "title": "Non-Contiguous Range",
+       "text": "Two or more separate (non-adjacent) cells or cell blocks. Example: A1:A3, C1:C3. Selected using Ctrl + Click"
+      }
+     ]
+    }
+   ],
+   "notes": "A range is any group of cells used in a formula, formatting or a function. A single cell range is one cell. A contiguous range is a connected block such as A1:C3. A non-contiguous range is separate blocks, selected by holding Ctrl while clicking."
+  },
+  {
+   "layout": "content",
+   "kicker": "Range",
+   "title": "Types of Ranges (continued)",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "In Microsoft Excel, a range refers to one or more cells selected or referenced for use in formulas, formatting, or functions. There are several types of ranges in Excel, depending on how the cells are grouped or used:"
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Named Range",
+       "text": "A cell or range of cells given a name to simplify reference. Example: A range A1:A10 could be named SalesData and used in formulas like =SUM(SalesData)"
+      },
+      {
+       "title": "Dynamic Range",
+       "text": "A range that automatically expands or contracts as data is added or removed. Created using: Tables (Insert > Table), the OFFSET function, or dynamic array formulas"
+      },
+      {
+       "title": "Entire Row/Column Range",
+       "text": "Refers to all the cells in one or more rows or columns. Example: Row: 3:3; Column: B:B; Multiple Rows: 2:4; Multiple Columns: A:C"
+      }
+     ]
+    }
+   ],
+   "notes": "A named range has a name, such as SalesData, that you can use in formulas. A dynamic range grows or shrinks as data changes, and is usually created with an Excel Table. You can also refer to whole rows or columns, such as 3:3 or B:B."
+  },
+  {
+   "layout": "content",
+   "kicker": "Range",
+   "title": "Types of Ranges (continued)",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "In Microsoft Excel, a range refers to one or more cells selected or referenced for use in formulas, formatting, or functions. There are several types of ranges in Excel, depending on how the cells are grouped or used:"
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "3D Range",
+       "text": "A range that refers to the same cells across multiple worksheets. Example: Sheet1:Sheet3!A1:B2. Useful for summarizing data across similar sheets."
+      },
+      {
+       "title": "Used Range",
+       "text": "The range of cells that contain data or formatting in a worksheet. Can be accessed using VBA or special functions."
+      }
+     ]
+    }
+   ],
+   "notes": "The last two types are the 3D range, which covers the same cells on several worksheets, and the used range, which is every cell in a sheet that contains data or formatting."
+  },
+  {
+   "layout": "content",
+   "kicker": "Functions and Formulas",
+   "title": "Common Functions",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Excel offers a wide variety of predefined formulas known as functions to perform calculations quickly and efficiently. Here are some of the most common Excel functions using the range A1:G1:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "SUM",
+      "AVERAGE",
+      "MAX",
+      "MIN",
+      "COUNT",
+      "COUNTA",
+      "IF",
+      "ROUND"
+     ]
+    }
+   ],
+   "notes": "Functions are predefined formulas that do common calculations for you. The ones you will use most are SUM, AVERAGE, MAX, MIN, COUNT, COUNTA, IF and ROUND."
+  },
+  {
+   "layout": "content",
+   "kicker": "Functions and Formulas",
+   "title": "What Is a Formula?",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "In Microsoft Excel/Google Sheets, a formula is an expression that operates on values in a range of cells. These formulas return a result, even when it is an error."
+    },
+    {
+     "type": "p",
+     "text": "Formulas enable you to perform calculations such as addition, subtraction, multiplication, and division. In addition to these, you can find out averages and calculate percentages for a range of cells, manipulate date and time values, and do a lot more."
+    }
+   ],
+   "notes": "A formula is an expression that works on the values in cells and always returns a result, even if that result is an error. Beyond basic math, formulas can calculate averages and percentages and work with dates and times."
+  },
+  {
+   "layout": "content",
+   "kicker": "Functions and Formulas",
+   "title": "Formulas vs. Functions",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "They are closely related, but yet different. A Formula begins with an equal sign. Meanwhile, functions are used to perform complex calculations that cannot be done manually. Functions in Excel have names that reflect their intended use."
+    },
+    {
+     "type": "list",
+     "items": [
+      "Excel/Spreadsheet Formulas and Functions help you perform your tasks efficiently, and save time.",
+      "The two words, \"Formulas\" and \"Functions\" are sometimes interchangeable.",
+      "There are plenty of Excel Formulas and Functions depending on what kind of operation you want to perform on the dataset."
+     ]
+    }
+   ],
+   "notes": "Formulas and functions are related but not the same. A formula is anything that starts with an equal sign. A function is a named, built-in calculation, such as SUM, that you use inside a formula. People often use the two words interchangeably."
+  },
+  {
+   "layout": "content",
+   "kicker": "Functions and Formulas",
+   "title": "Common Function Syntax",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Here are formulas (with correct syntax) for common Excel functions, all using the range A1:G1."
+    },
+    {
+     "type": "p",
+     "text": "Picture of three reference tables: Basic Math & Stats Functions (SUM, AVERAGE, MAX, MIN, COUNT, ROUND), Logical Functions (IF, IF with AVERAGE) and Lookup Functions (VLOOKUP, HLOOKUP, INDEX, MATCH), each showing the function, an example formula and a short description."
+    }
+   ],
+   "notes": "This slide is a reference sheet of common functions. It groups them into basic math and statistics functions such as SUM, AVERAGE, MAX, MIN, COUNT and ROUND; logical functions such as IF; and lookup functions such as VLOOKUP, HLOOKUP, INDEX and MATCH. Each one shows the correct syntax and what it does."
+  },
+  {
+   "layout": "content",
+   "kicker": "Functions and Formulas",
+   "title": "Entering a Formula",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "1. Choose a cell.",
+      "2. To enter an equal sign, click the cell and type =.",
+      "3. Enter the address of a cell in the selected cell or select a cell from the list.",
+      "4. Enter an operator.",
+      "5. Enter the address of the next cell in the selected cell.",
+      "6. Press Enter."
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Example — Sample Formula: =A2*B2"
+    }
+   ],
+   "notes": "Here are the steps to enter a formula. Click the cell, type the equal sign, enter or click the first cell, type an operator, enter or click the next cell, then press Enter. For example, =A2*B2 multiplies A2 by B2."
+  },
+  {
+   "layout": "content",
+   "kicker": "Functions and Formulas",
+   "title": "SUM",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The SUM() function, as the name suggests, gives the total of the selected range of cell values. It performs the mathematical operation which is addition."
+    },
+    {
+     "type": "callout",
+     "text": "Sample Formula: =SUM(C2:C4)"
+    }
+   ],
+   "notes": "SUM adds up all the values in a range. For example, =SUM(C2:C4) adds C2, C3 and C4."
+  },
+  {
+   "layout": "content",
+   "kicker": "Functions and Formulas",
+   "title": "AVERAGE",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The AVERAGE() function focuses on calculating the average of the selected range of cell values. As seen from the example, to find the average of the total sales, you have to simply type in the formula."
+    },
+    {
+     "type": "callout",
+     "text": "Sample Formula: =AVERAGE(C2, C3, C4)"
+    }
+   ],
+   "notes": "AVERAGE calculates the average of the selected values. In this example, =AVERAGE(C2, C3, C4) gives the average sales."
+  },
+  {
+   "layout": "content",
+   "kicker": "Functions and Formulas",
+   "title": "PRODUCT",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The PRODUCT function multiplies all the numbers given as arguments and returns the product. For example, if cells A1 and A2 contain numbers, you can use the formula =PRODUCT(A1, A2) to multiply those two numbers together. You can also perform the same operation by using the multiply (*) mathematical operator; for example, =A1 * A2."
+    }
+   ],
+   "notes": "PRODUCT multiplies all the numbers you give it. =PRODUCT(A1, A2) gives the same result as =A1*A2."
+  },
+  {
+   "layout": "content",
+   "kicker": "Functions and Formulas",
+   "title": "PRODUCT: Example",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "This example shows how we have used the function PRODUCT to perform multiplication. As you can see, we didn’t use the mathematical operator here."
+    },
+    {
+     "type": "callout",
+     "text": "Sample Formula: =A2*B2"
+    }
+   ],
+   "notes": "This example multiplies values with the PRODUCT function instead of the asterisk operator. Both approaches give the same result; the slide also shows the operator version, =A2*B2, for comparison."
+  },
+  {
+   "layout": "content",
+   "kicker": "Functions and Formulas",
+   "title": "PRODUCT: Example (continued)",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "This example shows how we have used the function PRODUCT to perform multiplication. As you can see, we didn’t use the mathematical operator here."
+    },
+    {
+     "type": "callout",
+     "text": "Sample Formula: =A2*B2"
+    }
+   ],
+   "notes": "Here is the PRODUCT example again in the spreadsheet. Notice the function does the multiplication without the asterisk operator, and compare it with the operator version =A2*B2."
+  },
+  {
+   "layout": "content",
+   "kicker": "Functions and Formulas",
+   "title": "PRODUCT: Multiplying Many Cells",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The PRODUCT function is useful when you need to multiply many cells together. For example, the formula =PRODUCT(A1:A3, C1:C3) is equivalent to =A1 * A2 * A3 * C1 * C2 * C3."
+    }
+   ],
+   "notes": "PRODUCT is most useful with many cells. =PRODUCT(A1:A3, C1:C3) multiplies six cells, which is much shorter than typing each one with an asterisk."
+  },
+  {
+   "layout": "content",
+   "kicker": "Functions and Formulas",
+   "title": "COUNT",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The function COUNT() counts the total number of cells in a range that contains a number. It does not include cells which are blank, or ones that hold data in any format other than numeric."
+    },
+    {
+     "type": "callout",
+     "text": "Sample Formula: =COUNT(C1:C4)"
+    }
+   ],
+   "notes": "COUNT counts how many cells in a range contain numbers. Blank cells and cells with text are not counted. For example, =COUNT(C1:C4)."
+  },
+  {
+   "layout": "content",
+   "kicker": "Functions and Formulas",
+   "title": "SUBTOTAL",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The SUBTOTAL() function returns the subtotal in a database. Depending on what you want, you can select either average, count, sum, min, max, and others."
+    },
+    {
+     "type": "callout",
+     "text": "Sample Formula: =SUBTOTAL(1, A2:A4)"
+    },
+    {
+     "type": "p",
+     "text": "As shown in the example, we have performed the subtotal calculation on cells ranging from A2 to A4."
+    }
+   ],
+   "notes": "SUBTOTAL can calculate an average, count, sum, minimum, maximum and more, depending on the number you give it first. In this example it works on cells A2 to A4."
+  },
+  {
+   "layout": "content",
+   "kicker": "Functions and Formulas",
+   "title": "SUBTOTAL: Average",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "In the subtotal list “1” refers to average. Hence, the above function will give the average of A2:A4 and the answer to it is 11, which is stored in C5."
+    }
+   ],
+   "notes": "The first number in SUBTOTAL picks the calculation. 1 means average, so =SUBTOTAL(1, A2:A4) returns the average of A2 to A4, which is 11 in this example."
+  },
+  {
+   "layout": "content",
+   "kicker": "Functions and Formulas",
+   "title": "SUBTOTAL: Maximum",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "This selects the cell with the maximum value from A2 to A4, which is 12. Incorporating “4” in the function provides the maximum result."
+    },
+    {
+     "type": "callout",
+     "text": "Sample Formula: =SUBTOTAL(4, A2:A4)"
+    }
+   ],
+   "notes": "Using 4 as the first number makes SUBTOTAL return the maximum. Here =SUBTOTAL(4, A2:A4) returns 12, the largest value in the range."
+  },
+  {
+   "layout": "content",
+   "kicker": "Functions and Formulas",
+   "title": "SUBTOTAL vs. SUM",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "Take note: The SUM function will include filtered rows in its calculation while the SUBTOTAL function will exclude filtered data by only using the rows that remain visible after filters are applied."
+    }
+   ],
+   "notes": "This is the key difference between SUM and SUBTOTAL. SUM includes rows that are hidden by a filter, while SUBTOTAL only uses the rows that are still visible. Use SUBTOTAL when you work with filtered lists."
+  },
+  {
+   "layout": "content",
+   "kicker": "Modulus",
+   "title": "MOD",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The MOD() function returns the remainder when a particular number is divided by a divisor."
+    },
+    {
+     "type": "callout",
+     "text": "Sample Formula: =MOD(A2,3)"
+    }
+   ],
+   "notes": "MOD returns the remainder after division. =MOD(A2,3) divides the value in A2 by 3 and returns what is left over."
+  },
+  {
+   "layout": "content",
+   "kicker": "Modulus",
+   "title": "MOD: Example",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The result is stored in B2. We can also directly type =MOD(10,3) as it will give the same answer."
+    }
+   ],
+   "notes": "In this example the result is in B2. You can also type the numbers directly, as in =MOD(10,3), which returns 1 because 10 divided by 3 leaves a remainder of 1."
+  },
+  {
+   "layout": "content",
+   "kicker": "Modulus",
+   "title": "MOD: Second Example",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Similarly, here, we have divided 12 by 4. The remainder is 0, which is stored in B3."
+    }
+   ],
+   "notes": "Here 12 is divided by 4. It divides evenly, so the remainder is 0, shown in B3."
+  },
+  {
+   "layout": "content",
+   "kicker": "Functions and Formulas",
+   "title": "POWER",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The POWER() function returns the result of a number raised to a certain power."
+    },
+    {
+     "type": "callout",
+     "text": "Sample Formula: =POWER(A2,3)"
+    }
+   ],
+   "notes": "POWER raises a number to a power. =POWER(A2,3) gives the value in A2 cubed, the same as =A2^3."
+  },
+  {
+   "layout": "content",
+   "kicker": "Functions and Formulas",
+   "title": "CEILING",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The CEILING() function rounds a number up to its nearest multiple of significance."
+    },
+    {
+     "type": "callout",
+     "text": "Sample Formula: =CEILING(A2,5)"
+    }
+   ],
+   "notes": "CEILING rounds a number up to the nearest multiple you choose. =CEILING(A2,5) rounds the value in A2 up to the next multiple of 5."
+  },
+  {
+   "layout": "content",
+   "kicker": "Functions and Formulas",
+   "title": "FLOOR",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Contrary to the Ceiling function, the floor function rounds a number down to the nearest multiple of significance."
+    },
+    {
+     "type": "callout",
+     "text": "Sample Formula: =FLOOR(A2,5)"
+    }
+   ],
+   "notes": "FLOOR is the opposite of CEILING. =FLOOR(A2,5) rounds the value in A2 down to the nearest multiple of 5."
+  },
+  {
+   "layout": "content",
+   "kicker": "Functions and Formulas",
+   "title": "CONCATENATE",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "This function merges or joins several text strings into one text string. Here are the different ways to perform this function."
+    },
+    {
+     "type": "callout",
+     "text": "Sample Formula: =CONCATENATE(A25, \" \", B25)"
+    }
+   ],
+   "notes": "CONCATENATE joins text from several cells into one. =CONCATENATE(A25, \" \", B25) joins A25 and B25 with a space between them, for example a first and last name."
+  },
+  {
+   "layout": "content",
+   "kicker": "Functions and Formulas",
+   "title": "CONCATENATE: Using &",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "This function merges or joins several text strings into one text string. Here are the different ways to perform this function."
+    },
+    {
+     "type": "callout",
+     "text": "Sample Formula: =CONCATENATE(A27&\" \"&B27)"
+    }
+   ],
+   "notes": "You can also join text with the ampersand symbol. A27 ampersand space ampersand B27 gives the same result as listing the parts separately."
+  },
+  {
+   "layout": "content",
+   "kicker": "Text Functions",
+   "title": "LEN",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The function LEN() returns the total number of characters in a string. So, it will count the overall characters, including spaces and special characters. Given below is an example of the LEN function."
+    },
+    {
+     "type": "callout",
+     "text": "Sample Formula: =LEN(A7)"
+    }
+   ],
+   "notes": "LEN counts every character in a cell, including spaces and special characters. =LEN(A7) returns the number of characters in A7."
+  },
+  {
+   "layout": "content",
+   "kicker": "Text Functions",
+   "title": "REPLACE",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The REPLACE() function works on replacing part of a text string with a different text string. The syntax is =REPLACE(old_text, start_num, num_chars, new_text). Here, start_num refers to the index position you want to start replacing the characters from. Next, num_chars indicates the number of characters you want to replace."
+    },
+    {
+     "type": "callout",
+     "text": "Sample Formula: =REPLACE(A15,1,1,\"B\")"
+    }
+   ],
+   "notes": "REPLACE swaps part of a text string by position. You tell it the original text, where to start, how many characters to replace, and the new text. =REPLACE(A15,1,1,\"B\") replaces the first character of A15 with B."
+  },
+  {
+   "layout": "content",
+   "kicker": "Text Functions",
+   "title": "REPLACE: Second Example",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Next, we are replacing A102 with A2102 by typing: Sample Formula: =REPLACE(A15,1,1,\"B\")"
+    }
+   ],
+   "notes": "This example shows REPLACE changing a code by position. The start position and number of characters decide exactly which part of the text changes."
+  },
+  {
+   "layout": "content",
+   "kicker": "Text Functions",
+   "title": "REPLACE: Third Example",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Finally, we are replacing Adam with Sam by typing: Sample Formula: =REPLACE(A17,1,2,\"Sa\")"
+    }
+   ],
+   "notes": "Here REPLACE turns Adam into Sam. It starts at character 1, replaces 2 characters, Ad, with Sa."
+  },
+  {
+   "layout": "content",
+   "kicker": "Text Functions",
+   "title": "SUBSTITUTE",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The SUBSTITUTE() function replaces existing text with new text in a text string. Here, [instance_num] refers to which occurrence to replace when the text appears more than once."
+    },
+    {
+     "type": "callout",
+     "text": "Sample Formula: =SUBSTITUTE(A20, \"I like\",\"He likes\")"
+    }
+   ],
+   "notes": "SUBSTITUTE finds specific text and replaces it, without needing a position. =SUBSTITUTE(A20, \"I like\", \"He likes\") changes I like to He likes. An optional instance number lets you replace only one occurrence."
+  },
+  {
+   "layout": "content",
+   "kicker": "Text Functions",
+   "title": "SUBSTITUTE: One Occurrence",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Next, we are substituting the second 2010 that occurs in the original text in cell A21 with 2016 by typing =SUBSTITUTE(A21,2010,2016,2)."
+    }
+   ],
+   "notes": "When the text appears more than once, the last argument chooses which one to replace. Here the 2 means only the second 2010 becomes 2016."
+  },
+  {
+   "layout": "content",
+   "kicker": "Text Functions",
+   "title": "SUBSTITUTE: One Occurrence (review)",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Next, we are substituting the second 2010 that occurs in the original text in cell A21 with 2016 by typing =SUBSTITUTE(A21,2010,2016,2)."
+    }
+   ],
+   "notes": "Let's look at that once more in the spreadsheet: only the second 2010 changes to 2016, and the first one stays the same."
+  },
+  {
+   "layout": "content",
+   "kicker": "Text Functions",
+   "title": "SUBSTITUTE: All Occurrences",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Now, we are replacing both the 2010s in the original text with 2016 by typing =SUBSTITUTE(A22,2010,2016)."
+    }
+   ],
+   "notes": "If you leave out the instance number, SUBSTITUTE replaces every occurrence. Here both 2010s become 2016."
+  },
+  {
+   "layout": "content",
+   "kicker": "Text Functions",
+   "title": "LEFT, RIGHT and MID",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The LEFT() function gives the number of characters from the start of a text string. Meanwhile, the MID() function returns the characters from the middle of a text string, given a starting position and length. Finally, the RIGHT() function returns the number of characters from the end of a text string."
+    }
+   ],
+   "notes": "LEFT, MID and RIGHT pull part of a text string. LEFT takes characters from the start, RIGHT from the end, and MID from the middle, given a start position and a length."
+  },
+  {
+   "layout": "content",
+   "kicker": "Text Functions",
+   "title": "LEFT: Example",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "As shown in this sample, we use the LEFT function to obtain the leftmost word in the sentence in cell A5."
+    },
+    {
+     "type": "callout",
+     "text": "Sample Formula: =LEFT(A5,5)"
+    }
+   ],
+   "notes": "Here =LEFT(A5,5) returns the first five characters of A5, which is the first word of the sentence."
+  },
+  {
+   "layout": "content",
+   "kicker": "Text Functions",
+   "title": "MID and RIGHT: Examples",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Here is an example using the MID function."
+    },
+    {
+     "type": "callout",
+     "text": "Sample Formula: =MID(A5,7,6)"
+    },
+    {
+     "type": "p",
+     "text": "Here, we have an example of the RIGHT function."
+    },
+    {
+     "type": "callout",
+     "text": "Sample Formula: =RIGHT(A5,8)"
+    }
+   ],
+   "notes": "=MID(A5,7,6) returns six characters starting at position 7. =RIGHT(A5,8) returns the last eight characters of A5."
+  },
+  {
+   "layout": "content",
+   "kicker": "Text Functions",
+   "title": "UPPER, LOWER, PROPER",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The UPPER() function converts any text string to uppercase. In contrast, the LOWER() function converts any text string to lowercase. The PROPER() function converts any text string to proper case, i.e., the first letter in each word will be in uppercase, and all the others will be in lowercase."
+    }
+   ],
+   "notes": "These functions change capitalization. UPPER makes everything capital letters, LOWER makes everything lowercase, and PROPER capitalizes the first letter of each word. PROPER is handy for cleaning up names."
+  },
+  {
+   "layout": "content",
+   "kicker": "Text Functions",
+   "title": "UPPER and LOWER: Examples",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Here, we have converted the text in A6 to a full uppercase one in A7."
+    },
+    {
+     "type": "callout",
+     "text": "Sample Formula: =UPPER(A6)"
+    },
+    {
+     "type": "p",
+     "text": "Now, we have converted the text in A6 to a full lowercase one, as seen in A7."
+    },
+    {
+     "type": "callout",
+     "text": "Sample Formula: =LOWER(A6)"
+    }
+   ],
+   "notes": "In these examples, =UPPER(A6) turns the text in A6 into all capitals, and =LOWER(A6) turns it into all lowercase."
+  },
+  {
+   "layout": "content",
+   "kicker": "Date Functions",
+   "title": "NOW, TODAY and DAY",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "NOW",
+       "text": "The NOW() function in Excel gives the current system date and time."
+      },
+      {
+       "title": "TODAY",
+       "text": "The TODAY() function in Excel provides the current system date."
+      },
+      {
+       "title": "DAY",
+       "text": "The function DAY() is used to return the day of the month. It will be a number between 1 and 31. 1 is the first day of the month, 31 is the last day of the month."
+      }
+     ]
+    }
+   ],
+   "notes": "NOW returns the current date and time, and TODAY returns just the current date. Both update automatically. DAY pulls the day of the month, from 1 to 31, out of a date."
+  },
+  {
+   "layout": "content",
+   "kicker": "Date Functions",
+   "title": "MONTH and YEAR",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "MONTH",
+       "text": "The MONTH() function returns the month, a number from 1 to 12, where 1 is January and 12 is December."
+      },
+      {
+       "title": "YEAR",
+       "text": "The YEAR() function, as the name suggests, returns the year from a date value."
+      }
+     ]
+    }
+   ],
+   "notes": "MONTH returns the month of a date as a number from 1 to 12, and YEAR returns the year. Together with DAY they let you break a date into its parts."
+  },
+  {
+   "layout": "content",
+   "kicker": "Date and Time Functions",
+   "title": "TIME and HOUR",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "TIME",
+       "text": "The TIME() function converts hours, minutes, seconds given as numbers to an Excel serial number, formatted with a time format."
+      },
+      {
+       "title": "HOUR",
+       "text": "The HOUR() function generates the hour from a time value as a number from 0 to 23. Here, 0 means 12 AM and 23 is 11 PM."
+      }
+     ]
+    }
+   ],
+   "notes": "TIME builds a time value from separate hour, minute and second numbers. HOUR does the reverse and pulls the hour out of a time, as a number from 0 for midnight to 23 for 11 PM."
+  },
+  {
+   "layout": "content",
+   "kicker": "Date and Time Functions",
+   "title": "MINUTE and SECOND",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "MINUTE",
+       "text": "The function MINUTE() returns the minute from a time value as a number from 0 to 59."
+      },
+      {
+       "title": "SECOND",
+       "text": "The SECOND() function returns the second from a time value as a number from 0 to 59."
+      }
+     ]
+    }
+   ],
+   "notes": "MINUTE and SECOND pull the minutes and seconds out of a time value, each as a number from 0 to 59."
+  },
+  {
+   "layout": "content",
+   "kicker": "Date and Time Functions",
+   "title": "DATEDIF",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The DATEDIF() function provides the difference between two dates in terms of years, months, or days."
+    },
+    {
+     "type": "p",
+     "text": "Below is an example of a DATEDIF function where we calculate the current age of a person based on two given dates, the date of birth and today’s date."
+    }
+   ],
+   "notes": "DATEDIF calculates the difference between two dates in years, months or days. A common use is working out someone's age from their date of birth and today's date."
+  },
+  {
+   "layout": "content",
+   "kicker": "Lookup Functions",
+   "title": "VLOOKUP",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The VLOOKUP() function stands for vertical lookup and looks for a particular value in the leftmost column of a table. It then returns a value in the same row from a column you specify."
+    },
+    {
+     "type": "h",
+     "text": "Arguments"
+    },
+    {
+     "type": "list",
+     "items": [
+      "lookup_value - This is the value that you have to look for in the first column of a table.",
+      "table - This indicates the table from which the value is retrieved.",
+      "col_index - The column in the table from which the value is to be retrieved.",
+      "range_lookup - [optional] TRUE = approximate match (default). FALSE = exact match."
+     ]
+    }
+   ],
+   "notes": "VLOOKUP searches down the first column of a table for a value and returns something from the same row in another column. You give it the value to find, the table, the column number to return, and whether you want an exact match. In most of our work you will want FALSE, an exact match."
+  },
+  {
+   "layout": "content",
+   "kicker": "Lookup Functions",
+   "title": "VLOOKUP: Example Table",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "We will use this table to learn how the VLOOKUP function works. If you wanted to find the department to which Stuart belongs, you could use the VLOOKUP function."
+    }
+   ],
+   "notes": "Here is a sample employee table. Our goal is to find out which department Stuart belongs to using VLOOKUP."
+  },
+  {
+   "layout": "content",
+   "kicker": "Lookup Functions",
+   "title": "VLOOKUP: Result",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Here, cell A11 has the lookup value, A2:E7 is the table array, 3 is the column index number with information about departments, and 0 is the range lookup."
+    },
+    {
+     "type": "p",
+     "text": "If you hit enter, it will return “Marketing”, indicating that Stuart is from the marketing department."
+    }
+   ],
+   "notes": "The formula looks up the name in A11, searches the table A2 to E7, returns column 3, which holds the department, and uses 0 for an exact match. The result is Marketing."
+  },
+  {
+   "layout": "content",
+   "kicker": "Lookup Functions",
+   "title": "HLOOKUP",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Similar to VLOOKUP, we have another function called HLOOKUP() or horizontal lookup. The function HLOOKUP looks for a value in the top row of a table or array of values. It gives the value in the same column from a row you specify."
+    }
+   ],
+   "notes": "HLOOKUP works like VLOOKUP but sideways. It searches across the top row of a table and returns a value from a row you choose in the same column."
+  },
+  {
+   "layout": "content",
+   "kicker": "Lookup Functions",
+   "title": "HLOOKUP: Arguments",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Below are the arguments for the HLOOKUP function:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "lookup_value - This indicates the value to look up.",
+      "table - This is the table from which you have to retrieve data.",
+      "row_index - This is the row number from which to retrieve data.",
+      "range_lookup - [optional] This is a boolean to indicate an exact match or approximate match. The default value is TRUE, meaning an approximate match."
+     ]
+    }
+   ],
+   "notes": "HLOOKUP takes the value to find, the table, the row number to return, and whether to use an exact or approximate match. The default is approximate, so set it explicitly when you need an exact match."
+  },
+  {
+   "layout": "content",
+   "kicker": "Lookup Functions",
+   "title": "HLOOKUP: Example",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Given the table, let’s see how you can find the city of Jenson using HLOOKUP."
+    },
+    {
+     "type": "p",
+     "text": "Here, H23 has the lookup value, i.e., Jenson, G1:M5 is the table array, 4 is the row index number, and 0 is the range lookup. Once you hit enter, it will return “New York”."
+    }
+   ],
+   "notes": "In this example, HLOOKUP finds Jenson in the top row of the table G1 to M5 and returns row 4, which holds the city. The answer is New York."
+  },
+  {
+   "layout": "content",
+   "kicker": "Logical Functions",
+   "title": "IF",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The IF() function checks a given condition and returns a particular value if it is TRUE. It will return another value if the condition is FALSE."
+    },
+    {
+     "type": "p",
+     "text": "In the example, we want to check if the value in cell A2 is greater than 5. If it’s greater than 5, the function will return “Yes 4 is greater”, else it will return “No”."
+    },
+    {
+     "type": "p",
+     "text": "In this case, it will return ‘No’ since 4 is not greater than 5."
+    }
+   ],
+   "notes": "IF tests a condition and returns one value if it is true and another if it is false. Here we test whether A2 is greater than 5. A2 holds 4, so the result is No."
+  },
+  {
+   "layout": "content",
+   "kicker": "Logical Functions",
+   "title": "IFERROR",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "IFERROR is another function that is popularly used. This function returns a value if an expression evaluates to an error, or else it will return the value of the expression."
+    },
+    {
+     "type": "p",
+     "text": "Suppose you want to divide 10 by 0. This is an invalid expression, as you can’t divide a number by zero. It will result in an error."
+    }
+   ],
+   "notes": "IFERROR lets you control what appears when a formula produces an error. For example, dividing 10 by 0 is an error, and IFERROR can show a friendly value or message instead."
+  },
+  {
+   "layout": "content",
+   "kicker": "Logical Functions",
+   "title": "IFS",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "This function works by evaluating the first logical test or criteria. It returns the corresponding value if it is TRUE. But if it is FALSE, the function proceeds to evaluate the second criteria, and so on."
+    },
+    {
+     "type": "p",
+     "text": "In other words, the IFS function outputs the value that corresponds to the first specified criteria that is true."
+    },
+    {
+     "type": "callout",
+     "text": "Syntax: =IFS(logical_test1, value_if_true1, [logical_test2], [value_if_true2],..)"
+    }
+   ],
+   "notes": "IFS checks several conditions in order and returns the value for the first one that is true. It is a cleaner alternative to nesting many IF functions."
+  },
+  {
+   "layout": "content",
+   "kicker": "Logical Functions",
+   "title": "IFS: Grading Example",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "First, the formula should check if the average score (column B) is above or equal to 90. If yes, it should return “A”: =IFS(B2>=90,\"A\","
+    },
+    {
+     "type": "p",
+     "text": "If not, it should then check if the average score is greater than or equal to 80. If yes, it should return “B”. Continue this down to grade D, then B2<60 returns \"F\"."
+    },
+    {
+     "type": "callout",
+     "text": "The final formula is: =IFS(B2>=90,\"A\",B2>=80,\"B\",B2>=70,\"C\",B2>=60,\"D\",TRUE,\"F\")"
+    }
+   ],
+   "notes": "Here IFS turns scores into letter grades. It checks for 90 or above first, then 80, 70 and 60, and anything left gets an F. Because it stops at the first true test, the order of the conditions matters."
+  },
+  {
+   "layout": "content",
+   "kicker": "Logical Functions",
+   "title": "IFS: The Catch-All",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "For the last grade “F”, put “TRUE” for the logical test. The IFS function will only evaluate the last specified criteria if all of the previous logical values were FALSE. Thus, you can set the last criteria to always be TRUE, making it a “catch all” statement."
+    }
+   ],
+   "notes": "Using TRUE as the last test creates a catch-all. If none of the earlier conditions are true, IFS returns the final value, here F."
+  },
+  {
+   "layout": "content",
+   "kicker": "Lookup Functions",
+   "title": "INDEX MATCH",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The INDEX-MATCH function is used to return a value in a column to the left. With VLOOKUP, you're stuck returning a value from a column to the right. Another reason to use INDEX-MATCH instead of VLOOKUP is that VLOOKUP needs more processing power from Excel. This is because it needs to evaluate the entire table array which you've selected. With INDEX-MATCH, Excel only has to consider the lookup column and the return column."
+    }
+   ],
+   "notes": "INDEX and MATCH together can do what VLOOKUP does and more. They can return a value from a column to the left of the lookup column, which VLOOKUP cannot. They are also more efficient, because Excel only looks at the two columns involved instead of the whole table."
+  },
+  {
+   "layout": "content",
+   "kicker": "Lookup Functions",
+   "title": "INDEX MATCH: Finding a City",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Using the table, let’s see how you can find the city where Jenson resides."
+    }
+   ],
+   "notes": "Let's use INDEX and MATCH on the sample table to find the city where Jenson lives. MATCH finds which row Jenson is in, and INDEX returns the city from that row."
+  },
+  {
+   "layout": "content",
+   "kicker": "Lookup Functions",
+   "title": "INDEX MATCH: Finding a Department",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Now, let’s find the department of Zampa."
+    }
+   ],
+   "notes": "Now we use the same approach to find Zampa's department. Only the lookup value and the return column change."
+  },
+  {
+   "layout": "content",
+   "kicker": "Lookup Functions",
+   "title": "INDEX MATCH: Review",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Using the table, let’s see how you can find the city where Jenson resides."
+    }
+   ],
+   "notes": "Let's review the Jenson example once more, so you can see how MATCH supplies the row number that INDEX needs."
+  },
+  {
+   "layout": "content",
+   "kicker": "Conditional Functions",
+   "title": "COUNTIF",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The function COUNTIF() is used to count the total number of cells within a range that meet the given condition."
+    },
+    {
+     "type": "p",
+     "text": "Next is a coronavirus sample dataset with information regarding the coronavirus cases and deaths in each country and region."
+    }
+   ],
+   "notes": "COUNTIF counts the cells in a range that meet a condition. We will practise it on a sample dataset of coronavirus cases and deaths by country."
+  },
+  {
+   "layout": "content",
+   "kicker": "Conditional Functions",
+   "title": "COUNTIF: Example",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Let’s find the number of times Afghanistan is present in the table."
+    }
+   ],
+   "notes": "In this example, COUNTIF counts how many rows in the country column say Afghanistan."
+  },
+  {
+   "layout": "content",
+   "kicker": "Conditional Functions",
+   "title": "COUNTIFS",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The COUNTIFS function counts the number of cells specified by a given set of conditions."
+    },
+    {
+     "type": "p",
+     "text": "Suppose you want to count the number of days in which the cases in India have been greater than 100. Here is how you can use the COUNTIFS function."
+    }
+   ],
+   "notes": "COUNTIFS is COUNTIF with more than one condition. Here it counts the days where the country is India and the number of cases is greater than 100."
+  },
+  {
+   "layout": "content",
+   "kicker": "Conditional Functions",
+   "title": "SUMIF",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The SUMIF() function adds the cells specified by a given condition or criteria."
+    },
+    {
+     "type": "p",
+     "text": "Using the coronavirus dataset, we will find the total number of cases in India up to 3rd June 2020. (Our dataset has information from 31st Dec 2019 to 3rd Jun 2020.)"
+    }
+   ],
+   "notes": "SUMIF adds only the cells that meet a condition. Here it adds up all the cases where the country is India."
+  },
+  {
+   "layout": "content",
+   "kicker": "Conditional Functions",
+   "title": "SUMIF: Example",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Let’s find the total cases in France on those days when the deaths have been less than 100."
+    }
+   ],
+   "notes": "In this example we add the cases for France, but only on days when deaths were below 100. The condition is checked in one column and the values are added from another."
+  },
+  {
+   "layout": "content",
+   "kicker": "Text Search Functions",
+   "title": "FIND",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The FIND function in Excel is used to return the position of a specific character or substring within a text string."
+    },
+    {
+     "type": "p",
+     "text": "The syntax of the Excel FIND function is as follows: FIND(find_text, within_text, [start_num])"
+    }
+   ],
+   "notes": "FIND tells you the position of a character or piece of text inside a longer text string. Its syntax takes the text to find, the text to search in, and an optional starting position."
+  },
+  {
+   "layout": "content",
+   "kicker": "Text Search Functions",
+   "title": "FIND: Arguments",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The first 2 arguments are required, the last one is optional."
+    },
+    {
+     "type": "list",
+     "items": [
+      "Find_text - the character or substring you want to find.",
+      "Within_text - the text string to be searched within. Usually it's supplied as a cell reference, but you can also type the string directly in the formula.",
+      "Start_num - an optional argument that specifies from which character the search shall begin. If omitted, the search starts from the 1st character of the within_text string."
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "If the FIND function does not find the find_text character(s), a #VALUE! error is returned."
+    }
+   ],
+   "notes": "Find_text and within_text are required; start_num is optional and defaults to the first character. If the text is not found, FIND returns a #VALUE! error."
+  },
+  {
+   "layout": "content",
+   "kicker": "Text Search Functions",
+   "title": "FIND: Example",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "For example, the formula =FIND(\"d\", \"find\") returns 4 because \"d\" is the 4th letter in the word \"find\". The formula =FIND(\"a\", \"find\") returns an error because there is no \"a\" in \"find\"."
+    }
+   ],
+   "notes": "=FIND(\"d\", \"find\") returns 4 because d is the fourth letter. Searching for a, which is not in the word, returns an error."
+  },
+  {
+   "layout": "content",
+   "kicker": "Text Search Functions",
+   "title": "Using FIND Correctly",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "To correctly use a FIND formula in Excel/Spreadsheet, keep in mind the following simple facts:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "The FIND function is case sensitive. If you are looking for a case-insensitive match, use the SEARCH function.",
+      "The FIND function in Excel does not allow using wildcard characters.",
+      "If the find_text argument contains several characters, the FIND function returns the position of the first character. For example, the formula FIND(\"ap\",\"happy\") returns 2 because \"a\" is the 2nd letter in the word \"happy\"."
+     ]
+    }
+   ],
+   "notes": "Remember that FIND is case sensitive and does not accept wildcards. When you search for several characters, it returns the position of the first one."
+  },
+  {
+   "layout": "content",
+   "kicker": "Text Search Functions",
+   "title": "Using FIND Correctly (continued)",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "To correctly use a FIND formula in Excel/Spreadsheet, keep in mind the following simple facts:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "If within_text contains several occurrences of find_text, the first occurrence is returned. For example, FIND(\"l\", \"hello\") returns 3, which is the position of the first \"l\" character in the word \"hello\".",
+      "If find_text is an empty string \"\", the Excel FIND formula returns the first character in the search string."
+     ]
+    }
+   ],
+   "notes": "If the text appears more than once, FIND returns the first occurrence, so FIND l in hello returns 3. An empty search text returns the first position."
+  },
+  {
+   "layout": "content",
+   "kicker": "Text Search Functions",
+   "title": "FIND: #VALUE! Errors",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The Excel FIND function returns the #VALUE! error if any of the following occurs:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Find_text does not exist in within_text.",
+      "Start_num contains more characters than within_text.",
+      "Start_num is 0 (zero) or a negative number."
+     ]
+    }
+   ],
+   "notes": "FIND returns #VALUE! in three cases: the text is not there, the start position is beyond the end of the text, or the start position is zero or negative."
+  },
+  {
+   "layout": "content",
+   "kicker": "Text Search Functions",
+   "title": "SEARCH",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The SEARCH function in Excel is very similar to FIND in that it also returns the location of a substring in a text string. Its syntax and arguments are akin to those of FIND."
+    },
+    {
+     "type": "p",
+     "text": "Unlike FIND, the SEARCH function is case-insensitive and it allows using the wildcard characters."
+    },
+    {
+     "type": "list",
+     "items": [
+      "=SEARCH(\"market\", \"supermarket\") returns 6 because the substring \"market\" begins at the 6th character of the word \"supermarket\".",
+      "=SEARCH(\"e\", \"Excel\") returns 1 because \"e\" is the first character in the word \"Excel\", ignoring the case."
+     ]
+    }
+   ],
+   "notes": "SEARCH works like FIND, but it ignores capitalization and allows wildcards. For example, searching for e in Excel returns 1, even though the E is a capital letter."
+  },
+  {
+   "layout": "content",
+   "kicker": "Text Search Functions",
+   "title": "SEARCH: #VALUE! Errors",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Like FIND, Excel's SEARCH function returns the #VALUE! error if:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "The value of the find_text argument is not found.",
+      "The start_num argument is greater than the length of within_text.",
+      "Start_num is equal to or less than zero."
+     ]
+    }
+   ],
+   "notes": "SEARCH returns #VALUE! in the same situations as FIND: the text is not found, the start position is beyond the end of the text, or the start position is zero or less."
+  },
+  {
+   "layout": "content",
+   "kicker": "Text Search Functions",
+   "title": "FIND vs. SEARCH: Case Sensitivity",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The FIND and SEARCH functions in Excel are very much alike in terms of syntax and uses. However, they do have a couple of differences."
+    },
+    {
+     "type": "h",
+     "text": "Case-sensitive FIND vs. case-insensitive SEARCH"
+    },
+    {
+     "type": "p",
+     "text": "The most essential difference between the Excel SEARCH and FIND functions is that SEARCH is case-insensitive, while FIND is case-sensitive."
+    },
+    {
+     "type": "p",
+     "text": "For example, SEARCH(\"e\", \"Excel\") returns 1 because it ignores the case of \"E\", while FIND(\"e\", \"Excel\") returns 4 because it minds the case."
+    }
+   ],
+   "notes": "FIND and SEARCH are almost the same, with two differences. The first is case: SEARCH ignores it and FIND does not. So searching for a lowercase e in Excel returns 1 with SEARCH but 4 with FIND."
+  },
+  {
+   "layout": "content",
+   "kicker": "Text Search Functions",
+   "title": "FIND vs. SEARCH: Wildcard Characters",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Unlike FIND, the Excel SEARCH function accepts wildcard characters in the find_text argument:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "A question mark (?) matches one character, and",
+      "An asterisk (*) matches any series of characters."
+     ]
+    }
+   ],
+   "notes": "The second difference is wildcards. SEARCH accepts a question mark for any single character and an asterisk for any series of characters. FIND does not."
+  },
+  {
+   "layout": "content",
+   "kicker": "Text Search Functions",
+   "title": "FIND vs. SEARCH: Wildcard Example",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "To see how it works on real data, consider the following example:"
+    },
+    {
+     "type": "p",
+     "text": "The formula SEARCH(\"function*2013\", A2) returns the position of the first character (\"f\") in the substring if the text string referred to in the within_text argument contains both \"function\" and \"2013\", no matter how many other characters there are in between."
+    }
+   ],
+   "notes": "Here the asterisk lets SEARCH find text that contains function followed later by 2013, with anything in between. It returns the position of the f."
+  },
+  {
+   "layout": "content",
+   "kicker": "Data Cleaning Functions",
+   "title": "TRIM",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "This brilliant function will remove all spaces from a cell except the single spaces between words."
+    },
+    {
+     "type": "p",
+     "text": "The most common use of this function is to remove trailing spaces. This commonly occurs when content is pasted from somewhere else or when users accidentally type spaces at the end of text."
+    },
+    {
+     "type": "p",
+     "text": "In this example, the COUNTIFS function from before is not working because a space has been accidentally used at the end of cell B6."
+    }
+   ],
+   "notes": "TRIM removes extra spaces and leaves only single spaces between words. Trailing spaces often sneak in when data is pasted, and they can break formulas. In this example, COUNTIFS fails because of a hidden space at the end of B6."
+  },
+  {
+   "layout": "content",
+   "kicker": "Data Cleaning Functions",
+   "title": "TRIM: Example",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Users cannot see this space, which means it is not identified until something stops working."
+    },
+    {
+     "type": "p",
+     "text": "The TRIM function will prompt you for the text to remove spaces from: =TRIM(text)"
+    },
+    {
+     "type": "p",
+     "text": "In this example, the TRIM function is used in a separate column to clean the data in the region column ready for analysis: =TRIM(B2)"
+    }
+   ],
+   "notes": "Because extra spaces are invisible, they usually go unnoticed until a formula stops working. Use =TRIM(B2) in a helper column to clean the data before analysing it."
+  },
+  {
+   "layout": "content",
+   "kicker": "Data Cleaning Functions",
+   "title": "VALUE",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The VALUE function converts numbers stored as text to numbers."
+    },
+    {
+     "type": "p",
+     "text": "The function prompts for the text to convert: =VALUE(text)"
+    },
+    {
+     "type": "p",
+     "text": "In this example, the following formula converts the sales values stored as text in column B to a number: =VALUE(B2)"
+    }
+   ],
+   "notes": "Sometimes numbers are stored as text, so Excel cannot calculate with them. VALUE converts them back into real numbers, for example =VALUE(B2)."
+  },
+  {
+   "layout": "content",
+   "kicker": "Dynamic Array Functions",
+   "title": "UNIQUE",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The UNIQUE function is a new function available to those using the Microsoft 365 version only."
+    },
+    {
+     "type": "p",
+     "text": "The function wants to know three things:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "The range to return the unique list from",
+      "Whether you would like to check for unique values by column or by row",
+      "Whether you want a unique list, or a distinct list (items that occur only once)."
+     ]
+    }
+   ],
+   "notes": "UNIQUE returns a list without duplicates. It is only available in Microsoft 365. It needs the range, whether to compare by row or column, and whether you want every distinct value or only values that appear exactly once."
+  },
+  {
+   "layout": "content",
+   "kicker": "Dynamic Array Functions",
+   "title": "UNIQUE: Example",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "=UNIQUE(array, by_col, exactly_once)"
+    },
+    {
+     "type": "p",
+     "text": "In this example, we have a list of product sales and we want to extract a unique list of the product names. For this, we only need to provide the range: =UNIQUE(B2:B15)"
+    }
+   ],
+   "notes": "In this example we only give UNIQUE the range of product names, B2 to B15, and it returns each product name once."
+  },
+  {
+   "layout": "content",
+   "kicker": "Dynamic Array Functions",
+   "title": "UNIQUE: Spilled Results",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "This is a dynamic array function and therefore spills the results. The blue border indicates the spilled range."
+    },
+    {
+     "type": "p",
+     "text": "We can then use the SUMIFS function to sum the sales for each of those products."
+    }
+   ],
+   "notes": "UNIQUE is a dynamic array function, so its results spill into the cells below, shown by a blue border. We can then use SUMIFS next to that list to total the sales for each product."
+  },
+  {
+   "layout": "content",
+   "kicker": "Dynamic Array Functions",
+   "title": "SORT",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "As the name suggests, this function will sort a list."
+    },
+    {
+     "type": "p",
+     "text": "The SORT function prompts for four arguments:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "The range to sort",
+      "Which column to sort the range by",
+      "What order to sort the range (ascending or descending)",
+      "Whether to sort the rows or the columns."
+     ]
+    }
+   ],
+   "notes": "SORT returns a sorted copy of a range. You can tell it which column to sort by, ascending or descending order, and whether to sort rows or columns."
+  },
+  {
+   "layout": "content",
+   "kicker": "Dynamic Array Functions",
+   "title": "SORT: Example",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "=SORT(array, sort_index, sort_order, by_col)"
+    },
+    {
+     "type": "p",
+     "text": "It can be used with the previous UNIQUE example to sort the product names in order. For this, we only need to provide it with the range to sort: =SORT(UNIQUE(B2:B15))"
+    }
+   ],
+   "notes": "You can combine functions. =SORT(UNIQUE(B2:B15)) gives an alphabetical list of unique product names in one formula."
+  },
+  {
+   "layout": "content",
+   "kicker": "Dynamic Array Functions",
+   "title": "FILTER",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "This function will filter a range. This is an extremely powerful function and is a dream for analyzing data and producing reports."
+    },
+    {
+     "type": "p",
+     "text": "The FILTER function takes three arguments:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "The range to filter",
+      "The criteria that specifies which results to return",
+      "What action to take if no results are returned."
+     ]
+    }
+   ],
+   "notes": "FILTER returns only the rows that meet your criteria, which is very useful for analysis and reports. It needs the range, the condition, and what to show if nothing matches."
+  },
+  {
+   "layout": "content",
+   "kicker": "Dynamic Array Functions",
+   "title": "FILTER: Example",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "=FILTER(array, include, if_empty)"
+    },
+    {
+     "type": "p",
+     "text": "In this example, only the results for the subject entered in cell F2 are returned: =FILTER(B2:C12,A2:A12=F2,\"No scores\")"
+    }
+   ],
+   "notes": "Here FILTER returns the scores for the subject typed in F2. If there are no matching rows, it shows No scores instead of an error."
+  },
+  {
+   "layout": "content",
+   "kicker": "Working with Formulas",
+   "title": "Using Cell and Range Names in Formulas (Click Method)",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "To quickly add cell or range names into formulas in Excel:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "1. Select the destination cell (e.g., C1 where the result will appear).",
+      "2. Type = to begin your formula.",
+      "3. Click on the first cell (e.g., A1) or use the arrow keys to select it.",
+      "4. Type an operator (e.g., +).",
+      "5. Click on the next cell (e.g., B1).",
+      "6. Press Enter."
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Excel will automatically insert the cell names into your formula."
+    }
+   ],
+   "notes": "You do not have to type cell addresses. Start the formula with an equal sign, then click the cells you want, typing operators in between. Excel fills in the references for you, which reduces typing mistakes."
+  },
+  {
+   "layout": "content",
+   "kicker": "Working with Formulas",
+   "title": "Using Named Ranges in Functions",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "To insert a range using a function (e.g., SUM):"
+    },
+    {
+     "type": "list",
+     "items": [
+      "1. Type = followed by the function name (e.g., SUM).",
+      "2. Type an opening parenthesis (.",
+      "3. Click and drag your mouse from the first cell to the last cell in the range.",
+      "4. Excel will auto-fill the formula with the correct range.",
+      "5. Press Enter to complete it."
+     ]
+    }
+   ],
+   "notes": "The same click method works for functions. Type =SUM and an opening parenthesis, then drag across the range. Excel inserts the range for you, and you press Enter to finish."
+  },
+  {
+   "layout": "content",
+   "kicker": "Working with Formulas",
+   "title": "AutoSum Shortcut",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The AutoSum tool makes adding up numbers faster, especially in long columns or rows."
+    },
+    {
+     "type": "h",
+     "text": "How to Use AutoSum"
+    },
+    {
+     "type": "list",
+     "items": [
+      "1. Click in the cell where you want the total to appear.",
+      "2. Click the AutoSum icon (∑) on the toolbar.",
+      "3. Excel highlights the range it thinks you want to add.",
+      "4. If correct, press Enter or click the green check.",
+      "5. If incorrect, click and drag to select the correct range, then press Enter."
+     ]
+    },
+    {
+     "type": "h",
+     "text": "Tips"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Works best when cells are directly above or to the left of the total cell.",
+      "Range must be contiguous (no blank cells in between)."
+     ]
+    }
+   ],
+   "notes": "AutoSum is the fastest way to total a column or row. Click the total cell and the sigma icon, check the range Excel suggests, and press Enter. Always check the highlighted range, because a blank cell can make Excel stop short."
+  },
+  {
+   "layout": "content",
+   "kicker": "Copying Formulas and Functions",
+   "title": "Using the Fill Handle (Drag Method)",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Excel makes it easy to reuse formulas and functions across multiple cells without rewriting them."
+    },
+    {
+     "type": "list",
+     "items": [
+      "1. Click the cell with the formula you want to copy.",
+      "2. Move your mouse to the bottom-right corner of the cell — the cursor will turn into a small black plus sign (+) (this is called the fill handle).",
+      "3. Click and drag the fill handle across or down to the cells you want to fill.",
+      "4. Release the mouse. Excel will copy the formula and adjust the cell references automatically (this is called relative referencing)."
+     ]
+    }
+   ],
+   "notes": "The fill handle is the small square at the bottom-right of a selected cell. Drag it to copy a formula to neighbouring cells. Excel adjusts the references automatically for each new row or column."
+  },
+  {
+   "layout": "content",
+   "kicker": "Copying Formulas and Functions",
+   "title": "Double-Clicking the Fill Handle (Quick Fill)",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "If there's data in the column directly to the left of the formula:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "1. Select the formula cell.",
+      "2. Double-click the fill handle.",
+      "3. Excel will auto-fill the formula down the column, matching the length of the adjacent data."
+     ]
+    }
+   ],
+   "notes": "If the column next to your formula already has data, double-clicking the fill handle copies the formula all the way down to match it. This is much faster than dragging through a long list."
+  },
+  {
+   "layout": "content",
+   "kicker": "Copying Formulas and Functions",
+   "title": "Copy and Paste",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Copy and Paste"
+    },
+    {
+     "type": "list",
+     "items": [
+      "1. Select the formula cell and press Ctrl + C (or right-click > Copy).",
+      "2. Select the destination cell(s).",
+      "3. Press Ctrl + V (or right-click > Paste)."
+     ]
+    },
+    {
+     "type": "h",
+     "text": "Using the Ribbon"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Go to the Home tab.",
+      "Use the Copy and Paste buttons as an alternative to shortcuts."
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Important Notes: Relative References (e.g., A1) change automatically when copied. Absolute References (e.g., $A$1) stay fixed when copied. Use $ signs to lock rows or columns in your formulas as needed."
+    }
+   ],
+   "notes": "You can also copy formulas with Ctrl+C and Ctrl+V, or with the Copy and Paste buttons on the Home tab. Remember that relative references change when copied, while absolute references with dollar signs stay fixed."
+  },
+  {
+   "layout": "content",
+   "kicker": "Absolute References",
+   "title": "Absolute References",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "When copying formulas, cell references often change to match their new position. This is called relative referencing. However, sometimes you want a cell reference to stay fixed. That’s when you use an absolute reference."
+    },
+    {
+     "type": "h",
+     "text": "Example"
+    },
+    {
+     "type": "p",
+     "text": "Original formula in cell B10: =B1-B8 (B1 = Budgeted amount, B8 = Amount spent). When copied to C10, the formula becomes: =C1-C8"
+    },
+    {
+     "type": "callout",
+     "text": "This is incorrect if C1 is empty — you still want to reference B1 in every copied version."
+    }
+   ],
+   "notes": "Relative references are usually helpful, but not always. In this example the budget is only in B1. When the formula is copied to C10 it changes to C1, which is empty, so the result is wrong. We need B1 to stay fixed."
+  },
+  {
+   "layout": "content",
+   "kicker": "Absolute References",
+   "title": "Solution: Use an Absolute Reference",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "To keep B1 from changing: =$B$1-B8"
+    },
+    {
+     "type": "list",
+     "items": [
+      "$B$1 stays locked no matter where the formula is copied.",
+      "B8 remains relative, so it updates as needed."
+     ]
+    },
+    {
+     "type": "p",
+     "text": "When copied to C10, the formula becomes: =$B$1-C8"
+    }
+   ],
+   "notes": "Adding dollar signs, $B$1, locks the reference. Now when the formula is copied, the budget cell stays B1 while the spent amount still moves to C8. You can press F4 while editing a reference to add the dollar signs."
+  },
+  {
+   "layout": "content",
+   "kicker": "The AutoCalculate Feature",
+   "title": "The AutoCalculate Feature",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Where is AutoCalculate?"
+    },
+    {
+     "type": "p",
+     "text": "It’s located in the Status Bar at the bottom-right of the Excel window."
+    },
+    {
+     "type": "h",
+     "text": "How it works"
+    },
+    {
+     "type": "list",
+     "items": [
+      "1. Select one or more numeric cells (e.g., A1:A5).",
+      "2. Look at the Status Bar (bottom-right corner).",
+      "3. You’ll see automatic calculations such as Average, Count and Sum."
+     ]
+    },
+    {
+     "type": "h",
+     "text": "What it's useful for"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Quick analysis of selected data",
+      "Instant check on totals or averages without writing formulas",
+      "Comparing data segments during reviews or reports"
+     ]
+    }
+   ],
+   "notes": "AutoCalculate shows quick results in the status bar at the bottom-right of Excel. Just select some numbers and you will see their average, count and sum without writing any formula. It is great for quick checks."
+  },
+  {
+   "layout": "content",
+   "kicker": "The AutoCalculate Feature",
+   "title": "Customize AutoCalculate Options",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "You can change what appears in the status bar:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "1. Right-click on the status bar at the bottom of Excel.",
+      "2. You'll see options like Average, Count, Numerical Count, Min, Max and Sum.",
+      "3. Check or uncheck the ones you want to show."
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Example: If you highlight cells A1 to A5 with values 10, 20, 30, 40, 50, AutoCalculate might display Average: 30, Count: 5, Sum: 150 — all without typing a single formula."
+    }
+   ],
+   "notes": "You can choose which results the status bar shows by right-clicking it and ticking options such as Min, Max and Numerical Count. In the example, selecting 10 to 50 shows an average of 30, a count of 5 and a sum of 150."
+  },
+  {
+   "layout": "content",
+   "kicker": "The AutoCalculate Feature",
+   "title": "Using AutoCalculate",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Click and highlight the range of cells you want results for.",
+      "By default, average, count and sum appear in the Status Bar."
+     ]
+    }
+   ],
+   "notes": "To use AutoCalculate, simply highlight the cells you want results for. By default, the average, count and sum appear in the status bar."
+  },
+  {
+   "layout": "content",
+   "kicker": "The AutoCalculate Feature",
+   "title": "Changing the AutoCalculate Calculations",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Right-click on the Status Bar to access the shortcut menu.",
+      "Select or deselect the function(s) from the menu that you would like to use."
+     ]
+    }
+   ],
+   "notes": "To change which calculations appear, right-click the status bar to open the Customize Status Bar menu, then tick or untick the functions you want."
+  },
+  {
+   "layout": "content",
+   "kicker": "Troubleshooting",
+   "title": "Troubleshooting Common Excel Errors",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Error — Meaning · Fix"
+    },
+    {
+     "type": "list",
+     "items": [
+      "####### — Cell content too wide to display. · Widen the column.",
+      "Formula shows as text — You see =A1+B1 instead of the result. · Ensure the formula starts with = and the cell is not formatted as text.",
+      "#NAME! — Excel doesn't recognize the function name. · Check for typos in function names (e.g., =SMU(A1:A10) → =SUM(A1:A10)).",
+      "#DIV/0! — You're dividing by zero or a blank cell. · Make sure the divisor cell has a non-zero number.",
+      "#VALUE! — Wrong type of input used (e.g., text instead of numbers). · Check your formula's inputs — they must match what the function expects."
+     ]
+    }
+   ],
+   "notes": "Here are the errors you will see most often and how to fix them. Hash marks mean the column is too narrow. A formula showing as text needs an equal sign and a non-text cell format. #NAME! usually means a typo in a function name, #DIV/0! means dividing by zero or a blank cell, and #VALUE! means the wrong type of input."
+  },
+  {
+   "layout": "content",
+   "kicker": "Wrap-Up",
+   "title": "Thank You!",
+   "blocks": [],
+   "notes": "Thank you for completing the Documents and Spreadsheets training. You now have the core skills to create and format documents and to work confidently with Excel formulas and functions."
+  }
+ ]
+}

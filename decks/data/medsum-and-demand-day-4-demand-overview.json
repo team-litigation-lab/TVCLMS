@@ -1,0 +1,760 @@
+{
+ "title": "Day 4: Demand Overview",
+ "course": "Medsum and Demand",
+ "source": "canva:DAG6R08r6x8",
+ "slides": [
+  {
+   "layout": "cover",
+   "kicker": "Medsum and Demand · Day 4",
+   "title": "Demand Overview",
+   "subtitle": "Day 4",
+   "blocks": [],
+   "notes": "Good morning, everyone. Today, we're going to dive into a document that can make or break a case before it even reaches the courtroom: the demand letter. It's not just a formality; it's your first opportunity to set the tone, influence outcomes, and often resolve disputes without litigation."
+  },
+  {
+   "layout": "content",
+   "kicker": "Demand Overview",
+   "title": "Objectives",
+   "subtitle": "",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Understand the purpose of a demand letter and its strategic importance.",
+      "Identify the different types of demand letters.",
+      "Examine the anatomy of a demand letter, including tone, structure, and supporting documents.",
+      "Gain practical guidance on drafting a demand that is clear, persuasive, and professional."
+     ]
+    }
+   ],
+   "notes": "By the end of this session, you will be able to understand the purpose and strategic value of a demand letter, identify the different types of demand letters, examine the anatomy of a demand letter including tone, structure, and supporting documents, and gain practical guidance on drafting a clear, persuasive, and professional demand.\n\nThese objectives aren't just theoretical; they directly impact how effective your legal practice can be."
+  },
+  {
+   "layout": "content",
+   "kicker": "Demand Overview",
+   "title": "Introduction",
+   "subtitle": "",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "A DEMAND LETTER is a formal written communication sent to an opposing party or their insurer, requesting compensation for damages incurred by a client. It serves as the first structured step in resolving a claim, laying out the facts, legal basis, and financial expectations in a clear, professional, and persuasive manner."
+    },
+    {
+     "type": "p",
+     "text": "In legal practice, demand letters are not only procedural tools; they are strategic instruments. They establish the tone of negotiations, signal seriousness, and often prompt settlements without the need for formal litigation. A well-crafted demand letter can significantly influence the trajectory of a case, streamlining resolution and reducing costs."
+    }
+   ],
+   "notes": "A demand letter is a formal liability notice and a strategic pre-litigation instrument designed to resolve a claim efficiently before full litigation becomes necessary. It establishes the factual background, outlines the legal basis of the claim, and presents a clear valuation of damages to frame settlement discussions early.\n\nA well-crafted demand letter creates leverage. By presenting a persuasive narrative at the outset, it forces the opposing party or insurer to evaluate their exposure and litigation risk. This often encourages earlier resolution, reduces litigation costs, and protects the client from the time, stress, and uncertainty of prolonged court proceedings."
+  },
+  {
+   "layout": "content",
+   "kicker": "Demand Overview",
+   "title": "Purpose",
+   "subtitle": "The primary purpose of a demand letter is to:",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "1. Notify the opposing party of a claim and outline the damages incurred.",
+      "2. Request a specific remedy, usually monetary compensation.",
+      "3. Provide documentation and evidence to support the claim.",
+      "4. Open a dialogue for settlement negotiations before litigation."
+     ]
+    }
+   ],
+   "notes": "The purpose of a demand letter breaks down into four functions.\n\nIt formally places the opposing party on notice of the claim and signals that legal action may follow. It sets out a specific demand, typically monetary, which establishes the initial benchmark for settlement. It supports the claim with records, bills, reports, and other evidence. And it opens a structured pathway to early settlement before the costs, delays, and uncertainty of litigation.\n\nIn essence, the demand letter is the first formal step in negotiation."
+  },
+  {
+   "layout": "content",
+   "kicker": "Demand Overview",
+   "title": "Importance in Legal Practice & Dispute Resolution",
+   "subtitle": "",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "1. Early Resolution",
+       "text": "Many disputes are resolved at the demand stage, avoiding costly and time-consuming litigation."
+      },
+      {
+       "title": "2. Documentation",
+       "text": "The letter serves as a formal record of the claim and the evidence supporting it."
+      },
+      {
+       "title": "3. Negotiation Tool",
+       "text": "A persuasive demand can guide settlement discussions and set the parameters for negotiation."
+      },
+      {
+       "title": "4. Legal Leverage",
+       "text": "Insurance companies often respond more seriously to well-documented demands, particularly with clear calculations of damages."
+      }
+     ]
+    }
+   ],
+   "notes": "A demand letter is a strategic asset. It drives early resolution by avoiding the costly stages of discovery and trial. It creates a formal evidentiary record of the claim, facts, and damages, so the opposing party can't later dispute notice. It functions as a negotiation anchor that frames all later discussions. And it generates pressure: insurers and defense counsel engage more seriously with a well-supported demand that signals readiness to litigate.\n\nThe demand letter is where legal strategy, documentation, and negotiation converge to maximize case value."
+  },
+  {
+   "layout": "section",
+   "kicker": "Medsum and Demand",
+   "title": "Types of Demand Letters",
+   "subtitle": "",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Demand letters vary depending on the nature of the claim. The type of claim determines who the demand is addressed to, what evidence is required, and how the damages are presented."
+    }
+   ],
+   "notes": "A demand letter's effectiveness depends on precise application. Different claims require different evidence and trigger different insurance considerations, so demands must be tailored rather than standardized.\n\nThe nature of the claim determines who the demand is directed to, what evidence to emphasize, and how damages are framed."
+  },
+  {
+   "layout": "content",
+   "kicker": "Types of Demand Letters",
+   "title": "UM (Uninsured Motorist)",
+   "subtitle": "",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Purpose"
+    },
+    {
+     "type": "p",
+     "text": "UM demand letters are used when the at-fault driver has no insurance coverage, and the client seeks compensation under their own insurance policy."
+    },
+    {
+     "type": "h",
+     "text": "Key Features"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Typically addressed to the client's own insurance company.",
+      "Must prove that the at-fault driver was uninsured.",
+      "Includes medical bills, lost wages, property damage, and other related costs."
+     ]
+    },
+    {
+     "type": "h",
+     "text": "Drafting Considerations"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Begin by stating the date, location, and circumstances of the accident.",
+      "Reference the UM coverage clause in the client's insurance policy.",
+      "Attach supporting documents: crash report, witness statements, medical records, and any proof that the at-fault driver lacked insurance."
+     ]
+    }
+   ],
+   "notes": "A UM demand is sent to the client's own insurance company and enforces the UM coverage in their policy, which applies when the at-fault driver has no insurance or can't be identified.\n\nIt must clearly show the at-fault driver had no valid coverage and give a full breakdown of damages. Begin with a summary of when and where the accident happened and how liability is established, then support it with the police report, witness statements, medical records, and proof of no insurance. A UM demand is a formal claim for benefits under an insurance contract."
+  },
+  {
+   "layout": "content",
+   "kicker": "Types of Demand Letters",
+   "title": "UIM (Underinsured Motorist)",
+   "subtitle": "",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Purpose"
+    },
+    {
+     "type": "p",
+     "text": "UIM letters are used when the at-fault driver has insurance, but the policy limits are insufficient to fully cover the client's damages."
+    },
+    {
+     "type": "h",
+     "text": "Key Features"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Also addressed to the client's own insurance company (UIM carrier).",
+      "Must document the total damages and show that the at-fault driver's policy is insufficient.",
+      "Clearly differentiate between what the at-fault insurer has already offered (if applicable) and what remains due under UIM coverage."
+     ]
+    },
+    {
+     "type": "h",
+     "text": "Drafting Considerations"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Itemize all medical bills, lost wages, and property damage, including anticipated future costs.",
+      "Attach a copy of the at-fault driver's insurance policy declaration page, showing policy limits.",
+      "Highlight why the UIM coverage is triggered, citing policy terms and state law."
+     ]
+    }
+   ],
+   "notes": "UIM claims apply when the at-fault driver has insurance, but not enough. A UIM demand focuses on the gap between what the at-fault insurance pays and the total value of the claim.\n\nShow the total damages, what has already been paid or offered by the at-fault insurer, and the remaining gap you're asking the UIM carrier to cover. Attach medical records, bills, wage loss proof, and the declarations page, and explain why UIM coverage applies under the policy and relevant law. A strong UIM demand makes the math clear."
+  },
+  {
+   "layout": "content",
+   "kicker": "Types of Demand Letters",
+   "title": "BI (Bodily Injury)",
+   "subtitle": "",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Purpose"
+    },
+    {
+     "type": "p",
+     "text": "BI letters are used to claim compensation for physical injuries sustained in accidents caused by another party."
+    },
+    {
+     "type": "h",
+     "text": "Key Features"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Can be directed to the at-fault party or their insurer.",
+      "Focuses on medical expenses, pain and suffering, emotional distress, and lost wages.",
+      "Often includes a detailed narrative of the accident and the client's recovery process."
+     ]
+    },
+    {
+     "type": "h",
+     "text": "Drafting Considerations"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Maintain a professional, factual, and persuasive tone.",
+      "Attach: medical records, itemized bills, therapy notes, lost wage documentation, and any personal impact statements.",
+      "Include a calculation of damages broken down by category."
+     ]
+    }
+   ],
+   "notes": "A BI demand seeks compensation from the at-fault party's insurer for physical injuries caused by their negligence. It proves how the accident happened and links it to the client's injuries through a clear medical narrative.\n\nInclude medical records, therapy notes, wage loss documentation, and personal impact statements, and break damages into economic losses like bills and lost income and non-economic losses like pain and emotional impact. Example phrasing: \"As a result of the collision on [date], our client sustained a fractured wrist and concussion requiring ongoing medical treatment. Enclosed are supporting records and a demand for $[X] in full and fair compensation.\""
+  },
+  {
+   "layout": "content",
+   "kicker": "Types of Demand Letters",
+   "title": "Premises Liability",
+   "subtitle": "",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Purpose"
+    },
+    {
+     "type": "p",
+     "text": "Premises liability letters arise when a client is injured on someone else's property due to unsafe conditions, negligence, or failure to maintain the property."
+    },
+    {
+     "type": "h",
+     "text": "Key Features"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Addressed to the property owner or their insurer.",
+      "Must establish the property owner's duty of care and demonstrate a breach that caused the injury.",
+      "Evidence is often more diverse: photos of the hazard, incident reports, witness statements, and sometimes citations for violations of safety codes."
+     ]
+    },
+    {
+     "type": "h",
+     "text": "Drafting Considerations"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Clearly describe the hazardous condition and how it led to the injury.",
+      "Attach supporting documents: incident report, photos, medical bills, lost wages, and any impact statement detailing pain and suffering.",
+      "Include a request for compensation based on documented damages."
+     ]
+    }
+   ],
+   "notes": "A premises liability demand goes to the property owner or their insurer when someone is injured by a dangerous or poorly maintained condition.\n\nShow that a hazardous condition existed and that the owner knew or should have known about it but didn't fix it. Describe the hazard, such as a wet floor, broken step, or poor lighting, and how it caused the injury. Support it with photos, incident reports, maintenance records if available, medical records, wage loss documentation, and impact statements, plus a full breakdown of damages."
+  },
+  {
+   "layout": "section",
+   "kicker": "Medsum and Demand",
+   "title": "Anatomy of a Demand Letter",
+   "subtitle": "",
+   "blocks": [],
+   "notes": "Now we're going to examine the anatomy of a demand letter. It not only communicates a client's claim but also sets the tone for negotiation and potential settlement. Each section of a demand letter serves a specific purpose and adds to its persuasiveness. Let's go through them one by one."
+  },
+  {
+   "layout": "content",
+   "kicker": "Anatomy of a Demand Letter",
+   "title": "1. Header / Sender and Recipient Information",
+   "subtitle": "",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Establishes formality, identifies the parties, and provides contact information for correspondence. It ensures the recipient knows the letter is official and who to contact."
+    },
+    {
+     "type": "callout",
+     "text": "[Attorney Name], Esq.\nABC Law Firm\n123 Main Street\nLos Angeles, CA 90001\n(555) 123-4567\n[email address]\nDate:\n\nClaims Adjuster\nXYZ Insurance Company\n456 Elm Street\nLos Angeles, CA 90002"
+    },
+    {
+     "type": "p",
+     "text": "Note: Some law firms include bar numbers, full addresses, and multiple contact methods (phone/email)."
+    }
+   ],
+   "notes": "The header is the formal introduction of the document. It establishes professionalism, confirms the identity of the parties, and ensures the letter reaches the correct recipient.\n\nIt typically includes the firm's name, attorney name, bar number, address, phone, and email, plus the recipient's full information, such as the insurance company or adjuster, and any claim or reference numbers. It ensures proper notice, supports accurate case tracking, and reduces confusion or delay."
+  },
+  {
+   "layout": "content",
+   "kicker": "Anatomy of a Demand Letter",
+   "title": "2. Introduction / Statement of Representation",
+   "subtitle": "",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Clearly states who you represent and the purpose of the letter. Establishes the professional relationship and legal context."
+    },
+    {
+     "type": "callout",
+     "text": "Dear [Claims Adjuster Name],\nPlease be advised that I represent Jane Doe regarding the incident that occurred on October 10, 2025. This letter serves as a formal demand for settlement in connection with the injuries, damages, and losses sustained by my client as a result of this incident."
+    },
+    {
+     "type": "p",
+     "text": "Note: Some firms include a brief summary of the claim to set the stage."
+    }
+   ],
+   "notes": "The introduction formally states who the firm represents and confirms the client has retained counsel, so all communication now goes through the attorney or legal team.\n\nIt provides the legal context and may briefly summarize the claim. In simple terms, it answers who we represent, why we are writing, and how the matter will now be handled."
+  },
+  {
+   "layout": "content",
+   "kicker": "Anatomy of a Demand Letter",
+   "title": "3. Contents / Enclosures",
+   "subtitle": "",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Immediately informs the recipient what supporting documents are included, ensuring they know the evidence backing the demand. This helps organize the review and gives credibility to your claim."
+    },
+    {
+     "type": "callout",
+     "text": "Enclosed please find the following:\n- Medical bills and records\n- Wage statements and employer verification\n- Police report\n- Photographs of the accident scene\n- Expert reports estimating future pain and suffering"
+    },
+    {
+     "type": "p",
+     "text": "Note: Some firms include detailed descriptions, others just list titles."
+    }
+   ],
+   "notes": "The enclosures section lists all supporting documents included with the demand, so the adjuster knows exactly what evidence is provided and can review the file in an organized way.\n\nTypical enclosures include medical records, billing statements, accident reports, photographs, and wage loss documentation. Either detailed descriptions or a clear list is fine, as long as the materials are complete and easy to follow."
+  },
+  {
+   "layout": "content",
+   "kicker": "Anatomy of a Demand Letter",
+   "title": "4. Insurance Coverage",
+   "subtitle": "",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "States the policy covering the claim and coverage limits. Establishes the scope of available insurance and frames the demand within that context."
+    },
+    {
+     "type": "callout",
+     "text": "This claim arises under the insurance policy issued by XYZ Insurance Company, Policy No. 987654321. Coverage includes bodily injury liability up to $100,000 per person/$300,000 per accident."
+    },
+    {
+     "type": "p",
+     "text": "Note: Some letters summarize prior communications or claim numbers."
+    }
+   ],
+   "notes": "This section explains which policy applies, the coverage limits, and the type of protection, tying the demand to a specific source of payment. It often references the claim number and prior communications.\n\nIf there are multiple layers of coverage, such as primary and excess policies, it may clarify the order in which they apply. It answers: what policy applies, how much coverage is available, and how the claim fits within it."
+  },
+  {
+   "layout": "content",
+   "kicker": "Anatomy of a Demand Letter",
+   "title": "5. Cause of Injury",
+   "subtitle": "",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Provides a factual narrative of how the injury occurred and who is at fault. Establishes liability and context for damages."
+    },
+    {
+     "type": "callout",
+     "text": "On October 10, 2025, my client, Jane Doe, was involved in a motor vehicle collision at the intersection of Main Street and Elm Avenue. The other driver ran a red light, striking my client's vehicle on the driver's side. The accident caused significant physical injuries and property damage."
+    },
+    {
+     "type": "p",
+     "text": "Note: Some firms include diagrams, photos, or references to police reports."
+    }
+   ],
+   "notes": "The Cause of Injury section gives a clear, factual description of what happened and how the other party's negligence caused the client's injuries. Stick to the facts and a straightforward timeline to reduce any argument that the client was at fault.\n\nSupport it with police reports, scene photos, witness statements, or diagrams when available."
+  },
+  {
+   "layout": "content",
+   "kicker": "Anatomy of a Demand Letter",
+   "title": "6. Age / Marital Status / Gender",
+   "subtitle": "",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Gives context for non-economic damages, as personal circumstances can affect pain, suffering, and lifestyle impacts."
+    },
+    {
+     "type": "callout",
+     "text": "My client is a 34-year-old female, married, and employed as a marketing manager. The injuries sustained have impacted both her professional and personal life."
+    },
+    {
+     "type": "p",
+     "text": "Note: Some letters include occupation or hobbies."
+    }
+   ],
+   "notes": "The client's age, marital status, occupation, and lifestyle details help explain how the injury affected their daily life and support non-economic damages such as pain and suffering and loss of enjoyment of life.\n\nThe impact differs depending on whether the client works, supports a family, or was active in physical hobbies. The goal is a realistic picture of life before and after the incident, not speculation."
+  },
+  {
+   "layout": "content",
+   "kicker": "Anatomy of a Demand Letter",
+   "title": "7. Lost Wages (if applicable)",
+   "subtitle": "",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Quantifies financial loss due to inability to work. Supports the economic portion of the demand."
+    },
+    {
+     "type": "callout",
+     "text": "As a result of her injuries, my client missed 4 weeks of work, resulting in lost wages totaling $3,500 (see attached wage statements and employer verification)."
+    },
+    {
+     "type": "p",
+     "text": "Note: Some firms include calculations of overtime, bonuses, or future lost earning capacity."
+    }
+   ],
+   "notes": "Lost Wages covers the income the client couldn't earn because of the accident: regular wages, overtime, bonuses, and benefits if applicable, presented as an actual calculation rather than an estimate.\n\nFor long-term limitations, it may address future lost earning capacity. Pay stubs, employer verification letters, or tax records verify the figures."
+  },
+  {
+   "layout": "content",
+   "kicker": "Anatomy of a Demand Letter",
+   "title": "8. Injuries and Medical Treatment",
+   "subtitle": "",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Lists all injuries, treatments, and medical interventions, including ICD-10 codes. Demonstrates the severity of the claim and provides evidence for medical expenses and pain and suffering."
+    },
+    {
+     "type": "callout",
+     "text": "My client sustained the following injuries:\n1. Whiplash, cervical strain (ICD-10: S13.4XXA): treated with physical therapy.\n2. Contusion, left shoulder (ICD-10: S40.012A): resolved with conservative care.\n3. Lumbar strain (ICD-10: S39.012A): ongoing therapy required."
+    },
+    {
+     "type": "p",
+     "text": "Note: Some firms include provider addresses, treatment duration, or ongoing care notes."
+    }
+   ],
+   "notes": "This central section explains what injuries the client suffered, how they were diagnosed, and what treatment was required, such as doctor visits, imaging, therapy, medications, or surgery.\n\nWhere available, include ICD-10 codes, provider information, treatment timelines, and future care needs. It shows the seriousness of the injury and connects treatment directly to the accident."
+  },
+  {
+   "layout": "content",
+   "kicker": "Anatomy of a Demand Letter",
+   "title": "9. Duties Under Duress",
+   "subtitle": "",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Documents any forced actions or pressures on the client (e.g., signing documents, giving statements). Shows coercion or undue influence that may affect settlement considerations."
+    },
+    {
+     "type": "callout",
+     "text": "Following the incident, my client was compelled to provide statements and sign documentation under pressure from the at-fault party's representatives."
+    },
+    {
+     "type": "p",
+     "text": "Note: Some firms attach supporting documents signed under duress."
+    }
+   ],
+   "notes": "Duties Under Duress explains whether the client was under stress, pain, medication, or outside pressure when signing documents or giving statements after the incident.\n\nIt ensures those actions aren't treated as fully informed, voluntary agreements that unfairly limit the client's claim. Reference supporting documents or correspondence if applicable."
+  },
+  {
+   "layout": "content",
+   "kicker": "Anatomy of a Demand Letter",
+   "title": "10. Current Status",
+   "subtitle": "",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Provides a snapshot of ongoing limitations, pain, or functional impacts. Supports the claim for future damages and pain and suffering."
+    },
+    {
+     "type": "callout",
+     "text": "Currently, my client continues to experience neck stiffness, intermittent shoulder pain, and limited range of motion, impacting daily activities and work duties."
+    },
+    {
+     "type": "p",
+     "text": "Note: Some firms include physician notes or progress reports."
+    }
+   ],
+   "notes": "Current Status gives a snapshot of how the client is doing now: ongoing symptoms, pain levels, mobility issues, work restrictions, or limits on daily activities.\n\nReference updated medical records or progress notes where available. This supports claims for ongoing care, future treatment, or long-term effects on quality of life."
+  },
+  {
+   "layout": "content",
+   "kicker": "Anatomy of a Demand Letter",
+   "title": "11. Medical Expenses and Damages",
+   "subtitle": "",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Summarizes economic damages, often in table form. Includes past medical bills, therapy, prescriptions, etc. Provides clear financial documentation to support the settlement demand."
+    },
+    {
+     "type": "h",
+     "text": "Date — Provider / Description · ICD-10 Code · Amount ($)"
+    },
+    {
+     "type": "list",
+     "items": [
+      "10/10/25 — (Provider Name) ER Evaluation · S13.4XXA · $1,200.00",
+      "10/12/25 — (Provider Name) Orthopedic Follow-Up · S40.012A · $250.00",
+      "10/15/25 — (Provider Name) Physical Therapy (12 visits) · S39.012A · $1,800.00",
+      "10/20/25 — (Provider Name) Prescription Medications · N/A · $120.00",
+      "Total — · · $3,370.00"
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Note: The format of medical expenses and damages varies by law firm. Some firms prepare the list in chronological order, while others order by amount. Some include a detailed treatment description and ICD-10 code and only list the name of the medical provider, while others may include more details such as address or additional notes."
+    }
+   ],
+   "notes": "This section converts the medical history into a clear financial breakdown: hospital bills, doctor visits, therapy, medications, and other services tied to the injury.\n\nMany firms use a table organized by date, provider, or category, with billing statements, provider details, and diagnostic codes for traceability. It answers: what has the injury cost so far, and what documents support that amount?"
+  },
+  {
+   "layout": "content",
+   "kicker": "Anatomy of a Demand Letter",
+   "title": "12. Past Pain and Suffering",
+   "subtitle": "",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Details the non-economic impacts already experienced. Supports compensation for emotional and physical suffering."
+    },
+    {
+     "type": "callout",
+     "text": "Since the incident, my client has experienced significant physical pain, emotional distress, sleep disruption, and limitations in daily activities."
+    },
+    {
+     "type": "p",
+     "text": "Note: Some firms include examples of daily activity limitations or sleep disturbances."
+    }
+   ],
+   "notes": "Past Pain and Suffering describes the non-financial impact of the injury so far: physical pain, emotional distress, sleep problems, reduced mobility, and loss of enjoyment of life.\n\nSupport these impacts with medical notes, therapy records, or the client's own description. It answers: how has the injury affected the client's day-to-day life up to now?"
+  },
+  {
+   "layout": "content",
+   "kicker": "Anatomy of a Demand Letter",
+   "title": "13. Future Pain and Suffering",
+   "subtitle": "",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Projects anticipated non-economic impacts. Supports claims for ongoing care and emotional distress."
+    },
+    {
+     "type": "callout",
+     "text": "Based on medical evaluations, my client is expected to continue experiencing physical limitations, intermittent pain, and emotional distress for at least the next 12 months, impacting professional and daily life."
+    },
+    {
+     "type": "p",
+     "text": "Note: Some firms include expert opinions or treating physician projections."
+    }
+   ],
+   "notes": "Future Pain and Suffering explains whether the client is expected to have ongoing pain, distress, or lasting limitations, based on medical opinions, treatment records, and physician assessments of long-term recovery or permanent impairment.\n\nIt shows the injury's impact doesn't end with current treatment and may affect work and quality of life going forward."
+  },
+  {
+   "layout": "content",
+   "kicker": "Anatomy of a Demand Letter",
+   "title": "14. Settlement Demand",
+   "subtitle": "",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Clearly states the total compensation requested and includes a response deadline. This is the actionable part of the letter."
+    },
+    {
+     "type": "callout",
+     "text": "Based on the above, we demand a settlement in the amount of $50,000, which includes all medical expenses, lost wages, and both past and future pain and suffering. Please respond within 30 days of receipt."
+    },
+    {
+     "type": "p",
+     "text": "Note: Some firms include a breakdown of how the total was calculated."
+    }
+   ],
+   "notes": "The Settlement Demand brings all damages together into one compensation request: medical expenses, lost income, and pain and suffering. Many letters include a breakdown of how the total was calculated for transparency.\n\nIt usually sets a response deadline for the insurer. It answers: how much is being demanded, how it was calculated, and when a response is expected."
+  },
+  {
+   "layout": "content",
+   "kicker": "Anatomy of a Demand Letter",
+   "title": "15. Conclusion",
+   "subtitle": "",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Politely reiterates expectation for prompt response and provides contact for discussion."
+    },
+    {
+     "type": "callout",
+     "text": "We look forward to your prompt attention to this matter. Should you wish to discuss settlement, please contact me directly at (555) 123-4567 or [email address]."
+    },
+    {
+     "type": "p",
+     "text": "Note: Some firms include a note about potential litigation if settlement is not reached."
+    }
+   ],
+   "notes": "The Conclusion restates the expectation for a timely response and gives clear contact information for settlement discussions. It may briefly and factually note that the client may file a lawsuit if the matter isn't resolved in time.\n\nIt answers: how should the other party respond, and what happens if no resolution is reached?"
+  },
+  {
+   "layout": "content",
+   "kicker": "Anatomy of a Demand Letter",
+   "title": "16. Closing / Signature",
+   "subtitle": "",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Formalizes the letter and provides the attorney's signature, reinforcing professionalism and credibility."
+    },
+    {
+     "type": "callout",
+     "text": "Sincerely,\n[Attorney Name], Esq.\nABC Law Firm\nEnclosures: Medical bills, police report, photographs, wage statements, expert reports"
+    },
+    {
+     "type": "p",
+     "text": "Note: Some firms include multiple signatures if co-counsel is involved."
+    }
+   ],
+   "notes": "The Closing and Signature includes the attorney's name, signature, and firm information, confirming the letter is official and issued by legal counsel. Co-counsel may also sign.\n\nIt typically reaffirms the enclosures so the insurer has a complete, organized file for review."
+  },
+  {
+   "layout": "content",
+   "kicker": "Drafting the Demand",
+   "title": "Tone & Language",
+   "subtitle": "",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Demand letters must maintain a professional, objective, and respectful tone."
+    },
+    {
+     "type": "h",
+     "text": "Key Guidelines"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Avoid emotional or accusatory language",
+      "Use clear, concise sentences",
+      "Present facts supported by documentation",
+      "Maintain consistency between narrative and medical records",
+      "Keep a persuasive but non-confrontational tone"
+     ]
+    }
+   ],
+   "notes": "Even strong facts lose impact if presented in an emotional, unclear, or inconsistent way. Adjusters take calm, well-organized letters more seriously.\n\nFocus on facts, not blame. Instead of \"The defendant recklessly caused serious harm,\" write \"The defendant failed to yield, resulting in a collision.\" Use direct sentences, support every key fact with evidence, keep the narrative consistent with the medical records, and be firm but reasonable. Professional, consistent writing increases credibility and the likelihood of settlement."
+  },
+  {
+   "layout": "section",
+   "kicker": "Medsum and Demand",
+   "title": "Required Supporting Documents",
+   "subtitle": "",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Before drafting a demand, gather all relevant documents. These serve as the foundation of your narrative."
+    }
+   ],
+   "notes": "A demand letter is only as strong as the evidence behind it. Without proper documentation, even a well-written demand loses credibility.\n\nEvery key fact in the letter should be traceable back to a reliable record. Let's go through the documents to gather."
+  },
+  {
+   "layout": "content",
+   "kicker": "Required Supporting Documents",
+   "title": "Client, Defendant, and Insurance Information",
+   "subtitle": "",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "a. Client Information",
+       "text": "Full name; DOB; address; contact details; employment details (needed for wage loss); pre-existing conditions (for transparency and credibility)."
+      },
+      {
+       "title": "b. Defendant Information",
+       "text": "Name of at-fault driver or party; address; vehicle info (if auto case); property owner / business info (premises claim)."
+      },
+      {
+       "title": "c. Insurance Information",
+       "text": "Insurer name; claim number; adjuster name & contact; policy limits (if known)."
+      }
+     ]
+    }
+   ],
+   "notes": "Data gathering is the foundation for understanding the full scope and value of the claim.\n\nCollect complete client details, including employment for wage loss and any pre-existing conditions; documenting these openly strengthens credibility. Gather the at-fault party's name, contact details, and vehicle or property information to establish responsibility. Obtain the insurer, claim number, adjuster contact, and policy limits, which guide settlement strategy and show whether UM or UIM coverage may apply."
+  },
+  {
+   "layout": "content",
+   "kicker": "Required Supporting Documents",
+   "title": "Declaration Page, Crash Report, and Citations",
+   "subtitle": "",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "d. Declaration Page",
+       "text": "The client's insurance dec page is essential for: UM/UIM limits; Med-pay coverage (if available); collision/comp coverage."
+      },
+      {
+       "title": "e. Crash Report / Incident Report",
+       "text": "Important for: documenting fault; supporting liability arguments; identifying witnesses; confirming injuries reported at scene. For premises claims, store or property incident reports are crucial."
+      },
+      {
+       "title": "f. Citation / Traffic Violations",
+       "text": "If the defendant received a citation: strongly supports liability; helps in negotiation; may determine comparative fault in contested cases."
+      }
+     ]
+    }
+   ],
+   "notes": "The client's declaration page identifies all available coverage, including UM/UIM, Med-Pay, and collision or comprehensive, so no recovery source is missed.\n\nA police or incident report gives an objective third-party account of the incident, identifies witnesses, and records scene observations. In premises cases, the business's internal incident report serves the same purpose. If the at-fault party was cited, the citation strongly supports fault, counters comparative negligence arguments, and adds leverage in negotiation."
+  },
+  {
+   "layout": "content",
+   "kicker": "Required Supporting Documents",
+   "title": "Wage Loss, Bills and Records, and Impact Statement",
+   "subtitle": "",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "g. Loss of Wage Documentation",
+       "text": "Examples: employer's letter verifying missed days; paystubs pre- and post-incident; timesheets; 1099s (for independent contractors)."
+      },
+      {
+       "title": "h. Bills and Records",
+       "text": "Include: ER bills; EMS records; imaging reports; primary care and specialist notes; PT/chiropractic notes; surgical recommendations. Bills establish economic damages while records prove the medical necessity."
+      },
+      {
+       "title": "i. Impact Statement (if applicable)",
+       "text": "Also known as a client statement or pain journal. Used to describe impact on daily activities, emotional distress, lost hobbies or lifestyle limitations, sleep disturbances, and psychological struggles. Especially useful in BI cases with soft tissue injuries, premises liability, and UIM/UM demands where arguing severity is critical."
+      }
+     ]
+    }
+   ],
+   "notes": "These documents turn the framework into a fully substantiated financial claim.\n\nWage loss documents, such as employer verification, paystubs, timesheets, or 1099s for the self-employed, show lost income. Medical bills establish the cost of care, while records show why treatment was necessary and how it connects to the injury. An impact statement adds the human perspective, especially where injuries don't show clearly on imaging."
+  },
+  {
+   "layout": "content",
+   "kicker": "Medsum and Demand",
+   "title": "Thank You",
+   "subtitle": "",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Thank you for completing Day 4: Demand Overview."
+    }
+   ],
+   "notes": "Share the demand documents from the internal folder. That ends our discussion today; before we close, let's have a Q&A.\n\n1. What is the main purpose of a demand letter? To formally present a claim for compensation and start settlement discussions before litigation.\n2. Why is structure important? It presents facts, liability, causation, damages, and evidence in a logical order the adjuster can evaluate quickly.\n3. What does the header do? Identifies the parties, confirms contact information, and establishes the letter as official.\n4. What does the introduction do? Confirms representation, identifies the client, and sets the context.\n5. Why are enclosures important? They let the adjuster verify all facts and damages.\n6. What is the declaration page for? Identifying coverage such as UM/UIM and Med-Pay.\n7. Why is a crash report important? It gives an objective account that helps establish liability.\n8. What do medical records prove? The existence, severity, and cause of the injuries.\n9. Why is wage loss documentation needed? It quantifies lost income for economic damages.\n10. What is an impact statement for? Showing how the injury affects daily life, supporting non-economic damages."
+  }
+ ]
+}

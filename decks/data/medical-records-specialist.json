@@ -1,0 +1,2987 @@
+{
+ "title": "Medical Records Specialist",
+ "course": "Foundational",
+ "source": "canva:DAGnZudb92w",
+ "slides": [
+  {
+   "layout": "cover",
+   "kicker": "Foundational",
+   "title": "Medical Records Specialist",
+   "subtitle": "The Role",
+   "blocks": [],
+   "notes": "Good day everyone, and welcome to the Medical Records Specialist training. Over this session we will cover what the role does, how to protect sensitive information, how to request and track medical records and bills, and how to organize what comes back."
+  },
+  {
+   "layout": "content",
+   "kicker": "Medical Records Specialist",
+   "title": "Objective",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "To equip trainees with the knowledge, skills, and ethical standards necessary to accurately request, organize, track, and manage medical records in compliance with HIPAA and firm protocols, supporting effective case development and client care in a legal setting."
+    }
+   ],
+   "notes": "Our primary goal for today is to ensure that each of you gains the necessary knowledge, skills, and ethical understanding to handle medical records effectively within a legal framework.\n\nWe'll focus on compliance with the Health Insurance Portability and Accountability Act (HIPAA) and our firm's specific protocols."
+  },
+  {
+   "layout": "content",
+   "kicker": "Medical Records Specialist",
+   "title": "Training Agenda",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Introduction",
+      "Legal Compliance: Protecting Sensitive Information",
+      "Requesting Medical Records and Bills",
+      "Drafting Request for Medical Bills and Records",
+      "Document Familiarization and Organization",
+      "Medical Providers and Liens",
+      "E-Portal Requests"
+     ]
+    }
+   ],
+   "notes": "Here's our scope for today: the introduction to the role, legal compliance and protecting sensitive information, requesting medical records and bills, drafting the requests, document familiarization and organization, medical providers and liens, and finally e-portal requests."
+  },
+  {
+   "layout": "content",
+   "kicker": "Introduction",
+   "title": "Introduction",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The Medical Records Specialist is essential in the legal support team for personal injury and medical cases. Their responsibilities include requesting, tracking, and organizing medical records and bills from healthcare providers, which are crucial for documenting injuries, treatments, and damages. This role significantly impacts the client's case outcome and the firm's efficiency."
+    }
+   ],
+   "notes": "The Medical Records Specialist is a vital member of the legal support team, especially in personal injury and medical-related cases.\n\nTheir primary responsibilities include requesting medical records and bills from healthcare providers, tracking the status of these requests to ensure timely receipt, and organizing and maintaining the records for easy access and review.\n\nMedical records serve as the backbone of personal injury claims, providing concrete evidence of injuries, treatments, and associated costs. Accurate and well-organized documentation is crucial for establishing the extent and causation of injuries, calculating damages including medical expenses and lost wages, and supporting the overall legal strategy.\n\nBy ensuring the integrity and accessibility of medical records, the Medical Records Specialist directly contributes to the firm's efficiency and the client's case outcome."
+  },
+  {
+   "layout": "content",
+   "kicker": "Introduction",
+   "title": "Introduction",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "As a Medical Records Specialist, you will:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Serve as a bridge between law firms and medical providers",
+      "Handle sensitive health information with confidentiality and care",
+      "Work with timelines, deadlines, and detail-oriented tracking systems",
+      "Help attorneys and case managers present a clear picture of the client's medical journey"
+     ]
+    }
+   ],
+   "notes": "Bridge between law firms and medical providers: act as the liaison to ensure timely and accurate exchange of medical records and bills.\n\nConfidential handling of sensitive information: manage patient health information with utmost confidentiality, adhering strictly to HIPAA and firm protocols.\n\nTimelines and detail-oriented tracking: maintain meticulous records, track requests, and manage deadlines so all medical documentation is obtained and organized efficiently.\n\nSupport legal teams in case development: give attorneys and case managers comprehensive, organized medical records that clearly present the client's medical history."
+  },
+  {
+   "layout": "content",
+   "kicker": "Legal Compliance",
+   "title": "Legal Compliance: Protecting Sensitive Information",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "As a Medical Records Specialist, you are handling some of the most confidential information in a legal case: Protected Health Information (PHI). Understanding and complying with legal requirements is not optional; it's essential."
+    },
+    {
+     "type": "callout",
+     "text": "Remember: Protecting sensitive information is not just a legal responsibility. It's about trust, ethics, and respecting the dignity of the client."
+    }
+   ],
+   "notes": "Handling PHI requires strict adherence to laws such as HIPAA, which mandates the protection of patient information from unauthorized disclosure. Beyond legal compliance, safeguarding PHI is an ethical duty that reflects respect for the client's privacy and dignity.\n\nUnauthorized disclosure of PHI can lead to legal penalties, damage to the firm's reputation, and loss of client trust. So access PHI only when necessary and authorized, store and transmit records securely, and stay informed about current laws and firm protocols.\n\nRemember: protecting sensitive information is about trust, ethics, and respecting the dignity of the client."
+  },
+  {
+   "layout": "content",
+   "kicker": "Legal Compliance",
+   "title": "Key Laws to Know: HIPAA",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "HIPAA (Health Insurance Portability and Accountability Act)"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Protects the privacy and security of patients' medical information.",
+      "PHI includes: names, birth dates, treatment info, medical records, and insurance data.",
+      "You may only share PHI with authorized individuals."
+     ]
+    }
+   ],
+   "notes": "HIPAA was enacted to ensure the privacy and security of patients' medical data.\n\nPHI is any information that can identify a patient and relates to their health: names, birth dates, diagnoses, treatments, medical records, and insurance details. It can only be shared with individuals who are authorized, either by law or through a signed release form.\n\nMishandling PHI can lead to legal consequences, loss of client trust, and damage to the firm's reputation. Always verify that you're authorized before sharing any medical information, and use secure methods when handling PHI."
+  },
+  {
+   "layout": "content",
+   "kicker": "Legal Compliance",
+   "title": "Key Laws to Know: State Privacy Laws",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "State Privacy Laws"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Some states have stricter rules than HIPAA. Know your firm's local guidelines.",
+      "Always follow the most protective rule."
+     ]
+    }
+   ],
+   "notes": "While HIPAA sets a federal standard, some states, like California, New York, and Texas, have stricter privacy laws. Understand your state-specific regulations and your firm's internal compliance policies.\n\nWhen state law is stricter than HIPAA, follow the more protective rule. Some states require shorter response times, additional consent forms, or stronger data security practices. When in doubt, check with your supervisor or compliance officer."
+  },
+  {
+   "layout": "content",
+   "kicker": "Legal Compliance",
+   "title": "Best Practices to Stay Compliant",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Use Secure Systems for sending and storing records (e.g., encrypted email, case management platforms).",
+      "Verify Authorizations: Only request or release records with a valid signed medical authorization.",
+      "Limit Access: Only those who need the information should have access.",
+      "Log All Activity: Keep records of when, how, and from whom you received or sent records.",
+      "Shred or Digitally Wipe: Always destroy sensitive documents properly when no longer needed."
+     ]
+    }
+   ],
+   "notes": "Use secure systems: always use encrypted email or approved case management software, never personal devices or unsecured platforms.\n\nVerify authorizations: every request or release of records must be backed by a valid, signed medical authorization.\n\nLimit access: apply the minimum necessary rule, so only those directly working on the case access PHI.\n\nLog all activity: document when, how, and from whom you receive or send records. This is key for audits and accountability.\n\nShred or digitally wipe: securely destroy files when no longer needed, per firm policy. These habits protect your clients and maintain trust."
+  },
+  {
+   "layout": "content",
+   "kicker": "Legal Compliance",
+   "title": "What NOT to Do",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Don't store PHI on personal devices or email accounts.",
+      "Avoid providing information without checking authorization and recipient identity."
+     ]
+    }
+   ],
+   "notes": "Don't store PHI on personal devices or email accounts. Always use firm-approved systems; personal phones, email, or USB drives are not secure and create serious privacy risks.\n\nAvoid sharing without verifying. Never release information unless you've confirmed both the authorization and the identity of the recipient. A quick double-check prevents major compliance breaches."
+  },
+  {
+   "layout": "content",
+   "kicker": "Legal Compliance",
+   "title": "What is PHI (Protected Health Information)?",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Any information about a client:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Name, birthdate, or contact info",
+      "Diagnoses, treatment history, or test results",
+      "Insurance or billing details",
+      "Medical records, imaging, prescriptions, etc."
+     ]
+    }
+   ],
+   "notes": "PHI stands for Protected Health Information. It includes any identifiable health-related data connected to a client: name, birthdate, address or phone number; diagnoses, treatments, prescriptions or lab results; medical records, X-rays, MRIs or provider notes; and insurance policy numbers or billing information.\n\nThe key point: if the information can identify a person and relates to their healthcare, it's PHI. HIPAA requires it to be strictly protected and shared only with proper authorization and for approved purposes."
+  },
+  {
+   "layout": "content",
+   "kicker": "Legal Compliance",
+   "title": "Your Responsibilities Under HIPAA",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Use Secure Systems (e.g., encrypted email, secure case portals)",
+      "Only Access Records When Authorized",
+      "Do Not Share PHI with Unauthorized Individuals",
+      "Report Any Breach or Mistake Immediately",
+      "Keep Work Areas Clear of Unattended Medical Info"
+     ]
+    }
+   ],
+   "notes": "Here are your day-to-day HIPAA responsibilities. Use secure systems such as encrypted email and secure case portals. Only access records when authorized. Do not share PHI with unauthorized individuals. Report any breach or mistake immediately. And keep work areas clear of unattended medical information."
+  },
+  {
+   "layout": "content",
+   "kicker": "Legal Compliance",
+   "title": "Common HIPAA Violations",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Sending medical info to the wrong person",
+      "Using personal phones or email for records"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Key Takeaway: HIPAA isn't optional. It's the law, and it builds client trust while protecting the firm from liability."
+    }
+   ],
+   "notes": "Common HIPAA violations include sending medical information to the wrong person; using personal phones, email, or cloud storage for records; leaving documents or screens with PHI visible in shared spaces; and failing to verify identity or authorization before sharing.\n\nKey takeaway: HIPAA compliance is a legal requirement, and beyond that it shows respect for client privacy, builds trust, and protects the firm from legal and financial consequences."
+  },
+  {
+   "layout": "content",
+   "kicker": "Legal Compliance",
+   "title": "State Privacy Laws – What You Need to Know",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "While HIPAA is the national standard, many states have their own privacy laws that offer additional protections for health information. As a Medical Records Specialist, it's important to know that you must follow both federal and state laws, and whichever is stricter takes priority."
+    }
+   ],
+   "notes": "While HIPAA is the federal baseline for protecting health information, many states have additional or stricter rules, especially around access, consent, and data handling. You are responsible for knowing and following both sets of laws.\n\nKey rule to remember: always follow the stricter law, whether it's federal or state. When in doubt, check with your supervisor or compliance team for state-specific guidance."
+  },
+  {
+   "layout": "content",
+   "kicker": "Legal Compliance",
+   "title": "State Privacy Laws – What You Need to Know",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "State — Notable Laws / Features"
+    },
+    {
+     "type": "list",
+     "items": [
+      "California — CMIA, CCPA (broad data privacy rights)",
+      "New York — Mental Hygiene Law for mental health records",
+      "Texas — 15-day record deadline, stronger breach notification",
+      "Florida — Extra protections for substance abuse and HIV info",
+      "Illinois — Biometric and genetic data protections"
+     ]
+    }
+   ],
+   "notes": "Several states go further than HIPAA. California has both CMIA and CCPA, offering broad privacy rights including limits on how data can be shared or sold. New York's Mental Hygiene Law adds safeguards for mental health records. Texas enforces a 15-day deadline for providing records and tougher breach notification. Florida adds protections for HIV status and substance abuse treatment records. Illinois extends privacy to biometric and genetic data.\n\nBottom line: always follow the most protective law, check firm protocols, and stay up to date on changes in your state."
+  },
+  {
+   "layout": "content",
+   "kicker": "Legal Compliance",
+   "title": "Key Points About State Privacy Laws",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Stricter Consent Requirements",
+       "text": "Some states require explicit written consent even for sharing PHI with attorneys or insurance companies."
+      },
+      {
+       "title": "Additional Protected Categories",
+       "text": "Certain states provide extra protections for sensitive records like: Mental health; HIV/AIDS; Substance abuse; Reproductive health"
+      }
+     ]
+    }
+   ],
+   "notes": "Stricter consent requirements: in some states you must have explicit written consent to release PHI, even to attorneys or insurance companies. A general HIPAA authorization may not be enough.\n\nAdditional protected categories: states like California, Florida, and New York give extra protection to mental health records, HIV/AIDS status, substance abuse treatment, and reproductive health information. These may require special forms, additional approvals, or limited access within the firm.\n\nAlways verify whether additional steps are required under your state's laws, and when unsure, consult the compliance team."
+  },
+  {
+   "layout": "content",
+   "kicker": "Legal Compliance",
+   "title": "Key Points About State Privacy Laws",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Shorter Response Times",
+       "text": "States may have faster turnaround requirements for providing records."
+      },
+      {
+       "title": "Higher Penalties for Breaches",
+       "text": "State law may impose larger fines or even civil lawsuits for improper handling of PHI."
+      }
+     ]
+    }
+   ],
+   "notes": "Shorter response times: some states require faster turnaround than HIPAA's 30-day limit. For example, Texas mandates a 15-day deadline.\n\nHigher penalties for breaches: state laws can impose steeper fines or allow civil lawsuits for privacy violations.\n\nKnow your state's timelines and take every breach, no matter how small, seriously. Prompt reporting can reduce liability."
+  },
+  {
+   "layout": "content",
+   "kicker": "Legal Compliance",
+   "title": "Best Practices",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Always check the state where the provider or client is located",
+      "Follow the more restrictive law (HIPAA or state)",
+      "Use firm-approved templates for authorizations and release forms",
+      "Keep up-to-date on your firm's state-specific protocols"
+     ]
+    }
+   ],
+   "notes": "To stay compliant across jurisdictions, always check the state where the provider or client is located, since privacy laws vary by geography, not just by your firm's location. Follow the more restrictive law. Use firm-approved templates for all authorizations and release forms. And stay current on your firm's protocols, because state laws and policies change."
+  },
+  {
+   "layout": "content",
+   "kicker": "Medical Providers and Liens",
+   "title": "Medical Providers and Liens",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "In Personal Injury Cases, when a client receives medical treatment but can't pay upfront, the provider may agree to treat on a lien. This means they will get paid from the client's settlement, not at the time of service."
+    }
+   ],
+   "notes": "In personal injury cases, clients often can't afford medical treatment upfront. A medical lien is an agreement where the provider treats the patient now and agrees to be paid later from the client's legal settlement. It helps ensure the client gets care without delay.\n\nAs a Medical Records Specialist, you may be responsible for tracking lien documents, communicating with providers, and ensuring the lien is honored during case resolution."
+  },
+  {
+   "layout": "content",
+   "kicker": "Medical Providers and Liens",
+   "title": "What is a Medical Lien?",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "A Medical Lien is a Legal Agreement between a medical provider and a law firm/client that ensures the provider gets paid directly from any settlement or court award."
+    },
+    {
+     "type": "callout",
+     "text": "Medical liens ensure treatment happens, even when clients can't pay right away. Managing them correctly supports smooth settlements and strong provider relationships."
+    }
+   ],
+   "notes": "A medical lien is a legal agreement between the provider and the client or law firm guaranteeing that the provider gets paid directly from the settlement or court award. This allows clients to receive immediate treatment even if they can't pay upfront.\n\nFor you, managing liens means ensuring the right documents are on file, tracking balances, and confirming lien satisfaction during settlement. Handled well, liens help cases close smoothly and build trust with medical providers."
+  },
+  {
+   "layout": "content",
+   "kicker": "Medical Providers and Liens",
+   "title": "Common Medical Providers Involved",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Chiropractors",
+      "Physical Therapists",
+      "Orthopedic surgeons",
+      "Imaging centers (MRI, X-rays)",
+      "Pain Management Clinics",
+      "Hospitals and ER services",
+      "Ambulance/EMS services"
+     ]
+    }
+   ],
+   "notes": "These are the providers you'll frequently request records and bills from in personal injury cases. Chiropractors and physical therapists often provide ongoing care for soft tissue injuries. Orthopedic surgeons handle fractures or joint injuries. Imaging centers document internal injuries. Pain management clinics may treat long-term effects and are often involved in high-value cases. And hospitals, ERs, and ambulance services produce critical early records.\n\nYour role includes knowing which providers were involved, what records to request, and how to track their billing or lien status."
+  },
+  {
+   "layout": "content",
+   "kicker": "Medical Providers and Liens",
+   "title": "Role of a Medical Records Specialist",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Track All Treatment on Lien",
+      "Proper saving of Lien Agreements",
+      "Verify Outstanding Balances",
+      "Work With the Case Manager or Negotiator"
+     ]
+    }
+   ],
+   "notes": "You track all treatment provided on a lien, including which providers treated the client and when. Make sure lien agreements are saved properly in the case file; they are legal commitments and must be easy to locate. Verify outstanding balances with each provider before settlement, because accurate numbers are crucial for negotiations and disbursements. And work closely with the case manager or negotiator so lien holders are paid and no providers are missed."
+  },
+  {
+   "layout": "content",
+   "kicker": "Medical Providers and Liens",
+   "title": "What is a Letter of Protection (LOP)?",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "A Letter of Protection (LOP) is a formal document issued by a law firm to a medical provider. It promises that the provider will be paid for their services directly from the client's personal injury settlement, once the case is resolved."
+    },
+    {
+     "type": "p",
+     "text": "It allows injured clients to receive medical treatment without paying upfront, even if they don't have insurance."
+    }
+   ],
+   "notes": "A Letter of Protection, or LOP, is a document sent from the law firm to a medical provider. It guarantees payment for medical services from the client's future settlement, not at the time of treatment. This lets clients get the care they need even without health insurance.\n\nYou may help track LOPs, make sure they're filed properly, and confirm with providers that they're in place."
+  },
+  {
+   "layout": "content",
+   "kicker": "Medical Providers and Liens",
+   "title": "Purpose of an LOP",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Protects the provider by guaranteeing payment",
+      "Protects the client by allowing access to treatment",
+      "Protects the law firm by controlling medical costs until after settlement"
+     ]
+    }
+   ],
+   "notes": "The LOP protects everyone involved. The provider is assured of payment from the settlement. The client can access necessary treatment without upfront payment or insurance. And the law firm helps the client get care while managing medical costs until the case resolves. It's a key document for coordinating care and controlling expenses."
+  },
+  {
+   "layout": "content",
+   "kicker": "Letter of Protection",
+   "title": "Key Elements of a Letter of Protection",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Client's Name and Case Details",
+      "Law firm's agreement to pay the provider out of any recovery",
+      "Provider's acknowledgment of the agreement",
+      "Usually signed by both the Client and the Attorney"
+     ]
+    }
+   ],
+   "notes": "Every LOP should clearly include the client's name and case details so the provider knows which treatment it covers. It sets out the law firm's promise to pay the provider directly from any settlement or judgment. The provider must acknowledge the agreement, confirming they'll treat the client under these terms. It's typically signed by both the client and the attorney. Your role may include making sure the signed LOP is on file and shared securely with the provider."
+  },
+  {
+   "layout": "content",
+   "kicker": "Letter of Protection",
+   "title": "Your Role as a Medical Records Specialist",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Track LOPs issued to each provider",
+      "Store copies of signed LOPs in the case file",
+      "Ensure all treatment under LOP is recorded and updated",
+      "Communicate with providers regarding balances and record requests",
+      "Alert case managers to any discrepancies or missing documentation"
+     ]
+    }
+   ],
+   "notes": "You're responsible for tracking which providers received an LOP. Store signed copies securely in the case file. Make sure all treatment under the LOP is documented and updated regularly, since missed records can delay settlement. Stay in touch with providers to confirm balances and request missing records. And alert the case manager to any red flags, like billing errors or missing documents, so they can be resolved quickly."
+  },
+  {
+   "layout": "content",
+   "kicker": "Letter of Protection",
+   "title": "Important Notes",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "LOPs are legally binding; mismanagement can delay settlement",
+      "Not all providers accept LOPs; this must be confirmed in advance",
+      "LOP balances are often subject to negotiation at the time of settlement"
+     ]
+    }
+   ],
+   "notes": "LOPs are legally binding agreements, and mishandling them can lead to payment issues or settlement delays. Not all providers accept LOPs, so confirm in advance before assuming one can be issued. LOP balances are often negotiated during settlement, so accurate tracking and timely communication with providers are critical. Your diligence protects the client, the firm, and the provider relationship."
+  },
+  {
+   "layout": "content",
+   "kicker": "Letter of Protection",
+   "title": "Sample LOP",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "This slide showed an example of a signed Letter of Protection on law firm letterhead, addressed to a medical provider and referencing the client and date of loss."
+    }
+   ],
+   "notes": "Here is a sample Letter of Protection. Notice that it is on the law firm's letterhead, is addressed to the provider, identifies the client and the date of loss, and states the firm's promise to pay the provider from the settlement. When you see an LOP in a file, check for these elements and confirm it is signed."
+  },
+  {
+   "layout": "content",
+   "kicker": "Medical Records Request",
+   "title": "Timeline & Responsibility",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Once a lead becomes a client and signs a representation agreement, the law firm becomes responsible for requesting the client's medical records and bills."
+    },
+    {
+     "type": "callout",
+     "text": "Medical records requests may take up to 4 weeks (or longer) to be fulfilled by providers."
+    }
+   ],
+   "notes": "Once a representation agreement is signed, the firm is responsible for requesting the client's medical records and bills. Requests may take four or more weeks to be fulfilled by providers. Depending on the firm's process, this is handled by the VA, the case manager, or the records team."
+  },
+  {
+   "layout": "content",
+   "kicker": "Medical Records Request",
+   "title": "When Should Requests Be Made?",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "If the Date of Loss (DOL) is older, the request should be filed as soon as possible; no delay is recommended.",
+      "For recent cases, firms typically begin medical records requests about 4 to 8 weeks after the DOL to allow time for treatment to progress.",
+      "However, the best practice is to request records as soon as the client's treatment is complete to avoid unnecessary delays."
+     ]
+    }
+   ],
+   "notes": "When should medical records be requested? For an older date of loss, file immediately with no delay. For recent cases, requests usually start four to eight weeks after the date of loss to allow treatment to progress. Best practice is to request as soon as treatment is complete to avoid delays."
+  },
+  {
+   "layout": "content",
+   "kicker": "Medical Records Request",
+   "title": "Key Tip for Specialists",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Always check:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Client's treatment status",
+      "Date of loss",
+      "Signed authorization on file"
+     ]
+    },
+    {
+     "type": "p",
+     "text": "…before initiating a request. Timely requests lead to faster case building and better client outcomes."
+    }
+   ],
+   "notes": "Before requesting medical records, always check the client's treatment status, the date of loss, and that a signed authorization is on file. Timely requests speed up case building and improve client outcomes."
+  },
+  {
+   "layout": "content",
+   "kicker": "Medical Records Request",
+   "title": "Requesting Records from All Relevant Providers",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "To build a complete and accurate medical file, it's important to request bills and records from all providers involved in the client's care:"
+    },
+    {
+     "type": "h",
+     "text": "Emergency Medical Services (EMS)"
+    },
+    {
+     "type": "p",
+     "text": "If the client received EMS care (e.g., ambulance or on-site emergency treatment), a separate request must be made to the EMS provider for both bills and records."
+    }
+   ],
+   "notes": "To ensure a complete and accurate medical file, request bills and records from all providers involved in the client's care. If EMS care was provided, such as an ambulance or on-site treatment, submit a separate request to the EMS provider for both bills and records."
+  },
+  {
+   "layout": "content",
+   "kicker": "Medical Records Request",
+   "title": "Requesting Records from All Relevant Providers",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Primary Care Physician (PCP) and Referrals"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Always request bills and records from the client's PCP if they were involved in post-accident care.",
+      "If the PCP and their referred specialists operate under the same practice or group, you may send one combined request to save time and streamline the process."
+     ]
+    }
+   ],
+   "notes": "Always request bills and records from the client's primary care physician if they were involved in post-accident care. If the PCP and their referred specialists operate under the same practice or group, you may send one combined request to save time and streamline the process."
+  },
+  {
+   "layout": "content",
+   "kicker": "Medical Records Request",
+   "title": "14-Day Rule",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Confirm that the client received medical treatment within 14 days of the date of loss."
+    },
+    {
+     "type": "callout",
+     "text": "This is especially important in PIP (Personal Injury Protection) states, where timely treatment can impact insurance eligibility and coverage."
+    }
+   ],
+   "notes": "Confirm that the client received medical treatment within 14 days of the date of loss. This is especially important in PIP, or Personal Injury Protection, states, where timely treatment can affect insurance eligibility and coverage."
+  },
+  {
+   "layout": "content",
+   "kicker": "Medical Records Request",
+   "title": "Summary for Medical Records Specialists",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Check for EMS involvement and request records accordingly",
+      "Identify the client's PCP and any referred providers",
+      "Consolidate requests when possible",
+      "Always verify treatment was initiated within 14 days of the accident"
+     ]
+    }
+   ],
+   "notes": "To summarize: check for EMS involvement and request records accordingly, identify the client's PCP and any referred providers, consolidate requests when possible, and always verify treatment began within 14 days of the accident."
+  },
+  {
+   "layout": "content",
+   "kicker": "Medical Records Request",
+   "title": "Checklist for Requesting Bills and Records",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Check HIPAA/HITECH Forms",
+      "Provider/Medical Facility",
+      "Drafting of Requests",
+      "Sending of Requests",
+      "Follow-up",
+      "Receiving/Saving of Bills and Records",
+      "Tracker"
+     ]
+    }
+   ],
+   "notes": "Once we have a signed HIPAA or HITECH form, we can begin requesting records and bills from all treating providers. Identify every provider involved, including EMS, hospitals, specialists, and imaging centers. Draft clear requests and send them by the provider's preferred method: fax, email, or mail. Follow up weekly to avoid delays, and track everything in a log or tracker sheet. When records come in, review them for completeness and file them properly. This process builds a strong case and avoids delays at settlement."
+  },
+  {
+   "layout": "content",
+   "kicker": "Request Checklist",
+   "title": "HIPAA Authorization – A Critical First Step",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Before requesting any medical records or bills, you must confirm that the client has signed the necessary HIPAA authorization forms."
+    },
+    {
+     "type": "h",
+     "text": "Why It Matters:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Without a valid HIPAA authorization, the firm cannot legally request, access, or use the client's medical records.",
+      "This form ensures compliance with federal privacy laws and protects the client's rights."
+     ]
+    }
+   ],
+   "notes": "Before we do anything, we must have a signed HIPAA form from the client. This isn't just a formality; it's required by law to access any medical records or bills. No valid HIPAA means no records, so always verify that it's complete and current before making a request. This step protects both the client's privacy and the firm's legal compliance."
+  },
+  {
+   "layout": "content",
+   "kicker": "Request Checklist",
+   "title": "Your Step-by-Step Guide",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Check the File:"
+    },
+    {
+     "type": "p",
+     "text": "Verify that the client has signed and returned all HIPAA and medical release forms."
+    },
+    {
+     "type": "h",
+     "text": "If Missing:"
+    },
+    {
+     "type": "p",
+     "text": "The VA or designated team member should:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Send the correct forms to the client (via email, e-sign platform, or mail).",
+      "Provide clear instructions on how to sign and return them promptly.",
+      "Follow up until the signed form is received and properly filed."
+     ]
+    },
+    {
+     "type": "h",
+     "text": "Once Received:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Save a copy in the client's case file.",
+      "Only then can you proceed with any records or billing requests."
+     ]
+    }
+   ],
+   "notes": "Start by checking whether the HIPAA and medical release forms are signed and in the file. If they're missing, don't wait: send them to the client right away with clear instructions, and follow up until you receive them. Once you have them, file them properly. Only then can you move forward with medical records or billing requests."
+  },
+  {
+   "layout": "content",
+   "kicker": "Request Checklist",
+   "title": "HITECH Requests & Signature Requirements",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Some medical providers do not accept standard HIPAA forms and may require a HITECH-compliant request instead. This changes how records are released and delivered."
+    },
+    {
+     "type": "h",
+     "text": "Signature Type Matters"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Some providers require a wet (physical) signature and do not accept e-signatures.",
+      "Always confirm with the provider if a wet signature is mandatory, especially for sensitive or older records."
+     ]
+    },
+    {
+     "type": "p",
+     "text": "In these cases:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Provide the client with a printable version of the form.",
+      "Instruct them to sign by hand and either scan and email or mail it back."
+     ]
+    }
+   ],
+   "notes": "Not all providers accept standard HIPAA forms; some need a HITECH-compliant request. The type of signature also matters: some providers require a wet, physical signature and will not accept e-signatures. In that case, send the client a printable form and explain how to sign and return it, either scanned or by mail."
+  },
+  {
+   "layout": "content",
+   "kicker": "Request Checklist",
+   "title": "If a Provider Requires a HITECH Form",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Notify the Client: Let the client know the provider requires a HITECH-specific form to release records.",
+      "Send the HITECH Form: Provide the client with the correct form to sign.",
+      "Client Responsibility: Once signed, the client sends the HITECH form directly to the provider. The provider will then mail or electronically deliver the records to the client.",
+      "Client to Forward Records: The client must send the documents to the firm (email, upload portal, or mail, depending on firm protocol)."
+     ]
+    }
+   ],
+   "notes": "If the provider needs a HITECH-specific form, inform the client right away and send the correct form to sign. Once signed, the client sends the form to the provider, who releases the records to the client. Make sure the client then forwards the records to the firm by email, upload portal, or mail, depending on firm protocol."
+  },
+  {
+   "layout": "content",
+   "kicker": "Request Checklist",
+   "title": "Identifying Medical Providers (If Not Provided During Intake)",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "If the client did not list all treatment facilities during intake, it's your responsibility to investigate and identify where they received care. Missing provider information can delay record collection and affect the case timeline."
+    },
+    {
+     "type": "callout",
+     "text": "Pro Tip: Always document where each treatment was suspected or confirmed, and log outreach attempts to avoid duplicating work."
+    }
+   ],
+   "notes": "If the client didn't provide all treatment facility information during intake, take action to identify where they received care. Missing provider details can delay record collection and affect the case timeline. Always document where each treatment occurred and track your outreach attempts, so effort isn't duplicated."
+  },
+  {
+   "layout": "content",
+   "kicker": "Request Checklist",
+   "title": "Identifying Medical Providers (If Not Provided During Intake)",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Ask the Client: Confirm where they went (hospital, clinic, EMS, etc.) and when.",
+      "Review Case Notes: Look for provider names, cities, or any visit mentions in emails or messages.",
+      "Check for Local Providers: Use the accident location to search for nearby hospitals or urgent care.",
+      "Use Reports (If Available): EMS or police reports may show where the client was taken."
+     ]
+    }
+   ],
+   "notes": "First, ask the client directly where they sought care and when. Review case notes for provider names, cities, or treatment mentions in emails or messages. Use the accident location to search for nearby hospitals or urgent care centers. And if available, review EMS or police reports to see where the client was taken."
+  },
+  {
+   "layout": "content",
+   "kicker": "Request Checklist",
+   "title": "When Contacting Providers",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Some Providers May Refuse to Share Info"
+    },
+    {
+     "type": "p",
+     "text": "If the provider doesn't confirm details, always verify directly with the client to get accurate information."
+    },
+    {
+     "type": "h",
+     "text": "Confirm Record Source"
+    },
+    {
+     "type": "p",
+     "text": "When calling a clinic:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Ask if they handle records in-house",
+      "If not, confirm who manages it (e.g., third-party vendor or main branch)",
+      "Then, request records from the correct source"
+     ]
+    }
+   ],
+   "notes": "If a provider doesn't confirm details, double-check with the client to make sure the information is accurate. When calling a clinic, first ask if they handle records in-house. If they don't, confirm who manages the records, such as a third-party vendor or a main branch, and request from the correct source to avoid delays."
+  },
+  {
+   "layout": "content",
+   "kicker": "Request Checklist",
+   "title": "Quick Care / Urgent Care & Certificate of No Records",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Include Quick/Urgent Care Facilities"
+    },
+    {
+     "type": "p",
+     "text": "If the client mentioned going to quick care or urgent care, be sure to file a records request with those providers as well."
+    },
+    {
+     "type": "h",
+     "text": "If No Records Exist"
+    },
+    {
+     "type": "p",
+     "text": "If a provider states they have no records for the client:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Politely request a Certificate of No Records for documentation purposes.",
+      "This helps keep the case file complete and prevents future confusion."
+     ]
+    }
+   ],
+   "notes": "If the client mentions visiting quick care or urgent care, request records from those providers as well, so the medical file is complete. If a provider says they have no records for the client, kindly request a Certificate of No Records and put it in the case file. It documents the outcome and avoids confusion later."
+  },
+  {
+   "layout": "content",
+   "kicker": "Request Checklist",
+   "title": "Requesting Medical Records from Hospitals",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Hospitals Usually Process Records In-House"
+    },
+    {
+     "type": "p",
+     "text": "No need to contact third-party vendors; records are handled directly by the hospital's medical records department."
+    },
+    {
+     "type": "h",
+     "text": "Some Hospitals Require Their Own HIPAA Form"
+    },
+    {
+     "type": "p",
+     "text": "They may reject the firm's standard HIPAA authorization. Always ask for their specific PHI/HIPAA release form, provide it to the client for signing, and return it to the hospital."
+    }
+   ],
+   "notes": "Hospitals typically manage their own medical records, so there's no need to contact third-party vendors; the hospital's records department handles the request. Be aware that some hospitals reject the firm's standard HIPAA authorization. Confirm whether they require their own PHI or HIPAA release form, send it to the client for signature, and return it to the hospital to start the request."
+  },
+  {
+   "layout": "content",
+   "kicker": "Drafting of Requests",
+   "title": "Drafting of Requests",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Draft your MedLOR and edit whatever is needed. Indicate if you are requesting for bills or records or both. Also specify if you are requesting for any specific information such as itemized bills or SOAP notes."
+    }
+   ],
+   "notes": "The MedLOR is a formal request for medical records and/or bills from providers. Make it clear and specific. Include the client's full name, date of birth, date of loss, and claim number. Specify what you're asking for: medical records, itemized bills, SOAP notes, and so on, and define the date range. Include the signed HIPAA authorization or the provider's own form if needed. State how documents should be sent and give the firm's contact information. Record when the request is sent and set a reminder to follow up."
+  },
+  {
+   "layout": "content",
+   "kicker": "Drafting of Requests",
+   "title": "SOAP Note – Standard Medical Documentation Format",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "What SOAP Stands For:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "S – Subjective: What the patient says about their condition (e.g., symptoms, pain level, complaints)",
+      "O – Objective: What the provider observes or measures (e.g., vital signs, test results, physical exam findings)",
+      "A – Assessment: The provider's diagnosis or clinical impression",
+      "P – Plan: The treatment plan, next steps, or follow-up care"
+     ]
+    }
+   ],
+   "notes": "SOAP is the standard medical documentation format. S is Subjective: what the patient reports about their condition, such as symptoms, pain level, and complaints. O is Objective: what the provider observes or measures, such as vital signs, test results, and exam findings. A is Assessment: the provider's diagnosis or clinical impression. P is Plan: the proposed treatment, next steps, or follow-up care."
+  },
+  {
+   "layout": "content",
+   "kicker": "Sending Requests",
+   "title": "Prepare Documents Before Sending Requests",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Include the MedLOR"
+    },
+    {
+     "type": "p",
+     "text": "Always attach the drafted Medical Letter of Request (MedLOR) along with the signed HIPAA or HITECH form before making any medical records request."
+    },
+    {
+     "type": "h",
+     "text": "Communication Methods"
+    },
+    {
+     "type": "p",
+     "text": "Most requests are sent via:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Email",
+      "Facsimile (fax)",
+      "Provider portals",
+      "Medical records software",
+      "In some cases, snail mail"
+     ]
+    }
+   ],
+   "notes": "Always attach the drafted Medical Letter of Request, or MedLOR, along with the signed HIPAA or HITECH form before sending any medical records request. Most requests go by email, fax, provider portals, or medical records software, and in some cases by regular mail."
+  },
+  {
+   "layout": "content",
+   "kicker": "Sending Requests",
+   "title": "Requesting Documents from an E-Portal",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Double Check Provider's Location"
+    },
+    {
+     "type": "p",
+     "text": "Ensure you're requesting from the correct location as providers may have affiliated clinics or branches with separate records."
+    },
+    {
+     "type": "h",
+     "text": "Verify with Case Manager or POC"
+    },
+    {
+     "type": "p",
+     "text": "Before sending any requests, confirm with your case manager or point of contact (POC) to verify all details and ensure everything is accurate."
+    }
+   ],
+   "notes": "When requesting through an e-portal, double-check the provider's location, since providers may have affiliated clinics or branches with separate records. And before sending any request, confirm with your case manager or point of contact that all the details are accurate."
+  },
+  {
+   "layout": "content",
+   "kicker": "Following Up on Request",
+   "title": "Follow-Up on Requests & Call Adjusters",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Confirm Payments: Check if payments for medical bills have been processed or are scheduled.",
+      "Status of the Request: Confirm the status of the medical records request (completed, pending, etc.).",
+      "Client's Treatment Status: Verify if the client is still undergoing treatment or if it's complete.",
+      "Confirmation of Correct Department: Ensure the request was sent to the correct department (e.g., billing, medical records)."
+     ]
+    }
+   ],
+   "notes": "When you follow up, confirm whether payments for medical bills have been processed or are scheduled, check the status of the records request, verify whether the client is still treating or has finished, and make sure the request went to the correct department, such as billing or medical records."
+  },
+  {
+   "layout": "content",
+   "kicker": "Following Up on Request",
+   "title": "Document Review & File Organization",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Check the Documents Received: Ensure the correct documents (e.g., medical bills, treatment records, etc.) were received.",
+      "Verify Date of Service: Confirm that the date of service on the documents matches the treatment timeline.",
+      "Follow Naming Convention: Save documents following the established naming convention for easy retrieval (e.g., [ClientName][ProviderName][DateOfService].pdf).",
+      "Follow Up with Adjusters: If documents are incomplete or incorrect, call back the adjuster to request the missing or corrected information."
+     ]
+    }
+   ],
+   "notes": "Confirm that all required documents, such as bills and treatment records, have been received. Double-check that the dates of service match the client's treatment timeline. Save documents using the naming convention, for example ClientName, ProviderName, DateOfService dot pdf. And if anything is incomplete or incorrect, reach out to the adjuster for the missing or corrected information."
+  },
+  {
+   "layout": "content",
+   "kicker": "Following Up on Request",
+   "title": "Documentation & Backup",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Always Notate Everything: Log all actions, calls, and updates in the system or case notes.",
+      "Backup Before Editing: Save a copy of every document before making any changes or annotations.",
+      "Track All Incoming Documents: Keep a running list of: Date received; Type of document; Name of the sender/provider"
+     ]
+    }
+   ],
+   "notes": "Always notate everything: log all actions, calls, and updates in the system or case notes. Back up before editing: save a copy of every document before making changes or annotations. And track all incoming documents with a running list of the date received, the type of document, and the sender or provider."
+  },
+  {
+   "layout": "content",
+   "kicker": "Medical Bills & Records Request Checklist",
+   "title": "Before Sending the Request",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Client's Full Name & DOB included",
+      "Date(s) of Service specified",
+      "Provider Name & Location confirmed",
+      "Signed HIPAA or HITECH form attached",
+      "Drafted MedLOR (Medical Letter of Request) attached",
+      "Check if provider requires their own HIPAA form",
+      "Verify delivery method (email, fax, portal, mail)",
+      "Confirm with case manager/POC if needed"
+     ]
+    }
+   ],
+   "notes": "Before sending a request, make sure the client's full name and date of birth are included, the dates of service are specified, and the provider name and location are confirmed. Attach the signed HIPAA or HITECH form and the drafted MedLOR. Check whether the provider requires its own HIPAA form, verify the delivery method, and confirm with the case manager or point of contact if needed."
+  },
+  {
+   "layout": "content",
+   "kicker": "Medical Bills & Records Request Checklist",
+   "title": "Sending the Request",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Send to the correct department or 3rd party handler",
+      "Verify correct contact info (fax, email, portal access)",
+      "Save proof of request (confirmation, fax receipt, email log)"
+     ]
+    }
+   ],
+   "notes": "Send the request to the correct department, such as medical records or billing, or to the third-party vendor managing the records. Double-check the fax number, email address, or portal access. And keep proof of submission, such as confirmation receipts, fax transmission logs, or email delivery logs. This creates a trail for follow-up."
+  },
+  {
+   "layout": "content",
+   "kicker": "Medical Bills & Records Request Checklist",
+   "title": "After Sending",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Follow up in 5–7 business days",
+      "Confirm receipt and estimated turnaround time",
+      "Log date of request and provider contact info"
+     ]
+    }
+   ],
+   "notes": "Follow up with the provider in five to seven business days. Confirm they received the request and ask for an estimated turnaround time. Log the date the request was sent and the provider's contact details for future follow-ups."
+  },
+  {
+   "layout": "content",
+   "kicker": "Medical Bills & Records Request Checklist",
+   "title": "Upon Receiving Documents",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Check if documents are complete",
+      "Verify correct dates of service",
+      "Follow naming convention when saving",
+      "Backup original file before editing",
+      "Log date received, document type, and sender"
+     ]
+    }
+   ],
+   "notes": "When documents arrive, check that everything requested was received and is correct. Cross-check the dates of service against the treatment timeline. Save with the naming convention, back up the original before editing, and log the date received, the document type, and the sender."
+  },
+  {
+   "layout": "section",
+   "kicker": "Medical Records Specialist",
+   "title": "Medical Records Review",
+   "blocks": [],
+   "notes": "This next part is about medical records review: understanding how to review, organize, and summarize medical records in personal injury cases. Requesting records is only half the job; the value comes from knowing what is in them."
+  },
+  {
+   "layout": "content",
+   "kicker": "Medical Records Review",
+   "title": "Objective",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Review Medical Records",
+       "text": "Review medical records efficiently to identify key information that supports the client's injury claim and helps the legal team evaluate damages and causation."
+      },
+      {
+       "title": "Evaluation Areas",
+       "text": "Damages; Treatment Progression; Causation; Future Care Recommendations"
+      },
+      {
+       "title": "Identify Key Information",
+       "text": "Pinpoint critical medical details that directly support the client's injury claim and strengthen the legal team's case strategy."
+      },
+      {
+       "title": "Support Case Preparation",
+       "text": "Organize Treatment History; Track Recovery Progress; Support Case Preparation; Evaluate Future Care Needs"
+      }
+     ]
+    }
+   ],
+   "notes": "The objective of medical records review is to work efficiently and pull out the key information that supports the client's injury claim. We look at damages, treatment progression, causation, and future care recommendations. The goal is to pinpoint the critical details that strengthen the legal team's case strategy, organize the treatment history, track recovery progress, and help evaluate future care needs."
+  },
+  {
+   "layout": "content",
+   "kicker": "Medical Records Review",
+   "title": "The Medical Record Review Workflow",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "1. Review Records: Find important medical information.",
+      "2. Build Timeline: Organize treatment in chronological order.",
+      "3. Watch for Red Flags: Identify issues that may require further review.",
+      "4. Extract Key Info: Create concise summaries of each provider's treatment.",
+      "5. Apply Best Practices: Ensure the review is accurate, consistent, and complete."
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Key Takeaway: Medical Record Review is not about reading every page equally. It is about identifying, organizing, and summarizing information most relevant to the client's treatment history."
+    }
+   ],
+   "notes": "Here is the workflow in five steps. Review the records to find the important medical information. Build a timeline that puts treatment in chronological order. Watch for red flags that may need further review. Extract key information into concise summaries of each provider's treatment. And apply best practices so the review is accurate, consistent, and complete. Remember, the point is not to read every page equally; it is to identify, organize, and summarize what matters most."
+  },
+  {
+   "layout": "content",
+   "kicker": "Step 1",
+   "title": "Step 1: Review Records in Order of Importance",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "A Systematic Approach to Identifying High-Value Medical Records"
+    },
+    {
+     "type": "h",
+     "text": "Medical Records Review Process"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Identify Key Records",
+      "Prioritize High-Value Documents",
+      "Review Carefully",
+      "Extract Important Information",
+      "Ensure entire file is reviewed"
+     ]
+    }
+   ],
+   "notes": "Step one is reviewing records in order of importance. The process is to identify the key records, prioritize the high-value documents, review them carefully, extract the important information, and then make sure the entire file has still been reviewed. Starting with the most valuable records saves time without skipping anything."
+  },
+  {
+   "layout": "content",
+   "kicker": "Step 1",
+   "title": "Step 1: Review Records in Order of Importance",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Why This Step Matters"
+    },
+    {
+     "type": "p",
+     "text": "Not all medical records carry the same evidentiary value. Focus first on records most likely to contain key medical findings."
+    },
+    {
+     "type": "h",
+     "text": "Prioritize Records Containing:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Diagnoses",
+      "Objective Findings",
+      "Specialist Opinions",
+      "Treatment Recommendations"
+     ]
+    },
+    {
+     "type": "p",
+     "text": "These records provide the strongest support for injury documentation and treatment needs."
+    },
+    {
+     "type": "callout",
+     "text": "Efficient review begins with identifying the most relevant records first while maintaining a clear understanding of the patient's treatment timeline."
+    }
+   ],
+   "notes": "Not all medical records carry the same evidentiary value, so focus first on the ones most likely to contain key findings: diagnoses, objective findings, specialist opinions, and treatment recommendations. These give the strongest support for the injury and treatment needs. Start with the most relevant records, but keep the overall treatment timeline in mind."
+  },
+  {
+   "layout": "content",
+   "kicker": "Step 1",
+   "title": "Priority Record Types",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Objective Findings",
+       "text": "Imaging reports, diagnostic tests, and measurable clinical findings that support injury documentation."
+      },
+      {
+       "title": "Procedure Details",
+       "text": "Documentation of surgeries, injections, and other medical interventions performed."
+      },
+      {
+       "title": "Diagnoses",
+       "text": "Formal diagnoses identifying injuries or conditions related to treatment."
+      },
+      {
+       "title": "Treatment Recommendations",
+       "text": "Provider-directed care plans outlining ongoing or future treatment needs."
+      },
+      {
+       "title": "Specialist Opinions",
+       "text": "Evaluations from specialists regarding severity, prognosis, treatment needs, or functional limitations."
+      },
+      {
+       "title": "Clinical Notes",
+       "text": "Progress notes and provider observations documenting the patient's course of care."
+      }
+     ]
+    }
+   ],
+   "notes": "These are the priority record types. Objective findings, like imaging and diagnostic tests, give measurable support. Procedure details document surgeries and injections. Diagnoses formally identify the injuries. Treatment recommendations set out ongoing or future care. Specialist opinions address severity, prognosis, and limitations. And clinical notes document the course of care over time."
+  },
+  {
+   "layout": "content",
+   "kicker": "Step 1",
+   "title": "Key Objective",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Identify the most relevant medical information efficiently while maintaining a clear treatment timeline."
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Locate Critical Information",
+       "text": "Find key diagnoses, objective findings, and treatment recommendations quickly."
+      },
+      {
+       "title": "Reduce Oversight Risk",
+       "text": "Use a systematic review process to help ensure important information is not missed."
+      },
+      {
+       "title": "Support Case Evaluation",
+       "text": "Connect diagnoses, findings, and treatment plans to better understand the patient's injuries and care."
+      },
+      {
+       "title": "Streamline Case Review",
+       "text": "Organize records by relevance to build a clear medical narrative."
+      }
+     ]
+    }
+   ],
+   "notes": "The key objective of step one is to identify the most relevant medical information efficiently while keeping a clear treatment timeline. That means locating critical information quickly, reducing the risk of missing something through a systematic process, connecting diagnoses, findings, and treatment plans to support case evaluation, and organizing records by relevance so the medical narrative is clear."
+  },
+  {
+   "layout": "content",
+   "kicker": "Medical Records Review",
+   "title": "Next Up: Key Medical Record Types in Cases",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Learn how to identify and analyze the records that provide the most valuable medical information."
+    },
+    {
+     "type": "h",
+     "text": "What You'll Learn:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "What each record contains and why it matters",
+      "Where to find diagnoses and objective findings",
+      "How to identify specialist opinions and procedure details",
+      "Which treatment recommendations require close attention",
+      "How to prioritize records for efficient review"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Know the records. Build the narrative. Win the case."
+    }
+   ],
+   "notes": "Next we look at the key medical record types you will see in cases. For each one, you will learn what it contains and why it matters, where to find diagnoses and objective findings, how to spot specialist opinions and procedure details, which treatment recommendations need close attention, and how to prioritize records for an efficient review."
+  },
+  {
+   "layout": "content",
+   "kicker": "ER Records",
+   "title": "Emergency Room (ER) Records Review",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Record Type — What It Contains · Why It Matters"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Face Sheet / Registration — Patient demographics, insurance info, date & time of visit, chief complaint · Helps establish when treatment began and the patient's initial reason for seeking care",
+      "Triage Notes — Vital signs, pain level, mechanism of injury, initial assessment · Provides early documentation of the patient's reported injuries, symptoms, and condition following the incident.",
+      "Physician Assessment — History of present illness (HPI), physical examination findings, and diagnoses · Documents the physician's evaluation, diagnoses, and clinical findings related to the reported injuries.",
+      "Imaging Results — X-rays, CT scans, MRI findings, radiology reports · Provides objective medical evidence that may support the existence and severity of the reported injuries.",
+      "Discharge Instructions — Medications, activity restrictions, follow-up recommendations, and referrals · Documents the recommended treatment plan and any ongoing care needed after the ER visit."
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Key Takeaway: ER records provide the earliest medical documentation following an accident, including the patient's complaints, reported mechanism of injury, diagnoses, objective findings, and recommended treatment. These records often serve as the foundation for understanding the patient's injuries and subsequent medical care."
+    }
+   ],
+   "notes": "Emergency room records are usually the first medical documentation after an accident. The face sheet shows when treatment began and the chief complaint. Triage notes capture vital signs, pain level, and the mechanism of injury. The physician assessment documents the history, exam findings, and diagnoses. Imaging results give objective evidence. And discharge instructions show medications, restrictions, and follow-up recommendations. Together these are the foundation for understanding the rest of the client's care."
+  },
+  {
+   "layout": "content",
+   "kicker": "ER Records",
+   "title": "What to Look For in Each Record Type",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Record Type — Key Details to Extract · Red Flags / Priority Items"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Face Sheet / Registration — Date & time of arrival, chief complaint verbatim, mechanism of injury · Significant delay between the accident and ER visit; inconsistencies between initial complaints and later reported injuries",
+      "Triage Notes — Pain level, vital signs, GCS score (when applicable), mechanism of injury, and reported symptoms · Elevated vitals suggesting acute distress; low GCS indicating head trauma",
+      "Physician Assessment — HPI narrative, physical examination findings, diagnoses (including ICD-10 codes), neurological findings, and ROM findings · Objective findings (swelling, tenderness, spasm) that corroborate subjective complaints",
+      "Imaging Results — Radiology impressions, fracture findings, disc herniations, soft tissue injuries, acute abnormalities · Acute traumatic findings, significant abnormalities, degenerative findings, and recommendations for additional imaging or specialist evaluation",
+      "Discharge Instructions — Prescribed medications, referrals, work/activity restrictions, follow-up recommendations · Narcotic prescriptions, specialist referrals, off-work orders, significant activity restrictions, and recommendations for continued treatment"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Key Takeaway: Focus on objective findings, timestamps, and consistency across record types. These details strengthen causation arguments and identify potential challenges early."
+    }
+   ],
+   "notes": "For each ER record type, know what to extract and what to flag. On the face sheet, note the arrival time and the chief complaint word for word, and flag a long delay after the accident. In triage notes, watch for elevated vitals or a low GCS score. In the physician assessment, look for objective findings like swelling, tenderness, or spasm that back up the complaints. In imaging, note acute versus degenerative findings. In discharge instructions, flag narcotic prescriptions, specialist referrals, and off-work orders. Focus on objective findings, timestamps, and consistency."
+  },
+  {
+   "layout": "content",
+   "kicker": "ER Records",
+   "title": "Sample ER Record Review",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Sample Emergency Room Record"
+    },
+    {
+     "type": "list",
+     "items": [
+      "ER Face Sheet: Patient: Jane Doe, DOB: 04/15/1985; Date of Service: 08/02/2023; Insurance: Blue Cross PPO; Visit Type: Emergency",
+      "Triage Note: Chief Complaint: Neck pain and headache; Mechanism of Injury: Rear-ended at stoplight; Pain Score: 8/10; Vitals: BP 138/88, HR 92, Temp 98.6",
+      "Physician Assessment: Diagnosis: Cervical Strain; Exam: Tenderness C3-C6, limited ROM; Follow-Up: PCP or Specialist Follow-Up; Rx: Flexeril 10mg, Ibuprofen 800mg"
+     ]
+    },
+    {
+     "type": "h",
+     "text": "Review Guide"
+    },
+    {
+     "type": "list",
+     "items": [
+      "1. Date of Service — 08/02/2023",
+      "2. Mechanism of Injury — Rear-ended at stoplight",
+      "3. Initial Complaint — Neck pain and headache",
+      "4. Pain Score — 8/10",
+      "5. Diagnosis — Cervical Strain",
+      "6. Follow-Up Recommendation — PCP or Specialist Follow-Up"
+     ]
+    },
+    {
+     "type": "h",
+     "text": "What Should You Identify?"
+    },
+    {
+     "type": "list",
+     "items": [
+      "When did treatment occur?",
+      "How did the injury happen?",
+      "What symptoms were reported?",
+      "How severe was the pain?",
+      "What diagnosis was provided?",
+      "What follow-up care was recommended?"
+     ]
+    }
+   ],
+   "notes": "Here is a sample ER record for a fictional patient. Walk through it with the review guide: the date of service is 08/02/2023, the mechanism of injury is being rear-ended at a stoplight, the initial complaint is neck pain and headache, the pain score is 8 out of 10, the diagnosis is cervical strain, and the follow-up recommendation is PCP or specialist care. For every ER record, answer these six questions: when, how, what symptoms, how severe, what diagnosis, and what follow-up."
+  },
+  {
+   "layout": "content",
+   "kicker": "Imaging Records",
+   "title": "Diagnostic Imaging Report Review",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Pages To Focus On — Key Findings to Identify · Why It Matters"
+    },
+    {
+     "type": "list",
+     "items": [
+      "MRI Reports — Disc herniations, bulges, nerve impingement, tears · Provides objective evidence of injury and helps assess the severity of the condition.",
+      "CT Reports — Fractures, acute trauma findings, internal injuries · Helps identify traumatic injuries and supports the need for additional treatment or specialist evaluation.",
+      "X-Ray Reports — Fractures, alignment issues, degenerative changes · Documents skeletal findings that may support injury evaluation and treatment decisions.",
+      "Positive Findings — Disc herniation, disc bulge, foraminal narrowing, fracture, tendon or ligament tear · Confirms presence of injury or pathology",
+      "Negative Findings — No acute findings, no fracture detected, normal study · May challenge or limit injury claims"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Key Takeaway: Diagnostic imaging provides objective medical evidence that may help document injuries, assess severity, and support treatment recommendations."
+    }
+   ],
+   "notes": "Diagnostic imaging gives objective evidence. MRI reports show disc herniations, bulges, nerve impingement, and tears. CT reports show fractures, acute trauma, and internal injuries. X-ray reports show fractures, alignment issues, and degenerative changes. Record both positive findings, which confirm injury, and negative findings, such as no acute findings or a normal study, which may challenge or limit the claim."
+  },
+  {
+   "layout": "content",
+   "kicker": "Imaging Records",
+   "title": "Reviewing the Impression Section",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Best Practice — Why"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Review the \"Impression\" section first — It provides a concise summary of the radiologist's key findings.",
+      "Compare imaging findings with reported symptoms — Helps determine whether the findings are consistent with the patient's complaints.",
+      "Note both positive and negative findings — Both may be relevant when evaluating injuries and treatment recommendations.",
+      "Distinguish acute findings from degenerative findings — Helps identify whether imaging findings may be related to the reported injury or pre-existing conditions."
+     ]
+    },
+    {
+     "type": "h",
+     "text": "Sample Impression"
+    },
+    {
+     "type": "list",
+     "items": [
+      "C5-C6 Disc Herniation",
+      "C6-C7 Disc Bulge",
+      "Mild Foraminal Narrowing"
+     ]
+    }
+   ],
+   "notes": "When reading an imaging report, go to the Impression section first; it is the radiologist's concise summary. Compare the findings with the reported symptoms, note both positive and negative findings, and distinguish acute findings from degenerative ones, since that bears on whether a finding relates to the accident. In the sample, the impression lists a C5-C6 disc herniation, a C6-C7 disc bulge, and mild foraminal narrowing."
+  },
+  {
+   "layout": "content",
+   "kicker": "Imaging Records",
+   "title": "Sample MRI Report Review",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Identifying Key Elements in an MRI Report"
+    },
+    {
+     "type": "list",
+     "items": [
+      "1. Date of Service",
+      "2. Exam Type",
+      "3. Findings Section",
+      "4. Impression (Primary Focus)"
+     ]
+    },
+    {
+     "type": "h",
+     "text": "Identify — Example"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Date of Service — 09/15/2023",
+      "Body Part Examined — Cervical Spine MRI",
+      "Positive Findings — Disc Herniation at C5-C6",
+      "Additional Findings — Disc Bulge at C6-C7",
+      "Impression Summary — Findings consistent with cervical injury",
+      "Recommendations — Specialist follow-up"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Remember: Not every abnormal finding is accident-related. Some findings may be degenerative or pre-existing. Medical Records Specialists should document the findings, not make medical or legal conclusions. Attorneys and medical experts determine the significance of imaging findings within the case."
+    }
+   ],
+   "notes": "In an MRI report, identify four elements: the date of service, the exam type, the findings section, and above all the impression. In this example, a cervical spine MRI on 09/15/2023 shows a disc herniation at C5-C6 and a bulge at C6-C7, with specialist follow-up recommended. Remember, not every abnormal finding is accident-related. Our job is to document the findings, not draw medical or legal conclusions; attorneys and medical experts decide what they mean."
+  },
+  {
+   "layout": "content",
+   "kicker": "Chiropractic Records",
+   "title": "Chiropractic Records Review",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Pages To Focus On — What To Look For · Why It Matters"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Initial Evaluation — Reported injuries, body areas treated, and initial diagnoses (Cervical Spine, Lumbar Spine, Left Shoulder) · Establishes the patient's initial complaints, affected body areas, and treatment plan.",
+      "Progress Notes — Range of motion (ROM) deficits and objective findings (Flexion decreased 50%, Pain with rotation) · Tracks objective findings, functional limitations, and patient progress over time.",
+      "Progress Notes — Treatment frequency and attendance (3x per week, 24 visits completed) · Demonstrates treatment consistency and the duration of care provided.",
+      "Discharge Summary — Final condition and recommendations (Improvement noted, Continued care recommended) · Documents the outcome of treatment and any ongoing care recommendations."
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Review Tip: Pay close attention to changes in pain levels, range of motion measurements, treatment frequency, gaps in care, and discharge recommendations."
+    },
+    {
+     "type": "p",
+     "text": "Key Takeaway: Chiropractic records help establish treatment consistency, document ongoing complaints, and track the patient's response to care over time."
+    }
+   ],
+   "notes": "Chiropractic records help establish treatment consistency and track the patient's response to care. The initial evaluation shows the reported injuries, body areas treated, and initial diagnoses. Progress notes show range of motion deficits, objective findings, and treatment frequency and attendance. The discharge summary shows the final condition and any recommendation for continued care. Watch for changes in pain levels, ROM measurements, frequency, and gaps in care."
+  },
+  {
+   "layout": "content",
+   "kicker": "Chiropractic Records",
+   "title": "Sample Chiropractic Record Review",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Identify — Example"
+    },
+    {
+     "type": "list",
+     "items": [
+      "1. Date of Service — 09/10/2023",
+      "2. Body Area Treated — Cervical Spine",
+      "3. Pain Level — 7/10",
+      "4. ROM Deficit — Flexion decreased 50%",
+      "5. Treatment Frequency — 3x per week",
+      "6. Progress — Mild improvement reported"
+     ]
+    },
+    {
+     "type": "h",
+     "text": "What to Ask Yourself"
+    },
+    {
+     "type": "list",
+     "items": [
+      "What body parts are being treated?",
+      "Are symptoms consistent throughout treatment?",
+      "Is treatment frequency documented?",
+      "Are there any significant gaps in care?",
+      "What does the discharge summary say about the patient's condition?"
+     ]
+    }
+   ],
+   "notes": "In this sample chiropractic record, the review guide pulls out the date of service, the body area treated, the pain level of 7 out of 10, a 50 percent decrease in flexion, a treatment frequency of three times a week, and mild improvement. As you review, ask yourself what body parts are treated, whether symptoms stay consistent, whether frequency is documented, whether there are gaps in care, and what the discharge summary says."
+  },
+  {
+   "layout": "content",
+   "kicker": "Physical Therapy Records",
+   "title": "What to Look For in Physical Therapy Records",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Pages To Focus On — What To Look For · Examples · Why It Matters"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Initial Evaluation — Functional limitations and activity restrictions · Difficulty driving, Difficulty lifting, Difficulty sleeping · Establishes how the patient's injuries affect daily activities and functional abilities.",
+      "Initial Evaluation / Re-Evaluations — Objective measurements and functional deficits · Reduced ROM, Strength deficits · Provides measurable evidence of impairment and functional limitations.",
+      "Re-evaluations — Progress toward goals and response to treatment · Improved, Plateaued, Symptoms persisted · Tracks recovery, functional improvement, and treatment effectiveness over time.",
+      "Discharge Summary — Final condition, treatment outcome, and recommendations · Goals met, Continued therapy recommended · Documents the overall outcome of treatment and any ongoing care needs."
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Key Takeaway: Physical Therapy records document how injuries impact daily functioning and provide objective measurements that help track recovery over time."
+    }
+   ],
+   "notes": "Physical therapy records show how the injuries affect daily life. The initial evaluation documents functional limitations like difficulty driving, lifting, or sleeping, plus objective measurements such as reduced range of motion and strength deficits. Re-evaluations show whether the patient improved, plateaued, or still has symptoms. The discharge summary records the outcome and whether more therapy is recommended."
+  },
+  {
+   "layout": "content",
+   "kicker": "Physical Therapy Records",
+   "title": "Sample Physical Therapy Record Review",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Review Guide: Identify — Example"
+    },
+    {
+     "type": "list",
+     "items": [
+      "1. Date of Service — 10/05/2025",
+      "2. Functional Limitation — Difficulty driving",
+      "3. ROM Finding — Cervical rotation reduced",
+      "4. Strength Deficit — Left shoulder weakness",
+      "5. Progress Status — Mild improvement noted",
+      "6. Discharge Outcome — Continued home exercise program"
+     ]
+    },
+    {
+     "type": "h",
+     "text": "What to Ask Yourself:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "How is the injury affecting daily activities?",
+      "Are objective measurements documented?",
+      "Is the patient improving over time?",
+      "Were treatment goals achieved?",
+      "What recommendations were made at discharge?"
+     ]
+    }
+   ],
+   "notes": "This sample PT progress note shows what to pull out: the date of service, the functional limitation of difficulty driving, reduced cervical rotation, left shoulder weakness, mild improvement, and a discharge outcome of continuing a home exercise program. Ask yourself how the injury affects daily activities, whether measurements are documented, whether the patient is improving, whether goals were met, and what was recommended at discharge."
+  },
+  {
+   "layout": "content",
+   "kicker": "Physical Therapy Records",
+   "title": "Physical Therapy vs Chiropractic Records",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Chiropractic — Physical Therapy"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Focuses on spinal adjustments and symptom management — Focuses on restoring function, strength, and mobility",
+      "Commonly documents pain levels and ROM — Commonly documents functional limitations and rehabilitation progress",
+      "Treatment frequency is often emphasized — Progress toward therapy goals is often emphasized"
+     ]
+    },
+    {
+     "type": "p",
+     "text": "This comparison helps trainees understand why both record types are valuable but often document different aspects of the patient's recovery."
+    }
+   ],
+   "notes": "Chiropractic and physical therapy records both matter, but they document different things. Chiropractic care focuses on spinal adjustments and symptom management, usually recording pain levels, range of motion, and treatment frequency. Physical therapy focuses on restoring function, strength, and mobility, usually recording functional limitations and progress toward therapy goals."
+  },
+  {
+   "layout": "content",
+   "kicker": "Orthopedic Records",
+   "title": "Orthopedic Records Review",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Pages To Focus On — Key Details To Extract · Examples · Why It Matters"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Initial Consultation — Diagnoses, physical examination findings, and specialist assessment · Cervical Radiculopathy, Lumbar Disc Herniation, Rotator Cuff Tear · Establishes the specialist's evaluation, diagnoses, and injury assessment.",
+      "Follow-Up Visits — Changes in symptoms, objective findings, and response to treatment · Persistent pain, Improvement noted, New complaints · Tracks the patient's condition, progress, and response to treatment over time.",
+      "Procedure Recommendations — Recommended treatment plan and future care needs · MRI, Physical Therapy, Pain Management, Surgery · Documents specialist recommendations and anticipated future treatment needs."
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Key Takeaway: Orthopedic specialists evaluate musculoskeletal injuries and provide treatment recommendations that may significantly impact the course of care."
+    }
+   ],
+   "notes": "Orthopedic specialists evaluate musculoskeletal injuries. In the initial consultation, extract the diagnoses, exam findings, and specialist assessment, such as cervical radiculopathy or a rotator cuff tear. Follow-up visits show persistent pain, improvement, or new complaints. Procedure recommendations, such as MRI, therapy, pain management, or surgery, document future care needs and can significantly change the course of the case."
+  },
+  {
+   "layout": "content",
+   "kicker": "Orthopedic Records",
+   "title": "Sample Orthopedic Record Review",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Review Guide: Identify — Example"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Date of Service — 11/01/2023",
+      "Body Part Affected — Cervical Spine",
+      "Diagnosis — Cervical Radiculopathy",
+      "Chief Complaint / Symptoms — Neck pain radiating to the right arm with numbness",
+      "Physical Examination Findings — Limited cervical ROM, positive Spurling's test",
+      "Imaging Reviewed / Ordered — MRI Cervical Spine ordered",
+      "Treatment Provided — Medication prescribed, home exercises discussed",
+      "Additional Treatment Recommended — Physical Therapy 2–3 times weekly for 6 weeks",
+      "Work Status / Restrictions (if applicable) — No lifting greater than 10 lbs",
+      "Follow-Up Plan — Return after MRI results in 2 weeks"
+     ]
+    },
+    {
+     "type": "h",
+     "text": "What to Ask Yourself:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "What body part or joint is being evaluated?",
+      "What diagnosis did the orthopedic specialist provide?",
+      "What symptoms or complaints is the patient experiencing?",
+      "What were the significant physical examination findings?",
+      "Was imaging (X-ray, MRI, CT scan) reviewed or ordered?",
+      "What treatment was provided during this visit?",
+      "Were additional treatments recommended (e.g., physical therapy, injections, medication, surgery)?",
+      "Are there any work restrictions or activity limitations?",
+      "What is the follow-up plan?"
+     ]
+    }
+   ],
+   "notes": "This sample orthopedic visit shows everything to capture: the date, the body part, the diagnosis of cervical radiculopathy, the symptoms of neck pain radiating to the right arm with numbness, exam findings including a positive Spurling's test, the MRI that was ordered, treatment given, the physical therapy recommendation, the 10-pound lifting restriction, and the follow-up plan. Use the questions on the slide as your checklist for every orthopedic record."
+  },
+  {
+   "layout": "content",
+   "kicker": "Orthopedic Records",
+   "title": "Common Orthopedic Recommendations",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Recommendation — Purpose"
+    },
+    {
+     "type": "list",
+     "items": [
+      "MRI — Evaluate soft tissues, discs, ligaments, and nerves.",
+      "Physical Therapy — Improve strength, mobility, and function.",
+      "Pain Management — Evaluate and manage ongoing pain symptoms.",
+      "Injections — Help reduce inflammation and relieve pain.",
+      "Surgical Consultation — Evaluate whether surgical intervention may be appropriate."
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "PI Practice Tip: Specialist diagnoses and treatment recommendations help document injury severity, treatment needs, and potential future care considerations throughout a Personal Injury case."
+    }
+   ],
+   "notes": "These are the most common recommendations you will see from an orthopedic specialist: an MRI to evaluate soft tissues, discs, ligaments, and nerves; physical therapy to improve strength and mobility; pain management for ongoing pain; injections to reduce inflammation; and a surgical consultation to evaluate whether surgery may be appropriate. Each of these helps document severity and future care needs."
+  },
+  {
+   "layout": "content",
+   "kicker": "Pain Management Records",
+   "title": "What to Look For in Pain Management Records",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Pages to Focus On — What to Look For · Examples · Why It Matters"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Initial Consultation — Pain complaints, injury history, diagnoses, and prior treatment history · Neck pain, back pain, radiating pain · Establishes the patient's ongoing symptoms, diagnoses, and treatment history.",
+      "Procedure Notes — Injections, nerve blocks, ablations, or other procedures performed; body areas treated · Epidural steroid injection, trigger point injection, facet injection · Documents the treatment provided and the symptoms or clinical findings prompting intervention.",
+      "Follow-Up Visits — Pain levels, response to treatment, functional improvement, and ongoing symptoms · Improved symptoms, temporary relief, persistent pain · Tracks the patient's progress, treatment response, and ongoing limitations over time.",
+      "Future Recommendations — Additional procedures, continued pain management, specialist referrals, or surgical recommendations · Additional injections, radiofrequency ablation, surgical consultation · Documents anticipated future treatment needs and potential future medical expenses."
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Key Takeaway: Pain Management records document advanced treatment options, patient response to procedures, and recommendations for ongoing care."
+    }
+   ],
+   "notes": "Pain management records document more advanced treatment. The initial consultation gives pain complaints, injury history, and prior treatment. Procedure notes show injections, nerve blocks, or ablations and the areas treated. Follow-up visits show pain levels and response to treatment. And future recommendations, such as more injections or a surgical consultation, point to future medical expenses."
+  },
+  {
+   "layout": "content",
+   "kicker": "Pain Management Records",
+   "title": "Sample Pain Management Record Review",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Review Guide: Identify — Example"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Date of Service — 10/25/2026",
+      "Diagnosis — Lumbar Radiculopathy",
+      "Procedure Performed — Epidural Steroid Injection (ESI)",
+      "Patient Response — Temporary pain relief; residual symptoms persist",
+      "Future Recommendation — Repeat injection in 6 weeks",
+      "Additional Plan — Surgical consultation if symptoms persist or progressive neurological deficits develop"
+     ]
+    },
+    {
+     "type": "h",
+     "text": "What to Ask Yourself"
+    },
+    {
+     "type": "list",
+     "items": [
+      "What procedure was performed?",
+      "Why was the procedure recommended?",
+      "Did the patient report improvement?",
+      "Are additional procedures being recommended?",
+      "Is there discussion of surgical intervention?"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "IMPORTANT: Distinguish completed procedures from future or conditional treatment recommendations."
+    }
+   ],
+   "notes": "In this sample pain management record, the patient with lumbar radiculopathy received an epidural steroid injection, had temporary relief with residual symptoms, and was recommended a repeat injection in six weeks, with a surgical consultation if symptoms persist. The key skill here is to distinguish procedures that were completed from future or conditional recommendations."
+  },
+  {
+   "layout": "content",
+   "kicker": "Pain Management Records",
+   "title": "Common Pain Management Procedures",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Procedure — Purpose"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Epidural Steroid Injection (ESI) — Help reduce inflammation and irritation around spinal nerve roots.",
+      "Facet Injection — Help evaluate or relieve pain originating from spinal facet joints.",
+      "Medial Branch Block — Temporarily block pain signals from nerves supplying facet joints, primarily to help identify the pain source.",
+      "Radiofrequency Ablation (RFA) — Use radiofrequency energy to treat targeted nerves for potentially longer-lasting pain relief.",
+      "Trigger Point Injection — Help relieve localized muscle pain and tension."
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "PI Practice Tip: Pain Management records may document progression from conservative treatment, such as Chiropractic Care or Physical Therapy, to intervention procedures. This treatment history can help Legal VAs organize accurate medical chronologies and provider summaries."
+    }
+   ],
+   "notes": "These are the common pain management procedures. An epidural steroid injection reduces inflammation around spinal nerve roots. A facet injection evaluates or relieves pain from the facet joints. A medial branch block temporarily blocks pain signals, mainly to find the pain source. Radiofrequency ablation treats targeted nerves for longer relief. A trigger point injection relieves localized muscle pain. Watch for the progression from conservative care to these procedures; it matters for the chronology."
+  },
+  {
+   "layout": "content",
+   "kicker": "Surgical Records",
+   "title": "What to Look For in Surgical Records",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Pages to Focus On — What to Look For · Examples · Why It Matters"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Surgical Consultation — Diagnosis, surgical recommendation, and reason for considering surgery · Discectomy, Spinal Fusion, Arthroscopy · Documents the specialist's evaluation and proposed surgical treatment.",
+      "Pre-Operative Records — Planned procedure, preoperative diagnosis, and surgical preparation · Preoperative Assessment, Surgical Consent, Medical Clearance · Documents preparation for surgery and the intended procedure.",
+      "Operative Report — Surgery performed, procedure date, anatomical site, and operative details · Discectomy, Spinal Fusion, Labral Repair · Confirms the surgery performed and provides details of the intervention.",
+      "Surgical Findings — Abnormalities or conditions observed during the operation · Torn Labrum, Nerve Compression, Disc Extrusion · Documents the surgeon's intraoperative observations and findings.",
+      "Post-Operative Follow-Ups — Recovery progress, complications, persistent symptoms, and activity restrictions · Improved Symptoms, Persistent Pain, Physical Therapy, Lifting Restrictions · Tracks post-surgical recovery, outcomes, and continuing care needs."
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Key Takeaway: Surgical records document recommended and completed procedures, operative findings, and post-operative recovery, helping establish an accurate treatment history."
+    }
+   ],
+   "notes": "Surgical records come in stages. The surgical consultation gives the diagnosis and the reason for considering surgery. Pre-operative records show the planned procedure, consent, and clearance. The operative report confirms what was done, when, and where. Surgical findings record what the surgeon saw, such as a torn labrum or disc extrusion. Post-operative follow-ups track recovery, complications, and restrictions."
+  },
+  {
+   "layout": "content",
+   "kicker": "Surgical Records",
+   "title": "Sample Surgical Record Review",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Review Guide: Identify — Example"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Date of Service — 03/15/2024",
+      "Procedure Performed — Anterior Cervical Discectomy and Fusion (ACDF), C5–C6",
+      "Surgical Finding — Disc Extrusion at C5–C6",
+      "Additional Finding — Left C6 Nerve Root Compression",
+      "Post-Operative Status — Improved symptoms; mild incisional discomfort and transient dysphagia",
+      "Follow-Up Plan — Physical Therapy beginning at Week 4; Follow-Up Evaluation on 03/29/2024"
+     ]
+    },
+    {
+     "type": "h",
+     "text": "What to Ask Yourself"
+    },
+    {
+     "type": "list",
+     "items": [
+      "What procedure was performed?",
+      "What surgical findings or abnormalities were documented?",
+      "Were any complications or additional findings reported?",
+      "How is the patient progressing after surgery?",
+      "What follow-up treatment, restrictions, or evaluations were recommended?"
+     ]
+    }
+   ],
+   "notes": "In this sample, the patient had an anterior cervical discectomy and fusion at C5-C6. The surgeon found a disc extrusion and left C6 nerve root compression. After surgery, symptoms improved with mild incisional discomfort and temporary difficulty swallowing, and physical therapy was planned from week four. Ask what was done, what was found, any complications, how recovery is going, and what follow-up was recommended."
+  },
+  {
+   "layout": "content",
+   "kicker": "Surgical Records",
+   "title": "Common Surgical Procedures in PI Cases",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Procedure — Purpose"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Discectomy — Remove damaged or herniated disc material that is compressing a nerve.",
+      "Spinal Fusion — Stabilize two or more vertebrae by joining them together.",
+      "Arthroscopy — Examine and treat certain joint injuries using a small camera and specialized instruments.",
+      "Labral Repair — Repair a torn labrum, the cartilage rim that helps stabilize certain joints.",
+      "Rotator Cuff Repair — Repair torn tendons of the shoulder's rotator cuff."
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "PI Practice Tip: The Operative Report documents the procedure performed and the surgeon's intraoperative findings. Review it alongside surgical consultations and post-operative records to accurately track the patient's surgical treatment and recovery."
+    }
+   ],
+   "notes": "These are the surgeries you'll see most often in personal injury cases: a discectomy removes herniated disc material pressing on a nerve; a spinal fusion joins vertebrae to stabilize them; arthroscopy uses a small camera to examine and treat joints; a labral repair fixes a torn labrum; and a rotator cuff repair fixes torn shoulder tendons. Always read the operative report together with the consultation and post-op records."
+  },
+  {
+   "layout": "content",
+   "kicker": "Medical Records Review",
+   "title": "Medical Records Review Prioritization Guide",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "When Reviewing Large Medical Files"
+    },
+    {
+     "type": "p",
+     "text": "Not all pages carry the same significance. Prioritize high-value medical records first while ensuring the entire file is reviewed."
+    },
+    {
+     "type": "h",
+     "text": "Priority — Record Section · Review Level"
+    },
+    {
+     "type": "list",
+     "items": [
+      "1 — ER Physician Notes · Thorough",
+      "2 — MRI / CT Impression Pages · Thorough",
+      "3 — Orthopedic Consultations · Thorough",
+      "4 — Pain Management Consultations · Thorough",
+      "5 — Procedure Notes · Thorough",
+      "6 — Surgical Reports · Thorough",
+      "7 — PT Initial & Discharge Notes · Thorough",
+      "8 — Chiropractic Initial & Discharge Notes · Thorough",
+      "9 — Routine Progress Notes · Moderate",
+      "10 — Administrative Pages · Quick Scan"
+     ]
+    },
+    {
+     "type": "h",
+     "text": "Review Level — Expectation"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Thorough — Review carefully and extract key information for summaries and timelines.",
+      "Moderate — Review for significant updates, changes in condition, or treatment progression.",
+      "Quick Scan — Verify dates, provider information, and administrative details."
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Key Takeaway: High-priority records often contain diagnoses, objective findings, specialist opinions, procedure details, and future treatment recommendations. These sections frequently provide the most useful information when preparing summaries and treatment timelines."
+    }
+   ],
+   "notes": "When a medical file is large, use this priority order. ER physician notes, imaging impressions, orthopedic and pain management consultations, procedure notes, surgical reports, and the initial and discharge notes from PT and chiropractic all get a thorough review. Routine progress notes get a moderate review for changes in condition. Administrative pages get a quick scan to verify dates and provider details. High-priority records hold the diagnoses, findings, opinions, and recommendations you need."
+  },
+  {
+   "layout": "section",
+   "kicker": "Medical Records Review Process",
+   "title": "Step 2: Build a Treatment Timeline",
+   "subtitle": "Organizing Medical Visits, Diagnoses, Procedures, and Treatment Progression in Chronological Order",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Initial Treatment",
+      "Diagnostic Imaging",
+      "Specialist Care",
+      "Procedures",
+      "Follow-Up"
+     ]
+    }
+   ],
+   "notes": "Step two is building a treatment timeline. We organize the medical visits, diagnoses, procedures, and treatment progression in chronological order, typically moving from initial treatment, to diagnostic imaging, to specialist care, to procedures, and then follow-up. A clear timeline makes it easy for the legal team to see the client's medical journey."
+  },
+  {
+   "layout": "section",
+   "kicker": "Medical Records Review Process",
+   "title": "Step 3: Watch for Red Flags",
+   "subtitle": "Identifying Documentation Gaps, Inconsistencies, and Issues Requiring Further Review",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Treatment Gaps",
+      "Inconsistent Information",
+      "Pre-Existing Conditions",
+      "Missing Records",
+      "Unresolved Findings"
+     ]
+    }
+   ],
+   "notes": "Step three is watching for red flags: documentation gaps, inconsistencies, and issues that need further review. The five to look for are treatment gaps, inconsistent information, pre-existing conditions, missing records, and unresolved findings. Flag them early so the legal team can address them."
+  },
+  {
+   "layout": "section",
+   "kicker": "Medical Records Review Process",
+   "title": "Step 4: Extract Key Information for Case Summary",
+   "subtitle": "Gathering and Organizing the Most Relevant Information from Medical Records to Support the Case",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Patient Information",
+      "Diagnoses and Conditions",
+      "Treatments and Procedures",
+      "Patient Response and Progress",
+      "Future Recommendations"
+     ]
+    }
+   ],
+   "notes": "Step four is extracting the key information for the case summary. From each provider's records we gather the patient information, the diagnoses and conditions, the treatments and procedures, the patient's response and progress, and any future recommendations. These five items become the backbone of a clear, useful summary for the legal team."
+  },
+  {
+   "layout": "section",
+   "kicker": "Medical Records Specialist",
+   "title": "Medical Bills Review",
+   "subtitle": "Understanding Charges, Payments, Adjustments, and Outstanding Balances in PI Cases",
+   "blocks": [],
+   "notes": "Next we turn to medical bills review. Records tell us what treatment happened; bills tell us what it cost. In personal injury cases you need to understand the charges, the payments, the adjustments, and the outstanding balances on every provider's account."
+  },
+  {
+   "layout": "content",
+   "kicker": "Document Familiarity",
+   "title": "MedLOR",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "In a Personal Injury Case, a Medical LOR is a letter sent to a healthcare provider to:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Notify that the law firm represents the patient/client regarding injuries from an accident.",
+      "Request the client's medical records and/or billing information, depending on what is needed at that point in the case."
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Typical documentation that may be requested includes (but is not limited to):"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Initial/admission summaries, consultation notes, and discharge reports.",
+      "Imaging results such as X-rays, CT scans, and MRI reports.",
+      "Billing ledgers, itemized bills, and narrative reports."
+     ]
+    }
+   ],
+   "notes": "Let's get familiar with the documents you'll handle. The MedLOR, or Medical Letter of Request, is sent to a healthcare provider to notify them that the firm represents the client for injuries from an accident, and to request the client's records and/or bills, depending on what the case needs at that point. Typical requests include admission summaries, consultation notes and discharge reports; imaging results like X-rays, CT scans, and MRIs; and billing ledgers, itemized bills, and narrative reports."
+  },
+  {
+   "layout": "content",
+   "kicker": "Document Familiarity",
+   "title": "MedLOR",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "In a Personal Injury Case, a Medical LOR is a letter sent to a healthcare provider to:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Request confirmation of the exact amount of medical bills incurred and any outstanding balance.",
+      "Include a HIPAA authorization form to allow the release of records.",
+      "Ask the provider to notify the firm if any copying or processing fee (e.g., over $50) will be charged before proceeding."
+     ]
+    }
+   ],
+   "notes": "The MedLOR also asks the provider to confirm the exact amount of medical bills incurred and any outstanding balance. It includes the HIPAA authorization that allows the records to be released. And it asks the provider to tell the firm before proceeding if there will be a copying or processing fee, for example over $50, so there are no surprise charges."
+  },
+  {
+   "layout": "content",
+   "kicker": "Document Familiarity",
+   "title": "HIPAA",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "HIPAA stands for the Health Insurance Portability and Accountability Act. It was passed by the U.S. Congress in 1996 to protect people's health information and make it easier to get and keep health insurance."
+    },
+    {
+     "type": "h",
+     "text": "Main Goals of HIPAA:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Protect Privacy: Keep personal health information (PHI) safe and confidential.",
+      "Secure Information: Make sure medical records are stored, sent, and accessed securely.",
+      "Patient Control: Give patients more control over their own health information (like who can see it or share it)."
+     ]
+    }
+   ],
+   "notes": "HIPAA, the Health Insurance Portability and Accountability Act, was passed by Congress in 1996 to protect personal health information, improve health insurance portability between jobs, and streamline healthcare administration through standards for electronic health data.\n\nIts main goals are to protect privacy, so PHI is not disclosed without consent; to secure information, with standards for storing, transmitting, and accessing records; and to give patients control over who can access or share their health information."
+  },
+  {
+   "layout": "content",
+   "kicker": "Document Familiarity",
+   "title": "HIPAA (Deceased)",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "A deceased person's Protected Health Information (PHI) is still protected by HIPAA for 50 years after their death."
+    },
+    {
+     "type": "list",
+     "items": [
+      "Same rules apply: Hospitals, doctors, lawyers, and others must protect the deceased person's medical records just like they would for someone living.",
+      "50-Year Rule: HIPAA protections automatically end 50 years after the person's death. After that, their health information is no longer protected by HIPAA, but other privacy laws (like state laws) may still apply."
+     ]
+    }
+   ],
+   "notes": "HIPAA continues to protect a deceased person's PHI for 50 years after death. Providers, lawyers, and others must keep those records confidential and secure just as they would for a living patient. After 50 years HIPAA protections end, but other privacy laws, such as state laws, may still apply. This matters in wrongful death cases, where you'll often request a deceased client's records."
+  },
+  {
+   "layout": "content",
+   "kicker": "Document Familiarity",
+   "title": "PHI",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "PHI refers to any information about a person's health, healthcare, or payment for healthcare that can be used to identify them."
+    },
+    {
+     "type": "callout",
+     "text": "If it's health-related AND identifies a person, it's PHI under HIPAA!"
+    }
+   ],
+   "notes": "PHI, Protected Health Information, is any information about a person's health, healthcare, or payment for healthcare that can identify them. That includes health information like conditions, diagnoses, test results, and prescriptions; healthcare information like the doctors, hospitals, and insurers involved; and payment information like billing and claims. If it's health-related and identifies an individual, it's PHI: medical records, appointment schedules, test results, and health insurance information all count."
+  },
+  {
+   "layout": "content",
+   "kicker": "Document Familiarity",
+   "title": "Certificate of Custodian of Records",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "A Certificate of Custodian of Records is a legal document signed by the person who is responsible for keeping and maintaining official records (the \"custodian\")."
+    },
+    {
+     "type": "p",
+     "text": "It certifies that:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "The records are true, complete, and accurate copies of the original.",
+      "The custodian is authorized to testify or certify about the records.",
+      "The records were kept in the normal course of business."
+     ]
+    }
+   ],
+   "notes": "A Certificate of Custodian of Records certifies the authenticity and accuracy of official records. It is signed by the custodian of records, the person responsible for maintaining them. It certifies that the records are true, complete, and accurate copies; that the custodian is authorized to certify them; and that they were kept in the normal course of business. This validates the records for court proceedings or settlements."
+  },
+  {
+   "layout": "content",
+   "kicker": "Document Familiarity",
+   "title": "Letter for Custodian of Records (Deceased)",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "A Letter to Custodian of Records (Deceased Patient) is a formal request made by a legal representative (such as an attorney, personal representative, or executor of an estate) to a healthcare provider or institution asking for the medical records of a deceased individual."
+    },
+    {
+     "type": "h",
+     "text": "Important Reminders:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Always attach a Death Certificate.",
+      "Always attach legal proof that the requester is the Personal Representative (Executor, Administrator, etc.).",
+      "Still attach a HIPAA Authorization even though HIPAA protects the deceased's PHI.",
+      "Clearly list what records you need.",
+      "Include a Certificate of Custodian request for court admissibility."
+     ]
+    }
+   ],
+   "notes": "When requesting a deceased patient's records, the legal representative sends a formal letter to the custodian of records. Always attach the death certificate, and legal proof of authority such as Letters of Administration or Letters Testamentary. Include a HIPAA authorization signed by the personal representative. Clearly list the records and date ranges you need. And request a Certificate of Custodian so the records are admissible in court."
+  },
+  {
+   "layout": "content",
+   "kicker": "Document Familiarity",
+   "title": "Initial/Admission Summary",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "An Initial Admission Summary is a comprehensive document created by healthcare providers when a patient is first admitted to a medical facility, such as a hospital or clinic. It serves as a detailed record of the patient's medical history, reason for admission, and initial evaluation to help guide their care during their stay."
+    }
+   ],
+   "notes": "An Initial Admission Summary is created when a patient is first admitted. It includes patient information, the reason for admission, medical, family and social history, physical exam findings, the initial diagnosis, the plan of care, and any critical alerts. It guides treatment decisions and gives a baseline for tracking the patient's progress."
+  },
+  {
+   "layout": "content",
+   "kicker": "Document Familiarity",
+   "title": "MRI/X-Ray Report",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "An MRI/X-Ray Report is a medical document created by a radiologist or healthcare professional that details the findings from an MRI (Magnetic Resonance Imaging) or X-ray scan. These reports are used to help diagnose and assess a patient's medical condition based on the images produced by these imaging techniques."
+    }
+   ],
+   "notes": "An MRI or X-ray report summarizes the radiologist's findings. It includes patient information, imaging details such as the type of scan, date, and reason, the findings, the diagnosis or assessment, and recommendations for follow-up. It gives visual evidence that helps diagnose conditions and plan treatment."
+  },
+  {
+   "layout": "content",
+   "kicker": "Document Familiarity",
+   "title": "Bills and Records (Sample 1)",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Provider Bills and Records refer to the financial and clinical documentation created by healthcare providers during patient care. These documents serve to track and bill for services provided, as well as to maintain a detailed record of a patient's medical treatment and history."
+    },
+    {
+     "type": "p",
+     "text": "This slide showed a sample patient intake and payment responsibility form from a provider."
+    }
+   ],
+   "notes": "Provider bills and records include both financial and clinical information. Bills itemize the services provided, with treatment dates, procedures, medications, and charges, and are used for insurance claims and payment tracking. Records document the patient's history and treatment through clinical notes, diagnoses, test results, and treatment plans. This first sample is a patient intake and payment responsibility form."
+  },
+  {
+   "layout": "content",
+   "kicker": "Document Familiarity",
+   "title": "Bills and Records (Sample 2)",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Provider Bills and Records refer to the financial and clinical documentation created by healthcare providers during patient care. These documents serve to track and bill for services provided, as well as to maintain a detailed record of a patient's medical treatment and history."
+    },
+    {
+     "type": "p",
+     "text": "This slide showed a sample patient day sheet (itemized billing ledger) listing dates, procedure codes, and charges."
+    }
+   ],
+   "notes": "Here is a sample patient day sheet, an itemized ledger listing each date of service, the procedure codes, and the charges, with totals for charges, payments, and adjustments. This is the kind of bill you'll use to verify balances before settlement."
+  },
+  {
+   "layout": "content",
+   "kicker": "Document Familiarity",
+   "title": "Bills and Records (Sample 3)",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Provider Bills and Records refer to the financial and clinical documentation created by healthcare providers during patient care. These documents serve to track and bill for services provided, as well as to maintain a detailed record of a patient's medical treatment and history."
+    },
+    {
+     "type": "p",
+     "text": "This slide showed another sample provider billing document."
+    }
+   ],
+   "notes": "Here is another sample of provider bills and records. Bills detail the charges for consultations, tests, treatments, and medications. Records contain the medical history, diagnoses, treatment plans, test results, and progress notes. Together they support billing and give a complete record of treatment for clinical and legal purposes."
+  },
+  {
+   "layout": "content",
+   "kicker": "Document Familiarity",
+   "title": "Bills and Records (Sample 4)",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Provider Bills and Records refer to the financial and clinical documentation created by healthcare providers during patient care. These documents serve to track and bill for services provided, as well as to maintain a detailed record of a patient's medical treatment and history."
+    },
+    {
+     "type": "p",
+     "text": "This slide showed another sample provider billing document."
+    }
+   ],
+   "notes": "One more sample of provider bills and records. As you review samples like these, practice spotting the provider name, dates of service, procedure codes, charges, payments, adjustments, and the outstanding balance."
+  },
+  {
+   "layout": "content",
+   "kicker": "Document Familiarity",
+   "title": "Operative Report (Sample 1)",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "An Operative Report is a detailed medical document that provides a comprehensive record of a surgical procedure performed on a patient. It is created by the surgeon or operating physician and outlines the entire surgical process, including the patient's condition before, during, and after the procedure. The report is essential for documenting the surgery for medical, legal, and billing purposes."
+    },
+    {
+     "type": "p",
+     "text": "This slide showed a sample operative report listing the pre- and postoperative diagnoses, procedures, surgeon, anesthesia, indication for surgery, and description of procedure."
+    }
+   ],
+   "notes": "An Operative Report is created by the surgeon to detail a surgical procedure. It includes the patient's condition before, during, and after surgery; the steps taken; any complications; and postoperative care instructions. In this sample, note the preoperative and postoperative diagnoses, the procedures performed, the indication for surgery, and the description of the procedure."
+  },
+  {
+   "layout": "content",
+   "kicker": "Document Familiarity",
+   "title": "Operative Report (Sample 2)",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "An Operative Report is a detailed medical document that provides a comprehensive record of a surgical procedure performed on a patient. It is created by the surgeon or operating physician and outlines the entire surgical process, including the patient's condition before, during, and after the procedure. The report is essential for documenting the surgery for medical, legal, and billing purposes."
+    },
+    {
+     "type": "p",
+     "text": "This slide showed another sample operative report."
+    }
+   ],
+   "notes": "Here is another operative report. It gives a step-by-step account of the procedure, any complications encountered, and postoperative care instructions. It is a vital record for medical, legal, and billing purposes."
+  },
+  {
+   "layout": "content",
+   "kicker": "Document Familiarity",
+   "title": "Operative Report (Sample 3)",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "An Operative Report is a detailed medical document that provides a comprehensive record of a surgical procedure performed on a patient. It is created by the surgeon or operating physician and outlines the entire surgical process, including the patient's condition before, during, and after the procedure. The report is essential for documenting the surgery for medical, legal, and billing purposes."
+    },
+    {
+     "type": "p",
+     "text": "This slide showed another sample operative report."
+    }
+   ],
+   "notes": "One more operative report sample. Practice finding the date of surgery, the procedure performed, the surgeon's findings, and any complications, since these are the details you'll extract for the case summary."
+  },
+  {
+   "layout": "content",
+   "kicker": "Document Familiarity",
+   "title": "ER Physician Bill",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "An ER (Emergency Room) Physician Bill is an itemized invoice issued by a physician or healthcare provider for services rendered in the emergency department of a hospital or clinic. This bill typically includes charges for the physician's evaluation, diagnosis, and treatment of a patient who sought emergency care."
+    }
+   ],
+   "notes": "An ER Physician Bill is an itemized invoice for the physician's services in the emergency department: the evaluation, diagnosis, and treatment. It is often separate from the hospital's facility charges, so make sure you request both."
+  },
+  {
+   "layout": "content",
+   "kicker": "Document Familiarity",
+   "title": "ER Bill",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "An ER (Emergency Room) Bill is an itemized statement sent to a patient or their insurance company to cover the costs of services provided in the emergency department. This bill includes charges for various medical services such as consultation, diagnostic tests, procedures, medications, and any other treatments given during an ER visit."
+    }
+   ],
+   "notes": "An ER Bill is an itemized statement for the services provided in the emergency department, including consultation, diagnostic tests, procedures, medications, and other treatments. It covers all expenses associated with the emergency visit."
+  },
+  {
+   "layout": "content",
+   "kicker": "Document Familiarity",
+   "title": "ER Radiology Bill",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "An ER Radiology Bill is a specific type of invoice issued for radiology services provided during an Emergency Room (ER) visit. These bills typically cover the costs associated with diagnostic imaging services such as X-rays, CT scans, MRIs, or other imaging tests ordered by the ER physician to assess a patient's condition."
+    }
+   ],
+   "notes": "An ER Radiology Bill covers the imaging done during an ER visit, such as X-rays, CT scans, and MRIs ordered by the ER physician. Radiology is often billed by a separate group, so this is a third bill to request for an ER visit."
+  },
+  {
+   "layout": "content",
+   "kicker": "E-Portal Requests",
+   "title": "ChartSwap — Step 1: Log In to ChartSwap",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Medical Bills & Records"
+    },
+    {
+     "type": "p",
+     "text": "Log In to ChartSwap: www.chartswap.com"
+    }
+   ],
+   "notes": "Here's a step-by-step guide on how we request records in ChartSwap, one of the e-portals many providers use. Step one is to log in to ChartSwap at chartswap.com with the firm's account."
+  },
+  {
+   "layout": "content",
+   "kicker": "E-Portal Requests",
+   "title": "ChartSwap — Step 2: Search the Provider",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Search the Provider's Name and Location"
+    }
+   ],
+   "notes": "Search for the provider by name and location. Many providers have several branches, so make sure the location matches where the client was treated."
+  },
+  {
+   "layout": "content",
+   "kicker": "E-Portal Requests",
+   "title": "ChartSwap — Step 3: Select Provider and Records Type",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Select a specific provider/facility, address & records type"
+    }
+   ],
+   "notes": "Select the specific provider or facility, the correct address, and the records type you need. Picking the wrong facility here is a common cause of delays."
+  },
+  {
+   "layout": "content",
+   "kicker": "E-Portal Requests",
+   "title": "ChartSwap — Step 4: Click New Request",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Click New Request"
+    }
+   ],
+   "notes": "Click New Request to start the request for this provider."
+  },
+  {
+   "layout": "content",
+   "kicker": "E-Portal Requests",
+   "title": "ChartSwap — Step 5: Choose Delivery and Fill Out the Form",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Choose the delivery option and click next",
+      "Fill out the form"
+     ]
+    }
+   ],
+   "notes": "Choose the delivery option and click next, then fill out the request form with the client's information. Take your time and check each field against the case file."
+  },
+  {
+   "layout": "content",
+   "kicker": "E-Portal Requests",
+   "title": "ChartSwap — Step 6: Upload and Submit",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Upload the request letter with HIPAA, add comments and click Submit"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Make sure to double-check if the information is correct.",
+      "Take note of the request ID for future tracking."
+     ]
+    }
+   ],
+   "notes": "Upload the request letter together with the HIPAA authorization, add any comments, and click Submit. Double-check that everything is correct first, and write down the request ID so you can track it later."
+  },
+  {
+   "layout": "content",
+   "kicker": "E-Portal Requests",
+   "title": "CIOX — Step 1: Find Provider",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Click \"Add new Request for Records\"",
+      "Select the firm",
+      "Search Provider Name"
+     ]
+    },
+    {
+     "type": "p",
+     "text": "www.cioxhealth.com"
+    }
+   ],
+   "notes": "Now CIOX, another common records portal. To find the provider, click Add new Request for Records, select the firm, and search for the provider name."
+  },
+  {
+   "layout": "content",
+   "kicker": "E-Portal Requests",
+   "title": "CIOX — Step 2: Select the Provider",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Select the Correct Provider and hit next."
+    }
+   ],
+   "notes": "Select the correct provider from the results and hit next. As with any portal, confirm the location matches where the client treated."
+  },
+  {
+   "layout": "content",
+   "kicker": "E-Portal Requests",
+   "title": "CIOX — Step 3: Patient Information and Date Range",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Fill in all Patient Information",
+      "Select Reason for Request",
+      "Select Date Range (DOI to date you are sending request on)"
+     ]
+    }
+   ],
+   "notes": "Fill in all the patient information, select the reason for the request, and set the date range from the date of injury to the date you are sending the request."
+  },
+  {
+   "layout": "content",
+   "kicker": "E-Portal Requests",
+   "title": "CIOX — Step 4: Select Document Type",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Select what type of document you are requesting."
+    }
+   ],
+   "notes": "Select what type of document you are requesting, such as medical records, bills, or both."
+  },
+  {
+   "layout": "content",
+   "kicker": "E-Portal Requests",
+   "title": "CIOX — Step 5: Attach Cover Letter and HIPAA",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Attach Cover Letter and HIPAA"
+    }
+   ],
+   "notes": "Attach the cover letter and the signed HIPAA authorization. Without them, the request will not be processed."
+  },
+  {
+   "layout": "content",
+   "kicker": "E-Portal Requests",
+   "title": "CIOX — Step 6: Submit Your Request",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Submit your request (Button in bottom right)"
+    },
+    {
+     "type": "list",
+     "items": [
+      "All the information you've provided will pop up, so make sure to DOUBLE CHECK EVERYTHING.",
+      "If you notice any errors, click \"Edit\" to make corrections.",
+      "Once everything looks good, confirm by clicking \"Submit.\""
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "A confirmation message will appear if the request is successfully submitted."
+    }
+   ],
+   "notes": "Click the Submit button in the bottom right corner. Before submitting, double-check all the information; if you spot an error, click Edit. Once everything is accurate, confirm by clicking Submit, and a confirmation message will tell you the request went through."
+  },
+  {
+   "layout": "content",
+   "kicker": "E-Portal Requests",
+   "title": "CIOX — Paying for Documents",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Go to \"Invoices & Payments\" on the left hand column",
+      "Make sure \"Unpaid\" is selected and both types of invoices"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Records that have been paid for may take some time to appear on the \"Ready to Download\" page, sometimes requiring a day or two. Be sure to check CIOX regularly to see if the records are accessible."
+    }
+   ],
+   "notes": "To pay for documents, go to Invoices and Payments in the left column and make sure Unpaid is selected along with both types of invoices. Paid records can take a day or two to appear on the Ready to Download page, so check CIOX regularly."
+  },
+  {
+   "layout": "content",
+   "kicker": "E-Portal Requests",
+   "title": "CIOX — Retrieving Documents",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Go to \"Ready for Download\"",
+      "Make sure \"All Requests\" is selected instead of \"My Requests\""
+     ]
+    }
+   ],
+   "notes": "To retrieve documents, go to the Ready for Download section and make sure All Requests is selected instead of My Requests, so you can see requests submitted by everyone on the team."
+  },
+  {
+   "layout": "content",
+   "kicker": "E-Portal Requests",
+   "title": "CIOX — Retrieving Documents",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Find the client's name. (double check DOB)",
+      "Scroll the screen to the right to see download arrows."
+     ]
+    }
+   ],
+   "notes": "Find the client's name in the list and double-check the date of birth, since clients can share names. Then scroll to the right to find the download arrows."
+  },
+  {
+   "layout": "content",
+   "kicker": "E-Portal Requests",
+   "title": "CIOX — Retrieving Documents",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Click downloaded document",
+      "It will appear in Download drop button in the upper right corner, select \"Open File\"",
+      "Save into designated folder"
+     ]
+    }
+   ],
+   "notes": "Click the document to download it. It will appear in the Download dropdown in the upper right corner; select Open File, then save it into the designated case folder using the naming convention."
+  },
+  {
+   "layout": "content",
+   "kicker": "E-Portal Requests",
+   "title": "MTBC — New Request",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Click \"New Request\" in upper right corner.",
+      "Fill out client's information."
+     ]
+    }
+   ],
+   "notes": "MTBC is another portal you'll use. Click New Request in the upper right corner and fill out the client's information. Double-check all the details before proceeding."
+  },
+  {
+   "layout": "content",
+   "kicker": "E-Portal Requests",
+   "title": "MTBC — Provider and Date Range",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Select the provider accurately.",
+      "Set the date range from DOI to date you are sending the request on."
+     ]
+    }
+   ],
+   "notes": "Select the provider accurately, and set the date range from the date of injury to the date you are sending the request."
+  },
+  {
+   "layout": "content",
+   "kicker": "E-Portal Requests",
+   "title": "MTBC — Itemized Statement and Upload",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Choose Itemized Statement",
+      "Upload Documents"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "You can't upload more than 1 document. COMBINE cover request and HIPAA into one PDF."
+    }
+   ],
+   "notes": "Choose Itemized Statement, then upload your documents. MTBC only accepts one upload, so combine the cover request and the HIPAA authorization into a single PDF before you start."
+  },
+  {
+   "layout": "content",
+   "kicker": "E-Portal Requests",
+   "title": "American Retrieval — Log In",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Log in to the American Retrieval website: americanretrieval.com"
+    }
+   ],
+   "notes": "Next, American Retrieval. Start by logging in to the American Retrieval website with the firm's credentials."
+  },
+  {
+   "layout": "content",
+   "kicker": "E-Portal Requests",
+   "title": "American Retrieval — Create New Request",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Select Create New Request under the Dashboard"
+    }
+   ],
+   "notes": "From the Dashboard, select Create New Request to begin."
+  },
+  {
+   "layout": "content",
+   "kicker": "E-Portal Requests",
+   "title": "American Retrieval — Enter Information",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Follow the steps prompted in creating a request, enter all necessary information."
+    }
+   ],
+   "notes": "Follow the prompts to create the request and enter all the necessary information about the client and the case."
+  },
+  {
+   "layout": "content",
+   "kicker": "E-Portal Requests",
+   "title": "American Retrieval — Select Facility",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Select the Facility and select correct address."
+    }
+   ],
+   "notes": "Select the facility and make sure you choose the correct address, since the same provider may have several locations."
+  },
+  {
+   "layout": "content",
+   "kicker": "E-Portal Requests",
+   "title": "American Retrieval — Record Type",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Select the Type of Record you are requesting"
+    }
+   ],
+   "notes": "Select the type of record you are requesting, such as medical records, billing, or imaging."
+  },
+  {
+   "layout": "content",
+   "kicker": "E-Portal Requests",
+   "title": "American Retrieval — Complete the Details",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Fill in the necessary information accurately to avoid delays."
+    }
+   ],
+   "notes": "Fill in the remaining information accurately. Errors here are one of the most common reasons a request is delayed or rejected."
+  },
+  {
+   "layout": "content",
+   "kicker": "E-Portal Requests",
+   "title": "American Retrieval — Upload Documents",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Upload MedLOR and HIPAA"
+    }
+   ],
+   "notes": "Upload the MedLOR and the signed HIPAA authorization."
+  },
+  {
+   "layout": "content",
+   "kicker": "E-Portal Requests",
+   "title": "American Retrieval — Confirmation",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "A confirmation and Work Order # will be generated. Keep this for tracking purposes."
+    }
+   ],
+   "notes": "Once submitted, a confirmation and a Work Order number are generated. Record the work order number in the case notes and tracker for follow-up."
+  },
+  {
+   "layout": "content",
+   "kicker": "E-Portal Requests",
+   "title": "American Retrieval — Checking the Status of the Request",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "This slide showed the portal screen where you check the status of a submitted request."
+    }
+   ],
+   "notes": "To check the status of a request, find it in the portal using the client's name or the work order number. Log the status in the tracker each time you check."
+  },
+  {
+   "layout": "content",
+   "kicker": "E-Portal Requests",
+   "title": "American Retrieval — Checking the Status of the Request",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "This slide showed the request status details in the portal."
+    }
+   ],
+   "notes": "Here is the status detail view. Note whether the request is pending, in process, or complete, and whether any payment or additional authorization is required, then follow up accordingly."
+  },
+  {
+   "layout": "content",
+   "kicker": "E-Portal Requests",
+   "title": "CompleX (CPX) — Log In",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Log in to the CPX Website: cpxlegal.com"
+    }
+   ],
+   "notes": "Our last portal is CompleX, or CPX. Start by logging in to the CPX website with the firm's account."
+  },
+  {
+   "layout": "content",
+   "kicker": "E-Portal Requests",
+   "title": "CompleX (CPX) — Start a New Order",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Hover your cursor on Order Records and select Start a New Order"
+    }
+   ],
+   "notes": "Hover your cursor over Order Records and select Start a New Order."
+  },
+  {
+   "layout": "content",
+   "kicker": "E-Portal Requests",
+   "title": "CompleX (CPX) — Billing and Order Type",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Select Bill Me or Bill Carrier/Different Division",
+      "Select Order Type"
+     ]
+    }
+   ],
+   "notes": "Select who will be billed, either Bill Me or Bill Carrier or a different division, then select the order type. Check with your case manager if you're not sure which billing option applies."
+  },
+  {
+   "layout": "content",
+   "kicker": "E-Portal Requests",
+   "title": "CompleX (CPX) — Case Details and Counsels",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Provide Case Details and Counsels"
+    }
+   ],
+   "notes": "Provide the case details and the counsel information. Use the case file to make sure names and numbers are exact."
+  },
+  {
+   "layout": "content",
+   "kicker": "E-Portal Requests",
+   "title": "CompleX (CPX) — Record Information and Locations",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Enter Record Information and Locations"
+    }
+   ],
+   "notes": "Enter the record information and the locations where the client was treated."
+  },
+  {
+   "layout": "content",
+   "kicker": "E-Portal Requests",
+   "title": "CompleX (CPX) — Record Information and Locations (continued)",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Enter Record Information and Locations"
+    }
+   ],
+   "notes": "Continue entering record information and locations for each provider you need. Confirm each address before moving on."
+  },
+  {
+   "layout": "content",
+   "kicker": "E-Portal Requests",
+   "title": "CompleX (CPX) — Select Delivery Mode",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Select Delivery Mode"
+    }
+   ],
+   "notes": "Select the delivery mode for the records, such as electronic delivery."
+  },
+  {
+   "layout": "content",
+   "kicker": "E-Portal Requests",
+   "title": "CompleX (CPX) — Records Summarization",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Select appropriate option under Records Summarization"
+    }
+   ],
+   "notes": "Select the appropriate option under Records Summarization, based on what the case team needs."
+  },
+  {
+   "layout": "content",
+   "kicker": "E-Portal Requests",
+   "title": "CompleX (CPX) — Order Review",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Order Review"
+    }
+   ],
+   "notes": "Finally, review the whole order before submitting. Check every field, then submit and record the order number in the tracker."
+  },
+  {
+   "layout": "content",
+   "kicker": "Lien Balance Verification",
+   "title": "Mid-Treatment Lien Balance Verification",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "LOPs are legally binding; mismanagement can delay settlement",
+      "Not all providers accept LOPs; this must be confirmed in advance",
+      "LOP balances are often subject to negotiation at the time of settlement"
+     ]
+    }
+   ],
+   "notes": "Midway through treatment, or at key case milestones, verify current lien balances with each provider. This prevents surprises at settlement and gives the case manager accurate numbers for negotiation. Remember that LOPs are legally binding, not all providers accept them, and final balances may be negotiated, but only from up-to-date, verified information."
+  },
+  {
+   "layout": "content",
+   "kicker": "Lien Balance Verification",
+   "title": "Purpose of Mid-Treatment Verification",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Ensure medical bills remain within policy limits",
+      "Identify excessive or duplicate charges early",
+      "Help case managers plan for reductions or early settlement",
+      "Protect the client's net recovery by avoiding inflated balances"
+     ]
+    }
+   ],
+   "notes": "The goal is to stay ahead of billing issues before they affect settlement. Mid-treatment checks keep charges within policy limits, catch excessive or duplicate charges early, help case managers plan for reductions or early settlement talks, and protect the client's net recovery."
+  },
+  {
+   "layout": "content",
+   "kicker": "Lien Balance Verification",
+   "title": "When to Perform Mid-Treatment Checks",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Typically 30–45 days after treatment begins",
+      "After any major medical procedure or referral",
+      "When policy limits are low or unknown",
+      "If the client is still treating beyond expected timelines"
+     ]
+    }
+   ],
+   "notes": "You don't need to wait until treatment ends. Check balances 30 to 45 days after treatment begins, after any major procedure or referral, when policy limits are low or unclear, and when treatment runs longer than expected. Regular checks keep cases on track."
+  },
+  {
+   "layout": "content",
+   "kicker": "Lien Balance Verification",
+   "title": "How to Perform It",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "List All Active Providers: Include chiropractors, imaging centers, specialists, and EMS (if applicable)",
+      "Request Current Balances: Contact each provider and ask for the updated lien balance to date. Confirm the last date of service and any upcoming treatments",
+      "Compare with Insurance Limits: Crosscheck the total billed amount with Bodily Injury (BI) limits and MedPay or PIP (if applicable)",
+      "Document and Flag: Record updated balances in the case file or lien tracking sheet. Alert the case manager if balances are nearing or exceeding known limits"
+     ]
+    }
+   ],
+   "notes": "Here's how to do a lien balance check. List all active providers, including chiropractors, imaging centers, specialists, and EMS. Request current balances and confirm the last date of service and any upcoming treatment. Compare the totals with the bodily injury, MedPay, or PIP limits. Document the findings in the lien tracking sheet, and notify the case manager if balances are near or over the policy limits."
+  },
+  {
+   "layout": "content",
+   "kicker": "Medical Records Specialist",
+   "title": "A Final Note",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "Your tasks or roles may vary depending on the client needs and requirements."
+    }
+   ],
+   "notes": "One final note: your tasks and role may vary depending on each client's needs and requirements. The principles stay the same, though: protect PHI, request and track records carefully, and keep the case team informed."
+  },
+  {
+   "layout": "content",
+   "kicker": "Medical Records Specialist",
+   "title": "Thank You!",
+   "blocks": [],
+   "notes": "Thank you. That completes the Medical Records Specialist training. We covered the role, HIPAA and state privacy compliance, liens and LOPs, requesting and tracking records and bills, reviewing records, document familiarity, e-portal requests, and lien balance verification."
+  }
+ ]
+}

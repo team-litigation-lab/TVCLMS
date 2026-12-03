@@ -18,7 +18,8 @@ TRACKS = {
     'family law': 'FAMILY LAW', 'immigration law': 'IMMIGRATION LAW', 'intellectual property law': 'INTELLECTUAL PROPERTY LAW',
     'real estate law': 'REAL ESTATE LAW', 'ea / pa': 'EA  PA TRAINING-OUTSOURCED MANP', 'ea pa': 'EA  PA TRAINING-OUTSOURCED MANP',
     'executive assistant': 'EA  PA TRAINING-OUTSOURCED MANP', 'communication mastery': 'FREE UPSKILL PROGRAMS',
-    'client matching': 'CLIENT INTERVIEW PREP', 'client interview prep': 'CLIENT INTERVIEW PREP',
+    'client matching': 'CLIENT INTERVIEW PREP', 'intellectual property': 'INTELLECTUAL PROPERTY LAW', 'immigration': 'IMMIGRATION LAW',
+    'real estate': 'REAL ESTATE LAW', 'medsum & demand': 'MEDSUM AND DEMAND', 'ea/pa': 'EA  PA TRAINING-OUTSOURCED MANP', 'client interview prep': 'CLIENT INTERVIEW PREP',
 }
 out = []
 for f in sorted(d.glob('*.json')):

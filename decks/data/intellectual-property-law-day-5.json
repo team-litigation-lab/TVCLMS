@@ -1,0 +1,2612 @@
+{
+ "title": "Intellectual Property Law Day 5",
+ "course": "Intellectual Property",
+ "source": "canva:DAG6eQqDo0A",
+ "slides": [
+  {
+   "layout": "cover",
+   "kicker": "Intellectual Property",
+   "title": "Intellectual Property Law",
+   "subtitle": "Day 5",
+   "blocks": [],
+   "notes": "Welcome to Day 5 of Intellectual Property Law training. Today's topic is trade secrets: what they are, how the law protects them, and what a legal VA does to support trade secret matters."
+  },
+  {
+   "layout": "content",
+   "kicker": "Day 5",
+   "title": "Objective",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "Understand the concept of trade secrets and why they are critical to businesses."
+    }
+   ],
+   "notes": "Our objective today is simple: understand what a trade secret is and why it matters so much to a business. Keep this in mind as we go through the law, the examples, and the workflows."
+  },
+  {
+   "layout": "content",
+   "kicker": "Day 5",
+   "title": "Training Agenda: Trade Secrets",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Introduction to Trade Secrets",
+      "The Architecture of Trade Secret Law",
+      "Categories & Examples of Trade Secrets",
+      "Trade Secret Protection Requirements",
+      "Trade Secret Lifecycle Management",
+      "Economic Rights vs. Moral Rights in Trade Secrets",
+      "Trade Secret Enforcement Basics",
+      "Legal VA Workflow Checklist",
+      "Forms and Documents in IP Law"
+     ]
+    }
+   ],
+   "notes": "Here is today's agenda. We start with an introduction and the legal framework, then look at categories and examples, protection requirements, and lifecycle management. We then compare economic and moral rights, cover enforcement basics, and finish with the legal VA workflow checklist and the forms and documents used in IP law."
+  },
+  {
+   "layout": "content",
+   "kicker": "Introduction",
+   "title": "What Is a Trade Secret?",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "A trade secret is any information that:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Has economic value from being secret;",
+      "Is not generally known or readily ascertainable by others; and",
+      "Is subject to reasonable efforts to maintain secrecy."
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Examples: Formulas, Processes, Algorithms, Client lists, Internal Workflows."
+    }
+   ],
+   "notes": "A trade secret is information that is valuable because it is secret, is not generally known or easy to figure out, and is protected by reasonable efforts to keep it secret. All three parts must be present. Examples include formulas, processes, algorithms, client lists, and internal workflows."
+  },
+  {
+   "layout": "content",
+   "kicker": "Introduction",
+   "title": "Legal Framework",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Uniform Trade Secrets Act (UTSA): State-level protection for misappropriation.",
+      "Defend Trade Secrets Act (DTSA, 2016): Federal civil enforcement; allows federal lawsuits and ex parte seizure.",
+      "Economic Espionage Act (EEA, 1996): Criminal liability for theft benefiting foreign entities."
+     ]
+    }
+   ],
+   "notes": "Three laws form the framework. The UTSA gives state-level protection against misappropriation. The DTSA from 2016 adds federal civil enforcement, including federal lawsuits and ex parte seizure. The EEA from 1996 makes theft that benefits foreign entities a federal crime."
+  },
+  {
+   "layout": "content",
+   "kicker": "Introduction",
+   "title": "Why Trade Secrets Matter",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Protects competitive advantage.",
+      "Avoids public disclosure required by patents.",
+      "Can remain protected indefinitely if secrecy is maintained.",
+      "Loss or theft can result in significant financial and reputational harm."
+     ]
+    }
+   ],
+   "notes": "Trade secrets matter because they protect a company's competitive advantage. Unlike patents, they do not require public disclosure, and they can last indefinitely as long as secrecy is kept. If a trade secret is lost or stolen, the business can suffer serious financial and reputational harm."
+  },
+  {
+   "layout": "content",
+   "kicker": "Introduction",
+   "title": "Categories and Examples",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Category — Examples"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Formulas — Coca-Cola recipe, chemical compounds",
+      "Processes — Manufacturing steps, proprietary algorithms",
+      "Business Information — Client lists, pricing models, vendor lists",
+      "Operational Know-How — SOPs, quality control methods",
+      "R&D — Prototypes, software source code"
+     ]
+    }
+   ],
+   "notes": "Trade secrets fall into a few broad categories. Formulas like the Coca-Cola recipe, processes like manufacturing steps or algorithms, business information like client and vendor lists, operational know-how like SOPs, and R&D such as prototypes and source code. Ask the group for an example from each category."
+  },
+  {
+   "layout": "content",
+   "kicker": "Trade Secret Law",
+   "title": "The Architecture of U.S. Trade Secrets Law",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Trade secrets are primarily governed by state and federal law:"
+    },
+    {
+     "type": "h",
+     "text": "Law / Framework — Description · Key Notes for VAs"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Uniform Trade Secrets Act (UTSA) — Adopted by most states; defines trade secret, misappropriation, and remedies · Track which state law applies; maintain state-specific compliance files",
+      "Defend Trade Secrets Act (DTSA, 2016) — Federal civil enforcement; allows federal lawsuits and ex parte seizure · Organize federal filings, assist with TRO/ex parte seizure documentation",
+      "Economic Espionage Act (EEA, 1996) — Criminal statute for theft benefiting foreign entities · Maintain chain-of-custody and evidence logs if criminal component arises",
+      "State-specific Add-ons — Some states add protections or restrictions, e.g., CA employee mobility rules · Legal VAs must flag jurisdiction-specific requirements"
+     ]
+    }
+   ],
+   "notes": "This table maps each law to what it means for a VA. For the UTSA, track which state's law applies. For the DTSA, organize federal filings and support TRO or seizure paperwork. For the EEA, keep chain-of-custody and evidence logs. And always flag state-specific rules, such as California's employee mobility rules."
+  },
+  {
+   "layout": "content",
+   "kicker": "Trade Secret Law",
+   "title": "Key Legal Concepts: Trade Secret Definition",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Information with economic value from secrecy",
+      "Not generally known",
+      "Subject to reasonable efforts to maintain secrecy"
+     ]
+    }
+   ],
+   "notes": "The first key concept is the legal definition. Information qualifies when it has economic value because it is secret, is not generally known, and is protected by reasonable secrecy efforts. If any one of these is missing, protection can fail."
+  },
+  {
+   "layout": "content",
+   "kicker": "Trade Secret Law",
+   "title": "Key Legal Concepts: Misappropriation",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Acquisition by improper means (theft, hacking, bribery)",
+      "Disclosure or use of a trade secret without consent",
+      "Retention after termination without authorization"
+     ]
+    }
+   ],
+   "notes": "Misappropriation is the wrong the law protects against. It includes getting a secret by improper means such as theft, hacking, or bribery, using or disclosing it without consent, and keeping it after employment ends without permission."
+  },
+  {
+   "layout": "content",
+   "kicker": "Trade Secret Law",
+   "title": "Key Legal Concepts: Reasonable Measures",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "NDAs, access control, physical and digital security, labeling, employee training."
+    }
+   ],
+   "notes": "Reasonable measures are the steps a company takes to keep information secret. These include NDAs, access controls, physical and digital security, labeling documents, and training employees. Without them, a court may find the information was never a protected secret."
+  },
+  {
+   "layout": "content",
+   "kicker": "Trade Secret Law",
+   "title": "Key Legal Concepts: Reverse Engineering & Independent Development",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Lawful unless obtained through improper means",
+      "VA must document internal development processes to protect against claims"
+     ]
+    }
+   ],
+   "notes": "Reverse engineering a product or developing the same idea independently is lawful, as long as no improper means were used. That is why VAs document internal development processes, so the company can prove its work was its own if someone makes a claim."
+  },
+  {
+   "layout": "content",
+   "kicker": "Trade Secret Law",
+   "title": "Key Legal Concepts: Inevitable Disclosure Doctrine",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Some states recognize that a former employee may be \"inevitably\" going to disclose secrets",
+      "Legal VA may assist in preparing protective documentation or internal memos"
+     ]
+    }
+   ],
+   "notes": "Some states recognize the inevitable disclosure doctrine: a former employee moving to a competitor may be unable to avoid using what they know. Not every state accepts it. A legal VA may help prepare protective documentation or internal memos when this issue comes up."
+  },
+  {
+   "layout": "content",
+   "kicker": "Trade Secret Law",
+   "title": "Rights and Remedies",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Owner Rights: Prevent disclosure, use, or theft; seek injunctions and damages."
+    },
+    {
+     "type": "h",
+     "text": "Remedies under DTSA / UTSA"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Injunctions",
+      "Compensatory and punitive damages",
+      "Ex parte seizure (DTSA-specific)",
+      "Attorney's fees for bad faith"
+     ]
+    }
+   ],
+   "notes": "The owner of a trade secret can act to prevent disclosure, use, or theft. Remedies include injunctions, compensatory and punitive damages, ex parte seizure under the DTSA, and attorney's fees where there was bad faith."
+  },
+  {
+   "layout": "content",
+   "kicker": "Categories & Examples",
+   "title": "Formulas & Recipes",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Examples",
+       "text": "Coca-Cola recipe, chemical compounds, proprietary food formulas"
+      },
+      {
+       "title": "Protection Measures",
+       "text": "Restricted access (vaults, encrypted files); NDAs for all employees and contractors; physical security measures"
+      },
+      {
+       "title": "VA Notes / Tasks",
+       "text": "Track access logs, maintain NDAs, label documents \"Confidential\""
+      }
+     ]
+    }
+   ],
+   "notes": "Formulas and recipes are classic trade secrets. They are protected with restricted access, NDAs for everyone who touches them, and physical security. The VA's job is to track access logs, keep NDAs current, and label documents as confidential."
+  },
+  {
+   "layout": "content",
+   "kicker": "Categories & Examples",
+   "title": "Processes & Methods",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Examples",
+       "text": "Manufacturing steps, proprietary algorithms, software processes"
+      },
+      {
+       "title": "Protection Measures",
+       "text": "SOP documentation with access control; digital encryption, version control; internal training for employees"
+      },
+      {
+       "title": "VA Notes / Tasks",
+       "text": "Maintain SOPs, monitor version changes, control folder access"
+      }
+     ]
+    }
+   ],
+   "notes": "Processes and methods include manufacturing steps, algorithms, and software processes. They are protected with access-controlled SOPs, encryption, version control, and training. VAs maintain the SOPs, watch version changes, and control folder access."
+  },
+  {
+   "layout": "content",
+   "kicker": "Categories & Examples",
+   "title": "Business Information",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Examples",
+       "text": "Client lists, pricing models, vendor contracts, marketing strategies"
+      },
+      {
+       "title": "Protection Measures",
+       "text": "NDAs and confidentiality agreements; limit sharing to authorized personnel; password-protected digital storage"
+      },
+      {
+       "title": "VA Notes / Tasks",
+       "text": "Organize confidential spreadsheets, track sharing, ensure NDA compliance"
+      }
+     ]
+    }
+   ],
+   "notes": "Business information covers client lists, pricing models, vendor contracts, and marketing strategies. It is protected with NDAs, limited sharing, and password-protected storage. VAs organize confidential spreadsheets, track who it is shared with, and check NDA compliance."
+  },
+  {
+   "layout": "content",
+   "kicker": "Categories & Examples",
+   "title": "Operational Know-How",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Examples",
+       "text": "Internal workflows, quality control procedures"
+      },
+      {
+       "title": "Protection Measures",
+       "text": "Restricted-access documentation; employee acknowledgment forms; regular audits and monitoring"
+      },
+      {
+       "title": "VA Notes / Tasks",
+       "text": "Maintain access logs, audit document usage, update SOP compliance records"
+      }
+     ]
+    }
+   ],
+   "notes": "Operational know-how is the way a company does its work, such as internal workflows and quality control. It is protected through restricted documentation, employee acknowledgment forms, and audits. VAs keep access logs, audit usage, and update compliance records."
+  },
+  {
+   "layout": "content",
+   "kicker": "Categories & Examples",
+   "title": "Research & Development",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Examples",
+       "text": "Product prototypes, software code, lab results"
+      },
+      {
+       "title": "Protection Measures",
+       "text": "Limited circulation, \"need-to-know\" policy; digital watermarks or encryption; physical security for prototypes"
+      },
+      {
+       "title": "VA Notes / Tasks",
+       "text": "Track drafts, maintain secure repositories, log access history"
+      }
+     ]
+    }
+   ],
+   "notes": "R&D includes prototypes, software code, and lab results. It is protected with need-to-know policies, watermarks or encryption, and physical security. VAs track drafts, maintain secure repositories, and log access history."
+  },
+  {
+   "layout": "content",
+   "kicker": "Protection Requirements",
+   "title": "Trade Secret Protection Requirements: Key Points",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Trade secret protection needs proactive measures beyond simple labeling.",
+      "Legal VAs are essential for documenting and enforcing protection.",
+      "Inadequate secrecy measures can nullify trade secret protection.",
+      "Strategies must address physical, digital, and human factors."
+     ]
+    }
+   ],
+   "notes": "Protecting a trade secret takes more than stamping 'confidential' on it. Legal VAs play a key role in documenting and enforcing protection. Weak secrecy measures can cancel protection entirely, so strategies must cover physical, digital, and human factors."
+  },
+  {
+   "layout": "content",
+   "kicker": "Protection Requirements",
+   "title": "Trade Secret Protection Requirements: Red Flags",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Unsecured files or public sharing links.",
+      "Employees retaining files after termination or resignation.",
+      "Vendors or contractors requesting excessive access.",
+      "Lack of NDAs or unsigned acknowledgments.",
+      "Frequent downloads outside normal business hours."
+     ]
+    }
+   ],
+   "notes": "Watch for these red flags: unsecured files or public links, former employees keeping files, vendors asking for more access than they need, missing or unsigned NDAs, and unusual download activity outside business hours. Flag any of these to the supervising attorney."
+  },
+  {
+   "layout": "content",
+   "kicker": "Protection Requirements",
+   "title": "Criterion 1: Information Must Have Economic Value from Secrecy",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "A trade secret must meet three core criteria under UTSA and DTSA:"
+    },
+    {
+     "type": "p",
+     "text": "The information provides a competitive advantage because it is not publicly known."
+    },
+    {
+     "type": "callout",
+     "text": "VA Role: Track sensitive data and ensure it is flagged in the company's inventory."
+    }
+   ],
+   "notes": "A trade secret must meet three criteria under the UTSA and DTSA. The first is economic value from secrecy: the information gives a competitive edge because others do not know it. The VA tracks this sensitive data and makes sure it is flagged in the company's inventory."
+  },
+  {
+   "layout": "content",
+   "kicker": "Protection Requirements",
+   "title": "Criterion 2: Information Must Not Be Generally Known or Readily Ascertainable",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "A trade secret must meet three core criteria under UTSA and DTSA:"
+    },
+    {
+     "type": "p",
+     "text": "Cannot be common knowledge or easily reverse-engineered without improper means."
+    },
+    {
+     "type": "callout",
+     "text": "VA Role: Maintain records of access restrictions and who can view the information."
+    }
+   ],
+   "notes": "The second criterion is that the information is not generally known or easy to work out. If it is common knowledge or can easily be reverse-engineered, it does not qualify. The VA keeps records of access restrictions and who is allowed to view the information."
+  },
+  {
+   "layout": "content",
+   "kicker": "Protection Requirements",
+   "title": "Criterion 3: Owner Must Take Reasonable Measures to Maintain Secrecy",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "A trade secret must meet three core criteria under UTSA and DTSA:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Digital security: password protection, encryption, limited access to drives and servers.",
+      "Policies & Agreements: NDAs, Confidentiality Agreements, Employee Handbooks."
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "VA Role: Implement access controls, maintain NDAs, label confidential documents, and monitor adherence."
+    }
+   ],
+   "notes": "The third criterion is reasonable measures to keep the secret. That means digital security such as passwords and encryption, plus policies and agreements like NDAs and handbooks. The VA implements access controls, maintains NDAs, labels documents, and monitors compliance."
+  },
+  {
+   "layout": "content",
+   "kicker": "Practical Protection Measures",
+   "title": "NDAs / Confidentiality Agreements",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Description",
+       "text": "Legally bind employees, contractors, and vendors to secrecy."
+      },
+      {
+       "title": "VA Responsibilities",
+       "text": "Draft, track, and file agreements; ensure signatures before access."
+      }
+     ]
+    }
+   ],
+   "notes": "NDAs and confidentiality agreements legally bind employees, contractors, and vendors to secrecy. The VA drafts, tracks, and files these agreements, and makes sure they are signed before anyone gets access."
+  },
+  {
+   "layout": "content",
+   "kicker": "Practical Protection Measures",
+   "title": "Document Labeling",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Description",
+       "text": "\"Confidential\" or \"Trade Secret\" on digital and physical copies."
+      },
+      {
+       "title": "VA Responsibilities",
+       "text": "Apply labels consistently; maintain version control."
+      }
+     ]
+    }
+   ],
+   "notes": "Every digital and physical copy of sensitive material should be labeled 'Confidential' or 'Trade Secret'. The VA applies labels consistently and keeps version control in order."
+  },
+  {
+   "layout": "content",
+   "kicker": "Practical Protection Measures",
+   "title": "Access Control",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Description",
+       "text": "Limit access to need-to-know personnel only."
+      },
+      {
+       "title": "VA Responsibilities",
+       "text": "Manage folder permissions, login credentials, MFA access."
+      }
+     ]
+    }
+   ],
+   "notes": "Access control limits information to people who need to know it. The VA manages folder permissions, login credentials, and multi-factor authentication."
+  },
+  {
+   "layout": "content",
+   "kicker": "Practical Protection Measures",
+   "title": "Physical Security",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Description",
+       "text": "Lock offices, cabinets, and devices."
+      },
+      {
+       "title": "VA Responsibilities",
+       "text": "Track physical keys/devices; maintain logs for sensitive areas."
+      }
+     ]
+    }
+   ],
+   "notes": "Physical security means locking offices, cabinets, and devices. The VA tracks keys and devices and keeps logs for sensitive areas."
+  },
+  {
+   "layout": "content",
+   "kicker": "Practical Protection Measures",
+   "title": "Digital Security",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Description",
+       "text": "Encryption, secure file sharing, monitoring downloads."
+      },
+      {
+       "title": "VA Responsibilities",
+       "text": "Monitor access logs; audit unusual activity; coordinate with IT."
+      }
+     ]
+    }
+   ],
+   "notes": "Digital security covers encryption, secure file sharing, and download monitoring. The VA reviews access logs, audits unusual activity, and works with IT when something looks wrong."
+  },
+  {
+   "layout": "content",
+   "kicker": "Practical Protection Measures",
+   "title": "Employee Training",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Description",
+       "text": "Educate staff on handling confidential info."
+      },
+      {
+       "title": "VA Responsibilities",
+       "text": "Maintain attendance records, distribute policies, update training logs."
+      }
+     ]
+    }
+   ],
+   "notes": "Employees need training on handling confidential information. The VA keeps attendance records, distributes policies, and updates training logs, which also serve as proof of reasonable measures."
+  },
+  {
+   "layout": "content",
+   "kicker": "Practical Protection Measures",
+   "title": "Audit & Monitoring",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Description",
+       "text": "Periodic review of access and usage."
+      },
+      {
+       "title": "VA Responsibilities",
+       "text": "Conduct regular audits; document findings; flag potential breaches."
+      }
+     ]
+    }
+   ],
+   "notes": "Regular audits review who accessed what and how it was used. The VA conducts these audits, documents the findings, and flags any potential breach."
+  },
+  {
+   "layout": "content",
+   "kicker": "Practical Protection Measures",
+   "title": "Offboarding Protocols",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Description",
+       "text": "Reclaim devices, revoke access, confirm deletion."
+      },
+      {
+       "title": "VA Responsibilities",
+       "text": "Ensure departing employees return all materials; update access lists."
+      }
+     ]
+    }
+   ],
+   "notes": "When someone leaves, reclaim devices, revoke access, and confirm deletion of files. The VA makes sure departing employees return everything and updates the access lists right away."
+  },
+  {
+   "layout": "content",
+   "kicker": "Trade Secret Lifecycle Management",
+   "title": "Stage: Identifying Trade Secrets",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Purpose: Determine what constitutes a trade secret."
+    },
+    {
+     "type": "h",
+     "text": "VA Tasks"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Maintain a Trade Secret Inventory listing category, description, and owner.",
+      "Flag sensitive documents, spreadsheets, source code, and prototypes.",
+      "Assign access permissions according to the \"need-to-know\" principle."
+     ]
+    }
+   ],
+   "notes": "The first stage of the lifecycle is identifying what counts as a trade secret. The VA keeps a trade secret inventory with category, description, and owner, flags sensitive materials, and assigns access on a need-to-know basis."
+  },
+  {
+   "layout": "content",
+   "kicker": "Trade Secret Lifecycle Management",
+   "title": "Stage: Protection Implementation",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Purpose: Apply legal and practical measures to protect secrets."
+    },
+    {
+     "type": "h",
+     "text": "VA Tasks"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Ensure NDAs are signed by employees, contractors, and vendors.",
+      "Label all sensitive documents as \"Confidential\" or \"Trade Secret.\"",
+      "Set folder permissions, passwords, and encryption on digital files.",
+      "Track physical security measures for prototypes, labs, or storage areas."
+     ]
+    }
+   ],
+   "notes": "Next comes protection implementation: putting legal and practical measures in place. The VA confirms NDAs are signed, labels sensitive documents, sets permissions, passwords and encryption, and tracks physical security for prototypes and storage areas."
+  },
+  {
+   "layout": "content",
+   "kicker": "Trade Secret Lifecycle Management",
+   "title": "Stage: Monitoring & Access Control",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Purpose: Prevent unauthorized disclosure or misuse."
+    },
+    {
+     "type": "h",
+     "text": "VA Tasks"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Conduct periodic audits of document access logs.",
+      "Monitor unusual download or sharing activity.",
+      "Maintain records of who accessed sensitive information and when.",
+      "Update permissions as roles or projects change."
+     ]
+    }
+   ],
+   "notes": "Once protections are in place, they must be monitored. The VA audits access logs, watches for unusual downloads or sharing, records who accessed what and when, and updates permissions as roles change."
+  },
+  {
+   "layout": "content",
+   "kicker": "Trade Secret Lifecycle Management",
+   "title": "Stage: Employee Onboarding & Offboarding",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Purpose: Protect trade secrets during staffing changes."
+    },
+    {
+     "type": "h",
+     "text": "VA Tasks"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Onboarding: Execute NDAs, distribute confidentiality policies, provide training.",
+      "Offboarding: Reclaim company devices, revoke access, confirm deletion of digital files, document exit checklist."
+     ]
+    }
+   ],
+   "notes": "Staffing changes are a high-risk moment. At onboarding, the VA executes NDAs, shares confidentiality policies, and arranges training. At offboarding, the VA reclaims devices, revokes access, confirms files are deleted, and documents the exit checklist."
+  },
+  {
+   "layout": "content",
+   "kicker": "Trade Secret Lifecycle Management",
+   "title": "Stage: Incident Response",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Purpose: React promptly to potential misappropriation or breaches."
+    },
+    {
+     "type": "h",
+     "text": "VA Tasks"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Lock down affected accounts and files.",
+      "Preserve logs, emails, and evidence of unauthorized access.",
+      "Prepare initial documentation for legal review (cease-and-desist letters, TROs).",
+      "Assist attorneys in compiling exhibits and timelines."
+     ]
+    }
+   ],
+   "notes": "When a breach or misappropriation is suspected, speed matters. The VA locks down affected accounts, preserves logs and emails as evidence, prepares initial documents such as cease-and-desist letters or TRO drafts for attorney review, and helps compile exhibits and timelines."
+  },
+  {
+   "layout": "content",
+   "kicker": "Trade Secret Lifecycle Management",
+   "title": "Stage: Ongoing Policy Maintenance",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Purpose: Ensure trade secrets remain protected over time."
+    },
+    {
+     "type": "h",
+     "text": "VA Tasks"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Review and update SOPs and internal policies regularly.",
+      "Implement lessons learned from audits or incidents.",
+      "Track regulatory changes (state UTSA or federal DTSA updates)."
+     ]
+    }
+   ],
+   "notes": "Protection is ongoing. The VA reviews and updates SOPs and policies, applies lessons from audits and incidents, and tracks changes in state UTSA or federal DTSA law."
+  },
+  {
+   "layout": "content",
+   "kicker": "Economic vs. Moral Rights",
+   "title": "Economic Rights in Trade Secrets",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Economic rights relate to the financial and competitive value of the trade secret. They allow the owner to:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Prevent others from using or disclosing the trade secret.",
+      "License or sell the trade secret to third parties.",
+      "Seek damages or injunctive relief in case of misappropriation."
+     ]
+    }
+   ],
+   "notes": "Economic rights are about the money and competitive value of a trade secret. The owner can stop others from using or disclosing it, license or sell it, and seek damages or an injunction if it is misappropriated."
+  },
+  {
+   "layout": "content",
+   "kicker": "Economic vs. Moral Rights",
+   "title": "Economic Rights: VA Responsibilities",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Track ownership and licensing agreements.",
+      "Maintain access and audit logs to demonstrate reasonable protection.",
+      "Document financial impacts in cases of misappropriation for attorney review.",
+      "Assist in drafting cease-and-desist letters or enforcement notices."
+     ]
+    }
+   ],
+   "notes": "To support economic rights, the VA tracks ownership and licensing agreements, keeps access and audit logs that prove reasonable protection, documents financial impact if there is misappropriation, and helps draft cease-and-desist letters or enforcement notices."
+  },
+  {
+   "layout": "content",
+   "kicker": "Economic vs. Moral Rights",
+   "title": "Moral Rights in Trade Secrets",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Moral rights are more limited in trade secrets than in copyright or patent law. They primarily relate to:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Recognition of the creator or inventor of the trade secret (if applicable internally).",
+      "Ethical obligations to respect confidentiality.",
+      "Employee obligations to not misappropriate or exploit secrets."
+     ]
+    }
+   ],
+   "notes": "Moral rights play a smaller role in trade secrets than in copyright or patents. They mostly concern internal recognition of the creator, the ethical duty to keep confidences, and employees' duty not to misuse secrets."
+  },
+  {
+   "layout": "content",
+   "kicker": "Economic vs. Moral Rights",
+   "title": "Moral Rights: VA Responsibilities",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Track employee acknowledgments and NDAs to document obligations.",
+      "Maintain records of internal credit or attribution if required.",
+      "Monitor compliance with internal codes of conduct regarding trade secrets."
+     ]
+    }
+   ],
+   "notes": "For moral rights, the VA tracks employee acknowledgments and NDAs, keeps records of internal credit or attribution where needed, and monitors compliance with the company's code of conduct on trade secrets."
+  },
+  {
+   "layout": "content",
+   "kicker": "Economic vs. Moral Rights",
+   "title": "Key Differences",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Aspect — Economic Rights · Moral Rights"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Purpose — Protect financial and competitive interests · Protect ethical/creator obligations",
+      "Enforceable? — Yes, through civil remedies (injunctions, damages) · Limited; usually internal or contractual enforcement",
+      "VA Role — Track ownership, licensing, audits, enforcement support · Track compliance, NDAs, and employee acknowledgments"
+     ]
+    }
+   ],
+   "notes": "Here are the key differences side by side. Economic rights protect financial interests and are enforced in court through injunctions and damages. Moral rights protect ethical and creator obligations and are mostly enforced internally or by contract. The VA's tasks differ accordingly."
+  },
+  {
+   "layout": "content",
+   "kicker": "Enforcement Basics",
+   "title": "What Constitutes Misappropriation",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Trade secret misappropriation occurs when someone:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Acquires a trade secret improperly (theft, bribery, hacking).",
+      "Discloses or uses a trade secret without consent.",
+      "Retains trade secret information after termination without authorization."
+     ]
+    }
+   ],
+   "notes": "Misappropriation happens when someone acquires a trade secret improperly, uses or discloses it without consent, or keeps it after leaving without permission. Any one of these can support an enforcement action."
+  },
+  {
+   "layout": "content",
+   "kicker": "Enforcement Basics",
+   "title": "What Constitutes Misappropriation: VA Role",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Monitor access and sharing of sensitive information.",
+      "Flag suspicious activity or breaches for attorney review.",
+      "Maintain logs for potential evidence in enforcement actions."
+     ]
+    }
+   ],
+   "notes": "The VA's role is to monitor access and sharing of sensitive information, flag anything suspicious to the attorney, and keep logs that can later serve as evidence."
+  },
+  {
+   "layout": "content",
+   "kicker": "Enforcement Basics",
+   "title": "Enforcement Remedies: Injunctions",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Description",
+       "text": "Court orders to stop further use or disclosure."
+      },
+      {
+       "title": "VA Responsibilities",
+       "text": "Prepare supporting documentation, maintain evidence logs."
+      }
+     ]
+    }
+   ],
+   "notes": "An injunction is a court order stopping further use or disclosure of the trade secret. The VA prepares supporting documents and keeps the evidence logs the attorney will rely on."
+  },
+  {
+   "layout": "content",
+   "kicker": "Enforcement Basics",
+   "title": "Enforcement Remedies: Compensatory Damages",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Description",
+       "text": "Compensation for financial loss caused by misappropriation."
+      },
+      {
+       "title": "VA Responsibilities",
+       "text": "Track financial records and damages calculations."
+      }
+     ]
+    }
+   ],
+   "notes": "Compensatory damages pay the owner back for financial losses caused by the misappropriation. The VA tracks the financial records and damages calculations that support the claim."
+  },
+  {
+   "layout": "content",
+   "kicker": "Enforcement Basics",
+   "title": "Enforcement Remedies: Punitive Damages",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Description",
+       "text": "Additional damages to punish willful misconduct."
+      },
+      {
+       "title": "VA Responsibilities",
+       "text": "Document breach circumstances and supporting evidence."
+      }
+     ]
+    }
+   ],
+   "notes": "Punitive damages are extra damages meant to punish willful misconduct. The VA documents the circumstances of the breach and gathers the supporting evidence that shows it was willful."
+  },
+  {
+   "layout": "content",
+   "kicker": "Enforcement Basics",
+   "title": "Enforcement Remedies: Ex Parte Seizure (DTSA)",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Description",
+       "text": "Immediate seizure of property or materials to prevent dissemination."
+      },
+      {
+       "title": "VA Responsibilities",
+       "text": "Assist in locating, securing, and cataloging documents and devices."
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "An ex parte action or communication is one where only one party to a legal matter is present, heard, or communicating with the court without the other party being notified or given a chance to participate."
+    }
+   ],
+   "notes": "Under the DTSA, a court can order immediate seizure of property to stop a secret from spreading. It is ex parte, meaning only one side is heard before the order is made. The VA helps locate, secure, and catalog the documents and devices involved."
+  },
+  {
+   "layout": "content",
+   "kicker": "Enforcement Basics",
+   "title": "Enforcement Remedies: Attorney's Fees",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Description",
+       "text": "Awarded in bad faith or willful misappropriation cases."
+      },
+      {
+       "title": "VA Responsibilities",
+       "text": "Maintain records of communications and actions to support claims."
+      }
+     ]
+    }
+   ],
+   "notes": "Courts may award attorney's fees where there was bad faith or willful misappropriation. The VA keeps records of communications and actions that support a fee claim."
+  },
+  {
+   "layout": "content",
+   "kicker": "Enforcement Basics",
+   "title": "Federal vs. State Enforcement",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Federal (DTSA)",
+       "text": "Civil enforcement, ex parte seizures, and whistleblower protections."
+      },
+      {
+       "title": "State (UTSA)",
+       "text": "Varies by state; defines misappropriation, damages, and injunctive relief."
+      }
+     ]
+    },
+    {
+     "type": "h",
+     "text": "VA Role"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Track jurisdiction-specific requirements.",
+      "Maintain copies of state statutes relevant to cases.",
+      "Organize files for federal vs. state filings."
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Defend Trade Secrets Act (DTSA). Enacted: 2016. Citation: 18 U.S.C. § 1836 et seq. The DTSA is the federal law that allows businesses and individuals to bring civil lawsuits for trade secret misappropriation in federal court."
+    }
+   ],
+   "notes": "Trade secrets can be enforced federally under the DTSA or at state level under the UTSA. The DTSA, codified at 18 U.S.C. section 1836, lets owners sue in federal court. The VA tracks jurisdiction-specific requirements, keeps relevant state statutes on hand, and organizes federal and state filings separately."
+  },
+  {
+   "layout": "content",
+   "kicker": "Enforcement Basics",
+   "title": "Legal VA Tasks in Enforcement",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Evidence Preservation",
+       "text": "Maintain chain-of-custody for digital files."
+      },
+      {
+       "title": "Exhibit Preparation",
+       "text": "Compile timelines, emails, contracts, and access logs."
+      },
+      {
+       "title": "Document Drafting Support",
+       "text": "Assist in creating cease-and-desist letters, notices, or filings."
+      },
+      {
+       "title": "Monitoring Compliance",
+       "text": "Track whether court orders, injunctions, or settlements are adhered to."
+      },
+      {
+       "title": "Coordination",
+       "text": "Work with IT, security, and attorneys to secure sensitive data during investigations."
+      }
+     ]
+    }
+   ],
+   "notes": "In enforcement, the VA preserves evidence with a clear chain of custody, prepares exhibits like timelines and access logs, supports drafting of cease-and-desist letters and filings, tracks compliance with court orders, and coordinates with IT, security, and attorneys."
+  },
+  {
+   "layout": "content",
+   "kicker": "Enforcement Basics",
+   "title": "Best Practices for Legal VAs",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Keep a centralized repository of all trade secret-related documents.",
+      "Maintain up-to-date access logs and audit trails.",
+      "Flag unusual or suspicious activity immediately.",
+      "Track deadlines for filing enforcement actions (statutes of limitation).",
+      "Assist attorneys with preparation for hearings, TROs, and Ex Parte motions."
+     ]
+    }
+   ],
+   "notes": "Best practices: keep all trade secret documents in one central repository, keep access logs and audit trails current, flag suspicious activity right away, track statute of limitations deadlines, and help attorneys prepare for hearings, TROs, and ex parte motions."
+  },
+  {
+   "layout": "content",
+   "kicker": "Enforcement Basics",
+   "title": "Key Points",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Trade secret enforcement relies on quick detection, proper documentation, and legal action.",
+      "Legal VAs are essential in documenting breaches, supporting litigation, and ensuring compliance.",
+      "Maintaining reasonable measures of secrecy strengthens legal remedies."
+     ]
+    }
+   ],
+   "notes": "To sum up enforcement: success depends on quick detection, good documentation, and timely legal action. Legal VAs are central to documenting breaches and supporting litigation, and strong secrecy measures make the legal remedies stronger."
+  },
+  {
+   "layout": "content",
+   "kicker": "Legal VA Workflow Checklist",
+   "title": "Intake & Information Gathering",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Receive client background on business, operations, and sensitive information.",
+      "Identify categories of potential trade secrets: Technical (algorithms, formulas, processes, prototypes); Business (pricing, customer lists, marketing strategies); Operational (SOPs, supplier terms).",
+      "Confirm whether any trade secrets are already documented or tagged internally.",
+      "Request copies of current agreements: NDAs (employee, vendor, contractor); employment agreements; IP/confidentiality policies; vendor and licensing contracts."
+     ]
+    }
+   ],
+   "notes": "The workflow starts with intake. Gather background on the client's business and sensitive information, identify technical, business, and operational trade secrets, check what is already documented, and request copies of NDAs, employment agreements, policies, and vendor contracts."
+  },
+  {
+   "layout": "content",
+   "kicker": "Legal VA Workflow Checklist",
+   "title": "Classification & Documentation Support",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Help categorize information into: high-value trade secrets; standard confidential information.",
+      "Assist in preparing or updating a Trade Secret Inventory spreadsheet: description (non-sensitive summary); category; location/owner; access permissions; date last reviewed.",
+      "Flag missing documentation or unclear ownership for attorney review."
+     ]
+    }
+   ],
+   "notes": "Next, help classify information as high-value trade secrets or standard confidential information. Build or update the trade secret inventory with a non-sensitive description, category, owner, access permissions, and review date. Flag any missing documents or unclear ownership for the attorney."
+  },
+  {
+   "layout": "content",
+   "kicker": "Legal VA Workflow Checklist",
+   "title": "Reasonable Measures Compliance Check",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Verify that confidentiality measures are in place: marking practices (e.g., \"CONFIDENTIAL – TRADE SECRET\"); digital access controls (passwords, permissions).",
+      "Assist attorney in auditing: employee onboarding/offboarding; device and storage policies; vendor access protocols.",
+      "Identify risks such as: unrestricted shared drives; unsealed storage cabinets; employees without NDAs."
+     ]
+    }
+   ],
+   "notes": "Then check reasonable measures. Verify marking practices and digital access controls, help the attorney audit onboarding, offboarding, device, storage, and vendor policies, and identify risks such as open shared drives, unlocked cabinets, or employees without NDAs."
+  },
+  {
+   "layout": "content",
+   "kicker": "Legal VA Workflow Checklist",
+   "title": "Forms & Document Preparation",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Draft or update templates for attorney review: Mutual NDA; Unilateral NDA; Employee confidentiality agreement; Contractor confidentiality agreement; Trade Secret Policy for Employee Handbook; Data access logs.",
+      "Ensure version control and secure storage of all templates.",
+      "Prepare redacted examples for training or client onboarding."
+     ]
+    }
+   ],
+   "notes": "The VA drafts or updates templates for attorney review, including mutual and unilateral NDAs, employee and contractor confidentiality agreements, the handbook trade secret policy, and data access logs. Keep templates under version control and stored securely, and prepare redacted examples for training."
+  },
+  {
+   "layout": "content",
+   "kicker": "Legal VA Workflow Checklist",
+   "title": "Internal Compliance Monitoring",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Prepare compliance reports: quarterly trade secret review; NDA compliance list; security incident log.",
+      "Maintain and update Access Control Lists.",
+      "Track who has access to which trade secrets.",
+      "Notify attorney of any suspicious internal activity or policy gaps."
+     ]
+    }
+   ],
+   "notes": "For internal compliance, the VA prepares regular reports such as the quarterly trade secret review, the NDA compliance list, and the security incident log. Keep access control lists current, track who can see which secrets, and tell the attorney about any suspicious activity or policy gaps."
+  },
+  {
+   "layout": "content",
+   "kicker": "Legal VA Workflow Checklist",
+   "title": "External Disclosure Support",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Prepare disclosure controls for: sales pitches; vendor negotiations; joint development meetings.",
+      "Verify NDAs are signed before any exchange of sensitive information.",
+      "Track expiration dates and renewal needs of NDAs."
+     ]
+    }
+   ],
+   "notes": "When information must be shared outside the company, for example in sales pitches, vendor negotiations, or joint development meetings, the VA prepares disclosure controls. Confirm NDAs are signed before anything is shared, and track NDA expiration and renewal dates."
+  },
+  {
+   "layout": "content",
+   "kicker": "Incident Response Workflow",
+   "title": "Incident Response Workflow (Misappropriation Alerts)",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Log any incident reports from clients (employee departure, suspicious downloads, leaks).",
+      "Preserve evidence: email trails; time-stamped access logs; screenshots or file metadata.",
+      "Assist in preparing cease-and-desist draft (attorney supervised).",
+      "Prepare a Misappropriation Incident Packet for the attorney: timeline; affected trade secrets; individuals involved; current containment steps."
+     ]
+    }
+   ],
+   "notes": "When a misappropriation alert comes in, log the incident, preserve evidence such as emails, access logs, and file metadata, help draft a cease-and-desist letter under attorney supervision, and prepare a misappropriation incident packet with the timeline, affected secrets, people involved, and containment steps."
+  },
+  {
+   "layout": "content",
+   "kicker": "Incident Response Workflow",
+   "title": "Misappropriation Incident Packet",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "A Misappropriation Incident Packet refers to the comprehensive documentation prepared when reporting the alleged misuse or theft of funds, assets, or property within an organization. It typically consists of a formal incident report form and all supporting evidence gathered during an investigation."
+    }
+   ],
+   "notes": "A misappropriation incident packet is the full set of documents prepared when reporting alleged misuse or theft. It usually includes a formal incident report form plus all the supporting evidence gathered in the investigation."
+  },
+  {
+   "layout": "content",
+   "kicker": "Incident Response Workflow",
+   "title": "Misappropriation Incident Packet: Components",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "A Misappropriation Incident Packet refers to the comprehensive documentation prepared when reporting the alleged misuse or theft of funds, assets, or property within an organization."
+    },
+    {
+     "type": "p",
+     "text": "It typically consists of a formal incident report form and all supporting evidence gathered during an investigation."
+    }
+   ],
+   "notes": "Let's look at the components of the packet. At its core is a formal incident report form, supported by all the evidence gathered. The next few slides walk through each part."
+  },
+  {
+   "layout": "content",
+   "kicker": "Incident Response Workflow",
+   "title": "Packet Components: Incident Report Form",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The packet consolidates all relevant information for review by HR, management, legal counsel, and potentially law enforcement."
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Incident Report Form",
+       "text": "The core document that outlines the nature of the complaint. It should be completed with objective, factual language and answer the 5 W's and one H (What, Where, When, Who, Why, and How)."
+      },
+      {
+       "title": "Detailed Description of Misconduct",
+       "text": "A chronological narrative of what occurred, what was observed, and any immediate actions taken in response."
+      }
+     ]
+    }
+   ],
+   "notes": "The incident report form is the core document. It should use objective, factual language and answer what, where, when, who, why, and how. It is paired with a detailed, chronological description of the misconduct and any immediate actions taken."
+  },
+  {
+   "layout": "content",
+   "kicker": "Incident Response Workflow",
+   "title": "Packet Components: Involved Parties and Witnesses",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The packet consolidates all relevant information for review by HR, management, legal counsel, and potentially law enforcement."
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Identification of Involved Parties",
+       "text": "Names, job titles, and departments of the accused person, the complainant, and any other individuals directly involved."
+      },
+      {
+       "title": "Witness Information and Statements",
+       "text": "Contact information for any witnesses, along with their signed written statements if available."
+      }
+     ]
+    }
+   ],
+   "notes": "The packet identifies everyone involved: the accused, the complainant, and others, with names, titles, and departments. It also includes witness contact details and signed statements where available."
+  },
+  {
+   "layout": "content",
+   "kicker": "Incident Response Workflow",
+   "title": "Packet Components: Loss and Supporting Documentation",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The packet consolidates all relevant information for review by HR, management, legal counsel, and potentially law enforcement."
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Nature and Extent of Loss/Damage",
+       "text": "A clear description of the assets or funds involved and the estimated value of the misappropriation."
+      },
+      {
+       "title": "Supporting Documentation",
+       "text": "All gathered evidence should be attached as appendices. This can include financial records, receipts, email correspondence, surveillance footage, or any other documents that support the claim."
+      }
+     ]
+    }
+   ],
+   "notes": "Describe clearly what assets were involved and their estimated value. Attach all supporting evidence as appendices, such as financial records, emails, receipts, or surveillance footage."
+  },
+  {
+   "layout": "content",
+   "kicker": "Incident Response Workflow",
+   "title": "Packet Components: Signatures and Dates",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The packet consolidates all relevant information for review by HR, management, legal counsel, and potentially law enforcement."
+    },
+    {
+     "type": "p",
+     "text": "Signatures and Dates: The final report should include signatures and dates from the person filing the report, their supervisor, and any HR staff reviewing it, to ensure accountability."
+    }
+   ],
+   "notes": "Finally, the report must be signed and dated by the person filing it, their supervisor, and any HR reviewers. Signatures create accountability and show who reviewed the packet and when."
+  },
+  {
+   "layout": "content",
+   "kicker": "Incident Response Workflow",
+   "title": "Purpose of the Packet",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The primary goal of the packet is to ensure proper documentation, facilitate a thorough investigation, and provide a clear record for legal and compliance requirements."
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Determine facts",
+       "text": "Establish a clear understanding of whether a deliberate misuse of funds occurred, rather than an error or minor mismanagement."
+      },
+      {
+       "title": "Facilitate action",
+       "text": "Provide management and HR with the necessary information to take appropriate disciplinary action, which could range from corrective measures to dismissal or legal action."
+      },
+      {
+       "title": "Prevent recurrence",
+       "text": "Use the findings to implement stronger internal controls and preventive measures to avoid similar incidents in the future."
+      }
+     ]
+    }
+   ],
+   "notes": "The packet has three purposes. It establishes the facts, including whether misuse was deliberate or just an error. It gives management and HR what they need to act. And it helps prevent the same thing from happening again by informing stronger controls."
+  },
+  {
+   "layout": "content",
+   "kicker": "Incident Response Workflow",
+   "title": "Phase 1: Secure the Scene and Preserve Evidence",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Process Flow for Handling a Misappropriation Incident"
+    },
+    {
+     "type": "p",
+     "text": "Under the direction of an attorney or case manager, the VA assists in cataloging and securing initial evidence. This may involve drafting a memo detailing what electronic access was suspended or what physical documents were segregated for review, ensuring the initial chain of custody is noted."
+    }
+   ],
+   "notes": "Phase 1 begins with securing the scene. Under attorney or case manager direction, the VA catalogs and secures initial evidence, for example by drafting a memo listing what access was suspended or which documents were set aside, so the chain of custody starts on record."
+  },
+  {
+   "layout": "content",
+   "kicker": "Incident Response Workflow",
+   "title": "Phase 1: Report, Log, and Prioritize",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Report the Incident",
+       "text": "The VA provides the standardized, attorney-approved incident report form. They ensure the complainant uses factual language and adheres strictly to the firm's reporting policy."
+      },
+      {
+       "title": "Log and Prioritize",
+       "text": "The VA maintains a confidential log of incidents in the case management system, assigning a case ID and marking it for attorney review while tracking all related communications."
+      }
+     ]
+    }
+   ],
+   "notes": "Still in phase 1, the VA provides the attorney-approved incident report form and makes sure the complainant sticks to facts and policy. The VA also logs the incident confidentially in the case management system with a case ID, flags it for attorney review, and tracks all related communications."
+  },
+  {
+   "layout": "content",
+   "kicker": "Incident Response Workflow",
+   "title": "Phase 2: Assemble the Team and Plan the Investigation",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Assemble an Investigation Team",
+       "text": "The VA coordinates schedules and sets up initial kickoff meetings for the internal investigation team (e.g., partners, internal audit, HR representatives). They manage confidentiality agreements for all team members."
+      },
+      {
+       "title": "Plan the Investigation",
+       "text": "The VA drafts the investigation plan outline based on attorney instructions, prepares document request checklists, and organizes digital folders for incoming evidence with strict access controls."
+      }
+     ]
+    }
+   ],
+   "notes": "Phase 2 is investigation and data collection. The VA schedules the kickoff with the investigation team and manages their confidentiality agreements, then drafts the investigation plan outline, document request checklists, and access-controlled evidence folders."
+  },
+  {
+   "layout": "content",
+   "kicker": "Incident Response Workflow",
+   "title": "Phase 2: Gather Evidence and Conduct Interviews",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Gather Data and Evidence",
+       "text": "The VA maintains the Chain of Custody (COC) log for all collected evidence, receiving documents from departments like finance and IT, ensuring items are date-stamped, cataloged, and securely stored."
+      },
+      {
+       "title": "Conduct Interviews",
+       "text": "The VA coordinates interviews, prepares checklists, and may take detailed notes. They also manage the secure signing and filing of witness statements."
+      }
+     ]
+    }
+   ],
+   "notes": "During evidence gathering, the VA keeps the chain of custody log, receives documents from finance, IT, and others, and makes sure everything is date-stamped, cataloged, and stored securely. The VA also coordinates interviews, prepares checklists, takes notes, and handles signed witness statements."
+  },
+  {
+   "layout": "content",
+   "kicker": "Incident Response Workflow",
+   "title": "Phase 2: Analyze Data and Determine Root Cause",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The VA cross-references evidence logs against interview notes and financial records, highlighting discrepancies or missing documents for the supervising attorney's review."
+    }
+   ],
+   "notes": "To help find the root cause, the VA cross-checks evidence logs against interview notes and financial records and highlights any gaps or inconsistencies for the supervising attorney."
+  },
+  {
+   "layout": "content",
+   "kicker": "Incident Response Workflow",
+   "title": "Phase 3: Resolution and Corrective Action Support",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Internal Legal VA Action",
+       "text": "The VA drafts disciplinary letters or termination paperwork based on attorney templates and guidance."
+      },
+      {
+       "title": "External Legal VA Action",
+       "text": "If the firm contacts external authorities, the VA prepares a clean final packet for submission to law enforcement or regulators and keeps a record of all correspondence."
+      }
+     ]
+    }
+   ],
+   "notes": "Phase 3 is resolution. Internally, the VA drafts disciplinary or termination paperwork from attorney templates. If outside authorities are involved, the VA prepares a clean final packet for law enforcement or regulators and logs all correspondence."
+  },
+  {
+   "layout": "content",
+   "kicker": "Incident Response Workflow",
+   "title": "Phase 3: Asset Recovery and Corrective Actions",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Pursue Asset Recovery (if applicable)",
+       "text": "The VA supports the legal team by preparing demand letters, organizing necessary documents for civil litigation, and managing client communication logs for recovery efforts."
+      },
+      {
+       "title": "Implement Corrective Actions and Follow-up",
+       "text": "The VA updates internal compliance calendars with new audit dates, manages the scheduling of mandatory ethics training sessions for employees, and ensures revised policy documents are correctly circulated and acknowledged by staff."
+      }
+     ]
+    }
+   ],
+   "notes": "Where assets can be recovered, the VA prepares demand letters, organizes litigation documents, and keeps client communication logs. For follow-up, the VA adds new audit dates to compliance calendars, schedules ethics training, and makes sure revised policies are circulated and acknowledged."
+  },
+  {
+   "layout": "content",
+   "kicker": "Legal VA Workflow Checklist",
+   "title": "Enforcement Support",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Under attorney direction:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Assist in preparing Demand Letters.",
+      "Organize evidence folders for potential DTSA litigation.",
+      "Prepare charts comparing: what the trade secret is; how it was protected; how it was misappropriated.",
+      "Track litigation deadlines, filings, and next steps."
+     ]
+    }
+   ],
+   "notes": "Under attorney direction, the VA helps prepare demand letters, organizes evidence folders for possible DTSA litigation, and prepares comparison charts showing what the secret is, how it was protected, and how it was taken. The VA also tracks litigation deadlines and next steps."
+  },
+  {
+   "layout": "content",
+   "kicker": "Legal VA Workflow Checklist",
+   "title": "Ongoing Lifecycle Management",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Conduct periodic reviews of: Trade Secret Inventory; NDAs and confidentiality agreements; access permissions; vendor contracts.",
+      "Update documentation when: new processes or formulas are created; employees change roles; vendors gain/lose access.",
+      "Schedule annual Trade Secret Protection Audit."
+     ]
+    }
+   ],
+   "notes": "Lifecycle management never stops. Review the inventory, NDAs, permissions, and vendor contracts periodically. Update documentation whenever new processes are created, employees change roles, or vendors gain or lose access, and schedule an annual protection audit."
+  },
+  {
+   "layout": "content",
+   "kicker": "Legal VA Workflow Checklist",
+   "title": "Deliverables a Legal VA Should Maintain",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Trade Secret Inventory Spreadsheet",
+      "NDA Templates Folder (client-specific + master versions)",
+      "Incident Response Log",
+      "Secure Evidence Folders",
+      "Trade Secret Protection Audit Checklist",
+      "Access Permissions Matrix",
+      "Lifecycle Status Tracker"
+     ]
+    }
+   ],
+   "notes": "These are the deliverables a legal VA should keep up to date: the trade secret inventory, the NDA templates folder, the incident response log, secure evidence folders, the protection audit checklist, the access permissions matrix, and the lifecycle status tracker."
+  },
+  {
+   "layout": "content",
+   "kicker": "Forms and Documents in IP Law",
+   "title": "Patent Law Forms: Utility Patent Application",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "USPTO Patent Application Documents"
+    },
+    {
+     "type": "p",
+     "text": "A Utility Patent Application is filed with the USPTO to legally protect an invention—meaning the inventor gets the exclusive right to make, use, and sell their invention for up to 20 years."
+    }
+   ],
+   "notes": "We now move to forms and documents in IP law, starting with patents. A utility patent application protects an invention and gives the inventor the exclusive right to make, use, and sell it for up to 20 years."
+  },
+  {
+   "layout": "content",
+   "kicker": "Forms and Documents in IP Law",
+   "title": "Patent Law Forms: Provisional Patent Application",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "USPTO Patent Application Documents"
+    },
+    {
+     "type": "p",
+     "text": "A Provisional Patent Application (PPA) is an optional, low-cost, informal patent filing with the USPTO that establishes an early filing date for an invention without requiring a full utility patent application."
+    }
+   ],
+   "notes": "A provisional patent application is an optional, low-cost, informal filing. Its main value is locking in an early filing date without having to prepare a full utility application yet."
+  },
+  {
+   "layout": "content",
+   "kicker": "Forms and Documents in IP Law",
+   "title": "Patent Law Forms: Design Patent Application",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "USPTO Patent Application Documents"
+    },
+    {
+     "type": "p",
+     "text": "A Design Patent Application protects the ornamental appearance of an article—not how it works. It covers the shape, configuration, surface ornamentation, or visual design of a product."
+    },
+    {
+     "type": "callout",
+     "text": "A design patent does not protect function, mechanics, or methods."
+    }
+   ],
+   "notes": "A design patent application protects how a product looks, such as its shape, configuration, or surface ornamentation. It does not protect how the product works, its mechanics, or its methods."
+  },
+  {
+   "layout": "content",
+   "kicker": "Forms and Documents in IP Law",
+   "title": "Patent Law Forms: Plant Patent Application",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "USPTO Patent Application Documents"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Protects a new, distinct, asexually reproduced plant variety (e.g., cuttings, grafting).",
+      "Covers the genetic makeup and characteristics of the plant."
+     ]
+    }
+   ],
+   "notes": "A plant patent protects a new and distinct plant variety reproduced asexually, for example through cuttings or grafting. It covers the plant's genetic makeup and characteristics."
+  },
+  {
+   "layout": "content",
+   "kicker": "Forms and Documents in IP Law",
+   "title": "Patent Filing Forms: Application Data Sheet (ADS)",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Provides the USPTO with basic bibliographic data (inventor info, applicant details, priority claims)."
+    }
+   ],
+   "notes": "The Application Data Sheet gives the USPTO the basic bibliographic information: who the inventors and applicants are and any priority claims. VAs should double-check names and addresses against the client file before filing."
+  },
+  {
+   "layout": "content",
+   "kicker": "Forms and Documents in IP Law",
+   "title": "Patent Filing Forms: Declaration/Oath",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "A signed statement where the inventor swears they are the original creator and acknowledges their duty to disclose relevant information."
+    }
+   ],
+   "notes": "The declaration or oath is the inventor's signed statement that they are the original creator. It also acknowledges their duty to disclose relevant information to the USPTO."
+  },
+  {
+   "layout": "content",
+   "kicker": "Forms and Documents in IP Law",
+   "title": "Patent Filing Forms: Information Disclosure Statement (IDS)",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "A document listing prior art known to the applicant or attorney that may affect patentability."
+    }
+   ],
+   "notes": "The Information Disclosure Statement lists prior art the applicant or attorney knows about that could affect whether the invention is patentable. It supports the duty of disclosure."
+  },
+  {
+   "layout": "content",
+   "kicker": "Forms and Documents in IP Law",
+   "title": "Patent Filing Forms: Assignment Recordation Form (PTO-1595)",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Used to record ownership transfer of a patent or application with the USPTO Assignment Branch."
+    }
+   ],
+   "notes": "Form PTO-1595 records a transfer of ownership of a patent or application with the USPTO Assignment Branch. Recording keeps the chain of ownership clear."
+  },
+  {
+   "layout": "content",
+   "kicker": "Forms and Documents in IP Law",
+   "title": "Patent Filing Forms: Office Action Responses (Attorney-Drafted)",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Formal responses addressing USPTO examiner objections or rejections, drafted by attorneys and supported by VA-prepared documentation and formatting."
+    }
+   ],
+   "notes": "Office action responses answer examiner objections or rejections. Attorneys draft them, and VAs support with documentation and formatting, and by tracking the response deadline."
+  },
+  {
+   "layout": "content",
+   "kicker": "Forms and Documents in IP Law",
+   "title": "International Patent Forms: PCT Request Form (RO/101)",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The main filing document for a PCT international patent application; includes applicant/inventor details, priority claims, and designations for PCT contracting states."
+    }
+   ],
+   "notes": "Form RO/101 is the main filing document for a PCT international application. It includes the applicant and inventor details, priority claims, and designations for PCT contracting states."
+  },
+  {
+   "layout": "content",
+   "kicker": "Forms and Documents in IP Law",
+   "title": "International Patent Forms: Foreign Filing Licenses",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Government authorization (usually from the USPTO) allowing inventors to file patent applications outside the U.S. when the invention was made domestically."
+    }
+   ],
+   "notes": "A foreign filing license is government permission, usually from the USPTO, to file abroad for an invention made in the U.S. Filing abroad without it can cause serious problems, so confirm it is in place."
+  },
+  {
+   "layout": "content",
+   "kicker": "Forms and Documents in IP Law",
+   "title": "International Patent Forms: National Stage Entry Documents",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Documents required to transition a PCT application into individual national or regional patent offices (e.g., USPTO, EPO), typically including translations, fees, and formal declarations."
+    }
+   ],
+   "notes": "National stage entry documents move a PCT application into individual national or regional offices such as the USPTO or EPO. They usually include translations, fees, and formal declarations, each with strict deadlines."
+  },
+  {
+   "layout": "content",
+   "kicker": "Forms and Documents in IP Law",
+   "title": "Trademark Forms: TEAS Plus / TEAS Standard Application",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "USPTO Trademark Application Forms (TEAS)"
+    },
+    {
+     "type": "p",
+     "text": "A lower-cost USPTO trademark application with stricter filing requirements."
+    }
+   ],
+   "notes": "Turning to trademarks. TEAS Plus is the lower-cost USPTO trademark application with stricter requirements, while TEAS Standard is more flexible but costs more. The attorney decides which to use."
+  },
+  {
+   "layout": "content",
+   "kicker": "Forms and Documents in IP Law",
+   "title": "Trademark Forms: Declaration of Use (Section 8)",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "USPTO Trademark Application Forms (TEAS)"
+    },
+    {
+     "type": "p",
+     "text": "A formal document filed with the USPTO to maintain an active, registered trademark. Confirms that the trademark is currently in use in commerce for the goods/services listed in the registration."
+    },
+    {
+     "type": "callout",
+     "text": "Required between the 5th and 6th year after registration, and then every 10 years with a Section 9 renewal."
+    }
+   ],
+   "notes": "The Section 8 Declaration of Use keeps a registration alive by confirming the mark is still used in commerce for the listed goods or services. It is due between years 5 and 6 after registration and then every 10 years with the Section 9 renewal. Docket these dates carefully."
+  },
+  {
+   "layout": "content",
+   "kicker": "Forms and Documents in IP Law",
+   "title": "Trademark Forms: Renewal (Section 9)",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "USPTO Trademark Application Forms (TEAS)"
+    },
+    {
+     "type": "list",
+     "items": [
+      "A formal filing with the USPTO to renew an active trademark registration.",
+      "Required every 10 years from the registration date to maintain the registration.",
+      "Can be filed together with a Section 8 Declaration of Use to confirm ongoing use."
+     ]
+    }
+   ],
+   "notes": "The Section 9 renewal is filed every 10 years from the registration date to keep the registration in force. It is often filed together with a Section 8 declaration confirming continued use."
+  },
+  {
+   "layout": "content",
+   "kicker": "Forms and Documents in IP Law",
+   "title": "Trademark Forms: Incontestability Affidavit",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "USPTO Trademark Application Forms (TEAS)"
+    },
+    {
+     "type": "p",
+     "text": "A declaration filed with the USPTO after a trademark has been in continuous use for 5 years following registration."
+    },
+    {
+     "type": "list",
+     "items": [
+      "Once accepted, the mark becomes incontestable for certain legal challenges.",
+      "Provides stronger protection against claims of: genericness; abandonment; prior use."
+     ]
+    }
+   ],
+   "notes": "After five years of continuous use following registration, the owner can file an incontestability affidavit. Once accepted, the mark is protected against certain challenges, such as claims of genericness, abandonment, or prior use."
+  },
+  {
+   "layout": "content",
+   "kicker": "Forms and Documents in IP Law",
+   "title": "TTAB Documents: Opposition/Cancellation Filings",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Opposition"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Filed by a third party before a trademark registration is issued.",
+      "Purpose: To prevent registration of a mark that may conflict with an existing trademark or rights.",
+      "Filed within 30 days of USPTO publication in the Official Gazette (can request extensions)."
+     ]
+    }
+   ],
+   "notes": "Oppositions and cancellations are handled by the Trademark Trial and Appeal Board. An opposition is filed by a third party before registration to stop a conflicting mark, within 30 days of publication in the Official Gazette, with extensions available. Docketing that 30-day window is critical."
+  },
+  {
+   "layout": "content",
+   "kicker": "Forms and Documents in IP Law",
+   "title": "Trademark Enforcement: Demand/Cease and Desist Letter",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Demand Letter",
+       "text": "A formal written request sent to an individual, business, or entity requiring them to take (or stop) a specific action."
+      },
+      {
+       "title": "Cease and Desist Letter",
+       "text": "A formal notice demanding that a person or entity stop a specific unlawful, harmful, or unauthorized action."
+      }
+     ]
+    }
+   ],
+   "notes": "A demand letter asks someone to take or stop a specific action. A cease and desist letter specifically demands that unlawful or unauthorized conduct stop. Both are usually the first enforcement step before litigation."
+  },
+  {
+   "layout": "content",
+   "kicker": "Forms and Documents in IP Law",
+   "title": "Trademark Enforcement: Monitoring Reports",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "A periodic report that identifies:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Newly filed or registered marks that may conflict with a client's marks",
+      "Potential infringements or misuse",
+      "Changes in status of existing marks (renewals, cancellations, assignments)"
+     ]
+    }
+   ],
+   "notes": "Monitoring reports are periodic summaries that flag new filings that might conflict with the client's marks, possible infringements, and status changes such as renewals, cancellations, or assignments."
+  },
+  {
+   "layout": "content",
+   "kicker": "Forms and Documents in IP Law",
+   "title": "Copyright Registrations: Form TX (Textual Works)",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Form used to register textual works, such as:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Books, articles, and essays",
+      "Poems, plays, or speeches",
+      "Instruction manuals and reports"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Registration is optional but provides: legal evidence of ownership; ability to enforce rights in court; eligibility for statutory damages and attorney's fees."
+    }
+   ],
+   "notes": "Now copyright. Form TX registers textual works like books, articles, poems, and manuals. Registration is optional, but it provides evidence of ownership, the ability to sue, and eligibility for statutory damages and attorney's fees."
+  },
+  {
+   "layout": "content",
+   "kicker": "Forms and Documents in IP Law",
+   "title": "Copyright Registrations: Form VA (Visual Arts)",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Used to register visual works of authorship with the U.S. Copyright Office. Covers works such as:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Paintings, drawings, prints, or sculpture",
+      "Photographs",
+      "Applied art and industrial designs (if artistic)"
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Filing establishes a public record of copyright and allows owners to enforce rights."
+    }
+   ],
+   "notes": "Form VA registers visual works such as paintings, drawings, sculpture, photographs, and artistic designs. Filing creates a public record and allows the owner to enforce their rights."
+  },
+  {
+   "layout": "content",
+   "kicker": "Forms and Documents in IP Law",
+   "title": "Copyright Registrations: Form PA (Performing Arts)",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Used to register performing arts works with the U.S. Copyright Office. Covers works such as:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Dramatic works, including plays",
+      "Choreographic works",
+      "Pantomimes",
+      "Motion picture or audiovisual works (if primarily dramatic or performance-based)"
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Registration establishes federal copyright protection and is required to enforce rights in court."
+    }
+   ],
+   "notes": "Form PA registers performing arts works: plays, choreography, pantomimes, and performance-based audiovisual works. Registration is required before enforcing rights in court."
+  },
+  {
+   "layout": "content",
+   "kicker": "Forms and Documents in IP Law",
+   "title": "Copyright Registrations: Form SR (Sound Recording)",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Used to register sound recordings with the U.S. Copyright Office. Covers works such as:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Audio-only recordings of music",
+      "Spoken word recordings (e.g., audiobooks, podcasts)",
+      "Any fixed sound recording separate from musical compositions"
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Registration provides federal copyright protection and allows enforcement in court."
+    }
+   ],
+   "notes": "Form SR registers sound recordings, including music recordings and spoken word such as audiobooks and podcasts. Note that the recording is separate from the underlying musical composition."
+  },
+  {
+   "layout": "content",
+   "kicker": "Forms and Documents in IP Law",
+   "title": "Copyright Registrations: Form SE (Serials)",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Used to register serial works, which are publications issued in a series or sequence. Covers works such as:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Magazines and journals",
+      "Newsletters",
+      "Comic book series",
+      "Multi-part publications issued over time"
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Registration protects the entire series or individual issues, depending on filing strategy."
+    }
+   ],
+   "notes": "Form SE registers serials, meaning publications issued in a series such as magazines, newsletters, and comic series. Depending on strategy, registration can cover the whole series or individual issues."
+  },
+  {
+   "layout": "content",
+   "kicker": "Forms and Documents in IP Law",
+   "title": "Copyright Registrations: Form GATT (Restoration)",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Used to register works whose U.S. copyright was restored under the General Agreement on Tariffs and Trade (GATT, Uruguay Round Agreements Act, 1994).",
+      "Covers works that were previously in the public domain in the U.S. but are protected in their country of origin.",
+      "Registration establishes U.S. copyright for restored works, allowing enforcement in U.S. courts."
+     ]
+    }
+   ],
+   "notes": "Form GATT registers works whose U.S. copyright was restored under the 1994 Uruguay Round Agreements Act. These are works that had fallen into the U.S. public domain but are protected in their home country. Registration allows enforcement in U.S. courts."
+  },
+  {
+   "layout": "content",
+   "kicker": "Forms and Documents in IP Law",
+   "title": "Copyright Transfer & Licensing: Assignment of Copyright",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Used to register works whose U.S. copyright was restored under the General Agreement on Tariffs and Trade (GATT, Uruguay Round Agreements Act, 1994).",
+      "Covers works that were previously in the public domain in the U.S. but are protected in their country of origin.",
+      "Registration establishes U.S. copyright for restored works, allowing enforcement in U.S. courts."
+     ]
+    }
+   ],
+   "notes": "This slide introduces the assignment of copyright, one of the copyright transfer and licensing forms. Note that the text shown repeats the GATT restoration description from the previous slide; check with the trainer for the intended description of a copyright assignment."
+  },
+  {
+   "layout": "content",
+   "kicker": "Forms and Documents in IP Law",
+   "title": "Copyright Transfer & Licensing: Exclusive/Non-exclusive License Agreements",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "A license is a legal permission from the copyright owner (licensor) to another party (licensee) to use the copyrighted work.",
+      "Ownership remains with the copyright owner; the license only grants rights to use the work under specific terms."
+     ]
+    }
+   ],
+   "notes": "A license lets another party, the licensee, use a copyrighted work under specific terms. Ownership stays with the copyright owner. An exclusive license gives those rights to one licensee only, while a non-exclusive license can be granted to many."
+  },
+  {
+   "layout": "content",
+   "kicker": "Forms and Documents in IP Law",
+   "title": "Copyright Transfer & Licensing: DMCA Takedown Notice",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Digital Millennium Copyright Act (DMCA) – 17 U.S.C. § 512(g)"
+    },
+    {
+     "type": "list",
+     "items": [
+      "A formal notice sent to an online service provider (OSP) to request removal of copyright-infringing material.",
+      "Designed to protect copyright owners without going to court immediately.",
+      "Applies to websites, social media, hosting services, and platforms like YouTube, Instagram, or blogs."
+     ]
+    }
+   ],
+   "notes": "A DMCA takedown notice asks an online service provider to remove infringing material. It protects copyright owners without going to court right away and applies to websites, social media, hosting services, and platforms like YouTube or Instagram."
+  },
+  {
+   "layout": "content",
+   "kicker": "Forms and Documents in IP Law",
+   "title": "Copyright Transfer & Licensing: Counter-Notification",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Digital Millennium Copyright Act (DMCA) – 17 U.S.C. § 512(g)"
+    },
+    {
+     "type": "p",
+     "text": "Request removal of copyright-infringing content online."
+    },
+    {
+     "type": "p",
+     "text": "Who files: Copyright owner or authorized agent."
+    },
+    {
+     "type": "h",
+     "text": "Key Elements"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Identification of copyrighted work",
+      "Identification of infringing content",
+      "Contact information",
+      "Good faith statement",
+      "Accuracy and authority declaration",
+      "Signature"
+     ]
+    }
+   ],
+   "notes": "This slide covers the DMCA counter-notification and the key elements these DMCA filings must contain: identification of the copyrighted work and the infringing content, contact information, a good faith statement, an accuracy and authority declaration, and a signature. Check every element is present before the notice goes out."
+  },
+  {
+   "layout": "content",
+   "kicker": "Forms and Documents in IP Law",
+   "title": "Enforcement & Litigation Documents: Cease and Desist Letters",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "A formal letter sent to an individual or entity to demand that they stop allegedly illegal or infringing activity.",
+      "Commonly used in copyright, trademark, patent, and trade secret disputes, as well as contract violations.",
+      "Serves as a precautionary legal step before filing a lawsuit."
+     ]
+    }
+   ],
+   "notes": "A cease and desist letter demands that someone stop allegedly illegal or infringing activity. It is used across copyright, trademark, patent, trade secret, and contract disputes, usually as a step before filing suit."
+  },
+  {
+   "layout": "content",
+   "kicker": "Forms and Documents in IP Law",
+   "title": "Enforcement & Litigation Documents: Infringement Evidence Charts",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "A visual or tabular tool that organizes evidence of alleged infringement.",
+      "Commonly used in copyright, trademark, and patent enforcement.",
+      "Helps attorneys, VAs, and clients quickly identify similarities, violations, and supporting documentation."
+     ]
+    }
+   ],
+   "notes": "Infringement evidence charts organize the evidence in a table or visual format. They help attorneys, VAs, and clients quickly see similarities, violations, and the documents that support them."
+  },
+  {
+   "layout": "content",
+   "kicker": "Forms and Documents in IP Law",
+   "title": "Enforcement & Litigation Documents: Registration Certificates",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "An official document issued by the U.S. Copyright Office or USPTO confirming that a work has been formally registered.",
+      "Serves as legal proof of ownership and registration date.",
+      "Commonly issued for: Copyrights (literary, visual, performing, sound recordings, serials); Trademarks (word marks, logos, slogans, or design marks)."
+     ]
+    }
+   ],
+   "notes": "Registration certificates are issued by the Copyright Office or USPTO to confirm registration. They are legal proof of ownership and of the registration date, so keep them safe and easy to retrieve."
+  },
+  {
+   "layout": "content",
+   "kicker": "Forms and Documents in IP Law",
+   "title": "Enforcement & Litigation Documents: Unilateral NDA",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "A legal agreement where one party (the disclosing party) shares confidential information with another party (the receiving party).",
+      "Only the receiving party is obligated to keep the information confidential.",
+      "Commonly used in business negotiations, consulting, employment, or IP development."
+     ]
+    }
+   ],
+   "notes": "In a unilateral NDA, one party discloses confidential information and only the receiving party must keep it secret. It is common in negotiations, consulting, employment, and IP development."
+  },
+  {
+   "layout": "content",
+   "kicker": "Forms and Documents in IP Law",
+   "title": "Enforcement & Litigation Documents: Employee Confidentiality Agreements",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "A legal agreement where one party (the disclosing party) shares confidential information with another party (the receiving party).",
+      "Only the receiving party is obligated to keep the information confidential.",
+      "Commonly used in business negotiations, consulting, employment, or IP development."
+     ]
+    }
+   ],
+   "notes": "Employee confidentiality agreements bind employees to keep the company's confidential information secret. As on the slide, the employee as receiving party carries the confidentiality obligation."
+  },
+  {
+   "layout": "content",
+   "kicker": "Forms and Documents in IP Law",
+   "title": "Enforcement & Litigation Documents: Contractor Confidentiality Agreement",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "A legal agreement between a company and an independent contractor to protect confidential information shared during the engagement.",
+      "Often used for freelancers, consultants, vendors, or temporary workers.",
+      "Ensures that the contractor does not disclose or misuse sensitive information."
+     ]
+    }
+   ],
+   "notes": "A contractor confidentiality agreement protects information shared with independent contractors such as freelancers, consultants, vendors, or temporary workers. It makes sure they do not disclose or misuse sensitive information."
+  },
+  {
+   "layout": "content",
+   "kicker": "Forms and Documents in IP Law",
+   "title": "Enforcement & Litigation Documents: Trade Secret Policy (Employee Handbook)",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "A written policy included in an employee handbook to protect a company's trade secrets and proprietary information.",
+      "Sets expectations and rules for employees regarding the handling of confidential and proprietary information.",
+      "Provides a legal foundation for enforcing trade secret rights."
+     ]
+    }
+   ],
+   "notes": "A trade secret policy in the employee handbook sets the rules for handling confidential information. It also gives the company a legal foundation when it needs to enforce its trade secret rights."
+  },
+  {
+   "layout": "content",
+   "kicker": "Forms and Documents in IP Law",
+   "title": "Enforcement & Litigation Documents: Data Access Logs",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Records that track access to sensitive or confidential information within a company.",
+      "Capture who accessed what data, when, and for what purpose.",
+      "Used to monitor, audit, and protect trade secrets, proprietary information, and intellectual property."
+     ]
+    }
+   ],
+   "notes": "Data access logs record who accessed what data, when, and why. They are used to monitor and audit access and often become key evidence in a misappropriation case."
+  },
+  {
+   "layout": "content",
+   "kicker": "Forms and Documents in IP Law",
+   "title": "Trade Secrets Forms: Trade Secret Inventory",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "A centralized record of all trade secrets and proprietary information owned by a company.",
+      "Helps track, manage, and protect trade secrets.",
+      "Supports IP enforcement, employee onboarding, audits, and legal compliance."
+     ]
+    }
+   ],
+   "notes": "The trade secret inventory is the central record of every trade secret the company owns. It supports tracking, protection, enforcement, onboarding, audits, and compliance."
+  },
+  {
+   "layout": "content",
+   "kicker": "Forms and Documents in IP Law",
+   "title": "External Protection Documents: Vendor NDA",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "A centralized record of all trade secrets and proprietary information owned by a company.",
+      "Helps track, manage, and protect trade secrets.",
+      "Supports IP enforcement, employee onboarding, audits, and legal compliance."
+     ]
+    }
+   ],
+   "notes": "This slide introduces the vendor NDA as an external protection document. Note that the text shown repeats the trade secret inventory description from the previous slide; a vendor NDA is the confidentiality agreement signed by vendors before they receive sensitive information."
+  },
+  {
+   "layout": "content",
+   "kicker": "Forms and Documents in IP Law",
+   "title": "External Protection Documents: Joint Development Agreement (JDA)",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "A legal contract between two or more parties who agree to collaborate on developing a product, technology, or intellectual property. These agreements are common in industries like technology, pharmaceuticals, software, and manufacturing, where sharing expertise, resources, or IP can lead to mutual benefits."
+    }
+   ],
+   "notes": "A joint development agreement governs collaboration between parties developing a product, technology, or IP together. It is common in tech, pharma, software, and manufacturing, and it should spell out who owns what is created."
+  },
+  {
+   "layout": "content",
+   "kicker": "Forms and Documents in IP Law",
+   "title": "External Protection Documents: Technology Transfer Agreement",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "A legal contract where one party (the transferor/licensor) grants another party (the transferee/licensee) the rights to use, develop, or commercialize specific technology, know-how, or intellectual property."
+    }
+   ],
+   "notes": "A technology transfer agreement lets one party, the transferor or licensor, grant another the right to use, develop, or commercialize its technology, know-how, or IP. Confidentiality terms in these agreements are key for protecting trade secrets."
+  },
+  {
+   "layout": "content",
+   "kicker": "Forms and Documents in IP Law",
+   "title": "External Protection Documents: Confidentiality Clauses in Contracts",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "These are provisions in contracts designed to protect sensitive information shared between parties. They are common in NDAs, joint ventures, joint development agreements, technology transfer agreements, employment contracts, and more."
+    }
+   ],
+   "notes": "Confidentiality clauses are contract provisions that protect sensitive information shared between the parties. You will find them in NDAs, joint ventures, JDAs, technology transfer agreements, employment contracts, and many other agreements."
+  },
+  {
+   "layout": "content",
+   "kicker": "Forms and Documents in IP Law",
+   "title": "Enforcement Forms: Misappropriation Incident Report",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "A formal document that records and investigates incidents of unauthorized use or disclosure of confidential information, trade secrets, or company resources. These reports are essential for corporate compliance, legal, and HR purposes, documenting potential breaches to support internal investigations or legal action."
+    }
+   ],
+   "notes": "A misappropriation incident report records and investigates unauthorized use or disclosure of confidential information or company resources. It supports compliance, HR, internal investigations, and any later legal action."
+  },
+  {
+   "layout": "content",
+   "kicker": "Forms and Documents in IP Law",
+   "title": "Enforcement Forms: Demand/Cease and Desist Letter",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "A formal written communication asserting a legal right, demanding cessation of certain activities, or requesting corrective actions. Commonly used in intellectual property, contract disputes, harassment, and debt collection, demand letters request action or compensation, while cease and desist letters specifically demand the stop of illegal or infringing activities."
+    }
+   ],
+   "notes": "Demand and cease and desist letters assert a legal right. A demand letter asks for action or compensation, while a cease and desist letter specifically demands that illegal or infringing activity stop."
+  },
+  {
+   "layout": "content",
+   "kicker": "Forms and Documents in IP Law",
+   "title": "Enforcement Forms: Preservation Notice",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "A formal communication instructing individuals or organizations to preserve documents and information relevant to ongoing or anticipated litigation, investigations, audits, or regulatory matters. This tool is essential in legal and compliance settings to prevent evidence destruction or alteration."
+    }
+   ],
+   "notes": "A preservation notice tells people or organizations to keep documents and information relevant to litigation, investigations, audits, or regulatory matters. It prevents evidence from being destroyed or altered."
+  },
+  {
+   "layout": "content",
+   "kicker": "IP Enforcement & Litigation Documents",
+   "title": "Claim Charts",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "A Claim Chart is a critical tool in patent law used to analyze and document how a patent's claims relate to a product, process, or prior art. They are commonly used in patent infringement analyses, invalidity studies, and patent litigation."
+    }
+   ],
+   "notes": "Claim charts map each element of a patent's claims to a product, process, or prior art. They are used in infringement analysis, invalidity studies, and patent litigation, and VAs often help format and organize them."
+  },
+  {
+   "layout": "content",
+   "kicker": "Contract & Transactional IP Documents",
+   "title": "Licensing Agreements",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Patent Licensing",
+      "Trademark Coexistence Agreements",
+      "Technology Licensing",
+      "Copyright Licensing",
+      "Trade Secret Licensing"
+     ]
+    }
+   ],
+   "notes": "Licensing agreements come in several types: patent licensing, trademark coexistence agreements, technology licensing, copyright licensing, and trade secret licensing. Each grants rights to use IP while the owner keeps ownership."
+  },
+  {
+   "layout": "content",
+   "kicker": "Contract & Transactional IP Documents",
+   "title": "Assignments & Work-Made-for-Hire Agreements",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Patent Assignment",
+      "Trademark Assignment",
+      "Copyright Assignment",
+      "Business sale & IP transfer documents"
+     ]
+    }
+   ],
+   "notes": "Assignments transfer ownership of IP. They include patent, trademark, and copyright assignments, as well as IP transfer documents in a business sale. Work-made-for-hire agreements set ownership of work created for the company."
+  },
+  {
+   "layout": "content",
+   "kicker": "Administrative & Operational Documents",
+   "title": "IP Portfolio Spreadsheet",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Registration status",
+      "Filing deadlines",
+      "Renewal periods",
+      "Jurisdictional notes"
+     ]
+    }
+   ],
+   "notes": "The IP portfolio spreadsheet tracks each asset's registration status, filing deadlines, renewal periods, and jurisdictional notes. Keeping it current is one of the VA's most important administrative tasks."
+  },
+  {
+   "layout": "content",
+   "kicker": "Administrative & Operational Documents",
+   "title": "Docketing Reports",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "USPTO deadlines",
+      "WIPO deadlines",
+      "TTAB/ETTA deadlines"
+     ]
+    }
+   ],
+   "notes": "Docketing reports track deadlines from the USPTO, WIPO, and TTAB. Missed deadlines can cost a client their rights, so review the docket regularly and confirm every deadline is entered."
+  },
+  {
+   "layout": "content",
+   "kicker": "Administrative & Operational Documents",
+   "title": "Intake Forms",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "IP Intake Questionnaire",
+      "Inventor Declaration Intake",
+      "Brand Clearance Intake",
+      "Copyright Work Intake",
+      "Trade Secret Risk Assessment"
+     ]
+    }
+   ],
+   "notes": "Intake forms collect what we need at the start of a matter: the general IP intake questionnaire, inventor declaration intake, brand clearance intake, copyright work intake, and the trade secret risk assessment. Complete, accurate intake saves time at every later stage."
+  },
+  {
+   "layout": "content",
+   "kicker": "Skill Builder",
+   "title": "Trade Secret Identification: Exercise 1",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Customer contact database not publicly available, used for targeted marketing."
+    },
+    {
+     "type": "h",
+     "text": "Is it a trade secret?"
+    },
+    {
+     "type": "callout",
+     "text": "Yes. Secret, economically valuable, access restricted to staff."
+    }
+   ],
+   "notes": "Read the example aloud and ask the group whether it is a trade secret before revealing the answer. The answer is yes: secret, economically valuable, access restricted to staff. Tie the reasoning back to the three criteria: economic value from secrecy, not generally known, and reasonable efforts to keep it secret."
+  },
+  {
+   "layout": "content",
+   "kicker": "Skill Builder",
+   "title": "Trade Secret Identification: Exercise 2",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Publicly available marketing brochure on company website."
+    },
+    {
+     "type": "h",
+     "text": "Is it a trade secret?"
+    },
+    {
+     "type": "callout",
+     "text": "No. Public information; no secrecy."
+    }
+   ],
+   "notes": "Read the example aloud and ask the group whether it is a trade secret before revealing the answer. The answer is no: public information; no secrecy. Tie the reasoning back to the three criteria: economic value from secrecy, not generally known, and reasonable efforts to keep it secret."
+  },
+  {
+   "layout": "content",
+   "kicker": "Skill Builder",
+   "title": "Trade Secret Identification: Exercise 3",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Internal pricing formula used for bids and contracts, only accessible to finance team."
+    },
+    {
+     "type": "h",
+     "text": "Is it a trade secret?"
+    },
+    {
+     "type": "callout",
+     "text": "Yes. Secret, gives competitive advantage, access controlled."
+    }
+   ],
+   "notes": "Read the example aloud and ask the group whether it is a trade secret before revealing the answer. The answer is yes: secret, gives competitive advantage, access controlled. Tie the reasoning back to the three criteria: economic value from secrecy, not generally known, and reasonable efforts to keep it secret."
+  },
+  {
+   "layout": "content",
+   "kicker": "Skill Builder",
+   "title": "Trade Secret Identification: Exercise 4",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Patent for a new chemical process filed and published with USPTO."
+    },
+    {
+     "type": "h",
+     "text": "Is it a trade secret?"
+    },
+    {
+     "type": "callout",
+     "text": "No. Patent disclosure makes it public; not secret."
+    }
+   ],
+   "notes": "Read the example aloud and ask the group whether it is a trade secret before revealing the answer. The answer is no: patent disclosure makes it public; not secret. Tie the reasoning back to the three criteria: economic value from secrecy, not generally known, and reasonable efforts to keep it secret."
+  },
+  {
+   "layout": "content",
+   "kicker": "Skill Builder",
+   "title": "Trade Secret Identification: Exercise 5",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Employee handbook distributed to all staff, including vacation policies and leave procedures."
+    },
+    {
+     "type": "h",
+     "text": "Is it a trade secret?"
+    },
+    {
+     "type": "callout",
+     "text": "No. Shared internally and not economically valuable externally."
+    }
+   ],
+   "notes": "Read the example aloud and ask the group whether it is a trade secret before revealing the answer. The answer is no: shared internally and not economically valuable externally. Tie the reasoning back to the three criteria: economic value from secrecy, not generally known, and reasonable efforts to keep it secret."
+  },
+  {
+   "layout": "content",
+   "kicker": "Skill Builder",
+   "title": "Trade Secret Identification: Exercise 6",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Software source code stored on a secure internal server, used in product development."
+    },
+    {
+     "type": "h",
+     "text": "Is it a trade secret?"
+    },
+    {
+     "type": "callout",
+     "text": "Yes. Secret, economic value, access restricted."
+    }
+   ],
+   "notes": "Read the example aloud and ask the group whether it is a trade secret before revealing the answer. The answer is yes: secret, economic value, access restricted. Tie the reasoning back to the three criteria: economic value from secrecy, not generally known, and reasonable efforts to keep it secret."
+  },
+  {
+   "layout": "content",
+   "kicker": "Skill Builder",
+   "title": "Trade Secret Identification: Exercise 7",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "General industry knowledge from attending a trade conference."
+    },
+    {
+     "type": "h",
+     "text": "Is it a trade secret?"
+    },
+    {
+     "type": "callout",
+     "text": "No. Public knowledge; cannot be protected as trade secret."
+    }
+   ],
+   "notes": "Read the example aloud and ask the group whether it is a trade secret before revealing the answer. The answer is no: public knowledge; cannot be protected as trade secret. Tie the reasoning back to the three criteria: economic value from secrecy, not generally known, and reasonable efforts to keep it secret."
+  },
+  {
+   "layout": "content",
+   "kicker": "Skill Builder",
+   "title": "Trade Secret Identification: Exercise 8",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Supplier pricing agreements with confidential terms, limited to procurement team."
+    },
+    {
+     "type": "h",
+     "text": "Is it a trade secret?"
+    },
+    {
+     "type": "callout",
+     "text": "Yes. Secret and economically valuable; restricted access."
+    }
+   ],
+   "notes": "Read the example aloud and ask the group whether it is a trade secret before revealing the answer. The answer is yes: secret and economically valuable; restricted access. Tie the reasoning back to the three criteria: economic value from secrecy, not generally known, and reasonable efforts to keep it secret."
+  },
+  {
+   "layout": "section",
+   "kicker": "Intellectual Property",
+   "title": "Thank You!",
+   "blocks": [],
+   "notes": "Thank you for joining Day 5. Today we covered trade secret law, protection requirements, lifecycle management, enforcement, the legal VA workflow, and the key forms and documents in IP law. Bring any questions to the next session."
+  }
+ ]
+}

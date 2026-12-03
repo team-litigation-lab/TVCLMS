@@ -1,0 +1,370 @@
+{
+ "title": "Day 3 Courtroom Clues: What am I?",
+ "course": "Foundational",
+ "source": "canva:DAGyH8kuqVQ",
+ "slides": [
+  {
+   "layout": "cover",
+   "kicker": "Foundational · Day 3",
+   "title": "Courtroom Clues",
+   "subtitle": "What Am I?",
+   "blocks": [],
+   "notes": "Welcome to Courtroom Clues, a Day 3 review game. Each slide describes a real litigation situation, and your job is to name the term, document, or court being described. Let's see how many you can get."
+  },
+  {
+   "layout": "content",
+   "kicker": "Courtroom Clues",
+   "title": "Instructions",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "You are about to step into the world of real-life litigation tasks. Each clue describes a situation that lawyers, paralegals, court staff or YOU may encounter in practice. At the end of each clue, you will be asked to identify what is being described."
+    }
+   ],
+   "notes": "Here's how the game works. Each clue describes a situation you may meet in practice, whether you're a lawyer, a paralegal, court staff, or an assistant. Read the clue, use the scrambled letters as a hint, and name what is being described before we reveal the answer."
+  },
+  {
+   "layout": "content",
+   "kicker": "Courtroom Clues",
+   "title": "Clue 1: What Am I?",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Your supervising attorney hands back your draft motion: \"Fix the margins, make headings consistent, and align citations properly.\" Presentation is part of advocacy."
+    },
+    {
+     "type": "callout",
+     "text": "Scrambled hint: TGMNIAFRTO"
+    }
+   ],
+   "notes": "Read the clue aloud and give the group a moment to think. The scrambled letters on the slide spell the answer, so encourage them to unscramble it if they're stuck. Ask for guesses before moving to the reveal."
+  },
+  {
+   "layout": "content",
+   "kicker": "Courtroom Clues",
+   "title": "Answer: Formatting",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Answer to Clue 1: Formatting"
+    }
+   ],
+   "notes": "Formatting is the consistent layout of a legal document—margins, headings, fonts, and citation alignment. Courts often have strict formatting rules, and a clean, consistent document signals professionalism to the judge."
+  },
+  {
+   "layout": "content",
+   "kicker": "Courtroom Clues",
+   "title": "Clue 2: What Am I?",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The court finds that most witnesses, evidence, and parties are located in another jurisdiction. For fairness and convenience, it dismisses the case so it can be filed there."
+    },
+    {
+     "type": "callout",
+     "text": "Scrambled hint: MORUFONNSNEINEVNCO"
+    }
+   ],
+   "notes": "Read the clue aloud and give the group a moment to think. The scrambled letters on the slide spell the answer, so encourage them to unscramble it if they're stuck. Ask for guesses before moving to the reveal."
+  },
+  {
+   "layout": "content",
+   "kicker": "Courtroom Clues",
+   "title": "Answer: Forum Non Conveniens",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Answer to Clue 2: Forum Non Conveniens"
+    }
+   ],
+   "notes": "Forum non conveniens is the doctrine that lets a court dismiss a case when another forum is far more convenient and fair for the parties and witnesses. The case isn't decided on its merits; it is sent to be filed in the more appropriate jurisdiction."
+  },
+  {
+   "layout": "content",
+   "kicker": "Courtroom Clues",
+   "title": "Clue 3: What Am I?",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "You carry stamped copies of your complaint from the clerk's window. Without this step, your lawsuit doesn't officially exist in court records."
+    },
+    {
+     "type": "callout",
+     "text": "Scrambled hint: NIFLIG"
+    }
+   ],
+   "notes": "Read the clue aloud and give the group a moment to think. The scrambled letters on the slide spell the answer, so encourage them to unscramble it if they're stuck. Ask for guesses before moving to the reveal."
+  },
+  {
+   "layout": "content",
+   "kicker": "Courtroom Clues",
+   "title": "Answer: Filing",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Answer to Clue 3: Filing"
+    }
+   ],
+   "notes": "Filing is submitting a document to the court clerk so it becomes part of the official court record. A lawsuit officially begins when the complaint is filed, which is why filing dates are tracked so carefully."
+  },
+  {
+   "layout": "content",
+   "kicker": "Courtroom Clues",
+   "title": "Clue 4: What Am I?",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Plaintiff disagrees, arguing the case belongs back in state court. You draft a motion asking the federal judge to send it back."
+    },
+    {
+     "type": "callout",
+     "text": "Scrambled hint: DNAMER"
+    }
+   ],
+   "notes": "Read the clue aloud and give the group a moment to think. The scrambled letters on the slide spell the answer, so encourage them to unscramble it if they're stuck. Ask for guesses before moving to the reveal."
+  },
+  {
+   "layout": "content",
+   "kicker": "Courtroom Clues",
+   "title": "Answer: Remand",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Answer to Clue 4: Remand"
+    }
+   ],
+   "notes": "Remand is when a higher or federal court sends a case back to the court it came from. Here, the plaintiff asks the federal judge to return a removed case to state court."
+  },
+  {
+   "layout": "content",
+   "kicker": "Courtroom Clues",
+   "title": "Clue 5: What Am I?",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Opposing counsel calls: \"Check the court record—I already filed that stipulation.\" You log in and find the entry in the case log showing every document and hearing date."
+    },
+    {
+     "type": "callout",
+     "text": "Scrambled hint: TEKCODTROPER"
+    }
+   ],
+   "notes": "Read the clue aloud and give the group a moment to think. The scrambled letters on the slide spell the answer, so encourage them to unscramble it if they're stuck. Ask for guesses before moving to the reveal."
+  },
+  {
+   "layout": "content",
+   "kicker": "Courtroom Clues",
+   "title": "Answer: Docket Report",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Answer to Clue 5: Docket Report"
+    }
+   ],
+   "notes": "A docket report is the court's running log of a case, listing every document filed and every hearing date. Checking the docket regularly is how you confirm what has actually been filed."
+  },
+  {
+   "layout": "content",
+   "kicker": "Courtroom Clues",
+   "title": "Clue 6: What Am I?",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Your defendant client prefers federal court. Within 30 days of service, you file papers transferring the case from state to federal jurisdiction."
+    },
+    {
+     "type": "callout",
+     "text": "Scrambled hint: LAVOMER"
+    }
+   ],
+   "notes": "Read the clue aloud and give the group a moment to think. The scrambled letters on the slide spell the answer, so encourage them to unscramble it if they're stuck. Ask for guesses before moving to the reveal."
+  },
+  {
+   "layout": "content",
+   "kicker": "Courtroom Clues",
+   "title": "Answer: Removal",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Answer to Clue 6: Removal"
+    }
+   ],
+   "notes": "Removal is the process a defendant uses to move a case from state court to federal court, generally within 30 days of service. It is the opposite of remand."
+  },
+  {
+   "layout": "content",
+   "kicker": "Courtroom Clues",
+   "title": "Clue 7: What Am I?",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "At midnight, you upload a motion to the court's online portal. Seconds later, you receive a confirmation receipt showing it's officially in the system. No clerk counter needed."
+    },
+    {
+     "type": "callout",
+     "text": "Scrambled hint: GNILIFELATROP"
+    }
+   ],
+   "notes": "Read the clue aloud and give the group a moment to think. The scrambled letters on the slide spell the answer, so encourage them to unscramble it if they're stuck. Ask for guesses before moving to the reveal."
+  },
+  {
+   "layout": "content",
+   "kicker": "Courtroom Clues",
+   "title": "Answer: E-Filing Portal",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Answer to Clue 7: E-Filing Portal"
+    }
+   ],
+   "notes": "An e-filing portal is the court's online system for submitting documents electronically. The confirmation receipt is your proof of filing, so save it to the case file."
+  },
+  {
+   "layout": "content",
+   "kicker": "Courtroom Clues",
+   "title": "Clue 8: What Am I?",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The district attorney files charges for burglary. The accused pleads not guilty. A jury will ultimately decide guilt or innocence here."
+    },
+    {
+     "type": "callout",
+     "text": "Scrambled hint: LANIMIRCTRUOC"
+    }
+   ],
+   "notes": "Read the clue aloud and give the group a moment to think. The scrambled letters on the slide spell the answer, so encourage them to unscramble it if they're stuck. Ask for guesses before moving to the reveal."
+  },
+  {
+   "layout": "content",
+   "kicker": "Courtroom Clues",
+   "title": "Answer: Criminal Court",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Answer to Clue 8: Criminal Court"
+    }
+   ],
+   "notes": "Criminal court handles cases where the government prosecutes someone for a crime. The prosecution must prove guilt, and a jury or judge decides whether the accused is guilty."
+  },
+  {
+   "layout": "content",
+   "kicker": "Courtroom Clues",
+   "title": "Clue 9: What Am I?",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Your client's case goes from trial to appeal, and possibly up to the highest tribunal. Each level has a defined role in resolving disputes under the law."
+    },
+    {
+     "type": "callout",
+     "text": "Scrambled hint: TRUOCSMETSYS"
+    }
+   ],
+   "notes": "Read the clue aloud and give the group a moment to think. The scrambled letters on the slide spell the answer, so encourage them to unscramble it if they're stuck. Ask for guesses before moving to the reveal."
+  },
+  {
+   "layout": "content",
+   "kicker": "Courtroom Clues",
+   "title": "Answer: Court Systems",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Answer to Clue 9: Court Systems"
+    }
+   ],
+   "notes": "Court systems are the structured levels of courts—trial courts, appellate courts, and the highest court. Each level has its own role, and cases move upward through appeals."
+  },
+  {
+   "layout": "content",
+   "kicker": "Courtroom Clues",
+   "title": "Clue 10: What Am I?",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "A parent files for custody. Another seeks divorce. All hearings take place before me, the court handling disputes about families."
+    },
+    {
+     "type": "callout",
+     "text": "Scrambled hint: MAFYLITRUOC"
+    }
+   ],
+   "notes": "Read the clue aloud and give the group a moment to think. The scrambled letters on the slide spell the answer, so encourage them to unscramble it if they're stuck. Ask for guesses before moving to the reveal."
+  },
+  {
+   "layout": "content",
+   "kicker": "Courtroom Clues",
+   "title": "Answer: Family Court",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Answer to Clue 10: Family Court"
+    }
+   ],
+   "notes": "Family court handles disputes about families, such as divorce, custody, support, and visitation."
+  },
+  {
+   "layout": "content",
+   "kicker": "Courtroom Clues",
+   "title": "Clue 11: What Am I?",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "You draft a brief explaining why the trial judge misapplied the law. The higher court doesn't hear new witnesses—it only reviews legal arguments and procedure."
+    },
+    {
+     "type": "callout",
+     "text": "Scrambled hint: EPPAETALLTRUOC"
+    }
+   ],
+   "notes": "Read the clue aloud and give the group a moment to think. The scrambled letters on the slide spell the answer, so encourage them to unscramble it if they're stuck. Ask for guesses before moving to the reveal."
+  },
+  {
+   "layout": "content",
+   "kicker": "Courtroom Clues",
+   "title": "Answer: Appellate Court",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Answer to Clue 11: Appellate Court"
+    }
+   ],
+   "notes": "An appellate court reviews the decisions of lower courts. It does not hear new witnesses or evidence; it reviews whether the law and procedure were applied correctly, mainly through written briefs."
+  },
+  {
+   "layout": "content",
+   "kicker": "Courtroom Clues",
+   "title": "Clue 12: What Am I?",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The jury hears testimony, exhibits are introduced, and the judge rules on objections. This is the first stop for most civil and criminal disputes."
+    },
+    {
+     "type": "callout",
+     "text": "Scrambled hint: RTLAITRUOC"
+    }
+   ],
+   "notes": "Read the clue aloud and give the group a moment to think. The scrambled letters on the slide spell the answer, so encourage them to unscramble it if they're stuck. Ask for guesses before moving to the reveal."
+  },
+  {
+   "layout": "content",
+   "kicker": "Courtroom Clues",
+   "title": "Answer: Trial Court",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Answer to Clue 12: Trial Court"
+    }
+   ],
+   "notes": "A trial court is where most cases begin: witnesses testify, evidence is introduced, and the judge or jury decides the facts."
+  },
+  {
+   "layout": "section",
+   "kicker": "Courtroom Clues",
+   "title": "Thank You!",
+   "blocks": [],
+   "notes": "That's the end of Courtroom Clues. Thank you for playing! Take note of any terms you didn't get right and review them before our next session—these are terms you'll hear constantly in litigation support."
+  }
+ ]
+}

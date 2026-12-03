@@ -1,0 +1,1437 @@
+{
+ "title": "US Immigration Law Day 1",
+ "course": "Immigration Law",
+ "source": "canva:DAGna-OLdSY",
+ "slides": [
+  {
+   "layout": "cover",
+   "kicker": "Immigration Law · Training Day 1",
+   "title": "US Immigration Law",
+   "subtitle": "Training Day 1",
+   "blocks": [],
+   "notes": "Good Day Everyone! Welcome to Day 1 Of Immigration Law Training!"
+  },
+  {
+   "layout": "content",
+   "kicker": "Day 1 Overview",
+   "title": "Objective",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Become well-acquainted with the Basics of Immigration Law in the U.S. and establish a solid foundation to ensure that all tasks are executed correctly."
+    }
+   ],
+   "notes": "Our Objective for today to familiarize ourselves with the fundamentals of U.S. immigration law to build a strong foundation, ensuring that every task is carried out accurately."
+  },
+  {
+   "layout": "content",
+   "kicker": "Day 1 Overview",
+   "title": "Training Agenda",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Immigration Procedures",
+      "Types of Visas",
+      "Overview",
+      "The Immigration World",
+      "Bases of Immigration",
+      "Immigration Terminologies",
+      "Eligibility Requirements",
+      "Commonly Used Documents"
+     ]
+    }
+   ],
+   "notes": "Our Agenda for today includes : \n\n\nImmigration Procedures\nTypes of Visas\nOverview\nThe Immigration World\nBases of Immigration\nImmigration Terminologies\nEligibility Requirements\nCommonly Used Documents"
+  },
+  {
+   "layout": "content",
+   "kicker": "Overview",
+   "title": "Introduction",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "U.S. Immigration Law is a complex system that governs the entry, stay, and removal of foreign nationals in the United States."
+    },
+    {
+     "type": "p",
+     "text": "U.S. Immigration Law is a multifaceted system that reflects the country’s values, economic needs, and security concerns. It is subject to continuous changes and reforms, making it essential for individuals and practitioners to stay informed about current laws and policies."
+    },
+    {
+     "type": "p",
+     "text": "Reference: Article - Immigration System (American Immigration Council)"
+    }
+   ],
+   "notes": "U.S. immigration law governs the entry, stay, and naturalization of foreign nationals, balancing family reunification, economic needs, humanitarian protection, and national security.\n\n\nU.S. Immigration Law evolves to reflect national values, economic needs, and security, requiring individuals and practitioners to stay updated."
+  },
+  {
+   "layout": "content",
+   "kicker": "Overview",
+   "title": "U.S. Refugee Admissions Program",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Every year, the US President must engage with Congress to establish the annual quota of refugees that will be admitted to the United States through the U.S. Refugee Admissions Program."
+    },
+    {
+     "type": "p",
+     "text": "The U.S. Refugee Admissions Program (USRAP) provides safety for individuals fleeing persecution and violence, showcasing the nation's commitment to humanitarian values and offering a fresh start in the United States."
+    },
+    {
+     "type": "p",
+     "text": "Reference: Article - Immigration System (American Immigration Council)"
+    }
+   ],
+   "notes": "The U.S. Refugee Admissions Program (USRAP) provides resettlement opportunities for individuals fleeing persecution due to race, religion, nationality, political opinion, or membership in a particular social group.\n\n\nEach year, the U.S. President sets the refugee admissions quota with Congress."
+  },
+  {
+   "layout": "content",
+   "kicker": "Overview",
+   "title": "Lawful Permanent Residents",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "When an individual is awarded an Immigrant Visa or obtains specific protections, such as asylum or refugee status, they may apply for LAWFUL PERMANENT RESIDENT (LPR) status, also known as “GREEN CARD” holders. Those who enter the United States with immigrant visas automatically become LPRs upon their arrival."
+    },
+    {
+     "type": "p",
+     "text": "After five years (or three in some cases) of living in the U.S., LPRs can apply for citizenship, though it's not mandatory. They can apply for most jobs and stay in the country indefinitely while still following immigration regulations."
+    },
+    {
+     "type": "p",
+     "text": "Reference: Article - Immigration System (American Immigration Council)"
+    }
+   ],
+   "notes": "\nIndividuals who are granted an Immigrant Visa automatically obtain Lawful Permanent Resident (LPR) status when they enter the U.S. This means they receive a Green Card, which allows them to live and work permanently in the U.S.\n\nAdditionally, those granted asylum or refugee status can also apply for a Green Card after meeting specific residency and eligibility requirements. Refugees can apply for LPR status after one year of being admitted to the U.S., while asylees may apply after one year of being granted asylum.\n\n\nAfter residing in the U.S. for five years (or three in certain cases), lawful permanent residents (LPRs) are eligible to apply for citizenship, although this is not a requirement. They can pursue most job opportunities and remain in the country indefinitely, as long as they adhere to immigration regulations."
+  },
+  {
+   "layout": "content",
+   "kicker": "Overview",
+   "title": "Immigration Agencies & Temporary Visas",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "U.S. Customs and Border Protection (CBP), U.S. Citizenship and Immigration Services (USCIS), and Immigration and Customs Enforcement (ICE) collect and share immigration statistics. These agencies manage lawful immigration, protect borders, and uphold America's values of opportunity, hospitality, fairness, integrity, and respect."
+    },
+    {
+     "type": "p",
+     "text": "Each year, the U.S. issues temporary non-immigrant visas to tourists, foreign students, and temporary workers for varying durations. Some employment-based visas have annual caps, while tourist and student visas do not have numerical restrictions."
+    }
+   ],
+   "notes": "​U.S. Customs and Border Protection (CBP), U.S. Citizenship and Immigration Services (USCIS), and Immigration and Customs Enforcement (ICE) collect and share immigration statistics, manage lawful immigration, and protect U.S. borders. These agencies uphold America's values of opportunity, fairness, integrity, and respect.\n\nEach year, the U.S. grants temporary non-immigrant visas to tourists, foreign students, and temporary workers. Some employment-based visas have annual caps, while tourist and student visas do not have limits."
+  },
+  {
+   "layout": "content",
+   "kicker": "Overview",
+   "title": "United States Immigration System Overview",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "U.S. Immigration Law revolves around several foundational principles. These principles collectively shape the framework of U.S. immigration law, aiming to balance economic needs, humanitarian considerations, and family unity while promoting a diverse population."
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Family Reunification",
+       "text": ""
+      },
+      {
+       "title": "Admission of Skilled Immigrants",
+       "text": ""
+      },
+      {
+       "title": "Humanitarian Protections",
+       "text": ""
+      },
+      {
+       "title": "Promotion of Diversity",
+       "text": ""
+      }
+     ]
+    }
+   ],
+   "notes": "The U.S. immigration system is a complex framework for regulating the movement of people into the country. It includes different pathways such as family-based immigration, employment-based visas, refugee and asylum programs, and diversity visas. The system is managed by agencies like U.S. Citizenship and Immigration Services (USCIS) and U.S. Customs and Border Protection (CBP). Policies often change, affecting legal requirements, processes, and eligibility for entry or permanent residency. Immigration debates center on balancing national security, economic needs, and humanitarian concerns. "
+  },
+  {
+   "layout": "content",
+   "kicker": "The Immigration World",
+   "title": "The Immigration World",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "No Status / Undocumented",
+       "text": "Refers to individuals who are in a country without legal permission or proper immigration status."
+      },
+      {
+       "title": "Non-Immigrant Status / Temporary Visa",
+       "text": "Refers to a temporary visa that allows foreign nationals to enter the U.S. for a specific purpose and duration."
+      },
+      {
+       "title": "Permanent Resident",
+       "text": "An individual who has been granted permission to reside permanently in the U.S. and holds a green card."
+      }
+     ]
+    }
+   ],
+   "notes": "\"Undocumented individuals, or those without legal status, are people residing in the U.S. without authorization, often due to overstayed visas or entering the country without proper documentation.\"\n\n\nNon-immigrant status or temporary visas allow individuals to stay in the U.S. for a specific period and purpose, such as tourism, work, or study, with the expectation of returning to their home country after their visa expires.\n\n\nA permanent resident, also known as a green card holder, is an individual authorized to live and work in the U.S. indefinitely, with the ability to apply for U.S. citizenship after meeting certain requirements."
+  },
+  {
+   "layout": "content",
+   "kicker": "The Immigration World",
+   "title": "The Immigration World",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "United States Citizen",
+       "text": "This legal status enables individuals to engage fully in the country's political and civic activities, such as voting, serving on juries, and applying for federal employment. Citizenship can be acquired by birth or through naturalization."
+      },
+      {
+       "title": "Misc / Other",
+       "text": "There are various “statuses” outside of the ones mentioned above that permit individuals to live or work in the United States."
+      }
+     ]
+    }
+   ],
+   "notes": "A U.S. citizen is a person who either was born in the United States, has U.S. citizen parents, or has naturalized through a legal process, granting them full rights and responsibilities under U.S. law \n\nMiscellaneous or other immigration categories include special programs and statuses, such as refugees, asylum seekers, temporary protected status (TPS), and individuals with Deferred Action for Childhood Arrivals (DACA), each offering unique protections or opportunities to stay in the U.S."
+  },
+  {
+   "layout": "content",
+   "kicker": "Immigration Terminologies",
+   "title": "Immigration Terminologies",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Adjustment of Status (AOS)",
+       "text": "The process of applying for a green card while in the U.S. without having to leave the country."
+      },
+      {
+       "title": "Affidavit of Support (Form I-864)",
+       "text": "A document that a sponsor submits to show they can financially support an immigrant."
+      },
+      {
+       "title": "Employment Authorization Document (EAD)",
+       "text": "A card that grants the holder permission to work in the U.S. for a specified period."
+      },
+      {
+       "title": "Green Card",
+       "text": "A permanent resident card that allows an individual to live and work permanently in the U.S."
+      },
+      {
+       "title": "Immigrant vs. Non-Immigrant",
+       "text": "Immigrants intend to stay permanently, while nonimmigrants enter the U.S. temporarily for specific purposes (e.g., tourism, work, study)."
+      }
+     ]
+    }
+   ],
+   "notes": "Adjustment of Status (AOS) is the process by which an individual in the U.S. changes their immigration status to become a lawful permanent resident (green card holder) without needing to leave the country.\n\nAn Affidavit of Support (Form I-864) is a legal document that a U.S. citizen or permanent resident sponsor submits to demonstrate they can financially support an immigrant, ensuring the immigrant will not rely on public assistance \n\nAn Employment Authorization Document (EAD) is a work permit issued by U.S. Citizenship and Immigration Services (USCIS) that allows non-citizens to legally work in the U.S. for a specific period of time\n\nA Green Card is an official document that grants a non-citizen permanent resident status in the U.S., allowing them to live and work in the country indefinitely and eventually apply for U.S. citizenship. \n\nAn immigrant is a person who moves to the U.S. with the intention of living permanently, while a non-immigrant enters temporarily for specific reasons such as tourism, work, or study, with the expectation of returning to their home country."
+  },
+  {
+   "layout": "content",
+   "kicker": "Immigration Terminologies",
+   "title": "Immigration Terminologies",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Labor Certification (PERM)",
+       "text": "A process that employers must complete to prove there are no qualified U.S. workers for a particular job before sponsoring a foreign worker."
+      },
+      {
+       "title": "Priority Date",
+       "text": "The date on which an immigrant petition is filed. It determines the immigrant's place in line for a green card."
+      },
+      {
+       "title": "Visa Bulletin",
+       "text": "A monthly publication by the U.S. Department of State that indicates the availability of immigrant visas based on priority dates."
+      },
+      {
+       "title": "Consular Processing",
+       "text": "The process of applying for an immigrant visa at a U.S. embassy or consulate outside the U.S."
+      },
+      {
+       "title": "Immigrant vs. Non-Immigrant",
+       "text": "Immigrants intend to stay permanently, while nonimmigrants enter the U.S. temporarily for specific purposes (e.g., tourism, work, study)."
+      }
+     ]
+    }
+   ],
+   "notes": "Labor Certification (PERM) is a process through which an employer demonstrates that there are no qualified U.S. workers available for a job before hiring a foreign worker, often a requirement for employment-based green card applications. \n\nPriority Date is the date when an immigrant petition is filed with USCIS, which determines an individual's place in the visa queue for green card processing, with waiting times based on visa category and country of origin. \n\nThe Visa Bulletin is a monthly publication by the U.S. Department of State that provides updated information on the availability of immigrant visas, including the current priority dates and visa processing times for different categories and countries.\n\nConsular Processing is the process through which an individual applies for an immigrant visa at a U.S. embassy or consulate in their home country, typically after receiving an approved immigrant petition.\n\nAn immigrant is someone who moves to the U.S. with the intent to live permanently, while a non-immigrant enters the U.S. temporarily for specific purposes like tourism, business, or study, with plans to return to their home country "
+  },
+  {
+   "layout": "content",
+   "kicker": "Immigration Terminologies",
+   "title": "Immigration Terminologies",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Deportation",
+       "text": "The formal removal of a noncitizen from the U.S. for violating immigration laws."
+      },
+      {
+       "title": "Naturalization",
+       "text": "The process by which a noncitizen becomes a U.S. citizen."
+      },
+      {
+       "title": "Temporary Protected Status (TPS)",
+       "text": "A status granted to individuals from certain countries experiencing ongoing conflict or natural disasters, allowing them to remain in the U.S. temporarily."
+      },
+      {
+       "title": "Waiver",
+       "text": "A legal document that allows a noncitizen to bypass certain inadmissibility grounds, such as prior visa overstays or criminal convictions."
+      },
+      {
+       "title": "Form I-140",
+       "text": "Immigrant Petition for Alien Worker, filed by an employer to sponsor a foreign worker for a green card."
+      }
+     ]
+    }
+   ],
+   "notes": "Deportation is the formal removal of a non-citizen from the U.S. due to violations of immigration laws, such as overstaying a visa or committing certain crimes, and typically results in the person being barred from re-entering the country for a specified period. \n\nNaturalization is the legal process through which a foreign-born individual becomes a U.S. citizen after meeting residency, language, and other requirements, typically including passing a citizenship test and taking an oath of allegiance.\n\n\nTemporary Protected Status (TPS) is a designation given to nationals of certain countries experiencing ongoing conflict, natural disasters, or other extraordinary conditions, allowing them to live and work in the U.S. temporarily without the threat of deportation. \n\nA waiver is a legal request to be excused from certain immigration requirements, such as inadmissibility grounds, allowing an individual to stay in or enter the U.S. despite previous violations or issues, usually by proving hardship or other justifications.\n\nForm I-140, Immigrant Petition for Alien Worker, is filed by an employer to petition for a foreign worker to become a permanent resident in the U.S. based on employment, usually as part of the employment-based green card process."
+  },
+  {
+   "layout": "content",
+   "kicker": "Immigration Terminologies",
+   "title": "Immigration Terminologies",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Visa",
+       "text": "A document issued by a country that allows a foreign national to enter, stay, and/or work there temporarily."
+      },
+      {
+       "title": "Non-immigrant Visa",
+       "text": "A visa for individuals who wish to enter the U.S. temporarily for specific purposes, such as tourism (B-2), business (B-1), study (F-1), or work (H-1B)."
+      },
+      {
+       "title": "Family-Sponsored Immigration",
+       "text": "A process allowing U.S. citizens and lawful permanent residents to sponsor certain family members for immigration."
+      },
+      {
+       "title": "Employment-Based Immigration",
+       "text": "A category of immigration where individuals are sponsored by an employer for a work-related visa or green card."
+      },
+      {
+       "title": "Form I-130",
+       "text": "Petition for Alien Relative, filed by a U.S. citizen or lawful permanent resident to establish a family relationship with a foreign national."
+      }
+     ]
+    }
+   ],
+   "notes": "A visa is an official document or stamp that allows a foreign national to enter the U.S. for a specific purpose, such as tourism, work, or study, and is typically issued by a U.S. embassy or consulate. \n\nA non-immigrant visa allows a foreign national to enter the U.S. temporarily for specific purposes, such as tourism, business, or education, with the expectation of returning to their home country after their visit.\n\nFamily-sponsored immigration allows U.S. citizens and permanent residents to petition for certain family members to immigrate to the U.S., including spouses, children, parents, and siblings, with priority given to immediate relatives.\n\nEmployment-based immigration allows foreign workers with specific skills or qualifications to immigrate to the U.S. through employer-sponsored petitions, with preference given to workers in specialized fields, such as STEM, healthcare, and business. \n\nForm I-130, Petition for Alien Relative, is filed by a U.S. citizen or permanent resident to establish a family relationship with a foreign national relative, allowing them to apply for a visa or green card to join their family in the U.S."
+  },
+  {
+   "layout": "content",
+   "kicker": "Immigration Terminologies",
+   "title": "Immigration Terminologies",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Form DS-260",
+       "text": "Immigrant Visa Electronic Application, used for consular processing of immigrant visas."
+      },
+      {
+       "title": "Conditional Permanent Resident",
+       "text": "A status granted to individuals who obtain their green card through marriage to a U.S. citizen or permanent resident but are subject to conditions for a two-year period."
+      },
+      {
+       "title": "Removal Proceedings",
+       "text": "Legal proceedings to determine whether a noncitizen should be deported from the U.S."
+      },
+      {
+       "title": "Asylum",
+       "text": "Protection granted to individuals in the U.S. who fear persecution in their home country due to race, religion, nationality, political opinion, or membership in a particular social group."
+      },
+      {
+       "title": "Refugee",
+       "text": "A person who has fled their home country due to persecution or a well-founded fear of persecution."
+      }
+     ]
+    }
+   ],
+   "notes": "Form DS-260, Immigrant Visa and Alien Registration Application, is completed by individuals applying for an immigrant visa through consular processing, providing personal and background information required for visa approval and entry to the U.S.\n\nA Conditional Permanent Resident is an individual who is granted permanent resident status in the U.S. for a two-year period, typically based on a recent marriage to a U.S. citizen, after which they must apply to remove the conditions and obtain full permanent resident status.\n\nRemoval proceedings are legal processes initiated by the U.S. government to remove a non-citizen from the country due to violations of immigration laws, such as overstaying a visa or committing certain crimes, and typically take place in immigration court.\n\nAsylum is a form of protection granted to individuals in the U.S. who are unable or unwilling to return to their home country due to fear of persecution based on factors such as race, religion, nationality, or political opinion.\n\nA refugee is an individual who has been forced to flee their home country due to fear of persecution, war, or violence, and is granted protection in the U.S. through a formal process before entering the country."
+  },
+  {
+   "layout": "content",
+   "kicker": "Immigration Terminologies",
+   "title": "Immigration Terminologies",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Visa Overstay",
+       "text": "Remaining in the U.S. beyond the authorized period granted by a visa."
+      },
+      {
+       "title": "Inadmissibility",
+       "text": "Grounds that can prevent an individual from entering or remaining in the U.S., such as criminal history, health issues, or immigration violations."
+      },
+      {
+       "title": "Re-entry Permit",
+       "text": "A travel document that allows a permanent resident to re-enter the U.S. after traveling abroad for an extended period."
+      },
+      {
+       "title": "K-1 Visa",
+       "text": "A nonimmigrant visa for a fiancé(e) of a U.S. citizen to enter the U.S. for marriage."
+      },
+      {
+       "title": "Naturalization Test",
+       "text": "An examination that applicants for U.S. citizenship must pass, covering U.S. history, government, and civics."
+      }
+     ]
+    }
+   ],
+   "notes": "A visa overstay occurs when a foreign national remains in the U.S. beyond the expiration of their authorized stay, which can result in penalties, deportation, and potential future ineligibility for visas or entry. \n\nInadmissibility refers to the legal grounds on which a foreign national may be denied entry into the U.S., including reasons such as criminal convictions, immigration violations, or health-related issues. \n\nA Re-entry Permit is a document issued to a U.S. permanent resident allowing them to stay outside the U.S. for extended periods, typically up to two years, without losing their permanent resident status. \n\nA K-1 visa, also known as a fiancé(e) visa, allows a foreign national fiancé(e) of a U.S. citizen to enter the U.S. for 90 days to marry their U.S. citizen partner and apply for permanent residency. \n\nThe Naturalization Test is a requirement for U.S. citizenship applicants, consisting of two parts: a civics test on U.S. history and government, and an English test to assess the applicant's ability to read, write, and speak basic English. "
+  },
+  {
+   "layout": "content",
+   "kicker": "Immigration Terminologies",
+   "title": "Immigration Terminologies",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Unlawful Presence",
+       "text": "Staying in the U.S. without legal status, which can lead to bars on re-entry after departure."
+      },
+      {
+       "title": "Board of Immigration Appeals (BIA)",
+       "text": "The highest administrative body for interpreting and applying immigration laws in the U.S."
+      },
+      {
+       "title": "Immigration Judge (IJ)",
+       "text": "A judge who conducts removal proceedings and decides whether individuals should be removed from the U.S. or granted relief."
+      },
+      {
+       "title": "Special Immigrant Juvenile Status (SIJS)",
+       "text": "A form of relief for minors who have been abused, neglected, or abandoned by their parents."
+      },
+      {
+       "title": "DACA (Deferred Action for Childhood Arrivals)",
+       "text": "A policy that allows certain undocumented individuals who were brought to the U.S. as children to receive temporary protection from deportation."
+      }
+     ]
+    }
+   ],
+   "notes": "Unlawful presence refers to the period of time a foreign national stays in the U.S. without authorization, which can result in penalties, such as being barred from re-entering the country for a specific period after leaving \n\nThe Board of Immigration Appeals (BIA) is the highest administrative body that reviews decisions made by immigration judges, including appeals of deportation, asylum, and other immigration-related cases. \n\nAn Immigration Judge (IJ) is a judicial officer in the U.S. who oversees immigration court proceedings, making decisions on cases such as deportation, asylum, and visa petitions, with the authority to grant or deny relief from removal. \n\nSpecial Immigrant Juvenile Status (SIJS) is a form of immigration relief for minors who have been abused, neglected, or abandoned by one or both parents, allowing them to apply for a green card and remain in the U.S. \n\nDACA (Deferred Action for Childhood Arrivals) is a program that provides temporary protection from deportation and work authorization to undocumented individuals who were brought to the U.S. as children, allowing them to live and work in the country for renewable periods."
+  },
+  {
+   "layout": "content",
+   "kicker": "Bases of Immigration",
+   "title": "Family-Based Immigration",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The family-based immigration system permits U.S. citizens and LPRs to help certain family members obtain LPR status, requiring them to petition for a visa even for immediate family already in the U.S."
+    },
+    {
+     "type": "p",
+     "text": "U.S. citizens and lawful permanent residents can sponsor relatives for immigration. Immediate relatives (spouses, children, parents) have priority and are not subject to annual caps."
+    }
+   ],
+   "notes": "Family-based immigration enables U.S. citizens and permanent residents to petition for close relatives, such as spouses and children, to join them in the U.S. through a visa or green card process. "
+  },
+  {
+   "layout": "content",
+   "kicker": "Bases of Immigration",
+   "title": "Family-Based Immigration Preference System",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Category — U.S. Sponsor · Relationship · Numerical Limit"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Immediate Relatives — U.S. Citizen Adults · Spouses, unmarried minor children, and parents · Unlimited",
+      "1st Preference — U.S. Citizen · Unmarried Adult Children · 23,400*",
+      "2A — LPR · Spouses and Minor Children · 87,900",
+      "2B — LPR · Unmarried Adult Children · 26,300",
+      "3rd Preference — U.S. Citizen · Married Adult Children · 23,400**",
+      "4th Preference — U.S. Citizen · Brothers and Sisters · 65,000***"
+     ]
+    },
+    {
+     "type": "p",
+     "text": "* Plus any unused visas from the 4th preference. ** Plus any unused visas from 1st and 2nd preference. *** Plus any unused visas from all other family-based preferences."
+    },
+    {
+     "type": "p",
+     "text": "Reference: Article - Immigration System (American Immigration Council)"
+    }
+   ],
+   "notes": "The Family-Based Immigration Preference System categorizes relatives into priority groups, with immediate relatives of U.S. citizens given the highest priority, while other family members, such as siblings or adult children, may face longer wait times due to annual visa limits. Reference the table for preference allocations"
+  },
+  {
+   "layout": "content",
+   "kicker": "Bases of Immigration",
+   "title": "Employment-Based Immigration",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The United States offers multiple avenues for skilled immigrants to enter the country, whether for a temporary stay or on a permanent basis."
+    },
+    {
+     "type": "p",
+     "text": "An Employer may “Sponsor” a foreign national to become a permanent resident. Various categories exist based on job skills, including EB-1 for extraordinary ability, EB-2 for advanced degrees, and EB-3 for skilled workers."
+    }
+   ],
+   "notes": "Employment-based immigration allows foreign nationals with specific skills or qualifications to come to the U.S. for work, with visas or green cards granted based on job offers, professional expertise, or exceptional abilities. "
+  },
+  {
+   "layout": "content",
+   "kicker": "Bases of Immigration",
+   "title": "Employment-Based Immigration: Temporary Visa Classifications",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Temporary employment-based visa categories allow employers to recruit and apply for foreign nationals for designated positions for a limited duration. Most temporary workers are required to work exclusively for the employer who sponsored them, and their options for job changes are restricted. There are over 20 different types of visas available for temporary nonimmigrant workers."
+    },
+    {
+     "type": "p",
+     "text": "These include L-1 VISAS for intracompany transfers; various P VISAS for athletes, entertainers, and skilled performers; R-1 VISAS for religious workers; various E VISAS for treaty traders and qualified employees; O-1 VISAS for workers of extraordinary ability; and various H VISAS for both highly skilled and lesser-skilled workers. The visa classifications vary in terms of their eligibility requirements, duration, whether they permit workers to bring dependents, and other factors."
+    }
+   ],
+   "notes": "Temporary visa classifications allow foreign nationals to enter the U.S. for a specific purpose and time, such as tourism (B-2), work (H-1B), or study (F-1), with the expectation of returning to their home country once the visa expires."
+  },
+  {
+   "layout": "content",
+   "kicker": "Bases of Immigration",
+   "title": "Employment-Based Immigration: Permanent Immigration",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The annual cap for permanent employment-based immigrants is 140,000, including their spouses and unmarried minor children, resulting in a lower actual number. Unused family preference immigrant numbers from the previous year are also added to this cap to determine available visas for the employment-based system."
+    },
+    {
+     "type": "p",
+     "text": "The sponsor's first step is to submit a petition to USCIS, or the foreign national can self-petition. The final step involves the foreign national applying for an immigrant visa at a U.S. embassy or adjusting their status to become a Lawful Permanent Resident (LPR) if already in the U.S. For consular processing, the visa application can only be filed after USCIS approves the petition. For adjustment of status, application timing depends on visa number availability."
+    },
+    {
+     "type": "p",
+     "text": "Reference: Article - Immigration System (American Immigration Council)"
+    }
+   ],
+   "notes": "\nPermanent immigration allows individuals to move to another country with the intention of settling there indefinitely, often obtaining permanent residency or citizenship.\n\n\nThe annual cap for permanent employment-based immigrants is 140,000, including spouses and minor children, which lowers the actual number. Unused family preference immigrant numbers from the previous year are added to this cap for available visas in the employment-based system.\n\n\nThe sponsor must first submit a petition to USCIS, or the foreign national can self-petition. The final step is for the foreign national to apply for an immigrant visa at a U.S. embassy or adjust their status to become a Lawful Permanent Resident (LPR) if already in the U.S. For consular processing, the visa application follows petition approval, while adjustment of status timing depends on visa number availability."
+  },
+  {
+   "layout": "content",
+   "kicker": "Bases of Immigration",
+   "title": "Permanent Employment-Based Preference System",
+   "subtitle": "Preference Category 1",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Preference Category — Eligibility · Yearly Numerical Limit"
+    },
+    {
+     "type": "list",
+     "items": [
+      "1 — \"Individuals with exceptional talent\" in arts, science, education, business, or athletics, including distinguished professors, researchers, and multinational executives. · 40,040*"
+     ]
+    },
+    {
+     "type": "p",
+     "text": "* Plus any unused visas from the 4th and 5th preferences. ** Plus any unused visas from the 1st preference. *** Plus any unused visas from the 1st and 2nd preferences."
+    },
+    {
+     "type": "p",
+     "text": "Reference: Article - Immigration System (American Immigration Council)"
+    }
+   ],
+   "notes": "Family-based immigration allows U.S. citizens and permanent residents to sponsor relatives for immigration. The preference system prioritizes certain family relationships, with categories like immediate relatives and family preference categories, based on the sponsor's status and the applicant's relationship. \n\nCategory 1 \n\n​Individuals possessing exceptional abilities in fields such as arts, sciences, education, business, or athletics may qualify for the U.S. EB-1A visa, an employment-based first preference category for those demonstrating extraordinary ability. This visa allows individuals to apply for permanent residency without the need for a job offer or labor certification, provided they can demonstrate sustained national or international acclaim and that their achievements have been recognized in their field."
+  },
+  {
+   "layout": "content",
+   "kicker": "Bases of Immigration",
+   "title": "Permanent Employment-Based Preference System",
+   "subtitle": "Preference Category 2",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Preference Category — Eligibility · Yearly Numerical Limit"
+    },
+    {
+     "type": "list",
+     "items": [
+      "2 — Individuals in professions with advanced degrees or those who possess exceptional talent in the arts, sciences, or business. · 40,040**"
+     ]
+    },
+    {
+     "type": "p",
+     "text": "* Plus any unused visas from the 4th and 5th preferences. ** Plus any unused visas from the 1st preference. *** Plus any unused visas from the 1st and 2nd preferences."
+    },
+    {
+     "type": "p",
+     "text": "Reference: Article - Immigration System (American Immigration Council)"
+    }
+   ],
+   "notes": "Category 2 \n\nPeople who hold advanced degrees or demonstrate remarkable talent in the fields of arts, sciences, or business."
+  },
+  {
+   "layout": "content",
+   "kicker": "Bases of Immigration",
+   "title": "Permanent Employment-Based Preference System",
+   "subtitle": "Preference Category 3",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Preference Category — Eligibility · Yearly Numerical Limit"
+    },
+    {
+     "type": "list",
+     "items": [
+      "3 — Workers with specialized skills who have undergone a minimum of two years of training or experience, professionals holding college degrees, or “other” individuals engaged in unskilled labor that is neither temporary nor seasonal. · 40,040*** (plus “Other” unskilled laborers, restricted to 10,000)"
+     ]
+    },
+    {
+     "type": "p",
+     "text": "* Plus any unused visas from the 4th and 5th preferences. ** Plus any unused visas from the 1st preference. *** Plus any unused visas from the 1st and 2nd preferences."
+    },
+    {
+     "type": "p",
+     "text": "Reference: Article - Immigration System (American Immigration Council)"
+    }
+   ],
+   "notes": "The Permanent Employment-Based Preference System is a U.S. immigration process that allows foreign workers to obtain permanent residency based on their skills, qualifications, or job offers. It is divided into five preference categories, prioritizing certain types of workers, such as those with extraordinary abilities or advanced degrees, and certain professional and skilled workers. "
+  },
+  {
+   "layout": "content",
+   "kicker": "Bases of Immigration",
+   "title": "Permanent Employment-Based Preference System",
+   "subtitle": "Preference Category 4",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Preference Category — Eligibility · Yearly Numerical Limit"
+    },
+    {
+     "type": "list",
+     "items": [
+      "4 — Certain categories of “special immigrants” include religious workers, employees of U.S. foreign service posts, former U.S. government employees, and various other groups of foreign nationals. · 9,940"
+     ]
+    },
+    {
+     "type": "p",
+     "text": "* Plus any unused visas from the 4th and 5th preferences. ** Plus any unused visas from the 1st preference. *** Plus any unused visas from the 1st and 2nd preferences."
+    },
+    {
+     "type": "p",
+     "text": "Reference: Article - Immigration System (American Immigration Council)"
+    }
+   ],
+   "notes": "Category 4 \n\nSpecific categories of \"special immigrants\" encompass religious workers, staff from U.S. foreign service posts, former employees of the U.S. government, and several other groups of foreign nationals."
+  },
+  {
+   "layout": "content",
+   "kicker": "Bases of Immigration",
+   "title": "Permanent Employment-Based Preference System",
+   "subtitle": "Preference Category 5",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Preference Category — Eligibility · Yearly Numerical Limit"
+    },
+    {
+     "type": "list",
+     "items": [
+      "5 — Individuals who invest the minimum required amount in a job-creating enterprise that employs at least 10 full-time U.S. workers and remain invested for two years. Minimum investment amounts are adjusted periodically. · 9,940"
+     ]
+    },
+    {
+     "type": "p",
+     "text": "* Plus any unused visas from the 4th and 5th preferences. ** Plus any unused visas from the 1st preference. *** Plus any unused visas from the 1st and 2nd preferences."
+    },
+    {
+     "type": "p",
+     "text": "Reference: Article - Immigration System (American Immigration Council)"
+    }
+   ],
+   "notes": "Category 5 \n\nIndividuals who contribute the minimum required investment to a job-creating business that hires at least 10 full-time workers in the U.S. must maintain their investment for a duration of two years. Note that the minimum investment amounts are subject to periodic adjustments."
+  },
+  {
+   "layout": "content",
+   "kicker": "Bases of Immigration",
+   "title": "Employment-Based Immigration: Forms and Processes",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Labor Certification (PERM)",
+       "text": "Employers must demonstrate that there are no qualified U.S. workers for the position. This involves submitting a labor certification application (Form ETA-9089) to the Department of Labor (DOL)."
+      },
+      {
+       "title": "Immigrant Petition",
+       "text": "After obtaining labor certification, the employer files Form I-140 (Immigrant Petition for Alien Worker) with U.S. Citizenship and Immigration Services (USCIS) to classify the worker as eligible for an employment-based green card."
+      }
+     ]
+    }
+   ],
+   "notes": "Employment-based immigration allows foreign nationals to move to a country for work purposes, with the goal of obtaining permanent residency. This process typically involves securing a job offer from an employer who sponsors the individual, and it may be categorized into different preference levels based on the applicant's skills, education, and experience.\n\n\nLabor Certification (PERM) requires employers to prove no qualified U.S. workers are available for a position by submitting Form ETA-9089 to the Department of Labor (DOL).\n\n\nAfter labor certification, the employer submits Form I-140 to USCIS to classify the worker for an employment-based green card."
+  },
+  {
+   "layout": "content",
+   "kicker": "Bases of Immigration",
+   "title": "Employment-Based Immigration: Forms and Processes",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Adjustment of Status or Consular Processing",
+       "text": "If the worker is in the U.S., they may file Form I-485 (Application to Register Permanent Residence or Adjust Status). If outside the U.S., they will go through consular processing at a U.S. embassy or consulate."
+      },
+      {
+       "title": "Form I-765 (Employment Authorization Document)",
+       "text": "This can be filed concurrently with Form I-485 to request the right to work while the adjustment application is pending."
+      }
+     ]
+    }
+   ],
+   "notes": "\nAdjustment of Status allows individuals already in the U.S. to apply for permanent residency without leaving, while Consular Processing requires applicants to apply through a U.S. embassy or consulate in their home country. \n\nForm I-765 is an application used by individuals in the U.S. to request an Employment Authorization Document (EAD), which allows them to work legally while their immigration status is pending."
+  },
+  {
+   "layout": "content",
+   "kicker": "Bases of Immigration",
+   "title": "Employment-Based Immigration: Forms and Processes",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Form I-765 (Employment Authorization Document)",
+       "text": "This can be filed concurrently with Form I-485 to request the right to work while the adjustment application is pending."
+      },
+      {
+       "title": "Form I-131 (Application for Travel Document)",
+       "text": "This can be filed for advance parole, allowing the applicant to travel while their adjustment application is pending."
+      }
+     ]
+    }
+   ],
+   "notes": "Form I-765 is used to apply for an Employment Authorization Document (EAD), allowing individuals in the U.S. with pending immigration cases to legally work while awaiting a decision on their status.\n\n\nForm I-131 is used to apply for a Travel Document, which allows individuals in the U.S. with pending immigration applications to travel outside the country and return without abandoning their application for permanent residency or other immigration benefits. "
+  },
+  {
+   "layout": "content",
+   "kicker": "Bases of Immigration",
+   "title": "Asylum and Refugee Status",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Refugees are admitted to the U.S. if they have a \"well-founded fear of persecution\" based on race, social group, political opinion, religion, or national origin. They apply from outside the U.S., with admission based on the risks they face, membership in special concern groups, and family ties in the U.S."
+    },
+    {
+     "type": "p",
+     "text": "The U.S. President sets the annual refugee admissions ceiling with Congress. Post-9/11, admissions fell due to security measures but rebounded under Obama. Trump cut the ceiling from 110,000 in FY 2017 to a record low of 18,000 in FY 2020. Biden raised it from 15,000 in FY 2021 to 125,000 annually for FY 2022-2025."
+    }
+   ],
+   "notes": "Asylum and refugee status are forms of protection granted to individuals who are fleeing persecution in their home country. Asylum is sought by individuals already in the U.S., while refugee status is typically applied for outside the U.S. through a U.S. consulate or embassy, both offering the opportunity for permanent residency if granted.\n\n\nEach year, the President, in consultation with Congress, sets the refugee admissions ceiling, dividing it by region. After September 11, 2001, admissions fell significantly due to new security measures added but returned to prior levels under Obama. During the Trump administration, the ceiling dropped sharply—from 110,000 in FY 2017 to 30,000 in FY 2019, reaching a record low of 18,000 in FY 2020, with only 11,814 admitted. The FY 2021 ceiling was initially set at 15,000 but raised to 62,500 under Biden. For FY 2022-2024, Biden set the ceiling at 125,000 and established a new Priority 2 category for certain Iraqi, Afghan, and Syrian refugees."
+  },
+  {
+   "layout": "content",
+   "kicker": "Bases of Immigration",
+   "title": "Asylum and Refugee Status",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "If eligible for asylum, one can stay in the U.S. To apply, submit Form I-589 within one year of arrival. For details on affirmative and defensive applications, visit the Obtaining Asylum in the United States page. There is no application fee."
+    },
+    {
+     "type": "p",
+     "text": "The applicant has the option to include their spouse and children who are physically present in the United States as dependents on their affirmative or defensive asylum application. This can be done either at the time of filing or at any point before a final decision is made regarding the application. To qualify a child as a dependent, they must be under the age of 21 and unmarried."
+    }
+   ],
+   "notes": "If an individual is eligible for asylum, they can legally remain in the U.S. while their case is processed. To apply, they must submit Form I-589, Application for Asylum and for Withholding of Removal, within one year of arriving in the country. There is no application fee for this process. Asylum applications can be filed affirmatively with U.S. Citizenship and Immigration Services (USCIS) or defensively as a protection against removal in immigration court. For more information on the differences between these processes and the requirements, applicants can visit the *Obtaining Asylum in the United States* page on the USCIS website.\n\n\nApplicants can include their spouse and children present in the U.S. as dependents on their asylum application, either at filing or before a final decision. A child must be under 21 and unmarried to qualify as a dependent."
+  },
+  {
+   "layout": "content",
+   "kicker": "Bases of Immigration",
+   "title": "Diversity Immigrant Visa Program",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The Diversity Immigrant Visa Program (DV Program), or \"green card lottery,\" promotes diversity in U.S. immigration by offering up to 50,000 randomly selected visas annually to individuals from countries with low immigration rates. It is managed by the U.S. Department of State."
+    },
+    {
+     "type": "p",
+     "text": "Most lottery winners reside outside the U.S. and enter through consular processing with an immigrant visa. Winners of diversity visas must adjust their status by September 30 of the respective fiscal year, as visas cannot roll over to the next year."
+    }
+   ],
+   "notes": "The Diversity Immigrant Visa Program, also known as the Green Card Lottery, provides a chance for individuals from countries with low immigration rates to the U.S. to apply for permanent residency. The program randomly selects applicants who meet certain eligibility criteria, offering an opportunity for permanent residency in the U.S. without the need for family or employer sponsorship \n\nThe majority of lottery winners live outside the United States and enter the country through consular processing and the issuance of an immigrant visa. Those winning diversity visas must complete the adjustment of status process by September 30 of the fiscal year related to their lottery. It's important to note that visas cannot be transferred to the following fiscal year."
+  },
+  {
+   "layout": "content",
+   "kicker": "Bases of Immigration",
+   "title": "Investment Based Immigration",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Investment-based immigration enables individuals to secure residency or citizenship in a country through a substantial financial contribution."
+    },
+    {
+     "type": "p",
+     "text": "Each program has specific requirements, benefits, and processing times. It's crucial to research thoroughly and consider consulting with an immigration attorney or expert."
+    }
+   ],
+   "notes": "Investment-based immigration allows individuals to obtain permanent residency in a country by making a significant financial investment, typically through a business venture, real estate, or job creation. In the U.S., programs like the EB-5 Immigrant Investor Program provide green cards to those who invest a minimum amount in a new commercial enterprise that creates jobs for U.S. workers. \n\nEach program has unique requirements, benefits, and processing times. Thorough research is essential, and consulting an immigration attorney or expert is advisable."
+  },
+  {
+   "layout": "content",
+   "kicker": "Types of Visas",
+   "title": "Types of Permanent Visas",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Family-Based Green Cards",
+       "text": "Immediate Relative Immigrant Visas: for close family members of U.S. citizens (spouses, unmarried children under 21, parents). Family Preference Immigrant Visas: for other relatives of U.S. citizens and some relatives of lawful permanent residents (siblings, married children)."
+      },
+      {
+       "title": "Employment-Based Green Cards",
+       "text": "Priority workers. Professionals with advanced degrees or aliens of exceptional ability. Skilled workers, professionals, and needed unskilled workers."
+      },
+      {
+       "title": "Asylum and Refugee Status",
+       "text": "Individuals granted asylum or refugee status can apply for a Green Card after one year."
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "text": "For additional reference: Permanent Visas (DHS Office of Homeland Security Statistics, immigrant classes of admission)."
+    }
+   ],
+   "notes": "Family-based green cards allow U.S. citizens and permanent residents to sponsor certain family members for permanent residency in the U.S. The process is divided into categories, with immediate relatives (such as spouses, children, and parents) given priority, while other family relationships fall under preference categories with longer wait times.\n\n\nEmployment-based green cards allow foreign nationals to obtain permanent residency in the U.S. based on their skills, qualifications, or job offer. These green cards are issued through a preference system, with categories for workers with extraordinary abilities, advanced degrees, skilled workers, and certain other professionals or workers. \n\n\nAsylum and refugee status provide protection to individuals who are fleeing persecution in their home countries. Asylum is granted to those already in the U.S., while refugee status is sought by individuals outside the U.S., typically through a U.S. embassy or consulate, and both can lead to permanent residency if granted."
+  },
+  {
+   "layout": "content",
+   "kicker": "Types of Visas",
+   "title": "Types of Permanent Visas",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Diversity Visa Lottery",
+       "text": "A program that provides a limited number of visas each year to individuals from countries with low immigration rates to the U.S."
+      },
+      {
+       "title": "Special Categories",
+       "text": "Certain groups, such as those under the Violence Against Women Act (VAWA) or the Special Immigrant Juvenile (SIJ) status for minors, may have unique paths to permanent residency."
+      },
+      {
+       "title": "Long-term Temporary Residents",
+       "text": "Individuals who have lived in the U.S. on a temporary basis for a certain period may qualify for a Green Card through specific provisions."
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "text": "For additional reference: Permanent Visas (DHS Office of Homeland Security Statistics, immigrant classes of admission)."
+    }
+   ],
+   "notes": "The Diversity Visa Lottery is a U.S. government program that randomly selects individuals from countries with low immigration rates to the U.S. for the opportunity to apply for a green card. It aims to diversify the immigrant population by offering a chance for permanent residency to those who meet specific eligibility criteria.\n\n Special categories for immigration include various programs that provide pathways for individuals who don’t fall under standard family-based or employment-based categories. These can include refugees, asylum seekers, victims of human trafficking, special immigrants (such as Afghan or Iraqi nationals who assisted the U.S. government), and other humanitarian-based programs, all offering unique opportunities for obtaining permanent residency or visas. \n\nLong-term temporary residents are individuals who have been granted temporary status in a country for an extended period, often through programs like Temporary Protected Status (TPS) or Deferred Action for Childhood Arrivals (DACA). While they do not have permanent residency, these individuals are allowed to stay and work legally for a set duration, with the possibility of renewing their status or transitioning to permanent residency through other immigration processes. "
+  },
+  {
+   "layout": "content",
+   "kicker": "Types of Visas",
+   "title": "Types of Temporary Visas",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "L-1 Visas",
+       "text": "Intracompany Transferee Executive/Manager. Intracompany Transferee Specialized Knowledge."
+      },
+      {
+       "title": "P Visas",
+       "text": "Athlete. A Member of an Internationally Recognized Entertainment Group."
+      },
+      {
+       "title": "R-1 Visas",
+       "text": "Ministers and non-ministers in religious vocations and occupations may come to the U.S. temporarily for the purpose of performing religious work."
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "text": "For additional reference: Temporary Visas (DHS nonimmigrant admissions report)."
+    }
+   ],
+   "notes": "L-1 visas allow companies to transfer employees in managerial, executive, or specialized knowledge roles from a foreign office to a U.S. office, facilitating temporary work in the U.S. for qualified individuals. \n\n\nP visas are granted to athletes, entertainers, and essential support personnel who are coming to the U.S. to perform, compete, or work in their field, typically for a temporary period related to specific events or performances. \n\nR-1 visas are issued to religious workers, allowing them to temporarily work in the U.S. for a religious organization in a full-time, salaried, or non-salaried position. "
+  },
+  {
+   "layout": "content",
+   "kicker": "Types of Visas",
+   "title": "Types of Temporary Visas",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "H Visas",
+       "text": "Specialty Occupations."
+      },
+      {
+       "title": "O Visas",
+       "text": "Individuals with Extraordinary Ability or Achievement."
+      },
+      {
+       "title": "E Visas",
+       "text": "Treaty traders and qualified employees. Certain \"specialty occupation\" professionals from Australia."
+      }
+     ]
+    }
+   ],
+   "notes": "H visas are a category of work visas that allow foreign nationals to temporarily work in the U.S. in specialized or non-specialized jobs. The most common types are H-1B for skilled workers, H-2A for agricultural workers, and H-2B for non-agricultural seasonal workers. \n\nO visas are granted to individuals with extraordinary abilities or achievements in fields such as science, arts, education, business, or athletics, allowing them to temporarily work in the U.S. in their area of expertise. The O-1 visa is for individuals with exceptional talent, while the O-2 visa is for those who will assist the O-1 visa holder. \n\nE visas are issued to foreign nationals who come to the U.S. for trade or investment purposes. The E-1 visa is for treaty traders engaging in substantial trade between the U.S. and their home country, while the E-2 visa is for investors who are making a significant investment in a U.S. business. "
+  },
+  {
+   "layout": "content",
+   "kicker": "Types of Visas",
+   "title": "Sample K-1 Visa",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The K-1 visa, commonly known as the fiancé(e) visa, allows a foreign national engaged to a U.S. citizen to enter the United States for the purpose of marriage."
+    },
+    {
+     "type": "p",
+     "text": "The slide shows an image of a sample K-1 visa."
+    }
+   ],
+   "notes": "\nA K-1 visa is a non-immigrant visa that allows the fiancé(e) of a U.S. citizen to enter the U.S. for the purpose of getting married within 90 days of arrival. After marriage, the foreign national can apply for permanent residency (a green card). "
+  },
+  {
+   "layout": "content",
+   "kicker": "Types of Visas",
+   "title": "Sample H-1B Visa",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The H-1B visa is a non-immigrant visa that allows U.S. employers to temporarily employ foreign workers in specialty occupations that require theoretical or technical expertise."
+    },
+    {
+     "type": "p",
+     "text": "The slide shows an image of a sample H-1B visa."
+    }
+   ],
+   "notes": "The H-1B visa is a non-immigrant visa that allows U.S. employers to hire foreign workers in specialty occupations requiring a bachelor's degree or higher. It is typically issued for up to three years and can be extended, with the option for workers to apply for permanent residency. "
+  },
+  {
+   "layout": "content",
+   "kicker": "Types of Visas",
+   "title": "Sample Immigrant Visa",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "An immigrant visa allows foreign nationals to live and work permanently in the United States."
+    },
+    {
+     "type": "p",
+     "text": "The slide shows an image of a sample immigrant visa."
+    }
+   ],
+   "notes": "An immigrant visa is a type of visa that allows a foreign national to enter the U.S. with the intent to live permanently, typically through family-based, employment-based, or other special immigration categories. Once approved, the individual can apply for a green card to obtain permanent resident status. "
+  },
+  {
+   "layout": "content",
+   "kicker": "Types of Visas",
+   "title": "Sample B1/B2 Visa",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The B1/B2 visa is a non-immigrant visa that allows foreign nationals to visit the United States temporarily for business (B1) or tourism (B2). Also known as the Tourist Visa."
+    },
+    {
+     "type": "p",
+     "text": "The slide shows an image of a sample B1/B2 visa."
+    }
+   ],
+   "notes": "The B1/B2 visa is a non-immigrant visa for individuals who wish to visit the U.S. temporarily for business (B1) or tourism (B2). It allows for short-term stays for activities such as attending meetings, conferences, or leisure travel. "
+  },
+  {
+   "layout": "content",
+   "kicker": "Types of Visas",
+   "title": "Sample CR-1 / IR-1 Visa",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The Married Spouse Visa, often referred to as the CR-1 or IR-1 visa, allows foreign nationals who are married to U.S. citizens or lawful permanent residents to immigrate to the United States as permanent residents."
+    },
+    {
+     "type": "p",
+     "text": "The slide shows an image of a sample CR-1/IR-1 visa."
+    }
+   ],
+   "notes": "The CR1/IR-1 visa is an immigrant visa for foreign spouses of U.S. citizens. The CR1 visa is for couples married for less than two years, granting conditional permanent residency, while the IR-1 visa is for those married for more than two years, granting immediate permanent residency."
+  },
+  {
+   "layout": "content",
+   "kicker": "Types of Visas",
+   "title": "Sample Green Card",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "A Green Card, officially known as a Permanent Resident Card, is a document issued by the United States government that grants foreign nationals the right to live and work permanently in the U.S."
+    },
+    {
+     "type": "p",
+     "text": "The slide shows an image of a sample Green Card."
+    }
+   ],
+   "notes": "A Green Card, officially known as a Permanent Resident Card, allows an individual to live and work permanently in the U.S. It is typically obtained through family sponsorship, employment, refugee or asylum status, or other immigration programs."
+  },
+  {
+   "layout": "content",
+   "kicker": "Immigration Procedures",
+   "title": "Immigration Processes",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Visa Application",
+       "text": "Foreign nationals must apply for visas through U.S. embassies or consulates. This includes providing documentation and attending interviews."
+      },
+      {
+       "title": "Adjustment of Status",
+       "text": "Allows eligible individuals in the U.S. to apply for a green card without leaving the country."
+      },
+      {
+       "title": "Consular Processing",
+       "text": "For individuals outside the U.S. to apply for immigrant visas."
+      }
+     ]
+    }
+   ],
+   "notes": "A visa application is the formal process through which an individual requests permission to enter, stay, or work in a foreign country. This process typically involves submitting forms, providing supporting documents, attending an interview, and paying any applicable fees, depending on the type of visa being applied for (e.g., tourist, work, student, or immigrant visa).\n\n\nAdjustment of Status is the process by which an individual already in the U.S. can apply to change their immigration status to that of a permanent resident (green card holder) without leaving the country. This process is typically used by those who are eligible for a family-based or employment-based green card while living in the U.S.\n\n\nConsular Processing is the procedure through which individuals outside the U.S. apply for an immigrant visa at a U.S. embassy or consulate in their home country. Once approved, they can enter the U.S. as a permanent resident, typically leading to the issuance of a green card."
+  },
+  {
+   "layout": "content",
+   "kicker": "Commonly Used Documents",
+   "title": "Commonly Used Immigration Documents: Form I-485",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The slide shows a copy of this USCIS form for reference."
+    },
+    {
+     "type": "p",
+     "text": "Application to Register Permanent Residence or Adjust Status."
+    }
+   ],
+   "notes": "Form I-485, Application to Register Permanent Residence or Adjust Status, is used by individuals in the U.S. to apply for a green card, allowing them to become permanent residents. It is typically filed by those eligible through family, employment, or other immigration categories while already in the U.S. on a valid visa."
+  },
+  {
+   "layout": "content",
+   "kicker": "Commonly Used Documents",
+   "title": "Commonly Used Immigration Documents: Form I-129F",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The slide shows a copy of this USCIS form for reference."
+    },
+    {
+     "type": "p",
+     "text": "Petition for Alien Fiancé(e)."
+    }
+   ],
+   "notes": "Form I-129F, Petition for Alien Fiancé(e), is used by U.S. citizens to petition for their foreign fiancé(e) to come to the U.S. on a K-1 visa. This form is the first step in the process to bring a fiancé(e) to the U.S. to marry within 90 days and apply for permanent residency."
+  },
+  {
+   "layout": "content",
+   "kicker": "Commonly Used Documents",
+   "title": "Commonly Used Immigration Documents: Form I-9",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The slide shows a copy of this USCIS form for reference."
+    },
+    {
+     "type": "p",
+     "text": "Employment Eligibility Verification (3 pages)."
+    }
+   ],
+   "notes": "Form I-9, Employment Eligibility Verification, is used by U.S. employers to verify the identity and legal authorization of individuals hired for employment in the United States. Both the employer and employee must complete the form, providing documentation that proves the employee’s eligibility to work in the U.S. "
+  },
+  {
+   "layout": "content",
+   "kicker": "Commonly Used Documents",
+   "title": "Commonly Used Immigration Documents: G-1055",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The slide shows a copy of this USCIS form for reference."
+    },
+    {
+     "type": "p",
+     "text": "Fee Schedule (55 pages)."
+    }
+   ],
+   "notes": "The G-1055 Fee Schedule is a form used by the U.S. Citizenship and Immigration Services (USCIS) to outline the fees associated with various immigration applications and petitions. It provides applicants with detailed information on the cost of submitting different forms, such as petitions for visas, green cards, and other immigration services."
+  },
+  {
+   "layout": "content",
+   "kicker": "Commonly Used Documents",
+   "title": "Commonly Used Immigration Documents: G-1145",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The slide shows a copy of this USCIS form for reference."
+    },
+    {
+     "type": "p",
+     "text": "E-Notification of Application/Petition Acceptance."
+    }
+   ],
+   "notes": "Form G-1145, E-Notification of Application/Petition Acceptance, is used by individuals to request an electronic notification (via email or text message) when their immigration application or petition has been accepted by U.S. Citizenship and Immigration Services (USCIS). It is typically submitted along with forms like the I-485 or I-129 for a quicker status update. "
+  },
+  {
+   "layout": "content",
+   "kicker": "Commonly Used Documents",
+   "title": "Commonly Used Immigration Documents: Form I-90",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The slide shows a copy of this form for reference."
+    },
+    {
+     "type": "p",
+     "text": "Application to Replace Permanent Resident Card (Green Card) (7 pages)."
+    }
+   ],
+   "notes": "Form I-90, Application to Replace Permanent Resident Card, is used by individuals to request a replacement or renewal of their green card. This form is typically filed when a green card is lost, stolen, expired, or needs to be updated due to changes in personal information. "
+  },
+  {
+   "layout": "content",
+   "kicker": "Commonly Used Documents",
+   "title": "Commonly Used Immigration Documents: Form I-129",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The slide shows a copy of this form for reference."
+    },
+    {
+     "type": "p",
+     "text": "Petition for a Nonimmigrant Worker (36 pages)."
+    }
+   ],
+   "notes": "Form I-129, Petition for a Nonimmigrant Worker, is used by U.S. employers to petition for foreign nationals to come to the U.S. for temporary employment in specific visa categories, such as H-1B, L-1, or O-1 visas. The form requires detailed information about the job position and the qualifications of the worker. "
+  },
+  {
+   "layout": "content",
+   "kicker": "Commonly Used Documents",
+   "title": "Commonly Used Immigration Documents: Form I-797",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The slide shows a copy of this form for reference."
+    },
+    {
+     "type": "p",
+     "text": "Notice of Action."
+    }
+   ],
+   "notes": "Form I-797, Notice of Action, is a notification issued by U.S. Citizenship and Immigration Services (USCIS) to inform applicants of the receipt, approval, denial, or request for additional information regarding their immigration petition or application. It serves as an official communication for various immigration processes."
+  },
+  {
+   "layout": "content",
+   "kicker": "Commonly Used Documents",
+   "title": "Commonly Used Immigration Documents: Form I-862",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The slide shows a copy of this form for reference."
+    },
+    {
+     "type": "p",
+     "text": "Notice to Appear."
+    }
+   ],
+   "notes": "Form I-862, Notice to Appear, is a document issued by U.S. Immigration and Customs Enforcement (ICE) to notify an individual that they are being placed in removal proceedings before an immigration court. It outlines the charges against the individual and specifies the date, time, and location of their hearing."
+  },
+  {
+   "layout": "content",
+   "kicker": "Commonly Used Documents",
+   "title": "Commonly Used Immigration Documents: Form I-385",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The slide shows a copy of this form for reference."
+    },
+    {
+     "type": "p",
+     "text": "Alien Booking Record."
+    }
+   ],
+   "notes": "Form I-385, Alien Booking Record, is used by U.S. Immigration and Customs Enforcement (ICE) to document the detention and processing of individuals who are in custody for immigration-related issues. The form includes information about the individual's identity, detention location, and immigration status."
+  },
+  {
+   "layout": "content",
+   "kicker": "Commonly Used Documents",
+   "title": "Commonly Used Immigration Documents: Form N-560",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The slide shows a copy of this form for reference."
+    },
+    {
+     "type": "p",
+     "text": "Certificate of Citizenship."
+    }
+   ],
+   "notes": "Form N-560, Certificate of Citizenship, is issued by U.S. Citizenship and Immigration Services (USCIS) to individuals who acquired U.S. citizenship at birth abroad or through naturalization but need official documentation of their citizenship status. It serves as proof of U.S. citizenship for individuals who are not eligible for a U.S. passport or other forms of citizenship documentation. "
+  },
+  {
+   "layout": "content",
+   "kicker": "Commonly Used Documents",
+   "title": "Commonly Used Immigration Documents: Form I-571",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The slide shows a copy of this form for reference."
+    },
+    {
+     "type": "p",
+     "text": "Refugee Travel Document."
+    }
+   ],
+   "notes": "Form I-571, Refugee Travel Document, is used by individuals who have been granted refugee or asylum status in the U.S. to apply for a travel document. This document allows them to travel outside the U.S. and return without jeopardizing their refugee or asylum status. "
+  },
+  {
+   "layout": "content",
+   "kicker": "Immigration Procedures",
+   "title": "Family-Sponsored Immigration",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "1. Petitioning – A U.S. citizen or lawful permanent resident (LPR) files Form I-130 (Petition for Alien Relative) to establish the family relationship.",
+      "2. Approval – USCIS reviews the petition. If approved, the petition is forwarded to the National Visa Center (NVC) for processing.",
+      "3. Visa Application – The beneficiary (foreign relative) completes Form DS-260 (Immigrant Visa Application) if outside the U.S.",
+      "4. Interview – Attend a visa interview at a U.S. embassy or consulate.",
+      "5. Entry to the U.S. – If approved, the immigrant receives an immigrant visa and can enter the U.S. as a lawful permanent resident."
+     ]
+    }
+   ],
+   "notes": "Family-sponsored immigration allows U.S. citizens and permanent residents to petition for certain family members to immigrate to the U.S. and obtain permanent residency. \n\nApproval in immigration refers to the official authorization granted by U.S. Citizenship and Immigration Services (USCIS) or another relevant authority to move forward with an individual's application or petition, such as for a visa, green card, or citizenship. \n\n\nA visa application is the formal process through which an individual requests permission to enter, stay, or work in a foreign country, typically involving the submission of forms, supporting documents, and an interview. \n\n\nAn interview, in the context of immigration, is a formal meeting between an applicant and an immigration officer to review and verify the details of an application, such as for a visa, green card, or asylum request.  \n\nEntry to the U.S. refers to the process of arriving in the country and being granted permission to enter, typically through a U.S. port of entry such as an airport, land border, or seaport. "
+  },
+  {
+   "layout": "content",
+   "kicker": "Immigration Procedures",
+   "title": "Employment-Based Immigration",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "1. Labor Certification (if applicable) – Employers may need to file for labor certification (PERM) to prove no qualified U.S. workers are available for the position.",
+      "2. Petitioning – The employer files Form I-140 (Immigrant Petition for Alien Worker).",
+      "3. Visa Availability – Check the Visa Bulletin for current priority dates and visa availability.",
+      "4. Consular Processing – If in the U.S., file Form I-485; if outside, use Form DS-260 for consular processing.",
+      "5. Interview – An interview may be required for adjustment of status or consular processing."
+     ]
+    }
+   ],
+   "notes": "Labor certification is a process required for certain employment-based immigration applications, where the U.S. employer must demonstrate to the U.S. Department of Labor (DOL) that there are no qualified U.S. workers available for the position being offered to a foreign worker. \n\n\nPetitioning in the context of immigration refers to the process of formally requesting approval from a government agency, such as U.S. Citizenship and Immigration Services (USCIS), to allow an individual to immigrate, stay, or work in a country. \n\nVisa availability refers to the process and timing in which an individual can apply for and obtain a visa based on their eligibility, category, and priority date. \n\nConsular processing is the procedure through which individuals outside the U.S. apply for an immigrant visa at a U.S. embassy or consulate in their home country. \n\nAn immigration interview is a formal process where an applicant meets with a U.S. immigration officer to discuss and verify their application for a visa, green card, or other immigration benefits. "
+  },
+  {
+   "layout": "content",
+   "kicker": "Immigration Procedures",
+   "title": "Naturalization Process",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "1. Eligibility Assessment – Determine if you meet all eligibility requirements for naturalization.",
+      "2. Application – Complete Form N-400 (Application for Naturalization) and submit it with the required fee.",
+      "3. Biometrics Appointment – Attend an appointment to provide fingerprints and biometric information.",
+      "4. Interview & Civics Test – Participate in an interview where you will answer questions about your application and take the civics test.",
+      "5. Oath of Allegiance – If approved, attend a naturalization ceremony to take the Oath of Allegiance, becoming a U.S. citizen."
+     ]
+    }
+   ],
+   "notes": "Eligibility assessment is the process of evaluating whether an individual meets the requirements for a specific immigration benefit, such as a visa, green card, or asylum status.  \n\nAn application in the context of immigration is a formal request submitted to the relevant government agency, such as U.S. Citizenship and Immigration Services (USCIS), for a visa, green card, or other immigration benefit. \n\n\nA biometrics appointment is a scheduled meeting where applicants for certain immigration benefits, such as visas or green cards, have their fingerprints, photographs, and other identifying information taken. \n\nAn immigration interview and civics test are part of the process for becoming a U.S. citizen. The interview involves answering questions about your application and background, while the civics test assesses your knowledge of U.S. history, government, and the rights and responsibilities of U.S. citizens. \n\nThe Oath of Allegiance is a pledge taken by individuals during the U.S. naturalization process, in which they swear loyalty to the United States. "
+  },
+  {
+   "layout": "content",
+   "kicker": "Immigration Procedures",
+   "title": "Refugee and Asylum Procedures",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "1. Application – File Form I-589 (Application for Asylum and for Withholding of Removal) within one year of arriving in the U.S.",
+      "2. Interview – Attend an interview with an asylum officer or appear before an immigration judge if your case is referred.",
+      "3. Decision – If granted asylum, you may apply for a green card after one year."
+     ]
+    }
+   ],
+   "notes": "An application in the context of immigration refers to the formal process of requesting a specific immigration benefit or status, such as a visa, green card, asylum, or naturalization. \n\nAn immigration interview is a formal meeting between an applicant and a U.S. immigration officer to review the details of an immigration application. \n\nA decision in the context of immigration refers to the final determination made by a U.S. immigration officer or agency regarding an applicant's request for a visa, green card, asylum, or other immigration benefits. "
+  },
+  {
+   "layout": "content",
+   "kicker": "Eligibility Requirements",
+   "title": "Eligibility Requirements",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Meeting eligibility requirements is essential for a successful U.S. citizenship application through naturalization. Gather necessary documentation and consider consulting an immigration attorney for effective navigation of the process."
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "1. Lawful Permanent Resident Status (LPR)",
+       "text": "Must be a lawful permanent resident (green card holder) for at least five years (or three years if married to a U.S. citizen)."
+      },
+      {
+       "title": "2. Continuous Residence",
+       "text": "Must have continuously resided in the U.S. for at least five years (three years if married to a U.S. citizen). Must not have taken any trips abroad that lasted six months or longer without a valid reason, as this could disrupt continuous residence."
+      }
+     ]
+    }
+   ],
+   "notes": "Lawful Permanent Resident (LPR) status allows an individual to live and work permanently in the U.S., and it is commonly obtained through family-based, employment-based, or refugee/asylum pathways.\n\n\nContinuous residence refers to the requirement for individuals seeking U.S. citizenship or certain immigration benefits to maintain uninterrupted residence in the U.S. for a specified period, typically five years for most applicants. Absences from the country for extended periods may disrupt continuous residence and affect eligibility."
+  },
+  {
+   "layout": "content",
+   "kicker": "Eligibility Requirements",
+   "title": "Eligibility Requirements",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "3. Physical Presence",
+       "text": "Must have been physically present in the U.S. for at least half of the required residence period (30 months out of five years, or 18 months out of three years)."
+      },
+      {
+       "title": "4. Good Moral Character",
+       "text": "Must demonstrate good moral character for the statutory period (five years or three years). Certain criminal offenses can affect this requirement."
+      },
+      {
+       "title": "5. English Language Proficiency",
+       "text": "Must be able to read, write, and speak basic English. There are exceptions for older applicants or those with disabilities."
+      }
+     ]
+    }
+   ],
+   "notes": "Physical presence refers to the requirement for individuals applying for U.S. citizenship to be physically present in the U.S. for a specific period of time, typically at least half of the required residency period, which is usually five years for most applicants. \n\nGood moral character is a requirement for U.S. citizenship, meaning that applicants must demonstrate ethical behavior, honesty, and adherence to U.S. laws during the required period of residency. \n\nEnglish language proficiency is a requirement for U.S. citizenship, where applicants must demonstrate the ability to read, write, and speak basic English.  "
+  },
+  {
+   "layout": "content",
+   "kicker": "Eligibility Requirements",
+   "title": "Eligibility Requirements",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "6. Knowledge of U.S. History and Government",
+       "text": "Must pass a civics test covering U.S. history, government, and rights and responsibilities of citizens."
+      },
+      {
+       "title": "7. Oath of Allegiance",
+       "text": "Must be willing to take the Oath of Allegiance, renouncing allegiance to any other country and pledging loyalty to the U.S."
+      },
+      {
+       "title": "8. Age Requirement",
+       "text": "Must be at least 18 years old at the time of application."
+      }
+     ]
+    }
+   ],
+   "notes": "Understanding U.S. history and government is essential for comprehending the nation's founding principles, democratic processes, and cultural development.\n\nThe Oath of Allegiance is a solemn promise taken by immigrants during the naturalization ceremony, pledging loyalty to the United States and its Constitution while renouncing allegiance to other nations or rulers.\n\nThe age requirement for naturalization in the United States is typically 18 years old, with exceptions for certain special circumstances like military service."
+  },
+  {
+   "layout": "content",
+   "kicker": "Eligibility Requirements",
+   "title": "Exceptions and Considerations: Marriage to a U.S. Citizen",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "If you are married to a U.S. citizen, the residency requirement is shortened to three years; however, you still need to prove continuous residence and maintain good moral character."
+    }
+   ],
+   "notes": "Marriage to a U.S. citizen can expedite the path to a green card and, after three years of residency, make the spouse eligible for naturalization if all other requirements are met."
+  },
+  {
+   "layout": "content",
+   "kicker": "Eligibility Requirements",
+   "title": "Exceptions and Considerations: Disability Exceptions",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Applicants who are unable to comply with the English or civics requirements due to physical or developmental disabilities may qualify for exemptions."
+    }
+   ],
+   "notes": "Disability exceptions allow certain applicants with physical or developmental disabilities or mental impairments to be exempt from the English and civics requirements for naturalization, provided they submit Form N-648 certified by a licensed medical professional."
+  },
+  {
+   "layout": "content",
+   "kicker": "Eligibility Requirements",
+   "title": "Exceptions and Considerations: Service Members",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Certain U.S. military service members may have expedited naturalization processes and different requirements."
+    }
+   ],
+   "notes": "U.S. service members may qualify for expedited naturalization due to their military service, with special provisions waiving residency and physical presence requirements in certain cases."
+  },
+  {
+   "layout": "content",
+   "kicker": "Day 1 Wrap-Up",
+   "title": "Conclusion",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "U.S. Immigration is complex, with various pathways for entry or residency. A Virtual Assistant specializing in Immigration Law must understand immigration basics to effectively support clients, ensure operational efficiency, and collaborate successfully with legal experts. This knowledge enhances client service and contributes to the immigration practice's success."
+    }
+   ],
+   "notes": "A solid understanding of immigration basics enables them to provide accurate client support, streamline operations, and collaborate effectively with legal professionals. By mastering these essentials, the Virtual Assistant enhances service quality, builds trust with clients, and contributes to the overall success of the immigration practice."
+  },
+  {
+   "layout": "content",
+   "kicker": "Day 1 Wrap-Up",
+   "title": "Questions?",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Open floor for questions on today's topics."
+    }
+   ],
+   "notes": "If you have any question feel free to send it and we will discuss it in the next training day."
+  },
+  {
+   "layout": "content",
+   "kicker": "Day 1 Wrap-Up",
+   "title": "Thank You!",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Thank you for completing Day 1 of US Immigration Law training."
+    }
+   ],
+   "notes": "That's it for today, Thank you!"
+  }
+ ]
+}

@@ -1,0 +1,971 @@
+{
+ "title": "Case Management Training Day 5",
+ "course": "Case Management",
+ "source": "canva:DAHM2AJCD48",
+ "slides": [
+  {
+   "layout": "cover",
+   "kicker": "Case Management · Day 5",
+   "title": "Case Management Training",
+   "subtitle": "Day 5",
+   "blocks": [],
+   "notes": "Good morning, everyone! Welcome to Day 5 of Case Management Training. Today, we're stepping into the courtroom—or at least the preparation side of it—to talk about Litigation, Property Damage, and how to handle tricky situations like liability disputes and clients who go missing in action. By the end of this session, you'll feel totally confident guiding your clients through every step of a lawsuit."
+  },
+  {
+   "layout": "content",
+   "kicker": "Day 5 Overview",
+   "title": "Training Agenda",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "01. Case Phase: Litigation",
+      "02. Property Damage and How it affects a case in Litigation",
+      "03. Liability Disputes; MIA Clients"
+     ]
+    }
+   ],
+   "notes": "Here is our game plan for today.\n\nFirst, we'll map out the litigation process and where you, as a case manager, fit into it.\n\nSecond, we'll look at Property Damage—not just how to fix a car, but how physical damage directly impacts an injury claim in court.\n\nFinally, we'll dive into a practical case study covering liability disputes, insurance policies, and handling uncooperative or terrified clients.\n\nBefore we jump to the next slide, quick question for the group: When negotiations with an insurance company fail, what do you think is our very next legal step?"
+  },
+  {
+   "layout": "content",
+   "kicker": "Case Phases: Litigation",
+   "title": "The Litigation Lifecycle: Where You Fit In",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "The Case Manager's Tactical Role in Litigation"
+    },
+    {
+     "type": "p",
+     "text": "When negotiations break down and a case moves into formal litigation, the dynamics change entirely. As a case manager, it is essential to grasp how Property Damage (PD) relates to litigation. It can either act as the definitive evidence of injury or become the defense's most formidable tool."
+    },
+    {
+     "type": "callout",
+     "text": "A lawsuit is a highly structured, court-mandated process. If you miss a deadline or misfile a document, the court can dismiss the client's case entirely."
+    }
+   ],
+   "notes": "When negotiations break down and we file a lawsuit, everything changes. Pre-litigation is like a negotiation over email; litigation is a strict, court-ordered process with non-negotiable rules.\n\nThink of a lawsuit in three simple phases:\n\nPleadings Phase: We file the lawsuit and legally notify the defendant. Your role? Make sure documents are filed fast and the defendant gets served.\n\nDiscovery Phase: This is where 80% of your time will go. Both sides trade evidence and sit for interview-style depositions. Your role? Gathering records and preparing our client so they don't get tricked.\n\nTrial Prep Phase: If the case hasn't settled, we prep for court. Your role? Update final bills, issue subpoenas, and organize trial binders.\n\nLet's break down each phase in detail."
+  },
+  {
+   "layout": "content",
+   "kicker": "Case Phases: Litigation",
+   "title": "Phase 1: The Pleadings & Service Stage",
+   "subtitle": "Your primary job here is to ensure the lawsuit is successfully kicked off and that the defendant cannot claim they \"never knew\" about it.",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Tracking the Statute of Limitations (SOL): This is the most critical deadline in the firm. You must ensure the Complaint is filed well before the SOL expires.",
+      "Managing Process Servers: Once the attorney drafts the Complaint, you must coordinate with process servers or the local sheriff to have the defendant personally served.",
+      "The \"Proof of Service\" Check: Track down the signed Affidavit of Service from the server and file it with the court immediately. If the defendant evades service, alert your attorney so they can file for alternative service (like publication or certified mail)."
+     ]
+    }
+   ],
+   "notes": "In Phase 1, our primary job is to kick off the legal engine.\n\nFirst, track the Statute of Limitations (SOL). That's the legal deadline to file a lawsuit. If we miss it by one day, the client loses their right to sue forever.\n\nOnce the complaint is filed, we hand it off to a Process Server to personally deliver it to the defendant.\n\nFinally, we must get a signed Proof of Service and file it with the court. If the defendant hides or dodges our server, we ask the court for permission to serve them another way, like by mail or public notice."
+  },
+  {
+   "layout": "content",
+   "kicker": "Case Phases: Litigation",
+   "title": "Phase 2: The Discovery Stage (The Heavy Lifting)",
+   "subtitle": "Discovery is the formal process where both sides must lay their cards on the table. This is where case managers spend 80% of their litigation time.",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "A. Answering Interrogatories & Requests for Production (RFP)"
+    },
+    {
+     "type": "p",
+     "text": "The defense will send a long list of written questions (Interrogatories) and demands for physical documents (RFPs)."
+    },
+    {
+     "type": "list",
+     "items": [
+      "Your Strategy: Do not just mail these to the client and tell them to fill it out. Schedule a dedicated \"Discovery Intake Meeting\" (either in person or via Zoom).",
+      "The Execution: Walk the client through every question. Draft their answers into the formal legal template, and compile all requested documents (tax returns, employment records, past medical history).",
+      "The Verification: Ensure the client signs a \"Verification Page\" under oath, swearing that the answers are true."
+     ]
+    }
+   ],
+   "notes": "Phase 2 is Discovery—where both sides lay all their cards on the table. The defense will send two main things: Interrogatories, a long list of written questions about the client's life, health, and accident; and Requests for Production (RFP), a demand for physical evidence like tax returns, medical bills, or photos.\n\nHere's a practical scenario: imagine sending a 20-page legal questionnaire to a client who works two jobs and has zero legal experience. What happens? They get overwhelmed, put it in a drawer, and ignore it.\n\nStrategy: never just mail this to a client! Schedule a 60-minute Discovery Intake Meeting over Zoom or in person. Walk them through each question, type up their answers in legal form, and have them sign a Verification Page under oath swearing their answers are true."
+  },
+  {
+   "layout": "content",
+   "kicker": "Case Phases: Litigation",
+   "title": "Phase 2: The Discovery Stage (The Heavy Lifting)",
+   "subtitle": "Discovery is the formal process where both sides must lay their cards on the table. This is where case managers spend 80% of their litigation time.",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "B. Deposition Coordination & Preparation"
+    },
+    {
+     "type": "p",
+     "text": "A deposition is an oral interview under oath, recorded by a court reporter. The defense attorney will cross-examine your client for hours to try and trip them up."
+    },
+    {
+     "type": "list",
+     "items": [
+      "Logistics Management: You are responsible for scheduling the court reporter, the videographer, booking the conference room (or setting up the Zoom link), and coordinating calendars between your attorney, the defense attorney, and the client.",
+      "Client Hand-Holding: Clients are terrified of depositions. Send them a preparation packet one week prior. Remind them of the core rules: Listen carefully, pause before answering, never guess, and tell the absolute truth."
+     ]
+    }
+   ],
+   "notes": "The other big part of Discovery is the Deposition—an official, recorded Q&A session where the defense attorney interviews our client under oath.\n\nAs a case manager, you handle two sides of this.\n\nLogistics: booking court reporters, setting up Zoom links, and coordinating calendars.\n\nClient Hand-Holding: clients are usually terrified because they expect a dramatic movie trial. Send them a prep packet a week early and remind them of the ground rules: stay calm, pause before speaking, and always tell the truth."
+  },
+  {
+   "layout": "content",
+   "kicker": "Case Phases: Litigation",
+   "title": "Phase 3: The Trial & Mediation Preparation Stage",
+   "subtitle": "As the case nears its end, your job is to compile the final puzzle pieces so the attorney can walk into court fully armed.",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Updating Medical Records & Bills (The Final Run): Litigation can take 1 to 3 years. During that time, the client may have seen new doctors, undergone surgery, or accumulated massive new medical bills. You must update all records to ensure the jury sees the total cost of the injury.",
+      "Subpoena Management: Draft and issue trial subpoenas to witnesses, treating physicians, and police officers to ensure they legally show up to testify.",
+      "Trial Binder Organization: Assemble the trial binders containing all exhibits (medical records, scene photos, property damage estimates) meticulously indexed and tabbed for your attorney's easy access at the counsel table."
+     ]
+    }
+   ],
+   "notes": "Phase 3 is all about crossing the t's and dotting the i's so our attorney walks into court totally armed.\n\nBecause litigation can take 1 to 3 years, medical treatment is usually ongoing. Your main task here is doing a Final Run on medical records and bills. If the client had a back surgery six months ago and we forgot to request that $50,000 bill, the jury won't see it, and the client won't get reimbursed. You'll also issue subpoenas to doctors and organize physical or digital trial binders."
+  },
+  {
+   "layout": "content",
+   "kicker": "Case Phases: Litigation",
+   "title": "The Litigation Mindset: Critical Traps to Avoid",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Trap 1: Treating Court Deadlines Like Insurance Deadlines",
+       "text": "In pre-lit, if an insurance adjuster gives you a deadline, you can usually ask for a polite extension. In litigation, court deadlines are absolute. Missing a discovery deadline can result in the judge blocking your client from using critical medical evidence at trial."
+      },
+      {
+       "title": "Trap 2: Letting the Client Talk Directly to the Adjuster",
+       "text": "Once a lawsuit is filed, all communication with the defense must go through legal counsel. If an insurance adjuster or defense investigator tries to call your client directly, step in immediately, cease the communication, and notify your attorney."
+      }
+     ]
+    },
+    {
+     "type": "h",
+     "text": "Key Performance Indicators (KPIs)"
+    },
+    {
+     "type": "p",
+     "text": "To ensure you are managing your litigation docket effectively, audit your files weekly against these metrics:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "[ ] Service Check: Every new lawsuit must have a confirmed process server assigned within 48 hours of filing.",
+      "[ ] Discovery Countdown: Initial discovery responses must be drafted and sent to the attorney for review at least 7 days before the court-mandated deadline.",
+      "[ ] The 30-Day Client Pulse: Because litigation moves slowly, clients often feel forgotten. Call every litigation client at least once every 30 days just to give them a status update, even if nothing new has happened in court."
+     ]
+    }
+   ],
+   "notes": "Before we talk about deposition prep, let's look at two critical traps.\n\nCourt Deadlines vs. Insurance Deadlines: in pre-lit, if an insurance adjuster gives you a deadline, you can usually ask politely for an extension. In litigation, court deadlines are written in stone. Missing one can cause a judge to throw out our evidence or dismiss the case!\n\nDirect Contact Warning: once a lawsuit is filed, all communication must go through counsel. If an adjuster calls your client directly, step in immediately and stop it!\n\nQuick check: how often should we call our litigation clients, even if nothing new has happened in court? That's right—every 30 days, just to keep their mind at ease."
+  },
+  {
+   "layout": "content",
+   "kicker": "Preparing for a Deposition",
+   "title": "The Pre-Deposition Audit: What You Must Do First",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "A client's deposition can significantly influence the outcome of a litigated case. As a case manager, you play a crucial role in alleviating client anxiety and ensuring optimal performance. While the attorney focuses on the overarching legal strategy, your responsibility lies in preparing the client both operationally and psychologically."
+    },
+    {
+     "type": "p",
+     "text": "Before scheduling a preparation meeting with the client, it's essential to review the file thoroughly to pinpoint any \"landmines\" that the defense may exploit."
+    },
+    {
+     "type": "list",
+     "items": [
+      "Examine Previous Medical History: Investigate the intake notes and medical records for any prior injuries. For instance, if the client injured their lower back in 2018, make a note of it. The defense will inquire about this, and it's essential for your client to respond truthfully while avoiding any impression of concealment.",
+      "Audit Discovery Responses: Review the written interrogatories that the client has already signed. It's crucial that their oral testimony during the deposition aligns with their written answers. Consistency is key to establishing credibility.",
+      "Review Social Media: Examine the client's public social media accounts. If they assert a severe knee injury but shared photos of themselves hiking or dancing last month, it's crucial that your attorney is informed right away."
+     ]
+    }
+   ],
+   "notes": "Now, let's talk about prepping a client for a deposition. Before you sit down with them, do a Pre-Deposition Audit to find potential landmines.\n\nCheck past injuries: did they hurt their back in 2018? Find out now. The defense will search insurance databases to check if the client is hiding prior injuries.\n\nCheck discovery responses so their spoken testimony matches what they already signed.\n\nCheck social media: if our client claims they can't walk without pain, but posted photos dancing at a wedding last weekend, the defense attorney will find it. Alert your attorney immediately!"
+  },
+  {
+   "layout": "content",
+   "kicker": "Preparing for a Deposition",
+   "title": "Managing the \"Discovery Intake Meeting\" — Pillar 1: De-escalating Anxiety",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "When inviting the client in (or hosting a Zoom session) to get them ready, organize the meeting around three essential pillars."
+    },
+    {
+     "type": "p",
+     "text": "Clients often feel anxious as their understanding of legal matters is shaped by what they see on television."
+    },
+    {
+     "type": "callout",
+     "text": "The Script: \"Mr. Jones, this is not a courtroom drama. There are no judges, no juries, and no shouting involved. It's simply a business meeting in a conference room where the other party will hear your perspective. While you cannot lose your case today, you can safeguard it by maintaining your composure.\""
+    }
+   ],
+   "notes": "When you meet with the client to prep them, start by calming their nerves.\n\nHere's your exact script: \"Mr. Jones, this is not a courtroom drama. There are no judges, no juries, and no yelling. It's simply a business meeting in a conference room where the other side asks questions to understand what happened. You cannot lose your case today, but you can protect it by staying calm.\"\n\nQuestion for you all: Why do you think explaining this early helps the client during the actual questioning?"
+  },
+  {
+   "layout": "content",
+   "kicker": "Preparing for a Deposition",
+   "title": "Managing the \"Discovery Intake Meeting\" — Pillar 2: The Essential Testimony Guidelines",
+   "subtitle": "Key points to ingrain in the client",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Devote the majority of your time to practicing these three behaviors with the client. Conduct mock questions to assess their understanding and readiness."
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Rule 1: The Two-Second Pause",
+       "text": "Tell the client to count \"one, two\" in their head after every question before speaking. This cuts off the defense attorney's rhythm and allows our attorney time to object."
+      },
+      {
+       "title": "Rule 2: The Liar's Trap",
+       "text": "Explain that defense attorneys don't ask about prior injuries because they want to learn new information—they already know from insurance databases. They are testing the client's honesty."
+      },
+      {
+       "title": "Rule 3: Stop Talking",
+       "text": "Teach the client to give short, literal answers. If asked: \"Do you know what time it was?\" The answer is \"Yes\" or \"No\"—not \"Yes, it was 3 PM.\""
+      }
+     ]
+    }
+   ],
+   "notes": "During prep, drill these three core rules into your client.\n\nThe 2-Second Pause: count \"1, 2\" in your head after every question. This breaks the defense lawyer's speed and gives our attorney time to object if the question is unfair.\n\nThe Liar's Trap: defense attorneys rarely ask about past injuries to learn new information—they ask because they already know and want to test if the client will lie.\n\nStop Talking: answer strictly what was asked. If asked, \"Do you know what time it was?\", the answer is \"Yes\" or \"No\"—not \"Yes, it was 3 PM and I was rushing home.\""
+  },
+  {
+   "layout": "content",
+   "kicker": "Preparing for a Deposition",
+   "title": "Managing the \"Discovery Intake Meeting\" — Pillar 3: Dress Code and Professional Demeanor",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The insurance adjuster will decide how much money to settle a case for based partly on the defense attorney's \"Evaluation Report\" of the client."
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "The Standard",
+       "text": "Advise the client to dress appropriately, as if they were attending a job interview or a funeral—ensuring they appear neat, clean, and respectful."
+      },
+      {
+       "title": "The Warning",
+       "text": "Clearly advise them against wearing flashy jewelry, high-end watches, or clothing featuring political or graphic slogans. If they are asserting financial difficulties or significant physical distress, showing up adorned in designer labels undermines their story."
+      }
+     ]
+    }
+   ],
+   "notes": "How a client looks and acts matters as much as what they say. The defense attorney will evaluate if our client looks believable to a jury.\n\nDress Code: think business casual—a neat collared shirt, slacks, or a modest dress.\n\nWhat to Avoid: sweatpants, flashy jewelry, or designer labels. If a client claims they are struggling financially due to medical bills, wearing $1,000 designer shoes destroys their credibility.\n\nTone: stay polite. If the defense lawyer gets pushy, getting angry or sarcastic makes the client look bad in the final report."
+  },
+  {
+   "layout": "content",
+   "kicker": "Preparing for a Deposition",
+   "title": "Navigating the Silent Traps — Drill A: The \"Is That All?\" Trap",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "During your preparation session, conduct these two targeted mock drills to equip the client with effective defense tactics."
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "The Strategy",
+       "text": "The defense attorney will enumerate their injuries and pose the question, \"So, you only hurt your neck—correct?\" If the client responds with \"Yes,\" they are legally prohibited from raising any complaints regarding their back or shoulder later on."
+      },
+      {
+       "title": "The Solution",
+       "text": "Instruct the client to respond with, \"These are the primary injuries that come to mind at the moment, but my complete medical record thoroughly details everything I've discussed with my doctors.\""
+      }
+     ]
+    }
+   ],
+   "notes": "Defense attorneys love using psychological traps during depositions. Run two quick mock drills during your prep session.\n\nThe \"Is That All?\" Trap: the defense asks, \"So, you only hurt your neck, right?\" If the client says \"Yes,\" they can never claim back or shoulder injuries later! Teach them to say: \"Those are the main injuries I recall right now, but my complete medical records detail everything I've discussed with my doctors.\""
+  },
+  {
+   "layout": "content",
+   "kicker": "Preparing for a Deposition",
+   "title": "Navigating the Silent Traps — Drill B: The Thoughtful Silence",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "The Strategy",
+       "text": "The defense attorney will intentionally create a prolonged silence following the client's response, anticipating that the client will start to speak more in order to fill the quiet space."
+      },
+      {
+       "title": "The Solution",
+       "text": "Advise the client: \"After you answer the question, make eye contact with the attorney and remain silent. Embrace the awkwardness; that's their issue, not yours.\""
+      }
+     ]
+    }
+   ],
+   "notes": "The Thoughtful Silence: the defense lawyer asks a question, listens to the short answer, and then sits there in total silence staring at the client. Naturally, humans want to fill awkward silence by rambling. Teach your client to state their answer, make eye contact, and embrace the awkward silence—that's the defense attorney's issue, not theirs."
+  },
+  {
+   "layout": "content",
+   "kicker": "Preparing for a Deposition",
+   "title": "Case Manager Checklist: The Day Prior to the Deposition",
+   "subtitle": "Make sure to complete this checklist one day prior to the start of the deposition:",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Logistics Confirmation: Verify the date, time, and location (or Zoom link) with the client, the attorney, and the court reporter.",
+      "Exhibit Preparation: Make certain that all finalized medical records, invoices, and photographs of property damage are organized and readily accessible for your attorney.",
+      "Emergency Contact Verification: Ensure you have a backup phone number for the client in case they encounter traffic delays or experience technical difficulties on the day of the deposition."
+     ]
+    }
+   ],
+   "notes": "The day before any deposition, run through this checklist. Confirm the date, time, and location or Zoom link with the client, the attorney, and the court reporter. Make sure all finalized medical records, invoices, and property damage photos are organized and ready for your attorney. Finally, get a backup phone number for the client in case of traffic delays or technical problems on the day."
+  },
+  {
+   "layout": "content",
+   "kicker": "Preparing for a Deposition",
+   "title": "What Will the Defense Attorney Ask Me?",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The defense attorney is allowed to ask a very broad range of questions to discover the facts of the case. Generally, their questions will fall into four main categories:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "1. Personal Background: Work history, living situation, and any past legal claims or lawsuits.",
+      "2. Mechanics of the Crash: What lane they were in, speed, weather conditions, and how the impact felt.",
+      "3. Medical History: Every detail about injuries from this accident, as well as any health issues or injuries they had before.",
+      "4. Impact on Daily Life: How the pain affects their work, hobbies, family responsibilities, and overall routine."
+     ]
+    }
+   ],
+   "notes": "When we prepare our clients for a deposition, one of their biggest fears is not knowing what they'll be asked. You can reassure them by explaining that almost every question falls into these four main categories: Personal Background—work history, living situation, and any past legal claims or lawsuits. Mechanics of the Crash—what lane they were in, speed, weather conditions, and how the impact felt. Medical History—every detail about injuries from this accident, as well as any health issues or injuries they had before. Impact on Daily Life—how the pain affects their work, hobbies, family responsibilities, and overall routine.\n\nWhich of these four areas do you think clients are most likely to try to hide or underreport if we don't prep them properly? (Hint: it's usually #3, past medical history!)"
+  },
+  {
+   "layout": "content",
+   "kicker": "Preparing for a Deposition",
+   "title": "The 7 Golden Rules for Testifying (Rules 1–3)",
+   "subtitle": "The defense attorney's primary goal is to get you to contradict yourself, lose your temper, or exaggerate your injuries so they can damage your credibility. Following these seven rules will protect your case:",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Rule 1: Always Tell the Absolute Truth — A damaged case can be saved; a lied-about case cannot. If you lie about a past car accident or a prior back injury, the defense will find out through insurance databases. Once a jury catches a plaintiff in a lie, the case is effectively over.",
+      "Rule 2: Pause Before You Answer — Do not blurt out answers. When a question is asked, pause for two full seconds before speaking. This gives you time to think, ensures the court reporter captures clean audio, and allows your attorney a window to object if the question is unfair.",
+      "Rule 3: Answer Vocally (No Gestures or Grunts) — The court reporter cannot type a head nod, a shrug, or an \"uh-huh.\" You must speak clearly and use verbal words like \"Yes\" or \"No.\""
+     ]
+    }
+   ],
+   "notes": "Now let's walk through the first three of our 7 Golden Rules for Testifying. Remind your client that the defense attorney's primary goal is to make them look dishonest, trip them up, or get them flustered.\n\nRule 1: Always Tell the Absolute Truth. A damaged case can be saved, but a lied-about case is dead on arrival. If a client lies about a past crash or prior injury, the defense will find out through insurance databases, destroying their credibility.\n\nRule 2: Pause Before You Answer. Have them pause for two full seconds before speaking. This gives them time to think and gives our attorney time to object if necessary.\n\nRule 3: Answer Vocally. The court reporter cannot record a head nod, a shrug, or an \"uh-huh.\"\n\nQuick question: why is Rule #2—pausing for two seconds—so important when the defense attorney is asking fast-paced questions?"
+  },
+  {
+   "layout": "content",
+   "kicker": "Preparing for a Deposition",
+   "title": "The 7 Golden Rules for Testifying (Rules 4–5)",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Rule 4: Never Guess or Speculate"
+    },
+    {
+     "type": "p",
+     "text": "There is a massive difference between estimating and guessing."
+    },
+    {
+     "type": "list",
+     "items": [
+      "Good Estimate: \"I was traveling roughly 35 to 40 miles per hour.\"",
+      "Bad Guess: \"He must have been going 90 miles per hour because of how hard it felt!\" (Unless you looked at his speedometer, you don't actually know)."
+     ]
+    },
+    {
+     "type": "p",
+     "text": "If you do not know an answer, the most powerful and correct phrase you can use is: \"I don't know\" or \"I don't recall.\""
+    },
+    {
+     "type": "h",
+     "text": "Rule 5: Keep Your Answers Short and Concise"
+    },
+    {
+     "type": "p",
+     "text": "Answer only the specific question asked, then stop talking. Do not volunteer extra information, and do not try to explain away your answers. If they ask, \"What day of the week did this happen?\", say \"Tuesday.\" Do not say, \"It was a Tuesday, and I remember because I was running late to pick up my daughter from soccer practice...\" Give them a target as small as possible."
+    }
+   ],
+   "notes": "Rule 4: Never Guess or Speculate. There is a massive difference between an estimate and a guess. A good estimate sounds like: \"I was traveling roughly 35 to 40 miles per hour.\" A bad guess sounds like: \"He must have been going 90 because of how hard it felt!\" If they don't know an answer, the most powerful phrase is \"I don't know\" or \"I don't recall.\"\n\nRule 5: Keep Your Answers Short and Concise. Answer only the specific question asked, then stop talking. Give the defense a target as small as possible.\n\nQuick check: why do you think volunteering extra information during a deposition usually hurts a client's claim?"
+  },
+  {
+   "layout": "content",
+   "kicker": "Preparing for a Deposition",
+   "title": "The 7 Golden Rules for Testifying (Rules 6–7)",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Rule 6: Beware of the \"Silent Trap\"",
+       "text": "Some defense attorneys will ask a question, listen to your short answer, and then just sit there staring at you in silence. Human nature makes us want to fill awkward silence by rambling. Do not fall for it. If you have answered the question, sit in silence and wait for them to ask the next one."
+      },
+      {
+       "title": "Rule 7: Do Not Try to Win the Case in the Deposition",
+       "text": "You cannot convince the defense attorney that their driver is a bad person, and you will not get them to apologize. The deposition is simply information gathering. Be polite, stay calm, and leave the legal battling to your attorney."
+      }
+     ]
+    }
+   ],
+   "notes": "Rule 6: Beware of the \"Silent Trap.\" Some defense attorneys will ask a question, listen to a short answer, and then sit there staring in silence. Warn your client not to fall for it! Once they've answered, they should sit in silence and calmly wait for the next question.\n\nRule 7: Do Not Try to Win the Case in the Deposition. A deposition is strictly for information gathering. Their goal is to be polite, stay calm, and leave the legal battling to our attorney.\n\nQuestion for the team: if a client starts arguing with the defense attorney during a deposition, how does that affect the defense attorney's evaluation report for the insurance company?"
+  },
+  {
+   "layout": "content",
+   "kicker": "Preparing for a Deposition",
+   "title": "Professional Presentation: Dress Code & Demeanor",
+   "subtitle": "How you present yourself matters just as much as what you say. The insurance company is using this meeting to judge how a real jury will react to you.",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "What to Wear",
+       "text": "The Goal: \"Business Casual.\" You want to look respectful, clean, and serious about your legal claim. Men: A collared shirt (button-down or polo), slacks or neat jeans with no holes, and closed-toe shoes. Women: A professional blouse, slacks, a modest dress, or a neat skirt. What to Avoid: Sweatpants, t-shirts with graphic logos, heavy jewelry, hats, or athletic wear."
+      },
+      {
+       "title": "Body Language & Tone",
+       "text": "Stay Calm: The defense attorney might try to frustrate you. If you get angry, defensive, or sarcastic, they will write down in their report: \"The plaintiff is easily rattled and will look aggressive to a jury.\" Do Not Minimize Your Pain: Be honest about how bad your injuries are, but do not exaggerate either. Use a matter-of-fact, descriptive tone to explain your physical limitations."
+      }
+     ]
+    }
+   ],
+   "notes": "Remind your client that how they show up matters just as much as what they say. The insurance company uses this meeting to judge how a real jury would react to them.\n\nWhat to wear: business casual—respectful, clean, and serious. Avoid sweatpants, graphic tees, hats, athletic wear, or heavy jewelry.\n\nBody language and tone: stay calm at all costs. If the client reacts with anger, sarcasm, or defensiveness, the defense will write in their report that the plaintiff is easily rattled. They should neither minimize nor exaggerate their pain.\n\nScenario: imagine a client shows up to a virtual deposition in a t-shirt, wearing flashy jewelry, and sitting on their bed. What impression does that give the insurance adjuster?"
+  },
+  {
+   "layout": "content",
+   "kicker": "Preparing for a Deposition",
+   "title": "What Happens When Your Lawyer Objects?",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "During the deposition, your attorney may suddenly interrupt and say \"Objection!\" followed by a legal term (like \"Objection, form\" or \"Objection, speculation\")."
+    },
+    {
+     "type": "list",
+     "items": [
+      "Do Not Panic: This is standard legal procedure. Your lawyer is placing a formal flag on the record to protect you.",
+      "Stop Talking Immediately: The moment your attorney speaks, close your mouth. Do not finish your sentence.",
+      "Listen for Instructions: In 95% of cases, your lawyer will state the objection for the record and then tell you, \"You can answer the question.\" You will then answer it. However, if the question invades your private medical or legal rights, your attorney may say, \"I instruct the witness not to answer.\" If they say that, sit tight and wait for the next question."
+     ]
+    }
+   ],
+   "notes": "Clients often freeze up or panic when our lawyer interrupts with an objection. Explain ahead of time what is happening.\n\nDo Not Panic: an objection is completely standard legal procedure—our attorney is placing a formal flag on the record to protect them.\n\nStop Talking Immediately: the second our lawyer speaks, the client must stop, even mid-sentence.\n\nListen for Instructions: in 95% of cases, our lawyer will say, \"You can answer the question.\" But if they say, \"I instruct the witness not to answer,\" the client must remain silent and wait.\n\nQuestion: why is it so dangerous for a client to keep talking while their lawyer is trying to object?"
+  },
+  {
+   "layout": "content",
+   "kicker": "The Litigation Toolkit",
+   "title": "The Litigation Document Index: The Complaint / Petition",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "When litigation begins, documents transition from \"administrative tracking\" to evidence. Missing, misfiled, or disorganized documents can jeopardize a trial. You must be able to open a litigation file and instantly identify these five foundational documents. They form the backbone of any lawsuit."
+    },
+    {
+     "type": "h",
+     "text": "Document Name — What It Is · Why It Matters to the Case Manager"
+    },
+    {
+     "type": "list",
+     "items": [
+      "The Complaint / Petition — The formal document drafted by your attorney that states the facts of the accident, alleges negligence, and officially demands damages. · Kickoff Document: You must track the date this is filed to ensure the Statute of Limitations (SOL) is met."
+     ]
+    }
+   ],
+   "notes": "Now we are moving into The Litigation Toolkit. Once a lawsuit is filed, every document transitions from simple administrative paperwork into formal legal evidence. Missing or misfiling a single item can jeopardize an entire trial.\n\nThe first of five foundational documents is the Complaint (or Petition): the formal legal document drafted by our attorney that outlines the facts of the accident, alleges negligence, and demands damages.\n\nThink of this as the Kickoff Document. Your main responsibility is to track the exact date it is filed to ensure we meet the Statute of Limitations deadline.\n\nQuestion: what could happen if the Complaint is drafted perfectly but filed one day after the Statute of Limitations expires?"
+  },
+  {
+   "layout": "content",
+   "kicker": "The Litigation Toolkit",
+   "title": "The Litigation Document Index: The Answer",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Document Name — What It Is · Why It Matters to the Case Manager"
+    },
+    {
+     "type": "list",
+     "items": [
+      "The Answer — The formal response filed by the defense attorney. They will almost always deny liability and list \"affirmative defenses\" (e.g., claiming our client was at fault). · The Roadmap: This document tells you exactly what the defense is disputing so you know what evidence you need to hunt for."
+     ]
+    }
+   ],
+   "notes": "The second core document is the Answer: the defense attorney's formal response to our Complaint. They will almost always deny liability and list affirmative defenses, such as claiming our client was at fault.\n\nTreat the Answer as your roadmap. It tells you exactly what the defense is disputing, so you know what evidence you need to go and find."
+  },
+  {
+   "layout": "content",
+   "kicker": "The Litigation Toolkit",
+   "title": "The Litigation Document Index: Interrogatories",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Document Name — What It Is · Why It Matters to the Case Manager"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Interrogatories — Written questions sent from one party to another that must be answered under oath within a strict deadline (usually 30 days). · The Deadline Clock: You must schedule the client to help draft these responses immediately upon receipt."
+     ]
+    }
+   ],
+   "notes": "The third core document is Interrogatories: written questions from one party to the other that must be answered under oath, usually within 30 days.\n\nThe deadline clock starts the moment they arrive. Schedule the client right away to help draft the responses, rather than waiting until the deadline is close."
+  },
+  {
+   "layout": "content",
+   "kicker": "The Litigation Toolkit",
+   "title": "The Litigation Document Index: Requests for Production (RFP)",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Document Name — What It Is · Why It Matters to the Case Manager"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Requests for Production (RFP) — A formal demand for physical evidence, including medical records, payroll logs, photos, and social media downloads. · Evidence Gathering: You are responsible for compiling every single physical item requested here."
+     ]
+    }
+   ],
+   "notes": "Here is the fourth core document in our index: Requests for Production (RFP). This is a formal legal demand for tangible, physical evidence—medical records, tax returns, payroll logs, scene photos, and even social media downloads.\n\nThink of this as Evidence Gathering. As the case manager, you are directly responsible for compiling every single physical item requested so our attorney can review and redact it before sending it to opposing counsel.\n\nQuestion: what kind of personal documents might a client be reluctant to hand over, and how would you explain why we need them?"
+  },
+  {
+   "layout": "content",
+   "kicker": "The Litigation Toolkit",
+   "title": "The Litigation Document Index: Requests for Admission (RFA)",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Document Name — What It Is · Why It Matters to the Case Manager"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Requests for Admission (RFA) — A list of statements the other side must explicitly \"admit\" or \"deny\" (e.g., \"Admit that you were speeding\"). · The Danger Zone: If RFAs are not answered within the strict statutory deadline, the court automatically treats them as ADMITTED, which can instantly kill a case."
+     ]
+    }
+   ],
+   "notes": "Here is the fifth and final document in our foundational index: Requests for Admission (RFA). This is a list of direct statements that the opposing side must explicitly admit or deny—for instance, \"Admit that you were speeding.\"\n\nThis is The Danger Zone. If RFAs are not answered within the strict statutory deadline, the court automatically treats every statement as ADMITTED. Whenever these land on your desk, treat them as an immediate fire and notify your attorney right away.\n\nQuestion: if an RFA asks us to \"Admit that the plaintiff suffered no permanent injuries,\" what is the risk of missing the 30-day deadline?"
+  },
+  {
+   "layout": "content",
+   "kicker": "The Litigation Toolkit",
+   "title": "Critical Litigation Processes Every Case Manager Must Master",
+   "subtitle": "Litigation is governed by rigid court procedures. These are the three processes you will execute on a weekly basis:",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Process 1: The Service of Process (SOP) Pipeline"
+    },
+    {
+     "type": "p",
+     "text": "Filing a lawsuit means nothing if the defendant isn't legally notified. You must actively manage the service pipeline to prevent the case from stalling on day one."
+    },
+    {
+     "type": "list",
+     "items": [
+      "1. Issue Summons",
+      "2. Assign Process Server",
+      "3. Monitor the Timeline",
+      "4. File Proof of Service"
+     ]
+    },
+    {
+     "type": "h",
+     "text": "Process 2: The E-Filing and Docketing System"
+    },
+    {
+     "type": "list",
+     "items": [
+      "The Rule of the Docket: Every time a document is filed by your attorney or the defense, it generates a \"Docket Entry.\"",
+      "Your Action: You must check the court docket weekly. Do not rely solely on email notifications. If the defense files a Motion to Dismiss and the notification lands in your spam folder, the clock is still ticking against you."
+     ]
+    }
+   ],
+   "notes": "Now let's talk about the Critical Litigation Processes that every case manager must master on a weekly basis.\n\nProcess 1: The Service of Process (SOP) Pipeline. Filing a complaint means nothing if the defendant isn't legally notified. Follow the 4-step flow: Issue Summons—draft it and get the court clerk to sign. Assign Process Server—send the Complaint, Summons, and defendant details. Monitor the Timeline—follow up every 5 days and watch for evading defendants. File Proof of Service—secure the signed Affidavit and file it with the court.\n\nProcess 2: The E-Filing and Docketing System. Every filing creates an official Docket Entry. Check the court docket weekly! Do not rely solely on email notifications. If the defense files a Motion to Dismiss and the email lands in spam, the clock is still ticking against us!"
+  },
+  {
+   "layout": "content",
+   "kicker": "The Litigation Toolkit",
+   "title": "Process 3: Third-Party Evidence Subpoenas",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "When a hospital, cell phone provider, or employer refuses to hand over records voluntarily, you must initiate the subpoena process."
+    },
+    {
+     "type": "list",
+     "items": [
+      "1. Draft the Subpoena: Fill out the court-approved Subpoena Duces Tecum (a command to produce documents).",
+      "2. Notice to Opposing Counsel: Serve a copy to the defense attorney first (most states require a 5-to-10-day notice before serving the third party).",
+      "3. Formal Service: Have a process server formally deliver the subpoena to the facility's Registered Agent.",
+      "4. Track Compliance: Call the facility's legal or records department 5 days before the deadline to ensure the records are being compiled."
+     ]
+    }
+   ],
+   "notes": "Our third critical process is Third-Party Evidence Subpoenas. When a hospital, phone company, or employer refuses to hand over records voluntarily, we use our legal authority to force compliance.\n\n1. Draft the Subpoena: fill out the court-approved Subpoena Duces Tecum—a legal command to produce documents.\n2. Notice to Opposing Counsel: serve a copy to the defense attorney first. Most states require 5 to 10 days' advance notice.\n3. Formal Service: have a process server deliver the subpoena to the facility's Registered Agent.\n4. Track Compliance: don't just send it and pray—call the facility's records department 5 days before the deadline."
+  },
+  {
+   "layout": "content",
+   "kicker": "The Litigation Toolkit",
+   "title": "The 3 Golden Rules of Litigation File Maintenance",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Rule 1: Separate Pre-Lit from Lit — The moment a lawsuit is filed, cleanly separate your file structure. Create explicit sub-folders for: Pleadings, Discovery (Sent & Received), Motions, and Subpoenas. Mixing pre-lit correspondence with court pleadings creates operational chaos.",
+      "Rule 2: Read the \"Scheduling Order\" Like the Bible — Early in the case, the judge will issue a Scheduling Order listing absolute deadlines for discovery cutoff, expert witness designations, and motion filings. Print this out, put it on the front of the file, and input every single date into the firm's master calendar with 30-day, 14-day, and 7-day warning alerts.",
+      "Rule 3: Document All Extensions in Writing — If a defense attorney asks for an extra week to answer discovery, and your attorney agrees, get it in writing via email. A verbal agreement over the phone does not exist in the eyes of the court. Send a brief confirmation email: \"Per our phone call, we agree to extend your discovery deadline to [Date].\""
+     ]
+    }
+   ],
+   "notes": "Keeping a file organized during litigation is critical. Here are the 3 Golden Rules of Litigation File Maintenance.\n\nRule 1: Separate Pre-Lit from Lit. Create explicit sub-folders for Pleadings, Discovery (Sent & Received), Motions, and Subpoenas. Mixing pre-lit negotiation emails with court filings creates total confusion.\n\nRule 2: Read the Scheduling Order like the Bible. It lists absolute deadlines for discovery cutoffs, expert designations, and motions. Put it on the front of the file and enter every date in the master calendar with 30-, 14-, and 7-day alerts.\n\nRule 3: Document All Extensions in Writing. A verbal agreement over the phone does not exist in the eyes of the court. Always send a quick confirmation email."
+  },
+  {
+   "layout": "content",
+   "kicker": "The Litigation Toolkit",
+   "title": "Key Performance Indicators (KPIs) for Document Management",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "The 48-Hour Docket Rule",
+       "text": "Any document received from the court or opposing counsel must be filed into the internal system and docketed on the calendar within 48 hours."
+      },
+      {
+       "title": "RFA Priority Check",
+       "text": "Treat Requests for Admission as a structural fire. Alert the assigned attorney the exact hour they land on your desk."
+      },
+      {
+       "title": "Subpoena Audit",
+       "text": "Review all outstanding subpoenas every 10 days to ensure third-party compliance."
+      }
+     ]
+    }
+   ],
+   "notes": "To keep our litigation files clean, compliant, and trial-ready, we measure document management against three KPIs.\n\nThe 48-Hour Docket Rule: any document received from the court clerk or opposing counsel must be uploaded into our case system and docketed on the calendar within 48 hours.\n\nRFA Priority Check: treat incoming Requests for Admission like a structural fire—alert the assigned attorney the exact hour one lands on your desk.\n\nSubpoena Audit: review every outstanding subpoena every 10 days to confirm third-party compliance."
+  },
+  {
+   "layout": "content",
+   "kicker": "Advanced Litigation Workflow",
+   "title": "Deep-Dive: Document Anatomy & Checklists — The Complaint / Petition",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The Complaint formally initiates the lawsuit. While the attorney dictates the legal arguments, the case manager is responsible for verifying the factual foundation."
+    },
+    {
+     "type": "h",
+     "text": "5 Core Sections"
+    },
+    {
+     "type": "list",
+     "items": [
+      "The Caption: Court name, parties involved, and the official case number.",
+      "Jurisdiction: The legal basis explaining why this court has authority to hear the case.",
+      "Factual Allegations: The narrative—date, location, and crash mechanics.",
+      "Causes of Action: The legal claims, such as negligence or vicarious liability.",
+      "Prayer for Relief: The explicit demand for monetary compensation and remedies."
+     ]
+    },
+    {
+     "type": "h",
+     "text": "Case Manager Verification Checklist"
+    },
+    {
+     "type": "p",
+     "text": "Before submitting a Complaint to your attorney for signature, you must check three things:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "[ ] The \"Statute Date\": Is the filing date safely before the Statute of Limitations?",
+      "[ ] Entity Verification: Did you verify the defendant's legal name via the Secretary of State or property records? (e.g., Is it John Doe, or John Doe Enterprises, LLC?)",
+      "[ ] The Registered Agent: If the defendant is a business, did you locate the exact name and address of their Registered Agent for service?"
+     ]
+    }
+   ],
+   "notes": "Now we're moving into The Advanced Litigation Workflow & Document Deep-Dive. To excel as a case manager, you need to understand the anatomy of key legal documents, not just their names.\n\nThe Complaint formally initiates the lawsuit. While your attorney dictates the legal arguments, you verify the underlying facts. Its 5 core sections are the Caption, Jurisdiction, Factual Allegations, Causes of Action, and the Prayer for Relief.\n\nYour 3-point pre-signature checklist: check the Statute Date; perform Entity Verification via Secretary of State or property records; and locate the exact name and address of the Registered Agent if serving a corporate defendant."
+  },
+  {
+   "layout": "content",
+   "kicker": "Advanced Litigation Workflow",
+   "title": "Written Discovery: Interrogatories, RFPs, and RFAs",
+   "subtitle": "When the defense sends a discovery packet, it must be dissected and calendar-tracked immediately.",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Drafting Standard Interrogatories (To Defendant): When sending our own questions to the defense, always ensure you include baseline questions regarding:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Insurance Coverage: Request all primary, excess, and umbrella policy limits.",
+      "Course and Scope: Ask if the defendant driver was working or running an errand for an employer at the exact moment of the crash.",
+      "Surveillance: Formally ask if they have hired a private investigator to follow or film our client."
+     ]
+    },
+    {
+     "type": "h",
+     "text": "Discovery Received Process Flow"
+    },
+    {
+     "type": "list",
+     "items": [
+      "1. Dial the Calendar: Calculate the due date (typically 30 days from the service date).",
+      "2. Compile the Data: Pull the client file and review what was already collected during pre-litigation.",
+      "3. Discovery Intake Conference: Schedule a 60-minute live session with the client to complete the answers together."
+     ]
+    }
+   ],
+   "notes": "When the defense sends a discovery packet, we need to dissect and calendar-track it immediately.\n\nWhen drafting our own Standard Interrogatories to the Defendant, always include three baseline categories: Insurance Coverage—all primary, excess, and umbrella limits; Course and Scope—whether the driver was working for an employer at the moment of the crash; and Surveillance—whether they hired a private investigator to follow or film our client.\n\nFor discovery we receive: calculate the due date, typically 30 days from service; pull the client file and review what we collected in pre-litigation; then schedule a 60-minute Discovery Intake Conference with the client to complete the answers together."
+  },
+  {
+   "layout": "content",
+   "kicker": "Advanced Litigation Workflow",
+   "title": "Master Timeline & Deadline Calculations",
+   "subtitle": "In litigation, missing a deadline by one day can cause a case to be dismissed with prejudice (meaning it can never be refiled). You must master how to calculate legal time.",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "The Federal / State Calculation Rule",
+       "text": "Most jurisdictions follow a standard framework for counting days: Exclude the day of the event that triggers the period, and include the last day of the period."
+      },
+      {
+       "title": "The \"Mail Box\" Trap",
+       "text": "If a document is served via mail or electronic portal instead of hand-delivery, many states automatically add 3 additional days to your response timeline. You must confirm your local civil procedure rules regarding electronic service extensions."
+      }
+     ]
+    },
+    {
+     "type": "h",
+     "text": "Trigger Event — Deadline"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Complaint Filed — 90 to 120 days to serve the defendant (varies by local rule)",
+      "Defendant Served — Answer due within 20 to 30 days (Federal court is strictly 21 days)",
+      "Discovery Served — Written responses due in 30 days (+3 days if served by mail or e-service)",
+      "Motion Filed — Response or opposition due within 14 to 21 days (governed by local court rules)"
+     ]
+    }
+   ],
+   "notes": "In litigation, missing a deadline by even a single day can cause a case to be dismissed with prejudice—it can never be refiled.\n\nThe Federal / State Calculation Rule: exclude the day of the event that triggers the clock, and include the last day of the period.\n\nThe \"Mail Box\" Trap: if a document is served via mail or an electronic portal, many state rules add 3 days to the response timeline. Always verify your local rules.\n\nThe Critical Timeline Matrix: after the Complaint is filed, you have 90 to 120 days to serve. Once served, the defendant must Answer within 20 to 30 days—21 in federal court. Discovery responses are due in 30 days, plus 3 if served by mail or e-service. Motion responses are due within 14 to 21 days."
+  },
+  {
+   "layout": "content",
+   "kicker": "Advanced Litigation Workflow",
+   "title": "The Process Server & Evading Defendant Protocol",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "When a defendant realizes they are being sued, they frequently hide, refuse to answer the door, or quit their jobs to evade service. If you do not serve them before the court's deadline, the judge will dismiss the file for Want of Prosecution."
+    },
+    {
+     "type": "list",
+     "items": [
+      "Step 1: Skip Trace — Run a comprehensive background check to uncover updated utility records, employment details, and active residential addresses.",
+      "Step 2: Vary Shifts — Have the process server attempt service outside standard hours: early morning (e.g., 6:00 AM), late evening (up to 9:00 PM), and weekends.",
+      "Step 3: Motion for Alternative Service — If personal delivery is still impossible, the attorney asks the court to permit alternative service, such as social media messaging, certified mail, or posting the summons on the front door."
+     ]
+    }
+   ],
+   "notes": "When defendants realize they're being sued, they don't always cooperate—they hide, refuse to open the door, or even quit their jobs to dodge service. If we fail to serve them before the court's deadline, the judge will dismiss the file for Want of Prosecution.\n\nFollow the 3-Step Evading Defendant Protocol. Step 1: Skip Trace—run a comprehensive background check for updated utility records, employment details, and active addresses. Step 2: Vary Shifts—have the process server attempt service early in the morning, late in the evening, and on weekends. Step 3: Motion for Alternative Service—if personal delivery is still impossible, the attorney asks the court to allow service through other means, such as social media, certified mail, or posting the summons on the door."
+  },
+  {
+   "layout": "content",
+   "kicker": "Advanced Litigation Workflow",
+   "title": "Subpoena Duces Tecum: Execution Strategy",
+   "subtitle": "A Subpoena Duces Tecum is a powerful tool to force hostile or uncooperative third parties to turn over evidence.",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "The Scope Warning: Never send a blanket subpoena asking for \"all records of any kind.\" It will trigger a Motion to Quash from the defense or third party, claiming it is an overly broad fishing expedition. Keep it specific: \"Any and all emergency room records, triage notes, and radiological imaging regarding [Client] for the treatment date of [Accident Date] only.\""
+    },
+    {
+     "type": "h",
+     "text": "4-Step Subpoena Execution Workflow"
+    },
+    {
+     "type": "list",
+     "items": [
+      "1. Draft the Form: Case style, target entity, and a precise, limited list of requested items in Exhibit A.",
+      "2. Notice Opposing Counsel: Serve a copy to the defense attorney before sending it to the third party.",
+      "3. Personal Service: A process server physically delivers the subpoena to the custodian of records or Registered Agent.",
+      "4. The Invoice Check: Track, pay, and process facility copy-fee invoices promptly to avoid delays."
+     ]
+    }
+   ],
+   "notes": "Let's do a deep dive into executing a Subpoena Duces Tecum—our primary legal tool to compel hostile or uncooperative third parties to hand over critical evidence.\n\nThe Scope Warning: never send a blanket subpoena asking for \"all records of any kind.\" Broad requests trigger an immediate Motion to Quash, claiming we are on a fishing expedition. Keep your request narrow and precise.\n\nFollow the 4-step workflow: draft the form with a precise, limited list of items in Exhibit A; notice opposing counsel first; have a process server personally deliver it to the custodian of records or Registered Agent; and track and pay copy-fee invoices promptly so records aren't delayed."
+  },
+  {
+   "layout": "content",
+   "kicker": "Advanced Litigation Workflow",
+   "title": "Litigation File Architecture",
+   "subtitle": "To keep files uniform across the entire firm, every digital file must match this sub-folder structure the moment a lawsuit is filed:",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "[CLIENT LAST NAME, FIRST NAME - CASE FILE]"
+    },
+    {
+     "type": "list",
+     "items": [
+      "01_PLEADINGS — Stamped Complaint, Summons Issued, Answer with Affirmative Defenses",
+      "02_SERVICE_DOCS — Executed Affidavit of Service",
+      "03_DISCOVERY_PLAINTIFF_TO_DEFENDANT — Interrogatories Sent, Requests for Production Sent",
+      "04_DISCOVERY_DEFENDANT_TO_PLAINTIFF — Incoming discovery and Final Verified Responses",
+      "05_SUBPOENAS — Subpoenaed Hospital Records, Proof of Subpoena Service"
+     ]
+    }
+   ],
+   "notes": "To maintain total consistency across our firm, every digital file must adopt a strict folder structure the moment a lawsuit is filed.\n\nUnder the master directory labeled with the client's last and first name, create 5 standardized sub-folders: 01_PLEADINGS for official court filings like the stamped Complaint, Summons, and Answer; 02_SERVICE_DOCS for proof of service such as the Executed Affidavit of Service; 03_DISCOVERY_PLAINTIFF_TO_DEFENDANT for discovery we send; 04_DISCOVERY_DEFENDANT_TO_PLAINTIFF for incoming discovery and our final verified responses; and 05_SUBPOENAS for third-party evidence and proof of subpoena service."
+  },
+  {
+   "layout": "content",
+   "kicker": "Advanced Litigation Workflow",
+   "title": "Advanced KPIs for Litigation Case Managers",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "[ ] The Zero-Default Policy: Never let a discovery or motion deadline pass without a filed response or a written, signed extension agreement from opposing counsel.",
+      "[ ] The 14-Day Service Milestone: If a process server has not successfully served a defendant within 14 days of receiving the packet, an interactive skip-trace must be conducted and a status update sent to the attorney.",
+      "[ ] The \"Clean\" Discovery Check: Before handing a drafted discovery response to your attorney, verify that every blank space is filled and a signature-ready verification page is attached."
+     ]
+    }
+   ],
+   "notes": "To wrap up our litigation workflow deep-dive, here are 3 Advanced KPIs every litigation case manager should live by.\n\nThe Zero-Default Policy: never let a discovery or motion deadline pass without either a filed response or a written, signed extension agreement. A missed deadline risks sanctions or default.\n\nThe 14-Day Service Milestone: if a defendant hasn't been served within 14 days of the server receiving the packet, run a skip-trace and update the attorney.\n\nThe \"Clean\" Discovery Check: before handing drafted responses to your attorney, verify every blank is answered and a signature-ready verification page is attached."
+  },
+  {
+   "layout": "content",
+   "kicker": "Skill Building",
+   "title": "The Ultimate Case Management Exercise",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Case Overview"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Client Name: Jordan Davies",
+      "Date of Accident (DOA): March 12, 2026",
+      "Case Type: Motor Vehicle Accident (MVA) – Personal Injury",
+      "Property Damage: Total Loss (Vehicle towed from the scene)",
+      "Status: Pre-Litigation / Active Treatment",
+      "Key Issues: Liability Dispute (Defendant claims Jordan ran a yellow/red light), Client Refusing Treatment."
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Objective: The Jordan Davies file aims to assess your critical thinking, client communication, and investigative abilities. You will evaluate a pre-litigation file with high medical bills, low coverage, a liability dispute, and a concerned client. Review all documents, create the file in the Training Interface, and complete the required phases."
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Phase 1",
+       "text": "Your client has $50,000 in medical bills and is worried because the at-fault driver only has a $10,000 Bodily Injury (BI) policy. Your Task: Review all provided Declarations (Dec) Pages carefully. Goal: Identify the total actual available coverage. Look beyond the obvious policies. Remember to check household addresses and resident relative rules to find any hidden Uninsured/Underinsured Motorist (UM/UIM) coverage that can be stacked or utilized to save this case."
+      },
+      {
+       "title": "Phase 2",
+       "text": "Jordan has stopped going to Physical Therapy because he is terrified of drowning in medical debt, creating a dangerous \"gap in treatment.\" Your Task: Roleplay a phone call with Jordan to get him back into treatment. Goal: Validate his financial fears, but clearly explain how a Letter of Protection (Medical Lien) works. You must educate him on why stopping treatment against the pain management doctor's orders will damage his claim and give the insurance company an excuse to devalue his case."
+      },
+      {
+       "title": "Phase 3",
+       "text": "The at-fault carrier, State General Auto, has issued a 50/50 liability split, claiming Jordan ran a red light. Your Task: Formulate an action plan to fight this denial. Goal: Document the CRM with the specific pieces of evidence you need to request immediately (e.g., police reports, dashcam footage, witness statements). Additionally, identify which internal insurance carriers you need to formally place on notice regarding this liability dispute so we can protect the UM/UIM claims."
+      }
+     ]
+    }
+   ],
+   "notes": "Now we transition into our practical skill-building exercise using the case of Jordan Davies. This real-world scenario tests your critical thinking, investigative mindset, and client communication skills.\n\nCase overview: a motor vehicle accident on March 12, 2026, with a total-loss vehicle, currently in pre-litigation with active treatment. Key issues are a liability dispute and a client refusing further treatment.\n\nPhase 1, Finding Coverage: $50,000 in medical bills against a $10,000 BI policy. Review all household Declarations Pages and resident relative rules to uncover UM/UIM coverage that can be stacked.\n\nPhase 2, Addressing Treatment Gaps: roleplay a call validating Jordan's financial anxiety, explain how a Letter of Protection works, and warn that quitting treatment lets the insurer devalue his claim.\n\nPhase 3, Fighting Liability Denials: build an action plan requesting police reports, dashcam footage, and witness statements, and formally notify the relevant carriers to safeguard our UM/UIM claims."
+  },
+  {
+   "layout": "section",
+   "kicker": "Case Management",
+   "title": "Property Damage and How it Affects a Case in Litigation",
+   "subtitle": "Property damage is a cornerstone of civil litigation.",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "When someone's negligence or intentional act harms your property—whether it is real estate (like a house) or personal property (like a car)—the law provides a mechanism to try and make you \"whole\" again financially."
+    },
+    {
+     "type": "h",
+     "text": "1. Types of Damages You Can Recover"
+    },
+    {
+     "type": "p",
+     "text": "In property damage litigation, the goal is not to give the plaintiff a windfall, but to restore them to the financial position they were in before the incident occurred."
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Economic Compensatory (Special Damages)",
+       "text": "Quantifiable financial losses: past and future medical bills, lost wages, loss of earning capacity, physical therapy costs."
+      },
+      {
+       "title": "Non-Economic Compensatory (General Damages)",
+       "text": "Subjective losses affecting quality of life: pain and suffering, emotional distress, PTSD, loss of consortium."
+      },
+      {
+       "title": "Punitive (Exemplary Damages)",
+       "text": "Awarded to punish egregious, reckless, or intentional misconduct and deter future behavior (e.g., a DUI driver)."
+      }
+     ]
+    }
+   ],
+   "notes": "Now we are shifting to Property Damage and how it affects a case in litigation. Whether it's real estate like a house or personal property like a car, the legal goal is to make the client \"whole\" again financially—not to give them a windfall.\n\nThere are three primary types of damages. Economic Compensatory, or Special Damages, cover quantifiable losses such as medical bills, lost wages, and therapy costs. Non-Economic Compensatory, or General Damages, cover subjective losses like pain and suffering, emotional distress, PTSD, and loss of consortium. Punitive, or Exemplary, Damages punish egregious, reckless, or intentional misconduct—for example, an at-fault driver who was under the influence."
+  },
+  {
+   "layout": "content",
+   "kicker": "Property Damage",
+   "title": "2. Calculating the Value of the Claim",
+   "subtitle": "One of the most heavily litigated aspects of a property damage case is calculating exactly how much the defendant owes. Courts generally apply specific formulas to determine this:",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "The \"Lesser Of\" Rule: For personal property, courts typically award the lesser of two amounts: the cost to repair the item, or the \"diminution of value\" (the item's fair market value before the damage minus its value after). For example, if a car is worth $5,000 but repairs cost $7,000, the court will likely cap the damages at $5,000 (totaling the vehicle)."
+    }
+   ],
+   "notes": "Determining exactly how much a defendant owes for property damage is one of the most heavily litigated parts of a case.\n\nThe \"Lesser Of\" Rule: for personal property like a vehicle, courts typically award the lesser of the cost to repair, OR its diminution of value—fair market value right before the crash minus its value after.\n\nReal-world example: if a client's car is worth $5,000 but repairs will cost $7,000, the court caps the payout at $5,000 and declares the vehicle a total loss."
+  },
+  {
+   "layout": "content",
+   "kicker": "Property Damage",
+   "title": "2. Calculating the Value of the Claim (cont.)",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "Sentimental or Special Value: Standard law focuses strictly on Fair Market Value. However, if an item has a unique, peculiar value to the owner, some jurisdictions allow for additional recovery, though this requires proving the defendant had notice of the unique value before the incident or acted intentionally."
+    }
+   ],
+   "notes": "To wrap up calculating claim values, let's address Sentimental or Special Value.\n\nThe baseline rule: standard law focuses strictly on Fair Market Value—the objective amount an item is worth on the open market.\n\nThe exception: if an item holds unique, peculiar value to the owner, certain jurisdictions allow additional recovery. But it's a high bar: you must prove the defendant had advance notice of the item's unique value before the incident, or acted intentionally."
+  },
+  {
+   "layout": "section",
+   "kicker": "Case Management",
+   "title": "Thank You!",
+   "blocks": [],
+   "notes": "That wraps up Day 5 of Case Management Training. Thank you all for your participation. Today we covered the litigation lifecycle, deposition preparation, the core litigation documents and processes, and how property damage affects a case. Review the Jordan Davies exercise and bring your action plans to our next session."
+  }
+ ]
+}

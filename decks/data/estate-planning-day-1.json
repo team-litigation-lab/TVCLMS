@@ -1,0 +1,1407 @@
+{
+ "title": "Estate Planning Day 1",
+ "course": "Estate Planning",
+ "source": "canva:DAGnbtYHZBk",
+ "slides": [
+  {
+   "layout": "cover",
+   "kicker": "Estate Planning",
+   "title": "Estate Planning Day 1",
+   "blocks": [],
+   "notes": "Welcome to Day 1 of Estate Planning training. Today we build a foundation in what estate planning is, why it matters, the key terms, and who is involved. Let's get started."
+  },
+  {
+   "layout": "content",
+   "kicker": "Introduction",
+   "title": "Objective",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "To equip participants with foundational knowledge and practical skills in Estate Planning, including Wills, Trusts, Powers of Attorney, and Healthcare Directives. The training aims to enhance participants' ability to support clients in organizing, protecting, and transferring their assets efficiently while ensuring legal compliance and alignment with client wishes."
+    }
+   ],
+   "notes": "Welcome to the training on estate planning! We aim to provide you with essential knowledge and practical skills in areas like Wills, Trusts, Powers of Attorney, and Healthcare Directives. Mastering these elements is vital for supporting your clients in organizing, protecting, and transferring their assets while ensuring legal compliance and alignment with their wishes. Let's ensure everyone leaves feeling confident and prepared to address these important aspects."
+  },
+  {
+   "layout": "content",
+   "kicker": "Introduction",
+   "title": "Training Agenda",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Introduction to Estate Planning",
+      "Estate Planning Basics",
+      "Purpose of Estate Planning",
+      "Estate Planning Glossary",
+      "Parties Involved",
+      "Legal Assistant's Scope (vs. Attorney)"
+     ]
+    }
+   ],
+   "notes": "Welcome! Today, we'll cover the essentials of Estate Planning, focusing on four areas: Basics, Purpose, glossary of terms, and the roles of involved parties. We'll also clarify the differences between a Legal Assistant and an Attorney. Understanding these will help you support clients effectively. Please write down questions for later. Let's begin!"
+  },
+  {
+   "layout": "content",
+   "kicker": "Introduction to Estate Planning",
+   "title": "What Is Estate Planning?",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Estate Planning is a thorough and personalized process that involves the expertise of professional advisors who understand an individual’s financial goals, family circumstances, and the structure of their assets."
+    }
+   ],
+   "notes": "Estate Planning is a personalized journey beyond just drafting a will, involving professional advisors who understand an individual's financial goals, family dynamics, and assets. Each plan is unique, prioritizing specific needs. Collaborating with experts allows individuals to align their plans with current and future aspirations, securing their legacy and providing peace of mind for themselves and their loved ones."
+  },
+  {
+   "layout": "content",
+   "kicker": "Introduction to Estate Planning",
+   "title": "Introduction to Estate Planning",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "This collaborative effort often includes the Attorney, Accountant, Financial Planner, Life Insurance Advisor, Banker, and Investment Broker, all working together to develop a plan that protects an individual’s interests and honors their wishes."
+    }
+   ],
+   "notes": "During the initial meeting or consultation, only the Attorney and the Client will be present."
+  },
+  {
+   "layout": "content",
+   "kicker": "Introduction to Estate Planning",
+   "title": "Introduction to Estate Planning",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Estate Planning is more than just writing a will—it's a proactive process of preparing for the transfer of a person's wealth and responsibilities after death or incapacity. It ensures that a person's wishes regarding their property, finances, and health care are honored."
+    }
+   ],
+   "notes": "Estate planning goes beyond creating a will; it involves preparing for the transfer of wealth and responsibilities to ensure your wishes regarding property, finances, and healthcare are honored. This proactive approach sets the stage for your legacy, providing clarity and peace of mind for loved ones while protecting what matters most."
+  },
+  {
+   "layout": "content",
+   "kicker": "Introduction to Estate Planning",
+   "title": "Key Points",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Reduces uncertainty and family conflict, providing peace of mind.",
+      "Ensures financial security for beneficiaries and loved ones.",
+      "Includes lifetime and death planning.",
+      "Involves legal, financial, and sometimes medical professionals.",
+      "Beneficial for everyone, not just the wealthy, despite common misconceptions."
+     ]
+    }
+   ],
+   "notes": "Estate planning provides key benefits: it reduces uncertainty and family conflict, offering peace of mind; ensures financial security for beneficiaries; involves both lifetime and death planning with professionals for thorough care; and is beneficial for everyone, not just the wealthy. In summary, estate planning protects your interests and those of your loved ones."
+  },
+  {
+   "layout": "content",
+   "kicker": "Introduction to Estate Planning",
+   "title": "Key Elements",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Typical plans include Wills, Trusts, Powers of Attorney, Healthcare Directives, Deeds and Beneficiary Designations. These tools work together to implement a client’s goals (e.g. appointing executors/agents, minimizing probate and taxes)."
+    },
+    {
+     "type": "p",
+     "text": "Reference: Investopedia.com"
+    }
+   ],
+   "notes": "Today, we explore essential components of estate planning. Wills and Trusts define asset distribution. Powers of Attorney and Healthcare Directives allow trusted individuals to make decisions on your behalf if necessary. Deeds and Beneficiary Designations help bypass probate and ensure assets go to chosen beneficiaries. These instruments work together to achieve goals such as minimizing taxes and appointing executors, tailored to each client's unique circumstances."
+  },
+  {
+   "layout": "content",
+   "kicker": "Introduction to Estate Planning",
+   "title": "Key Goals",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Ensure the Client’s wishes are followed",
+      "Minimize Family Conflict",
+      "Protect Assets",
+      "Provide for Dependents",
+      "Avoid unnecessary Taxes and Legal delays"
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Reference: Investopedia.com"
+    }
+   ],
+   "notes": "Estate planning has several key goals: ensure the client's wishes with a clear plan; minimize family conflict by clarifying wishes; protect assets, including property and heirlooms; provide for dependents who rely on the client; and avoid taxes and delays by planning ahead for smoother transitions."
+  },
+  {
+   "layout": "content",
+   "kicker": "Estate Planning Basics",
+   "title": "Objectives of Estate Planning",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Control over Asset Distribution",
+      "Appointing guardians for minor children",
+      "Planning for Incapacity (Using POA)",
+      "Reducing Estate Taxes and Legal fees",
+      "Avoiding Probate where appropriate"
+     ]
+    }
+   ],
+   "notes": "Estate planning allows you to control asset distribution and is crucial for appointing guardians for minor children. Planning for incapacity through Powers of Attorney ensures decisions can be made on your behalf if needed. It also aims to reduce estate taxes and legal fees, preserving more for loved ones. Additionally, avoiding probate can save time, money, and stress, keeping affairs private."
+  },
+  {
+   "layout": "content",
+   "kicker": "Estate Planning Basics",
+   "title": "When to Start?",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Best done proactively—Estate Planning is most effective when done before it’s urgently needed."
+    },
+    {
+     "type": "h",
+     "text": "Trigger Events"
+    },
+    {
+     "type": "p",
+     "text": "Marriage, divorce, childbirth, retirement, significant asset changes, or illness."
+    }
+   ],
+   "notes": "Estate planning is most effective when done proactively, ideally before it becomes urgent. Key life events that should prompt estate planning include marriage or divorce, welcoming a child, retirement, significant asset changes, or serious illness. Anticipating these changes ensures your wishes are fulfilled and your loved ones are protected. Remember, estate planning is about taking care of your family during your lifetime as well as after."
+  },
+  {
+   "layout": "content",
+   "kicker": "Estate Planning Basics",
+   "title": "Intestacy vs. Planning",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Without a Will or Trust, a person dies intestate and state law dictates heirs. A Will or Trust lets clients choose Heirs and appoint an Executor to manage the estate. Planning clarifies these choices in advance."
+    },
+    {
+     "type": "p",
+     "text": "References: bankrate.com, eagleclawcapital.com, investopedia.com"
+    }
+   ],
+   "notes": "Without a Will or Trust, individuals die intestate, allowing state law to dictate asset inheritance, which may not reflect their wishes. A Will or Trust enables naming heirs and appointing an Executor, ensuring the estate is managed according to personal preferences. Proactive planning offers clarity and control over one's legacy. Intestacy leaves decisions to chance, while planning empowers clients."
+  },
+  {
+   "layout": "content",
+   "kicker": "Estate Planning Basics",
+   "title": "Probate Process",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Probate is the court-supervised process of validating wills and distributing assets. It can be lengthy and public. A living trust or proper beneficiary designations can bypass probate, speeding up asset transfer and preserving privacy."
+    },
+    {
+     "type": "p",
+     "text": "References: bankrate.com, eagleclawcapital.com, investopedia.com"
+    }
+   ],
+   "notes": "The probate process is a court-supervised method for validating wills and distributing assets. It can be lengthy and public, which many prefer to avoid. Living trusts and proper beneficiary designations can bypass probate, speeding up asset transfers and preserving family privacy. By planning with these tools, clients can ensure their wishes are respected efficiently and discreetly."
+  },
+  {
+   "layout": "content",
+   "kicker": "Estate Planning Basics",
+   "title": "Guardians and Executors",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "A Will names an Executor (Estate Manager) / Personal Representative and can name legal guardians for minor children or dependents."
+    },
+    {
+     "type": "callout",
+     "text": "Without these designations, courts appoint them by default."
+    },
+    {
+     "type": "p",
+     "text": "References: bankrate.com, eagleclawcapital.com, investopedia.com"
+    }
+   ],
+   "notes": "A Will allows you to appoint an Executor (Personal Representative) to manage your estate and ensure your wishes are executed efficiently. It also lets you specify legal guardians for minor children or dependents, which is essential for their future care. Without these designations, the courts may appoint someone not aligned with your wishes, so making these decisions proactively is vital."
+  },
+  {
+   "layout": "content",
+   "kicker": "Estate Planning Basics",
+   "title": "Powers of Attorney",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "A Durable Financial Power of Attorney lets a chosen agent manage finances if the client is incapacitated.",
+      "An Advance Healthcare Directive (living will/healthcare proxy) specifies medical wishes and appoints someone to make health decisions."
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "These ensure the client's interests are safeguarded throughout their lifetime (in case of incapacity)."
+    },
+    {
+     "type": "p",
+     "text": "References: bankrate.com, eagleclawcapital.com, investopedia.com"
+    }
+   ],
+   "notes": "A Durable Financial Power of Attorney allows a trusted person to manage your finances if you become incapacitated, ensuring your wishes are fulfilled without complications. An Advance Healthcare Directive specifies your medical preferences and empowers someone to make health decisions for you if you're unable to do so. Both documents protect your interests during incapacity and provide peace of mind for you and your loved ones."
+  },
+  {
+   "layout": "content",
+   "kicker": "Estate Planning Basics",
+   "title": "Updating Beneficiaries",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Retirement accounts, savings accounts and life insurance pass directly to named beneficiaries. Keeping these up-to-date is crucial, since they override the will."
+    },
+    {
+     "type": "callout",
+     "text": "A good plan reviews all account beneficiaries and titling."
+    },
+    {
+     "type": "p",
+     "text": "Reference: investopedia.com"
+    }
+   ],
+   "notes": "Regularly updating beneficiaries is crucial because retirement accounts, savings, and life insurance go directly to named beneficiaries, bypassing the will. Reviewing designations aligns them with current wishes, while outdated beneficiaries can lead to unintended asset distribution. A comprehensive estate plan also reviews account titling for clarity and legality."
+  },
+  {
+   "layout": "content",
+   "kicker": "Estate Planning Basics",
+   "title": "Will and Executor",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Will",
+       "text": "A legal document that states who inherits an individual’s assets after death. Allows them to name a guardian for their minor children. Names an executor who will carry out their wishes."
+      },
+      {
+       "title": "Executor",
+       "text": "The person they appoint in the Will to manage their Estate. Duties include: paying debts and taxes; distributing assets to heirs; handling legal paperwork."
+      }
+     ]
+    }
+   ],
+   "notes": "A Will plays a vital role in estate planning, ensuring assets are distributed as desired after death and allowing for the appointment of a guardian for minor children. It is important to appoint a trustworthy executor to manage the estate, pay debts and taxes, distribute assets, and handle the legal paperwork. Invite questions before moving on."
+  },
+  {
+   "layout": "content",
+   "kicker": "Estate Planning Basics",
+   "title": "Heirs, Beneficiaries and Trusts",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Heirs & Beneficiaries",
+       "text": "Heirs: People entitled to inherit under law (typically close family). Beneficiaries: People or organizations named in a will or trust to receive assets."
+      },
+      {
+       "title": "Trust",
+       "text": "A legal arrangement that holds and manages assets for someone else’s benefit. Helps: avoid probate (court-supervised distribution); protect assets from creditors or misuse; control how and when assets are distributed."
+      }
+     ]
+    }
+   ],
+   "notes": "Heirs inherit by law, usually close family members, based on legal entitlement. Beneficiaries are specifically named in a will or trust to receive assets, allowing for greater control over inheritance. Trusts manage assets for others' benefit, help avoid probate, protect assets from creditors, and control distribution. These elements ensure wishes are respected and loved ones are provided for."
+  },
+  {
+   "layout": "content",
+   "kicker": "Estate Planning Basics",
+   "title": "POA, Healthcare Directive and Guardianship",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Power of Attorney (POA)",
+       "text": "Allows someone to make financial or legal decisions on their behalf if they’re incapacitated."
+      },
+      {
+       "title": "Healthcare Directive / Living Will",
+       "text": "Specifies their wishes for medical care if they cannot communicate. May include appointing a healthcare proxy."
+      },
+      {
+       "title": "Guardianship",
+       "text": "Appointing a Guardian ensures minor children are cared for by someone they trust."
+      }
+     ]
+    }
+   ],
+   "notes": "Estate planning includes key components. A Power of Attorney designates someone to manage financial or legal matters if incapacitated. A Healthcare Directive, or Living Will, specifies medical care preferences and may appoint a healthcare proxy. Guardianship allows for the appointment of a trusted individual to care for minor children. Each component is essential for a thorough estate plan."
+  },
+  {
+   "layout": "content",
+   "kicker": "Estate Planning Basics",
+   "title": "Taxes, Debts and Asset Protection",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Taxes & Debts",
+       "text": "Your Estate is responsible for paying: final bills (medical, mortgages, credit cards); taxes (estate tax, income tax). Proper planning can reduce the tax burden on your heirs."
+      },
+      {
+       "title": "Asset Protection",
+       "text": "Strategies to shield wealth from: lawsuits (Trust); creditors (Trust); divorce (Will and Trust). May include insurance, trusts, and legal structuring."
+      }
+     ]
+    }
+   ],
+   "notes": "Taxes and debts are vital in estate planning, as your estate must cover final bills and taxes, which can burden heirs. Proper planning can help reduce this tax impact. Asset protection strategies shield wealth from threats like lawsuits and creditors, with trusts being key for safeguarding assets; wills alongside trusts can also help during a divorce. Other methods include insurance and legal structuring."
+  },
+  {
+   "layout": "content",
+   "kicker": "Estate Planning Basics",
+   "title": "Key Goals of Estate Planning",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Ensure the Client’s wishes are followed.",
+      "Minimize Family Conflict.",
+      "Protect Assets.",
+      "Provide for Dependents.",
+      "Avoid unnecessary Taxes and Legal delays."
+     ]
+    }
+   ],
+   "notes": "Estate planning focuses on several key goals: ensuring the client's wishes are followed through legal documents; minimizing family conflict by providing clarity; protecting assets to preserve wealth for future generations; providing financial security for dependents; and avoiding unnecessary taxes and legal delays to ease the process for heirs. Ultimately, estate planning offers peace of mind for clients and their loved ones."
+  },
+  {
+   "layout": "content",
+   "kicker": "Who's Who",
+   "title": "🧑‍⚖️ Executor / Personal Representative",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Role: Administers your estate according to your will.",
+      "Responsibilities: Initiates probate, settles debts, files taxes, and distributes assets to beneficiaries.",
+      "Traits to Look For: Organized, trustworthy, and capable of handling legal and financial tasks."
+     ]
+    }
+   ],
+   "notes": "The executor administers the estate according to the will. Key responsibilities include initiating probate, settling debts, filing taxes, and distributing assets, which requires strong organizational skills. When selecting an executor, choose someone who is organized, trustworthy, and capable of handling legal and financial tasks."
+  },
+  {
+   "layout": "content",
+   "kicker": "Who's Who",
+   "title": "🧾 Trustee",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Role: Manages assets held in a trust.",
+      "Responsibilities: Invests and distributes trust assets per the trust's terms, maintains records, and communicates with beneficiaries.",
+      "Traits to Look For: Financial acumen, impartiality, and diligence."
+     ]
+    }
+   ],
+   "notes": "The Trustee manages trust assets according to the trust's terms. A suitable Trustee should possess financial skills, impartiality, and diligence to manage assets, communicate with beneficiaries, and keep accurate records. Choosing the right Trustee can greatly influence the successful execution of an estate plan."
+  },
+  {
+   "layout": "content",
+   "kicker": "Who's Who",
+   "title": "🧑‍⚕️ Health Care Agent (Health Care POA)",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Role: Authorized individual making medical decisions for the principal during incapacity or illness.",
+      "Responsibilities: Advocates for the principal’s wishes and makes medical decisions on their behalf.",
+      "Traits: Trustworthy, communicative, calm, assertive, nearby, and aligned with the principal’s values for effective advocacy in critical situations."
+     ]
+    }
+   ],
+   "notes": "The Health Care Agent, or Health Care Power of Attorney, makes medical decisions on the principal's behalf if they are unable to, advocating for their preferences. They must be trustworthy, communicative, calm, and assertive, especially in high-pressure situations. Ideally they live nearby and understand the principal's values."
+  },
+  {
+   "layout": "content",
+   "kicker": "Who's Who",
+   "title": "💼 Financial Agent (Durable POA)",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Role: Makes financial decisions on your behalf if you're incapacitated.",
+      "Responsibilities: Communicates with banks and service providers.",
+      "Traits to Look For: Decisive, understands your values, and can handle stress."
+     ]
+    }
+   ],
+   "notes": "The Financial Agent under a Durable Power of Attorney makes financial decisions on the client's behalf if they become incapacitated. They communicate with banks and service providers. Look for someone decisive, who understands the client's values and can handle stress."
+  },
+  {
+   "layout": "content",
+   "kicker": "Who's Who",
+   "title": "👶 Guardian",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Role: Cares for your minor or dependent children if you're unable to.",
+      "Responsibilities: Provides daily care, makes educational and medical decisions, and ensures the child's well-being.",
+      "Traits to Look For: Loving, responsible, and shares your parenting values."
+     ]
+    }
+   ],
+   "notes": "The Guardian cares for minor or dependent children if the parents are unable to, making key educational and medical decisions and ensuring their overall well-being. When selecting a Guardian, choose someone loving, responsible, and aligned with the parents' values for a consistent upbringing. Trust is paramount in this very personal decision."
+  },
+  {
+   "layout": "content",
+   "kicker": "Who's Who",
+   "title": "👥 Beneficiaries",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Role: Individuals or entities designated to receive your assets.",
+      "Responsibilities: Generally passive; they receive assets as outlined in your estate plan.",
+      "Considerations: Clearly identify beneficiaries to avoid disputes and ensure your wishes are fulfilled."
+     ]
+    }
+   ],
+   "notes": "Beneficiaries are individuals or entities designated to receive assets. They typically play a passive role, simply accepting what is outlined in the estate plan. Clearly identifying beneficiaries is vital to prevent disputes and ensure wishes are honored."
+  },
+  {
+   "layout": "content",
+   "kicker": "Who's Who",
+   "title": "⚖️ Estate Planning Attorney",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Role: Legal professional who assists in creating and updating your estate plan.",
+      "Responsibilities: Drafts wills, trusts, powers of attorney, and provides guidance on estate laws.",
+      "Considerations: Experienced, communicative, and knowledgeable about local laws."
+     ]
+    }
+   ],
+   "notes": "The Estate Planning Attorney helps create and update estate plans, ensuring legal clarity. Their key tasks include drafting wills, trusts, and powers of attorney, and advising on estate laws. Experience, communication skills and knowledge of local law are what matter most. Take questions before moving on."
+  },
+  {
+   "layout": "content",
+   "kicker": "Estate Planning Basics",
+   "title": "What Is an Estate?",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "An Estate refers to all the Money, Property, and Assets owned by a person, especially at the time of their death. It can include:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Real Estate (land, buildings)",
+      "Personal Property (cars, jewelry, furniture)",
+      "Financial Assets (bank accounts, stocks, retirement accounts)",
+      "Debts and Liabilities"
+     ]
+    }
+   ],
+   "notes": "An estate encompasses everything a person owns at their passing: real estate such as land and buildings, often the largest component; personal property like cars, jewelry, and furniture; financial assets such as bank, stock, and retirement accounts; and debts and liabilities that must be settled during the estate process."
+  },
+  {
+   "layout": "content",
+   "kicker": "Estate Planning Glossary",
+   "title": "Estate Planning Glossary",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Ancillary Probate",
+       "text": "A secondary probate process required in another state when a decedent owned real property outside their home state."
+      },
+      {
+       "title": "Annual Gift Exclusion",
+       "text": "The amount an individual can gift to another person each year without incurring federal gift tax, as defined by the IRS (e.g., $18,000 in 2024, adjusted annually)."
+      },
+      {
+       "title": "Bypass Trust (Credit Shelter Trust)",
+       "text": "An irrevocable trust used to take advantage of the estate tax exemption and pass assets to beneficiaries without subjecting them to estate tax upon the death of a surviving spouse."
+      },
+      {
+       "title": "Charitable Remainder Trust (CRT)",
+       "text": "A trust that provides income to beneficiaries for a period, after which the remainder goes to a designated charity."
+      }
+     ]
+    }
+   ],
+   "notes": "Key estate planning terms: Ancillary Probate is a secondary process for property outside the home state. The Annual Gift Exclusion allows gifting up to $18,000 in 2024 without federal gift tax, adjusted annually. A Bypass Trust passes assets to beneficiaries after the surviving spouse's death using the estate tax exemption. A Charitable Remainder Trust provides income to beneficiaries for a period, with the remainder going to charity."
+  },
+  {
+   "layout": "content",
+   "kicker": "Estate Planning Glossary",
+   "title": "Estate Planning Glossary",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Charitable Lead Trust (CLT)",
+       "text": "The reverse of a CRT—first pays income to a charity, then passes the remaining assets to non-charitable beneficiaries."
+      },
+      {
+       "title": "Crummey Trust",
+       "text": "A trust that includes a provision allowing beneficiaries to withdraw contributions for a limited time, qualifying the gift for the annual exclusion."
+      },
+      {
+       "title": "Disclaimer",
+       "text": "A legal refusal to accept an inheritance or gift, often used for tax planning purposes or to redirect the asset to a contingent beneficiary."
+      },
+      {
+       "title": "Decanting",
+       "text": "A process where assets from one trust are transferred to another trust with modified terms, allowed in some jurisdictions under certain conditions."
+      }
+     ]
+    }
+   ],
+   "notes": "This slide covers more key terms. A Charitable Lead Trust provides income to a charity first, then transfers remaining assets to non-charitable beneficiaries. A Crummey Trust allows temporary withdrawal of contributions by beneficiaries, making gifts eligible for the annual exclusion. A Disclaimer is a legal refusal of an inheritance or gift. Decanting transfers assets from one trust to another with modified terms, where permitted."
+  },
+  {
+   "layout": "content",
+   "kicker": "Estate Planning Glossary",
+   "title": "Estate Planning Glossary",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Elective Share",
+       "text": "A legal right in many states that allows a surviving spouse to claim a portion of the deceased spouse’s estate, regardless of what the will states."
+      },
+      {
+       "title": "Estate Administration",
+       "text": "The overall process of managing and settling a decedent’s estate, including collecting assets, paying debts, and distributing to beneficiaries."
+      },
+      {
+       "title": "Family Limited Partnership (FLP)",
+       "text": "An estate planning tool used to manage family-owned businesses or investments while providing asset protection and tax advantages."
+      },
+      {
+       "title": "Funeral Directive",
+       "text": "A document expressing a person’s preferences for burial, cremation, or memorial services."
+      }
+     ]
+    }
+   ],
+   "notes": "Key terms here: the Elective Share lets a surviving spouse claim part of a deceased spouse's estate regardless of the will. Estate Administration is the process of collecting assets, paying debts, and distributing to beneficiaries. A Family Limited Partnership manages family businesses or investments with asset protection and tax benefits. A Funeral Directive records preferences for final arrangements."
+  },
+  {
+   "layout": "content",
+   "kicker": "Estate Planning Glossary",
+   "title": "Estate Planning Glossary",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Holographic Will",
+       "text": "A handwritten will that is valid in certain jurisdictions if it meets specific legal requirements (e.g., written and signed entirely by the testator)."
+      },
+      {
+       "title": "Irrevocable Life Insurance Trust (ILIT)",
+       "text": "A trust specifically designed to own and manage a life insurance policy, keeping the death benefit outside the taxable estate."
+      },
+      {
+       "title": "Joint Tenancy with Right of Survivorship (JTWROS)",
+       "text": "A form of property ownership where surviving owners automatically inherit the deceased owner’s share."
+      },
+      {
+       "title": "Letter of Intent",
+       "text": "A non-binding document left by the testator to provide guidance to the executor or family, often including personal wishes or details not covered in a will."
+      }
+     ]
+    }
+   ],
+   "notes": "A Holographic Will is a handwritten will that may be valid if it meets local legal criteria. An ILIT manages a life insurance policy, keeping benefits outside the taxable estate. Joint Tenancy with Right of Survivorship lets surviving owners automatically inherit a deceased owner's share, avoiding probate. A Letter of Intent is a non-binding guide to personal wishes not included in the will. Questions are encouraged."
+  },
+  {
+   "layout": "content",
+   "kicker": "Estate Planning Glossary",
+   "title": "Estate Planning Glossary",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Letters Testamentary",
+       "text": "A court-issued document authorizing the executor to act on behalf of the estate during probate."
+      },
+      {
+       "title": "Marital Deduction",
+       "text": "An unlimited federal estate and gift tax deduction for transfers between spouses."
+      },
+      {
+       "title": "Medicaid Planning",
+       "text": "Legal strategies used to qualify for Medicaid coverage of long-term care while preserving assets for heirs."
+      },
+      {
+       "title": "No-Contest Clause (In Terrorem Clause)",
+       "text": "A clause in a will or trust that disinherits any beneficiary who challenges the document in court."
+      }
+     ]
+    }
+   ],
+   "notes": "Letters Testamentary are the court document granting the executor authority during probate. The Marital Deduction allows unlimited deductions for property transferred between spouses. Medicaid Planning covers strategies to qualify for Medicaid while preserving assets for heirs. A No-Contest Clause disinherits beneficiaries who challenge the will or trust. Pause for questions or comments."
+  },
+  {
+   "layout": "content",
+   "kicker": "Estate Planning Glossary",
+   "title": "Estate Planning Glossary",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Non-Probate Asset",
+       "text": "An asset that passes outside the probate process, such as those with a named beneficiary (e.g., life insurance, retirement accounts, TOD/POD accounts)."
+      },
+      {
+       "title": "Per Capita",
+       "text": "A method of distributing an estate in which each named beneficiary receives an equal share, regardless of generational level."
+      },
+      {
+       "title": "Pour-Over Will",
+       "text": "A will that directs any remaining probate assets into a living trust upon death."
+      },
+      {
+       "title": "Qualified Terminable Interest Property Trust (QTIP Trust)",
+       "text": "A trust that provides income to a surviving spouse while preserving the principal for other beneficiaries, typically children from a prior marriage."
+      }
+     ]
+    }
+   ],
+   "notes": "Non-Probate Assets, like life insurance policies and retirement accounts, bypass probate. Per Capita distribution gives each beneficiary an equal share. A Pour-Over Will moves any assets not already in a living trust into it upon death. A QTIP Trust provides income to a surviving spouse while preserving the principal for other beneficiaries. Feel free to ask questions for clarification."
+  },
+  {
+   "layout": "content",
+   "kicker": "Estate Planning Glossary",
+   "title": "Estate Planning Glossary",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Qualified Domestic Trust (QDOT)",
+       "text": "A trust used to defer estate taxes when a surviving spouse is not a U.S. citizen."
+      },
+      {
+       "title": "Real Property",
+       "text": "Land and anything permanently attached to it, such as buildings or structures."
+      },
+      {
+       "title": "Residency Domicile",
+       "text": "The legal state where a person resides, which determines estate taxation and probate jurisdiction."
+      },
+      {
+       "title": "Self-Proving Will",
+       "text": "A will accompanied by an affidavit signed by witnesses and notarized, eliminating the need for witness testimony during probate."
+      }
+     ]
+    }
+   ],
+   "notes": "A QDOT defers estate taxes for non-U.S. citizen spouses. Real Property refers to land and buildings, distinct from personal property. Residency Domicile is the legal residence that determines estate taxation and probate jurisdiction. A Self-Proving Will is notarized with witness affidavits, simplifying probate by removing the need for witness testimony."
+  },
+  {
+   "layout": "content",
+   "kicker": "Estate Planning Glossary",
+   "title": "Estate Planning Glossary",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Tenancy in Common",
+       "text": "A form of co-ownership where each owner holds a specific share of the property. Shares pass to heirs rather than the other owners upon death."
+      },
+      {
+       "title": "Uniform Trust Code (UTC)",
+       "text": "A model law adopted by many states to standardize the rules governing the creation, modification, and termination of trusts."
+      },
+      {
+       "title": "Ward",
+       "text": "A person (typically a minor or incapacitated adult) under the care of a legal guardian or conservator."
+      },
+      {
+       "title": "Spendthrift Clause",
+       "text": "A provision in a trust that protects a beneficiary’s interest from creditors or irresponsible spending."
+      }
+     ]
+    }
+   ],
+   "notes": "Tenancy in Common is co-ownership where each owner's specific share passes to their heirs. The Uniform Trust Code is a model law many states use to standardize trusts. A Ward is someone, often a minor, under the care of a guardian or conservator. A Spendthrift Clause protects a beneficiary's interest from creditors and imprudent spending. Feel free to share any questions."
+  },
+  {
+   "layout": "section",
+   "kicker": "Estate Planning",
+   "title": "Purpose of Estate Planning",
+   "blocks": [],
+   "notes": "Now we move into the purpose of estate planning. We'll look at what a good estate plan sets out to achieve for the client and their loved ones."
+  },
+  {
+   "layout": "content",
+   "kicker": "Purpose of Estate Planning",
+   "title": "Purpose of Estate Planning",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Distribute Assets",
+       "text": "Ensure a person’s assets go to the right people or charities according to their wishes."
+      },
+      {
+       "title": "Avoid Probate",
+       "text": "Minimize or bypass court-supervised estate administration, which can be time-consuming and costly."
+      },
+      {
+       "title": "Appoint Decision-Makers",
+       "text": "Name trusted individuals (e.g., agent, executor, trustee) to manage finances and healthcare decisions if the client is incapacitated or deceased."
+      }
+     ]
+    }
+   ],
+   "notes": "Estate planning is essential for leaving a legacy that reflects the client's values. It ensures assets are distributed according to their wishes, minimizes or avoids the costly probate process, and appoints trusted individuals to manage financial and healthcare decisions if the client cannot."
+  },
+  {
+   "layout": "content",
+   "kicker": "Purpose of Estate Planning",
+   "title": "Purpose of Estate Planning",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Protect Beneficiaries",
+       "text": "Provide for minors, dependents, or individuals with special needs through structured distributions or trusts."
+      },
+      {
+       "title": "Minimize Taxes",
+       "text": "Use strategies to reduce estate, gift, and income taxes (especially relevant for high-net-worth clients)."
+      },
+      {
+       "title": "Maintain Privacy",
+       "text": "Keep estate details out of public court records via tools like living trusts."
+      }
+     ]
+    }
+   ],
+   "notes": "Further purposes include providing for minors, dependents, or individuals with special needs through trusts; minimizing estate, gift, and income taxes to preserve wealth for heirs; and maintaining confidentiality with tools like living trusts. Next, we'll look at who needs an estate plan."
+  },
+  {
+   "layout": "content",
+   "kicker": "Who Needs an Estate Plan",
+   "title": "Who Needs an Estate Plan",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "An Estate Plan is a comprehensive set of legal documents and strategies that outline how your assets and responsibilities should be managed during your lifetime and distributed after your death. While many associate estate planning with the wealthy, it's a crucial process for individuals across various life stages and financial situations."
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Adults Aged 18 and Over",
+       "text": "Once you reach adulthood, having basic estate planning documents like a will, durable power of attorney, and healthcare directives ensures that your wishes are respected in case of unforeseen circumstances."
+      },
+      {
+       "title": "Parents and Guardians",
+       "text": "If you have minor children, an estate plan allows you to designate guardians, ensuring their care aligns with your preferences should something happen to you."
+      }
+     ]
+    }
+   ],
+   "notes": "Estate planning is essential for everyone, not just the wealthy. Adults 18 and over need basic documents like wills and healthcare directives for control and peace of mind. For parents, it's vital to designate guardians for minor children. Overall, estate planning is a proactive approach to managing assets and protecting family futures."
+  },
+  {
+   "layout": "content",
+   "kicker": "Who Needs an Estate Plan",
+   "title": "Who Needs an Estate Plan",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Individuals with Assets",
+       "text": "Whether it's a home, car, savings, or retirement accounts, having an estate plan helps in the organized distribution of your assets, potentially minimizing taxes and legal complications."
+      },
+      {
+       "title": "Those with Specific Wishes for Asset Distribution",
+       "text": "If you have particular desires about who should inherit your assets or how they should be used, an estate plan ensures these wishes are legally documented and followed."
+      },
+      {
+       "title": "Individuals Concerned About Healthcare Decisions",
+       "text": "An Estate Plan can include healthcare directives, allowing you to specify medical treatments you do or do not want, and appoint someone to make decisions on your behalf if you're incapacitated."
+      }
+     ]
+    }
+   ],
+   "notes": "If you have assets like a home or savings, an estate plan ensures they are distributed according to your wishes while minimizing taxes and legal issues. It documents specific wishes about who inherits and how assets are used. It can also include healthcare directives specifying medical treatments and appointing a decision-maker. Ultimately, estate planning is about ensuring your voice is heard, not just about wealth."
+  },
+  {
+   "layout": "content",
+   "kicker": "Who Needs an Estate Plan",
+   "title": "Who Needs an Estate Plan",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Business Owners",
+       "text": "For entrepreneurs, estate planning is vital to outline succession plans, ensuring the continuity of the business and clarity for stakeholders."
+      },
+      {
+       "title": "Those Seeking to Minimize Family Disputes",
+       "text": "Clearly outlined estate plans can prevent potential disagreements among family members by specifying your intentions unequivocally."
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Estate planning isn't just for the wealthy; it's a proactive step everyone should consider to ensure their wishes are honored, and their loved ones are protected. By establishing a clear plan, you provide guidance and peace of mind for yourself and those you care about."
+    }
+   ],
+   "notes": "Business owners need estate plans to ensure smooth succession and clarity for stakeholders. Estate planning helps minimize family disputes by clearly outlining intentions, preventing confusion or conflict. It's essential for everyone, not just the wealthy, as it honors wishes and protects loved ones, providing guidance and peace of mind."
+  },
+  {
+   "layout": "content",
+   "kicker": "Parties Involved",
+   "title": "Professionals Involved in Estate Planning",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Estate Planning Attorney",
+       "text": "Designs the legal strategy, drafts documents, ensures compliance with federal and state laws."
+      },
+      {
+       "title": "Legal Assistant / Paralegal",
+       "text": "Supports the attorney by preparing drafts, organizing files, coordinating execution, and communicating with clients."
+      },
+      {
+       "title": "Financial Advisor",
+       "text": "Helps clients align their estate plan with investment goals and tax-efficient strategies."
+      },
+      {
+       "title": "Insurance Advisor",
+       "text": "Helps clients use life insurance in planning for liquidity, wealth transfer, or long-term care."
+      },
+      {
+       "title": "Trust Officer (at bank/trust company)",
+       "text": "Manages trust assets when a professional trustee is selected."
+      }
+     ]
+    }
+   ],
+   "notes": "Key professionals in estate planning include the Estate Planning Attorney, who creates strategies and legal documents; the Legal Assistant or Paralegal, who prepares drafts and organizes files; the Financial Advisor, who aligns estate plans with investment goals for tax efficiency; the Insurance Advisor, who uses life insurance for liquidity and wealth transfer; and the Trust Officer, who manages trust assets. These experts collaborate to develop a comprehensive estate plan."
+  },
+  {
+   "layout": "content",
+   "kicker": "Estate Planning Checklist",
+   "title": "Draft a Last Will and Testament",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "A Will outlines how client’s assets should be distributed after their death and can designate guardians for minor children. Without a will, state laws determine asset distribution, which may not align with their wishes."
+    }
+   ],
+   "notes": "Drafting a Last Will and Testament is essential in estate planning as it specifies asset distribution and appoints guardians for minors. Without a will, state laws dictate asset distribution, potentially conflicting with a client's wishes. A will safeguards intentions, prevents family disputes, and offers clarity for loved ones during difficult times."
+  },
+  {
+   "layout": "content",
+   "kicker": "Estate Planning Checklist",
+   "title": "Take Inventory of Client’s Assets and Liabilities",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Physical Assets: Real estate, vehicles, jewelry, collectibles.",
+      "Financial Accounts: Bank accounts, investment portfolios, retirement accounts.",
+      "Digital Assets: Online accounts, digital currencies, social media profiles.",
+      "Liabilities: Mortgages, loans, credit card debts."
+     ]
+    }
+   ],
+   "notes": "A comprehensive inventory of a client's assets and liabilities is essential. Physical assets include real estate, vehicles, jewelry, and collectibles. Financial accounts cover bank accounts, investment portfolios, and retirement accounts, requiring up-to-date details. Digital assets such as online accounts, digital currencies, and social media profiles belong in the plan too, and liabilities like mortgages, loans, and credit card debts affect asset distribution."
+  },
+  {
+   "layout": "content",
+   "kicker": "Estate Planning Checklist",
+   "title": "Consider Establishing a Trust",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Trusts can offer more control over asset distribution, help avoid probate, and provide privacy. They are especially beneficial for complex estates or specific distribution wishes."
+    }
+   ],
+   "notes": "Trusts are crucial in estate planning, providing control over asset distribution and helping avoid the lengthy probate process. They offer privacy and are ideal for complex estates or specific distribution wishes. Evaluating whether a trust suits the client's needs is important, and questions about trusts are welcome."
+  },
+  {
+   "layout": "content",
+   "kicker": "Estate Planning Checklist",
+   "title": "Assign Powers of Attorney",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Financial Power of Attorney: Appoints someone to manage your client’s financial affairs if they're incapacitated.",
+      "Healthcare Power of Attorney: Designates someone to make medical decisions on your client’s behalf."
+     ]
+    },
+    {
+     "type": "p",
+     "text": "These documents ensure that trusted individuals can act on the client’s behalf when necessary."
+    }
+   ],
+   "notes": "A Financial Power of Attorney appoints someone to manage financial matters if the client is unable to do so. A Healthcare Power of Attorney designates a trusted individual to make medical decisions if the client is incapacitated. Together they ensure both financial and medical affairs are handled by trustworthy people."
+  },
+  {
+   "layout": "content",
+   "kicker": "Estate Planning Checklist",
+   "title": "Create Advance Healthcare Directives",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Also known as a Living Will, this document specifies your client’s preferences for medical treatment in situations where they cannot communicate their decisions."
+    }
+   ],
+   "notes": "Advance Healthcare Directives, or Living Wills, allow clients to specify their medical treatment preferences when they can't communicate. They ensure wishes are respected and provide peace of mind. Encourage clients to discuss them with family and healthcare providers to prevent confusion during critical situations."
+  },
+  {
+   "layout": "content",
+   "kicker": "Estate Planning Checklist",
+   "title": "Designate Beneficiaries",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Ensure that all accounts with beneficiary designations (like life insurance, retirement accounts) are up-to-date and reflect your client’s current wishes."
+    }
+   ],
+   "notes": "Ensure all accounts, such as life insurance and retirement accounts, have updated beneficiary designations that reflect the client's current wishes. This prevents confusion and ensures assets go directly to intended recipients without delays. Designations should be reviewed regularly, especially after marriage, divorce, or childbirth."
+  },
+  {
+   "layout": "content",
+   "kicker": "Estate Planning Checklist",
+   "title": "Plan for Minor Children",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "If the client has minor children, designate guardians in their Will to ensure the children are cared for by individuals they trust."
+    }
+   ],
+   "notes": "When clients have minor children, it's essential to designate guardians in their Will so the children are cared for by trusted individuals who share similar values. Remind clients that guardianship choices can be revisited as family circumstances change."
+  },
+  {
+   "layout": "content",
+   "kicker": "Estate Planning Checklist",
+   "title": "Organize and Store Important Documents",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Keep all Estate Planning documents in a secure location, and inform a trusted individual of their whereabouts. This includes Wills, Trusts, Powers of Attorney, and Healthcare Directives."
+    }
+   ],
+   "notes": "Organizing and securely storing important estate planning documents, such as Wills, Trusts, Powers of Attorney, and Healthcare Directives, is essential. A trusted person should know where they are kept for easy access when needed. This organization prevents future stress and confusion."
+  },
+  {
+   "layout": "content",
+   "kicker": "Estate Planning Checklist",
+   "title": "Review and Update Your Client’s Estate Plan Regularly",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Life changes such as Marriage, Divorce, the Birth of a child, or significant financial changes necessitate updates to your client’s Estate Plan to ensure it remains aligned with their current situation."
+    },
+    {
+     "type": "p",
+     "text": "For a more detailed guide, you might consider resources like the Estate Planning Checklist by Charles Schwab or the Personal Estate Planning Kit by AARP Foundation."
+    }
+   ],
+   "notes": "Regularly reviewing and updating a client's estate plan is essential due to life changes like marriage, divorce, births, or financial shifts. Encourage clients to view their estate plan as a living document. Resources such as the Estate Planning Checklist by Charles Schwab and the Personal Estate Planning Kit by AARP Foundation can help keep plans current."
+  },
+  {
+   "layout": "content",
+   "kicker": "Steps to Begin Estate Planning",
+   "title": "Assess Your Client’s Assets and Liabilities",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Compile a comprehensive list of your client’s assets, including real estate, bank accounts, investments, and personal property, as well as any debts."
+    },
+    {
+     "type": "p",
+     "text": "For a more detailed guide, you might consider resources like the Estate Planning Checklist by Charles Schwab or the Personal Estate Planning Kit by AARP Foundation."
+    }
+   ],
+   "notes": "Start estate planning by evaluating the client's assets and liabilities: a detailed list of real estate, bank accounts, investments, and personal property, plus existing debts. Understanding the client's financial situation is vital for effective planning, and a thorough assessment is key to a strong estate plan."
+  },
+  {
+   "layout": "content",
+   "kicker": "Steps to Begin Estate Planning",
+   "title": "Define Your Client’s Goals",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Determine how your client wants their assets distributed, who will care for their dependents, and if they have any charitable intentions."
+    },
+    {
+     "type": "p",
+     "text": "For a more detailed guide, you might consider resources like the Estate Planning Checklist by Charles Schwab or the Personal Estate Planning Kit by AARP Foundation."
+    }
+   ],
+   "notes": "Next, determine how the client wishes to distribute their assets, discuss who will care for dependents, and explore any charitable intentions to create a meaningful legacy."
+  },
+  {
+   "layout": "content",
+   "kicker": "Steps to Begin Estate Planning",
+   "title": "Draft and Execute Documents",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Create the necessary Legal documents, ensuring they comply with State Laws and accurately reflect your Client’s wishes."
+    },
+    {
+     "type": "p",
+     "text": "For a more detailed guide, you might consider resources like the Estate Planning Checklist by Charles Schwab or the Personal Estate Planning Kit by AARP Foundation."
+    }
+   ],
+   "notes": "After evaluating assets and setting goals, the next step is to create the legal documents: wills, trusts, powers of attorney, and healthcare directives. Drafting must align with state laws and the client's wishes, which is crucial for protecting their future intentions."
+  },
+  {
+   "layout": "content",
+   "kicker": "Steps to Begin Estate Planning",
+   "title": "Review and Update Regularly",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Life transitions, including Marriage, Divorce, the arrival of a child, or major financial changes, require revisions to your client’s estate plan. This ensures that it continues to reflect their current circumstances accurately."
+    },
+    {
+     "type": "p",
+     "text": "For a more detailed guide, you might consider resources like the Estate Planning Checklist by Charles Schwab or the Personal Estate Planning Kit by AARP Foundation."
+    }
+   ],
+   "notes": "Life transitions, such as marriage, divorce, or having a child, can greatly affect clients' estate plans by introducing new priorities and financial considerations. It is essential to guide clients in regularly reviewing and updating their plans so they reflect current circumstances and intentions. Resources like the Schwab checklist and the AARP Foundation kit can be valuable tools."
+  },
+  {
+   "layout": "content",
+   "kicker": "Fiduciary Responsibilities",
+   "title": "Fiduciary Responsibilities: Duties of Executors and Trustees",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Executors and trustees serve as fiduciaries, bearing a legal obligation to act in the best interests of the estate or trust beneficiaries. Their key responsibilities include:"
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Duty of Loyalty",
+       "text": "Act solely for the benefit of the beneficiaries, avoiding personal gain or self-dealing."
+      },
+      {
+       "title": "Duty of Care and Prudence",
+       "text": "Manage assets responsibly, make informed decisions, and exercise sound judgment in all fiduciary activities."
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Sources: TBHR Law; Wikipedia"
+    }
+   ],
+   "notes": "Executors and trustees are fiduciaries who must prioritize beneficiaries' interests. The Duty of Loyalty means acting solely for beneficiaries' benefit, avoiding personal gain and self-dealing. The Duty of Care and Prudence means responsible asset management, informed decision-making, and sound judgment."
+  },
+  {
+   "layout": "content",
+   "kicker": "Fiduciary Responsibilities",
+   "title": "Fiduciary Responsibilities: Duties of Executors and Trustees",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Executors and trustees serve as fiduciaries, bearing a legal obligation to act in the best interests of the estate or trust beneficiaries. Their key responsibilities include:"
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Duty of Impartiality",
+       "text": "Treat all beneficiaries fairly, without favoritism, especially when their interests may conflict."
+      },
+      {
+       "title": "Duty of Transparency and Accountability",
+       "text": "Maintain accurate records, provide regular accountings, and keep beneficiaries informed about the estate or trust administration."
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Sources: TBHR Law; Wikipedia"
+    }
+   ],
+   "notes": "Two more fiduciary duties: the Duty of Impartiality requires treating all beneficiaries fairly to avoid disputes and legal issues. The Duty of Transparency and Accountability requires accurate records and regular updates to beneficiaries, fostering trust. These are legal obligations essential to the integrity of the estate planning process."
+  },
+  {
+   "layout": "content",
+   "kicker": "Fiduciary Responsibilities",
+   "title": "Fiduciary Responsibilities: Duties of Executors and Trustees",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Executors and trustees serve as fiduciaries, bearing a legal obligation to act in the best interests of the estate or trust beneficiaries. Their key responsibilities include:"
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Duty to Avoid Conflicts of Interest",
+       "text": "Refrain from actions that could compromise their impartiality or benefit themselves at the expense of the beneficiaries."
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Breaching these duties can lead to legal consequences, including removal from the fiduciary role and personal liability for any resulting losses."
+    },
+    {
+     "type": "p",
+     "text": "Sources: TBHR Law; Wikipedia"
+    }
+   ],
+   "notes": "Executors and trustees must avoid conflicts of interest, staying impartial and putting beneficiaries first. Breaching these duties can result in serious legal consequences, including removal from the role and personal liability for losses. Next, we'll consider what changes when a family member is the fiduciary."
+  },
+  {
+   "layout": "content",
+   "kicker": "Conflict of Interest",
+   "title": "Conflict of Interest: Identifying and Managing Ethical Dilemmas",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Conflicts of interest in estate planning can undermine the integrity of the process and lead to disputes among beneficiaries. Common scenarios include:"
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Family Members as Fiduciaries",
+       "text": "Appointing a relative as executor or trustee may introduce biases, especially if they stand to benefit from the estate, potentially leading to decisions that favor their interests over others."
+      }
+     ]
+    }
+   ],
+   "notes": "When appointing family members as fiduciaries, it's important to recognize potential biases that may lead to self-interested decisions, creating ethical dilemmas and undermining trust. Conflicts of interest are common in estate planning and can result in disputes among beneficiaries if not managed well. Fairness and transparency are essential to uphold the estate's integrity."
+  },
+  {
+   "layout": "content",
+   "kicker": "Conflict of Interest",
+   "title": "Conflict of Interest: Identifying and Managing Ethical Dilemmas",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Conflicts of interest in estate planning can undermine the integrity of the process and lead to disputes among beneficiaries. Common scenarios include:"
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Attorneys in Dual Roles",
+       "text": "When an attorney drafts a will and is also named as executor, or represents multiple family members, conflicts can arise if the interests of those parties diverge."
+      }
+     ]
+    }
+   ],
+   "notes": "Another common scenario is an attorney in a dual role, for example drafting a will and also being named as executor, or representing several family members. Conflicts can arise when the interests of those parties diverge, so these situations need careful handling."
+  },
+  {
+   "layout": "content",
+   "kicker": "Conflict of Interest",
+   "title": "Conflict of Interest: Identifying and Managing Ethical Dilemmas",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "To manage these conflicts:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Disclosure: Fully inform all relevant parties of potential conflicts to ensure transparency.",
+      "Informed Consent: Obtain written consent from all affected parties after full disclosure of the conflict.",
+      "Independent Counsel: Encourage parties to seek separate legal advice to protect their individual interests.",
+      "Avoidance: In cases where conflicts cannot be adequately managed, it may be necessary to decline representation or fiduciary roles to maintain ethical standards."
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Adhering to these practices helps uphold the integrity of the Estate Planning process and protects the interests of all parties involved."
+    },
+    {
+     "type": "p",
+     "text": "Sources: American Bar Association; Guardian Litigation Group"
+    }
+   ],
+   "notes": "To manage conflicts of interest, focus on four practices: disclosure to all relevant parties; written informed consent from affected parties; encouraging independent counsel; and avoidance, stepping back from roles when conflicts can't be managed. Following these practices, as advised by the American Bar Association and Guardian Litigation Group, protects all parties and minimizes disputes."
+  },
+  {
+   "layout": "content",
+   "kicker": "Estate Planning Workflow",
+   "title": "Understand Estate Law Fundamentals",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Estate Law in the U.S. governs the distribution of a person's assets upon death. Legal assistants should be familiar with key concepts such as wills, trusts, probate procedures, and intestate succession. Each state may have variations in laws, so understanding the specific jurisdiction is crucial."
+    }
+   ],
+   "notes": "The Estate Planning Workflow outlines the distribution of assets after death, with legal assistants playing a key role. They must understand wills, trusts, probate, and intestate succession, as estate laws vary by state. Mastery of these concepts enables legal assistants to help compile asset inventories and identify heirs and beneficiaries."
+  },
+  {
+   "layout": "content",
+   "kicker": "Estate Planning Workflow",
+   "title": "Asset Inventory",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Legal assistants play a crucial role in compiling a comprehensive list of the decedent's assets, including:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Real Estate: Properties and land titles.",
+      "Financial Accounts: Bank accounts, investments, and retirement funds.",
+      "Personal Property: Vehicles, jewelry, and other valuables.",
+      "Business Interests: Shares in corporations or partnerships."
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Accurate inventorying ensures proper estate valuation and distribution."
+    }
+   ],
+   "notes": "Legal assistants create a thorough inventory of the decedent's assets: real estate, financial accounts, personal property, and business interests. Accurate inventorying is crucial for fair estate valuation and distribution in line with the decedent's wishes."
+  },
+  {
+   "layout": "content",
+   "kicker": "Estate Planning Workflow",
+   "title": "Identifying Heirs and Beneficiaries",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Legal Assistants aid in identifying Heirs and Beneficiaries, ensuring that the Estate is distributed according to the decedent's wishes or state laws in cases of intestacy. This involves reviewing wills, trusts, and other relevant documents."
+    }
+   ],
+   "notes": "Legal assistants help identify heirs and beneficiaries so the estate is distributed per the decedent's wishes through wills or trusts, or according to state law where there is no will. This means reviewing relevant documents to clarify intentions and understanding intestacy rules to determine rightful heirs."
+  },
+  {
+   "layout": "content",
+   "kicker": "Estate Planning Workflow",
+   "title": "Drafting and Managing Legal Documents",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Legal Assistants are responsible for preparing and managing various documents, including:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Last Will and Testament: Assisting in drafting and ensuring it meets legal requirements.",
+      "Trust Agreements: Preparing documents that outline the management of assets placed in trust.",
+      "Powers of Attorney: Drafting documents that grant authority to individuals to act on behalf of the principal.",
+      "Advance Directives: Preparing instructions regarding medical care preferences."
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Ensuring these documents are properly executed and stored is vital."
+    }
+   ],
+   "notes": "Legal assistants help draft and manage key documents: Last Wills and Testaments, Trust Agreements, Powers of Attorney, and Advance Directives. They also ensure these documents are properly executed and stored to prevent future legal issues."
+  },
+  {
+   "layout": "content",
+   "kicker": "Estate Planning Workflow",
+   "title": "Navigating Tax Implications",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Legal Assistants assist in:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Calculating Tax Liabilities: Determining the estate's net value and corresponding tax.",
+      "Preparing Tax Returns: Assisting in the completion and filing of necessary tax documents.",
+      "Coordinating with Tax Authorities: Ensuring compliance with Internal Revenue Service (IRS) requirements."
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Proper handling of tax matters prevents legal issues and penalties."
+    }
+   ],
+   "notes": "Legal assistants help manage tax implications by calculating tax liabilities and the estate's net value, preparing and filing accurate tax returns on time, and coordinating with tax authorities like the IRS to ensure compliance and avoid penalties."
+  },
+  {
+   "layout": "content",
+   "kicker": "Estate Planning Workflow",
+   "title": "Assisting in Probate Proceedings",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Probate is the legal process of validating a will and administering the estate. Legal assistants support this process by:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Filing Petitions: Preparing and submitting necessary court documents.",
+      "Notifying Heirs and Creditors: Ensuring all interested parties are informed.",
+      "Managing Court Schedules: Keeping track of hearings and deadlines."
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Efficient probate assistance ensures timely estate settlement."
+    }
+   ],
+   "notes": "Probate validates a will and administers the estate. Legal assistants file petitions to begin probate, notify heirs and creditors so all parties are informed, and manage court schedules, tracking hearings and deadlines. Efficient assistance is crucial for timely estate settlement."
+  },
+  {
+   "layout": "content",
+   "kicker": "Legal Assistant's Scope",
+   "title": "Legal Assistant’s Scope vs. Attorney (Support Role Defined)",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Legal Assistants Can:",
+       "text": "Gather information from clients (via intake forms); prepare draft documents using templates; review documents for typos/inconsistencies; track deadlines and manage files; schedule signing appointments and notarizations; communicate with financial institutions for trust funding tasks; send reminders and follow-ups."
+      },
+      {
+       "title": "Legal Assistants Cannot:",
+       "text": "Give legal advice (e.g., recommend between a will and trust); interpret laws or explain legal consequences; choose or alter legal strategies; represent clients in court; sign or notarize documents without proper authorization/licensure."
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "📌 Tip: A good rule of thumb — if it involves advising, interpreting, or strategizing, it must come from the Attorney. Legal Assistants support the process, not lead it legally."
+    }
+   ],
+   "notes": "Legal assistants manage tasks such as gathering client information, preparing and reviewing documents, tracking deadlines, scheduling appointments, communicating with financial institutions about trust funding, and sending reminders. However, they cannot give legal advice, interpret laws, or represent clients in court. Anything involving advising or strategizing must come from an attorney. Any questions on this distinction?"
+  },
+  {
+   "layout": "section",
+   "kicker": "Estate Planning",
+   "title": "“Develop a passion for learning. If you do, you will never cease to grow.”",
+   "subtitle": "Anthony J. D’Angelo",
+   "blocks": [],
+   "notes": "We close Day 1 with a quote from Anthony J. D'Angelo: develop a passion for learning, and you will never cease to grow. Thank you for your attention today; keep reviewing these estate planning basics before our next session."
+  }
+ ]
+}

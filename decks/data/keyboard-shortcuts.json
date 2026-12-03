@@ -1,0 +1,307 @@
+{
+ "title": "Keyboard Shortcuts",
+ "course": "Foundational",
+ "source": "canva:DAGnZihTewI",
+ "slides": [
+  {
+   "layout": "cover",
+   "kicker": "Foundational",
+   "title": "Keyboard Shortcuts",
+   "blocks": [],
+   "notes": "Welcome to this session on keyboard shortcuts. Shortcuts let you work faster by using key combinations instead of the mouse. We will go through the essential Windows shortcuts you will use every day. Try them on your own computer as we go."
+  },
+  {
+   "layout": "content",
+   "kicker": "Keyboard Shortcuts",
+   "title": "Introduction",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Keyboard Shortcuts are quick ways to navigate and perform actions using one or multiple key combos, which otherwise would take many more clicks and time to complete the task with the mouse."
+    }
+   ],
+   "notes": "Keyboard shortcuts are quick ways to navigate and perform actions using one key or a combination of keys. The same task with the mouse would take many more clicks and more time. Over a full workday, these small savings add up."
+  },
+  {
+   "layout": "content",
+   "kicker": "Keyboard Shortcuts",
+   "title": "Essential Shortcuts",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Keyboard Shortcut — Action"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Ctrl + A — Select all content.",
+      "Ctrl + C (or Ctrl + Insert) — Copy selected items to clipboard.",
+      "Ctrl + X — Cut selected items to clipboard.",
+      "Ctrl + V (or Shift + Insert) — Paste content from clipboard.",
+      "Ctrl + Z — Undo an action, including undelete files (limited).",
+      "Ctrl + Y — Redo an action.",
+      "Ctrl + Shift + N — Create new folder on desktop or File Explorer."
+     ]
+    }
+   ],
+   "notes": "Let's start with the basics you will use constantly. Ctrl plus A selects everything, Ctrl plus C copies, Ctrl plus X cuts, and Ctrl plus V pastes. Ctrl plus Z undoes an action and Ctrl plus Y redoes it. Ctrl plus Shift plus N creates a new folder on the desktop or in File Explorer."
+  },
+  {
+   "layout": "content",
+   "kicker": "Keyboard Shortcuts",
+   "title": "Essential Shortcuts",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Keyboard Shortcut — Action"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Alt + F4 — Close active window. (If no active window is present, a shutdown box appears.)",
+      "Ctrl + D (Del) — Delete selected item to the Recycle Bin.",
+      "Shift + Delete — Delete the selected item permanently, skipping Recycle Bin.",
+      "F2 — Rename selected item.",
+      "Esc — Close current task.",
+      "Alt + Tab — Switch between open apps.",
+      "PrtScn — Take a screenshot and store it in the clipboard.",
+      "Windows key + I — Open Settings app.",
+      "Windows key + E — Open File Explorer.",
+      "Windows key + A — Open Action center."
+     ]
+    }
+   ],
+   "notes": "These shortcuts handle windows and files. Alt plus F4 closes the active window, and Ctrl plus D sends the selected item to the Recycle Bin, while Shift plus Delete deletes it permanently. F2 renames an item, Esc closes the current task, and Alt plus Tab switches between open apps. PrtScn takes a screenshot, and the Windows key with I, E or A opens Settings, File Explorer or the Action center."
+  },
+  {
+   "layout": "content",
+   "kicker": "Keyboard Shortcuts",
+   "title": "Essential Shortcuts",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Keyboard Shortcut — Action"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Windows key + D — Display and hide the desktop.",
+      "Windows key + L — Lock device.",
+      "Windows key + V — Open Clipboard bin.",
+      "Windows key + Period (.) or Semicolon (;) — Open emoji panel.",
+      "Windows key + PrtScn — Capture a full screenshot in the \"Screenshots\" folder.",
+      "Windows key + Shift + S — Capture part of the screen with Snip & Sketch.",
+      "Windows key + Left arrow key — Snap app or window left.",
+      "Windows key + Right arrow key — Snap app or window right."
+     ]
+    }
+   ],
+   "notes": "The Windows key unlocks many quick actions. Windows key plus D shows and hides the desktop, plus L locks your device, and plus V opens the clipboard history. Windows key plus period opens the emoji panel. Windows key plus PrtScn saves a full screenshot, and Windows key plus Shift plus S captures part of the screen. Windows key plus the left or right arrow snaps a window to that side."
+  },
+  {
+   "layout": "content",
+   "kicker": "Keyboard Shortcuts",
+   "title": "Essential Shortcuts",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Keyboard Shortcut — Action"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Windows key (or Ctrl + Esc) — Open Start menu.",
+      "Ctrl + Arrow keys — Change Start menu size.",
+      "Ctrl + Shift + Esc — Open Task Manager.",
+      "Ctrl + Shift — Switch keyboard layout.",
+      "Alt + F4 — Close active window. (If no active window is present, a shutdown box appears.)",
+      "Ctrl + F5 (or Ctrl + R) — Refresh current window.",
+      "Ctrl + Alt + Tab — View open apps.",
+      "Ctrl + Arrow keys (to select) + Spacebar — Select multiple items on desktop or File Explorer."
+     ]
+    }
+   ],
+   "notes": "Here are shortcuts for the Start menu and system tools. The Windows key, or Ctrl plus Esc, opens the Start menu. Ctrl plus Shift plus Esc opens Task Manager directly. Ctrl plus F5 or Ctrl plus R refreshes the current window, and Ctrl plus Alt plus Tab shows your open apps. Ctrl with the arrow keys and Spacebar lets you select multiple items."
+  },
+  {
+   "layout": "content",
+   "kicker": "Keyboard Shortcuts",
+   "title": "Essential Shortcuts",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Keyboard Shortcut — Action"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Alt + Underlined letter — Runs command for the underlined letter in apps.",
+      "Alt + Tab — Switch between open apps while pressing Tab multiple times.",
+      "Alt + Left arrow key — Go back.",
+      "Alt + Right arrow key — Go forward.",
+      "Alt + Page Up — Move up one screen.",
+      "Alt + Page Down — Move down one screen.",
+      "Alt + Esc — Cycle through open windows.",
+      "Alt + Spacebar — Open context menu for the active window.",
+      "Alt + F8 — Reveals typed password in Sign-in screen.",
+      "Shift + Click app button — Open another instance of an app from the Taskbar."
+     ]
+    }
+   ],
+   "notes": "These Alt shortcuts help with navigation. Alt plus the left or right arrow goes back or forward, and Alt plus Page Up or Page Down moves one screen at a time. Alt plus Esc cycles through open windows, and Alt plus Spacebar opens the window menu. Shift plus clicking an app on the Taskbar opens another instance of that app."
+  },
+  {
+   "layout": "content",
+   "kicker": "Keyboard Shortcuts",
+   "title": "Essential Shortcuts",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Keyboard Shortcut — Action"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Ctrl + Click a grouped app button — Cycle through windows in the group from the Taskbar.",
+      "Shift + Right-click grouped app button — Show window menu for the group from the Taskbar.",
+      "Ctrl + Left arrow key — Move the cursor to the beginning of the previous word.",
+      "Ctrl + Right arrow key — Move the cursor to the beginning of the next word.",
+      "Ctrl + Up arrow key — Move the cursor to the beginning of the previous paragraph.",
+      "Ctrl + Down arrow key — Move the cursor to the beginning of the next paragraph.",
+      "Ctrl + Shift + Arrow key — Select block of text.",
+      "Ctrl + Spacebar — Enable or disable Chinese IME."
+     ]
+    }
+   ],
+   "notes": "These shortcuts help when editing text and using the Taskbar. Ctrl with the left or right arrow jumps word by word, and Ctrl with the up or down arrow jumps paragraph by paragraph. Ctrl plus Shift plus an arrow key selects a block of text. These are especially useful when you are editing long documents or notes."
+  },
+  {
+   "layout": "content",
+   "kicker": "Keyboard Shortcuts",
+   "title": "Essential Shortcuts",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Keyboard Shortcut — Action"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Shift + F10 — Open context menu for selected item.",
+      "F10 — Enable app menu bar.",
+      "Shift + Arrow keys — Select multiple items.",
+      "Windows key + X — Open Quick Link menu.",
+      "Windows key + Number (0-9) — Open the app in number position from the Taskbar.",
+      "Windows key + T — Cycle through apps in the Taskbar.",
+      "Windows key + Alt + Number (0-9) — Open Jump List of the app in number position from the Taskbar.",
+      "Windows key + D — Display and hide the desktop.",
+      "Windows key + M — Minimize all windows."
+     ]
+    }
+   ],
+   "notes": "More Taskbar and menu shortcuts. Shift plus F10 opens the context menu, like a right-click. Windows key plus X opens the Quick Link menu. Windows key plus a number opens the app in that position on the Taskbar, and adding Alt opens its Jump List. Windows key plus M minimizes all windows."
+  },
+  {
+   "layout": "content",
+   "kicker": "Keyboard Shortcuts",
+   "title": "Essential Shortcuts",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Keyboard Shortcut — Action"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Shift + F10 — Open context menu for selected item.",
+      "F10 — Enable app menu bar.",
+      "Shift + Arrow keys — Select multiple items.",
+      "Windows key + X — Open Quick Link menu.",
+      "Windows key + Number (0-9) — Open the app in number position from the Taskbar.",
+      "Windows key + T — Cycle through apps in the Taskbar.",
+      "Windows key + Alt + Number (0-9) — Open Jump List of the app in number position from the Taskbar.",
+      "Windows key + D — Display and hide the desktop.",
+      "Windows key + M — Minimize all windows."
+     ]
+    }
+   ],
+   "notes": "This slide repeats the previous set, so use it as a quick review. Try Windows key plus X, Windows key plus a number, and Windows key plus M on your own computer. Practicing them now will make them automatic later."
+  },
+  {
+   "layout": "content",
+   "kicker": "Keyboard Shortcuts",
+   "title": "Essential Shortcuts",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Keyboard Shortcut — Action"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Windows key + Right arrow key — Snap app or window right.",
+      "Windows key + S (or Q) — Open Search.",
+      "Windows key + Alt + D — Open date and time in the Taskbar.",
+      "Windows key + Tab — Open Task View.",
+      "Windows key + Ctrl + D — Create new virtual desktop.",
+      "Windows key + Ctrl + F4 — Close active virtual desktop."
+     ]
+    }
+   ],
+   "notes": "These shortcuts help you manage your workspace. Windows key plus S opens Search. Windows key plus Tab opens Task View, where you can see all your windows and desktops. Windows key plus Ctrl plus D creates a new virtual desktop, and Windows key plus Ctrl plus F4 closes the current one."
+  },
+  {
+   "layout": "content",
+   "kicker": "Keyboard Shortcuts",
+   "title": "Essential Shortcuts",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Keyboard Shortcut — Action"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Windows key + Ctrl + Right arrow — Switch to the virtual desktop on the right.",
+      "Windows key + Ctrl + Left arrow — Switch to the virtual desktop on the left.",
+      "Windows key + P — Open Project settings.",
+      "Windows key + A — Open Action center.",
+      "Windows key + I — Open Settings app.",
+      "Backspace — Return to the Settings app home page."
+     ]
+    }
+   ],
+   "notes": "Virtual desktops let you keep different tasks separate. Windows key plus Ctrl plus the right or left arrow switches between them. Windows key plus P opens the project, or display, settings, and Windows key plus A and I open the Action center and Settings. In Settings, Backspace returns you to the home page."
+  },
+  {
+   "layout": "content",
+   "kicker": "Keyboard Shortcuts",
+   "title": "Essential Shortcuts",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Keyboard Shortcut — Action"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Windows key + Ctrl + Right arrow — Switch to the virtual desktop on the right.",
+      "Windows key + Ctrl + Left arrow — Switch to the virtual desktop on the left.",
+      "Windows key + P — Open Project settings.",
+      "Windows key + A — Open Action center.",
+      "Windows key + I — Open Settings app.",
+      "Backspace — Return to the Settings app home page."
+     ]
+    }
+   ],
+   "notes": "This slide repeats the previous set as a review. Practice switching between virtual desktops and opening Settings with the keyboard. The more you use these shortcuts, the faster your daily work becomes."
+  },
+  {
+   "layout": "section",
+   "kicker": "Foundational",
+   "title": "Thank you!",
+   "blocks": [],
+   "notes": "Thank you. Pick three or four shortcuts from today that you do not use yet and practice them this week. Once they become habit, add a few more."
+  }
+ ]
+}

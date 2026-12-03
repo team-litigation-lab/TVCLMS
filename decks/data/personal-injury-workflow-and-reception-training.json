@@ -1,0 +1,197 @@
+{
+ "title": "Personal Injury Workflow and Reception Training",
+ "course": "Foundational",
+ "source": "canva:DAGu11x9AEk",
+ "slides": [
+  {
+   "layout": "cover",
+   "kicker": "Reception Training",
+   "title": "Personal Injury Workflow and Reception Training",
+   "subtitle": "Zip It or Risk It: When Saying Too Much Hurts the Case",
+   "blocks": [],
+   "notes": "Welcome to this reception training activity: Zip It or Risk It. Today we look at how saying too much on the phone can hurt a client's case. We'll work through realistic caller scenarios and practise protecting client information professionally."
+  },
+  {
+   "layout": "content",
+   "kicker": "Zip It or Risk It",
+   "title": "Instructions",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "1. You will be given a set of phone call scenarios.",
+      "2. Each participant will write down: ❌ what information should not be shared; ✅ why it should be kept private; ☎️ a professional way to respond to the caller.",
+      "3. The participants will share their responses."
+     ]
+    }
+   ],
+   "notes": "Here is how the activity works. For each phone call scenario, write down what should not be shared, why it should stay private, and a professional way to respond. Afterwards, everyone will share their answers with the group."
+  },
+  {
+   "layout": "content",
+   "kicker": "Zip It or Risk It",
+   "title": "Scenario 1",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "Caller: “Hi! I’m helping my brother with his taxes, and he said his lawyer might have a copy of his Social Security Number on file. Can you just read it off to me real quick so I can include it? He’s super busy and asked me to take care of this today.”"
+    }
+   ],
+   "notes": "In this first scenario, a caller claims to be helping their brother with his taxes and asks for his Social Security Number. Take a moment to note what should not be shared, why, and how you would respond professionally."
+  },
+  {
+   "layout": "content",
+   "kicker": "Zip It or Risk It",
+   "title": "Scenario 2",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "Caller: “I’m updating a background check for your client. I just need to verify their full name and date of birth for our system. Can you confirm it for me?”"
+    }
+   ],
+   "notes": "Here the caller says they are updating a background check and wants you to confirm the client's full name and date of birth. Think about whether confirming these details is safe, and write down your professional response."
+  },
+  {
+   "layout": "content",
+   "kicker": "Zip It or Risk It",
+   "title": "Scenario 3",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "Caller: “This is from the rental car company. Your client used our service and listed your firm. Can you confirm their driver’s license number so we can close out the file?”"
+    }
+   ],
+   "notes": "In scenario three, someone claiming to be from a rental car company asks for the client's driver's license number. Note what is at risk and how you would politely decline."
+  },
+  {
+   "layout": "content",
+   "kicker": "Zip It or Risk It",
+   "title": "Scenario 4",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "Caller: “Hi, I’m one of the witnesses in your client’s case, and I just need her phone number or home address so I can drop off some paperwork she left with me last week.”"
+    }
+   ],
+   "notes": "This caller says they are a witness in the client's case and wants her phone number or home address. Consider why contact details are sensitive and write down a professional response."
+  },
+  {
+   "layout": "content",
+   "kicker": "Zip It or Risk It",
+   "title": "Scenario 5",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "Caller: “I’m from the mortgage company, following up on your client’s refinancing. They said you had their routing and account numbers. Can you send those over or read them to me?”"
+    }
+   ],
+   "notes": "In the final scenario, a caller from a mortgage company asks for the client's bank routing and account numbers. Write down what should be protected, why, and how you would respond."
+  },
+  {
+   "layout": "section",
+   "kicker": "Reception Training",
+   "title": "Thank You",
+   "blocks": [],
+   "notes": "Thank you for working through the scenarios. Next, we'll go through the key answers for each one and compare them with your responses."
+  },
+  {
+   "layout": "content",
+   "kicker": "Key Answers",
+   "title": "Key Answers: Scenarios 1 and 2",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Scenario 1"
+    },
+    {
+     "type": "callout",
+     "text": "Appropriate response: “I’m sorry, but I can’t release personal identification like a Social Security number over the phone. Your brother will need to contact us directly or authorize this request in writing.”"
+    },
+    {
+     "type": "list",
+     "items": [
+      "A stolen SSN can be used to open fraudulent accounts, take out loans, or commit tax fraud in the person’s name.",
+      "If you share a client’s SSN with an unauthorized caller, even by mistake, it can expose the firm to liability for privacy breaches, including violations of federal privacy laws.",
+      "Law firms are held to high standards of data protection, so even a receptionist casually reading it aloud could be seen as negligence."
+     ]
+    },
+    {
+     "type": "h",
+     "text": "Scenario 2"
+    },
+    {
+     "type": "callout",
+     "text": "Appropriate response: “I'm sorry, I can’t confirm or release any client personal information. Please contact the attorney directly regarding such requests.”"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Criminals can use DOBs to access bank records, hack accounts, or apply for credit.",
+      "Many online verification systems require DOB as a password reset step, making it a common target for social engineering.",
+      "If a receptionist casually confirms a DOB, it could enable unauthorized access to confidential files or be used as evidence of lax firm security."
+     ]
+    }
+   ],
+   "notes": "For scenario one, never release a Social Security number over the phone; the brother must contact us directly or authorize in writing, because a stolen SSN enables fraud and exposes the firm to liability. For scenario two, do not confirm any client personal information such as date of birth, since it is commonly used for identity theft and password resets."
+  },
+  {
+   "layout": "content",
+   "kicker": "Key Answers",
+   "title": "Key Answers: Scenarios 3 and 4",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Scenario 3"
+    },
+    {
+     "type": "callout",
+     "text": "Correct response: “I’m not able to release or verify that type of personal identification. You’ll need to work through the attorney directly for any case-related matters.”"
+    },
+    {
+     "type": "list",
+     "items": [
+      "If leaked, someone could falsely impersonate the client in rental agreements, DMV actions, or even in court.",
+      "A breach involving a license number may require mandatory reporting under data breach laws, and the firm could be held liable."
+     ]
+    },
+    {
+     "type": "h",
+     "text": "Scenario 4"
+    },
+    {
+     "type": "callout",
+     "text": "Appropriate response: “I’m not able to release or verify that type of personal identification. You’ll need to work through the attorney directly for any case-related matters.”"
+    },
+    {
+     "type": "list",
+     "items": [
+      "An opposing party, disgruntled individual, or scammer could use this info to harass, stalk, or intimidate your client.",
+      "Sharing a phone number can lead to unwanted direct contact, especially in family law or harassment-related cases.",
+      "Even if the caller claims to be a friend, witness, or employer, you have no way to confirm that without proper authorization."
+     ]
+    }
+   ],
+   "notes": "For scenario three, a driver's license number can be used to impersonate the client, and a leak may trigger mandatory breach reporting. For scenario four, never share a client's phone number or address; the caller could be an opposing party or someone intending harm, and we cannot verify who they are."
+  },
+  {
+   "layout": "content",
+   "kicker": "Key Answers",
+   "title": "Key Answers: Scenario 5",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "Correct response: “We’re not permitted to share financial or banking details over the phone. Please have the client or their representative contact us directly.”"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Exposing this data may result in unauthorized fund transfers, wire fraud, or account takeovers.",
+      "Even releasing a paystub or W-2 form can create risk if sent to the wrong party.",
+      "Law firms that mishandle client financial info can face severe legal consequences, including data breach reporting, client lawsuits, and bar complaints."
+     ]
+    }
+   ],
+   "notes": "For scenario five, financial and banking details are never shared over the phone. Exposure can lead to wire fraud or account takeovers, and mishandling financial information can bring breach reporting, lawsuits and bar complaints for the firm."
+  }
+ ]
+}

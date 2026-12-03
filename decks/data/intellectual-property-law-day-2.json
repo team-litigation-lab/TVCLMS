@@ -1,0 +1,2225 @@
+{
+ "title": "Intellectual Property Law Day 2",
+ "course": "Intellectual Property",
+ "source": "canva:DAG5E_kUA6Q",
+ "slides": [
+  {
+   "layout": "cover",
+   "kicker": "Intellectual Property · Day 2",
+   "title": "Intellectual Property Law",
+   "subtitle": "Day 2: Copyright",
+   "blocks": [],
+   "notes": "Welcome to Day 2 of Intellectual Property Law training. Today we focus on copyright: what it protects, who owns it, how long it lasts, and how it is licensed and enforced."
+  },
+  {
+   "layout": "content",
+   "kicker": "Introduction",
+   "title": "Objective",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Develop the ability to determine whether a work is protected, assess potential infringement scenarios, interpret copyright ownership rules, including work made for hire, and apply best practices for using, licensing, and protecting copyrighted materials in a legal assistance setting."
+    }
+   ],
+   "notes": "By the end of today you should be able to tell whether a work is protected, spot potential infringement, interpret ownership rules including work made for hire, and apply best practices for using, licensing, and protecting copyrighted materials in your work as a legal assistant."
+  },
+  {
+   "layout": "content",
+   "kicker": "Introduction",
+   "title": "Training Agenda: Copyright",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Intro to Copyrights and Its Functions",
+      "Ideas versus Expressions",
+      "Copyright Protection for Digital Content",
+      "Copyright Duration, Renewal, and Termination",
+      "The Process of Securing Copyright Protection",
+      "Work Made for Hire Doctrine",
+      "Building on Copyrighted Works",
+      "Fair Use and the Public Domain",
+      "Transferring, Licensing, and Registering Copyrights",
+      "Copyright Enforcement"
+     ]
+    }
+   ],
+   "notes": "Here is our agenda for today. We start with what copyright is and its functions, then cover ideas versus expressions, digital content, duration and termination, and how protection is secured. We then move to work made for hire, building on existing works, fair use and the public domain, transfers and licensing, and finally enforcement."
+  },
+  {
+   "layout": "section",
+   "kicker": "Intellectual Property",
+   "title": "Introduction to Copyright",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Copyright is an intellectual property protection for creators of original works fixed in tangible forms, such as literature, music, movies, and software. Protection is automatic upon creation and does not require registration."
+    }
+   ],
+   "notes": "Copyright protects creators of original works that are fixed in a tangible form, such as books, music, movies, and software. A key point to remember: protection is automatic the moment the work is created and fixed. Registration is not required for protection to exist."
+  },
+  {
+   "layout": "content",
+   "kicker": "Core Functions",
+   "title": "Core Functions of Copyright: Protects Creative Expression",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Copyright protects the expression of ideas, such as the way a story is written, a melody is composed, or code is created, preventing unauthorized copying or reproduction."
+    }
+   ],
+   "notes": "The first core function is protecting creative expression. Copyright does not protect the idea itself, but the specific way it is expressed: the way a story is written, a melody composed, or code created. It prevents others from copying or reproducing that expression without permission."
+  },
+  {
+   "layout": "content",
+   "kicker": "Core Functions",
+   "title": "Core Functions of Copyright: Grants Exclusive Rights to Creators",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Copyright gives authors several exclusive rights, including:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "The right to reproduce the work",
+      "The right to distribute copies",
+      "The right to perform or display the work publicly",
+      "The right to create derivative works (adaptations, sequels, remixes)"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "These rights allow creators to control and monetize their work."
+    }
+   ],
+   "notes": "Copyright grants authors a bundle of exclusive rights: to reproduce the work, distribute copies, perform or display it publicly, and create derivative works such as adaptations, sequels, and remixes. These rights are what let creators control and earn money from their work."
+  },
+  {
+   "layout": "content",
+   "kicker": "Core Functions",
+   "title": "Core Functions of Copyright: Encourages Innovation and Creativity",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "By offering legal protection and potential financial benefit, Copyright motivates individuals and businesses to invest time and resources into developing creative works."
+    }
+   ],
+   "notes": "Because creators get legal protection and a chance at financial reward, copyright encourages people and businesses to invest time and money in creating new works. That incentive is one of the main reasons the system exists."
+  },
+  {
+   "layout": "content",
+   "kicker": "Core Functions",
+   "title": "Core Functions of Copyright: Balances Public Access and Private Ownership",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Copyright Law also includes exceptions like fair use, which ensures the public can still access, comment on, criticize, and use portions of copyrighted works in limited, socially beneficial circumstances."
+    }
+   ],
+   "notes": "Copyright is not absolute. Exceptions like fair use let the public access, comment on, criticize, and use portions of copyrighted works in limited, socially beneficial situations. The law balances the creator's ownership with the public's interest in access."
+  },
+  {
+   "layout": "section",
+   "kicker": "Intellectual Property",
+   "title": "The Architecture of U.S. Copyright Law",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "U.S. Copyright Law is built on a structured legal framework that defines what copyright protects, who owns it, how long it lasts, how it is enforced, and what limitations apply. Together, these elements form the \"architecture\" or building blocks of the modern copyright system."
+    }
+   ],
+   "notes": "Next we look at how U.S. copyright law is built. Its framework defines what is protected, who owns it, how long protection lasts, how it is enforced, and what limitations apply. Think of these as the building blocks of the system."
+  },
+  {
+   "layout": "content",
+   "kicker": "Architecture of Copyright Law",
+   "title": "A Multi-Layered System",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The Architecture of U.S. Copyright Law is a multi-layered system with:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Constitutional authority",
+      "Federal statutes",
+      "Administrative regulation",
+      "Judicial interpretation",
+      "International influences"
+     ]
+    }
+   ],
+   "notes": "U.S. copyright law has several layers: the Constitution gives the authority, federal statutes set the rules, the Copyright Office adds regulations, courts interpret the law, and international treaties influence it. We'll go through each layer in turn."
+  },
+  {
+   "layout": "content",
+   "kicker": "Architecture of Copyright Law",
+   "title": "Constitutional Foundation",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The U.S. Constitution's Copyright Clause (Article I, Section 8, Clause 8) grants Congress the authority to promote progress in science and the arts by giving creators exclusive rights to their works for a limited time. This aims to encourage creativity while ensuring public access."
+    }
+   ],
+   "notes": "The foundation is the Copyright Clause in Article I, Section 8, Clause 8 of the Constitution. It gives Congress the power to grant creators exclusive rights for a limited time, to promote progress in science and the arts while still ensuring eventual public access."
+  },
+  {
+   "layout": "content",
+   "kicker": "Architecture of Copyright Law",
+   "title": "Statutory Framework (Title 17 of the U.S. Code)",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The bulk of U.S. Copyright Law is found in Title 17, United States Code. This statute covers:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "What works are protected",
+      "How long protection lasts",
+      "Author rights",
+      "Registration and deposit requirements",
+      "Enforcement and remedies",
+      "Limitations like fair use and compulsory licenses"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Title 17 is the primary \"blueprint\" of copyright law."
+    }
+   ],
+   "notes": "Most of U.S. copyright law lives in Title 17 of the United States Code. It covers what works are protected, how long protection lasts, author rights, registration and deposit, enforcement and remedies, and limitations like fair use and compulsory licenses. When in doubt, Title 17 is the blueprint."
+  },
+  {
+   "layout": "content",
+   "kicker": "Architecture of Copyright Law",
+   "title": "Regulatory & Administrative Agencies: The U.S. Copyright Office",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Oversees copyright registrations",
+      "Issues regulations",
+      "Maintains public records",
+      "Provides guidance and expert opinions"
+     ]
+    }
+   ],
+   "notes": "The U.S. Copyright Office runs the day-to-day system. It oversees registrations, issues regulations, maintains public records of registered works, and provides guidance and expert opinions. As legal assistants, this is the agency you will interact with most."
+  },
+  {
+   "layout": "content",
+   "kicker": "Architecture of Copyright Law",
+   "title": "Regulatory & Administrative Agencies: Library of Congress",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Houses the Copyright Office",
+      "Manages the deposit system for works submitted during registration"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "These agencies ensure the practical operation of the copyright system."
+    }
+   ],
+   "notes": "The Library of Congress houses the Copyright Office and manages the deposit system for copies of works submitted during registration. Together, these agencies keep the copyright system running in practice."
+  },
+  {
+   "layout": "content",
+   "kicker": "Architecture of Copyright Law",
+   "title": "Judicial Interpretation",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "They shape how copyright rules apply in real situations through:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Case law (precedents)",
+      "Interpretations of \"fair use,\" originality, substantial similarity, and infringement",
+      "Determinations of damages and enforcement standards"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Judicial decisions are essential pillars of the architecture."
+    }
+   ],
+   "notes": "Courts shape how copyright rules apply in real situations. Through case law, they interpret concepts like fair use, originality, substantial similarity, and infringement, and set standards for damages and enforcement. Court decisions are a core part of how copyright law actually works."
+  },
+  {
+   "layout": "content",
+   "kicker": "International Treaties",
+   "title": "International Treaties & Agreements: Berne Convention",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "U.S. Copyright Law is also influenced by:"
+    },
+    {
+     "type": "p",
+     "text": "Berne Convention: Provides automatic copyright protection in member countries with no formalities required and guarantees minimum rights for authors."
+    },
+    {
+     "type": "callout",
+     "text": "These treaties ensure international protection and harmonize rules across countries."
+    }
+   ],
+   "notes": "U.S. law is also shaped by international treaties. The Berne Convention gives automatic copyright protection in member countries without formalities like registration, and guarantees minimum rights for authors."
+  },
+  {
+   "layout": "content",
+   "kicker": "International Treaties",
+   "title": "International Treaties & Agreements: TRIPS Agreement",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "U.S. Copyright Law is also influenced by:"
+    },
+    {
+     "type": "p",
+     "text": "TRIPS Agreement: A WTO agreement that enforces strong global copyright standards and adds trade penalties for countries that do not comply."
+    },
+    {
+     "type": "callout",
+     "text": "These treaties ensure international protection and harmonize rules across countries."
+    }
+   ],
+   "notes": "The TRIPS Agreement is a World Trade Organization agreement. It sets strong global copyright standards and backs them up with trade penalties for countries that don't comply."
+  },
+  {
+   "layout": "content",
+   "kicker": "International Treaties",
+   "title": "International Treaties & Agreements: Universal Copyright Convention",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "U.S. Copyright Law is also influenced by:"
+    },
+    {
+     "type": "p",
+     "text": "Universal Copyright Convention: A simpler alternative to Berne, offering basic international protection, originally for countries not ready for Berne's stricter rules."
+    },
+    {
+     "type": "callout",
+     "text": "These treaties ensure international protection and harmonize rules across countries."
+    }
+   ],
+   "notes": "The Universal Copyright Convention was a simpler alternative to Berne. It offered basic international protection for countries that were not yet ready to adopt Berne's stricter rules."
+  },
+  {
+   "layout": "content",
+   "kicker": "International Treaties",
+   "title": "International Treaties & Agreements: WIPO Treaties",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "U.S. Copyright Law is also influenced by:"
+    },
+    {
+     "type": "p",
+     "text": "WIPO Treaties: Modern treaties that update copyright for the digital age, protecting software, online works, performers, and sound recordings."
+    },
+    {
+     "type": "callout",
+     "text": "These treaties ensure international protection and harmonize rules across countries."
+    }
+   ],
+   "notes": "The WIPO treaties are modern agreements that update copyright for the digital age. They protect software, online works, performers, and sound recordings. Together, these treaties harmonize rules and protect works across borders."
+  },
+  {
+   "layout": "content",
+   "kicker": "Key Structural Components",
+   "title": "Subject Matter of Copyright",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Works protected include:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Literary works",
+      "Music",
+      "Dramatic and audiovisual works",
+      "Art and architecture",
+      "Software",
+      "Photographs and other creative outputs"
+     ]
+    }
+   ],
+   "notes": "Now the key structural components of protection, starting with subject matter. Protected works include literary works, music, dramatic and audiovisual works, art and architecture, software, and photographs and other creative outputs."
+  },
+  {
+   "layout": "content",
+   "kicker": "Key Structural Components",
+   "title": "Exclusive Rights (§106)",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Copyright grants creators six core rights:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Reproduction",
+      "Derivatives",
+      "Distribution",
+      "Public performance",
+      "Public display",
+      "Digital audio transmission"
+     ]
+    }
+   ],
+   "notes": "Section 106 of the Copyright Act grants six core exclusive rights: reproduction, preparing derivative works, distribution, public performance, public display, and public performance of sound recordings by digital audio transmission."
+  },
+  {
+   "layout": "content",
+   "kicker": "Key Structural Components",
+   "title": "Duration",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Most works: Life of the author + 70 years",
+      "Corporate/anonymous works: 95 years from publication or 120 years from creation"
+     ]
+    }
+   ],
+   "notes": "For most works, copyright lasts for the life of the author plus 70 years. For corporate, anonymous, or pseudonymous works, it lasts 95 years from publication or 120 years from creation, whichever ends first."
+  },
+  {
+   "layout": "content",
+   "kicker": "Key Structural Components",
+   "title": "Limitations & Exceptions",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Includes:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Fair use",
+      "First sale doctrine",
+      "Educational exceptions",
+      "Compulsory licenses (e.g., music)"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "These limit creator rights to preserve public interest."
+    }
+   ],
+   "notes": "Copyright rights are limited by exceptions such as fair use, the first sale doctrine, educational exceptions, and compulsory licenses, for example in music. These limits exist to preserve the public interest."
+  },
+  {
+   "layout": "content",
+   "kicker": "Key Structural Components",
+   "title": "Enforcement & Remedies",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The architecture includes mechanisms to enforce rights:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Civil lawsuits",
+      "Statutory or actual damages",
+      "Injunctions",
+      "Criminal penalties for piracy",
+      "DMCA digital enforcement tools (takedowns, anti-circumvention rules)"
+     ]
+    }
+   ],
+   "notes": "Rights mean little without enforcement. Owners can bring civil lawsuits for statutory or actual damages and seek injunctions. Piracy can carry criminal penalties, and the DMCA provides digital tools like takedown notices and anti-circumvention rules."
+  },
+  {
+   "layout": "content",
+   "kicker": "Economic vs. Moral Rights",
+   "title": "Nature of Rights in the US: Economic Rights vs. Moral Rights",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Economic Rights",
+       "text": "US law emphasizes a \"bundle of exclusive rights\" (reproduction, distribution, derivative works, public performance/display) that are fully transferable."
+      },
+      {
+       "title": "Moral Rights",
+       "text": "In contrast to broader moral rights in the Philippines or Europe, US moral rights (attribution and integrity) are limited to \"works of visual art\" under the Visual Artists Rights Act of 1990 (VARA)."
+      }
+     ]
+    }
+   ],
+   "notes": "In the US, copyright is mainly about economic rights: a bundle of exclusive rights that can be fully transferred, licensed, or sold. Moral rights, which protect attribution and integrity, are much narrower in the US than in the Philippines or Europe. They apply only to works of visual art under VARA."
+  },
+  {
+   "layout": "content",
+   "kicker": "Economic vs. Moral Rights",
+   "title": "Theoretical Foundations of Copyright Ownership",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "VARA exclusions: does not apply to works made for hire, books, movies, or software.",
+      "Moral rights: cannot be transferred but can be waived by the artist in writing."
+     ]
+    }
+   ],
+   "notes": "Two key limits on VARA: it does not apply to works made for hire, books, movies, or software. And unlike economic rights, moral rights cannot be transferred, though the artist can waive them in writing."
+  },
+  {
+   "layout": "content",
+   "kicker": "Economic Rights",
+   "title": "Economic Rights",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Economic rights enable creators and owners of intellectual property to earn money, control commercial use, and authorize others to exploit their works."
+    },
+    {
+     "type": "p",
+     "text": "These rights are vital for the financial value of IP and exist in all major categories (copyrights, patents, trademarks, and trade secrets), functioning differently in each."
+    }
+   ],
+   "notes": "Economic rights let creators and owners earn money from their work, control commercial use, and authorize others to use it. They exist across all major IP categories, including copyrights, patents, trademarks, and trade secrets, though they work differently in each."
+  },
+  {
+   "layout": "content",
+   "kicker": "Economic Rights",
+   "title": "Why Economic Rights Matter",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Let creators monetize their work",
+      "Allow creators to license or sell their rights",
+      "Help prevent unauthorized copying, selling, or adaptations",
+      "Create incentives for innovation and creative output"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "They are different from moral rights (such as under VARA), which protect an artist's personal connection to their work, rather than its commercial value."
+    }
+   ],
+   "notes": "Economic rights let creators monetize their work, license or sell their rights, and stop unauthorized copying, selling, or adaptation. That in turn creates incentives for innovation. Keep in mind they are different from moral rights, which protect the artist's personal connection to the work rather than its commercial value."
+  },
+  {
+   "layout": "content",
+   "kicker": "Economic Rights",
+   "title": "Economic Rights in Intellectual Property",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Right — Description"
+    },
+    {
+     "type": "list",
+     "items": [
+      "01 Reproduction Right — The right to copy or reproduce the work in any form.",
+      "02 Distribution Right — The right to sell, rent, lease, or otherwise distribute copies of the work to the public.",
+      "03 Public Performance Right — The right to allow or prevent the work from being performed publicly.",
+      "04 Public Display Right — The right to display the work publicly, in person or digitally.",
+      "05 Derivative Works Right — The right to create adaptations or new versions based on the original work.",
+      "06 Digital Transmission Right — The right to control digital audio transmissions, such as internet radio and satellite radio."
+     ]
+    }
+   ],
+   "notes": "Here are the six economic rights in detail: reproduction, distribution, public performance, public display, derivative works, and digital audio transmission. When reviewing any use of a work, ask which of these rights the use touches."
+  },
+  {
+   "layout": "content",
+   "kicker": "Moral Rights",
+   "title": "Moral Rights",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Moral rights are personal rights granted to creators that protect their reputation, identity, and the integrity of their work. Unlike economic rights, moral rights are not about money; they are about preserving the creator's connection to their creation."
+    }
+   ],
+   "notes": "Moral rights are personal to the creator. They protect reputation, identity, and the integrity of the work. They are not about money; they preserve the creator's connection to what they made."
+  },
+  {
+   "layout": "content",
+   "kicker": "Moral Rights",
+   "title": "Visual Artists Rights Act (VARA) of 1990",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The Visual Artists Rights Act of 1990 (VARA) is a U.S. federal law that grants moral rights to creators of specific visual artworks, protecting their personal connection to their work, distinct from economic rights related to copyright ownership."
+    }
+   ],
+   "notes": "In the US, moral rights come from the Visual Artists Rights Act of 1990. VARA is a federal law that grants moral rights only to creators of specific visual artworks, separate from the economic rights of copyright ownership."
+  },
+  {
+   "layout": "content",
+   "kicker": "Moral Rights",
+   "title": "VARA: Right of Attribution",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "VARA grants two major types of moral rights. A. Right of Attribution. The artist has the right to:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Be identified as the author of their work",
+      "Prevent their name from being used on artwork they did not create",
+      "Prevent their name from being used on altered or distorted versions of their work"
+     ]
+    }
+   ],
+   "notes": "The first VARA right is attribution. The artist can be identified as the author, and can stop their name from being used on art they didn't create or on altered or distorted versions of their work."
+  },
+  {
+   "layout": "content",
+   "kicker": "Moral Rights",
+   "title": "VARA: Right of Integrity",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "B. Right of Integrity. The artist has the right to:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Prevent intentional distortion, mutilation, or modification of the artwork",
+      "Prevent destruction of a work of recognized stature (important!)"
+     ]
+    }
+   ],
+   "notes": "The second VARA right is integrity. The artist can prevent intentional distortion, mutilation, or modification of the artwork, and, importantly, can prevent destruction of a work of recognized stature."
+  },
+  {
+   "layout": "content",
+   "kicker": "Moral Rights",
+   "title": "What VARA Covers",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "VARA applies only to limited categories of visual art, such as:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Paintings",
+      "Drawings",
+      "Prints",
+      "Sculptures",
+      "Still photographs"
+     ]
+    },
+    {
+     "type": "p",
+     "text": "AND only if they exist in a single copy, or limited editions of 200 or fewer, signed and numbered by the artist."
+    }
+   ],
+   "notes": "VARA covers only limited categories of visual art: paintings, drawings, prints, sculptures, and still photographs. And only if they exist as a single copy or in limited editions of 200 or fewer that are signed and numbered by the artist."
+  },
+  {
+   "layout": "content",
+   "kicker": "Moral Rights",
+   "title": "What VARA Does Not Cover",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Motion pictures",
+      "Architecture",
+      "Applied art",
+      "Posters",
+      "Maps",
+      "Logos",
+      "Useful articles",
+      "Mass-produced items"
+     ]
+    }
+   ],
+   "notes": "VARA does not cover motion pictures, architecture, applied art, posters, maps, logos, useful articles, or mass-produced items. If a client asks about moral rights in one of these, VARA will not help them."
+  },
+  {
+   "layout": "content",
+   "kicker": "Moral Rights",
+   "title": "Duration of VARA Rights and Famous Cases",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Duration of VARA Rights"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Lasts for the life of the artist (not 70 years after death)",
+      "Can't be transferred, but can be waived in writing"
+     ]
+    },
+    {
+     "type": "h",
+     "text": "Famous VARA Cases"
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "5Pointz Case (2013–2018)",
+       "text": "Developers whitewashed a building full of graffiti murals. Court ruled the murals were works of recognized stature, and destroying them violated VARA. Artists received $6.75 million in damages."
+      },
+      {
+       "title": "Carter v. Helmsley-Spear (1994)",
+       "text": "Issue: Whether an artwork created by employees is covered by VARA. Court held works made in the scope of employment are works for hire, so VARA rights do not apply."
+      }
+     ]
+    }
+   ],
+   "notes": "VARA rights last only for the artist's life, not life plus 70 years, and can't be transferred, only waived in writing. Two famous cases: in 5Pointz, developers whitewashed graffiti murals that the court found were works of recognized stature, and the artists received 6.75 million dollars. In Carter v. Helmsley-Spear, art created by employees within the scope of their employment was held to be work for hire, so VARA did not apply."
+  },
+  {
+   "layout": "content",
+   "kicker": "Moral Rights",
+   "title": "Why Moral Rights Matter",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Protect the creator's reputation",
+      "Ensure proper credit and recognition",
+      "Preserve the integrity of creative works",
+      "Maintain the personal connection between the creator and their work",
+      "Promote cultural respect and long-term preservation",
+      "Fill gaps that economic rights can't cover"
+     ]
+    }
+   ],
+   "notes": "Moral rights matter because they protect the creator's reputation, ensure proper credit, and preserve the integrity of the work. They maintain the personal bond between creator and creation, support cultural preservation, and fill gaps that purely economic rights leave open."
+  },
+  {
+   "layout": "content",
+   "kicker": "Moral Rights",
+   "title": "Moral Rights in Intellectual Property",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "01 Right of Attribution",
+       "text": "Be recognized as the author of the work. Prevent false attribution (someone else being credited)."
+      },
+      {
+       "title": "02 Right of Integrity",
+       "text": "Prevent distorting, altering, or mutilating the work, or using the work in a way that harms the author's reputation."
+      },
+      {
+       "title": "03 Right to Disclaim Authorship",
+       "text": "If a work is changed in a way the creator disagrees with, they can refuse to have their name associated with it."
+      },
+      {
+       "title": "04 Right of Disclosure",
+       "text": "The creator decides when and if the work will be made public."
+      }
+     ]
+    },
+    {
+     "type": "h",
+     "text": "Limited Moral Rights: VARA (Visual Artists Rights Act)"
+    },
+    {
+     "type": "p",
+     "text": "Paintings, drawings, sculptures, certain photographs. Other works (music, film, literature) have minimal moral rights protection."
+    }
+   ],
+   "notes": "Generally, moral rights include attribution, integrity, the right to disclaim authorship of a work that has been changed, and the right of disclosure, meaning the creator decides when and if the work is made public. In the US, though, these rights are limited by VARA to paintings, drawings, sculptures, and certain photographs. Music, film, and literature get minimal moral rights protection."
+  },
+  {
+   "layout": "content",
+   "kicker": "Copyright Ownership",
+   "title": "Initial Ownership & \"Work Made for Hire\": General Rule: Author as Owner",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "Vesting: Ownership vests initially in the author (creator) of the work."
+    },
+    {
+     "type": "p",
+     "text": "Copyright ownership initially belongs to the author(s) of a work. In works made for hire, the employer is deemed the author and owns the copyright unless otherwise agreed in writing."
+    },
+    {
+     "type": "p",
+     "text": "For contributions to collective works, the copyright of each contribution remains with the author, and the owner of the collective work has limited rights to reproduce and distribute the contribution within that work and its revisions."
+    }
+   ],
+   "notes": "The general rule: copyright belongs first to the author who created the work. The big exception is a work made for hire, where the employer is treated as the author and owns the copyright unless agreed otherwise in writing. For collective works, each contributor keeps the copyright in their contribution, and the collective work's owner has only limited rights to use it within that work and its revisions."
+  },
+  {
+   "layout": "content",
+   "kicker": "Copyright Ownership",
+   "title": "The \"Work Made for Hire\" Doctrine (Critical Distinction)",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "US Copyright Law establishes ownership through a two-prong test:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Prong 1: Employees – Works created by employees during their job automatically belong to the employer.",
+      "Prong 2: Independent Contractors – Client ownership requires a written \"work made for hire\" agreement, and the work must fit one of nine specific categories (e.g., collective works, motion pictures)."
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "The Trap: Hiring a contractor for a software project outside the nine categories with a \"Work Made for Hire\" agreement may not be valid, allowing the contractor to retain copyright unless a valid \"Assignment\" clause is included."
+    }
+   ],
+   "notes": "Work made for hire has two prongs. Employees: anything created within the scope of the job belongs to the employer automatically. Independent contractors: the client owns the work only if there is a written work-made-for-hire agreement and the work fits one of nine statutory categories. Watch for the trap: software usually falls outside those categories, so a contractor may keep the copyright unless the contract also contains a valid assignment clause."
+  },
+  {
+   "layout": "content",
+   "kicker": "Transferring Copyright",
+   "title": "Transferring Copyright (Assignment): Formalities of Transfer",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Writing Requirement (Section 204): A transfer of copyright ownership (assignment or exclusive license) is not valid unless it is in writing and signed by the owner of the rights.",
+      "Recordation: Transfers can be recorded with the U.S. Copyright Office. While optional, recordation provides constructive notice to the public and establishes priority if there are conflicting transfers (e.g., if the author sells the same right to two different people)."
+     ]
+    }
+   ],
+   "notes": "Under Section 204, an assignment or exclusive license is only valid if it is in writing and signed by the rights owner. Recording the transfer with the Copyright Office is optional, but it gives public notice and establishes priority if the same right is sold to two different people."
+  },
+  {
+   "layout": "content",
+   "kicker": "Transferring Copyright",
+   "title": "The \"Termination Right\" (Section 203)",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "The 35-Year Rule: Authors have an inalienable right to terminate grants (assignments or licenses) and \"recapture\" their copyright 35 years after the grant was made.",
+      "Non-Waivable: This right cannot be waived in a contract. Even if an author signs a deal \"in perpetuity,\" they can still terminate it after 35 years."
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Exception: This does not apply to \"works made for hire.\""
+    }
+   ],
+   "notes": "Section 203 gives authors the right to terminate an assignment or license and recapture their copyright 35 years after the grant. It can't be waived by contract; even a deal signed in perpetuity can be terminated after 35 years. The exception is works made for hire, which have no termination right."
+  },
+  {
+   "layout": "content",
+   "kicker": "Transferring Copyright",
+   "title": "Inheritance",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Personal Property: Copyrights are intangible personal property that pass by will or intestate succession (state law) upon death.",
+      "Term: Generally lasts for the life of the author plus 70 years."
+     ]
+    }
+   ],
+   "notes": "Copyright is intangible personal property, so when the owner dies it passes by will or, without a will, under state intestacy law. Heirs continue to own it for the rest of the term, generally the life of the author plus 70 years."
+  },
+  {
+   "layout": "content",
+   "kicker": "Licensing",
+   "title": "Licensing Mechanics: Types of Licenses",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Exclusive License",
+       "text": "Transfers a specific right to the licensee to the exclusion of all others (including the owner). Must be in writing."
+      },
+      {
+       "title": "Non-Exclusive License",
+       "text": "Grants permission to use (e.g., software EULA). Can be oral or implied by conduct, though writing is best practice."
+      }
+     ]
+    }
+   ],
+   "notes": "An exclusive license gives the licensee a specific right to the exclusion of everyone else, even the owner, and must be in writing. A non-exclusive license is simply permission to use, like a software EULA. It can be oral or implied by conduct, but put it in writing as best practice."
+  },
+  {
+   "layout": "content",
+   "kicker": "Licensing",
+   "title": "Licensing Mechanics: Essential Clauses",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Grant of Rights",
+       "text": "Must specify the exact rights (e.g., \"to distribute\"), media (\"print and digital\"), and territory."
+      },
+      {
+       "title": "Revocability",
+       "text": "Non-exclusive licenses not supported by consideration may be revocable at will unless stated otherwise."
+      }
+     ]
+    }
+   ],
+   "notes": "When reviewing a license, check the grant of rights: it should state the exact rights, the media, and the territory. Also check revocability: a non-exclusive license given without consideration may be revocable at will unless the agreement says otherwise."
+  },
+  {
+   "layout": "section",
+   "kicker": "Intellectual Property",
+   "title": "Copyright Enforcement",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Copyright enforcement refers to the legal and practical measures used to protect a creator's work from unauthorized use, copying, distribution, or exploitation. It ensures that copyright owners can exercise their exclusive rights and seek remedies when those rights are violated."
+    }
+   ],
+   "notes": "Now we turn to enforcement: the legal and practical steps used to protect a work from unauthorized use, copying, distribution, or exploitation. Enforcement is what lets owners actually exercise their exclusive rights and get remedies when those rights are violated."
+  },
+  {
+   "layout": "content",
+   "kicker": "Copyright Enforcement",
+   "title": "Why Copyright Enforcement Matters",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Copyright enforcement ensures that:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Creators can control how their works are used",
+      "Infringers can be stopped and held financially responsible",
+      "Digital platforms remove unauthorized content",
+      "Creative industries remain economically viable"
+     ]
+    }
+   ],
+   "notes": "Enforcement ensures creators control how their works are used, infringers can be stopped and made to pay, digital platforms take down unauthorized content, and creative industries stay economically viable."
+  },
+  {
+   "layout": "content",
+   "kicker": "Copyright Enforcement",
+   "title": "What Counts as Copyright Infringement?",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "A person or entity infringes copyright when they:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Copy a protected work without permission",
+      "Distribute, sell, or share unauthorized copies",
+      "Perform or display the work publicly without authorization",
+      "Create derivative works without permission",
+      "Circumvent digital protections (e.g., DRM)"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Both intentional and unintentional infringement can lead to liability."
+    }
+   ],
+   "notes": "Infringement happens when someone copies a protected work without permission, distributes or sells unauthorized copies, performs or displays it publicly without authorization, creates derivative works without permission, or circumvents digital protections like DRM. Note that infringement does not need to be intentional; unintentional infringement can still create liability."
+  },
+  {
+   "layout": "content",
+   "kicker": "Copyright Enforcement",
+   "title": "Enforcement Options: Cease and Desist Letter",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Often the first step.",
+      "The copyright owner demands that the infringer stop using the work and remove unauthorized copies."
+     ]
+    }
+   ],
+   "notes": "The cease and desist letter is usually the first enforcement step. The owner formally demands that the infringer stop using the work and remove unauthorized copies. Many disputes end here without going further."
+  },
+  {
+   "layout": "content",
+   "kicker": "Copyright Enforcement",
+   "title": "Enforcement Options: DMCA Takedown (Digital Millennium Copyright Act)",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Used to remove infringing content online.",
+      "Creators can request platforms (YouTube, social media, websites) to take down uploaded content that violates copyright."
+     ]
+    }
+   ],
+   "notes": "A DMCA takedown notice is used to remove infringing content online. Creators send the notice to the platform, such as YouTube, a social media site, or a website host, asking it to take down the infringing upload."
+  },
+  {
+   "layout": "content",
+   "kicker": "Copyright Enforcement",
+   "title": "Enforcement Options: Civil Lawsuits",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Copyright owners can file a federal lawsuit seeking:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Injunctions (court orders to stop the infringement)",
+      "Actual damages (money lost + profits gained by the infringer)",
+      "Statutory damages (usually $750–$30,000 per work; up to $150,000 for willful infringement)",
+      "Court costs and attorney's fees (for registered works)"
+     ]
+    }
+   ],
+   "notes": "Copyright suits are filed in federal court. The owner can seek an injunction to stop the infringement, actual damages including the infringer's profits, or statutory damages, usually 750 to 30,000 dollars per work and up to 150,000 for willful infringement. Court costs and attorney's fees are available for registered works."
+  },
+  {
+   "layout": "content",
+   "kicker": "Copyright Enforcement",
+   "title": "Enforcement Options: Criminal Penalties",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "For willful, commercial-scale piracy. Can involve fines or imprisonment."
+    }
+   ],
+   "notes": "Criminal penalties are reserved for willful, commercial-scale piracy. They can include fines or imprisonment, and are pursued by the government rather than the copyright owner."
+  },
+  {
+   "layout": "content",
+   "kicker": "Copyright Enforcement",
+   "title": "Digital Enforcement Tools: DMCA Anti-Circumvention Rules",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Illegal to break or bypass digital rights management (DRM) on protected content."
+    }
+   ],
+   "notes": "The DMCA's anti-circumvention rules make it illegal to break or bypass digital rights management, or DRM, on protected content, even if no copying follows."
+  },
+  {
+   "layout": "content",
+   "kicker": "Copyright Enforcement",
+   "title": "Role of Registration in Enforcement",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "In the U.S., registration is not required for copyright, but it is required before filing a lawsuit and provides strong advantages:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Eligibility for statutory damages",
+      "Eligibility for attorney's fees",
+      "Public record of ownership",
+      "Stronger legal presumption of validity"
+     ]
+    }
+   ],
+   "notes": "Remember: copyright exists without registration, but a US work must be registered before the owner can sue. Registration also makes the owner eligible for statutory damages and attorney's fees, creates a public record, and gives a stronger presumption of validity. This is why we encourage clients to register early."
+  },
+  {
+   "layout": "content",
+   "kicker": "Copyright Enforcement",
+   "title": "International Enforcement",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Enforcement across borders is supported by:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Berne Convention",
+      "TRIPS Agreement",
+      "WIPO treaties"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "These require countries to provide similar enforcement mechanisms for foreign authors."
+    }
+   ],
+   "notes": "Across borders, enforcement is supported by the Berne Convention, the TRIPS Agreement, and the WIPO treaties. These require member countries to give foreign authors similar enforcement mechanisms to their own."
+  },
+  {
+   "layout": "content",
+   "kicker": "Ideas vs. Expressions",
+   "title": "Ideas vs. Expressions: Ideas (Not Protected)",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Rights arise through use in commerce, meaning the mark is actively used to identify goods or services.",
+      "Registration with the USPTO or local trademark office strengthens rights, provides nationwide protection, and simplifies enforcement."
+     ]
+    }
+   ],
+   "notes": "This slide carries trademark points: trademark rights arise through use in commerce, and registration with the USPTO or a local trademark office strengthens those rights. Contrast that with copyright, which arises automatically on creation. Now let's look at a core copyright limit: ideas themselves are not protected."
+  },
+  {
+   "layout": "content",
+   "kicker": "Ideas vs. Expressions",
+   "title": "Ideas Are Not Protected",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "Ideas are general concepts, themes, or abstract notions."
+    },
+    {
+     "type": "p",
+     "text": "Copyright law does not protect ideas because:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "They must remain free for everyone to use",
+      "They are the raw materials of creativity",
+      "Protecting ideas would create monopolies over thought"
+     ]
+    }
+   ],
+   "notes": "Ideas are general concepts, themes, or abstract notions. Copyright does not protect them because they must remain free for everyone to use. They are the raw materials of creativity, and protecting them would create monopolies over thought."
+  },
+  {
+   "layout": "content",
+   "kicker": "Ideas vs. Expressions",
+   "title": "Examples of Ideas",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "\"A young hero saves the world\"",
+      "\"A story about forbidden love\"",
+      "\"A device that lets people communicate remotely\"",
+      "A general recipe concept (\"a spicy chicken dish\")"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Anyone can use these ideas to create their own original works."
+    }
+   ],
+   "notes": "Examples of unprotected ideas: a young hero saves the world, a story about forbidden love, a device for remote communication, or a spicy chicken dish. Anyone can use these ideas to create their own original works."
+  },
+  {
+   "layout": "content",
+   "kicker": "Ideas vs. Expressions",
+   "title": "Expressions Are Protected",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The specific form in which an idea is expressed is protected by copyright."
+    },
+    {
+     "type": "p",
+     "text": "Expression includes the unique choices a creator makes, such as:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Wording",
+      "Structure",
+      "Characters",
+      "Dialogue",
+      "Visual style",
+      "Musical arrangement"
+     ]
+    }
+   ],
+   "notes": "What copyright does protect is expression: the specific form an idea takes. That includes the creator's unique choices of wording, structure, characters, dialogue, visual style, and musical arrangement."
+  },
+  {
+   "layout": "content",
+   "kicker": "Ideas vs. Expressions",
+   "title": "Examples of Expression",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "The specific plot and dialogue of Romeo and Juliet",
+      "The exact text of a novel",
+      "A unique melody or arrangement",
+      "A detailed character design",
+      "A specific illustration or photograph"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Even if two works are based on the same idea, each creator's unique expression is protected."
+    }
+   ],
+   "notes": "Examples of protected expression include the specific plot and dialogue of Romeo and Juliet, the exact text of a novel, a unique melody, a detailed character design, or a specific illustration or photograph. Two works can share the same idea, and each creator's own expression is still protected."
+  },
+  {
+   "layout": "content",
+   "kicker": "Ideas vs. Expressions",
+   "title": "Why This Distinction Matters",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Ensures free flow of ideas, supporting creativity and innovation",
+      "Prevents authors from claiming ownership over broad themes",
+      "Protects the unique creative execution of a work",
+      "Guides courts in determining infringement (similar ideas ≠ infringement; similar expression may be)"
+     ]
+    }
+   ],
+   "notes": "The idea/expression distinction keeps ideas flowing freely, stops anyone from owning broad themes, and still protects each creator's unique execution. It also guides courts: similar ideas are not infringement, but similar expression may be."
+  },
+  {
+   "layout": "section",
+   "kicker": "Intellectual Property",
+   "title": "Copyright Protection for Digital Content",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Copyright protection applies fully to digital content, just as it does to physical works. The moment a digital work is created and fixed in a tangible medium (saved to a device, uploaded, recorded, or stored), it is automatically protected under copyright law."
+    }
+   ],
+   "notes": "Copyright applies to digital content exactly as it does to physical works. As soon as a digital work is saved, uploaded, recorded, or stored, it is fixed in a tangible medium and automatically protected."
+  },
+  {
+   "layout": "content",
+   "kicker": "Digital Content",
+   "title": "Types of Digital Content",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Videos, films, and animations",
+      "Music, sound recordings, and podcasts",
+      "E-books, blogs, and online articles",
+      "Software, apps, and code",
+      "Digital artwork, graphics, and photos",
+      "Social media posts and online course materials"
+     ]
+    }
+   ],
+   "notes": "Digital content covers a wide range: videos and animations, music and podcasts, e-books and blogs, software and code, digital art and photos, and even social media posts and online course materials. All of these can be protected by copyright."
+  },
+  {
+   "layout": "content",
+   "kicker": "Digital Content",
+   "title": "Digital Content Is Fully Protected",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Digital content is fully protected under copyright law. Creators are protected through:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Automatic copyright protection",
+      "DMCA takedowns",
+      "Anti-circumvention rules",
+      "Platform automated systems",
+      "Registration for strong enforcement"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "This combination ensures digital works remain protected in an online environment where copying and sharing are easy."
+    }
+   ],
+   "notes": "Digital creators are protected by several layers working together: automatic copyright, DMCA takedowns, anti-circumvention rules, platform systems that detect infringing uploads, and registration for stronger enforcement. Together, they keep works protected online, where copying is easy."
+  },
+  {
+   "layout": "content",
+   "kicker": "Digital Content",
+   "title": "Automatic Protection",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Digital works do not require registration to be protected.",
+      "Registration simply strengthens enforcement options, especially for takedowns and lawsuits."
+     ]
+    }
+   ],
+   "notes": "Digital works are protected without registration. Registration does not create the right; it strengthens the owner's ability to enforce it, especially for takedowns and lawsuits."
+  },
+  {
+   "layout": "content",
+   "kicker": "Digital Content",
+   "title": "Key Rights for Digital Content Owners",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Copyright owners retain the same exclusive rights, including:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Reproduction right → copying files, screenshots, downloads",
+      "Distribution right → sharing, uploading, emailing, or reposting",
+      "Public performance → livestreams, streaming, or online broadcasts",
+      "Public display → displaying images or videos online",
+      "Derivative works → remixes, edits, adaptations",
+      "Digital transmission/right of communication → streaming, cloud access"
+     ]
+    }
+   ],
+   "notes": "Digital owners keep the same exclusive rights, applied to online activity. Copying files or taking screenshots touches reproduction; sharing or reposting touches distribution; livestreams touch public performance; posting images touches display; remixes are derivative works; and streaming or cloud access touches digital transmission."
+  },
+  {
+   "layout": "content",
+   "kicker": "Digital Content",
+   "title": "Digital Millennium Copyright Act (DMCA) Protection",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The DMCA is a major enforcement tool for digital content."
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "A. DMCA Takedown Notices",
+       "text": "Copyright owners can request platforms (YouTube, Facebook, TikTok, websites) to remove infringing content."
+      },
+      {
+       "title": "B. Anti-Circumvention Rules",
+       "text": "Illegal to: break DRM (Digital Rights Management); bypass copy protection on software, games, DVDs, or paid content; distribute tools used to crack digital locks."
+      }
+     ]
+    }
+   ],
+   "notes": "The DMCA gives two main tools. Takedown notices let owners ask platforms like YouTube, Facebook, and TikTok to remove infringing content. Anti-circumvention rules make it illegal to break DRM, bypass copy protection, or distribute tools that crack digital locks."
+  },
+  {
+   "layout": "content",
+   "kicker": "Digital Content",
+   "title": "Technological Protection Measures (TPMs)",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Creators and companies use technology to prevent unauthorized copying and distribution, such as:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "DRM (Digital Rights Management)",
+      "Password-protected access",
+      "Watermarking",
+      "Encryption",
+      "Streaming-only access (no downloads)"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "These serve as a first layer of protection, supported by legal enforcement."
+    }
+   ],
+   "notes": "Technological protection measures such as DRM, password protection, watermarks, encryption, and streaming-only access are the first line of defense against copying. The law then backs them up with enforcement."
+  },
+  {
+   "layout": "content",
+   "kicker": "Digital Content",
+   "title": "Platform-Level Protections",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Content ID (YouTube)",
+       "text": "Detects and handles copyrighted audio/video."
+      },
+      {
+       "title": "Automated Recognition Tools",
+       "text": "Used by Instagram, Facebook, TikTok, Amazon, and Spotify."
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "text": "These tools can:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Block content",
+      "Monetize it for the copyright owner",
+      "Track unauthorized use"
+     ]
+    }
+   ],
+   "notes": "Platforms also protect content automatically. YouTube's Content ID and similar tools at Instagram, Facebook, TikTok, Amazon, and Spotify detect copyrighted material. They can block it, monetize it for the owner, or track where it is being used."
+  },
+  {
+   "layout": "content",
+   "kicker": "Digital Content",
+   "title": "Common Infringement Risks in Digital Spaces",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Copyright is often violated through:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Reposting images or videos without permission",
+      "Uploading movies, songs, or PDFs",
+      "Copying website text or blog posts",
+      "Pirating software or games",
+      "Recording streamed content",
+      "Using copyrighted music in social media videos"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Even \"small\" uses online can be infringement unless fair use applies."
+    }
+   ],
+   "notes": "Common online infringement includes reposting images or videos, uploading movies, songs, or PDFs, copying website text, pirating software, recording streams, and using copyrighted music in social media videos. Even small uses can be infringement unless fair use applies."
+  },
+  {
+   "layout": "content",
+   "kicker": "Digital Content",
+   "title": "Importance of Registration for Digital Works",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Registration enhances protection by allowing:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Statutory damages",
+      "Attorney's fees",
+      "Stronger legal presumptions",
+      "Quicker enforcement in lawsuits"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Especially important for digital creators, influencers, online educators, and businesses."
+    }
+   ],
+   "notes": "For digital works, registration unlocks statutory damages and attorney's fees, gives stronger legal presumptions, and speeds up enforcement in lawsuits. This is especially important for digital creators, influencers, online educators, and businesses."
+  },
+  {
+   "layout": "content",
+   "kicker": "Duration, Renewal & Termination",
+   "title": "Copyright Duration: Works Created on or After January 1, 1978",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Duration: Life of the author + 70 years",
+      "For joint works: 70 years after the last surviving author's death",
+      "For works made for hire, anonymous, or pseudonymous: 95 years from publication, or 120 years from creation (whichever expires first)"
+     ]
+    }
+   ],
+   "notes": "Now copyright duration, renewal, and termination. For works created on or after January 1, 1978, copyright lasts for the author's life plus 70 years. For joint works, it runs 70 years after the last surviving author dies. For works made for hire, anonymous, or pseudonymous works, it is 95 years from publication or 120 years from creation, whichever expires first."
+  },
+  {
+   "layout": "content",
+   "kicker": "Duration, Renewal & Termination",
+   "title": "Copyright Duration: Works Created Before 1978",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Different rules apply based on publication and renewal laws in effect at the time."
+    }
+   ],
+   "notes": "For works created before 1978, the rules depend on when the work was published and which renewal laws applied at the time. The next few slides walk through those periods."
+  },
+  {
+   "layout": "content",
+   "kicker": "Duration, Renewal & Termination",
+   "title": "Renewal (For Older Works): Works Published 1923–1963",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Renewal applies primarily to works published before 1978 under the 1909 Copyright Act."
+    },
+    {
+     "type": "list",
+     "items": [
+      "Required renewal in the 28th year.",
+      "If not renewed, the work entered the public domain.",
+      "Many works were lost this way."
+     ]
+    }
+   ],
+   "notes": "Under the 1909 Copyright Act, works published from 1923 to 1963 had to be renewed in their 28th year. If the owner didn't renew, the work fell into the public domain, and many works were lost this way. When researching an older work, always check renewal records."
+  },
+  {
+   "layout": "content",
+   "kicker": "Duration, Renewal & Termination",
+   "title": "Renewal (For Older Works): Works Published 1964–1977",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Renewal applies primarily to works published before 1978 under the 1909 Copyright Act."
+    },
+    {
+     "type": "list",
+     "items": [
+      "Renewal was automatic, no action needed.",
+      "These works receive the full 95-year term."
+     ]
+    }
+   ],
+   "notes": "For works published from 1964 to 1977, renewal was made automatic, so no action was needed. These works receive the full 95-year term."
+  },
+  {
+   "layout": "content",
+   "kicker": "Duration, Renewal & Termination",
+   "title": "Renewal (For Older Works): Works Published Before 1923",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Renewal applies primarily to works published before 1978 under the 1909 Copyright Act."
+    },
+    {
+     "type": "list",
+     "items": [
+      "Now in the public domain."
+     ]
+    }
+   ],
+   "notes": "Works published before 1923 are now in the public domain and can be used freely."
+  },
+  {
+   "layout": "content",
+   "kicker": "Duration, Renewal & Termination",
+   "title": "Termination of Copyright Transfers: Termination Rules (§203 & §304)",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Applies to transfers or licenses (not works made for hire)",
+      "Can be exercised 35 years after the transfer (or in some cases 56 or 75 years after publication for older works)"
+     ]
+    }
+   ],
+   "notes": "Sections 203 and 304 let authors terminate transfers and licenses, but never for works made for hire. Termination can generally be exercised 35 years after the transfer, or for some older works 56 or 75 years after publication."
+  },
+  {
+   "layout": "content",
+   "kicker": "Duration, Renewal & Termination",
+   "title": "Termination of Copyright Transfers: Notice Requirements",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Author or heirs must send a written notice",
+      "Must be sent 2 to 10 years before the effective termination date",
+      "Failure to follow notice rules = termination invalid"
+     ]
+    }
+   ],
+   "notes": "To terminate, the author or heirs must send written notice 2 to 10 years before the effective termination date. If the notice rules are not followed exactly, the termination is invalid, so calendar these windows carefully."
+  },
+  {
+   "layout": "content",
+   "kicker": "Duration, Renewal & Termination",
+   "title": "Termination of Copyright Transfers: Who Can Terminate?",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "The author (if living)",
+      "If deceased: spouse, children, or grandchildren",
+      "If no descendants: the author's executor or estate"
+     ]
+    }
+   ],
+   "notes": "The author can terminate if living. If the author has died, the right passes to the spouse, children, or grandchildren, and if there are none, to the author's executor or estate."
+  },
+  {
+   "layout": "content",
+   "kicker": "Duration, Renewal & Termination",
+   "title": "Termination of Copyright Transfers: Rights Regained",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "After termination, the creator regains control over:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Licensing",
+      "Distribution",
+      "New uses and adaptations",
+      "Royalties (going forward)"
+     ]
+    }
+   ],
+   "notes": "After a valid termination, the creator regains control over licensing, distribution, new uses and adaptations, and future royalties."
+  },
+  {
+   "layout": "content",
+   "kicker": "Duration, Renewal & Termination",
+   "title": "Public Domain",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Once copyright expires, the work enters the public domain, meaning:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Anyone can use it",
+      "No permission or payment is required",
+      "Works can be adapted, reproduced, or distributed freely"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Examples include classic books, films, music, and many artworks."
+    }
+   ],
+   "notes": "When copyright expires, the work enters the public domain. Anyone can use, adapt, reproduce, or distribute it with no permission or payment. Classic books, films, music, and many artworks fall into this category."
+  },
+  {
+   "layout": "section",
+   "kicker": "Intellectual Property",
+   "title": "The Process of Securing Copyright Protection",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "As a Legal Virtual Assistant supporting an attorney or law office, your role in the copyright protection process focuses on document preparation, client coordination, research, and accurate filing support."
+    }
+   ],
+   "notes": "Now let's go through the process of securing copyright protection. As a legal virtual assistant, your role is document preparation, client coordination, research, and accurate filing support. The attorney makes legal judgments; you make sure everything is complete and correct."
+  },
+  {
+   "layout": "content",
+   "kicker": "Securing Copyright Protection",
+   "title": "1. Determine Copyright Eligibility",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Copyright protects original works fixed in a tangible medium (text, art, music, photos, software, website content, etc.)."
+    },
+    {
+     "type": "h",
+     "text": "Legal VA Tasks"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Gather samples or copies of the client's work (final and draft versions if needed).",
+      "Confirm the work is original and not already owned by someone else.",
+      "Ask the client clarifying questions using attorney-approved intake scripts (e.g., authorship, date created, collaborators)."
+     ]
+    }
+   ],
+   "notes": "Step one is confirming eligibility: copyright covers original works fixed in a tangible medium. Your tasks are to gather copies of the work, including drafts if needed, confirm it's original and not owned by someone else, and ask clarifying questions using attorney-approved intake scripts about authorship, creation date, and collaborators."
+  },
+  {
+   "layout": "content",
+   "kicker": "Securing Copyright Protection",
+   "title": "2. Confirm Who Owns the Work",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Ownership determines who can file and who holds rights."
+    },
+    {
+     "type": "h",
+     "text": "Legal VA Tasks"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Collect information about authors, co-authors, employees, contractors, or commissioned creators.",
+      "Review or summarize relevant agreements (e.g., Work-for-Hire, Independent Contractor, Employment Agreement) for attorney review.",
+      "Flag any inconsistencies (e.g., multiple claimants, missing signatures)."
+     ]
+    }
+   ],
+   "notes": "Step two is confirming ownership, which decides who can file and who holds the rights. Collect information on all authors, co-authors, employees, contractors, or commissioned creators. Summarize any work-for-hire, contractor, or employment agreements for the attorney, and flag inconsistencies like multiple claimants or missing signatures."
+  },
+  {
+   "layout": "content",
+   "kicker": "Securing Copyright Protection",
+   "title": "3. Classify the Work for Proper Registration",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The U.S. Copyright Office requires you to identify the work type (e.g., literary work, visual art, music, software, website content)."
+    },
+    {
+     "type": "h",
+     "text": "Legal VA Tasks"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Review the content and identify the correct category.",
+      "Prepare a short description to include in the registration filing.",
+      "Draft attorney-ready summaries explaining which category applies."
+     ]
+    }
+   ],
+   "notes": "Step three is classifying the work, because the Copyright Office requires you to identify its type, such as literary work, visual art, music, software, or website content. Review the content, pick the right category, prepare a short description for the filing, and draft a summary for the attorney explaining your choice."
+  },
+  {
+   "layout": "content",
+   "kicker": "Securing Copyright Protection",
+   "title": "4. Prepare the Copyright Application",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "This includes author information, ownership details, publication status, and type of work."
+    },
+    {
+     "type": "h",
+     "text": "Legal VA Tasks"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Log in and manage the Copyright Office (eCO) account.",
+      "Complete the application draft: title and description of the work; author's legal name; year of creation; publication details; transfer of rights (if any).",
+      "Prepare the application for attorney approval before submission."
+     ]
+    }
+   ],
+   "notes": "Step four is preparing the application in the Copyright Office's eCO system. You manage the account and complete the draft: the title and description, the author's legal name, year of creation, publication details, and any transfer of rights. Nothing is submitted until the attorney approves it."
+  },
+  {
+   "layout": "content",
+   "kicker": "Securing Copyright Protection",
+   "title": "5. Submit the Deposit Copy",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "A deposit copy is required for registration."
+    },
+    {
+     "type": "h",
+     "text": "Legal VA Tasks"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Format digital files according to Copyright Office guidelines.",
+      "Upload the proper file type (PDF, JPG, MP3, code file, etc.).",
+      "Ensure no confidential or privileged information is unintentionally included in the deposit."
+     ]
+    }
+   ],
+   "notes": "Step five is the deposit copy, which every registration requires. Format the files to Copyright Office guidelines and upload the right file type, whether PDF, JPG, MP3, or code. Deposits become part of the public record, so double-check that no confidential or privileged information is included."
+  },
+  {
+   "layout": "content",
+   "kicker": "Securing Copyright Protection",
+   "title": "6. Pay the Filing Fee",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The fee depends on the type of application."
+    },
+    {
+     "type": "h",
+     "text": "Legal VA Tasks"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Prepare a fee summary for the attorney or client.",
+      "Process payment through the eCO portal (with approval).",
+      "Save receipts and add them to the correct digital or physical client folder."
+     ]
+    }
+   ],
+   "notes": "Step six is the filing fee, which depends on the application type. Prepare a fee summary, process payment through eCO only with approval, and save the receipt in the correct client folder."
+  },
+  {
+   "layout": "content",
+   "kicker": "Securing Copyright Protection",
+   "title": "7. Track the Application",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Registration can take several months."
+    },
+    {
+     "type": "h",
+     "text": "Legal VA Tasks"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Track status updates through the eCO dashboard.",
+      "Maintain a log of submission dates, correspondence, and deadlines.",
+      "Notify the attorney when action is needed (e.g., requests for additional information)."
+     ]
+    }
+   ],
+   "notes": "Step seven is tracking. Registration can take several months, so monitor the eCO dashboard, keep a log of submission dates, correspondence, and deadlines, and alert the attorney promptly when the Office asks for more information."
+  },
+  {
+   "layout": "content",
+   "kicker": "Securing Copyright Protection",
+   "title": "8. Maintain Copyright Records",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Once granted, the certificate must be stored and monitored."
+    },
+    {
+     "type": "h",
+     "text": "Legal VA Tasks"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Download and file the registration certificate.",
+      "Update internal databases, client records, and IP asset spreadsheets.",
+      "Set reminders for future filings (e.g., new versions, additional works, renewals for older works)."
+     ]
+    }
+   ],
+   "notes": "Step eight begins once registration is granted. Download and file the certificate, update internal databases, client records, and IP asset spreadsheets, and set reminders for future filings such as new versions or additional works."
+  },
+  {
+   "layout": "content",
+   "kicker": "Securing Copyright Protection",
+   "title": "8. Maintain Copyright Records (Review)",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Once granted, the certificate must be stored and monitored."
+    },
+    {
+     "type": "h",
+     "text": "Legal VA Tasks"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Download and file the registration certificate.",
+      "Update internal databases, client records, and IP asset spreadsheets.",
+      "Set reminders for future filings (e.g., new versions, additional works, renewals for older works)."
+     ]
+    }
+   ],
+   "notes": "Let's pause on record-keeping, because it's easy to overlook. The certificate is the proof of registration, so it must be filed where anyone on the team can find it. Keeping IP asset spreadsheets current and setting reminders for future filings is what lets the attorney act quickly later."
+  },
+  {
+   "layout": "content",
+   "kicker": "Securing Copyright Protection",
+   "title": "9. Support Enforcement if Issues Arise",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "This is attorney-supervised, but a Legal VA often manages early administrative steps."
+    },
+    {
+     "type": "h",
+     "text": "Legal VA Tasks"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Document evidence of infringement (screenshots, URLs, timestamps).",
+      "Organize files for review by the attorney.",
+      "Prepare drafts of DMCA takedown notices, cease-and-desist letters, or communications (for attorney review)."
+     ]
+    }
+   ],
+   "notes": "Step nine is supporting enforcement. The attorney leads, but you often handle the early steps: capturing evidence of infringement with screenshots, URLs, and timestamps, organizing the files, and drafting DMCA takedown notices or cease-and-desist letters for the attorney's review."
+  },
+  {
+   "layout": "content",
+   "kicker": "Securing Copyright Protection",
+   "title": "Remember!",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "A Legal VA is not the one granting rights, but you handle 90% of the operational work that ensures:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "✔ The application is accurate",
+      "✔ Documentation is complete",
+      "✔ The attorney has everything needed",
+      "✔ The client receives timely communication",
+      "✔ Deadlines are tracked and hit"
+     ]
+    }
+   ],
+   "notes": "Remember: you don't grant rights, but you handle most of the operational work. Your job is to make sure the application is accurate, documentation is complete, the attorney has everything needed, the client hears from us on time, and every deadline is tracked and met."
+  },
+  {
+   "layout": "content",
+   "kicker": "Registration Workflow",
+   "title": "Copyright Registration Workflow Checklist: Section 1 — Client Intake",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Receive request for copyright registration.",
+      "Send attorney-approved Intake Questionnaire.",
+      "Collect: full legal name of author(s); date(s) of creation; type of work (literary, visual, music, software, etc.); whether work is published or unpublished; copies or files of the work; agreements related to ownership (employment, contractor, work-for-hire).",
+      "Create or update client folder in the case management system.",
+      "Flag any missing or unclear information for attorney review."
+     ]
+    }
+   ],
+   "notes": "Here's the registration workflow as a checklist. Section 1 is client intake: receive the request, send the attorney-approved questionnaire, and collect author names, creation dates, type of work, publication status, copies of the work, and any ownership agreements. Then create or update the client folder and flag anything missing or unclear for the attorney."
+  },
+  {
+   "layout": "content",
+   "kicker": "Registration Workflow",
+   "title": "Copyright Registration Workflow Checklist: Section 2 — Verify Eligibility & Ownership",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Confirm work is original and sufficiently fixed in a tangible medium.",
+      "Identify correct \"author(s)\" under copyright law.",
+      "Verify ownership structure: sole author; joint work; work made for hire; assigned rights.",
+      "Summarize ownership details for attorney confirmation."
+     ]
+    }
+   ],
+   "notes": "Section 2 is verifying eligibility and ownership. Confirm the work is original and fixed in a tangible medium, identify the correct authors under copyright law, and determine whether it's a sole-author work, joint work, work made for hire, or assigned rights. Summarize this for the attorney to confirm."
+  },
+  {
+   "layout": "content",
+   "kicker": "Registration Workflow",
+   "title": "Copyright Registration Workflow Checklist: Section 3 — Classify the Work",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Determine proper copyright category: literary work; visual arts; performing arts; sound recording; motion picture/audiovisual; software/program code; useful articles (if applicable).",
+      "Draft brief description to use in the application.",
+      "Prepare notes for attorney approval."
+     ]
+    }
+   ],
+   "notes": "Section 3 is classifying the work. Choose the right category, such as literary work, visual arts, performing arts, sound recording, motion picture, software, or useful articles, then draft a brief description for the application and prepare notes for attorney approval."
+  },
+  {
+   "layout": "content",
+   "kicker": "Registration Workflow",
+   "title": "Copyright Registration Workflow Checklist: Section 4 — Prepare Application Draft",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Log in to eCO (Copyright Office).",
+      "Start new application and select correct form.",
+      "Complete required fields: title of work; author details; year of creation; publication date (if published); rights transfers or assignments.",
+      "Double-check spelling, dates, and file details.",
+      "Save draft for attorney review."
+     ]
+    }
+   ],
+   "notes": "Section 4 is preparing the application draft. Log in to eCO, start a new application on the correct form, and complete the title, author details, year of creation, publication date, and any rights transfers. Double-check spelling, dates, and file details, then save the draft for attorney review."
+  },
+  {
+   "layout": "content",
+   "kicker": "Registration Workflow",
+   "title": "Copyright Registration Workflow Checklist: Section 5 — Deposit Copy Preparation",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Review file requirements for type of work.",
+      "Convert file to approved format (PDF, JPG, MP3, ZIP for code, etc.).",
+      "Remove confidential data not required for deposit.",
+      "Upload deposit file to eCO system.",
+      "Confirm file is readable and attached correctly."
+     ]
+    }
+   ],
+   "notes": "Section 5 is the deposit copy. Check the file requirements for the type of work, convert to an approved format, remove any confidential data that isn't required, upload to eCO, and confirm the file opens and is attached correctly."
+  },
+  {
+   "layout": "content",
+   "kicker": "Registration Workflow",
+   "title": "Copyright Registration Workflow Checklist: Section 6 — Filing & Payment",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Confirm filing fee amount.",
+      "Prepare fee summary for client/attorney.",
+      "Process payment using authorized card/account.",
+      "Save payment receipt to client folder.",
+      "Submit application (after attorney approval).",
+      "Record submission date in tracking spreadsheet or case management system."
+     ]
+    }
+   ],
+   "notes": "Section 6 is filing and payment. Confirm the fee, prepare a summary, pay with the authorized card or account, save the receipt, submit only after attorney approval, and record the submission date in the tracking system."
+  },
+  {
+   "layout": "content",
+   "kicker": "Registration Workflow",
+   "title": "Copyright Registration Workflow Checklist: Section 7 — Tracking & Follow-Up",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Set reminders for: status checks (monthly or as required); responding to Office requests.",
+      "Notify attorney immediately if action is required.",
+      "Update client periodically upon attorney instruction."
+     ]
+    }
+   ],
+   "notes": "Section 7 is tracking and follow-up. Set reminders for monthly status checks and for responding to any Office requests, notify the attorney immediately when action is needed, and update the client as the attorney instructs."
+  },
+  {
+   "layout": "content",
+   "kicker": "Registration Workflow",
+   "title": "Copyright Registration Workflow Checklist: Section 8 — Finalization",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Download and save the registration certificate.",
+      "File certificate in client's record.",
+      "Update the IP asset register/database.",
+      "Send confirmation email to client (after attorney approves)."
+     ]
+    }
+   ],
+   "notes": "Section 8 is finalization. Download the registration certificate, file it in the client's record, update the IP asset register, and send the client a confirmation email once the attorney approves."
+  },
+  {
+   "layout": "content",
+   "kicker": "Registration Workflow",
+   "title": "Copyright Registration Workflow Checklist: Section 9 — Enforcement Support (If Needed)",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Take screenshots or record URLs of suspected infringement.",
+      "Save timestamped evidence.",
+      "Prepare summary for attorney review.",
+      "Draft DMCA notice or cease-and-desist letter for attorney approval.",
+      "Track follow-up communications."
+     ]
+    }
+   ],
+   "notes": "Section 9 applies only if infringement comes up. Capture screenshots and URLs, save timestamped evidence, summarize it for the attorney, draft a DMCA notice or cease-and-desist letter for approval, and track all follow-up communications."
+  },
+  {
+   "layout": "content",
+   "kicker": "Registration Workflow",
+   "title": "Copyright Registration Workflow Checklist: Section 10 — Closing the File",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Ensure all documents are organized and labeled.",
+      "Update case management software.",
+      "Archive digital files.",
+      "Mark matter as complete."
+     ]
+    }
+   ],
+   "notes": "Section 10 is closing the file. Make sure every document is organized and labeled, update the case management software, archive the digital files, and mark the matter complete."
+  },
+  {
+   "layout": "content",
+   "kicker": "Skill Builder",
+   "title": "Lightning Round: Copyrightable or Not? A Photo Taken on a Smartphone",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "A photo taken on a smartphone."
+    },
+    {
+     "type": "callout",
+     "text": "✔ Copyrightable"
+    }
+   ],
+   "notes": "Let's do a lightning round. A photo taken on a smartphone: copyrightable. It's an original work fixed in a tangible medium the moment it's saved, no matter how simple the device."
+  },
+  {
+   "layout": "content",
+   "kicker": "Skill Builder",
+   "title": "Lightning Round: Copyrightable or Not? An Idea for a Movie",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "An idea for a movie about a heroic robot."
+    },
+    {
+     "type": "callout",
+     "text": "✔ Not Copyrightable"
+    }
+   ],
+   "notes": "An idea for a movie about a heroic robot: not copyrightable. Ideas are free for everyone to use; only the specific expression of the idea can be protected."
+  },
+  {
+   "layout": "content",
+   "kicker": "Skill Builder",
+   "title": "Lightning Round: Copyrightable or Not? A Completed Movie Script",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "A completed movie script."
+    },
+    {
+     "type": "callout",
+     "text": "✔ Copyrightable"
+    }
+   ],
+   "notes": "A completed movie script: copyrightable. Once the idea is written out as specific plot, characters, and dialogue, it becomes protected expression."
+  },
+  {
+   "layout": "content",
+   "kicker": "Skill Builder",
+   "title": "Lightning Round: Copyrightable or Not? A Recipe Listing Only Ingredients",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "A recipe that lists only ingredients."
+    },
+    {
+     "type": "callout",
+     "text": "✔ Not Copyrightable"
+    }
+   ],
+   "notes": "A recipe that lists only ingredients: not copyrightable. A plain list of ingredients is a set of facts, and facts are not protected expression."
+  },
+  {
+   "layout": "content",
+   "kicker": "Skill Builder",
+   "title": "Lightning Round: Copyrightable or Not? A Recipe With Creative Storytelling",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "A recipe with creative storytelling and instructions."
+    },
+    {
+     "type": "callout",
+     "text": "✔ Copyrightable"
+    }
+   ],
+   "notes": "A recipe with creative storytelling and instructions: copyrightable. The ingredient list is still unprotected, but the author's original writing around it is protected expression."
+  },
+  {
+   "layout": "content",
+   "kicker": "Skill Builder",
+   "title": "Lightning Round: Economic or Moral Right? Reproducing a Book",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The right to reproduce a book."
+    },
+    {
+     "type": "callout",
+     "text": "➡ Economic Right"
+    }
+   ],
+   "notes": "Now, economic right or moral right? The right to reproduce a book is an economic right. It's about controlling and earning from copies of the work."
+  },
+  {
+   "layout": "content",
+   "kicker": "Skill Builder",
+   "title": "Lightning Round: Economic or Moral Right? Preventing a Painting From Being Altered",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The right to prevent your painting from being altered."
+    },
+    {
+     "type": "callout",
+     "text": "➡ Moral Right (integrity)"
+    }
+   ],
+   "notes": "The right to prevent your painting from being altered is a moral right, specifically the right of integrity, which VARA protects for works of visual art."
+  },
+  {
+   "layout": "content",
+   "kicker": "Skill Builder",
+   "title": "Lightning Round: Economic or Moral Right? Distributing Copies of a Film",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The right to distribute copies of a film."
+    },
+    {
+     "type": "callout",
+     "text": "➡ Economic Right"
+    }
+   ],
+   "notes": "The right to distribute copies of a film is an economic right: the distribution right in the bundle of exclusive rights."
+  },
+  {
+   "layout": "content",
+   "kicker": "Skill Builder",
+   "title": "Lightning Round: Economic or Moral Right? Receiving Credit as the Author",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The right to receive credit as the author."
+    },
+    {
+     "type": "callout",
+     "text": "➡ Moral Right (attribution)"
+    }
+   ],
+   "notes": "The right to receive credit as the author is a moral right, the right of attribution. It protects the creator's identity and reputation rather than income."
+  },
+  {
+   "layout": "content",
+   "kicker": "Skill Builder",
+   "title": "Lightning Round: Economic or Moral Right? Adapting a Novel Into a Movie",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The right to adapt a novel into a movie."
+    },
+    {
+     "type": "callout",
+     "text": "➡ Economic Right"
+    }
+   ],
+   "notes": "The right to adapt a novel into a movie is an economic right: the right to create derivative works."
+  },
+  {
+   "layout": "content",
+   "kicker": "Skill Builder",
+   "title": "Team Debate: When Should a Client Register?",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Register early vs. wait",
+      "Pros and cons",
+      "Business implications"
+     ]
+    }
+   ],
+   "notes": "For our team debate: when should a client register their copyright? One side argues for registering early, the other for waiting. Discuss the pros and cons and the business implications, keeping in mind what we learned about registration being required before a lawsuit and unlocking statutory damages and attorney's fees."
+  },
+  {
+   "layout": "content",
+   "kicker": "Wrap-Up",
+   "title": "Thank You!",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Thank you!"
+    }
+   ],
+   "notes": "Thank you, everyone. Today we covered copyright from its foundations and ownership rules through digital protection, duration, the registration process, and enforcement. Review the workflow checklist before our next session."
+  }
+ ]
+}

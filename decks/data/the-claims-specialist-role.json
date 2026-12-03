@@ -1,0 +1,2430 @@
+{
+ "title": "The Claims Specialist Role",
+ "course": "Foundational",
+ "source": "canva:DAGtWGIfRwA",
+ "slides": [
+  {
+   "layout": "cover",
+   "kicker": "Foundational",
+   "title": "The Claims Specialist Role",
+   "subtitle": "Personal Injury Claims",
+   "blocks": [],
+   "notes": "Good day everyone, and welcome to our Claims Specialist Role training."
+  },
+  {
+   "layout": "content",
+   "kicker": "The Claims Specialist Role",
+   "title": "Objective",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "To introduce the Claims Specialist Role and help participants gain a clear understanding of the key responsibilities and expectations within this position."
+    }
+   ],
+   "notes": "Today's objective is to introduce the Claims Specialist role in a clear and structured way. By the end of this session, you should understand the key responsibilities, daily tasks, and standards expected in this position. This role is crucial in maintaining client trust, managing case details accurately, and pushing claims forward efficiently. We'll also touch on how Claims Specialists collaborate with intake specialists, attorneys, adjusters, and other team members to keep the case moving."
+  },
+  {
+   "layout": "content",
+   "kicker": "The Claims Specialist Role",
+   "title": "Introduction",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The Claims Specialist in a Law Firm plays a critical role in the early stages of a Personal Injury Case."
+    },
+    {
+     "type": "list",
+     "items": [
+      "Responsible for initial insurance coverage determination and communication with insurance companies.",
+      "Involves filing claims, verifying policy information, and notifying necessary parties.",
+      "Ensures correct claim setup and identifies coverage opportunities to support the client's case."
+     ]
+    }
+   ],
+   "notes": "The Claims Specialist plays a critical role in the early stages of a personal injury case. One of their primary responsibilities is determining insurance coverage: they verify policy details and file claims with the appropriate carriers. The role involves a lot of proactive communication with insurers so the claim is set up properly, and they also notify the necessary parties early and look for additional coverage opportunities. In short, they lay the groundwork for the rest of the legal process."
+  },
+  {
+   "layout": "content",
+   "kicker": "The Claims Specialist Role",
+   "title": "Claims Specialist Workflow",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "1. Determination of Coverages",
+      "2. Opening Claim",
+      "3. Send a Letter of Representation",
+      "4. Insurance Confirms Receipt of LOR",
+      "5. Policy Limits Disclosure",
+      "6. Finalized Liability Investigation"
+     ]
+    }
+   ],
+   "notes": "This is the simplified workflow of a Claims Specialist: determination of coverages, opening of claims, sending a Letter of Representation, the insurance confirming receipt of the LOR, policy limits disclosure, and the finalized liability investigation. We'll talk about each step in the next slides."
+  },
+  {
+   "layout": "content",
+   "kicker": "Claims Specialist Tasks",
+   "title": "Determination of Coverages",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "One of the critical responsibilities of a Claims Specialist is determining what insurance coverage is available for the client. This includes identifying the liable party's insurance and reviewing any available policies that could provide compensation for damages."
+    },
+    {
+     "type": "h",
+     "text": "Identify All Involved Policies"
+    },
+    {
+     "type": "list",
+     "items": [
+      "3P (3rd Party) - Bodily Injury Coverage - Driver's Insurance",
+      "3P (3rd Party) - Bodily Injury Coverage - Vehicle Owner's Insurance",
+      "1P (1st Party) - UM/UIM Coverage - Client's Insurance",
+      "1P (1st Party) - UM/UIM Coverage - Client's Resident Relative Insurance",
+      "1P (1st Party) - PIP Coverage - Client's Insurance",
+      "Any third-party policies (e.g., commercial policies, permissive use situations)"
+     ]
+    }
+   ],
+   "notes": "One of the most essential tasks is determining the available insurance coverages so every avenue of compensation is explored. Identify third-party bodily injury coverage under the driver's or the vehicle owner's insurance. Then look at first-party coverages: the client's own UM/UIM and PIP, plus any resident relative's insurance. Don't overlook other third-party policies, such as commercial policies or permissive use situations."
+  },
+  {
+   "layout": "content",
+   "kicker": "Claims Specialist Tasks",
+   "title": "Determination of Coverages",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Information about available coverages is often listed in the Police Report, including the names of insurance carriers and policy numbers. However, if coverage details are missing or incomplete, it's the Claims Specialist's responsibility to conduct further investigation."
+    },
+    {
+     "type": "h",
+     "text": "This may involve"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Contacting the client for any insurance information they may have",
+      "Reaching out directly to insurance carriers",
+      "Performing database checks or requesting a supplemental police report",
+      "Verifying vehicle ownership and policyholder details"
+     ]
+    }
+   ],
+   "notes": "Start by contacting the client to collect any insurance details they have. Reach out directly to insurance carriers to confirm or add information. Run database searches or request a supplemental police report, and confirm vehicle ownership and policyholder details. The police report usually lists coverages, but there may be gaps, and it's your job to close them through careful investigation."
+  },
+  {
+   "layout": "content",
+   "kicker": "Claims Specialist Tasks",
+   "title": "Opening a Claim",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Opening a Claim accurately and efficiently lays the groundwork for a successful case. The Specialist will be responsible for gathering key information, documenting the claim, and ensuring all parties are informed and aligned."
+    },
+    {
+     "type": "callout",
+     "text": "Tip: Being thoroughly prepared prior to initiating the claim enhances data accuracy, minimizes back-and-forth communication, and accelerates the entire process."
+    }
+   ],
+   "notes": "Opening a claim accurately and efficiently sets the entire case up for success. It involves gathering key information, documenting the claim properly, and notifying the client, the insurer, and any third parties. Think of it as building a foundation: if it's shaky, the rest of the case suffers. Being well prepared improves accuracy, reduces repeated follow-ups, and speeds up the process."
+  },
+  {
+   "layout": "content",
+   "kicker": "Opening a Claim",
+   "title": "Information to Prepare Before Opening a Claim",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Client's Basic Information",
+       "text": "Full name, date of birth, contact number, email address; address (mailing and physical, if different); ID or driver's license (if available)."
+      },
+      {
+       "title": "Involved Parties",
+       "text": "Names and contact information of all drivers involved; vehicle information (make, model, license plate); insurance information (from Police Report or client); witnesses (if any)."
+      }
+     ]
+    }
+   ],
+   "notes": "Before you contact an insurance company, have all the essential information ready so the claim is opened accurately the first time. You need the client's full name, date of birth, contact number, email, mailing and physical address, and ID if available. You also need the names and contacts of all drivers, vehicle details, insurance info from the police report or client, and any witnesses. Having this upfront builds credibility with the insurer."
+  },
+  {
+   "layout": "content",
+   "kicker": "Opening a Claim",
+   "title": "Information to Prepare Before Opening a Claim",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Injuries and Medical Treatment",
+       "text": "Injuries reported at the scene; hospital or urgent care visits; ongoing symptoms or follow-up treatment (if any)."
+      },
+      {
+       "title": "Supporting Documents",
+       "text": "Police Report (or report number, if still pending); photos of the accident/vehicles/injuries; insurance declarations (if available); signed retainer and intake form."
+      },
+      {
+       "title": "Accident Details / Facts of Loss",
+       "text": "Date and time of the incident; location (city, state, specific intersection or address); type of accident (e.g., rear-end, T-bone, hit-and-run, pedestrian); description of how the accident occurred."
+      }
+     ]
+    }
+   ],
+   "notes": "To open a claim thoroughly you also need injury and treatment information (injuries reported at the scene, hospital or urgent care visits, ongoing symptoms), supporting documents (police report or report number, photos, declaration pages, signed retainer and intake form), and the accident details: date and time, location, type of accident, and a clear description of how it happened. This gives you a complete picture when speaking with adjusters or setting up the claim in the case management system."
+  },
+  {
+   "layout": "content",
+   "kicker": "Opening a Claim",
+   "title": "Facts of Loss",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The Facts of Loss refer to what happened in the accident. This information is typically captured in the narrative section of the police report, where the responding officer provides a summary based on statements, observations, and evidence at the scene."
+    },
+    {
+     "type": "p",
+     "text": "However, any verifiable and relevant information, even if not found in the police report, can be considered part of the facts of loss. This includes:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Statements from the client or witnesses",
+      "Surveillance footage or dashcam video",
+      "Photos of the scene and vehicle damage",
+      "Weather and traffic conditions",
+      "Information from involved parties' insurance companies"
+     ]
+    }
+   ],
+   "notes": "The Facts of Loss describe what occurred during the accident, usually found in the narrative portion of the police report. Any relevant and verifiable detail can also count, whether or not it appears in the report: client or witness statements, surveillance or dashcam footage, photos, weather and traffic conditions, and information from the involved parties' insurers."
+  },
+  {
+   "layout": "content",
+   "kicker": "Opening a Claim",
+   "title": "Facts of Loss",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "At this early stage of the claim, it is not necessary to provide a detailed narrative of the incident. Instead, your role as a Claims Specialist is to communicate general and verifiable information to the insurance adjuster when opening the claim. More detailed documentation and evidence will be gathered later during the case development phase."
+    },
+    {
+     "type": "callout",
+     "text": "Additional Facts of Loss: Reference the Intake Interview conducted by the Intake Specialist."
+    }
+   ],
+   "notes": "When opening a claim, you're not building the full case yet; you're laying the foundation with general, verifiable facts. Share the date and time, location, basic type of accident, and parties involved. Use the Intake Interview completed by the Intake Specialist as your primary source, and avoid speculating or sharing anything not confirmed by the client or the police report."
+  },
+  {
+   "layout": "content",
+   "kicker": "Opening a Claim",
+   "title": "Sample MVA Questionnaire",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The slide showed a sample motor vehicle accident (MVA) questionnaire used to gather the facts of loss from the client."
+    }
+   ],
+   "notes": "Check out this sample questionnaire. It shows the kind of questions used to gather the facts of a motor vehicle accident from the client, which you can draw on when opening a claim."
+  },
+  {
+   "layout": "content",
+   "kicker": "Claims Specialist Tasks",
+   "title": "Which Claims to Open First",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "In most cases, Attorneys will direct you to open the PIP (Personal Injury Protection) and/or UM (Uninsured/Underinsured Motorist) claims immediately after intake. These coverages are often available through the client's own insurance and can help with early medical treatment or when the at-fault party is uninsured or underinsured."
+    },
+    {
+     "type": "p",
+     "text": "However, some law firms prioritize opening the Bodily Injury (BI) claim first, especially when liability is clear and prompt communication with the at-fault party's insurer is necessary."
+    },
+    {
+     "type": "callout",
+     "text": "As a Claims Specialist, always follow firm-specific protocols and Attorney instructions regarding the order in which claims are opened."
+    }
+   ],
+   "notes": "After intake you may be directed to open PIP, UM/UIM, or Bodily Injury claims. PIP is usually opened immediately to cover early medical treatment, and UM/UIM is critical when the at-fault driver lacks insurance or carries low limits. Some firms prioritize the BI claim when liability is clear. Always follow the attorney's guidance and your firm's protocol, and when in doubt, ask."
+  },
+  {
+   "layout": "content",
+   "kicker": "Claim Filing",
+   "title": "Contacting Insurance Companies",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Determine all insurance involved. Once insurance information is identified, and depending on the firm's protocol, begin contacting the appropriate insurance companies to set up all applicable claims."
+    },
+    {
+     "type": "h",
+     "text": "Step-by-step guide in filing claims"
+    },
+    {
+     "type": "list",
+     "items": [
+      "1. Contact the Insurance Company.",
+      "2. Request to Open the Claim: the Claims Examiner will obtain all pertinent information about the case. Provide the claim details.",
+      "3. Request a Claim Number and Adjuster Info: ask for the claim number and the adjuster's full name, direct phone number, and email (if available)."
+     ]
+    }
+   ],
+   "notes": "Once you've identified all the insurance information, follow your firm's protocol and contact the appropriate companies. Request to open the claim and give the adjuster the relevant case details, such as the accident date, involved parties, policy information, and basic injury information, clearly and concisely. Then request the claim number and the adjuster's full name, direct phone number, and email for future follow-ups."
+  },
+  {
+   "layout": "content",
+   "kicker": "Claim Filing",
+   "title": "Step-by-Step Guide in Filing Claims",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "4. Confirm Communication Preferences: ask where and how to send supporting documents (Letter of Representation, Letter of Authorization, retainer agreement, police report or client statement). Confirm if they accept email, fax, or a portal upload.",
+      "5. Document the Interaction: immediately after the call, log the call in your case management system; note the date/time, the person you spoke to, and the claim number; update your team/attorney with the claim status."
+     ]
+    },
+    {
+     "type": "p",
+     "text": "The insurance company's Claims Examiner, also known as the Adjuster, assesses the validity of the claim by reviewing the facts of loss, verifying coverage, and collecting all relevant information."
+    },
+    {
+     "type": "callout",
+     "text": "We will then be notified if the insurance accepts liability for the accident."
+    }
+   ],
+   "notes": "After opening the claim, confirm where and how the insurer wants supporting documents: the Letter of Representation, the client-signed Letter of Authorization, the retainer agreement, and the police report or client statement. Some insurers won't process documents unless received in their preferred format. Then immediately log the call with the date, time, examiner's name, claim number, and next steps, and update your team. The adjuster reviews the facts of loss and coverage and decides whether the insurer accepts liability; the firm is then notified."
+  },
+  {
+   "layout": "content",
+   "kicker": "Claim Filing",
+   "title": "Things to Remember",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "If the claim is not opened during the initial call, set a follow-up reminder within 24–48 hours to confirm status and ensure progress.",
+      "Always confirm and double-check the claim number, name of adjuster (spelling), adjuster's phone number, adjuster's fax number, and adjuster's preferred mode of communication.",
+      "It is permissible to share the client's information with the client's own insurance company (PIP/UM); they probably already have it, but they may want to verify it.",
+      "As soon as possible, obtain verbal confirmation of policy limits from the insurance adjuster. This helps establish an early baseline for evaluating the case value and guides strategic decisions, such as treatment planning, negotiations, and demand preparation."
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "NEVER provide the personal information of the client when opening a third-party claim (BI). Only provide the vehicle information (make and model) if asked."
+    }
+   ],
+   "notes": "If the claim isn't opened right away, set a reminder to follow up within 24 to 48 hours. Double-check the claim number and the adjuster's name, phone, fax, and preferred communication method. Never give the client's personal information on a third-party BI claim, only vehicle make and model if asked, though sharing with the client's own PIP/UM carrier is fine. Ask for verbal policy limits early, since they set a baseline for case value, treatment planning, and negotiations."
+  },
+  {
+   "layout": "content",
+   "kicker": "Claim Filing",
+   "title": "Existing Claims",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "When contacting the insurance company, you may be informed that a claim has already been opened, either by the client, another party, or an earlier call. In this case, your role shifts to gathering key details to confirm the status and take over communication."
+    },
+    {
+     "type": "list",
+     "items": [
+      "Claim Number",
+      "Adjuster Name",
+      "Adjuster contact information (phone number and/or email)",
+      "Adjuster fax number",
+      "Additionally: Status of Liability",
+      "Policy Limits"
+     ]
+    }
+   ],
+   "notes": "Sometimes a claim has already been opened by the client, another party, or an earlier call. Your role then shifts to confirming details and taking over communication. Gather the claim number and the adjuster's name, phone or email, and fax, and ask about the current liability status and the policy limits. Log everything in the case management system and inform the attorney or team."
+  },
+  {
+   "layout": "content",
+   "kicker": "Claim Filing",
+   "title": "Claimant Designation in Wrongful Death Cases – Pre-Litigation Stage",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "At the pre-litigation stage of a Wrongful Death Claim, when opening the insurance claim, you must list the claimant as the \"Statutory Heir of the Decedent.\""
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Correct format",
+       "text": "\"[Name], Statutory Heir of [Decedent's Name]\""
+      },
+      {
+       "title": "Do NOT open the claim under",
+       "text": "\"Estate of [Decedent]\" or \"[Decedent's Name]\" alone."
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "text": "This designation ensures the insurance carrier correctly understands that the claim is being initiated by a legally recognized heir prior to any formal probate or estate proceedings."
+    }
+   ],
+   "notes": "In wrongful death cases at the pre-litigation stage, list the claimant correctly when opening the claim, for example \"John Doe, Statutory Heir of Jane Doe.\" This tells the insurer the claim is filed by a legally recognized heir even before probate. Do not list it as \"Estate of\" the decedent or under the decedent's name alone, which can cause misclassification and delays."
+  },
+  {
+   "layout": "content",
+   "kicker": "Claim Filing",
+   "title": "Claimant Designation in Wrongful Death Cases – Litigation Stage",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "At the litigation stage, your role expands to support legal claims made on behalf of both the Estate and the individual Heirs. Each serves a distinct legal purpose."
+    },
+    {
+     "type": "h",
+     "text": "Claims on Behalf of the Estate"
+    },
+    {
+     "type": "p",
+     "text": "Once an estate has been formally opened in Probate and a Personal Representative (PR) has been appointed, the law firm may assert claims on behalf of the Estate. These typically include:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Punitive Damages: to punish the at-fault party for egregious or reckless conduct.",
+      "Survival Claims: for damages the decedent incurred between the injury and their death (e.g., pain and suffering, medical bills)."
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Proper designation: \"Estate of [Decedent], by [PR's Name], Personal Representative\""
+    }
+   ],
+   "notes": "Once the estate is formally opened in probate and a Personal Representative is appointed, the firm can assert claims for the Estate, typically punitive damages and survival claims. Use the format \"Estate of John Doe, by Jane Doe, Personal Representative.\" Accurate designation reflects both the Estate's interests and the PR's legal authority, and keeps Estate claims distinct from Heir claims."
+  },
+  {
+   "layout": "content",
+   "kicker": "Claim Filing",
+   "title": "Claimant Designation in Wrongful Death Cases – Litigation Stage",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Claims on Behalf of Statutory Heirs"
+    },
+    {
+     "type": "p",
+     "text": "Heirs may also assert personal claims for their individual losses, such as:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Loss of support",
+      "Loss of companionship",
+      "Funeral expenses (in some jurisdictions)"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Proper designation: \"[Heir's Name], Statutory Heir of [Decedent]\""
+    }
+   ],
+   "notes": "While the Estate focuses on the decedent's rights, Heirs have their own claims for personal losses: loss of financial support, loss of companionship, and in some jurisdictions funeral expenses. Use the designation \"John Doe, Statutory Heir of Jane Doe\" so each Heir's claim is recorded correctly and not confused with Estate claims."
+  },
+  {
+   "layout": "section",
+   "kicker": "The Claims Specialist Role",
+   "title": "Letter of Representation (LOR)",
+   "subtitle": "Personal Injury Claims",
+   "blocks": [],
+   "notes": "Next we cover the Letter of Representation, or LOR. It is a formal declaration that the firm represents the client, sent after the Retainer Agreement is signed. It routes all communications through the legal team, protecting the client and their sensitive information so they can focus on recovery."
+  },
+  {
+   "layout": "content",
+   "kicker": "Letter of Representation",
+   "title": "Letter of Representation",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "A Letter of Representation is a formal communication, typically presented on the firm's letterhead, that notifies insurance companies and other relevant parties that an individual is being represented by an attorney. This letter is dispatched after the client has signed the Retainer Agreement."
+    },
+    {
+     "type": "p",
+     "text": "In the context of law firms, a Retainer Agreement is a legal contract between an attorney (or law firm) and a client that formalizes the terms of legal representation. It lays out what the lawyer will do, how they'll be paid, and what both parties can expect throughout the legal process."
+    }
+   ],
+   "notes": "The LOR informs all relevant parties that the client is represented by an attorney, so no direct communication occurs with the client. It is sent after the client signs the Retainer Agreement, on the firm's letterhead, with the client's information, case details, and a request that all future communication go through the attorney. Send it early to control communication and keep the case on track."
+  },
+  {
+   "layout": "content",
+   "kicker": "Letter of Representation",
+   "title": "Purpose of the LOR",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The purpose of a Letter of Representation (LOR) is to notify all relevant parties that the client is represented by legal counsel and that the firm will take over handling the claim on the client's behalf."
+    },
+    {
+     "type": "p",
+     "text": "This ensures that all communication with insurance companies and other involved entities is handled exclusively through the firm, preventing any direct contact with clients. This approach safeguards the integrity of the case and helps prevent any leak of sensitive information."
+    }
+   ],
+   "notes": "The LOR formally establishes that the law firm will handle the claim on the client's behalf. Because it is sent after the Retainer Agreement is signed, the attorney is recognized as the point of contact. Routing all communication through the attorney protects the client's interests, streamlines the process, and prevents direct contact with the client."
+  },
+  {
+   "layout": "content",
+   "kicker": "Letter of Representation",
+   "title": "LOR Recipients",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Insurance Companies (1P, 3P)",
+      "Opposing Counsels",
+      "Medical Providers",
+      "Employers",
+      "Rental Companies (if applicable)",
+      "Lien Holders / Funding Companies",
+      "Law Enforcement Agencies",
+      "Tow and Storage Companies",
+      "Subrogation Companies"
+     ]
+    }
+   ],
+   "notes": "The LOR goes to the client's own and the at-fault party's insurers, opposing counsel if litigation is involved, and medical providers so bills and records route to the firm. Employers may be notified where relevant, rental companies if the client has a rental, and lien holders or funding companies. It also goes to law enforcement agencies for reports, tow and storage companies to manage release and fees, and subrogation companies where reimbursement may be sought."
+  },
+  {
+   "layout": "content",
+   "kicker": "Letter of Representation",
+   "title": "Case Specifics: Premises Liability",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "In Premises Liability cases, both the Letter of Representation (LOR) and a Letter for Preservation of Evidence should be sent to:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "The establishment where the incident occurred (e.g., store, restaurant, property owner), and",
+      "The registered agent of the business or property owner, to ensure legal notice is properly served."
+     ]
+    }
+   ],
+   "notes": "In premises liability cases, send the LOR to the establishment and to the registered agent of the business or property owner for proper legal notice. Also send a Letter for Preservation of Evidence so security footage, maintenance records, accident reports, and photos are preserved and not destroyed or altered. The LOR establishes representation; the preservation letter protects evidence."
+  },
+  {
+   "layout": "content",
+   "kicker": "Letter of Representation",
+   "title": "Case Specifics: Dog-Bite and Government Cases",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "In Dog-Bite cases, the letter should be sent to the dog owner."
+    },
+    {
+     "type": "p",
+     "text": "In cases where the incident occurred on government-owned property or involved a government-operated vehicle (e.g., a public bus), check the specific statute for additional requirements."
+    }
+   ],
+   "notes": "In dog-bite cases, send the LOR to the dog owner, and consider a preservation letter if the dog's history or security footage matters. For incidents on government property or involving a government vehicle, a statutory notice of claim is usually required before suing because of sovereign immunity. In Florida, for example, this is the Florida Statute 768.28 Notice of Claim, or 768 Letter, which must state the intent to pursue a claim and give sufficient detail about the incident and damages."
+  },
+  {
+   "layout": "content",
+   "kicker": "Letter of Representation",
+   "title": "Case Specifics: Government Notice of Claim",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Deadlines vary from 6 months (CA, TX) to 180 days (SD) or 1 year (SC).",
+      "Detailed content is required: incident specifics, parties, damages, sum certain.",
+      "Many states impose damage caps (e.g., SC, TX, GA).",
+      "These are jurisdictional requirements: missed deadlines or insufficient info can doom your case.",
+      "The notice process often varies between state and local entities (form, delivery, recipient, caps)."
+     ]
+    }
+   ],
+   "notes": "In Florida, for example, a 768.28 Notice of Claim is sent to the relevant government entity or municipality, clearly stating the intent to pursue a claim with sufficient detail about the incident and damages. Other states have their own statutes, deadlines, and caps, so refer to the table for specifics and always check with your attorneys."
+  },
+  {
+   "layout": "content",
+   "kicker": "LOR Drafting",
+   "title": "Draft the Letter of Representation",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Use the firm's template (if there is one).",
+      "Request a sample if there's no template.",
+      "Include the name of the adjuster in the address line: \"Attn: Jane Smith\", or \"Attn: Claims Department\" if the adjuster's name is unknown."
+     ]
+    }
+   ],
+   "notes": "Use your firm's template if one is available to keep the letter consistent and complete; if not, request a sample from the firm or attorney. Include the adjuster's name in the address line, such as \"Attn: Jane Smith,\" or \"Attn: Claims Department\" if the name is unknown."
+  },
+  {
+   "layout": "content",
+   "kicker": "LOR Drafting",
+   "title": "Contents of the Letter of Representation",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Client name, Date of Loss, Claim Number, Name of Insured.",
+      "A note to inform insurance carriers that your client has injuries, and that a comprehensive demand package with medical records and expenses will be submitted later.",
+      "A note to advise insurance carriers to direct all communications to your office.",
+      "A time frame for insurance carriers to inspect the vehicle (5 days from the letter)."
+     ]
+    }
+   ],
+   "notes": "The LOR should clearly list the client name, date of loss, claim number, and name of insured. Note that the client sustained injuries and a full demand package with medical records and expenses will follow. Direct all communication to the attorney's office, with no contact with the client, and allow 5 business days from the date of the letter for the insurer to inspect the vehicle."
+  },
+  {
+   "layout": "content",
+   "kicker": "LOR Drafting",
+   "title": "Contents of the Letter of Representation",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "A request for a copy of the policy limits and any potential additional coverage.",
+      "A request for preservation if there are videos, reports, surveillance footage, etc.",
+      "A request for a copy of the Declaration Page for all the applicable policies."
+     ]
+    }
+   ],
+   "notes": "The LOR also requests a copy of the policy limits and asks about any additional coverage, asks for preservation of evidence such as videos, reports, or surveillance footage, and requests the Declaration Page for all applicable policies."
+  },
+  {
+   "layout": "content",
+   "kicker": "LOR Drafting",
+   "title": "Sending the LOR",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Send the Letter of Representation via the entity's preferred mode of communication."
+    },
+    {
+     "type": "list",
+     "items": [
+      "Include the Claim Number in the subject line. In the absence of a Claim Number, a Policy Number can take its place.",
+      "Include the Date of Loss."
+     ]
+    }
+   ],
+   "notes": "Always send the LOR using the entity's preferred communication method, whether email, fax, or portal. Put the claim number in the subject line, or the policy number if there's no claim number yet, and mention the date of loss for easy reference and tracking."
+  },
+  {
+   "layout": "content",
+   "kicker": "LOR Drafting",
+   "title": "LOR Acknowledgment",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Typically, the insurance companies will send us an Acknowledgement Letter confirming receipt of the Letter of Representation."
+    },
+    {
+     "type": "callout",
+     "text": "LOR Acknowledgement is usually received within 24–48 hours. Follow up within 2–3 days if necessary."
+    }
+   ],
+   "notes": "Insurance companies usually send an Acknowledgement Letter within 24 to 48 hours after receiving the LOR, confirming they've recorded our representation. If no response arrives within 2 to 3 business days, follow up to ensure proper documentation and claim progression."
+  },
+  {
+   "layout": "content",
+   "kicker": "LOR Acknowledgment",
+   "title": "LOR Acknowledgment",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The LOR Acknowledgment would, at times, provide you with the following information:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Statement of Insurance Disclosure",
+      "Coverage for loss",
+      "Policy Limit"
+     ]
+    }
+   ],
+   "notes": "When we receive an LOR Acknowledgment, it may include a Statement of Insurance Disclosure, confirmation of coverage for the loss, and the policy limits for applicable coverage. Always review the acknowledgment thoroughly and update the case file accordingly."
+  },
+  {
+   "layout": "content",
+   "kicker": "LOR Acknowledgment",
+   "title": "Statement of Insurance Disclosure",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "While some jurisdictions require insurance companies to disclose this information upon request, many insurers will first ask for more case-specific details before releasing the disclosures. This may include:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "A Police Report or Incident Narrative",
+      "Basic medical documentation or bills",
+      "Confirmation of representation"
+     ]
+    }
+   ],
+   "notes": "Some jurisdictions mandate disclosure of policy limits and coverage on request, but many insurers withhold this until you provide supporting documentation, such as a police report or incident narrative, initial medical records or bills, and confirmation that the firm represents the client. Be ready to send these quickly to avoid delays."
+  },
+  {
+   "layout": "section",
+   "kicker": "The Claims Specialist Role",
+   "title": "Declarations Page",
+   "subtitle": "Personal Injury Claims",
+   "blocks": [],
+   "notes": "Let's talk about the Declarations Page and its relevance in personal injury claims, and why it matters when handling claims."
+  },
+  {
+   "layout": "content",
+   "kicker": "Declarations Page",
+   "title": "Certified Copy of Policy",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The Certified Copy of Policy, also known as the Declarations Page, is a document that includes coverage details and limits, though obtaining this information from the defendant's insurance companies may be challenging due to required documentation."
+    }
+   ],
+   "notes": "The Declarations Page outlines the types of coverage and policy limits available. Getting it from the defendant's insurer can be challenging, since carriers often require a formal written request, proof of representation, and supporting case documents like the police report. Always follow up and document requests to keep a paper trail."
+  },
+  {
+   "layout": "content",
+   "kicker": "Declarations Page",
+   "title": "Declarations Pages",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Declarations Page: in essence, a blueprint of the policy, providing critical details at a glance. The components of a declarations page:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Policyholder's Name and Address",
+      "Policy Number",
+      "Policy Period",
+      "Insured Vehicles",
+      "Coverage and Limits",
+      "Premium and Discounts",
+      "Deductibles",
+      "Additional Insured or Excluded Drivers",
+      "Endorsements"
+     ]
+    }
+   ],
+   "notes": "Think of the Declarations Page as the blueprint of the policy, a snapshot of the most important details: policyholder name and address, policy number and period, insured vehicles, coverages and limits such as BI, UM, and PIP, premium and discounts, deductibles, additional or excluded drivers, and endorsements. Use it to verify coverage and guide your next steps."
+  },
+  {
+   "layout": "content",
+   "kicker": "Declarations Page",
+   "title": "Example Declarations Page",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The slide showed a sample auto policy declarations page, with the policyholder, policy number, policy period, and insured vehicle details."
+    }
+   ],
+   "notes": "Here is an example of a declarations page. Notice where the policyholder's details, the policy number, the policy period, and the insured vehicles appear, since you'll check each of these on real files."
+  },
+  {
+   "layout": "content",
+   "kicker": "Declarations Page",
+   "title": "Example Declarations Page (continued)",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The slide showed the rest of the sample declarations page, including the coverages and their policy limits."
+    }
+   ],
+   "notes": "Here's the rest of the document. Notice that this page contains the policy limits for each coverage, which is the information we most need when evaluating a claim."
+  },
+  {
+   "layout": "content",
+   "kicker": "Declarations Page",
+   "title": "Information Verification",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Carefully review the Declarations Pages to verify all listed information."
+    },
+    {
+     "type": "list",
+     "items": [
+      "Policyholder's Name and Address: At the top of the document, you will see the name and address of the policyholder. If the vehicle is co-owned or if there are additional insured drivers, their names will also be included.",
+      "Policy Number: Unique identification number.",
+      "Policy Period: Coverage effective dates and duration."
+     ]
+    }
+   ],
+   "notes": "Check that the policyholder's name and address match your client or the relevant party, and look for co-owners or additional insured drivers. Reference the policy number in all communications with the insurer. Confirm the policy period shows coverage was active on the date of loss, which is crucial to whether a claim can be covered. Also verify the listed vehicle matches the one in the incident."
+  },
+  {
+   "layout": "content",
+   "kicker": "Declarations Page",
+   "title": "Information Verification",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Insured Vehicles: Details of the car(s) insured under the policy: the year, make and model, and vehicle identification number (VIN).",
+      "Coverage and Limits: Types of coverage applicable to the policy (like liability, collision and comprehensive).",
+      "Premium and Discounts: Premium is determined by various factors, including the car's make and model, chosen coverage and deductibles, and any qualified discount."
+     ]
+    }
+   ],
+   "notes": "Check the insured vehicle's year, make, model, and VIN to confirm the vehicle in the accident is covered. Review the coverage section (liability, collision, comprehensive, PIP, UM/UIM) and the limit amounts to understand compensation boundaries. Note the premium, which depends on vehicle type, coverage, and deductibles, and any discounts applied."
+  },
+  {
+   "layout": "content",
+   "kicker": "Declarations Page",
+   "title": "Information Verification",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Deductibles",
+       "text": "Out-of-pocket amount that the insured person must pay before their insurance policy starts paying for covered expenses."
+      },
+      {
+       "title": "Additional Insured / Excluded Drivers",
+       "text": "Some policies may list additional drivers covered under the policy or specify certain individuals who are not covered. It's crucial to verify this section to ensure everyone who needs to be insured is indeed covered."
+      },
+      {
+       "title": "Endorsements",
+       "text": "If there are added optional coverages or special policy modifications, they will be listed here. These can include roadside assistance, rental car reimbursement or GAP insurance."
+      }
+     ]
+    }
+   ],
+   "notes": "Review deductibles carefully, since they can affect the payout. Verify whether additional drivers are covered or excluded, which is critical if the driver in the incident wasn't listed. Look for optional coverages such as roadside assistance, rental reimbursement, or GAP insurance, which may matter for the client's expenses after the accident."
+  },
+  {
+   "layout": "content",
+   "kicker": "Understanding Coverages",
+   "title": "Understanding Coverages",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Bodily Injury",
+       "text": "If an individual is responsible for an accident that leads to injuries, Bodily Injury Liability will protect them by covering the damages for which they may be legally accountable after a car accident."
+      },
+      {
+       "title": "Property Damage",
+       "text": "If a person is at fault for an accident that results in damage to someone else's vehicle or property, Property Damage insurance will pay for the repair costs or the payoff for vehicles that are totaled, all within the limits of the policy."
+      },
+      {
+       "title": "No-fault Coverage (PIP)",
+       "text": "Covers medical expenses for the insured and passengers after a car accident, regardless of fault."
+      }
+     ]
+    }
+   ],
+   "notes": "Bodily Injury Liability covers the injuries the at-fault insured causes, paying the injured party's medical expenses and other damages. Property Damage coverage pays for damage the insured causes to others' property, up to the limits. No-fault PIP or medical payments coverage pays medical expenses for the insured and passengers regardless of fault, giving immediate coverage."
+  },
+  {
+   "layout": "content",
+   "kicker": "Understanding Coverages",
+   "title": "Understanding Coverages",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Comprehensive Coverage",
+       "text": "Pays for damages caused by events considered to be outside of your control, like theft, vandalism, hitting an animal, glass breakage, fire, and weather-related incidents (hail)."
+      },
+      {
+       "title": "Collision Coverage",
+       "text": "Pays for the repair or replacement of your car if it sustains damage in an accident involving another vehicle or an object, such as a fence or tree. If you are leasing or financing your vehicle, this insurance is mandatory according to the terms of the agreement."
+      }
+     ]
+    }
+   ],
+   "notes": "Comprehensive coverage protects against non-collision damage like theft, vandalism, natural disasters, or hitting an animal. Collision coverage pays for damage from a collision with another vehicle or object, and it is required for leased or financed vehicles."
+  },
+  {
+   "layout": "content",
+   "kicker": "Understanding Coverages",
+   "title": "Understanding Coverages",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Uninsured Motorist Coverage (UM)",
+       "text": "A type of auto insurance coverage that protects you when you're involved in an accident with a driver who doesn't have liability insurance."
+      },
+      {
+       "title": "Underinsured Motorist Coverage (UIM)",
+       "text": "A type of auto insurance coverage that protects the driver and passengers when the at-fault driver has insurance, but not enough to cover all damages. It works hand-in-hand with Uninsured Motorist Coverage (UM) but serves a different purpose."
+      }
+     ]
+    }
+   ],
+   "notes": "UM coverage protects you when the at-fault driver has no liability insurance, so you're not left without compensation. UIM coverage fills the gap when the at-fault driver has insurance but not enough to cover the full damages or injuries."
+  },
+  {
+   "layout": "content",
+   "kicker": "Understanding Coverages",
+   "title": "Obtaining Coverage Information",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "PIP / 1P",
+       "text": "Coverage and limits are easily obtained."
+      },
+      {
+       "title": "3P / BI",
+       "text": "They typically do not provide coverage immediately and often request additional information or documents first. BI adjusters conduct their own research or background investigations."
+      }
+     ]
+    }
+   ],
+   "notes": "First-party PIP coverage information is straightforward to obtain. Third-party BI coverage usually requires more documentation, and BI adjusters often do their own background research and request police reports, medical bills, or statements before confirming coverage. Be ready for these requests and follow up so they have what they need."
+  },
+  {
+   "layout": "content",
+   "kicker": "Understanding Policies and Limits",
+   "title": "Policy Limits",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Policy Limits refer to the maximum amount an insurance company will pay under a specific coverage type in the event of a claim. Think of it as the \"cap\" or \"ceiling\" of what the policy will pay out."
+    },
+    {
+     "type": "h",
+     "text": "Types of Policy Limits"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Per Person: Max coverage for an individual injured.",
+      "Per Accident/Occurrence: Max for a single event, regardless of how many people are affected.",
+      "Aggregate Limit: The total amount the insurer will pay during the policy term (usually one year).",
+      "CSL (Combined Single Limit): One total payout amount per accident for all claims (injury + property)."
+     ]
+    }
+   ],
+   "notes": "Policy limits are the cap on what an insurer will pay under a coverage. A per-person limit, for example $100,000, caps payment for one injured person. A per-accident limit, such as $300,000, caps the total for all injuries in one accident. An aggregate limit caps all claims over the policy term, and a Combined Single Limit, such as $500,000, is one amount covering both injury and property damage per accident. Always clarify the type of limit with the adjuster."
+  },
+  {
+   "layout": "content",
+   "kicker": "Understanding Policies and Limits",
+   "title": "Split Limits (Per Person / Per Accident)",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Limit Type — What It Means"
+    },
+    {
+     "type": "list",
+     "items": [
+      "$100,000 per person — Max the insurer will pay for one person's injuries",
+      "$300,000 per accident — Max for all injured parties combined in one accident",
+      "$50,000 Property Damage — Max for damage to other people's property"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "This is the most common structure in personal auto insurance policies. Example: $100,000 / $300,000 / $50,000 (Bodily Injury per person / Bodily Injury per accident / Property Damage)."
+    }
+   ],
+   "notes": "Split limits are the most common structure in personal auto policies. In $100,000 / $300,000 / $50,000, the insurer pays up to $100,000 for one person's injuries, up to $300,000 for all injured people in the accident, and up to $50,000 for damage to others' property. Understanding these numbers is crucial when reviewing a policy or handling claims."
+  },
+  {
+   "layout": "content",
+   "kicker": "Understanding Policies and Limits",
+   "title": "CSL (Combined Single Limit)",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "With CSL, there's just one big pot of money available per accident, with no individual caps."
+    },
+    {
+     "type": "h",
+     "text": "Example: $300,000 CSL"
+    },
+    {
+     "type": "list",
+     "items": [
+      "This can be used for any combination of injuries and property damage.",
+      "It doesn't matter if one person's injuries are higher than another's; there's no per-person cap."
+     ]
+    }
+   ],
+   "notes": "With a Combined Single Limit there is one total amount per accident covering both bodily injury and property damage, with no individual caps. With a $300,000 CSL, the insurer pays up to $300,000 for all damages in the accident. CSL is simpler, but make sure the total is sufficient for all potential claims. Compare it with split limits on the next slide."
+  },
+  {
+   "layout": "content",
+   "kicker": "Understanding Policies and Limits",
+   "title": "Per Person / Per Accident",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Limit Type — What It Means"
+    },
+    {
+     "type": "list",
+     "items": [
+      "$100,000 per person — Max the insurer will pay for one person's injuries",
+      "$300,000 per accident — Max for all injured parties combined in one accident",
+      "$50,000 Property Damage — Max for damage to other people's property"
+     ]
+    },
+    {
+     "type": "p",
+     "text": "The slide also showed sample declarations pages illustrating how these limits are specified in a policy."
+    }
+   ],
+   "notes": "Check out these declarations pages to see how the limits are specified in the policy. A split-limit policy lists separate per-person, per-accident, and property damage amounts, while a CSL policy lists a single figure."
+  },
+  {
+   "layout": "content",
+   "kicker": "Understanding Policies and Limits",
+   "title": "Aggregate Limits",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "An Aggregate Limit is the maximum total amount an insurance company will pay for all claims during a policy term (usually one year)."
+    },
+    {
+     "type": "h",
+     "text": "Limit Type — Amount · What It Means"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Per occurrence — $1,000,000 · Max for one incident (e.g., customer slips and falls)",
+      "Aggregate limit — $2,000,000 · Max for all claims combined during policy year"
+     ]
+    },
+    {
+     "type": "h",
+     "text": "Where you'll see aggregate limits"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Commercial General Liability (CGL)",
+      "Professional Liability / Errors & Omissions",
+      "Umbrella or Excess Liability Policies",
+      "Sometimes in PIP or MedPay in no-fault states"
+     ]
+    }
+   ],
+   "notes": "An aggregate limit is the maximum an insurer will pay for all claims combined during the policy term. With a $2,000,000 aggregate, the policy pays up to that total for the year no matter how many claims are made. You'll see these in commercial general liability, professional liability, umbrella or excess policies, and sometimes PIP or MedPay in no-fault states. Always confirm whether one applies, because once the cap is reached nothing more is paid."
+  },
+  {
+   "layout": "content",
+   "kicker": "Understanding Policies and Limits",
+   "title": "Umbrella Policies",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "An Umbrella Policy is extra liability coverage that kicks in after the limits of underlying policies (like auto, homeowners, or commercial liability) have been exhausted."
+    },
+    {
+     "type": "h",
+     "text": "Example scenario"
+    },
+    {
+     "type": "list",
+     "items": [
+      "At-fault driver's auto policy has $100,000 bodily injury liability.",
+      "Your client's damages are $250,000.",
+      "The driver also has a $1,000,000 umbrella policy.",
+      "You recover $100,000 from auto liability and $150,000 from the umbrella policy.",
+      "Total recovery: $250,000."
+     ]
+    }
+   ],
+   "notes": "An umbrella policy adds liability coverage once the underlying policy limits are exhausted. In the example, the auto policy pays $100,000 and the umbrella pays the remaining $150,000, fully covering the client's $250,000 in damages. Always check whether the at-fault party has an umbrella policy when damages exceed the initial limits."
+  },
+  {
+   "layout": "content",
+   "kicker": "Understanding Liability",
+   "title": "Goal: Get the BI Insurance Company to Accept Liability",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Liability Determination means the insurance company acknowledges their insured is at fault for the incident.",
+      "Sometimes, this is clearly stated in the Acknowledgment Letter or early communications.",
+      "Most of the time, though, it's not volunteered; you'll need to follow up consistently to confirm."
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Pro Tip: No matter how obvious the accident seems, insurance companies won't always admit fault without pressure. That's where your follow-up efforts come in."
+    }
+   ],
+   "notes": "Our main goal here is to get the BI insurance company to accept liability, meaning they acknowledge their insured is at fault. Sometimes they say so in the acknowledgment letter or early communications, but most of the time they won't volunteer it. That's why consistent follow-up is essential: no matter how obvious the accident seems, insurers don't always admit fault without a nudge."
+  },
+  {
+   "layout": "content",
+   "kicker": "Understanding Liability",
+   "title": "Fault",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "In Personal Injury Law, the individual deemed \"at fault\" for an incident holds legal responsibility for the resulting harm. Therefore, in the context of a car accident, the person responsible for the crash is usually liable for any injuries and property damage related to the accident."
+    },
+    {
+     "type": "h",
+     "text": "To get compensation, an injured party has to prove"
+    },
+    {
+     "type": "list",
+     "items": [
+      "The other party wasn't careful.",
+      "The other party's conduct caused the injuries.",
+      "You suffered losses (like vehicle damage, injuries, and lost income)."
+     ]
+    }
+   ],
+   "notes": "The at-fault party is legally responsible for the harm caused; in a car accident that usually means the injuries and property damage. To get compensation, the injured party must prove negligence (the other party wasn't careful), causation (their conduct caused the injuries), and losses such as vehicle damage, injuries, or lost income."
+  },
+  {
+   "layout": "content",
+   "kicker": "Understanding Liability",
+   "title": "Liability Investigation / Determination",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Purpose: To determine who is at fault for the incident and, ultimately, whether the insurance company will accept liability and pay damages."
+    },
+    {
+     "type": "h",
+     "text": "What is a liability investigation?"
+    },
+    {
+     "type": "p",
+     "text": "It's the insurance adjuster's process of collecting and reviewing evidence to decide:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Who caused the accident?",
+      "Was it fully or partially their insured's fault?",
+      "Is there shared (comparative) liability?"
+     ]
+    }
+   ],
+   "notes": "The liability investigation determines who is at fault and whether the insurer will accept liability and pay damages. It is the adjuster's process of gathering and reviewing evidence to decide who caused the accident, whether it was fully or partly their insured's fault, and whether liability is shared."
+  },
+  {
+   "layout": "content",
+   "kicker": "Understanding Liability",
+   "title": "Liability Investigation / Determination",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Step — Details"
+    },
+    {
+     "type": "list",
+     "items": [
+      "1. Claim Reported — The insured (at-fault party) or claimant reports the incident.",
+      "2. Initial Contact — Adjuster contacts all involved parties to gather basic info.",
+      "3. Collect Statements — Adjuster gets recorded or written statements from the drivers and witnesses.",
+      "4. Review Police Report — Police report often gives a preliminary view of fault.",
+      "5. Analyze Evidence — Photos, dashcams, CCTV, accident reconstruction if needed.",
+      "6. Apply State Laws — Determines fault based on state negligence laws (e.g., comparative, contributory).",
+      "7. Liability Decision — Adjuster issues a determination: accepts full, partial, or denies liability."
+     ]
+    }
+   ],
+   "notes": "The investigation follows seven steps: the claim is reported, the adjuster contacts all parties, collects recorded or written statements, reviews the police report, analyzes evidence such as photos, dashcams, and CCTV, applies the state's negligence laws, and finally issues a decision accepting full or partial liability, or denying it."
+  },
+  {
+   "layout": "content",
+   "kicker": "Understanding Liability",
+   "title": "Liability Acceptance",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "When an insurance company accepts liability, they are:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Admitting their insured is at fault",
+      "Confirming their policy provides coverage for the incident",
+      "Opening the door to settlement negotiations"
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Accepted Liability → Client Treats → Demand"
+    }
+   ],
+   "notes": "When an insurer accepts liability, they admit their insured is at fault, confirm their policy covers the incident, and open the door to settlement negotiations. After that, the client treats, and once treatment is done we prepare the demand based on the damages, injuries, and losses."
+  },
+  {
+   "layout": "content",
+   "kicker": "Understanding Liability",
+   "title": "Case on Hold (Temporarily)",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Once liability is accepted:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Pause case progression while the client completes medical treatment.",
+      "The client is encouraged to continue treating consistently to maximize recovery and exhaust available policy limits.",
+      "During this time, gather medical records and bills, and monitor treatment progress."
+     ]
+    }
+   ],
+   "notes": "Once liability is accepted, hold further steps until the client completes medical treatment. Encourage consistent treatment for maximum recovery and to make full use of the available policy limits. Use this pause to collect medical records and bills and track treatment progress for the settlement stage."
+  },
+  {
+   "layout": "content",
+   "kicker": "Understanding Liability",
+   "title": "Next Step: Demand",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Once treatment is complete:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "You will calculate total damages (medical expenses, lost wages, pain & suffering, etc.).",
+      "Then, you file the demand package to initiate settlement negotiations."
+     ]
+    }
+   ],
+   "notes": "Once treatment is complete, add up medical expenses, lost wages, pain and suffering, and other applicable damages. Then prepare and submit the demand package to the insurer to start settlement negotiations. This step is critical to securing a fair settlement."
+  },
+  {
+   "layout": "content",
+   "kicker": "Understanding Liability",
+   "title": "Why This Matters",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "No liability = no payout. Liability acceptance ensures the policy will cover damages.",
+      "The treatment period is critical: it's the foundation of the claim's value.",
+      "Premature demands can leave money on the table if treatment is ongoing."
+     ]
+    }
+   ],
+   "notes": "Without liability acceptance there's no assurance the policy will pay. The treatment period directly drives the claim's value, so thorough, complete treatment makes a stronger claim. Filing a demand before treatment is complete can leave money on the table because the full damages aren't captured."
+  },
+  {
+   "layout": "content",
+   "kicker": "Understanding Liability",
+   "title": "Get Written Confirmation",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Once an insurance company admits liability, it's essential to obtain a written confirmation to:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Properly document the claim file",
+      "Avoid future disputes or reversals",
+      "Ensure clarity on the next steps (treatment, demand, negotiation)"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Key Takeaway: An admission of liability is a critical milestone, but it's just one part of a successful claim. Strong documentation of injuries, treatment, and damages is still essential to maximize recovery."
+    }
+   ],
+   "notes": "Once liability is accepted, get written confirmation from the insurer to document the claim, avoid disputes or reversals, and make the next steps clear. Liability acceptance is only one piece of the puzzle; thorough documentation of injuries, treatment, and damages is still essential to a fair settlement."
+  },
+  {
+   "layout": "content",
+   "kicker": "Understanding Liability",
+   "title": "Partial Liability",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Partial Liability means that more than one party shares responsibility for causing the accident, possibly including your client. In cases of partial liability, the injured party's compensation may be reduced based on their percentage of fault."
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Pure Comparative Negligence",
+       "text": "Damages are reduced by the plaintiff's % of fault (e.g., 20% at fault = 80% recovery)."
+      },
+      {
+       "title": "Modified Comparative Negligence",
+       "text": "Plaintiff can only recover if less than 50% or 51% at fault (varies by state)."
+      }
+     ]
+    }
+   ],
+   "notes": "Partial liability means more than one party, possibly including your client, shares responsibility. The injured party's compensation is reduced by their percentage of fault. Under pure comparative negligence, a client 20% at fault recovers 80%. Under modified comparative negligence, they recover only if less than 50% or 51% at fault, depending on the state."
+  },
+  {
+   "layout": "content",
+   "kicker": "Understanding Liability",
+   "title": "Liability vs. Coverage",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "When liability is admitted",
+       "text": "They accept that their insured caused the accident. Their liability policy will provide coverage, within its limits."
+      },
+      {
+       "title": "It doesn't guarantee a \"good case\"",
+       "text": "Liability acceptance does not automatically mean the case will result in a high-value settlement, that all damages will be fully covered, or that the claim will be quick or easy."
+      }
+     ]
+    }
+   ],
+   "notes": "When the at-fault party's insurer accepts liability, they agree their insured caused the accident and their policy will cover damages within its limits. But be cautious: it doesn't guarantee a strong or high-value case, doesn't mean all damages will be paid in full, and negotiations may still take time."
+  },
+  {
+   "layout": "content",
+   "kicker": "Understanding Liability",
+   "title": "Liability Accepted – Coverage Denied",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "An insurance company may admit that their insured caused the accident (liability) but still deny coverage due to policy exclusions, lapses, or other coverage issues."
+    },
+    {
+     "type": "h",
+     "text": "Common reasons for coverage denial"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Policy Lapsed: The at-fault driver didn't pay premiums; the policy was inactive at the time of the crash.",
+      "Excluded Driver: The person driving wasn't listed or was specifically excluded from the policy.",
+      "Vehicle Not Covered: The vehicle involved wasn't on the policy.",
+      "Intentional Acts: Policy doesn't cover deliberate or criminal behavior.",
+      "Out-of-Scope Use: Using a personal vehicle for commercial purposes without proper coverage."
+     ]
+    }
+   ],
+   "notes": "An insurer can admit its insured caused the accident and still deny coverage. Common reasons are a lapsed policy, an excluded or unlisted driver, a vehicle not on the policy, intentional or illegal acts, and using a personal vehicle for business without the right coverage. Always verify policy status and terms early in the case."
+  },
+  {
+   "layout": "content",
+   "kicker": "Understanding Liability",
+   "title": "Important Considerations",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Factor — Explanation"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Policy Limits — The insurer may admit fault but only pay up to the limits of the policy",
+      "Causation Still Matters — You still need to prove that the accident caused your client's injuries",
+      "Medical Necessity — The treatment must be reasonable and related to the accident",
+      "Comparative Fault Possibility — In some states, partial fault can still reduce recovery"
+     ]
+    }
+   ],
+   "notes": "Even with liability accepted, payment is capped by the policy limits. You must still link the injuries directly to the accident, show the treatment was necessary and accident-related, and remember that in some states the client's partial fault can reduce compensation. You still have to build a strong case to maximize recovery."
+  },
+  {
+   "layout": "content",
+   "kicker": "Understanding Liability",
+   "title": "Partial Liability",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "Example: If damages total $100,000 and your client is found 25% at fault, they may recover $75,000."
+    },
+    {
+     "type": "h",
+     "text": "Common scenarios of partial liability"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Rear-end collision where the client stopped suddenly without warning",
+      "Intersection accidents with both parties violating traffic rules",
+      "Pedestrian cases where jaywalking or distraction contributed",
+      "Left-turn accidents with unclear right-of-way"
+     ]
+    }
+   ],
+   "notes": "If damages are $100,000 and the client is 25% at fault, they recover $75,000. Shared fault often arises in sudden-stop rear-end collisions, intersection crashes where both parties broke rules, pedestrian cases involving jaywalking or distraction, and left-turn accidents with disputed right-of-way. Understanding shared fault helps set realistic expectations about recovery."
+  },
+  {
+   "layout": "content",
+   "kicker": "Understanding Liability",
+   "title": "Liability Denial",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Denial of allegation by insurer or defendant"
+    },
+    {
+     "type": "p",
+     "text": "When the insurer or defendant denies responsibility, it means:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "They do not admit fault",
+      "They challenge the facts, the severity, or the causation of injuries",
+      "They may force the case into dispute resolution or litigation"
+     ]
+    },
+    {
+     "type": "h",
+     "text": "What you must prove"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Duty of Care: Defendant owed a legal duty (e.g., to drive safely)",
+      "Breach of Duty: Defendant failed to uphold that duty",
+      "Causation: The breach caused the accident and injuries",
+      "Damages: There are quantifiable losses (medical bills, pain, lost wages, etc.)"
+     ]
+    }
+   ],
+   "notes": "A denial means the insurer or defendant doesn't admit fault and disputes the facts, injury severity, or causation, which can lead to dispute resolution or litigation. To move forward, you must prove duty of care, breach of that duty, causation, and documented damages. The goal is to build a strong case that overcomes the denial."
+  },
+  {
+   "layout": "content",
+   "kicker": "Understanding Liability",
+   "title": "Liability Disputes: What Happens During a Dispute",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Evidence Gathering: Collect police reports, medical records, photos, statements, etc.",
+      "Negotiation Attempts: Re-engage with adjusters, present findings, or escalate to supervisor/legal.",
+      "Pre-Litigation Demand: Send a comprehensive demand to pressure settlement before litigation.",
+      "Litigation: If there is no resolution, the case may proceed to a lawsuit."
+     ]
+    }
+   ],
+   "notes": "During a dispute, gather all supporting documents, re-engage the adjuster with updated evidence or escalate to a supervisor, and send a strong pre-litigation demand to prompt resolution. If it's still unresolved, the case moves to formal legal action. Staying organized and persistent can often avoid trial."
+  },
+  {
+   "layout": "content",
+   "kicker": "Understanding Liability",
+   "title": "Liability Disputes",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "A Liability Dispute occurs when the insurance company or defendant denies full or partial responsibility for the accident. This can delay claim resolution and may require additional evidence or legal escalation."
+    },
+    {
+     "type": "h",
+     "text": "Reason for Denial — Explanation"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Conflicting Statements — Drivers give different versions of the event",
+      "Lack of Evidence — No clear video, photos, or independent witnesses",
+      "Comparative Negligence — Insurer argues your client is partially at fault (shared liability)",
+      "No Police Report or Inconclusive — Report is missing, vague, or doesn't clearly assign fault",
+      "Coverage Denial — Even if fault is clear, insurer might argue no coverage applies"
+     ]
+    }
+   ],
+   "notes": "A liability dispute is when the insurer or defendant refuses to accept full or partial fault, slowing resolution and often requiring more evidence or legal pressure. Common reasons include conflicting driver statements, lack of evidence, claims of comparative negligence, a missing or inconclusive police report, and coverage denial. The more solid your evidence, the less room for dispute."
+  },
+  {
+   "layout": "content",
+   "kicker": "Understanding Liability",
+   "title": "How to Handle Liability Disputes",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "1. Request Detailed Denial: Ask the adjuster for a written explanation of the liability dispute and what evidence they are relying on.",
+      "2. Strengthen Your Evidence: Secure surveillance or dashcam footage; get witness affidavits or statements; highlight damage patterns (point of impact, direction of travel).",
+      "3. Leverage the Legal Team: Escalate the dispute to the attorney; file a pre-litigation demand with documentation; prepare for potential litigation or arbitration.",
+      "4. Educate the Client: \"The insurance company is disputing liability. We're working to gather stronger evidence and may need to move this to legal action if they remain unwilling to accept fault.\""
+     ]
+    }
+   ],
+   "notes": "First, ask the adjuster for a written reason and the evidence behind it. Then strengthen your evidence with footage, witness statements, and vehicle damage patterns. Escalate to the attorney, send a formal pre-litigation demand, and prepare for litigation or arbitration. Keep the client informed that we're building stronger evidence and may take legal action if needed."
+  },
+  {
+   "layout": "content",
+   "kicker": "Understanding Liability",
+   "title": "Liability Acceptance – Post Lawsuit",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "After filing a lawsuit and forcing the insurance company to put up real evidence on liability, they often pivot to focus on causation and damages."
+    },
+    {
+     "type": "h",
+     "text": "Why this happens"
+    },
+    {
+     "type": "list",
+     "items": [
+      "The adjuster now has to back up the liability denial in court, which may not be easy.",
+      "Liability evidence often doesn't hold up under scrutiny (e.g., weak witness statements, poor photos, conflicting police reports).",
+      "Defense shifts to: \"Okay, maybe our driver was at fault… but your client wasn't really injured\" or \"Your client over-treated or had pre-existing conditions.\""
+     ]
+    }
+   ],
+   "notes": "Once suit is filed and the insurer must prove its liability position, it often shifts focus to causation and damages instead of fault. Their denial often can't stand up in court because the evidence is weak. Expect defense arguments like \"your client wasn't really injured\" or \"the treatment was excessive or unrelated.\""
+  },
+  {
+   "layout": "content",
+   "kicker": "Understanding Liability",
+   "title": "Liability Follow-Ups – BI (Defendant)",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Purpose: To confirm the at-fault party's insurance position on liability and ensure prompt progression of the claim."
+    },
+    {
+     "type": "h",
+     "text": "Routine follow-up process"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Consistent contact with the adjuster. Frequency: every 5 business days or as needed based on the case status. Method: call, email, or message via carrier portals.",
+      "Script example: \"Hi [Adjuster Name], just checking in on the liability review for claim #[Claim Number]. Have there been any updates on acceptance or further investigation?\"",
+      "Push for written confirmation: request a written liability determination (acceptance or denial) and clarify if any further investigation or documents are delaying the decision.",
+      "Ask: \"Is liability currently under investigation or pending supervisor review?\""
+     ]
+    }
+   ],
+   "notes": "Follow up with the BI adjuster every 5 business days or as needed, by phone, email, or carrier portal, staying professional, consistent, and clear. Use a script like: \"Hi, I'm following up on the liability review for this claim. Are there any updates on liability acceptance or pending investigation?\" Push for a written determination and find out what, if anything, is holding up the decision."
+  },
+  {
+   "layout": "content",
+   "kicker": "Understanding Liability",
+   "title": "Escalation Protocol",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "If there is no progress after multiple attempts:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Escalate to the adjuster's supervisor",
+      "Flag the file internally for legal team review if stalling continues",
+      "Consider a certified demand for liability position if necessary"
+     ]
+    }
+   ],
+   "notes": "Escalate when there's no progress after multiple follow-ups. Contact the adjuster's supervisor, request a review of the delay, and document the date, time, and method of contact. Flag the file for the legal team or case manager, highlighting repeated delays. If stalling continues, consider a formal certified letter requesting a written liability determination."
+  },
+  {
+   "layout": "content",
+   "kicker": "Liability and Coverage",
+   "title": "Liability and Coverage Guide",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Liability Accepted: Admit that their insured was at fault.",
+      "Liability Denied: Deny that their insured was at fault.",
+      "Coverage Accepted: There is coverage to pay for the damages.",
+      "Coverage Denied: There is no coverage to pay for the damages."
+     ]
+    }
+   ],
+   "notes": "Liability accepted means the insurer acknowledges its insured caused the accident. Liability denied means it rejects responsibility. Coverage accepted means there is coverage under the policy to pay damages, and coverage denied means there isn't, which can happen even when liability is accepted, because of exclusions, lapses, or other issues."
+  },
+  {
+   "layout": "content",
+   "kicker": "Liability and Coverage",
+   "title": "Liability and Coverage Guide",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Liability Denied – Coverage Accepted",
+       "text": "The insurance carrier denies that their insured caused the accident, but there is coverage."
+      },
+      {
+       "title": "Liability Denied – Coverage Denied",
+       "text": "The insurance carrier denies that their insured caused the accident, and there is no coverage."
+      },
+      {
+       "title": "Denied Coverage",
+       "text": "Lapsed policy; canceled/inactive policy; unlisted vehicle/driver."
+      }
+     ]
+    }
+   ],
+   "notes": "When liability is denied but coverage is accepted, the insurer disputes fault but not the coverage terms. When both are denied, the insurer disputes fault and says there's no coverage. Coverage is commonly denied because the policy lapsed for unpaid premiums, was canceled or inactive, or the vehicle or driver wasn't listed or was excluded."
+  },
+  {
+   "layout": "section",
+   "kicker": "The Claims Specialist Role",
+   "title": "Ridesharing Companies",
+   "subtitle": "Personal Injury Claims",
+   "blocks": [],
+   "notes": "Next we look at ridesharing companies such as Uber and Lyft. Claims involving these drivers follow special insurance rules, and the coverage depends on what the driver was doing in the app at the time of the accident."
+  },
+  {
+   "layout": "content",
+   "kicker": "Ridesharing Companies",
+   "title": "Understanding Transportation Network Companies (TNCs) and Their Coverages",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Transportation Network Companies (TNCs), such as Uber, Lyft, and Grab, are platforms that connect passengers with drivers using a smartphone-based app. These companies do not own the vehicles or directly employ the drivers; instead, they operate as technology intermediaries, facilitating ride requests between users and independent drivers."
+    }
+   ],
+   "notes": "TNCs like Uber, Lyft, and Grab are digital platforms linking passengers with independent drivers through smartphone apps. They don't own the vehicles or employ the drivers, who are typically independent contractors using their own cars. The TNC runs the app, matches riders and drivers, and processes payments, with pricing based on time, distance, and demand."
+  },
+  {
+   "layout": "content",
+   "kicker": "Ridesharing Companies",
+   "title": "TNC Insurance Coverage Periods",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Period 0 – App is Off",
+       "text": "Driver is not using the TNC app. Personal auto insurance is the only coverage available. TNC insurance does not apply."
+      },
+      {
+       "title": "Period 1 – App is On, Waiting for a Ride Request",
+       "text": "Driver is online and available to accept rides, but no match yet. TNC provides limited liability coverage only, typically $50,000 per person for bodily injury, $100,000 per accident for bodily injury, and $25,000 for property damage. No collision or comprehensive coverage (unless the driver has their own with a TNC endorsement)."
+      }
+     ]
+    }
+   ],
+   "notes": "In Period 0 the app is off and only the driver's personal auto insurance applies. In Period 1 the driver is logged in and waiting for a request; the TNC provides only basic liability coverage, typically $50,000 per person and $100,000 per accident for bodily injury and $25,000 for property damage, with no collision or comprehensive unless the driver has a TNC endorsement on their own policy."
+  },
+  {
+   "layout": "content",
+   "kicker": "Ridesharing Companies",
+   "title": "TNC Insurance Coverage Periods",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Period 2 – Matched with Rider, En Route to Pick Up",
+       "text": "Driver has accepted a ride and is on the way to the pickup location. TNC provides full commercial coverage: $1 million liability coverage; contingent collision/comprehensive (with deductible, if driver has their own)."
+      },
+      {
+       "title": "Period 3 – Passenger in Vehicle",
+       "text": "The ride is in progress; the passenger is in the vehicle until drop-off. The TNC's $1 million commercial liability insurance applies. Also includes uninsured/underinsured motorist coverage and contingent collision/comprehensive if applicable."
+      }
+     ]
+    }
+   ],
+   "notes": "In Period 2 the driver has accepted a ride and is heading to pick up; the TNC provides $1 million in liability coverage, with contingent collision and comprehensive if the driver has a TNC endorsement. In Period 3 the passenger is in the car; the $1 million liability continues, plus uninsured/underinsured motorist coverage and contingent collision and comprehensive. This is the most comprehensive coverage."
+  },
+  {
+   "layout": "content",
+   "kicker": "Ridesharing Companies",
+   "title": "Important Notes for Claims Specialists",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Always ask: What was the driver doing at the time of the accident?",
+      "Verify the driver's app status and trip phase through intake or the police report.",
+      "Notify the TNC's insurance provider or claims administrator (usually a third party like James River or York Risk Services).",
+      "Keep communication clear between the driver's personal insurer and the TNC provider."
+     ]
+    }
+   ],
+   "notes": "Always ask what the driver was doing at the time of the accident, because that determines whether personal or TNC coverage applies. Confirm the app status and trip phase, Period 0 through 3, from intake details or the police report. File the claim quickly with the correct TNC insurer or third-party administrator, and coordinate clearly between the driver's personal insurer and the TNC's insurer to avoid delays or denials."
+  },
+  {
+   "layout": "content",
+   "kicker": "TNC Drivers",
+   "title": "If the Driver Is At-Fault",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "TNC insurance covers injuries"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Third-party liability insurance up to $1 million.",
+      "Applies after the driver's personal insurance denies coverage."
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Note: Policy limits might vary from state to state."
+    }
+   ],
+   "notes": "TNCs like Uber and Lyft provide third-party liability insurance of up to $1 million. It applies after the driver's personal insurance is exhausted or denies coverage, and is not primary unless the driver is actively engaged in a ride (Periods 2 or 3). Always confirm the driver's status at the time of the crash, and remember limits and terms vary by state."
+  },
+  {
+   "layout": "content",
+   "kicker": "TNC Drivers",
+   "title": "If Another Driver Is At-Fault",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Recover from the at-fault driver's insurance: a third-party claim against their insurer.",
+      "What if they lack insurance? The TNC's UM/UIM insurance covers up to $1 million."
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Note: Policy limits might vary from state to state."
+    }
+   ],
+   "notes": "When another driver caused the accident, file a third-party claim directly against that driver's insurer. If the at-fault driver has no insurance or not enough, the TNC typically provides UM/UIM coverage of up to $1 million. Policy limits and coverage vary by state."
+  },
+  {
+   "layout": "content",
+   "kicker": "TNC Drivers",
+   "title": "Steps After an Accident",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "1. Take photos of the accident, license plates, and drivers.",
+      "2. Document the time and location.",
+      "3. File a Police Report.",
+      "4. Request trip verification from Uber/Lyft (inquiries.uber.com)."
+     ]
+    }
+   ],
+   "notes": "After a rideshare accident, take clear photos of vehicle damage, license plates, and the drivers; these are critical evidence. Document the time and exact location, which may line up with the platform's GPS data. File a police report for an official account of what happened. Then request trip verification from Uber or Lyft to confirm the client was on an active trip; Uber uses inquiries.uber.com and Lyft has a similar process."
+  },
+  {
+   "layout": "content",
+   "kicker": "TNC Drivers",
+   "title": "Steps After an Accident: Uber's Information Request",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Uber requests the following information:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Client's name",
+      "Client's phone number",
+      "Client's email address",
+      "Name of the Uber driver",
+      "Date and time of the accident",
+      "Accident location",
+      "Description of how the accident occurred"
+     ]
+    }
+   ],
+   "notes": "When reporting an accident to Uber, give complete and accurate information to avoid delays. The client's contact details help Uber locate the trip record, the driver's name links the incident to the right profile, and the date, time, and location match the report to trip data. Finish with a clear, concise description of how the accident happened."
+  },
+  {
+   "layout": "content",
+   "kicker": "TNC Drivers",
+   "title": "Opening a Claim with Uber/Lyft",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "1. Use the TNC's online inquiry form.",
+      "2. Submit the necessary accident details.",
+      "3. Contact the insurance carrier (e.g., Allstate for Uber).",
+      "4. Send the LOR and follow up for liability status.",
+      "5. Obtain a claim number and the adjuster's contact information."
+     ]
+    }
+   ],
+   "notes": "Start with the TNC's online inquiry form, such as inquiries.uber.com, and submit all required accident details. Then contact the insurance carrier handling the rideshare company's claims, for example Allstate for Uber. Send the Letter of Representation and follow up on liability status, and secure the claim number and adjuster's contact information so you can track the claim."
+  },
+  {
+   "layout": "content",
+   "kicker": "Rental Car Providers",
+   "title": "Rental Car Providers and Liability Insurance: Coverages",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Personal Insurance",
+       "text": "The renter's personal auto insurance is usually the primary coverage."
+      },
+      {
+       "title": "Rental Company Insurance",
+       "text": "Often self-insured with limited liability."
+      },
+      {
+       "title": "State Laws",
+       "text": "Regulations vary by state (e.g., Florida vs. Nevada)."
+      },
+      {
+       "title": "Additional Coverages",
+       "text": "Renter's choice."
+      }
+     ]
+    }
+   ],
+   "notes": "In a rental car accident, the renter's own auto policy is usually primary and responds first. Rental companies are often self-insured or carry only minimum liability, which may not cover everything. State laws vary widely, for example between Florida and Nevada. Renters may also buy additional coverages, such as loss damage waivers, at extra cost."
+  },
+  {
+   "layout": "content",
+   "kicker": "Rental Car Providers",
+   "title": "Insurance and Liability",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Rental Company Coverage",
+       "text": "Rental companies like Enterprise often hold self-insurance certificates. They only step in if personal insurance denies a claim."
+      },
+      {
+       "title": "Renter's Responsibility",
+       "text": "The renter's personal insurance is the primary source of liability and protection. Example: In Florida, USAA handles the claim unless denied, triggering rental company coverage."
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "This process varies by state and insurance terms."
+    }
+   ],
+   "notes": "Companies like Enterprise are often self-insured and only step in if the renter's personal insurance denies the claim. Usually the renter's own policy provides liability and property damage coverage; in Florida, for example, USAA would handle the claim and Enterprise's coverage applies only after a denial. Renters without sufficient coverage may be personally responsible for damages, medical costs, or loss-of-use fees."
+  },
+  {
+   "layout": "content",
+   "kicker": "Rental Car Providers",
+   "title": "Statutes: Florida",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "PIP Statute § 627.736: Requires $10,000 minimum PIP coverage under the no-fault law. Covers medical bills, lost wages, and death benefits.",
+      "Primary Insurance Statute § 324.021(9)(b)(2): The renter's personal auto insurance is primary.",
+      "Self-Insurance Statute § 324.171: Rental companies may self-insure with state approval."
+     ]
+    }
+   ],
+   "notes": "Under Florida's no-fault PIP statute, every vehicle owner must carry at least $10,000 in PIP covering medical expenses, lost income, and death benefits regardless of fault. Section 324.021(9)(b)(2) makes the renter's personal auto insurance primary. Under section 324.171, rental companies can self-insure with state approval, and their coverage often applies only if the renter's insurer denies the claim."
+  },
+  {
+   "layout": "content",
+   "kicker": "Rental Car Providers",
+   "title": "Statutes: California",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "PIP Coverage: Not available (California does not offer PIP). Drivers may choose MedPay, which covers medical expenses only.",
+      "Primary Insurance: California Civil Code § 1939.09: The renter's personal auto insurance is primary.",
+      "Self-Insurance: California Vehicle Code § 16050: Entities with 25+ vehicles can self-insure via DMV certification."
+     ]
+    }
+   ],
+   "notes": "California does not offer PIP; drivers can choose MedPay, which pays medical bills regardless of fault but not lost wages or death benefits. Under Civil Code section 1939.09 the renter's personal insurance is primary. Under Vehicle Code section 16050, companies with 25 or more vehicles can self-insure with DMV certification, which is common for large rental and rideshare fleets."
+  },
+  {
+   "layout": "content",
+   "kicker": "Rental Car Providers",
+   "title": "Statutes: Texas",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "PIP Statute: Texas Insurance Code § 1952.152: Mandatory offer of PIP coverage (minimum $2,500); can be waived in writing.",
+      "Primary Insurance: No statute explicitly states priority; case-specific.",
+      "Self-Insurance: Texas Transportation Code § 601.124: Allows owners of 25+ vehicles to self-insure through the Department of Public Safety."
+     ]
+    }
+   ],
+   "notes": "Texas insurers must offer at least $2,500 in PIP, but drivers can waive it in writing, so not everyone has it. No statute sets who pays first in a rental accident; it's decided case by case based on the rental agreement and policy terms. Companies with 25 or more vehicles can apply to self-insure through the Department of Public Safety."
+  },
+  {
+   "layout": "content",
+   "kicker": "Rental Car Providers",
+   "title": "Statutes: Illinois",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "PIP Coverage: Not available (Illinois is a tort state). No mandatory no-fault or PIP; MedPay is optional.",
+      "Primary Insurance: Generally case-based; rental companies must provide minimum liability coverage.",
+      "Self-Insurance: Illinois Vehicle Code § 7-502: Allows companies with 25+ vehicles to self-insure via the Secretary of State."
+     ]
+    }
+   ],
+   "notes": "Illinois is a tort state, so fault must be determined before liability is assigned, and there is no PIP requirement; MedPay is optional. There's no strict statutory order for primary insurance, but rental companies must provide minimum liability coverage of $25,000 per person, $50,000 per accident, and $20,000 for property damage. Companies with 25 or more vehicles can self-insure through the Secretary of State."
+  },
+  {
+   "layout": "content",
+   "kicker": "Rental Car Providers",
+   "title": "Rental Agreement",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Liability Assumed by Renter",
+       "text": "If no optional protection is selected, renters must rely on their personal insurance."
+      },
+      {
+       "title": "Optional Coverages Include",
+       "text": "Supplemental Liability Protection (SLP); Collision Damage Waiver (CDW)."
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Example: A renter declines SLP and causes an accident. Their personal insurance (e.g., USAA) will handle claims first."
+    }
+   ],
+   "notes": "A renter who declines optional protections assumes full liability and must rely on their personal auto insurance. SLP helps if the renter injures someone or damages another vehicle, while CDW covers damage to the rental car itself. If a renter declines SLP and causes an accident, their personal insurer pays up to its limits, and anything beyond that could fall on the renter."
+  },
+  {
+   "layout": "content",
+   "kicker": "Rental Car Providers",
+   "title": "Claims Process",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "1. Submit the claim to the renter's insurer.",
+      "2. If denied, provide the denial letter to the rental company.",
+      "3. The rental company evaluates and may initiate a claim under self-insurance."
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "This process varies by state and insurance terms."
+    }
+   ],
+   "notes": "The claim starts with the renter's personal auto insurer, which is primary in most states. If it's denied because of lapses, exclusions, or limits, get a written denial letter and share it with the rental company. The rental company then evaluates the case and, if self-insured, may handle the claim internally."
+  },
+  {
+   "layout": "content",
+   "kicker": "Rental Car Providers",
+   "title": "Sample Insurance Minimums",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Nevada",
+       "text": "$25,000/person for Bodily Injury; $50,000/accident for Bodily Injury; $20,000 Property Damage."
+      },
+      {
+       "title": "Washington",
+       "text": "$25,000/person for Bodily Injury; $50,000/accident for Bodily Injury; $10,000 Property Damage."
+      },
+      {
+       "title": "California",
+       "text": "$15,000/person for Bodily Injury; $30,000/accident for Bodily Injury; $5,000 Property Damage."
+      }
+     ]
+    }
+   ],
+   "notes": "Each state sets its own minimum auto liability insurance. Nevada requires $25,000 per person, $50,000 per accident, and $20,000 property damage. Washington has the same bodily injury minimums but $10,000 property damage. California's minimums are among the lowest at $15,000, $30,000, and $5,000. These minimums matter when assessing exposure in rental or rideshare accidents, especially when the renter declined optional coverage."
+  },
+  {
+   "layout": "content",
+   "kicker": "Rental Car Providers",
+   "title": "Practical Example: Florida Scenario",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "A Florida driver rents a car from Enterprise. They have USAA personal insurance but decline all optional coverages."
+    },
+    {
+     "type": "list",
+     "items": [
+      "In an accident, first step: USAA covers the damages.",
+      "If denied: Enterprise self-insurance activates after receiving a denial letter."
+     ]
+    }
+   ],
+   "notes": "Because Florida law makes the renter's personal insurance primary, USAA steps in first and covers the damages if it accepts the claim. If USAA denies it, perhaps because of an expired policy or an uncovered driver, the renter must get a denial letter. Only then will Enterprise, operating under self-insurance, handle the claim through its internal process."
+  },
+  {
+   "layout": "content",
+   "kicker": "Rental Car Providers",
+   "title": "Practical Example: Nevada Scenario",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "A Nevada resident rents a car from Enterprise while staying within the state. They have personal auto insurance with State Farm but decline all optional coverages, including the Collision Damage Waiver (CDW) and Supplemental Liability Protection (SLP) offered by Enterprise."
+    },
+    {
+     "type": "list",
+     "items": [
+      "In an accident, first step: State Farm covers the damages."
+     ]
+    }
+   ],
+   "notes": "In this Nevada scenario, State Farm is primary because the renter declined CDW and SLP, so it handles the damages. If State Farm denies the claim, for example because of an exclusion, the renter provides the denial letter to Enterprise, which may then handle the claim under its self-insurance, assuming it meets Nevada's requirements."
+  },
+  {
+   "layout": "content",
+   "kicker": "Rental Car Providers",
+   "title": "Practical Example: Nevada Scenario",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "If medical expenses arise, since Nevada does not mandate PIP, the driver relies on:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "MedPay coverage (if included in their auto policy) to cover immediate medical bills.",
+      "If MedPay is not available, the driver must use health insurance or pay out-of-pocket for medical expenses."
+     ]
+    },
+    {
+     "type": "h",
+     "text": "If denied"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Enterprise's self-insurance policy covers the damages if State Farm denies the claim.",
+      "A formal denial letter from State Farm is required before Enterprise processes the claim under its self-insurance."
+     ]
+    }
+   ],
+   "notes": "Since Nevada has no mandatory PIP, the renter looks to MedPay on their State Farm policy for immediate medical bills regardless of fault; without MedPay, they rely on health insurance or pay out of pocket. If State Farm denies the accident claim, Enterprise can cover damages under its self-insurance, but only after receiving State Farm's formal denial letter."
+  },
+  {
+   "layout": "content",
+   "kicker": "Rental Car Providers",
+   "title": "Practical Example: Subrogation Process",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Once Enterprise covers the costs, they or State Farm may pursue subrogation against the at-fault driver's insurance to recover expenses if the accident was not caused by the renter."
+    }
+   ],
+   "notes": "After Enterprise pays, Enterprise or State Farm may pursue subrogation: since the renter didn't cause the accident, they try to recover what they paid from the at-fault driver's insurer. Subrogation lets the insurer step into the insured's shoes and recover directly from the responsible party, so the cost doesn't fall on the renter."
+  },
+  {
+   "layout": "content",
+   "kicker": "Rental Car Providers",
+   "title": "Example: Rental Claims Services Correspondence",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The slide showed a sample claims correspondence letter from a rental company's claims services department."
+    }
+   ],
+   "notes": "Here is an example of claims correspondence from a rental company's claims services department. Notice the claim reference details and what the rental company is asking for, so you'll recognize these letters when they arrive in a file."
+  },
+  {
+   "layout": "content",
+   "kicker": "Rental Car Providers",
+   "title": "Example: Enterprise Rental Agreement",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The slide showed a sample Enterprise rental agreement, including the renter's details and the optional coverages accepted or declined."
+    }
+   ],
+   "notes": "Here is an example of an Enterprise rental agreement. Look for the renter's information and which optional protections, such as CDW or SLP, were accepted or declined, since that affects which coverage applies."
+  },
+  {
+   "layout": "content",
+   "kicker": "Rental Car Providers",
+   "title": "Example: Enterprise Rental Agreement (continued)",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The slide showed the continuation of the sample Enterprise rental agreement and its terms."
+    }
+   ],
+   "notes": "Here is the rest of the sample Enterprise rental agreement. The terms in the agreement help determine responsibility and coverage order when a rental vehicle is involved in an accident."
+  },
+  {
+   "layout": "section",
+   "kicker": "The Claims Specialist Role",
+   "title": "Claims Specialist Best Practices",
+   "subtitle": "Personal Injury Claims",
+   "blocks": [],
+   "notes": "Now let's turn to the best practices that make a Claims Specialist effective: communication, professionalism and people skills, time management, attention to detail, and patience and perseverance."
+  },
+  {
+   "layout": "content",
+   "kicker": "Best Practices",
+   "title": "Communication Skills",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "As a Claims Specialist, your ability to communicate effectively, both verbally and in writing, is critical to your success and the client's experience. You serve as a bridge between policyholders, attorneys, adjusters, medical providers, and internal teams, so your message must always be clear, professional, and purposeful."
+    }
+   ],
+   "notes": "You are the key communication link between policyholders, attorneys, adjusters, and medical providers, and clear, professional communication shapes both the claim's resolution and the client's experience. Strive for clarity and avoid jargon. Show empathy with clients in stressful situations, listen actively, and communicate promptly so everyone stays aligned."
+  },
+  {
+   "layout": "content",
+   "kicker": "Best Practices",
+   "title": "Professionalism & People Skills",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "As a Claims Specialist, you serve as a key intermediary between clients, attorneys, insurance adjusters, medical providers, and sometimes third parties. Because you're often the primary point of contact, your ability to interact professionally and diplomatically is critical to maintaining trust and advancing the case."
+    }
+   ],
+   "notes": "As the primary point of contact, interacting professionally and diplomatically builds trust and keeps the case moving. Communicate clearly and transparently to set realistic expectations, stay calm and reassuring in difficult moments, and respect cultural differences and emotional sensitivities. Listen actively, and stay organized and responsive, since clients and attorneys look to you for updates."
+  },
+  {
+   "layout": "content",
+   "kicker": "Best Practices",
+   "title": "Time Management",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Effective time management skills represent another layer of organization that allows Claims Specialists to structure their schedules for maximum efficiency. This is essential, given the significant number of claims they are usually tasked with managing."
+    }
+   ],
+   "notes": "You'll handle a high volume of claims with different deadlines. Prioritize by urgency and importance, for example with the Eisenhower Matrix, and set realistic deadlines that leave room for follow-ups. Use a task management system, batch similar tasks like email, delegate when appropriate, and review your schedule at the end of each day."
+  },
+  {
+   "layout": "content",
+   "kicker": "Best Practices",
+   "title": "Attention to Detail",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "A key skill for Claims Specialists is identifying errors in documentation that can affect claims. Attention to detail enables them to:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Spot discrepancies that may hinder negotiations",
+      "Ensure accuracy in facts, dates, and billing",
+      "Provide attorneys with well-organized files",
+      "Prevent issues related to liability or payments due to incorrect information"
+     ]
+    }
+   ],
+   "notes": "Errors in documentation can affect everything from liability to payment delays. Review documents for discrepancies in names, dates, and figures, keep files organized, and cross-reference data across documents. Double-check calculations and dates, use checklists so no step is missed, and proofread communications before sending them."
+  },
+  {
+   "layout": "content",
+   "kicker": "Best Practices",
+   "title": "Patience & Perseverance",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Claims Specialists must develop a high level of patience and resilience, especially when dealing with difficult or unresponsive insurance adjusters. These interactions can be frustrating, particularly when deadlines are tight and client needs are urgent."
+    }
+   ],
+   "notes": "Unresponsive or difficult adjusters will test your patience. Stay calm and focused on solving the problem, keep clients informed about timelines and delays, and communicate clearly and respectfully even in tough situations. Listen to the other party's perspective, take breaks to manage stress, and keep detailed records of every conversation and decision."
+  },
+  {
+   "layout": "section",
+   "kicker": "The Claims Specialist Role",
+   "title": "Dropped Cases",
+   "subtitle": "Personal Injury Claims",
+   "blocks": [],
+   "notes": "Next we cover dropped cases: what they are, why cases get dropped, and how to close them out properly with withdrawal letters so the firm stays protected and compliant."
+  },
+  {
+   "layout": "content",
+   "kicker": "Dropped Cases",
+   "title": "What Is a Dropped Case?",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "A Dropped Case refers to a Personal Injury or insurance claim that is discontinued before reaching resolution. This can happen for several reasons and must be properly documented and closed out to maintain firm integrity and compliance."
+    }
+   ],
+   "notes": "A dropped case is one discontinued before resolution, often because of client withdrawal, lack of evidence, or missed requirements. Document the reason and take the necessary closing actions to protect the firm against later inquiries. Keep communication open with the client, and make sure the case is officially closed in the system."
+  },
+  {
+   "layout": "content",
+   "kicker": "Dropped Cases",
+   "title": "Common Reasons for Dropped Cases",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Client becomes unresponsive or withdraws",
+      "Liability cannot be established",
+      "Coverage is denied or policy limits are insufficient",
+      "Client fails to complete treatment",
+      "Discovery of fraudulent or conflicting information"
+     ]
+    }
+   ],
+   "notes": "Cases are dropped when the client stops cooperating or withdraws, when fault can't be established with enough evidence, when coverage is denied or limits are too low, when the client doesn't complete treatment, which undermines the claim, or when fraudulent or conflicting information comes to light. Each situation must be carefully documented."
+  },
+  {
+   "layout": "content",
+   "kicker": "Dropped Cases",
+   "title": "Withdrawal Letters",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Withdrawal Letters are dispatched to all parties involved in a case to inform them that the attorney-client relationship has ended, and to direct the client to seek assistance from another lawyer."
+    },
+    {
+     "type": "p",
+     "text": "When a case is dropped or closed and representation is terminated, the lawyer must issue a formal closure letter to the client. This document is critical not only for client communication, but also for protecting the law firm from future conflicts or liability."
+    }
+   ],
+   "notes": "When representation ends, a Withdrawal Letter formally communicates that the attorney-client relationship is over and guides the client on how to proceed. Clearly identify the case and reason for withdrawal, direct the client to seek new counsel if needed, and send the letter by certified mail, keeping a record of receipt."
+  },
+  {
+   "layout": "content",
+   "kicker": "Dropped Cases",
+   "title": "Sending Withdrawal Letters to Clients",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Before proceeding, confirm the case status is \"Pending Drop\" and ensure there's a note from the case manager or attorney indicating the client has been informed. This step is crucial to avoid sending a withdrawal letter without prior notice to the client.",
+      "If confirmed, generate and edit the withdrawal letter with the relevant details (date, client name, date of loss) and save it in both Word and PDF formats."
+     ]
+    }
+   ],
+   "notes": "First confirm the case status is Pending Drop, and check that the case manager or attorney has already told the client, so the letter isn't a surprise. Then generate the letter with the client name, date of loss, reason for withdrawal, and next steps for finding new counsel, and send it by certified mail. Keep a record of dispatch, copy necessary parties, and save the letter in both Word and PDF."
+  },
+  {
+   "layout": "content",
+   "kicker": "Dropped Cases",
+   "title": "Sending Withdrawal Letters to Clients",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Confirm the client's preferred contact method (email, text, or both). Some firms send withdrawal letters via email and mail, while others use only one method. If emailing, ensure you use the client's active email address.",
+      "Include a brief description and attach the withdrawal letter or paste it in the email body. This approach also applies when sending the letter via text."
+     ]
+    }
+   ],
+   "notes": "Confirm whether the client prefers email, text, or both; some firms send by email and mail, others use one method. Attach the letter as a PDF or paste it in the body, and for text paste it or send a link. Use the correct active email with a clear subject line such as \"Notice of Withdrawal of Representation,\" include a short summary, and confirm receipt afterward."
+  },
+  {
+   "layout": "content",
+   "kicker": "Dropped Cases",
+   "title": "Sending Withdrawal Letters to Clients",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "If you are sending the withdrawal letter via mail, make sure you are sending it to the client's current and correct address. You may ask your in-house representative for assistance.",
+      "Regardless of the method used to send the letter, do not forget to annotate and save the letter you sent to the client on the drive or in the client's file."
+     ]
+    }
+   ],
+   "notes": "Whatever method you use, annotate and save a copy of the sent letter in the client's file or on the drive. If mailing, double-check the client's current address and ask your in-house representative if unsure. Document the method and date of dispatch for clarity and compliance."
+  },
+  {
+   "layout": "content",
+   "kicker": "Dropped Cases",
+   "title": "Sending Withdrawal Letters to Insurance Carriers and Medical Providers",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "For insurance carriers and medical providers, the usual options for sending the letter are email or fax."
+    },
+    {
+     "type": "p",
+     "text": "Generate a Withdrawal Letter and edit the necessary information, such as the date, name of the client, date of loss, and claim number. Make sure to save it in both Word document and PDF format."
+    }
+   ],
+   "notes": "Insurance carriers and medical providers usually receive withdrawal letters by email or fax. Generate the letter with the date, client name, date of loss, and claim number, save it in Word and PDF, record the method and date of dispatch in the client's file, and follow up to confirm receipt for time-sensitive cases."
+  },
+  {
+   "layout": "content",
+   "kicker": "Dropped Cases",
+   "title": "Sending Withdrawal Letters to Insurance Carriers and Medical Providers",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Check any notes in the CRM to confirm if the insurance carrier and medical provider have a preferred way of receiving such documents.",
+      "Once you are done drafting the letter and have confirmed the manner of sending it, you may proceed with sending it."
+     ]
+    }
+   ],
+   "notes": "After drafting the letter and checking all details, look in the CRM for notes on each carrier's or provider's preferred method of receiving documents, so you use the right channel. Then send the letter and record the method and date in the client's file."
+  },
+  {
+   "layout": "content",
+   "kicker": "Dropped Cases",
+   "title": "After Sending Withdrawal Letters",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "After sending the letter to the respective party, do not forget to annotate and save the letter you sent on the drive or in the client's file.",
+      "Once you successfully send the withdrawal letters to all parties involved, annotate the case, save the drop letter in the client's file, and switch the case status to \"Dropped\" or similar."
+     ]
+    }
+   ],
+   "notes": "Once the letters have gone to all relevant parties, annotate the case with the method and date sent and save the letters in the client's file or on the drive. Then switch the case status to Dropped, or your firm's equivalent, and make sure all related correspondence is documented."
+  },
+  {
+   "layout": "content",
+   "kicker": "No Contact Protocol",
+   "title": "No Contact Protocol",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "When a client becomes unresponsive for a period of time, a No Contact Protocol should be initiated to ensure proper documentation, ethical compliance, and preparation for potential case withdrawal."
+    },
+    {
+     "type": "h",
+     "text": "Purpose"
+    },
+    {
+     "type": "list",
+     "items": [
+      "To formally track and manage unresponsiveness",
+      "To ensure due diligence before withdrawal",
+      "To protect the law firm from liability"
+     ]
+    }
+   ],
+   "notes": "When a client goes unresponsive, start the No Contact Protocol. It formally documents every attempt to reach the client, ensures all steps are taken before deciding to withdraw, and protects the firm from liability if the case is withdrawn."
+  },
+  {
+   "layout": "content",
+   "kicker": "No Contact Protocol",
+   "title": "Typical Steps in the No Contact Protocol",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "1. Internal Review: Check case status, deadlines, and last contact date. Confirm all attempts were made using approved communication channels.",
+      "2. Contact Attempts (Escalating Format): Phone calls (at least 2 attempts); emails and text messages (if applicable); certified mail or formal letter.",
+      "3. Team Notification: Escalate to attorney/supervisor. Document in the case management system. Consider case impact (statute of limitations, hearing dates, etc.)."
+     ]
+    }
+   ],
+   "notes": "Start with an internal review of case status, deadlines, and last contact. Then make escalating contact attempts: at least two calls, emails and texts, and certified mail. Notify the attorney or supervisor, document everything in the case management system, and assess the impact on the statute of limitations and any upcoming hearing dates."
+  },
+  {
+   "layout": "content",
+   "kicker": "No Contact Protocol",
+   "title": "Typical Steps in the No Contact Protocol",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "4. Final Warning Letter: Sent via certified mail and email. States previous attempts, the required response deadline (e.g., 7–14 days), and notice of potential withdrawal.",
+      "5. Decision Point: Withdraw or continue attempts. If the client remains unresponsive, the attorney may proceed with a formal Notice of Withdrawal or Motion to Withdraw, per firm and court rules.",
+      "6. File Closure and Documentation: Mark the file with the reason (\"No response – withdrew per protocol\"). Retain communications and proof of all attempts."
+     ]
+    }
+   ],
+   "notes": "When earlier attempts fail, send a Final Warning Letter by certified mail and email, summarizing prior attempts, giving a response deadline of around 7 to 14 days, and warning of possible withdrawal. If the client still doesn't respond, the attorney may file a Notice or Motion to Withdraw per firm and court rules. Mark the file with the reason and keep all communications as proof of every attempt."
+  },
+  {
+   "layout": "content",
+   "kicker": "Sample Withdrawal Letters",
+   "title": "Sample Withdrawal Letter Sent via Email",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The slide showed a sample withdrawal letter sent to a client by email."
+    }
+   ],
+   "notes": "Here is a sample withdrawal letter sent via email. Notice the clear subject line, the brief explanation that representation has ended, and the suggestion that the client seek other counsel."
+  },
+  {
+   "layout": "content",
+   "kicker": "Sample Withdrawal Letters",
+   "title": "Sample Withdrawal Letter Sent via Text",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The slide showed a sample withdrawal notice sent to a client by text message."
+    }
+   ],
+   "notes": "Here is a sample withdrawal letter sent via text. When using text, keep the message short, state that representation has ended, and include or link the formal letter."
+  },
+  {
+   "layout": "content",
+   "kicker": "Sample Withdrawal Letters",
+   "title": "Sample Withdrawal Letter Sent to Defense/Plaintiff Insurance",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The slide showed a sample withdrawal letter sent to the defense or plaintiff insurance carrier."
+    }
+   ],
+   "notes": "Here is a sample withdrawal letter sent to the defense or plaintiff insurance carrier. It identifies the client, date of loss, and claim number, and notifies the carrier that the firm no longer represents the client."
+  },
+  {
+   "layout": "content",
+   "kicker": "Sample Withdrawal Letters",
+   "title": "Sample Withdrawal Letter Sent to Medical Providers",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The slide showed a sample withdrawal letter sent to a medical provider."
+    }
+   ],
+   "notes": "Here is a sample withdrawal letter sent to medical providers. It tells the provider the firm no longer represents the patient so bills and records should no longer be directed to the firm."
+  },
+  {
+   "layout": "content",
+   "kicker": "Sample Withdrawal Letters",
+   "title": "Sample Withdrawal Letter Sent to Unresponsive Clients",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The slide showed a sample withdrawal letter sent to a client who stopped responding."
+    }
+   ],
+   "notes": "Here is a sample withdrawal letter sent to unresponsive clients. It follows the No Contact Protocol, referencing the attempts made to reach the client before representation was withdrawn."
+  },
+  {
+   "layout": "content",
+   "kicker": "Sample Withdrawal Letters",
+   "title": "Sample Withdrawal Letter Sent to Clients with Unpaid Fees",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The slide showed a sample withdrawal letter sent to a client with unpaid fees."
+    }
+   ],
+   "notes": "Here is a sample withdrawal letter sent to clients with unpaid fees. As with the others, it formally ends representation and directs the client to seek other counsel."
+  },
+  {
+   "layout": "content",
+   "kicker": "The Claims Specialist Role",
+   "title": "Role Flexibility Based on Client Needs",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "As a Claims Specialist or team member within a legal support environment, it's important to recognize that your tasks and responsibilities may vary depending on the unique needs and requirements of each client or case."
+    },
+    {
+     "type": "callout",
+     "text": "Key Mindset: Be adaptable, detail-oriented, and solution-focused. Every case is different, and your role may shift to meet the moment."
+    }
+   ],
+   "notes": "As a Claims Specialist or legal support team member, be ready to adapt to each case's unique needs. Stay adaptable, detail-oriented, and solution-focused, and be willing to step into different tasks when necessary to keep the case moving forward."
+  },
+  {
+   "layout": "section",
+   "kicker": "The Claims Specialist Role",
+   "title": "Thank You",
+   "blocks": [],
+   "notes": "Thank you. That concludes our Claims Specialist Role training."
+  }
+ ]
+}
