@@ -15,6 +15,7 @@
     const params = new URLSearchParams(location.search);
     const slug = (params.get('d') || '').replace(/[^a-z0-9-]/gi, '');
     let deck = null, idx = 0;
+    if (params.get('embed') === '1') document.body.classList.add('embed');   // inside a Training Directory card's slide window
 
     function block(b) {
         switch (b.type) {
@@ -137,6 +138,12 @@
             document.title = `${deck.title} · The Virtual Circle`;
             $('dk-name').textContent = deck.course ? `${deck.course} · ${deck.title}` : deck.title;
             show((parseInt(params.get('s'), 10) || 1) - 1);
+            // The PowerPoint copy (decks/pptx/<slug>.pptx, from decks/build-pptx.js), when there is one.
+            const pptx = `/decks/pptx/${slug}.pptx`;
+            fetch(pptx, { method: 'HEAD', credentials: 'include' }).then((r) => {
+                if (!r.ok) return;
+                const a = $('dk-dl'); a.href = pptx; a.setAttribute('download', `${slug}.pptx`); a.hidden = false;
+            }).catch(() => {});
         })
         .catch(() => { $('dk-stage').innerHTML = '<div class="dk-empty">This deck could not be loaded. Go back to All decks and try again.</div>'; $('dk-name').textContent = 'Training Decks'; });
 })();

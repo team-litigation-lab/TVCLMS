@@ -38,6 +38,14 @@ body {
     padding: 8px 16px; color: var(--ink);
     background: linear-gradient(180deg, var(--gold-soft), var(--gold) 50%, var(--gold-deep));
 }
+a.dk-dl {
+    font-weight: 800; text-decoration: none; border-radius: 999px; padding: 8px 16px; white-space: nowrap;
+    color: var(--ink); background: var(--purple-light);
+}
+a.dk-dl:hover { background: var(--purple-pale); }
+/* ?embed=1: the deck plays inside a Training Directory card's slide window, so no "All decks" link */
+body.embed .dk-back { display: none; }
+body.embed .dk-bar { padding: 8px 12px; }
 .dk-tools button[aria-pressed="true"] { background: var(--purple-light); }
 .dk-stage-wrap { flex: 1; position: relative; overflow: hidden; display: grid; place-items: center; }
 .dk-stage { width: 1920px; height: 1080px; position: absolute; left: 50%; top: 50%; transform-origin: center center; }
@@ -114,4 +122,5 @@ body {
     .dk-name { font-size: 14px; }
     .dk-tools button { padding: 6px 10px; font-size: 13px; }
     #dk-full-btn { display: none; }
+    a.dk-dl { padding: 6px 10px; font-size: 13px; }
 }

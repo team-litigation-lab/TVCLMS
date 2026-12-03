@@ -485,6 +485,22 @@
         .topic-group-head { margin-bottom: 3px; }
         .topic-grid { row-gap: 5px; }
     }
+    /* 📑 The Virtual Circle training slides on a track's card (decks/data/index.json "track"): plays them right here in #vc-slides-pop */
+    /* it sits on the bottom edge of the track's emblem tile (same grid cell, drawn over it), so the card's bottom row keeps its room */
+    .topic-slides { grid-area: icon; z-index: 1; justify-self: center; align-self: end; margin-bottom: 6px; font: inherit; font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .04em;
+        padding: 3px 10px; border-radius: 999px; border: 0; cursor: pointer; white-space: nowrap; color: #0b1f5e; background: #ede9fe; box-shadow: inset 0 0 0 1.5px #c4b5fd, 0 3px 8px -3px rgba(11,31,94,.45); }
+    .topic-card:not(.tk) .topic-slides { grid-area: auto; grid-column: 1 / -1; justify-self: start; margin: 0; }
+    .topic-slides:hover, .topic-slides:focus-visible { background: #f5c451; box-shadow: inset 0 0 0 1.5px #e0a43a; outline: none; }
+    #vc-slides-pop { position: fixed; inset: 0; z-index: 2147483000; display: none; align-items: center; justify-content: center; background: rgba(6,10,22,.7); padding: 16px; }
+    #vc-slides-pop.open { display: flex; }
+    #vc-slides-pop .vs-box { width: min(1280px, 100%); height: min(860px, 100%); display: flex; flex-direction: column; border-radius: 16px; overflow: hidden;
+        background: #0b1f5e; border: 3px solid #f5c451; box-shadow: 0 30px 80px -20px rgba(0,0,0,.7); }
+    #vc-slides-pop .vs-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 10px 14px; background: linear-gradient(90deg, #0b1f5e, #1e3a8a); }
+    #vc-slides-pop .vs-head img { width: 36px; height: 36px; border-radius: 50%; border: 2px solid #f5c451; }
+    #vc-slides-pop h2 { margin: 0; font-size: 17px; font-weight: 900; color: #fef9c3; flex: 1; min-width: 160px; }
+    #vc-slides-pop select { font: inherit; font-weight: 700; font-size: 14px; max-width: 100%; padding: 6px 10px; border-radius: 8px; border: 2px solid #c4b5fd; background: #fffdf0; color: #0b1f5e; }
+    #vc-slides-pop .vs-x { font: inherit; font-weight: 900; font-size: 16px; width: 36px; height: 36px; border-radius: 50%; border: 0; cursor: pointer; background: #f5c451; color: #0b1f5e; }
+    #vc-slides-pop iframe { flex: 1; width: 100%; border: 0; background: #0b1f5e; }
 </style>
 <script src="/portal-nav.js"></script>
 <script src="/flashcards-data.js"></script>
@@ -743,6 +759,49 @@
     window.showPendingRegistrations = showPendingRegistrations;
     setInterval(() => { if (document.getElementById('idx-reg-badge') && !document.getElementById('idx-reg-badge').dataset.done) { document.getElementById('idx-reg-badge').dataset.done = '1'; showPendingRegistrations(); } }, 800);
 
+    // 📑 The Virtual Circle training slides, by track key (decks/data/index.json, built by decks/build-index.py).
+    // A track's card gets a Slides button that plays them in a window over this page (decks/deck.html?embed=1),
+    // with a Download PowerPoint button when decks/pptx/<slug>.pptx exists.
+    let TRACK_DECKS = {};
+    async function loadTrackDecks() {
+        try {
+            const r = await fetch('/decks/data/index.json', { credentials: 'include', cache: 'no-store' });
+            if (!r.ok) return;
+            const list = await r.json();
+            TRACK_DECKS = {};
+            (Array.isArray(list) ? list : []).forEach((d) => { if (d && d.track) (TRACK_DECKS[d.track] = TRACK_DECKS[d.track] || []).push(d); });
+            Object.values(TRACK_DECKS).forEach((a) => a.sort((x, y) => String(x.title).localeCompare(String(y.title), undefined, { numeric: true })));
+        } catch (e) { /* no slides on the cards */ }
+    }
+    function openTrackDecks(key, slug) {
+        const decks = TRACK_DECKS[key] || [];
+        if (!decks.length) return;
+        const pick = decks.find((d) => d.slug === slug) || decks[0];
+        let pop = document.getElementById('vc-slides-pop');
+        if (!pop) {
+            pop = document.createElement('div'); pop.id = 'vc-slides-pop'; pop.setAttribute('role', 'dialog'); pop.setAttribute('aria-modal', 'true'); pop.setAttribute('aria-labelledby', 'vs-title');
+            document.body.appendChild(pop);
+            pop.addEventListener('click', (ev) => { if (ev.target === pop || ev.target.closest('.vs-x')) closeTrackDecks(); });
+            pop.addEventListener('change', (ev) => { if (ev.target.matches('select')) openTrackDecks(pop.dataset.key, ev.target.value); });
+            document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && pop.classList.contains('open')) closeTrackDecks(); });
+        }
+        const name = ((__topicsCache.find((t) => t.key === key) || {}).name) || key;
+        pop.dataset.key = key;
+        pop.innerHTML = `<div class="vs-box"><div class="vs-head"><img src="/img/virtual-circle-mark.png" alt="">
+                <h2 id="vs-title">📑 ${escapeHtml(name)}: Training Slides</h2>
+                ${decks.length > 1 ? `<select aria-label="Choose a deck">${decks.map((d) => `<option value="${escapeHtml(d.slug)}"${d === pick ? ' selected' : ''}>${escapeHtml(d.title)} (${d.slides} slides)</option>`).join('')}</select>` : ''}
+                <button type="button" class="vs-x" aria-label="Close">✕</button></div>
+            <iframe src="/decks/deck.html?d=${encodeURIComponent(pick.slug)}&amp;embed=1" title="${escapeHtml(pick.title)}" allow="fullscreen" allowfullscreen></iframe></div>`;
+        pop.classList.add('open');
+        const f = pop.querySelector('iframe'); if (f) f.addEventListener('load', () => { try { f.contentWindow.focus(); } catch (e) { /* fine */ } }, { once: true });
+    }
+    function closeTrackDecks() {
+        const pop = document.getElementById('vc-slides-pop'); if (!pop) return;
+        const key = pop.dataset.key; pop.classList.remove('open'); pop.innerHTML = '';
+        const b = [...document.querySelectorAll('.topic-slides')].find((x) => (x.getAttribute('onclick') || '').includes(key)); if (b) b.focus();
+    }
+    window.openTrackDecks = openTrackDecks; window.closeTrackDecks = closeTrackDecks;
+
     let __topicsCache = [];
     let __accessCache = [];
 
@@ -798,6 +857,7 @@
             EXTRA_PROGRAMS.forEach(x => { if (!__topicsCache.some(t => t.key === x.key)) __topicsCache.push({ ...x }); });
             __accessCache = data.access || [];
             SSO_PROGRAMS = Array.isArray(data.programs) ? data.programs : [];
+            if (session.userType !== 'Public') await loadTrackDecks();
             if (!asTrainee) renderQueue(session);
             renderTopics(session);
             startLiveAccess(session);
@@ -930,9 +990,14 @@
                 actionHtml = `<button class="topic-action-btn request" onclick="requestTopicAccess('${escapeHtml(t.key)}')">Request Access</button>`;
             }
 
+            // 📑 the track's training slides, for an admin and for a trainee the track is open to
+            const decks = TRACK_DECKS[t.key] || [];
+            const slidesHtml = decks.length && (isAdmin || status === 'approved' || status === 'passed')
+                ? `<button type="button" class="topic-slides" onclick="openTrackDecks('${escapeJs(t.key)}')" aria-haspopup="dialog" title="Play this track's training slides here, or download them as PowerPoint">📑 Slides${decks.length > 1 ? ' (' + decks.length + ')' : ''}</button>` : '';
             return `
                 ${tkOpen(t, !!built)}
                     ${tkTitle(t)}
+                    ${slidesHtml}
                     ${built ? `<span class="topic-status ${status}">${isAdmin ? 'Available' : statusLabel}</span>` : ''}
                     ${actionHtml}
                 </div>
