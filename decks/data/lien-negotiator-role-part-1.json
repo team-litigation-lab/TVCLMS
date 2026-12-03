@@ -1,0 +1,1037 @@
+{
+ "title": "The Lien Negotiator Role · Part 1",
+ "course": "Lien Negotiator",
+ "source": "DAHcoM9XtUY",
+ "slides": [
+  {
+   "layout": "cover",
+   "kicker": "Lien Negotiator Role · Part 1",
+   "title": "The Lien Negotiator Role",
+   "blocks": [],
+   "notes": "Welcome to the Lien Negotiator Role. In this session we look at what happens to a settlement before the client sees any money. We will cover what liens are, who can hold them, how to find them during a case audit, how lien negotiation works, subrogation and reductions, and how to request medical bill reductions. Keep the client's net recovery in mind the whole time, because that is what this role protects."
+  },
+  {
+   "layout": "content",
+   "title": "Objective",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Train Participants to efficiently identify, Negotiate, and resolve Medical and Insurance Liens in Personal Injury Cases, maximizing Client Recovery while ensuring Legal Compliance and Thorough Documentation."
+    }
+   ],
+   "notes": "Here is our objective. By the end of this training you should be able to efficiently identify, negotiate, and resolve medical and insurance liens in personal injury cases. Notice the three verbs: identify, negotiate, resolve. And notice the balance in the second half. We maximize client recovery, but always while ensuring legal compliance and thorough documentation. A good result that is not documented is not a finished result."
+  },
+  {
+   "layout": "content",
+   "kicker": "Liens",
+   "title": "What Are Liens?",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "In Personal Injury Cases, a Lien is a Legal Claim placed on a Portion of the Injured Person's Settlement or Court Award by a Third Party who is owed Money."
+    },
+    {
+     "type": "p",
+     "text": "These Liens ensure that Certain Parties are repaid from the Settlement Funds before the Injured Person receives the Rest."
+    }
+   ],
+   "notes": "Let's start with the basic definition. In a personal injury case, a lien is a legal claim placed on a portion of the injured person's settlement or court award by a third party who is owed money. The key point for you as a Closing Specialist is the order of payment. Lienholders are repaid from the settlement funds before the injured person receives the rest. So every lien we miss or mishandle directly affects what the client takes home."
+  },
+  {
+   "layout": "content",
+   "kicker": "Liens",
+   "title": "Possible Lien Holders",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Lienholder — What They Want Reimbursed"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Health Insurance Provider — Medical Bills they covered related to the Injury",
+      "Medical Providers — Treatment provided on a Lien Basis (no Upfront Payment)",
+      "Medicare/Medicaid — Government-paid Medical Expenses",
+      "Workers’ Compensation — Benefits paid to the Injured Worker",
+      "Veterans Affairs (VA) — Medical Care provided by the VA for Accident-related Injuries"
+     ]
+    }
+   ],
+   "notes": "This table lists who might hold a lien and what each wants reimbursed. A health insurance provider wants back the medical bills it covered for the injury. Medical providers who treated on a lien basis, with no upfront payment, want payment for that treatment. Medicare and Medicaid want government-paid medical expenses. Workers' compensation wants benefits paid to the injured worker. And Veterans Affairs wants the cost of VA medical care for accident-related injuries."
+  },
+  {
+   "layout": "content",
+   "kicker": "Liens",
+   "title": "Possible Lien Holders",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Lienholder — What They Want Reimbursed"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Child Support Agency — Past-due Child Support (can attach to any Legal Settlement)",
+      "Pre-Settlement Funding Companies — Advances to Personal Injury Plaintiffs while their Case is pending.",
+      "Third Party Funding Companies — What they paid a Certain Provider Upfront (will then hold the Lien instead of the Medical Provider)",
+      "Prior Attorneys — Costs for Legal Work performed before Withdrawal or Substitution."
+     ]
+    }
+   ],
+   "notes": "The list continues. A child support agency can claim past-due child support, and it can attach to any legal settlement. Pre-settlement funding companies want back advances made to plaintiffs while the case was pending. Third party funding companies want what they paid a provider upfront, and they then hold the lien instead of the provider. Prior attorneys want costs for legal work performed before withdrawal or substitution. Keep this whole list in mind on every file."
+  },
+  {
+   "layout": "section",
+   "kicker": "The Lien Negotiator Role",
+   "title": "How to Identify Liens",
+   "blocks": [],
+   "notes": "Now we move into Part One, how to identify liens. You cannot negotiate a lien you do not know about. Over the next slides we start with a case audit checklist, then walk through each type of lienholder: health insurance, Medicare, Veterans Affairs, workers' compensation, child support, pre-settlement funding, third party funding, and prior attorneys. For each one, focus on how you find out whether it exists."
+  },
+  {
+   "layout": "content",
+   "kicker": "How to Identify Liens",
+   "title": "Case Audit",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Does the Client have Private Health Insurance?",
+      "Has the Client received Medicare Benefits?",
+      "Has the Client received Medicaid Benefits?"
+     ]
+    }
+   ],
+   "notes": "Identifying liens starts with a case audit. These are the questions to ask on every file. Does the client have private health insurance? Have they received Medicare or Medicaid benefits? Have they been treated at a Veterans Affairs facility? Did any medical provider treat on a lien basis? A yes to any of these means there may be a lienholder waiting to be repaid from the settlement, so note it and follow up."
+  },
+  {
+   "layout": "content",
+   "kicker": "How to Identify Liens",
+   "title": "Case Audit",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Has the Client received Treatment from a Veterans Affairs Facility?",
+      "Did any Medical Provider Treat on a Lien Basis?"
+     ]
+    },
+    {
+     "type": "h",
+     "text": "How it works"
+    },
+    {
+     "type": "list",
+     "items": [
+      "A third party is owed for the injury",
+      "Its lien attaches to the settlement",
+      "It is paid before the client receives the rest"
+     ]
+    }
+   ],
+   "notes": "Identifying liens starts with a case audit. These are the questions to ask on every file. Does the client have private health insurance? Have they received Medicare or Medicaid benefits? Have they been treated at a Veterans Affairs facility? Did any medical provider treat on a lien basis? A yes to any of these means there may be a lienholder waiting to be repaid from the settlement, so note it and follow up."
+  },
+  {
+   "layout": "content",
+   "kicker": "How to Identify Liens",
+   "title": "Case Audit",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Is there any Pre-settlement Funding or Lawsuit Loan?",
+      "Is the Client receiving Workers' Compensation Benefits?"
+     ]
+    }
+   ],
+   "notes": "The audit continues. Is there any pre-settlement funding or lawsuit loan? Is the client receiving workers' compensation benefits? Does the client owe child support? And was there a prior attorney on the case? Together these nine questions line up with the lienholders we just saw in the table. Work through all of them every time, because a single missed lien can hold up the disbursement or come back after the case is closed."
+  },
+  {
+   "layout": "content",
+   "kicker": "How to Identify Liens",
+   "title": "Case Audit",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Does the Client owe Child Support?",
+      "Was there a Prior Attorney on the Case?"
+     ]
+    }
+   ],
+   "notes": "The audit continues. Is there any pre-settlement funding or lawsuit loan? Is the client receiving workers' compensation benefits? Does the client owe child support? And was there a prior attorney on the case? Together these nine questions line up with the lienholders we just saw in the table. Work through all of them every time, because a single missed lien can hold up the disbursement or come back after the case is closed."
+  },
+  {
+   "layout": "content",
+   "kicker": "How to Identify Liens",
+   "title": "Health Insurance Providers",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "1. Verify whether the Client has Health Insurance and obtain their HI ID.",
+      "2. Verify whether the Client has been taken to the Emergency Room.",
+      "3. Review the Hospital Bill to see if HI covered any Expenses."
+     ]
+    }
+   ],
+   "notes": "For health insurance, follow these steps in order. First verify whether the client has health insurance and get their HI ID. Then check whether the client was taken to the emergency room. Review the hospital bill to see if health insurance covered any expenses. If there are paid hospital bills, call the insurer and ask whether they are handling the subrogation. Then file the subrogation claim, and finally get the final subrogation lien letter for the file."
+  },
+  {
+   "layout": "content",
+   "kicker": "How to Identify Liens",
+   "title": "Health Insurance Providers",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "4. If there are paid Hospital Bills, call HI Insurance and check if they are handling the Subrogation or not.",
+      "5. File the Subrogation Claim.",
+      "6. Get Final Subrogation Lien Letter."
+     ]
+    }
+   ],
+   "notes": "For health insurance, follow these steps in order. First verify whether the client has health insurance and get their HI ID. Then check whether the client was taken to the emergency room. Review the hospital bill to see if health insurance covered any expenses. If there are paid hospital bills, call the insurer and ask whether they are handling the subrogation. Then file the subrogation claim, and finally get the final subrogation lien letter for the file."
+  },
+  {
+   "layout": "content",
+   "kicker": "How to Identify Liens",
+   "title": "Medicare",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "If the Client qualifies for Medicare, contact the Medicare Hotline to submit the Subrogation Claim, regardless of whether they were transported to the Emergency Room or not."
+    },
+    {
+     "type": "h",
+     "text": "How it works"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Report the claim to the BCRC",
+      "Review the Conditional Payment Letter",
+      "Pay the final demand; get it closed"
+     ]
+    }
+   ],
+   "notes": "Medicare works a little differently from private health insurance. If the client qualifies for Medicare, you contact the Medicare hotline to submit the subrogation claim. Pay attention to the last part of this slide: you do this regardless of whether the client was transported to the emergency room or not. So with Medicare, an ER visit is not the trigger. Qualifying for Medicare is enough to start the claim."
+  },
+  {
+   "layout": "content",
+   "kicker": "How to Identify Liens",
+   "title": "Veterans Affairs",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Each VA Facility has a Revenue Office responsible for Third-party Recoveries. Call and ask for:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "The Third-Party Liability Unit",
+      "Confirmation of any Active Lien or Subrogation Claim",
+      "A Copy of the Lien or Billing Statement"
+     ]
+    }
+   ],
+   "notes": "If the client was treated by Veterans Affairs, remember that each VA facility has a Revenue Office responsible for third-party recoveries. When you call, ask for three things. Ask for the Third-Party Liability Unit. Ask for confirmation of any active lien or subrogation claim. And ask for a copy of the lien or billing statement. That statement is what goes into the file and later into the net sheet."
+  },
+  {
+   "layout": "content",
+   "kicker": "How to Identify Liens",
+   "title": "Workers’ Compensation",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "A Workers’ Compensation Lien allows the Employer's Insurance Carrier (or sometimes the Employer itself) to recover Benefits paid, such as:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Medical Expenses",
+      "Temporary Disability Payments",
+      "Permanent Impairment Benefits"
+     ]
+    }
+   ],
+   "notes": "A workers' compensation lien lets the employer's insurance carrier, or sometimes the employer itself, recover benefits it paid. That can include medical expenses, temporary disability payments, and permanent impairment benefits. So if the injury happened on the job, or the client is receiving comp benefits, expect that the carrier will want to be repaid from the settlement. On the next slide we look at how to identify one."
+  },
+  {
+   "layout": "content",
+   "kicker": "How to Identify Liens",
+   "title": "Workers’ Compensation: How to Identify",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Ask the Client During Intake",
+      "Check the Court or Comp Board Records",
+      "Contact the Workers’ Comp Carrier"
+     ]
+    }
+   ],
+   "notes": "Here is how to identify a workers' compensation lien. First, ask the client during intake. Second, check the court or comp board records. Third, contact the workers' comp carrier directly. Each step confirms the one before it. The client may not remember every benefit paid, so the records and the carrier are where you get the real picture before settlement funds are distributed."
+  },
+  {
+   "layout": "content",
+   "kicker": "How to Identify Liens",
+   "title": "Child Support Liens",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Child Support is a Statutory Lien that allows the Government to collect Unpaid Child Support from Legal Recoveries. Can attach to any Lump-sum Payment, including:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Personal Injury Settlements",
+      "Workers’ Compensation Awards",
+      "Insurance Payouts"
+     ]
+    }
+   ],
+   "notes": "Child support liens are statutory, meaning they come from law. They allow the government to collect unpaid child support from legal recoveries. This lien can attach to any lump-sum payment, including personal injury settlements, workers' compensation awards, and insurance payouts. So even though it has nothing to do with the accident, a child support lien can still take part of the client's settlement."
+  },
+  {
+   "layout": "content",
+   "kicker": "How to Identify Liens",
+   "title": "Child Support Liens: How to Identify",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Ask the Client During Intake",
+      "Check Public Records & Agency Databases",
+      "Watch for a Notice of Lien"
+     ]
+    }
+   ],
+   "notes": "To identify a child support lien, start by asking the client during intake. Then check public records and agency databases. And watch for a notice of lien arriving on the file. Clients do not always volunteer this information, which is why the records check and the notice matter. If a notice comes in, make sure it is logged so it is handled before disbursement."
+  },
+  {
+   "layout": "content",
+   "kicker": "How to Identify Liens",
+   "title": "Pre-Settlement Funding Companies",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Pre-Settlement Funding is a Non-recourse Cash Advance based on the Expected Value of a Pending Claim."
+    },
+    {
+     "type": "p",
+     "text": "The Company is repaid only if the Plaintiff wins or Settles"
+    },
+    {
+     "type": "h",
+     "text": "Funds are usually used for:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Medical Expenses"
+     ]
+    }
+   ],
+   "notes": "Pre-settlement funding is a non-recourse cash advance based on the expected value of a pending claim. The company is repaid only if the plaintiff wins or settles. Clients usually use these funds for medical expenses, for rent, utilities, or living costs, and in some cases for legal expenses. Because many clients are under financial pressure while a case is pending, this kind of funding comes up often."
+  },
+  {
+   "layout": "content",
+   "kicker": "How to Identify Liens",
+   "title": "Pre-Settlement Funding Companies",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Rent, Utilities, or Living Costs",
+      "Legal Expenses (in some Cases)"
+     ]
+    },
+    {
+     "type": "h",
+     "text": "How it works"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Gross settlement",
+      "− Attorney fees and costs",
+      "− Liens and medical bills",
+      "= The client's net"
+     ]
+    }
+   ],
+   "notes": "Pre-settlement funding is a non-recourse cash advance based on the expected value of a pending claim. The company is repaid only if the plaintiff wins or settles. Clients usually use these funds for medical expenses, for rent, utilities, or living costs, and in some cases for legal expenses. Because many clients are under financial pressure while a case is pending, this kind of funding comes up often."
+  },
+  {
+   "layout": "content",
+   "kicker": "How to Identify Liens",
+   "title": "Pre-Settlement Funding Companies: How to Identify",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "🔒 Because it's non-recourse, the Client owes nothing if they lose the Case — but Repayment is required if Funds are recovered."
+    },
+    {
+     "type": "list",
+     "items": [
+      "Ask the Client",
+      "Check for Funding Agreements or Notices",
+      "Contact the Funding Company"
+     ]
+    }
+   ],
+   "notes": "Here is what non-recourse means in practice. The client owes nothing if they lose the case, but repayment is required if funds are recovered. Since our cases are settling, assume repayment is due. To identify this lien, ask the client, check for funding agreements or notices in the file, and contact the funding company to confirm what is owed."
+  },
+  {
+   "layout": "content",
+   "kicker": "How to Identify Liens",
+   "title": "Third Party Funding Companies",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Third-party Funding Companies provide Financial Assistance to Personal Injury Plaintiffs and Medical Providers by advancing Funds in Exchange for a Lien on a Future Settlement. These are Non-recourse Loans or Assignments that must be identified, tracked, and resolved before distributing Settlement Funds."
+    }
+   ],
+   "notes": "Third-party funding companies advance funds to personal injury plaintiffs and to medical providers in exchange for a lien on a future settlement. These are non-recourse loans or assignments. Remember from the table that when a funder pays a provider upfront, the funder then holds the lien instead of the provider. Every one of these must be identified, tracked, and resolved before settlement funds are distributed."
+  },
+  {
+   "layout": "content",
+   "kicker": "How to Identify Liens",
+   "title": "Third Party Funding Companies: How to Identify",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Ask the Client",
+      "Review the Client File"
+     ]
+    }
+   ],
+   "notes": "To identify third-party funding, ask the client, review the client file, check with the medical provider, and contact the funding company. Checking with the medical provider matters here, because the provider may have sold or assigned its bill to a funder without the client knowing. If that happened, the funder is the party you negotiate with and pay, not the provider."
+  },
+  {
+   "layout": "content",
+   "kicker": "How to Identify Liens",
+   "title": "Third Party Funding Companies: How to Identify",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Check With the Medical Provider",
+      "Contact the Funding Company"
+     ]
+    }
+   ],
+   "notes": "To identify third-party funding, ask the client, review the client file, check with the medical provider, and contact the funding company. Checking with the medical provider matters here, because the provider may have sold or assigned its bill to a funder without the client knowing. If that happened, the funder is the party you negotiate with and pay, not the provider."
+  },
+  {
+   "layout": "content",
+   "kicker": "How to Identify Liens",
+   "title": "Prior Attorneys",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "A Prior Attorney Lien (also called an Attorney’s Charging Lien or Quantum Meruit Claim) arises when a Previous Lawyer worked on a Personal Injury Case but was terminated or replaced before the Case settled. That Attorney may have a Legal Right to Payment from the Settlement Proceeds."
+    }
+   ],
+   "notes": "A prior attorney lien, also called an attorney's charging lien or a quantum meruit claim, arises when a previous lawyer worked on the personal injury case but was terminated or replaced before it settled. That attorney may have a legal right to payment from the settlement proceeds. So if the client came to us from another firm, the earlier lawyer's work may still need to be paid for out of the settlement."
+  },
+  {
+   "layout": "content",
+   "kicker": "How to Identify Liens",
+   "title": "Prior Attorneys: When Does It Arise?",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "The Client changes Attorneys Mid-case",
+      "The Original Attorney Withdraws or is discharged",
+      "The Case eventually settles or is awarded Damages"
+     ]
+    }
+   ],
+   "notes": "When does a prior attorney lien arise? There are three conditions on this slide. The client changes attorneys mid-case. The original attorney withdraws or is discharged. And the case eventually settles or is awarded damages. When all of that has happened, the earlier lawyer may claim part of the proceeds. So whenever a file came to us from another lawyer, treat it as a possible lien until you confirm otherwise."
+  },
+  {
+   "layout": "content",
+   "kicker": "How to Identify Liens",
+   "title": "Prior Attorneys: How to Identify",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Ask the Client",
+      "Review the Case File",
+      "Contact the Former Attorney"
+     ]
+    }
+   ],
+   "notes": "To identify a prior attorney lien, ask the client whether anyone else represented them, review the case file, and contact the former attorney. The former attorney is the one who can tell you whether they are asserting a claim against the settlement. Get their position in writing and save it to the file, so it can be resolved before the settlement funds are distributed."
+  },
+  {
+   "layout": "content",
+   "kicker": "Introduction",
+   "title": "Lien Negotiation",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Lien Negotiation is the Process of communicating with Medical Providers, Insurance Companies, or Government Agencies to reduce or resolve Claims for Repayment (Liens) on a Personal Injury Settlement. The Goal is to lower the Amount owed, ensuring the Client receives the Highest Possible Share of their Settlement while satisfying all Legal and Contractual Obligations."
+    }
+   ],
+   "notes": "Once liens are identified, we negotiate them. Lien negotiation is the process of communicating with medical providers, insurance companies, or government agencies to reduce or resolve claims for repayment on a personal injury settlement. The goal is to lower the amount owed so the client receives the highest possible share of the settlement, while still satisfying all legal and contractual obligations. We reduce, we do not avoid."
+  },
+  {
+   "layout": "content",
+   "kicker": "Introduction",
+   "title": "Lien Negotiation",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Negotiating Liens is a Crucial Aspect of any Personal Injury Case, especially in Situations involving Significant Injuries where Medical Liens can be substantial."
+    },
+    {
+     "type": "h",
+     "text": "How it works"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Gather the bills, records and hardship",
+      "Ask, with a reason and the math",
+      "Get the agreed amount in writing"
+     ]
+    }
+   ],
+   "notes": "Negotiating liens is a crucial part of any personal injury case. It matters most where injuries are significant, because that is where medical liens can be substantial. In those cases the liens can take a large share of the settlement, so a good negotiation can make a real difference to what the client actually receives. That is why this role exists."
+  },
+  {
+   "layout": "content",
+   "kicker": "Introduction",
+   "title": "Lien Negotiation",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "This Process begins immediately after the Settlement Negotiations are finalized and must be completed before the Client's Funds are disbursed."
+    },
+    {
+     "type": "callout",
+     "text": "The Goal is to reduce Lien Amounts legally and ethically, maximizing the Client's Net Recovery."
+    }
+   ],
+   "notes": "Lien negotiation begins immediately after the settlement negotiations are finalized, and it must be completed before the client's funds are disbursed. The goal is to reduce lien amounts legally and ethically so the client's net recovery is as high as it can fairly be. Notice both words, legally and ethically. We never misstate the settlement or hide facts to get a lower number. A common mistake is letting the file sit once the case settles, as if the hard part is over. For the client, the clock on their money starts now. Quick check: what has to be finished before a single dollar goes to the client?"
+  },
+  {
+   "layout": "content",
+   "title": "Settlement",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "A Settlement is a Voluntary Agreement between two Parties that ends a Dispute and Results in the Dismissal of any Litigation."
+    },
+    {
+     "type": "p",
+     "text": "A Settlement can be beneficial because it speeds up the Process of Litigation and thereby avoids Ongoing Legal Fees."
+    },
+    {
+     "type": "p",
+     "text": "Parties tend to settle before going to Court because a Favorable Outcome isn't guaranteed in a Jury Trial."
+    }
+   ],
+   "notes": "Let's make sure we all mean the same thing by settlement. A settlement is a voluntary agreement between two parties that ends a dispute and results in the dismissal of any litigation. It is beneficial because it speeds up the process and avoids ongoing legal fees. Parties tend to settle before trial because a favorable jury outcome is never guaranteed. For you, the practical point is that a settlement fixes the gross amount. From that moment, every lien and bill is paid out of a known, limited number. A common mistake is talking about reductions before the settlement figure is final. Ask the group: why does a fixed settlement amount give us leverage in a reduction request?"
+  },
+  {
+   "layout": "content",
+   "kicker": "Checklist",
+   "title": "Settlement and Disbursement",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Reduction Net Sheet Requirements",
+      "Medical Bill Reductions",
+      "Final Lien Letters",
+      "Settlement Release",
+      "Net Sheet Draft",
+      "Closing Statement"
+     ]
+    }
+   ],
+   "notes": "This is the closing checklist we will keep coming back to. Reduction net sheet requirements, medical bill reductions, final lien letters, the settlement release, the net sheet draft, and finally the closing statement. Think of it as the path from settled case to money in the client's hands. Each item depends on the one before it. For example, you cannot finish a reliable net sheet draft while a lien letter still shows an old balance. A common mistake is treating the closing statement as the starting point and working backward from a number someone wants to see. We build forward from documents. Transition: before we work through the checklist, we need two definitions, subrogation and reduction."
+  },
+  {
+   "layout": "section",
+   "kicker": "The Lien Negotiator Role",
+   "title": "Subrogation and Reduction",
+   "blocks": [],
+   "notes": "Two words you'll hear on every settled case: subrogation and reduction. Let's define each, then walk the eight steps."
+  },
+  {
+   "layout": "content",
+   "kicker": "Subrogation and Reduction",
+   "title": "What Is Subrogation?",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Subrogation is the Legal Right of an Insurance Company (or Other Third-party Payer) to seek Reimbursement from the Settlement or Award you receive, for Benefits they already paid on your Behalf."
+    },
+    {
+     "type": "h",
+     "text": "How it works"
+    },
+    {
+     "type": "list",
+     "items": [
+      "The bill or lien as asserted",
+      "A reduction is negotiated, with reasons and the math",
+      "The client keeps more of the settlement"
+     ]
+    }
+   ],
+   "notes": "Subrogation is the legal right of an insurance company or other third-party payer to seek reimbursement from the settlement for benefits it already paid on the client's behalf. The slide's example is simple. A PIP insurer pays six thousand dollars in medical bills, and the client later settles for thirty thousand. The PIP insurer may demand repayment of that six thousand, in full or in part, depending on state law and the policy terms. Notice that phrase. Whether and how much they can recover is not automatic, and it is the attorney's call, not ours. A common mistake is assuming that because insurance paid the bill, the bill is gone. Check question: who in our example has the subrogation right?"
+  },
+  {
+   "layout": "content",
+   "kicker": "Subrogation and Reduction",
+   "title": "What Is Subrogation?",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Example"
+    },
+    {
+     "type": "list",
+     "items": [
+      "PIP Insurer pays $6,000 in Medical Bills.",
+      "You later settle your Personal Injury Case for $30,000.",
+      "The PIP Insurer may demand Repayment of the $6,000 they paid (full or partial), depending on State Law and Policy Terms."
+     ]
+    }
+   ],
+   "notes": "Subrogation is the legal right of an insurance company or other third-party payer to seek reimbursement from the settlement for benefits it already paid on the client's behalf. The slide's example is simple. A PIP insurer pays six thousand dollars in medical bills, and the client later settles for thirty thousand. The PIP insurer may demand repayment of that six thousand, in full or in part, depending on state law and the policy terms. Notice that phrase. Whether and how much they can recover is not automatic, and it is the attorney's call, not ours. A common mistake is assuming that because insurance paid the bill, the bill is gone. Check question: who in our example has the subrogation right?"
+  },
+  {
+   "layout": "content",
+   "kicker": "Subrogation and Reduction",
+   "title": "What Is a Reduction?",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "A Reduction is a Negotiated Decrease in the Amount the Insurer or Lienholder will accept as Repayment—often to ensure the Client receives a Fair Share of the Settlement."
+    },
+    {
+     "type": "h",
+     "text": "Example"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Lien: $6,000",
+      "Attorney negotiates a 50% Reduction"
+     ]
+    }
+   ],
+   "notes": "A reduction is a negotiated decrease in the amount the insurer or lienholder will accept as repayment, often to make sure the client receives a fair share of the settlement. Using the slide's example, the lien is six thousand dollars, the attorney negotiates a fifty percent reduction, and the lienholder accepts three thousand. The client keeps the difference in their net recovery. So subrogation is the right to be repaid, and a reduction is the negotiated discount on that repayment. A common mistake is putting the reduced figure on the net sheet because a reduction was requested or discussed on a call. Until it is agreed in writing, the full amount stays. Transition: here are the eight steps that get us there."
+  },
+  {
+   "layout": "content",
+   "kicker": "Subrogation and Reduction",
+   "title": "What Is a Reduction?",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Example"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Final Amount paid to Lienholder: $3,000",
+      "Client keeps more of their Net Recovery."
+     ]
+    }
+   ],
+   "notes": "A reduction is a negotiated decrease in the amount the insurer or lienholder will accept as repayment, often to make sure the client receives a fair share of the settlement. Using the slide's example, the lien is six thousand dollars, the attorney negotiates a fifty percent reduction, and the lienholder accepts three thousand. The client keeps the difference in their net recovery. So subrogation is the right to be repaid, and a reduction is the negotiated discount on that repayment. A common mistake is putting the reduced figure on the net sheet because a reduction was requested or discussed on a call. Until it is agreed in writing, the full amount stays. Transition: here are the eight steps that get us there."
+  },
+  {
+   "layout": "content",
+   "kicker": "Subrogation and Reduction · Step 1 of 8",
+   "title": "Identify Third-Party Payors",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "As soon as a Personal Injury File is opened, the Legal Assistant should determine who has paid the Client's Medical Expenses. This includes checking for Personal Injury Protection (PIP) Coverage, Health Insurance, Medicaid, Medicare, and any Providers treating on a Lien. A Thorough Intake and a Review of Medical Bills and Insurance Information will help reveal all Payors involved in the Case."
+    }
+   ],
+   "notes": "Step one is identifying third-party payors, and it starts as soon as a personal injury file is opened, not at settlement. Someone needs to determine who has paid the client's medical expenses. That means checking for PIP coverage, health insurance, Medicaid, Medicare, and any providers treating on a lien. A thorough intake and a review of the medical bills and insurance information will reveal the payors. For example, a client may mention only the hospital, while the billing records show a health plan quietly paid the MRI. A common mistake is relying on the client's memory alone. Cross-check the bills. Ask the group: which payor on this list do you think is easiest to miss?"
+  },
+  {
+   "layout": "content",
+   "kicker": "Subrogation and Reduction · Step 2 of 8",
+   "title": "Confirm Subrogation Rights or Liens",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Once Payors are identified, the Next Step is to contact them directly to ask whether they are asserting a Right of Subrogation or have filed a Lien. Request Confirmation in Writing, along with an Itemized Ledger or a Payment Summary showing the Exact Amounts paid on Behalf of the Client. This Documentation should be saved in the Case File and updated regularly."
+    }
+   ],
+   "notes": "Step two is confirming subrogation rights or liens. Once payors are identified, contact each one directly and ask whether it is asserting a right of subrogation or has filed a lien. Then request that confirmation in writing, along with an itemized ledger or payment summary showing the exact amounts paid on the client's behalf. Save it to the case file and keep it updated. Here is a concrete example. A health plan rep tells you on the phone that the balance is about four thousand. That is not a number you can use. You need the itemized ledger. A common mistake is saving the first ledger and never refreshing it as treatment continues. Check question: what two things do we ask each payor for?"
+  },
+  {
+   "layout": "content",
+   "kicker": "Subrogation and Reduction · Step 3 of 8",
+   "title": "Track Payments and Build a Subrogation Log",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The Assistant should then maintain a Detailed Subrogation and Lien Log. This Log tracks how much each Third Party has paid, what Payments are still pending, and whether any Portion is disputed. This Step is essential for keeping the Case organized and ensuring that the Settlement Breakdown later reflects all Required Repayments."
+    }
+   ],
+   "notes": "Step three is building the subrogation and lien log. This log tracks how much each third party has paid, what payments are still pending, and whether any portion is disputed. It keeps the case organized and makes sure the settlement breakdown later reflects every required repayment. Picture a file with PIP, a health plan, and two LOP providers. Without one log, someone will end up working from an old email for at least one of them. A common mistake is leaving the disputed column blank. If a charge looks unrelated to the accident, flag it in the log so the attorney sees it before negotiation. Ask the group: where would you record a charge that is pending but not yet billed?"
+  },
+  {
+   "layout": "content",
+   "kicker": "Subrogation and Reduction · Step 4 of 8",
+   "title": "Prepare for Negotiation",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "As the Case nears Settlement, the Legal Assistant may be asked to assist the Attorney in preparing for Lien or Subrogation Negotiations. This includes pulling together Key Documents such as Medical Records, Billing Summaries, Hardship Letters from the Client (if applicable), and a Preliminary Disbursement Sheet showing how Much Money will remain for the Client after Deductions."
+    }
+   ],
+   "notes": "Step four is preparing for negotiation. As the case nears settlement, you may be asked to help the attorney prepare for lien or subrogation negotiations. That means pulling together the key documents: medical records, billing summaries, hardship letters from the client if applicable, and a preliminary disbursement sheet showing how much will remain for the client after deductions. That preliminary sheet is often the most persuasive document in the packet, because it shows the lienholder the real math. A common mistake is sending the attorney a pile of documents with no summary. Give them an organized packet. Check question: why does a preliminary disbursement sheet help the attorney ask for a reduction?"
+  },
+  {
+   "layout": "content",
+   "kicker": "Subrogation and Reduction · Step 5 of 8",
+   "title": "Assist with Requesting Reductions",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "If the Attorney decides to request a Reduction of a Lien or Subrogation Claim, the Legal Assistant may draft the Request Letter and compile any Supporting Documentation. These Requests often argue for Fairness, Proportionality to the Settlement Amount, or the Client's Financial Need. Once sent, the Assistant should follow up and document all Correspondence until a Response is received."
+    }
+   ],
+   "notes": "Step five is assisting with reduction requests. If the attorney decides to request a reduction of a lien or subrogation claim, you may draft the request letter and compile the supporting documentation. These requests usually argue fairness, proportionality to the settlement amount, or the client's financial need. Once a request is sent, follow up and document all correspondence until a response comes back. Notice the decision belongs to the attorney. You prepare and track; you do not decide on your own which liens to challenge or what to offer. A common mistake is sending a letter and then waiting silently. Unanswered requests stall the whole closing. Ask the group: how would you document a follow-up phone call?"
+  },
+  {
+   "layout": "content",
+   "kicker": "Subrogation and Reduction · Step 6 of 8",
+   "title": "Obtain Written Confirmation of the Reduction",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "After a Reduction is successfully negotiated, the Insurer or Provider must issue Written Confirmation of the New, Reduced Amount. The Legal Assistant should carefully review this Document for Accuracy and save it to the Case File. No Payment should be made until Written Confirmation is received."
+    }
+   ],
+   "notes": "Step six is the rule I want everyone to remember: no payment until written confirmation is received. After a reduction is negotiated, the insurer or provider must issue written confirmation of the new, reduced amount. Review it carefully for accuracy before saving it to the case file. Check the client name, the dates of service, the account, and the reduced figure against what was actually agreed. For example, a provider may confirm the reduction but list the original balance in the payoff line, or omit one date of service. Catch that now, not after the check is cut. A common mistake is accepting a verbal yes from a billing rep. Check question: what do you do if the confirmation does not match the agreement?"
+  },
+  {
+   "layout": "content",
+   "kicker": "Subrogation and Reduction · Step 7 of 8",
+   "title": "Reflect Reductions in the Net Sheet and Disburse Funds",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "With the Reduced Figures in Hand, the Assistant can update the Final Net Sheet or Disbursement Statement to reflect the Correct Lien or Subrogation Payoff. After Attorney Review, Payments can be processed. The Assistant should ensure each Third Party is paid the Correct Amount and obtain Receipts or Acknowledgments of Satisfaction."
+    }
+   ],
+   "notes": "Step seven is reflecting the reductions on the net sheet and disbursing funds. With the reduced figures in hand, update the final net sheet or disbursement statement to show the correct lien or subrogation payoff. After attorney review, payments can be processed. Make sure each third party is paid the correct amount and obtain receipts or acknowledgments of satisfaction. A concrete example: if the reduction letter says three thousand, the net sheet, the check, and the payment record should all say three thousand. A common mistake is updating one line on the net sheet but forgetting to recalculate the client's net below it. Ask the group: what proves a lienholder considers the debt satisfied?"
+  },
+  {
+   "layout": "content",
+   "kicker": "Subrogation and Reduction · Step 8 of 8",
+   "title": "Close Out and Document Everything",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Finally, once all Payments have been made, the Legal Assistant should confirm that all Subrogation Claims or Liens have been resolved and that all Documentation is complete. A Final Copy of the Disbursement Sheet, Payoff Letters, and Receipts should be saved in the Case File for Audit or Future Reference."
+    }
+   ],
+   "notes": "Step eight is close-out. Once all payments are made, confirm that every subrogation claim or lien has been resolved and that all documentation is complete. Save a final copy of the disbursement sheet, the payoff letters, and the receipts in the case file for audit or future reference. Think of the file as something a stranger could open a year from now and understand without asking you anything. A common mistake is closing the file the day the checks go out, before acknowledgments of payment come back. Check question: walk me through the eight steps in order, from identifying payors to close-out. Transition: now we narrow in on medical bills specifically."
+  },
+  {
+   "layout": "section",
+   "kicker": "The Lien Negotiator Role",
+   "title": "Medical Bill Reductions",
+   "blocks": [],
+   "notes": "Now the hands-on part of your role: asking each provider to reduce its bill."
+  },
+  {
+   "layout": "content",
+   "title": "Medical Bill Reductions",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "If a Client is under a Letter of Protection and has Hospital Liens, Health Insurance Liens, or Medical Payment Liens, the Law Firm will resolve these Debts using the Client's Settlement Amount."
+    },
+    {
+     "type": "h",
+     "text": "How it works"
+    },
+    {
+     "type": "list",
+     "items": [
+      "The bill or lien as asserted",
+      "A reduction is negotiated, with reasons and the math",
+      "The client keeps more of the settlement"
+     ]
+    }
+   ],
+   "notes": "Now we move to medical bill reductions. If a client is under a letter of protection and has hospital liens, health insurance liens, or medical payment liens, the firm resolves those debts using the client's settlement amount. The goal is to negotiate lower bills and increase the client's net settlement. The slide also makes an important point. Even if the client's medical bills are lien-free, it is still wise for the attorney to negotiate them lower and pay them from the settlement. A common mistake is skipping the reduction request on an unsecured bill because there is no formal lien. The client still owes it, so lowering it still helps them. Ask the group: why help with a bill that has no lien attached?"
+  },
+  {
+   "layout": "content",
+   "title": "Medical Bill Reductions",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The Goal is to negotiate Lower Bills, aiming to increase the Client's Net Settlement."
+    }
+   ],
+   "notes": "Now we move to medical bill reductions. If a client is under a letter of protection and has hospital liens, health insurance liens, or medical payment liens, the firm resolves those debts using the client's settlement amount. The goal is to negotiate lower bills and increase the client's net settlement. The slide also makes an important point. Even if the client's medical bills are lien-free, it is still wise for the attorney to negotiate them lower and pay them from the settlement. A common mistake is skipping the reduction request on an unsecured bill because there is no formal lien. The client still owes it, so lowering it still helps them. Ask the group: why help with a bill that has no lien attached?"
+  },
+  {
+   "layout": "content",
+   "title": "Medical Bill Reductions",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "If the Client's Medical Bills are Lien-free, it remains wise for their Attorney to negotiate these Expenses to secure a Lower Amount and settle them from the Total Settlement."
+    }
+   ],
+   "notes": "Now we move to medical bill reductions. If a client is under a letter of protection and has hospital liens, health insurance liens, or medical payment liens, the firm resolves those debts using the client's settlement amount. The goal is to negotiate lower bills and increase the client's net settlement. The slide also makes an important point. Even if the client's medical bills are lien-free, it is still wise for the attorney to negotiate them lower and pay them from the settlement. A common mistake is skipping the reduction request on an unsecured bill because there is no formal lien. The client still owes it, so lowering it still helps them. Ask the group: why help with a bill that has no lien attached?"
+  },
+  {
+   "layout": "content",
+   "kicker": "Medical Bill Reductions",
+   "title": "Why Reductions Matter",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The Last Thing he/she and his/her Attorney want is to still be getting Phone Calls from Debt Collectors for these Bills after the Case has been closed."
+    },
+    {
+     "type": "p",
+     "text": "It is the VA's Job to communicate with the Client's Different Medical Providers and ask for these Reductions."
+    }
+   ],
+   "notes": "This slide explains why reductions matter to the client. The last thing the client or the attorney wants is debt collectors calling about these bills after the case has closed. The slide says it is the VA's job, meaning the person handling the file, to communicate with each provider and ask for reductions, and it is up to you to negotiate so the client maximizes the settlement. Sometimes the bills exceed the settlement amount, and then you need to find a way for the client to receive something. Say a ten thousand dollar settlement with twelve thousand in bills leaves nothing unless providers agree to come down. A common mistake is giving up when the math looks hopeless. Check question: what happens to the client if a bill is missed?"
+  },
+  {
+   "layout": "content",
+   "kicker": "Medical Bill Reductions",
+   "title": "Why Reductions Matter",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "It is up to you to negotiate with them in Order for your Client to maximize his Settlement. Sometimes their Bills would exceed the Settlement Amount, hence you would need to find a Way for the Client to receive something."
+    }
+   ],
+   "notes": "This slide explains why reductions matter to the client. The last thing the client or the attorney wants is debt collectors calling about these bills after the case has closed. The slide says it is the VA's job, meaning the person handling the file, to communicate with each provider and ask for reductions, and it is up to you to negotiate so the client maximizes the settlement. Sometimes the bills exceed the settlement amount, and then you need to find a way for the client to receive something. Say a ten thousand dollar settlement with twelve thousand in bills leaves nothing unless providers agree to come down. A common mistake is giving up when the math looks hopeless. Check question: what happens to the client if a bill is missed?"
+  },
+  {
+   "layout": "content",
+   "kicker": "Medical Bill Reductions",
+   "title": "How to Request for a Reduction",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "1. Identify the Final Bill / Lien. When dealing with Medical Bills, compare the Final Amount to the Standard Pricing for that Specific Treatment (May vary by State). This will help us determine your Maximum Offer for Reduction."
+    }
+   ],
+   "notes": "Here is the process for requesting a reduction. Identify the final bill or lien. Compare the final amount to standard pricing for that specific treatment, which may vary by state, to decide your maximum offer. Send the request, preferably by email or mail, and negotiate until the goal is met. The boxes explain why LOP prices run higher: delayed payment risk, higher default rates, expected attorney negotiation, and a built-in margin for reductions. LOP prices are not regulated and vary by provider and region, and insurers often challenge LOP bills as inflated. A common mistake is negotiating from a bill that is not final, then getting a new balance after you agreed. Ask the group: how do you confirm a bill is final?"
+  },
+  {
+   "layout": "content",
+   "kicker": "Medical Bill Reductions",
+   "title": "How to Request for a Reduction",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "2. Send a Request for Reduction preferably via Email or Snail Mail."
+    }
+   ],
+   "notes": "Here is the process for requesting a reduction. Identify the final bill or lien. Compare the final amount to standard pricing for that specific treatment, which may vary by state, to decide your maximum offer. Send the request, preferably by email or mail, and negotiate until the goal is met. The boxes explain why LOP prices run higher: delayed payment risk, higher default rates, expected attorney negotiation, and a built-in margin for reductions. LOP prices are not regulated and vary by provider and region, and insurers often challenge LOP bills as inflated. A common mistake is negotiating from a bill that is not final, then getting a new balance after you agreed. Ask the group: how do you confirm a bill is final?"
+  },
+  {
+   "layout": "content",
+   "kicker": "Medical Bill Reductions",
+   "title": "How to Request for a Reduction",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "3. Negotiate accordingly until Goal is met."
+    }
+   ],
+   "notes": "Here is the process for requesting a reduction. Identify the final bill or lien. Compare the final amount to standard pricing for that specific treatment, which may vary by state, to decide your maximum offer. Send the request, preferably by email or mail, and negotiate until the goal is met. The boxes explain why LOP prices run higher: delayed payment risk, higher default rates, expected attorney negotiation, and a built-in margin for reductions. LOP prices are not regulated and vary by provider and region, and insurers often challenge LOP bills as inflated. A common mistake is negotiating from a bill that is not final, then getting a new balance after you agreed. Ask the group: how do you confirm a bill is final?"
+  },
+  {
+   "layout": "content",
+   "kicker": "Medical Bill Reductions",
+   "title": "Why LOP Prices Are Higher",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Delayed Payment Risk",
+      "Higher Default Rate"
+     ]
+    }
+   ],
+   "notes": "Before you negotiate an LOP bill, know why it's higher than cash pricing: the provider waits to be paid, takes on default risk, expects attorney negotiation, and often builds in a margin for the reduction it expects to give."
+  },
+  {
+   "layout": "content",
+   "kicker": "Medical Bill Reductions",
+   "title": "Why LOP Prices Are Higher",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Attorney Negotiations expected",
+      "Medical Providers often include a Margin for Potential Lien Reductions."
+     ]
+    }
+   ],
+   "notes": "Before you negotiate an LOP bill, know why it's higher than cash pricing: the provider waits to be paid, takes on default risk, expects attorney negotiation, and often builds in a margin for the reduction it expects to give."
+  },
+  {
+   "layout": "content",
+   "kicker": "Medical Bill Reductions",
+   "title": "Important Notes",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "LOP Prices are not regulated and vary widely by Provider and Region.",
+      "Some States (like Texas and Florida) have seen Litigation over Excessive LOP Charges.",
+      "Insurance Companies often challenge LOP Bills in Court as inflated."
+     ]
+    }
+   ],
+   "notes": "Keep these points in mind when you weigh an LOP bill: nothing regulates the price, and inflated LOP charges are often challenged."
+  },
+  {
+   "layout": "content",
+   "kicker": "Medical Bill Reductions",
+   "title": "Multi-State Treatment Price Comparison: Cash vs. LOP",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Treatment — California (LA) · Florida (Miami) · Texas (Dallas) · New York (NYC) · Illinois (Chicago)"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Initial Eval (Chiro/Ortho) — $150 CASH / $350 (LOP) · $200 / $400 (LOP) · $175 / $400 (LOP) · $225 / $450 (LOP) · $180 / $400 (LOP)",
+      "X-Rays (Cervical 3-View) — $120 / $300 (LOP) · $150 / $350 (LOP) · $125 / $325 (LOP) · $140 / $360 (LOP) · $130 / $340 (LOP)",
+      "MRI – Cervical Spine — $600 / $2,000 (LOP) · $550 / $2,200 (LOP) · $500 / $2,000 (LOP) · $700 / $2,500 (LOP) · $600 / $2,100 (LOP)"
+     ]
+    }
+   ],
+   "notes": "This table compares cash prices with LOP prices for common treatments in five cities: Los Angeles, Miami, Dallas, New York, and Chicago. In each cell the first figure is cash and the second is the LOP price. For example, a cervical spine MRI is shown at six hundred dollars cash and two thousand on an LOP in Los Angeles. Please treat these figures as the deck's illustrative comparison, not quotes to use in a letter or on a net sheet. The lesson is the pattern: LOP charges run well above cash prices, which is exactly why there is room to ask for a reduction. A common mistake is citing a number from this table to a provider as fact. Ask the group: which treatment shows the widest gap?"
+  },
+  {
+   "layout": "content",
+   "kicker": "Medical Bill Reductions",
+   "title": "Multi-State Treatment Price Comparison: Cash vs. LOP",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Treatment — California (LA) · Florida (Miami) · Texas (Dallas) · New York (NYC) · Illinois (Chicago)"
+    },
+    {
+     "type": "list",
+     "items": [
+      "MRI – Lumbar Spine — $700 / $2,300 (LOP) · $600 / $2,500 (LOP) · $600 / $2,400 (LOP) · $800 / $2,800 (LOP) · $650 / $2,400 (LOP)",
+      "Chiropractic (per Visit) — $65 / $200 (LOP) · $60 / $180 (LOP) · $55 / $175 (LOP) · $70 / $220 (LOP) · $60 / $190 (LOP)"
+     ]
+    }
+   ],
+   "notes": "This table compares cash prices with LOP prices for common treatments in five cities: Los Angeles, Miami, Dallas, New York, and Chicago. In each cell the first figure is cash and the second is the LOP price. For example, a cervical spine MRI is shown at six hundred dollars cash and two thousand on an LOP in Los Angeles. Please treat these figures as the deck's illustrative comparison, not quotes to use in a letter or on a net sheet. The lesson is the pattern: LOP charges run well above cash prices, which is exactly why there is room to ask for a reduction. A common mistake is citing a number from this table to a provider as fact. Ask the group: which treatment shows the widest gap?"
+  },
+  {
+   "layout": "content",
+   "kicker": "Medical Bill Reductions",
+   "title": "Multi-State Treatment Price Comparison: Cash vs. LOP",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Treatment — California (LA) · Florida (Miami) · Texas (Dallas) · New York (NYC) · Illinois (Chicago)"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Physical Therapy (per Session) — $125 / $350 (LOP) · $100 / $300 (LOP) · $110 / $325 (LOP) · $130 / $375 (LOP) · $120 / $340 (LOP)",
+      "Epidural Steroid Injection — $1,800 / $4,500 (LOP) · $1,500 / $4,800 (LOP) · $1,600 / $4,600 (LOP) · $2,000 / $5,500 (LOP) · $1,900 / $5,000 (LOP)",
+      "Orthopedic Consultation — $275 / $600 (LOP) · $250 / $550 (LOP) · $260 / $575 (LOP) · $300 / $650 (LOP) · $270 / $600 (LOP)"
+     ]
+    }
+   ],
+   "notes": "The rest of the comparison table. The gap widens on procedures: an outpatient lumbar discectomy can be tens of thousands of dollars more on an LOP."
+  },
+  {
+   "layout": "content",
+   "kicker": "Medical Bill Reductions",
+   "title": "Multi-State Treatment Price Comparison: Cash vs. LOP",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Treatment — California (LA) · Florida (Miami) · Texas (Dallas) · New York (NYC) · Illinois (Chicago)"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Pain Mgmt Follow-Up Visit — $175 / $400 (LOP) · $150 / $350 (LOP) · $160 / $375 (LOP) · $200 / $425 (LOP) · $180 / $390 (LOP)",
+      "Lumbar Discectomy (Outpatient) — $18K / $45K–$75K (LOP) · $17K / $40K–$70K (LOP) · $16K / $42K–$65K (LOP) · $20K / $50K–$80K (LOP) · $18K / $48K–$75K (LOP)"
+     ]
+    }
+   ],
+   "notes": "The rest of the comparison table. The gap widens on procedures: an outpatient lumbar discectomy can be tens of thousands of dollars more on an LOP."
+  },
+  {
+   "layout": "content",
+   "kicker": "Medical Bill Reductions",
+   "title": "Sample Request",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "To Medical Provider,"
+    },
+    {
+     "type": "p",
+     "text": "We sincerely appreciate the quality care and support you have provided to our client throughout their recovery. As we approach the conclusion of their personal injury claim, we are reaching out to discuss resolution of your outstanding balance."
+    },
+    {
+     "type": "p",
+     "text": "The case has settled for $10,000, and in the interest of ensuring fair and proportional distribution of the limited settlement proceeds, we respectfully request your consideration in reducing the outstanding bill from $7,000 to $3,000."
+    },
+    {
+     "type": "p",
+     "text": "We hope to reach a mutually agreeable resolution that acknowledges your contribution while also ensuring that all liens and obligations can be reasonably satisfied."
+    },
+    {
+     "type": "p",
+     "text": "Thank you for your time and understanding. We look forward to your response."
+    }
+   ],
+   "notes": "Finally, a sample reduction request letter. Walk through its structure. It opens by thanking the provider for the care given to our client. It states that the case is approaching conclusion and asks to resolve the outstanding balance. It gives the settlement amount, here ten thousand dollars, appeals to fair and proportional distribution of limited proceeds, and makes a specific ask, here reducing a seven thousand dollar bill to three thousand. It closes by seeking a mutually agreeable resolution. Treat those numbers as an example only; your actual ask comes from the attorney. A common mistake is a vague letter with no specific figure. Activity: in pairs, adapt this letter for a made-up bill and settlement, then we will move on to building the initial net sheet."
+  },
+  {
+   "layout": "content",
+   "title": "Remember!",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Your Tasks or Roles may vary depending on the Client Needs and Requirements."
+    }
+   ],
+   "notes": "One last reminder before we close. Your tasks or roles may vary depending on the client needs and requirements. What we covered today is the standard process, but each client and each file can be different. Some files will need more of one step than another. When something does not fit the process, ask your attorney or team lead rather than guessing."
+  },
+  {
+   "layout": "section",
+   "kicker": "The Lien Negotiator Role",
+   "title": "Thank You",
+   "blocks": [],
+   "notes": "Thank you for your attention. We covered what liens are, the possible lienholders, how to identify each type, lien negotiation, subrogation and reduction, and medical bill reductions. Before the next session, review the case audit questions and the eight subrogation steps, since you will use them on every file. Bring any questions you have and we will go through them together."
+  }
+ ]
+}

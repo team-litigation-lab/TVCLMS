@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Training Deck · The Virtual Circle</title>
+<link rel="icon" type="image/png" href="/img/virtual-circle-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@500;600;700;800&family=Montserrat:wght@800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/decks/deck.css">
+</head>
+<body>
+<div class="dk-app">
+  <header class="dk-bar">
+    <a class="dk-back" href="/decks/">&#8592; All decks</a>
+    <div class="dk-name" id="dk-name">Loading…</div>
+    <div class="dk-tools">
+      <button type="button" id="dk-notes-btn" title="Speaker notes (N)">Notes</button>
+      <button type="button" id="dk-full-btn" title="Full screen (F)">Full screen</button>
+    </div>
+  </header>
+  <main class="dk-stage-wrap" id="dk-wrap">
+    <div class="dk-stage" id="dk-stage" aria-live="polite"></div>
+  </main>
+  <footer class="dk-foot">
+    <button type="button" class="dk-nav" id="dk-prev" aria-label="Previous slide">&#8592;</button>
+    <div class="dk-progress"><i id="dk-prog"></i></div>
+    <span class="dk-count" id="dk-count">0 / 0</span>
+    <button type="button" class="dk-nav" id="dk-next" aria-label="Next slide">&#8594;</button>
+  </footer>
+  <aside class="dk-notes" id="dk-notes" hidden>
+    <h2>Speaker notes</h2>
+    <div id="dk-notes-text"></div>
+  </aside>
+</div>
+<script src="/decks/deck.js"></script>
+</body>
+</html>

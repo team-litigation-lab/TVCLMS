@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Training Decks · The Virtual Circle</title>
+<link rel="icon" type="image/png" href="/img/virtual-circle-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@500;600;700;800&family=Montserrat:wght@800;900&display=swap" rel="stylesheet">
+<style>
+:root { --blue-deep:#0b1f5e; --blue:#1e3a8a; --gold:#f5c451; --gold-deep:#e0a43a; --purple:#7c3aed; --purple-light:#c4b5fd; --purple-pale:#ede9fe; --yellow-light:#fef9c3; --yellow-pale:#fffdf0; --ink:#0b1f5e; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: 'IBM Plex Sans', Arial, sans-serif; background: var(--yellow-pale); color: var(--ink); }
+.top { display: flex; align-items: center; gap: 18px; padding: 18px 28px; background: linear-gradient(120deg, var(--blue-deep), var(--blue) 70%, #2347b8); border-bottom: 5px solid var(--gold); }
+.top img { width: 64px; height: 64px; border-radius: 50%; border: 3px solid var(--gold); }
+.top h1 { margin: 0; font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 30px; color: var(--yellow-light); }
+.top p { margin: 2px 0 0; font-weight: 700; color: var(--purple-light); }
+.top a { margin-left: auto; color: var(--gold); font-weight: 800; text-decoration: none; }
+main { max-width: 1200px; margin: 0 auto; padding: 26px 16px 60px; }
+.search { width: 100%; max-width: 480px; font: inherit; font-weight: 700; font-size: 17px; padding: 12px 16px; border-radius: 12px; border: 3px solid var(--purple-light); background: #fff; color: var(--ink); }
+.course { margin-top: 30px; }
+.course h2 { margin: 0 0 12px; font-size: 22px; font-weight: 800; display: inline-block; padding: 4px 14px; border-radius: 8px; background: var(--gold); color: var(--ink); }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+.card { display: flex; flex-direction: column; gap: 10px; padding: 18px 18px 16px; border-radius: 16px; text-decoration: none; color: #fff; background: linear-gradient(135deg, var(--blue-deep), var(--blue)); border: 3px solid transparent; box-shadow: 0 10px 24px -14px rgba(11,31,94,.6); }
+.card:hover, .card:focus-visible { border-color: var(--gold); outline: none; }
+.card b { font-size: 19px; line-height: 1.3; font-weight: 800; color: var(--yellow-light); }
+.card span { font-size: 14px; font-weight: 700; color: var(--purple-light); }
+.empty { margin-top: 30px; font-weight: 700; }
+</style>
+</head>
+<body>
+<header class="top">
+  <img src="/img/virtual-circle-mark.png" alt="">
+  <div><h1>Training Decks</h1><p>The Virtual Circle</p></div>
+  <a href="/programs.html">Back to the portal</a>
+</header>
+<main>
+  <input class="search" id="q" type="search" placeholder="Search decks…" aria-label="Search decks">
+  <div id="list"></div>
+</main>
+<script>
+(function () {
+    const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    let decks = [];
+    function render() {
+        const q = document.getElementById('q').value.trim().toLowerCase();
+        const hits = decks.filter((d) => !q || (d.title + ' ' + d.course).toLowerCase().includes(q));
+        const byCourse = {};
+        hits.forEach((d) => { (byCourse[d.course || 'Other'] = byCourse[d.course || 'Other'] || []).push(d); });
+        const html = Object.keys(byCourse).sort().map((c) => `<section class="course"><h2>${esc(c)}</h2><div class="grid">${
+            byCourse[c].map((d) => `<a class="card" href="/decks/deck.html?d=${encodeURIComponent(d.slug)}"><b>${esc(d.title)}</b><span>${d.slides} slides</span></a>`).join('')
+        }</div></section>`).join('');
+        document.getElementById('list').innerHTML = html || '<p class="empty">No decks match.</p>';
+    }
+    document.getElementById('q').addEventListener('input', render);
+    fetch('/decks/data/index.json', { credentials: 'include' }).then((r) => r.json()).then((d) => { decks = d; render(); })
+        .catch(() => { document.getElementById('list').innerHTML = '<p class="empty">The deck list could not be loaded.</p>'; });
+})();
+</script>
+</body>
+</html>
