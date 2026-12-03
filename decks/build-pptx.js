@@ -12,6 +12,8 @@ const path = require('path');
 const pptxgen = require('pptxgenjs');
 
 const ROOT = __dirname;
+const OVERFLOW = [];   // slides whose text is still too long at the smallest size (reported at the end)
+let CUR_SLUG = '';
 const ASSETS = path.join(ROOT, 'pptx-assets');
 const OUT = path.join(ROOT, 'pptx');
 
@@ -28,10 +30,12 @@ const THEME = {
 
 // Slide is 10" x 5.625". Text sizes are picked so the longest slide still fits.
 const W = 10, H = 5.625;
+const MIN_READABLE = 14;   // body text below this many points makes a slide split into "(continued)" parts
 const BODY_X = 0.6, BODY_W = 8.8, BODY_BOTTOM = 5.05;
 
 function lines(text, size, width, em = 0.5) {
-    const perLine = Math.max(8, (width * 72) / (size * em));    // bold Arial, ~0.5em per character
+    // narrow boxes (two columns, cards) wrap earlier than the average suggests: whole words move down
+    const perLine = Math.max(8, (width * 72) / (size * em) * (width < 5 ? 0.88 : 0.96));    // bold Arial, ~0.5em per character
     return Math.max(1, Math.ceil(String(text || '').length / perLine));
 }
 
@@ -80,6 +84,34 @@ function addKicker(slide, C, text, x, y) {
     });
 }
 
+// A slide too long to fit even at the smallest size becomes two (or more): "<title> (continued)".
+// Its blocks are split at a block boundary (a long list at an item), callouts go on the last part,
+// and every part keeps the slide's speaker notes.
+function splitLong(pres, C, s) {
+    if ((s.layout || 'content') !== 'content' || addContent(pres, C, s, 0, '', true)) return [s];
+    const items = [];
+    (s.blocks || []).forEach((b) => {
+        if (b.type === 'list') (b.items || []).forEach((t) => items.push({ type: 'list', items: [t] }));
+        else if (b.type === 'cards') (b.items || []).forEach((c) => items.push({ type: 'cards', items: [c] }));
+        else items.push(b);
+    });
+    const tail = items.filter((b) => b.type === 'callout'), body = items.filter((b) => b.type !== 'callout');
+    if (body.length < 2) return [s];
+    let k = Math.ceil(body.length / 2);
+    if (body[k - 1].type === 'h') k -= 1;   // a heading stays with what follows it
+    if (k < 1) k = 1;
+    const merge = (list) => list.reduce((out, b) => {
+        const last = out[out.length - 1];
+        if (last && last.type === b.type && (b.type === 'list' || b.type === 'cards')) last.items = last.items.concat(b.items);
+        else out.push({ ...b, items: b.items ? b.items.slice() : undefined });
+        return out;
+    }, []);
+    const base = String(s.title || '').replace(/\s*\(continued\)$/i, '');
+    const a = { ...s, blocks: merge(body.slice(0, k)) };
+    const b = { ...s, title: base + ' (continued)', blocks: merge(body.slice(k)).concat(tail) };
+    return splitLong(pres, C, a).concat(splitLong(pres, C, b));
+}
+
 // Text blocks (p, h, list) go into one text box; callouts and cards are drawn as shapes below it.
 function bodyParagraphs(blocks) {
     const out = [];
@@ -92,11 +124,21 @@ function bodyParagraphs(blocks) {
 }
 
 function paraHeight(paras, size, width) {
-    return paras.reduce((h, p) => h + lines(p.text, size, p.kind === 'li' ? width - 0.35 : width) * size * 1.2 / 72 + size * 0.45 / 72, 0);
+    return paras.reduce((h, p) => h + lines(p.text, p.kind === 'h' ? size + 2 : size, p.kind === 'li' ? width - size * 1.1 / 72 : width) * (p.kind === 'h' ? size + 2 : size) * 1.2 / 72 + size * 0.45 / 72, 0);
 }
 
-function addContent(pres, C, s, n, sectionTitle) {
-    const slide = pres.addSlide({ masterName: 'VC Content', sectionTitle });
+function calloutOpts(C, c, size, y, h, i) {
+    return {
+        shape: 'roundRect', rectRadius: 0.12, x: BODY_X, y, w: BODY_W, h,
+        fill: { color: C.accent6 }, line: { color: C.accent1, width: 2.5 },
+        fontSize: size, bold: true, color: C.text1, valign: 'middle', margin: [6, 14, 6, 14],
+        isTextBox: true, objectName: `Callout ${i + 1}`,
+    };
+}
+
+// probe = true: lay the slide out without drawing it, and only answer whether its text fits.
+function addContent(pres, C, s, n, sectionTitle, probe) {
+    const slide = probe ? { addText() {} } : pres.addSlide({ masterName: 'VC Content', sectionTitle });
     const top = 0.8;   // the title placeholder's fixed spot; the kicker sits above it
     if (s.kicker) addKicker(slide, C, s.kicker, 0.6, 0.3);
     const title = s.title || '';
@@ -115,41 +157,72 @@ function addContent(pres, C, s, n, sectionTitle) {
     const avail = BODY_BOTTOM - y;
 
     // Pick one size for the whole slide: biggest that fits text, callouts and cards together.
-    let size = 24;
+    // A long run of short items goes in two columns, so it stays big instead of shrinking to a crawl.
     const cardCols = cards.length > 1 ? 2 : 1;
     const cardW = (BODY_W - (cardCols - 1) * 0.3) / cardCols;
-    const need = (sz) => {
-        let h = paras.length ? paraHeight(paras, sz, BODY_W) + 0.1 : 0;
-        callouts.forEach((c) => { h += lines(c.text, sz, BODY_W - 0.5) * sz * 1.2 / 72 + 0.4 + 0.15; });
+    const GAP = 0.4, COL_W = (BODY_W - GAP) / 2;
+    const calloutH = (sz) => callouts.reduce((h, c) => h + lines(c.text, sz, BODY_W - 0.5) * sz * 1.2 / 72 + 0.4 + 0.15, 0);
+    const cardsH = (sz) => {
+        let h = 0;
         for (let i = 0; i < cards.length; i += cardCols) {
             const row = cards.slice(i, i + cardCols);
             h += Math.max(...row.map((c) => (c.title ? lines(c.title, sz, cardW - 0.4) * sz * 1.2 / 72 : 0) + lines(c.text, sz * 0.9, cardW - 0.4) * sz * 0.9 * 1.2 / 72)) + 0.35 + 0.2;
         }
         return h;
     };
-    while (size > 12 && need(size) > avail) size -= 1;
+    // where to split the paragraphs into two columns: the most even split, preferring to start column 2 at a heading
+    const splitAt = (sz) => {
+        let best = 1, bestScore = Infinity;
+        for (let k = 1; k < paras.length; k++) {
+            const a = paraHeight(paras.slice(0, k), sz, COL_W), b = paraHeight(paras.slice(k), sz, COL_W);
+            const score = Math.max(a, b) - (paras[k].kind === 'h' ? 0.15 : 0) + (paras[k - 1].kind === 'h' ? 1 : 0);
+            if (score < bestScore) { bestScore = score; best = k; }
+        }
+        return best;
+    };
+    const textH = (sz, cols) => {
+        if (!paras.length) return 0;
+        if (cols === 1) return paraHeight(paras, sz, BODY_W) + 0.1;
+        const k = splitAt(sz);
+        return Math.max(paraHeight(paras.slice(0, k), sz, COL_W), paraHeight(paras.slice(k), sz, COL_W)) + 0.1;
+    };
+    const fits = (sz, cols) => textH(sz, cols) + calloutH(sz) + cardsH(sz) <= avail;
+    const fitSize = (cols, floor) => { let sz = 24; while (sz > floor && !fits(sz, cols)) sz -= 1; return sz; };
+    let cols = 1, size = fitSize(1, 11);
+    if (paras.length >= 4 && !cards.length) {
+        const s2 = fitSize(2, 9);
+        // two columns when that keeps the text clearly bigger, or when one column cannot hold it at all
+        if (s2 >= size + 2 || (!fits(size, 1) && (fits(s2, 2) || s2 >= size))) { cols = 2; size = s2; }
+    }
+    if (probe) return fits(size, cols) && size >= MIN_READABLE;   // smaller than this: split the slide instead
+    if (!fits(size, cols)) OVERFLOW.push(`${CUR_SLUG} slide ${n + 1}`);
 
+    const runsOf = (list) => list.map((p, i) => {
+        const last = i === list.length - 1;
+        const base = { fontSize: p.kind === 'h' ? size + 2 : size, bold: true, paraSpaceAfter: Math.round(size * 0.45), breakLine: !last };
+        if (p.kind === 'h') return { text: p.text, options: { ...base, color: C.accent1 } };
+        if (p.kind === 'li') return { text: p.text, options: { ...base, color: C.background1, bullet: { code: '25CF', indent: Math.round(size * 1.1) } } };
+        return { text: p.text, options: { ...base, color: C.background1 } };
+    });
+    // callouts are pinned to the bottom of the slide; the text gets the room above them
+    const cH = calloutH(size);
+    const textRoom = BODY_BOTTOM - y - cH - cardsH(size);
     if (paras.length) {
-        const runs = paras.map((p, i) => {
-            const last = i === paras.length - 1;
-            const base = { fontSize: p.kind === 'h' ? size + 2 : size, bold: true, paraSpaceAfter: Math.round(size * 0.45), breakLine: !last };
-            if (p.kind === 'h') return { text: p.text, options: { ...base, color: C.accent1 } };
-            if (p.kind === 'li') return { text: p.text, options: { ...base, color: C.background1, bullet: { code: '25CF', indent: 26 } } };
-            return { text: p.text, options: { ...base, color: C.background1 } };
-        });
-        const h = Math.min(avail, paraHeight(paras, size, BODY_W) + 0.1);
-        slide.addText(runs, { x: BODY_X, y, w: BODY_W, h, valign: 'top', margin: 0, isTextBox: true, objectName: 'Body' });
+        const h = Math.max(0.4, Math.min(textRoom, textH(size, cols)));
+        if (cols === 1) {
+            slide.addText(runsOf(paras), { x: BODY_X, y, w: BODY_W, h, valign: 'top', margin: 0, isTextBox: true, objectName: 'Body' });
+        } else {
+            const k = splitAt(size);
+            slide.addText(runsOf(paras.slice(0, k)), { x: BODY_X, y, w: COL_W, h, valign: 'top', margin: 0, isTextBox: true, objectName: 'Body left' });
+            slide.addText(runsOf(paras.slice(k)), { x: BODY_X + COL_W + GAP, y, w: COL_W, h, valign: 'top', margin: 0, isTextBox: true, objectName: 'Body right' });
+        }
         y += h + 0.1;
     }
+    let cy = Math.max(y, BODY_BOTTOM - cH + 0.15);
     callouts.forEach((c, i) => {
         const h = lines(c.text, size, BODY_W - 0.5) * size * 1.2 / 72 + 0.4;
-        slide.addText(c.text, {
-            shape: 'roundRect', rectRadius: 0.12, x: BODY_X, y, w: BODY_W, h,
-            fill: { color: C.accent6 }, line: { color: C.accent1, width: 2.5 },
-            fontSize: size, bold: true, color: C.text1, valign: 'middle', margin: [6, 14, 6, 14],
-            isTextBox: true, objectName: `Callout ${i + 1}`,
-        });
-        y += h + 0.15;
+        if (!cards.length) { slide.addText(c.text, calloutOpts(C, c, size, cy, h, i)); cy += h + 0.15; }
+        else { slide.addText(c.text, calloutOpts(C, c, size, y, h, i)); y += h + 0.15; }
     });
     for (let i = 0; i < cards.length; i += cardCols) {
         const row = cards.slice(i, i + cardCols);
@@ -170,6 +243,7 @@ function addContent(pres, C, s, n, sectionTitle) {
 }
 
 async function build(slug) {
+    CUR_SLUG = slug;
     const deck = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', slug + '.json'), 'utf8'));
     const pres = new pptxgen();
     pres.layout = 'LAYOUT_16x9';
@@ -183,7 +257,9 @@ async function build(slug) {
 
     let section = 'Introduction';
     pres.addSection({ title: section });
-    deck.slides.forEach((s, n) => {
+    let n = -1;
+    deck.slides.flatMap((s) => splitLong(pres, C, s)).forEach((s) => {
+        n += 1;
         const layout = s.layout || (n === 0 ? 'cover' : 'content');
         let slide;
         if (layout === 'cover') {
@@ -217,4 +293,5 @@ async function build(slug) {
     let slugs = process.argv.slice(2);
     if (!slugs.length) slugs = fs.readdirSync(path.join(ROOT, 'data')).filter((f) => f.endsWith('.json') && f !== 'index.json').map((f) => f.slice(0, -5));
     for (const slug of slugs) await build(slug);
+    if (OVERFLOW.length) console.log(`${OVERFLOW.length} slide(s) may overflow:\n  ` + OVERFLOW.join('\n  '));
 })().catch((e) => { console.error(e); process.exit(1); });
