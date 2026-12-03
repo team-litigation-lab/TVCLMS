@@ -1,0 +1,417 @@
+/* The sign-in card's CSS, in one place: the two sign-in pages (trainee-login.html, admin-login.html) and the
+   registration page (registration.html, its tuned variant scoped to html.auth-register at the end). The split card,
+   the visual panel and the form styles. Loads AFTER styles.css: the body rules below undo its app-shell height lock. */
+    :root {
+        --navy: #1e3a8a; --navy-deep: #0b1f5e; --navy-mid: #1e40af;
+        --orange: #7c3aed; --orange-soft: #a78bfa; --slate: #334155; --paper: #fefce8;
+    }
+    * { box-sizing: border-box; }
+    body {
+        margin: 0; font-family: 'IBM Plex Sans', Arial, Helvetica, sans-serif;
+        background: var(--paper); color: var(--navy); -webkit-font-smoothing: antialiased;
+        /* styles.css (shared with core.html) sets body to height:100vh +
+           overflow:hidden for its own fixed "app shell" layout — this page
+           has no matching inner scroll container, so left as-is, this
+           silently blocks the page from scrolling if content ever exceeds
+           the viewport height. */
+        height: auto; overflow: visible;
+    }
+    /* The sign-in card is small and sits in the lower left; the navy panel with the rings fills the rest. */
+    .auth-shell {
+        min-height: 100vh; display: grid; grid-template-columns: minmax(0, 430px) 1fr;
+    }
+    .auth-form-side { order: -1; }
+
+    .auth-visual {
+        position: relative; background: var(--navy-deep); overflow: hidden;
+        display: flex; flex-direction: column; justify-content: space-between; padding: 40px;
+    }
+    .auth-rings { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); width: 520px; height: 520px; opacity: 0.85; pointer-events: none; }
+    .back-link {
+        position: relative; z-index: 1; color: rgba(255,255,255,0.6); font-size: 13px; font-weight: 600;
+        text-decoration: none; display: inline-flex; align-items: center; gap: 6px; width: fit-content;
+        transition: color 0.15s ease;
+    }
+    .back-link:hover { color: #fff; }
+    .visual-copy { position: relative; z-index: 1; }
+    .visual-copy .badge {
+        display: inline-flex; align-items: center; gap: 8px; background: rgba(167, 139, 250,0.15);
+        color: #c4b5fd; font-size: 11px; font-weight: 700; letter-spacing: 0.08em;
+        text-transform: uppercase; padding: 6px 14px; border-radius: 999px; margin-bottom: 20px;
+    }
+    .visual-copy h1 { color: #fff; font-size: 32px; font-weight: 800; line-height: 1.15; margin: 0 0 12px; letter-spacing: -0.01em; }
+    .visual-copy p { color: rgba(255,255,255,0.55); font-size: 14px; line-height: 1.6; max-width: 340px; margin: 0; }
+    /* 35% white on the navy panel is 3.19:1; 60% is 7.14:1 and still reads
+       as fine print rather than body copy. */
+    .visual-foot { position: relative; z-index: 1; font-size: 12px; color: rgba(255,255,255,0.6); }
+
+    /* Under 860px the rings panel is dropped and the card gets the full width.
+       This block has to sit BELOW the .auth-visual rules above: it used to be
+       declared before them, and `display:flex` on the same specificity won on
+       source order alone, so the panel never actually hid on a phone. */
+    @media (max-width: 860px) { .auth-shell { grid-template-columns: 1fr; } .auth-visual { display: none; } }
+
+    .auth-form-side { display: flex; align-items: flex-end; justify-content: flex-start; padding: 40px 32px 48px; }
+    .auth-card { width: 100%; max-width: 340px; }
+    .auth-card-brand { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; }
+    @media (max-width: 860px) { .auth-form-side { align-items: center; justify-content: center; padding: 32px 20px; } }
+    .auth-card-mark {
+        width: auto; height: auto; border-radius: 10px; background: #c3cfe0; padding: 6px 12px; box-sizing: border-box;
+        display: flex; align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0;
+    }
+    /* Slate, the same colour the top bars' panel is at full strength. The navy chip that
+       used to be here swallowed the logo's navy half and its wordmark; the white card
+       behind it would swallow the logo's white lining instead. It does not fade out the
+       way the bars' panel does: a chip is only as wide as the logo, so there is no run of
+       bar for it to fade into, and fading would drop the lining at the logo's right. The
+       height matches the bars, so the wordmark is as legible here as it is there. */
+    .auth-card-mark img { height: 54px; width: auto; display: block; }
+    .auth-card-brand span { font-weight: 800; font-size: 14px; color: var(--navy); }
+    .auth-card h2 { font-size: 20px; font-weight: 800; margin: 0 0 5px; color: var(--navy); }
+    .auth-card .sub { font-size: 12.5px; line-height: 1.5; color: var(--slate); margin: 0 0 18px; }
+
+    .auth-msg {
+        font-size: 12px; font-weight: 700; padding: 10px 14px; border-radius: 10px;
+        margin-bottom: 16px; display: none;
+    }
+    .auth-msg.error { display: block; background: #fef2f2; color: #b91c1c; animation: msgPop .25s ease; }
+    .auth-msg.success { display: block; background: #f0fdf4; color: #166534; animation: msgPop .25s ease; }
+    .auth-msg.info { display: block; background: #eff6ff; color: #1d4ed8; animation: msgPop .25s ease; }
+    @keyframes msgPop { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
+
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 11.5px; font-weight: 700; color: var(--navy); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.03em; }
+    .field input {
+        width: 100%; padding: 10px 12px; border: 1.5px solid #e2e8f0; border-radius: 10px;
+        font-size: 13.5px; font-family: 'IBM Plex Sans', sans-serif; outline: none; color: var(--navy);
+        transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .field input:focus { border-color: var(--orange); box-shadow: 0 0 0 3px rgba(167, 139, 250,0.12); }
+    .field input::placeholder { color: #cbd5e1; }
+
+    .auth-submit {
+        width: 100%; padding: 11px; border-radius: 999px; border: none; background: var(--navy);
+        color: var(--orange); font-weight: 800; font-size: 13px; text-transform: uppercase;
+        letter-spacing: 0.04em; cursor: pointer; margin-top: 6px;
+        transition: background 0.2s ease, transform 0.12s ease;
+    }
+    .auth-submit:hover { background: var(--navy-mid); transform: translateY(-1px); }
+    .auth-submit:active { transform: translateY(0) scale(0.98); }
+    .auth-submit:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+    .auth-switch { text-align: center; font-size: 12px; color: var(--slate); margin-top: 14px; }
+    .auth-forgot { text-align: right; font-size: 12px; margin: -4px 0 12px; }
+    .auth-forgot a { color: var(--slate); font-weight: 600; text-decoration: underline; }
+    .auth-forgot a:hover { color: var(--orange); }
+    .auth-pw-lead { font-size: 12.5px; color: var(--slate); line-height: 1.5; margin: 0 0 12px; }
+    /* A link on the white sign-in card, not on navy: --orange is 2.80:1 on
+       white. This is the brand's orange darkened to clear AA (5.18:1). */
+    .auth-switch a { color: #6d28d9; font-weight: 700; text-decoration: none; cursor: pointer; }
+    .auth-switch a:hover { text-decoration: underline; }
+    .role-switch { text-align: center; margin-top: 10px; }
+    .role-switch a { font-size: 12px; color: var(--slate); text-decoration: none; }
+    .role-switch a:hover { color: var(--navy); }
+    /* Log in as: Trainee | Admin. Each half is a link to that sign-in page. */
+    .role-tabs { display: flex; gap: 4px; padding: 3px; margin-bottom: 14px; background: #f1f5f9; border-radius: 999px; }
+    .role-tabs a { flex: 1; text-align: center; padding: 6px 0; border-radius: 999px; font-size: 12px; font-weight: 700; color: var(--slate); text-decoration: none; }
+    .role-tabs a:hover { color: var(--navy); }
+    .role-tabs a.on { background: var(--navy); color: #fff; cursor: default; }
+
+/* ---------------------------------------------------------------------------
+   Both sign-in pages (<body class="auth-compact-right">): a small card in the
+   lower RIGHT corner, over the navy rings panel.
+
+   The panel is the page here, not a column beside one. The two-column version
+   of this gave the card its own full-height paper column, and a 250px card at
+   the bottom of it left most of that column empty — the blank space above the
+   box. Letting the panel fill the viewport and floating the card over its
+   corner removes the empty column rather than trying to shrink it, and it
+   behaves the same at every width, so there is no breakpoint at which the box
+   moves somewhere else.
+   --------------------------------------------------------------------------- */
+    body.auth-compact-right .auth-shell {
+        display: block; position: relative; min-height: 100vh;
+    }
+    /* Full bleed, behind everything, at every width — this is the background now. */
+    body.auth-compact-right .auth-visual {
+        display: flex; position: absolute; inset: 0; z-index: 0;
+    }
+    body.auth-compact-right .auth-form-side {
+        position: relative; z-index: 1; order: 0; min-height: 100vh;
+        display: flex; align-items: flex-end; justify-content: flex-end;
+        padding: 40px 32px 44px;
+        /* This column covers the whole viewport over the panel, so it must let
+           clicks through — otherwise it swallows "Go to Main Portal". */
+        pointer-events: none;
+    }
+    /* The card floats on the panel now, so it has to bring its own surface:
+       on paper it needed none. */
+    body.auth-compact-right .auth-card {
+        pointer-events: auto;
+        max-width: 250px; background: #fff; border-radius: 16px;
+        padding: 22px 20px; box-shadow: 0 24px 60px -20px rgba(11, 31, 94, .65);
+    }
+
+    /* ~25-30% smaller throughout, so the card reads as compact rather than
+       just narrow: a 250px card with full-size type would look cramped. */
+    body.auth-compact-right .auth-card-brand { gap: 8px; margin-bottom: 14px; }
+    body.auth-compact-right .auth-card-mark { border-radius: 8px; padding: 5px 9px; }
+    body.auth-compact-right .auth-card-mark img { height: 44px; }
+    body.auth-compact-right .auth-card-brand span { font-size: 12px; }
+    body.auth-compact-right .auth-card h2 { font-size: 15.5px; margin-bottom: 4px; }
+    body.auth-compact-right .auth-card .sub { font-size: 10.5px; margin-bottom: 13px; }
+    body.auth-compact-right .auth-msg { font-size: 10.5px; padding: 8px 11px; border-radius: 8px; margin-bottom: 12px; }
+    body.auth-compact-right .field { margin-bottom: 9px; }
+    body.auth-compact-right .field label { font-size: 9.5px; margin-bottom: 4px; }
+    body.auth-compact-right .field input { padding: 8px 10px; border-radius: 8px; font-size: 11.5px; }
+    body.auth-compact-right .auth-submit { padding: 9px; font-size: 11px; margin-top: 4px; }
+    body.auth-compact-right .auth-switch { font-size: 10.5px; margin-top: 11px; }
+    body.auth-compact-right .role-switch { margin-top: 8px; }
+    body.auth-compact-right .role-switch a { font-size: 10.5px; }
+    body.auth-compact-right .role-tabs { margin-bottom: 12px; }
+    body.auth-compact-right .role-tabs a { font-size: 10.5px; padding: 5px 0; }
+    /* The unlock form shown when the site is locked uses its own inline error
+       box, so match it to the compact scale here too. */
+    body.auth-compact-right #unlock-error { font-size: 10.5px; padding: 8px 11px; border-radius: 8px; margin-bottom: 12px; }
+
+    /* Narrow: the headline and the footer line would wrap into a wall of text
+       behind the card, so the panel keeps only its rings and the way back. The
+       card itself stays exactly where it is — same corner, every width. */
+    @media (max-width: 860px) {
+        body.auth-compact-right .auth-visual { padding: 20px; }
+        body.auth-compact-right .visual-copy,
+        body.auth-compact-right .visual-foot { display: none; }
+        body.auth-compact-right .auth-form-side {
+            align-items: flex-end; justify-content: flex-end; padding: 24px 18px 28px;
+        }
+    }
+    /* A short window (a laptop with the browser half-height, or landscape on a
+       phone) is the one case where the card can be taller than the viewport.
+       Let the page scroll then instead of clipping the Log in button. */
+    @media (max-height: 520px) {
+        body.auth-compact-right .auth-shell,
+        body.auth-compact-right .auth-form-side { min-height: 0; }
+        body.auth-compact-right .auth-visual { position: fixed; }
+    }
+
+    /* show-password.js wraps each password box and drops an inline-styled
+       "Show" button into it. Inline styles win on specificity alone, hence
+       !important: at the compact scale the stock 12px button and its 64px of
+       reserved padding crowd the field. The input is matched through its
+       injected wrapper rather than [type="password"], which stops applying
+       the moment the button toggles the box to type="text". */
+    body.auth-compact-right .field > span > input { padding-right: 50px !important; }
+    body.auth-compact-right .field > span > button { font-size: 10px !important; padding: 3px 7px !important; right: 5px !important; }
+
+/* ---------------------------------------------------------------------------
+   The registration page (<html class="auth-register">): its own tuned variant of the card (wider, selects, field rows),
+   moved here from the page's inline <style> so the sign-in card's CSS lives in one file (code inventory 2026-10-16 #9).
+   Every rule is scoped with :where(html.auth-register): on that page only, and with no added specificity, so each rule
+   wins over the shared rules above by coming after them and still loses to theme.css (loaded later) exactly as the inline
+   copy did. The page looks as it did; the two sign-in pages are untouched.
+   --------------------------------------------------------------------------- */
+    html:where(.auth-register), :where(html.auth-register) body { overflow-x: hidden; overflow-y: auto; height: auto; }
+    :where(html.auth-register) body {
+        margin: 0; font-family: 'IBM Plex Sans', Arial, Helvetica, sans-serif;
+        background: var(--paper); color: var(--navy); -webkit-font-smoothing: antialiased;
+    }
+    :where(html.auth-register) .auth-shell {
+        min-height: 100vh; display: grid; grid-template-columns: 1fr 1.3fr;
+    }
+    @media (max-width: 900px) { :where(html.auth-register) .auth-shell { grid-template-columns: 1fr; } :where(html.auth-register) .auth-visual { display: none; } }
+
+    :where(html.auth-register) .auth-visual {
+        position: relative; background: var(--navy-deep); overflow: hidden;
+        display: flex; flex-direction: column; justify-content: space-between; padding: 40px;
+    }
+    :where(html.auth-register) .auth-rings { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); width: 520px; height: 520px; opacity: 0.85; pointer-events: none; }
+    :where(html.auth-register) .back-link {
+        position: relative; z-index: 1; color: rgba(255,255,255,0.6); font-size: 13px; font-weight: 600;
+        text-decoration: none; display: inline-flex; align-items: center; gap: 6px; width: fit-content;
+        transition: color 0.15s ease;
+    }
+    :where(html.auth-register) .back-link:hover { color: #fff; }
+    :where(html.auth-register) .visual-copy { position: relative; z-index: 1; }
+    :where(html.auth-register) .visual-copy .badge {
+        display: inline-flex; align-items: center; gap: 8px; background: rgba(167, 139, 250,0.15);
+        color: var(--orange-soft); font-size: 11px; font-weight: 700; letter-spacing: 0.08em;
+        text-transform: uppercase; padding: 6px 14px; border-radius: 999px; margin-bottom: 20px;
+    }
+    :where(html.auth-register) .visual-copy h1 { color: #fff; font-size: 32px; font-weight: 800; line-height: 1.15; margin: 0 0 12px; letter-spacing: -0.01em; }
+    :where(html.auth-register) .visual-copy p { color: rgba(255,255,255,0.55); font-size: 14px; line-height: 1.6; max-width: 340px; margin: 0; }
+    /* 35% white on the navy panel is 3.19:1; 60% is 7.14:1 and still reads
+       as fine print rather than body copy. */
+    :where(html.auth-register) .visual-foot { position: relative; z-index: 1; font-size: 12px; color: rgba(255,255,255,0.6); }
+
+    :where(html.auth-register) .auth-form-side {
+        display: flex; align-items: flex-start; justify-content: center; padding: 48px 24px;
+        /* flex-start, not center: centering a flex item taller than its
+           container can strand the overflow above the visible area in some
+           browsers, reachable only by zooming out (shrinking content to
+           fit) rather than by scrolling — exactly the bug this fixes. The
+           registration form is long enough to hit this; the shorter login
+           cards never did, which is why this only showed up here. */
+    }
+    /* The form is the one thing on the portal that sits straight on the
+       backdrop with no panel of its own, and it is all small labels and
+       hint text — so it brings a surface. Translucent, like every other
+       panel: the photo still reads behind the form, but each label is read
+       off a near-paper tone instead of off the picture. */
+    :where(html.auth-register) .auth-card {
+        width: 100%; max-width: 480px;
+        background: rgba(254, 252, 232, .82); border-radius: 22px; padding: 28px 30px;
+        box-shadow: 0 24px 60px -28px rgba(11, 31, 94, .55);
+        backdrop-filter: var(--surface-blur, saturate(118%) blur(10px));
+        -webkit-backdrop-filter: var(--surface-blur, saturate(118%) blur(10px));
+    }
+    :where(html.auth-register) .auth-card-brand { display: flex; align-items: center; gap: 10px; margin-bottom: 28px; }
+    :where(html.auth-register) .auth-card-mark {
+        width: auto; height: auto; border-radius: 10px; background: var(--navy-deep); padding: 6px 12px; box-sizing: border-box;
+        display: flex; align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0;
+    }
+    :where(html.auth-register) .auth-card-mark img { height: 46px; width: auto; display: block; }
+    :where(html.auth-register) .auth-card-brand span { font-weight: 800; font-size: 14px; color: var(--navy); }
+    :where(html.auth-register) .auth-card h2 { font-size: 22px; font-weight: 800; margin: 0 0 6px; color: var(--navy); }
+    :where(html.auth-register) .auth-card .sub { font-size: 13.5px; line-height: inherit; color: var(--slate); margin: 0 0 24px; }
+
+    :where(html.auth-register) .auth-msg {
+        font-size: 12px; font-weight: 700; padding: 10px 14px; border-radius: 10px;
+        margin-bottom: 16px; display: none;
+    }
+    :where(html.auth-register) .auth-msg.error { display: block; background: #fef2f2; color: #b91c1c; }
+    :where(html.auth-register) .auth-msg.success { display: block; background: #f0fdf4; color: #166534; }
+    :where(html.auth-register) .auth-msg.info { display: block; background: #eff6ff; color: #1d4ed8; }
+
+    :where(html.auth-register) .field { margin-bottom: 14px; }
+    :where(html.auth-register) .field label { display: block; font-size: 11.5px; font-weight: 700; color: var(--navy); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.03em; }
+    :where(html.auth-register) .field label span { text-transform: none; font-weight: 500; color: var(--slate); }
+    :where(html.auth-register) .field input, :where(html.auth-register) .field select {
+        width: 100%; padding: 12px 14px; border: 1.5px solid #e2e8f0; border-radius: 12px;
+        font-size: 14px; font-family: 'IBM Plex Sans', sans-serif; outline: none; color: var(--navy);
+        transition: border-color 0.15s ease, box-shadow 0.15s ease; background: #fff;
+    }
+    :where(html.auth-register) .field input:focus, :where(html.auth-register) .field select:focus { border-color: var(--orange); box-shadow: 0 0 0 3px rgba(167, 139, 250,0.12); }
+    :where(html.auth-register) .field input::placeholder { color: #cbd5e1; }
+    :where(html.auth-register) .field input[disabled] { background: #fffdf0; color: #334155; cursor: not-allowed; }
+    :where(html.auth-register) .field-row { display: grid; gap: 12px; }
+    :where(html.auth-register) .field-hint { font-size: 11px; color: #334155; margin: 6px 0 0; line-height: 1.4; }
+
+    :where(html.auth-register) .auth-submit {
+        width: 100%; padding: 13px; border-radius: 999px; border: none; background: var(--navy);
+        color: #c4b5fd; font-weight: 800; font-size: 13px; text-transform: uppercase;
+        letter-spacing: 0.04em; cursor: pointer; margin-top: 8px;
+        transition: background 0.2s ease, transform 0.12s ease;
+    }
+    :where(html.auth-register) .auth-submit:hover { background: var(--navy-mid); transform: translateY(-1px); }
+    :where(html.auth-register) .auth-submit:active { transform: translateY(0) scale(0.98); }
+
+    :where(html.auth-register) .auth-switch { text-align: center; font-size: 12.5px; color: var(--slate); margin-top: 20px; }
+    /* A link on the near-paper form card: --orange is 2.6:1 there. Same
+       darkened orange as the sign-in pages. */
+    :where(html.auth-register) .auth-switch a { color: #6d28d9; font-weight: 700; text-decoration: none; cursor: pointer; }
+    :where(html.auth-register) .auth-switch a:hover { text-decoration: underline; }
+
+    /* ===== Lock-restricted state (site-wide Lock is active) ===== */
+    :where(html.auth-register) #auth-locked-notice { text-align: center; padding: 24px 4px; }   /* hidden inline below, like trainee-login: portal.js unhides it by clearing style.display, which a stylesheet display:none would defeat */
+    :where(html.auth-register) #auth-locked-notice .icon { font-size: 34px; margin-bottom: 10px; }
+    :where(html.auth-register) #auth-locked-notice p { font-size: 13.5px; color: var(--slate); line-height: 1.6; }
+
+    /* (the shared rules above put the form first; the registration page keeps its own order) */
+    :where(html.auth-register) .auth-form-side { order: 0; }
+
+/* ---------------------------------------------------------------------------
+   ONE SIGN-IN LOOK (<body class="auth-uni" data-role="trainee|admin|register">):
+   the Trainee sign-in, the Admin sign-in and Registration share one layout.
+   The navy rings panel (with the portal photo, theme.css) is the whole page;
+   a solid white card sits on its right, centred, large enough to read at a
+   glance. Each card names its role at the top (.role-badge) and carries the
+   role's colour along its top edge: trainee orange, admin navy-to-red
+   (authorized staff only), a new account orange-to-navy. There is no switch
+   between the two sign-ins: each card signs in its own role only (portal.js).
+   --------------------------------------------------------------------------- */
+    body.auth-uni { --role-accent: linear-gradient(90deg, #7c3aed, #fbbf24); --role-ink: #5b21b6; --role-chip: #f5f3ff; --role-line: #ddd6fe; }
+    body.auth-uni[data-role="admin"] { --role-accent: linear-gradient(90deg, #0b1f5e, #2563eb 55%, #b91c1c); --role-ink: #7f1d1d; --role-chip: #fef2f2; --role-line: #fecaca; }
+    body.auth-uni[data-role="register"] { --role-accent: linear-gradient(90deg, #7c3aed, #2563eb); --role-ink: #1e3a8a; --role-chip: #eff6ff; --role-line: #bfdbfe; }
+
+    body.auth-uni .auth-shell { display: block; position: relative; min-height: 100vh; }
+    body.auth-uni .auth-visual { display: flex; position: fixed; inset: 0; z-index: 0; }
+    body.auth-uni .auth-form-side {
+        position: relative; z-index: 1; order: 0; min-height: 100vh;
+        display: flex; align-items: center; justify-content: flex-end;
+        padding: 56px clamp(20px, 6vw, 96px) 64px;
+        pointer-events: none;   /* the panel's "Go to Main Portal" stays clickable */
+    }
+    body.auth-uni .auth-card {
+        pointer-events: auto; position: relative; overflow: hidden;
+        width: 100%; max-width: 430px;
+        background: #fff; border-radius: 22px; padding: 34px 34px 28px;
+        box-shadow: 0 0 0 1px rgba(30, 58, 138, .06), 0 32px 80px -30px rgba(11, 31, 94, .8);
+    }
+    body.auth-uni[data-role="register"] .auth-card { max-width: 560px; }
+    body.auth-uni .auth-card::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 6px; background: var(--role-accent); }
+
+    body.auth-uni .auth-card-brand { gap: 12px; margin-bottom: 18px; }
+    body.auth-uni .auth-card-mark { border-radius: 12px; padding: 6px 12px; background: #0b1f5e; }   /* navy: the one LSH logo is the one made for dark backgrounds */
+    body.auth-uni .auth-card-mark img { height: 50px; }
+    body.auth-uni .auth-card-brand span { font-size: 15px; font-weight: 800; }
+
+    /* the card's role, in words, at the top: the one thing that tells the two sign-ins apart at a glance */
+    body.auth-uni .role-badge {
+        display: inline-flex; align-items: center; gap: 8px; margin: 0 0 14px;
+        padding: 7px 14px; border-radius: 999px;
+        background: var(--role-chip); color: var(--role-ink); border: 1.5px solid var(--role-line);
+        font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase;
+    }
+    body.auth-uni .auth-card h2 { font-size: 24px; font-weight: 800; margin: 0 0 6px; letter-spacing: -.01em; }
+    body.auth-uni .auth-card .sub { font-size: 14px; line-height: 1.55; margin: 0 0 22px; color: #334155; }
+    body.auth-uni .auth-msg { font-size: 13px; padding: 11px 14px; border-radius: 12px; }
+    body.auth-uni .auth-msg a { color: inherit; font-weight: 800; text-decoration: underline; }
+
+    body.auth-uni .field { margin-bottom: 15px; }
+    body.auth-uni .field label { font-size: 12px; font-weight: 800; letter-spacing: .05em; margin-bottom: 7px; color: #1e3a8a; }
+    body.auth-uni .field label span { text-transform: none; font-weight: 500; color: #475569; letter-spacing: 0; }
+    body.auth-uni .field input, body.auth-uni .field select {
+        width: 100%; padding: 13px 15px; border: 1.5px solid #cbd5e1; border-radius: 12px;
+        font-size: 15px; font-weight: 500; font-family: 'IBM Plex Sans', sans-serif; color: #1e3a8a;
+        background: #fffdf0; outline: none;
+        transition: border-color .15s ease, box-shadow .15s ease, background-color .15s ease;
+    }
+    body.auth-uni .field input:hover, body.auth-uni .field select:hover { border-color: #94a3b8; }
+    body.auth-uni .field input:focus, body.auth-uni .field select:focus { background: #fff; border-color: #7c3aed; box-shadow: 0 0 0 4px rgba(167, 139, 250, .16); }
+    body.auth-uni .field input::placeholder { color: #94a3b8; }
+    body.auth-uni .field input[disabled] { background: #eef2f7; color: #1e3a8a; font-weight: 800; letter-spacing: .06em; cursor: default; }
+    body.auth-uni .field-row { display: grid; gap: 12px; }
+    body.auth-uni .field-hint { font-size: 12px; color: #475569; margin: 7px 0 0; line-height: 1.45; }
+
+    /* Registration: the Onboarding / Orientation Day and the Batch ID it makes, as one highlighted step */
+    body.auth-uni .reg-batch-box {
+        margin: 4px 0 16px; padding: 16px 16px 2px; border-radius: 14px;
+        background: #f5f3ff; border: 1.5px solid #ddd6fe;
+    }
+    body.auth-uni .reg-batch-box .field input[disabled] { background: #fff; border-style: dashed; color: #5b21b6; }
+
+    body.auth-uni .auth-submit {
+        padding: 15px; font-size: 14px; font-weight: 800; margin-top: 8px; border-radius: 999px;
+        box-shadow: 0 2px 0 rgba(11, 31, 94, .25), 0 12px 24px -12px rgba(11, 31, 94, .55);
+    }
+    body.auth-uni[data-role="trainee"] .auth-submit { background-image: linear-gradient(135deg, #7c3aed 0%, #a78bfa 55%, #fbbf24 100%); color: #0f172a; }
+    body.auth-uni .auth-forgot { font-size: 13px; margin: -6px 0 14px; }
+    body.auth-uni .auth-switch { font-size: 13.5px; margin-top: 18px; }
+    body.auth-uni .role-switch { margin-top: 12px; padding-top: 14px; border-top: 1px solid #e2e8f0; font-size: 13px; color: #475569; }
+    body.auth-uni .role-switch a { font-size: 13px; font-weight: 700; color: #1e3a8a; text-decoration: underline; }
+    body.auth-uni .role-switch a:hover { color: #6d28d9; }
+    body.auth-uni .field > span > input { padding-right: 64px !important; }   /* the Show button (show-password.js) */
+
+    /* the headline on the panel only where it has room beside the card */
+    @media (max-width: 1180px) {
+        body.auth-uni .visual-copy { display: none; }
+        body.auth-uni .auth-form-side { justify-content: center; }
+    }
+    /* phones: the panel stays the background, the card takes the width */
+    @media (max-width: 860px) {
+        body.auth-uni .auth-visual { padding: 20px; }
+        body.auth-uni .auth-form-side { align-items: flex-start; padding: 68px 14px 72px; }
+        body.auth-uni .auth-card { padding: 28px 20px 22px; border-radius: 18px; }
+        body.auth-uni .field-row { grid-template-columns: 1fr 1fr !important; }
+    }
+    @media (max-width: 380px) { body.auth-uni .field-row { grid-template-columns: 1fr !important; } }

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Medical Records Requests — LSH Nexus</title>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/simulators/sim.css">
+<link rel="stylesheet" href="/simulators/legal-sim.css">
+<link rel="stylesheet" href="/theme.css">
+<style>
+/* 📁 Medical Records Requests: full width, bigger and bolder text */
+.sim-wrap.mr-wrap{max-width:none;padding-left:clamp(16px,2.2vw,40px);padding-right:clamp(16px,2.2vw,40px);}
+.mr-wrap .sim-hero h1{font-size:34px;}
+.mr-wrap .sim-hero p{font-size:16px;font-weight:600;line-height:1.65;}
+.mr-wrap #app{font-size:15.5px;font-weight:600;}
+.mr-wrap .mr-bar{font-size:16px;} .mr-wrap .mr-k{font-size:12px;} .mr-wrap .mr-clock b{font-size:20px;}
+.mr-wrap .mr-counts span{font-size:14.5px;font-weight:700;padding:7px 14px;} .mr-wrap .mr-counts b{font-size:16px;}
+.mr-wrap .lx-tabs button{font-size:16px;}
+.mr-wrap .sim-card h2, .mr-wrap .sim-card h3{font-size:21px;}
+.mr-wrap .sim-table th{font-size:13px;} .mr-wrap .sim-table td{font-size:15px;font-weight:600;}
+.mr-wrap .mr-brief{font-size:16px;} .mr-wrap .mr-list{font-size:15.5px;} .mr-wrap .mr-tl{font-size:15px;}
+.mr-wrap .mr-small, .mr-wrap .lx-small{font-size:14px;} .mr-wrap .mr-st{font-size:12px;} .mr-wrap .mr-t{font-size:12.5px;}
+.mr-wrap .lx-form label{font-size:14px;} .mr-wrap .lx-form input, .mr-wrap .lx-form select, .mr-wrap .lx-form textarea{font-size:15px;font-weight:600;}
+.mr-wrap .sim-btn{font-size:15px;}
+.mr-wrap .mr-sameday{font-size:13.5px;} .mr-wrap .mr-sd-note{font-size:15px;}
+</style>
+
+</head>
+<body>
+<div id="topbar"></div>
+<div class="sim-wrap mr-wrap">
+    <section class="sim-hero">
+        <div class="eyebrow">Sim · Medical Records Requests</div>
+        <h1>🗂 Medical Records Requests</h1>
+        <p>Collect complete medical records and itemized bills for a demand, the way a Case Manager does it on a records request platform. Check the HIPAA authorization before anything goes out, send requests to the right department for the right dates, and move the calendar forward. Then handle what comes back: rejections, invoices, silence, partial records and new providers hiding in the pages. Review everything, flag the problems, log it to the case file, and finish by the attorney's date.</p>
+        <p>What a provider produces is a document, not a line of prose: each delivery builds the certified records and the itemized bill as real files. Read them, <b>download the PDF</b> named the firm's way, and add it on the case file's Files &mdash; or file it straight into the case open in the platform you came from (LSH CaseWorX, the Case Management course, or Medical Summary &amp; Demand).</p>
+    </section>
+    <div id="app"></div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/4.2.1/jspdf.umd.min.js"></script>
+<script src="/app.js"></script>
+<script src="/portal-nav.js"></script>
+<script src="/portal.js"></script>
+<script src="/simulators/sim.js"></script>
+<script src="/simulators/legal-rules.js"></script>
+<script src="/simulators/records-data.js"></script>
+<script src="/simulators/records-docs.js"></script>
+<script src="/simulators/records.js"></script>
+</body>
+</html>

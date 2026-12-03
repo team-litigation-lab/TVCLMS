@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Login — LSH Nexus</title>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="/auth.css">
+<link rel="stylesheet" href="/theme.css">
+</head>
+<!-- auth-compact-right: this page only. The sign-in card is a compact one
+     pinned to the lower RIGHT, with the navy rings panel on the left.
+     trainee-login.html keeps the original lower-left layout, so the rules
+     live behind this class in auth.css instead of changing the shared ones. -->
+<body class="auth-uni" data-role="admin">
+
+<div class="auth-shell">
+    <div class="auth-visual">
+        <svg class="auth-rings" viewBox="0 0 520 520" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="260" cy="260" r="240" stroke="#7c3aed" stroke-width="1.5"/>
+            <circle cx="260" cy="260" r="205" stroke="#c06128" stroke-width="1.5"/>
+            <circle cx="260" cy="260" r="170" stroke="#864e39" stroke-width="1.5"/>
+            <circle cx="260" cy="260" r="135" stroke="#4c3c4a" stroke-width="1.5"/>
+            <circle cx="260" cy="260" r="100" stroke="#303353" stroke-width="1.5"/>
+            <circle cx="260" cy="260" r="20" fill="#1e40af"/>
+        </svg>
+        <a href="/index.html?stay=1" class="back-link">&larr; Go to Main Portal</a>
+        <div class="visual-copy">
+            <div class="badge">Admin Access</div>
+            <h1>Master Control starts here.</h1>
+            <p>Manage batches, review submissions, release grades, and reach every trainee — all from the Admin Dashboard.</p>
+        </div>
+    </div>
+
+    <div class="auth-form-side">
+        <div class="auth-card">
+            <div class="auth-card-brand">
+                <span>Legal Support Help</span>
+            </div>
+            <!-- Admins and trainees sign in on separate cards (no switch between them): this card signs in an
+                 Admin account only. A trainee account typed here is refused with a link to the Trainee sign-in. -->
+            <div class="role-badge" data-role-badge>🛡 Admin &middot; Authorized staff only</div>
+            <h2 id="admin-login-heading">Admin Login</h2>
+            <p class="sub" id="admin-login-sub">Sign in with your own administrator username and password: one sign-in for every program, the simulators and Master Control.</p>
+
+            <!-- A real <form> with name + autocomplete="username"/"current-password", so the browser
+                 recognises a login and offers only the credentials saved in its password manager,
+                 not every username ever typed into this box (Chrome ignores autocomplete="off" on
+                 login fields and falls back to field history). The ids stay: portal.js reads them. -->
+            <form id="auth-form-content" method="post" action="#" onsubmit="event.preventDefault(); attemptLogin();">
+                <div id="auth-login-msg" class="auth-msg"></div>
+                <div class="field"><label>Username</label><input type="text" id="login-username" name="username" autocomplete="username" placeholder="Enter your username"></div>
+                <div class="field"><label>Password</label><input type="password" id="login-password" name="password" autocomplete="current-password" placeholder="Enter your password"></div>
+                <div class="auth-forgot"><a href="#" onclick="showPasswordPanel('forgot'); return false;">Forgot password?</a></div>
+                <button class="auth-submit" type="submit">Log In</button>
+
+                <div class="auth-switch">No account yet? <a href="/registration.html">Register here</a></div>
+                <div class="role-switch">Are you a trainee? <a href="/trainee-login.html">Use the Trainee sign-in &rarr;</a></div>
+            </form>
+
+            <!-- Shown instead of the normal login form when the site is
+                 locked — admin-login.html is deliberately the ONE
+                 unrestricted portal in that state, but only for unlocking,
+                 not for a normal admin login. Reuses the same
+                 unlock-user/unlock-pass fields and attemptUnlock() the
+                 full-screen lock-overlay already uses elsewhere, so there's
+                 one unlock code path, not two. -->
+            <div id="admin-unlock-content" style="display:none;">
+                <div id="unlock-error" style="display:none;color:#b91c1c;font-size:12px;font-weight:700;background:#fef2f2;padding:10px 14px;border-radius:10px;margin-bottom:16px;">Invalid credentials.</div>
+                <div class="field"><label>Username</label><input type="text" id="unlock-user" autocomplete="off" placeholder="Master account username"></div>
+                <div class="field"><label>Password</label><input type="password" id="unlock-pass" autocomplete="off" placeholder="Master account password"></div>
+                <button class="auth-submit" onclick="attemptUnlock()">Unlock Page</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="/portal-nav.js"></script>
+<script src="app.js"></script>
+<script src="/google-gate.js?v=1"></script>
+<script src="portal.js"></script>
+<script>
+    // This MUST run after portal.js loads — portal.js declares
+    // `let currentPortalMode = "Trainee";` at its own top level, and that
+    // declaration's initialization runs the moment the script executes,
+    // which would silently overwrite an assignment made before it loaded.
+    // That was the actual cause of this page sending the wrong portalMode
+    // to the backend regardless of what was set here — a real admin got
+    // rejected as "wrong portal" while trainee credentials worked fine on
+    // this page, exactly backwards from intended.
+    currentPortalMode = 'Admin';
+    // Tells applyAuthPageLockState() (portal.js) how this page should react
+    // when the site is locked — see its definition for the full behavior
+    // per page type.
+    const AUTH_PAGE_TYPE = 'admin-login';
+</script>
+<script src="/show-password.js?v=1"></script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trainee Login — LSH Nexus</title>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="/auth.css">
+<link rel="stylesheet" href="/theme.css">
+</head>
+<!-- auth-compact-right: the shared sign-in layout (auth.css) — a small card in
+     the lower right corner, over the full-bleed rings panel. Same as
+     admin-login.html, so the two sign-ins look and sit the same. -->
+<body class="auth-uni" data-role="trainee">
+
+<div class="auth-shell">
+    <div class="auth-visual">
+        <svg class="auth-rings" viewBox="0 0 520 520" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="260" cy="260" r="240" stroke="#7c3aed" stroke-width="1.5"/>
+            <circle cx="260" cy="260" r="205" stroke="#c06128" stroke-width="1.5"/>
+            <circle cx="260" cy="260" r="170" stroke="#864e39" stroke-width="1.5"/>
+            <circle cx="260" cy="260" r="135" stroke="#4c3c4a" stroke-width="1.5"/>
+            <circle cx="260" cy="260" r="100" stroke="#303353" stroke-width="1.5"/>
+            <circle cx="260" cy="260" r="20" fill="#1e40af"/>
+        </svg>
+        <a href="/index.html?stay=1" class="back-link">&larr; Go to Main Portal</a>
+        <div class="visual-copy">
+            <div class="badge">Trainee Access</div>
+            <h1>One log in for all your training.</h1>
+            <p>Log in with the username and password you registered with. You won't be asked to sign in again inside each program.</p>
+        </div>
+    </div>
+
+    <div class="auth-form-side">
+        <div class="auth-card">
+            <div class="auth-card-brand">
+                <span>Legal Support Help</span>
+            </div>
+            <!-- Trainees and admins sign in on separate cards (no switch between them): this card signs in a
+                 Trainee account only. An admin account typed here is refused with a link to the Admin sign-in. -->
+            <div class="role-badge" data-role-badge>🎓 Trainee Sign-in</div>
+            <h2 id="admin-login-heading">Trainee Log In</h2>
+            <p class="sub" id="admin-login-sub">Log in once here, then open every training program from LSH Academy Index.</p>
+
+            <div id="auth-form-content">
+                <div id="auth-login-msg" class="auth-msg"></div>
+                <div class="field"><label>Username</label><input type="text" id="login-username" autocomplete="off" placeholder="Enter your username"></div>
+                <div class="field"><label>Password</label><input type="password" id="login-password" autocomplete="off" placeholder="Enter your password"></div>
+                <div class="auth-forgot"><a href="#" onclick="showPasswordPanel('forgot'); return false;">Forgot password?</a></div>
+                <button class="auth-submit" onclick="attemptLogin()">Log In</button>
+
+                <div class="auth-switch">New to LSH? <a href="/registration.html">Register here</a></div>
+                <div class="role-switch">Trainer or administrator? <a href="/admin-login.html">Use the Admin sign-in &rarr;</a></div>
+            </div>
+
+            <div id="auth-locked-notice" style="display:none; text-align:center; padding:24px 4px;">
+                <div style="font-size:34px;margin-bottom:10px;">🔒</div>
+                <p style="font-size:13.5px;color:var(--slate);line-height:1.6;">The site is currently locked. Please wait for the administrator to unlock it.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="/portal-nav.js"></script>
+<script src="app.js"></script>
+<script src="/google-gate.js?v=1"></script>
+<script src="portal.js"></script>
+<script>
+    // This MUST run after portal.js loads — portal.js declares
+    // `let currentPortalMode = "Trainee";` at its own top level, and that
+    // declaration's initialization runs the moment the script executes,
+    // which would silently overwrite an assignment made before it loaded.
+    // That was the actual cause of this page sending the wrong portalMode
+    // to the backend regardless of what was set here — a real admin got
+    // rejected as "wrong portal" while trainee credentials worked fine on
+    // this page, exactly backwards from intended.
+    currentPortalMode = 'Trainee';
+    // Tells applyAuthPageLockState() (portal.js) how this page should react
+    // when the site is locked — see its definition for the full behavior
+    // per page type.
+    const AUTH_PAGE_TYPE = 'trainee-login';
+</script>
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Register — LSH Nexus</title>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="/auth.css">
+<link rel="stylesheet" href="/theme.css">
+</head>
+<body class="auth-uni" data-role="register">
+
+<div class="auth-shell">
+    <div class="auth-visual">
+        <svg class="auth-rings" viewBox="0 0 520 520" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="260" cy="260" r="240" stroke="#7c3aed" stroke-width="1.5"/>
+            <circle cx="260" cy="260" r="205" stroke="#c06128" stroke-width="1.5"/>
+            <circle cx="260" cy="260" r="170" stroke="#864e39" stroke-width="1.5"/>
+            <circle cx="260" cy="260" r="135" stroke="#4c3c4a" stroke-width="1.5"/>
+            <circle cx="260" cy="260" r="100" stroke="#303353" stroke-width="1.5"/>
+            <circle cx="260" cy="260" r="20" fill="#1e40af"/>
+        </svg>
+        <a href="/index.html?stay=1" class="back-link">&larr; Go to Main Portal</a>
+        <div class="visual-copy">
+            <div class="badge">New Account</div>
+            <h1>Join the next generation of case managers.</h1>
+            <p>Create your account once. After an administrator approves it, you sign in here and open every training program from LSH Academy Index: no separate sign-in in each program. Trainers register as <b>Admin / Trainer</b>: one sign-in with their own username and password opens every program, the simulators and Master Control.</p>
+        </div>
+    </div>
+
+    <div class="auth-form-side">
+        <div class="auth-card">
+            <div class="auth-card-brand">
+                <span>Legal Support Help</span>
+            </div>
+
+            <div class="role-badge" data-role-badge>✨ New Account</div>
+            <div id="auth-form-content">
+                <h2>Create Your Account</h2>
+                <p class="sub">Fill this in once. An administrator approves it, then you sign in on the Trainee (or Admin) sign-in.</p>
+
+                <div id="auth-register-msg" class="auth-msg"></div>
+
+                <div class="field-row" style="grid-template-columns: 2fr 0.7fr;">
+                    <div class="field"><label>First Name</label><input type="text" id="reg-firstname" autocomplete="off" data-allow="name" placeholder="e.g., Juan"></div>
+                    <div class="field"><label>M.I.</label><input type="text" id="reg-middlename" autocomplete="off" maxlength="2" data-allow="alnum-upper" placeholder="M.I."></div>
+                </div>
+                <div class="field-row" style="grid-template-columns: 2fr 1fr;">
+                    <div class="field"><label>Last Name</label><input type="text" id="reg-lastname" autocomplete="off" data-allow="name" placeholder="e.g., Dela Cruz"></div>
+                    <div class="field"><label>Suffix <span>(optional)</span></label><input type="text" id="reg-suffix" autocomplete="off" placeholder="Jr., III..."></div>
+                </div>
+                <div class="field"><label>Email</label><input type="email" id="reg-email" placeholder="name@example.com" autocomplete="off" data-allow="email"></div>
+                <div class="field"><label>Type of User</label>
+                    <select id="reg-usertype" onchange="onRegUserTypeChange()">
+                        <option value="Trainee" selected>Trainee</option>
+                        <option value="Admin">Admin / Trainer</option>
+                    </select>
+                </div>
+                <!-- The Batch ID is the date of the trainee's Onboarding / Orientation Day (B + MMDDYY, nextBatchId in
+                     functions/_utils.js), so the date is asked for by that name, and the Batch ID it makes is shown as they pick it. -->
+                <div class="reg-batch-box" id="reg-training-date-wrap">
+                    <div class="field"><label for="reg-training-date">Onboarding / Orientation Day</label><input type="date" id="reg-training-date" autocomplete="off" oninput="regBatchPreview()" onchange="regBatchPreview()">
+                        <p class="field-hint">The day of your <b>Onboarding / Orientation</b> session, the very first day with your batch. Not the day you register, and not your first lesson.</p></div>
+                    <div class="field"><label for="reg-batchid">Your Batch ID</label><input type="text" id="reg-batchid" autocomplete="off" readonly placeholder="Pick your Onboarding / Orientation Day above" disabled>
+                        <p class="field-hint">Made from that date: <b>B</b> + month, day, year. Onboarding on November 24, 2026 is <b>B112426</b>. It is confirmed when your registration is approved.</p></div>
+                </div>
+                <div class="field"><label>Username</label><input type="text" id="reg-username" autocomplete="off" data-allow="alnum-underscore" placeholder="Choose a username"></div>
+                <div class="field">
+                    <label>Password</label>
+                    <input type="password" id="reg-password" autocomplete="new-password" placeholder="Create a password" minlength="8">
+                    <p class="field-hint">At least 8 characters. Any characters are fine — symbols included.</p>
+                </div>
+                <div class="field"><label>Retype Password</label><input type="password" id="reg-password2" autocomplete="new-password" placeholder="Retype your password" minlength="8"></div>
+
+                <button class="auth-submit" onclick="submitRegistration()">Submit Registration</button>
+                <div class="auth-switch">Already have an account? <a href="/trainee-login.html">Log in</a> &middot; <a href="/admin-login.html">Admin log in</a></div>
+            </div>
+
+            <div id="auth-locked-notice" style="display:none">
+                <div class="icon">🔒</div>
+                <h2>Registration Unavailable</h2>
+                <p>The site is currently locked. Please wait for the administrator to unlock it.</p>
+                <div class="auth-switch"><a href="/index.html?stay=1">&larr; Go to Main Portal</a></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Tells applyAuthPageLockState() (portal.js) how this page should react
+    // when the site is locked — see its definition for the full behavior
+    // per page type.
+    const AUTH_PAGE_TYPE = 'registration';
+</script>
+<script src="/portal-nav.js"></script>
+<script src="app.js"></script>
+<script src="portal.js"></script>
+<script>
+    onRegUserTypeChange();   // show the Onboarding Day field for the default (Trainee)
+    // The Batch ID the picked Onboarding / Orientation Day makes: B + MMDDYY, the same as the server gives on approval.
+    function regBatchPreview() {
+        const v = (document.getElementById('reg-training-date') || {}).value || '', out = document.getElementById('reg-batchid');
+        const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v);
+        if (out) out.value = m ? 'B' + m[2] + m[3] + m[1].slice(-2) : '';
+    }
+</script>
+</body>
+</html>

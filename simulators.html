@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LSH Elev8 — LSH Nexus</title>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/simulators/sim.css">
+<style>
+    /* 🛠 LSH Elev8: every simulator is an "engine", drawn as its own engineered product card: a top edge and a faint glow in
+       the simulator's own accent (--ac, set per card from SIMULATORS), a technical tag (ENGINE 0N // FUNCTION) and the
+       LIVE pill on top, an app-icon badge beside the product name, a one- or two-sentence outcome, then a spec pill
+       (programs • mode) and a dark-navy Launch Sim button. The hub is meant to be taken in at a glance. */
+    .hub-grid { --hc-navy: #1e3a8a; --hc-orange: #c9a227; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+    @media (max-width: 1000px) { .hub-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; } }
+    @media (max-width: 620px) { .hub-grid { grid-template-columns: minmax(0, 1fr); gap: 18px; } }
+    .hub-grid .hub-card { position: relative; display: flex; flex-direction: column; gap: 12px; min-width: 0; overflow: hidden;
+        padding: 18px 18px 16px; border-radius: 18px; border: 1px solid rgba(30, 58, 138,.13);
+        background: radial-gradient(130% 90% at 100% 0%, color-mix(in srgb, var(--ac) 15%, transparent) 0%, transparent 58%),
+            radial-gradient(90% 60% at 0% 100%, color-mix(in srgb, var(--ac) 6%, transparent) 0%, transparent 70%),
+            linear-gradient(180deg, #ffffff 0%, #fffdf0 100%);
+        box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 18px 34px -22px rgba(30, 58, 138,.5), 0 4px 10px -6px rgba(30, 58, 138,.18);
+        transition: transform .18s ease, box-shadow .18s ease; }
+    .hub-grid .hub-card::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px; border-radius: 0; opacity: 1;
+        background: linear-gradient(90deg, var(--ac) 0%, color-mix(in srgb, var(--ac) 60%, #fff) 100%); }
+    .hub-grid .hub-card:hover { transform: translateY(-3px);
+        box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 24px 40px -22px color-mix(in srgb, var(--ac) 55%, rgba(30, 58, 138,.6)), 0 0 0 1px color-mix(in srgb, var(--ac) 35%, transparent); }
+    .hub-grid .hub-card:hover::before { opacity: 1; }
+    /* ✨ The LSH frame, as on the Academy Index cards: a thick rounded outline, navy along the top fading to gold at the bottom.
+       Each simulator keeps its own accent stripe and glow inside it. */
+    .hub-grid .hub-card { border: 4px solid transparent;
+        background: radial-gradient(130% 90% at 100% 0%, color-mix(in srgb, var(--ac) 15%, transparent) 0%, transparent 58%) padding-box,
+            radial-gradient(90% 60% at 0% 100%, color-mix(in srgb, var(--ac) 6%, transparent) 0%, transparent 70%) padding-box,
+            linear-gradient(180deg, #ffffff 0%, #fffdf0 100%) padding-box,
+            linear-gradient(180deg, #1e3a8a 0%, #2c3360 30%, #a8692f 78%, #c9a227 100%) border-box; }
+    @media (max-width: 420px) { .hub-grid .hub-card { border-width: 3px; padding-left: 15px; padding-right: 15px; } }
+    .hub-grid .hub-card.locked { background: linear-gradient(180deg, #fffdf0, #f1f5f9) padding-box, linear-gradient(180deg, rgba(30, 58, 138,.55), rgba(201, 162, 39,.55)) border-box; }
+    .hc-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-width: 0; }
+    .hc-tag { min-width: 0; font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+        color: #64748b; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .hc-tag b { color: var(--hc-navy); font-weight: 700; }
+    .hc-tag i { font-style: normal; color: color-mix(in srgb, var(--ac) 80%, #1e3a8a); }
+    .hc-live { flex: none; display: inline-flex; align-items: center; gap: 6px; font-size: 10.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
+        color: #166534; background: linear-gradient(135deg, #f0fdf4, #dcfce7); border: 1px solid #bbf7d0; border-radius: 999px; padding: 3px 9px 3px 8px; }
+    .hc-live i { width: 7px; height: 7px; border-radius: 50%; background: #22c55e; animation: hcPulse 2.2s ease-out infinite; }
+    @keyframes hcPulse { 0% { box-shadow: 0 0 0 0 rgba(34,197,94,.6); } 70%, 100% { box-shadow: 0 0 0 7px rgba(34,197,94,0); } }
+    .hc-head { display: flex; align-items: center; gap: 14px; min-width: 0; }
+    .hc-icon { flex: none; width: 54px; height: 54px; border-radius: 15px; display: grid; place-items: center; font-size: 27px; line-height: 1;
+        background: linear-gradient(145deg, #ffffff 0%, color-mix(in srgb, var(--ac) 11%, #fff) 100%);
+        border: 1px solid color-mix(in srgb, var(--ac) 32%, #e2e8f0);
+        box-shadow: inset 0 1px 0 #fff, 0 10px 18px -10px color-mix(in srgb, var(--ac) 60%, rgba(30, 58, 138,.5)), 0 2px 4px -2px rgba(30, 58, 138,.2); }
+    .hc-head h3 { margin: 0; min-width: 0; font-size: 18px; font-weight: 900; line-height: 1.2; letter-spacing: -.01em; color: var(--hc-navy); }
+    .hc-head h3 sup { font-size: .5em; font-weight: 800; margin-left: .1em; vertical-align: super; line-height: 0; color: var(--hc-orange); }
+    .hub-card .hc-desc { margin: 0; flex: 1; font-size: 13.5px; font-weight: 500; line-height: 1.5; color: #334155; }
+    .hc-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 12px; border-top: 1px solid rgba(30, 58, 138,.09); min-width: 0; }
+    .hc-spec { min-width: 0; font-size: 11px; font-weight: 800; letter-spacing: .02em; color: var(--hc-navy); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+        background: #f1f5f9; border: 1px solid #e2e8f0; border-radius: 999px; padding: 5px 11px; }
+    .hc-go { flex: none; display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; text-decoration: none; cursor: pointer;
+        font: inherit; font-size: 12.5px; font-weight: 800; letter-spacing: .02em; color: #fff; border: 0; border-radius: 10px; padding: 8px 14px;
+        background: linear-gradient(180deg, #2a3058 0%, var(--hc-navy) 100%);
+        box-shadow: inset 0 1px 0 rgba(255,255,255,.12), inset 0 -2px 0 var(--hc-orange), 0 8px 16px -10px rgba(30, 58, 138,.8); transition: background .15s ease, transform .15s ease; }
+    .hc-go .arr { color: var(--hc-orange); transition: transform .15s ease; }
+    .hc-go:hover { background: linear-gradient(180deg, #343b6b 0%, #262c52 100%); }
+    .hc-go:hover .arr { transform: translateX(3px); }
+    .hc-go:focus-visible { outline: 3px solid var(--hc-orange); outline-offset: 2px; }
+    /* 📚 Demand Packets & Binders for anyone outside CM and Medsum: the card steps back and its button is a lock, not a launch. */
+    .hub-grid .hub-card.locked { opacity: .72; filter: saturate(.35); }
+    .hub-grid .hub-card.locked:hover { transform: none; }
+    .hc-go.lock { color: #334155; background: #f1f5f9; border: 1px dashed #94a3b8; box-shadow: none; cursor: not-allowed; }
+    .hub-card.soon .hc-go { opacity: .55; }
+    @media (prefers-reduced-motion: reduce) { .hc-live i { animation: none; } .hub-grid .hub-card, .hc-go, .hc-go .arr { transition: none; } .hub-grid .hub-card:hover { transform: none; } }
+    /* the hub uses the window's whole width (a 24px gutter), not the simulators' centred 1280px column */
+    .sim-wrap.hub-wrap { max-width: none; }
+    .hub-wrap .sim-hero p { max-width: none; }
+    /* the hub's line under LSH Elev8: bigger, bolder and brighter (it was small, pale lavender) */
+    .hub-wrap .sim-hero p { font-size: 16.5px !important; font-weight: 700; color: #eef2ff; line-height: 1.5 !important; }
+    .hub-wrap .sim-hero { align-items: center !important; }
+    /* LSH Elev8™ in gold, as LSH Atlas™ and LSH CaseWorX™ show their names (the 🛠 stays in its own colours) */
+    .hub-wrap .sim-hero h1 .hub-name { background: linear-gradient(180deg, #ffffff 0%, #fde7b0 40%, #f5c451 72%, #e0a43a 100%);
+        -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
+        filter: drop-shadow(0 0 8px rgba(245,196,81,.30)) drop-shadow(0 2px 2px rgba(0,0,0,.45)); }
+    .hub-wrap .sim-hero h1 .hub-name .tm { font-size: .55em; font-weight: 900; vertical-align: super; line-height: 0; margin-left: 2px;
+        color: #f5c451; -webkit-text-fill-color: #f5c451; }
+    /* 🛠 LSH Elev8™ big, and its line under it (not beside it on one small row) */
+    .hub-wrap .sim-hero { display: flex; flex-direction: column; align-items: flex-start !important; gap: 6px; }
+    .hub-wrap .sim-hero h1 { font-size: clamp(30px, 2.6vw, 44px) !important; margin: 0; line-height: 1.15; }
+    .hub-wrap .sim-hero p { font-size: clamp(18px, 1.2vw, 21px) !important; margin: 0; }
+
+    /* Laptop and desktop: a compact one-line hero, then the engines three across (four from 1600px wide, where all eleven
+       fit one 1920x1080 screen). On a 1366x768 laptop the richer cards take a short scroll rather than being squeezed: their
+       spec pills, tags and full descriptions keep their room. */
+    @media (min-width: 1180px) {
+        .sim-wrap { padding-top: 16px; padding-bottom: 24px; }
+        .sim-hero { padding: 11px 22px; margin-bottom: 18px; display: flex; align-items: baseline; gap: 18px; }
+        .sim-hero .eyebrow { display: none; }
+        .sim-hero h1 { font-size: 22px; margin: 0; white-space: nowrap; }
+        .sim-hero p { font-size: 13px; line-height: 1.45; }
+        .hub-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px 18px; }
+        .hub-grid .hub-card { padding: 16px 18px 14px; gap: 11px; }
+        .hc-icon { width: 48px; height: 48px; border-radius: 14px; font-size: 24px; }
+        .hc-head h3 { font-size: 18px; }
+    }
+    @media (min-width: 1600px) {
+        .hub-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px 20px; }
+    }
+    @media (min-width: 1180px) and (max-width: 1299px) {
+        .hub-wrap { padding-left: 16px; padding-right: 16px; }
+    }
+    /* 🖥 One screen, no scrolling (laptop and desktop): all eleven engines four across in three rows that share the height
+       under the hero. Each card is compact: the app icon sits beside both the ENGINE tag and the name (one block instead of
+       two rows), then the outcome and the spec / Launch row. */
+    @media (min-width: 1180px) and (min-height: 600px) {
+        body { min-height: 100vh; display: flex; flex-direction: column; }
+        .sim-wrap.hub-wrap { flex: 1 1 auto; display: flex; flex-direction: column; width: 100%; box-sizing: border-box; padding-top: 12px; padding-bottom: 12px; }
+        .hub-wrap .sim-hero { flex: none; margin-bottom: 12px; padding-top: 9px; padding-bottom: 9px; }
+        .hub-grid { flex: 1 1 auto; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); gap: 14px 16px; }
+        .hub-wrap > #my-results { flex: none; }
+        body .lsh-footer { flex: none; padding-top: 6px; padding-bottom: 6px; font-size: 12px; }   /* a slim footer, so the three rows keep the screen */
+        .hub-grid .hub-card { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr) auto;
+            grid-template-areas: "icon top" "icon name" "desc desc" "foot foot"; gap: 2px 12px; align-content: start; padding: 12px 16px 11px; }
+        .hub-grid .hub-card .hc-head { display: contents; }
+        .hub-grid .hub-card .hc-icon { grid-area: icon; align-self: center; width: 46px; height: 46px; border-radius: 13px; font-size: 23px; }
+        .hub-grid .hub-card .hc-top { grid-area: top; }
+        .hub-grid .hub-card .hc-head h3 { grid-area: name; font-size: 17.5px; }
+        .hub-grid .hub-card .hc-desc { grid-area: desc; margin-top: 8px; font-size: 13.5px; line-height: 1.45; }
+        .hub-grid .hub-card .hc-foot { grid-area: foot; margin-top: 8px; padding-top: 9px; align-self: end; }
+        .hc-go { padding-top: 7px; padding-bottom: 7px; }
+    }
+    /* a big screen (1800px wide and 960px tall, and up): the rows have more height, so the type and icon grow into it rather than leaving the cards hollow */
+    @media (min-width: 1800px) and (min-height: 960px) {
+        .hub-grid .hub-card { padding: 16px 20px 14px; column-gap: 14px; }
+        .hub-grid .hub-card .hc-icon { width: 58px; height: 58px; border-radius: 16px; font-size: 29px; }
+        .hub-grid .hub-card .hc-head h3 { font-size: 21px; }
+        .hc-tag, .hc-live { font-size: 11.5px; }
+        .hub-grid .hub-card .hc-desc { margin-top: 12px; font-size: 15.5px; line-height: 1.55; }
+        .hc-spec { font-size: 12px; padding: 6px 12px; }
+        .hc-go { font-size: 13.5px; padding: 9px 16px; }
+    }
+    /* a short laptop screen (under 880px tall): a touch smaller type so the three rows still fit */
+    @media (min-width: 1180px) and (min-height: 600px) and (max-height: 879px) {
+        .hub-grid .hub-card .hc-desc { font-size: 13px; line-height: 1.4; margin-top: 6px; }
+        .hub-grid .hub-card .hc-foot { margin-top: 6px; padding-top: 7px; }
+        .hub-grid .hub-card { padding-top: 10px; padding-bottom: 9px; }
+        .hub-grid .hub-card .hc-icon { width: 40px; height: 40px; font-size: 20px; }
+        .hub-grid .hub-card .hc-head h3 { font-size: 16.5px; }
+        .hub-grid .hub-card .hc-desc { font-size: 12.5px; line-height: 1.33; }
+        .hub-wrap .sim-hero { margin-bottom: 8px; padding-top: 6px; padding-bottom: 6px; }
+        .hub-grid { gap: 8px 14px; }
+        .hc-go { padding-top: 5px; padding-bottom: 5px; }
+        .hc-spec { padding-top: 4px; padding-bottom: 4px; }
+    }
+    /* a laptop-width screen (four across in under 1800px): the tag, the spec pill and the button a size down so each stays whole on one line */
+    @media (min-width: 1180px) and (max-width: 1799px) and (min-height: 600px) {
+        .hub-grid .hub-card { padding-left: 13px; padding-right: 13px; column-gap: 10px; }
+        .hc-tag { font-size: 9.5px; letter-spacing: 0; }
+        .hc-live { font-size: 9.5px; padding: 2px 7px 2px 6px; gap: 4px; }
+        .hc-spec { font-size: 9.5px; letter-spacing: 0; padding-left: 7px; padding-right: 7px; }
+        .hc-go { font-size: 11.5px; padding-left: 10px; padding-right: 10px; gap: 5px; }
+        .hc-foot { gap: 6px; }
+    }
+    /* Phone: one card a row; the tag, the pill, the spec and the button each stay on one line. */
+    @media (max-width: 420px) {
+        .hub-grid .hub-card { padding: 16px 13px 14px; }
+        .hc-tag { font-size: 10px; letter-spacing: .07em; }
+        .hc-live { font-size: 10px; padding: 3px 8px 3px 7px; }
+        .hc-head h3 { font-size: 17px; }
+        .hc-spec { font-size: 10px; padding: 5px 8px; letter-spacing: 0; }
+        .hc-go { font-size: 12px; padding: 8px 11px; gap: 5px; }
+        .hc-foot { gap: 8px; }
+    }
+</style>
+<link rel="stylesheet" href="/theme.css">
+</head>
+<body>
+<div id="topbar"></div>
+<div class="sim-wrap hub-wrap">
+    <section class="sim-hero">
+        <div class="eyebrow">Shared across every program</div>
+        <h1>🛠 <span class="hub-name">LSH Elev8<sup class="tm" aria-label="trademark">™</sup></span></h1>
+        <p>Hands-on practice for every LSH program. Pick a simulator, work a realistic scenario and get a scored debrief, saved to your account.</p>
+    </section>
+
+    <div class="hub-grid" id="hub-grid"></div>
+
+    <!-- 📈 Your results: every graded run saved to your account, from any device (and this browser's practice runs) -->
+    <section class="sim-card" id="my-results" hidden style="margin-top:24px;">
+        <h3 style="margin-top:0;">📈 Your results</h3>
+        <p id="my-results-note" style="margin:4px 0 10px;"></p>
+        <div style="overflow-x:auto;"><table class="sim-table" style="width:100%;border-collapse:collapse;font-size:13px;">
+            <thead><tr><th style="text-align:left;padding:6px 8px;">When</th><th style="text-align:left;padding:6px 8px;">Simulator</th><th style="text-align:left;padding:6px 8px;">Scenario</th><th style="text-align:right;padding:6px 8px;">Score</th></tr></thead>
+            <tbody id="my-results-rows"></tbody>
+        </table></div>
+        <div class="row" style="margin-top:10px;"><button class="sim-btn ghost" id="my-results-more" hidden onclick="showMyResults(true)">Show all</button></div>
+    </section>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/4.2.1/jspdf.umd.min.js"></script>
+<script src="/app.js"></script>
+<script src="/portal-nav.js"></script>
+<script src="/portal.js"></script>
+<script src="/simulators/sim.js"></script>
+<script>
+    // Each simulator is an engine: its tag's function, its product name (™ added when drawn), what it does for the trainee,
+    // its spec (programs • mode) and its accent colour (--ac). The engine number is its place in this list.
+    const SIMULATORS = [
+        { id: 'call', icon: '📞', fn: 'Live Voice AI', title: 'Intake & Call Desk', status: 'live', href: '/api/launch?tool=ringchannel&to=calls', accent: '#c9a227',
+          spec: 'All Programs • Graded & Practice',
+          desc: 'Handle live inbound calls via ☎️ LSH CommX with an adaptive AI client. Run ungraded warm-ups or take a scored assessment.' },
+        { id: 'messaging', icon: '💬', fn: 'Real-Time Messaging', title: 'Client Chat & Triage', status: 'live', href: '/api/launch?tool=ringchannel&to=messages', accent: '#0ea5e9',
+          spec: 'All Programs • Scored Debrief',
+          desc: 'Navigate live SMS and portal threads with AI clients. Practice rapid issue triage, empathy, and case updates under scored evaluation.' },
+        { id: 'automessaging', icon: '🤖', fn: 'Automation Relay', title: 'Auto-Reply Command', status: 'live', href: '/api/launch?tool=ringchannel&to=automessages', accent: '#8b5cf6',
+          spec: 'CM · PD · EA/PA · Medsum • Live',
+          desc: 'Take over client threads the firm\'s reminders and auto-responders started, while the automation keeps sending. Answer from the file, within texting policy.' },
+        { id: 'calsim', icon: '📆', fn: 'Scheduling Logic', title: 'Calendar Command', status: 'live', href: '/simulators/calsim.html', accent: '#2563eb',
+          spec: 'Standard · CM · EA/PA • Reviewed',
+          desc: 'Book, move and cancel the attorney\'s week in a Google Calendar-style workspace. Every entry is checked against the rules, then reviewed by your trainer.' },
+        { id: 'email', icon: '✉️', fn: 'Inbox Operations', title: 'Inbox Command Center', status: 'live', href: '/simulators/email.html', accent: '#dc2626',
+          spec: 'All Programs • 5-Metric Score',
+          desc: 'Triage a Gmail-style inbox by filing, labeling and forwarding, or answer one work email at a time, scored on five reply metrics.' },
+        { id: 'docket', icon: '⚖️', fn: 'Deadline Calculus', title: 'Docket & Deadline Engine', status: 'live', href: '/simulators/docket.html', accent: '#0f766e',
+          spec: 'CM · Litigation • Graded',
+          desc: 'Docket NEFs and court mail, then calculate every deadline under FRCP 6 or the state method, court holidays included, onto the firm calendar.' },
+        { id: 'records', icon: '🗂', fn: 'Records Pipeline', title: 'Records Retrieval Desk', status: 'live', href: '/simulators/records.html', accent: '#c026d3',
+          spec: 'CM · Medsum • 100-Point Score',
+          desc: 'Run the John Doe records collection end to end: HIPAA authorizations, provider requests, rejections, fee-cap invoices and follow-ups on a business-day clock.' },
+        { id: 'drafting', icon: '✍️', fn: 'Document Assembly', title: 'LOR Drafting Studio', status: 'live', href: '/simulators/drafting.html', accent: '#4f46e5',
+          spec: 'Standard · CM • Graded Upload',
+          desc: 'Draft the firm\'s 1P, 3P and medical provider letters from the case notes, download the Word file, and upload the finished PDF for a graded check.' },
+        { id: 'packet', icon: '📚', fn: 'PDF Compilation', title: 'Demand Packet Builder', status: 'live', gated: true, href: '/simulators/demand-packet.html', accent: '#ca8a04',
+          spec: 'CM · Medsum • Indexed PDF',
+          desc: 'Compile a demand packet, mediation or arbitration binder into one PDF, with cover letter, index, PIP log, Bates numbers, bookmarks and tab sheets.' },
+        { id: 'drive', icon: '📂', fn: 'Cloud Structure', title: 'Case-File Drive Architect', status: 'live', href: '/simulators/drive.html', accent: '#16a34a',
+          spec: 'All Programs • Auto-Graded',
+          desc: 'Build the firm\'s 16-folder case-file structure in your own Google Drive, graded folder by folder for spelling, order and anything missing.' },
+        { id: 'efiling', icon: '🏛', fn: 'Court Submission', title: 'Court E-Filing Gateway', status: 'live', href: '/simulators/efiling.html', accent: '#475569',
+          spec: 'CM · Litigation • Clerk Review',
+          desc: 'Fix the filing folder (OCR, /s/ signatures, certificate of service, redactions, size limits), then file in federal or state court for a graded receipt.' }
+    ];
+    // 📚 Demand Packets & Binders is for Case Management and Medsum and Demand only (Sim.packetAccess, the same rule the page
+    // itself and Drafting's tab use): grayed out until that is known, and for everyone else (Standard Foundational Training).
+    let PACKET_OK = false;
+    const CHIP = { live: ['live', 'Live'], next: ['next', 'Coming next'], plan: ['plan', 'Planned'], input: ['input', 'Needs input'] };
+
+    function renderHub() {
+        document.getElementById('topbar').innerHTML = Sim.topbar('hub');
+        Sim.label('LSH Elev8');
+        document.getElementById('hub-grid').innerHTML = SIMULATORS.map((s, i) => {
+            const locked = s.gated && !PACKET_OK, n = String(i + 1).padStart(2, '0');
+            const pill = s.status === 'live' ? '<span class="hc-live"><i aria-hidden="true"></i>Live</span>' : `<span class="sim-chip ${CHIP[s.status][0]}">${CHIP[s.status][1]}</span>`;
+            const go = locked ? `<button class="hc-go lock" disabled title="Part of Case Management and Medsum and Demand training, not Standard Foundational Training">🔒 CM · Medsum</button>`
+                : s.href ? `<a class="hc-go" href="${s.href}">Launch Sim <span class="arr" aria-hidden="true">→</span></a>` : `<button class="hc-go lock" disabled>Not yet</button>`;
+            return `
+            <article class="sim-card hub-card${s.status === 'live' ? '' : ' soon'}${locked ? ' locked' : ''}" style="--ac:${s.accent}" data-sim="${s.id}">
+                <div class="hc-top"><span class="hc-tag"><b>Engine ${n}</b> <i>// ${Sim.esc(s.fn)}</i></span>${pill}</div>
+                <div class="hc-head"><span class="hc-icon" aria-hidden="true">${s.icon}</span><h3>${Sim.esc(s.title)}<sup>™</sup></h3></div>
+                <p class="hc-desc" title="${Sim.esc(s.desc)}">${Sim.esc(s.desc)}</p>
+                <div class="hc-foot"><span class="hc-spec" title="${Sim.esc(s.spec)}">${Sim.esc(s.spec)}</span>${go}</div>
+            </article>`;
+        }).join('');
+    }
+
+    // 📈 Your results: a signed-in trainee's come from their account (every device), a visitor's from this browser; administrators
+    // see everyone's on the Portal's own pages, so the panel is not shown to them.
+    let MY_RESULTS = null;
+    async function showMyResults(all) {
+        const box = document.getElementById('my-results');
+        if (Sim.isAdmin()) { box.hidden = true; return; }
+        if (!MY_RESULTS) { try { MY_RESULTS = await Sim.results(); } catch (e) { MY_RESULTS = { results: Sim.localHistory(), offline: true }; } }
+        const rows = (MY_RESULTS.results || []).filter(r => r && r.simulator);
+        if (!rows.length) { box.hidden = true; return; }
+        const shown = all ? rows : rows.slice(0, 10);
+        document.getElementById('my-results-rows').innerHTML = shown.map(r => `<tr>
+            <td style="padding:6px 8px;white-space:nowrap;">${Sim.esc(Sim.fmtDate(r.created_at))}</td><td style="padding:6px 8px;">${Sim.esc(r.simulator)}</td>
+            <td style="padding:6px 8px;">${Sim.esc(r.scenario || '')}</td><td style="padding:6px 8px;text-align:right;">${Sim.scoreChip(r.score == null ? null : Number(r.score))}</td></tr>`).join('');
+        const signedIn = !!Sim.session().userType;
+        document.getElementById('my-results-note').textContent = (signedIn
+            ? (MY_RESULTS.offline ? 'Your account\'s results couldn\'t be loaded just now, so this is what this browser kept.' : 'Every result saved to your account, from any device, newest first.')
+            : 'Kept in this browser only: sign in on the Portal to keep your results on your account.') + ` ${rows.length} in all.`;
+        const more = document.getElementById('my-results-more');
+        more.hidden = all || rows.length <= 10; more.textContent = `Show all ${rows.length}`;
+        box.hidden = false;
+    }
+
+    // A new tab has the signed cookie but no copy of who in its own storage: ask first, so an admin gets the admin hub, and the heartbeat runs.
+    document.addEventListener('DOMContentLoaded', async () => { await Sim.restore(); renderHub(); showMyResults(false); PACKET_OK = await Sim.packetAccess(); if (PACKET_OK) renderHub(); });
+</script>
+</body>
+</html>

@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Basic Calendaring — LSH Nexus</title>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700;800;900&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/simulators/sim.css">
+<style>
+    /* The calendar itself: Google Calendar's look (gcal.js draws it) */
+    .gc { --line: #dadce0; --ink: #1f1f1f; --ink2: #444746; --mute: #70757a; --blue: #0b57d0; --hover: #f1f3f4; --sel: #c2e7ff; --hh: 48px;
+        position: relative; display: flex; flex-direction: column; height: calc(100vh - 120px); min-height: 600px; background: #fff; border: 1px solid var(--line);
+        border-radius: 16px; overflow: hidden; font-family: Roboto, 'IBM Plex Sans', Arial, sans-serif; color: var(--ink); font-size: 14px; }
+    .gc button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+    .gc label { text-transform: none; letter-spacing: normal; font-weight: 400; font-family: inherit; font-size: 14px !important; color: var(--ink); margin: 0; }
+    .gc .perm label, .gc .rq .acts label { font-size: 13px !important; color: var(--ink2); }
+    .gc svg.i { width: 20px; height: 20px; fill: currentColor; flex: none; display: block; }
+    .gc .ib { width: 40px; height: 40px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; color: var(--ink2); flex: none; }
+    .gc .ib:hover { background: var(--hover); }
+    .gc .pill { height: 36px; padding: 0 16px; border-radius: 18px; border: 1px solid #747775; font-weight: 500; font-size: 14px; color: var(--ink2); }
+    .gc .pill:hover { background: var(--hover); }
+    .gc .blue { background: var(--blue); color: #fff; border: 0; border-radius: 18px; height: 36px; padding: 0 22px; font-weight: 500; }
+    .gc .blue:hover { background: #0842a0; box-shadow: 0 1px 2px rgba(0,0,0,.3); }
+    .gc .txt { color: var(--blue); font-weight: 500; height: 36px; padding: 0 12px; border-radius: 18px; }
+    .gc .txt:hover { background: #e8f0fe; }
+    .gc-head { display: flex; align-items: center; gap: 6px; height: 64px; padding: 0 12px 0 8px; border-bottom: 1px solid var(--line); flex: none; min-width: 0; }
+    .gc-logo { display: flex; align-items: center; gap: 8px; margin: 0 18px 0 2px; flex: none; }
+    .gc-logo .cal { width: 36px; height: 36px; border-radius: 8px; background: #fff; border: 2px solid #1a73e8; display: flex; flex-direction: column; overflow: hidden; }
+    .gc-logo .cal i { height: 9px; background: #1a73e8; display: block; }
+    .gc-logo .cal b { flex: 1; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; color: #1a73e8; font-style: normal; }
+    .gc-logo span { font-size: 22px; color: var(--ink2); white-space: nowrap; }
+    .gc-logo small { display: block; font-size: 10.5px; color: var(--mute); letter-spacing: .02em; margin-top: -2px; }
+    .gc-title { font-size: 22px; color: var(--ink); margin-left: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+    .gc-head .grow { flex: 1; min-width: 0; }
+    .gc-search { display: none; align-items: center; background: #e9eef6; border-radius: 24px; height: 44px; padding: 0 6px 0 14px; flex: 1; max-width: 520px; min-width: 0; }
+    .gc-search.on { display: flex; }
+    .gc-search input { flex: 1; min-width: 0; border: 0; background: none; font: inherit; font-size: 16px; outline: none; }
+    .gc-view { position: relative; }
+    .gc-menu { position: absolute; z-index: 60; background: #fff; border-radius: 8px; box-shadow: 0 2px 6px 2px rgba(60,64,67,.15), 0 1px 2px rgba(60,64,67,.3); padding: 8px 0; min-width: 190px; }
+    .gc-menu button { display: flex; width: 100%; padding: 0 16px; height: 40px; align-items: center; justify-content: space-between; gap: 24px; text-align: left; }
+    .gc-menu button:hover { background: var(--hover); }
+    .gc-menu kbd { font-family: inherit; color: var(--mute); }
+    .gc-body { flex: 1; display: flex; min-height: 0; position: relative; }
+    .gc-side { width: 256px; flex: none; padding: 8px 8px 16px 12px; overflow-y: auto; }
+    .gc-side.off { display: none; }
+    /* 📊 a trainee's scores in the sidebar, under Other calendars (gcal.js placeScores): a small card, the sidebar scrolls when it's long */
+    .gc-side > .gc-scores.in-side { margin: 16px 4px 4px 4px; padding: 10px 10px 12px; border: 2px solid #102a78; border-radius: 12px; }
+    .gc-side .gc-scores h2 { font-size: 14px; margin-bottom: 8px; }
+    .gc-side .gc-scores p, .gc-side .gc-scores .lead { font-size: 12px; line-height: 1.45; }
+    .gc-side .gc-scores .sc-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+    .gc-side .gc-scores .res-top { gap: 10px; margin: 2px 0 10px; }
+    .gc-side .gc-scores .res-ring { width: 56px; height: 56px; font-size: 16px; border-width: 5px; }
+    .gc-side .gc-scores .res-r { padding: 8px; font-size: 12px; }
+    /* the trainer's scorecard in the narrow card: the metric and its score on a line, the feedback under it */
+    .gc-side .gc-scores .csc, .gc-side .gc-scores .csc tbody { display: block; }
+    .gc-side .gc-scores .csc thead { display: none; }
+    .gc-side .gc-scores .csc tr { display: grid; grid-template-columns: minmax(0, 1fr) 44px; }
+    .gc-side .gc-scores .csc td.n { width: auto; }
+    .gc-side .gc-scores .csc td.fb { grid-column: 1 / -1; border-top: 0; }
+    .gc-side .gc-scores .csc td.fb:empty { display: none; }
+    /* the one sheet (the calendar check and the trainer on the same metrics): the metric, 🤖, 👤 and the score that counts on a line, the feedback under them */
+    .gc-side .gc-scores .csc-one thead { display: block; }
+    .gc-side .gc-scores .csc-one tr { grid-template-columns: minmax(0, 1fr) 30px 30px 34px; }
+    .gc-side .gc-scores .csc-one th { width: auto !important; padding: 4px 3px; font-size: 10.5px; text-align: center; }
+    .gc-side .gc-scores .csc-one th:first-child { text-align: left; padding-left: 6px; }
+    .gc-side .gc-scores .csc-one th:last-child, .gc-side .gc-scores .csc-one .csc-lbl { display: none; }
+    .gc-side .gc-scores .csc-one td { padding: 4px 3px; font-size: 12px; }
+    .gc-side .gc-scores .csc-one td:first-child { padding-left: 6px; }
+    .gc-create { display: flex; align-items: center; gap: 10px; height: 56px; padding: 0 24px 0 14px; border-radius: 16px; background: #fff; font-weight: 500; font-size: 14px;
+        box-shadow: 0 1px 3px rgba(60,64,67,.3), 0 4px 8px 3px rgba(60,64,67,.15); margin: 8px 0 18px; }
+    .gc-create:hover { background: #f6fafe; box-shadow: 0 1px 3px rgba(60,64,67,.3), 0 4px 8px 3px rgba(60,64,67,.25); }
+    .mini { padding: 0 4px 12px; }
+    .mini .mh { display: flex; align-items: center; justify-content: space-between; font-weight: 500; padding: 0 0 6px 6px; }
+    .mini .mh .ib { width: 28px; height: 28px; }
+    .mini table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+    .mini th { font-size: 10px; font-weight: 500; color: var(--mute); height: 24px; }
+    .mini td { text-align: center; height: 28px; padding: 0; }
+    .mini td button { width: 26px; height: 26px; border-radius: 50%; font-size: 10.5px; font-weight: 500; }
+    .mini td button:hover { background: var(--hover); }
+    .mini td button.o { color: var(--mute); }
+    .mini td button.t { background: var(--blue); color: #fff; }
+    .mini td button.s { background: var(--sel); color: #001d35; }
+    .cals h4 { margin: 14px 0 4px 6px; font-size: 14px; font-weight: 500; }
+    .cals label { display: flex; align-items: center; gap: 12px; padding: 4px 6px; border-radius: 6px; cursor: pointer; font-size: 14px; }
+    .cals label:hover { background: var(--hover); }
+    .cals input { position: absolute; opacity: 0; pointer-events: none; }
+    .cals .box { width: 18px; height: 18px; border-radius: 3px; border: 2px solid; display: flex; align-items: center; justify-content: center; flex: none; }
+    .cals .box svg { width: 14px; height: 14px; fill: #fff; }
+    .gc-main { flex: 1; min-width: 0; display: flex; flex-direction: column; border-left: 1px solid var(--line); }
+    .gc-main.full { border-left: 0; }
+    .adm { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 8px 12px; background: #fef7e0; border-bottom: 1px solid #f9e2a8; font-size: 13px; color: #5f4b00; }
+    /* week and day views */
+    .wk-head { display: flex; flex: none; padding-right: 12px; }
+    .wk-gut { width: 64px; flex: none; position: relative; font-size: 10px; color: var(--mute); }
+    .wk-gut.two { width: 108px; }
+    .wk-gut .tz { position: absolute; bottom: 6px; right: 8px; text-align: right; line-height: 1.3; }
+    .wk-day { flex: 1; min-width: 0; text-align: center; padding: 10px 0 6px; border-left: 1px solid transparent; }
+    .wk-day .dn { font-size: 11px; font-weight: 500; color: var(--ink2); letter-spacing: .06em; }
+    .wk-day .dd { width: 46px; height: 46px; margin: 4px auto 0; border-radius: 50%; font-size: 26px; display: flex; align-items: center; justify-content: center; color: var(--ink2); }
+    .wk-day .dd:hover { background: var(--hover); }
+    .wk-day.today .dn { color: var(--blue); }
+    .wk-day.today .dd { background: var(--blue); color: #fff; }
+    .wk-all { display: flex; flex: none; border-bottom: 1px solid var(--line); padding-right: 12px; min-height: 8px; }
+    .wk-all .cell { flex: 1; min-width: 0; border-left: 1px solid var(--line); padding: 2px 4px 4px 2px; }
+    .wk-all .chip { margin-bottom: 2px; }
+    .wk-scroll { flex: 1; overflow-y: auto; overflow-x: hidden; position: relative; }
+    .wk-grid { display: flex; position: relative; }
+    .wk-hours { width: 64px; flex: none; position: relative; }
+    .wk-hours.two { width: 108px; }
+    .wk-hours span { position: absolute; right: 8px; font-size: 10px; color: var(--mute); transform: translateY(-50%); white-space: nowrap; }
+    .wk-hours span em { font-style: normal; display: inline-block; width: 40px; text-align: right; color: #9aa0a6; margin-right: 6px; }
+    .wk-col { flex: 1; min-width: 0; position: relative; border-left: 1px solid var(--line); touch-action: none; }
+    .wk-col .ln { position: absolute; left: 0; right: 0; border-top: 1px solid var(--line); pointer-events: none; }
+    .ev { position: absolute; border-radius: 4px; padding: 2px 6px; font-size: 12px; line-height: 1.3; color: #fff; overflow: hidden; cursor: pointer;
+        border: 1px solid #fff; box-sizing: border-box; user-select: none; touch-action: none; }
+    .ev b { font-weight: 500; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ev.short b { display: inline; }
+    .ev span { display: block; opacity: .95; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ev.lite { background: #fff !important; color: var(--ink); border-left-width: 4px; }
+    .ev.ghost { opacity: .85; box-shadow: 0 6px 10px rgba(0,0,0,.3); z-index: 5; }
+    .ev.temp { box-shadow: 0 6px 10px rgba(0,0,0,.25); z-index: 4; }
+    .ev .rs { position: absolute; left: 0; right: 0; bottom: 0; height: 7px; cursor: ns-resize; }
+    .now { position: absolute; left: -1px; right: 0; border-top: 2px solid #ea4335; z-index: 3; pointer-events: none; }
+    .now::before { content: ''; position: absolute; left: -6px; top: -7px; width: 12px; height: 12px; border-radius: 50%; background: #ea4335; }
+    .chip { display: block; width: 100%; text-align: left; border-radius: 4px; padding: 1px 8px; font-size: 12px; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .chip.dot { color: var(--ink); background: none !important; display: flex; align-items: center; gap: 6px; padding: 1px 4px; }
+    .chip.dot i { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+    .chip:hover { filter: brightness(.95); }
+    /* month */
+    .mo { flex: 1; display: grid; grid-template-rows: auto repeat(6, minmax(0, 1fr)); min-height: 0; }
+    .mo-h, .mo-r { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
+    .mo-h div { text-align: center; font-size: 11px; font-weight: 500; color: var(--ink2); padding: 6px 0 2px; border-left: 1px solid var(--line); }
+    .mo-r > div { border-left: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 4px 4px; min-width: 0; overflow: hidden; }
+    .mo-r .n { text-align: center; } .mo-r .n button { width: 24px; height: 24px; border-radius: 50%; font-size: 12px; font-weight: 500; }
+    .mo-r .n button:hover { background: var(--hover); } .mo-r .o .n button { color: var(--mute); } .mo-r .t .n button { background: var(--blue); color: #fff; }
+    .mo-r .more { font-size: 12px; font-weight: 500; padding: 1px 8px; border-radius: 4px; } .mo-r .more:hover { background: var(--hover); }
+    /* schedule (agenda) and search */
+    .ag { flex: 1; overflow-y: auto; padding: 8px 0; }
+    .ag-d { display: grid; grid-template-columns: 110px minmax(0, 1fr); padding: 6px 16px; border-bottom: 1px solid var(--line); }
+    .ag-d .dt { display: flex; gap: 8px; align-items: flex-start; font-size: 11px; color: var(--ink2); padding-top: 6px; }
+    .ag-d .dt b { font-size: 26px; font-weight: 400; line-height: 1; color: var(--ink); width: 34px; }
+    .ag-d .dt.today b { color: var(--blue); }
+    .ag-e { display: grid; grid-template-columns: 12px 150px minmax(0, 1fr); align-items: center; gap: 10px; padding: 6px 8px; border-radius: 6px; cursor: pointer; }
+    .ag-e:hover { background: var(--hover); }
+    .ag-e i { width: 10px; height: 10px; border-radius: 50%; }
+    .ag-e span { color: var(--ink2); font-size: 13px; }
+    .ag-e b { font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ag-empty { padding: 30px 20px; color: var(--mute); text-align: center; }
+    /* right rail and its panel */
+    /* the tools bar along the bottom of the calendar (gcal.js renderRail) */
+    .gc-rail { flex: none; border-top: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; padding: 8px 12px; background: #fff; }
+    .gc-rail .rb-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; } .gc-rail .rb-end { margin-left: auto; }
+    .gc-rail .rb { position: relative; display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px 0 10px; border-radius: 18px; font-weight: 500; font-size: 14px; color: var(--ink2); }
+    .gc-rail a.rb { text-decoration: none; }   /* (a trainer's Trainee evaluations is a link: it looks like the other buttons) */
+    .gc-rail .rb:hover { background: var(--hover); } .gc-rail .rb.on { background: var(--sel); color: #001d35; }
+    .gc-rail .cloud { margin: 0; }
+    .gc-rail .badge { position: absolute; top: -2px; right: -2px; background: #d93025; color: #fff; font-size: 10px; font-weight: 700; min-width: 16px; height: 16px; border-radius: 8px; display: flex; align-items: center; justify-content: center; padding: 0 3px; }
+    .gc-panel { width: 340px; flex: none; border-left: 1px solid var(--line); display: flex; flex-direction: column; min-width: 0; background: #fff; }
+    .gc-panel.off { display: none; }
+    /* 📊 the scores (gcal.js renderScores): the automated check, the trainer's scorecard, the feedback. Below the calendar; a
+       trainee's sit in the calendar's left sidebar, under Other calendars (.in-side, below) */
+    .gc-scores { --line: #dadce0; --ink: #1f1f1f; --ink2: #444746; --mute: #70757a; --blue: #0b57d0; --hover: #f1f3f4;
+        margin-top: 16px; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 16px 20px 20px; color: var(--ink); }
+    .gc-scores:empty { display: none; }
+    .gc-scores h2 { margin: 0 0 12px; font-size: 18px; font-weight: 500; color: var(--ink); }
+    .gc-scores .sc-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+    .gc-scores .sc-grid.one { grid-template-columns: minmax(0, 1fr); }
+    .gc-scores .sc-grid.wide { grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); }
+    /* 📋 the trainer's scorecard (liveScoresHTML, #tv-card): wide, large, bold and easy to read and type in */
+    .gc-scores #tv-card { padding: 18px 20px; font-size: 15px; font-weight: 700; border: 2px solid #63a537; box-shadow: 0 2px 10px rgba(63,111,34,.15); }
+    .gc-scores #tv-card h5 { font-size: 20px; font-weight: 800; margin-bottom: 10px; }
+    .gc-scores #tv-card .csc { font-size: 17px; font-weight: 800; }
+    .gc-scores #tv-card .csc th { padding: 14px 16px; font-size: 17px; font-weight: 800; }
+    .gc-scores #tv-card .csc th:nth-child(1) { width: 30%; }
+    .gc-scores #tv-card .csc th:nth-child(2), .gc-scores #tv-card .csc td.n { width: 96px; }
+    .gc-scores #tv-card .csc td { padding: 14px 16px; }
+    .gc-scores #tv-card .csc-has-auto th:nth-child(3) { width: 104px; text-align: center; }   /* (🤖 the calendar check's column beside the trainer's score) */
+    .gc-scores #tv-card .csc td.fb, .gc-scores #tv-card .csc textarea { font-size: 16px; font-weight: 600; line-height: 1.5; }
+    .gc-scores #tv-card .csc textarea { min-height: 104px; padding: 10px 12px; }
+    .gc-scores #tv-card .csc textarea::placeholder { font-weight: 500; }
+    .gc-scores #tv-card .csc select { width: 72px; height: 42px; font-size: 18px; font-weight: 800; }
+    .gc-scores #tv-card .blue { height: 46px; font-size: 16px; font-weight: 700; }
+    .gc-scores .lead { font-size: 13px; color: var(--ink2); line-height: 1.5; margin: 0 0 10px; }
+    .gc-scores #gc-check { margin-top: 0 !important; padding-top: 0 !important; border-top: 0 !important; }
+    .gc-scores button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+    .gc-scores .blue { background: var(--blue); color: #fff; border-radius: 18px; height: 36px; padding: 0 22px; font-weight: 500; }
+    .gc-scores .blue:hover { background: #0842a0; box-shadow: 0 1px 2px rgba(0,0,0,.3); }
+    .gc-scores .txt { color: var(--blue); font-weight: 500; height: 32px; padding: 0 10px; border-radius: 16px; }
+    .gc-scores .txt:hover { background: #f0f4f9; }
+    .gc-scores .res-r ul { margin-top: 2px; }
+    @media (max-width: 900px) { .gc-scores { padding: 14px 12px 16px; } .gc-scores .sc-grid, .gc-scores .sc-grid.wide { grid-template-columns: minmax(0, 1fr); } }
+    .gc-panel .ph { display: flex; align-items: center; justify-content: space-between; padding: 10px 6px 6px 16px; }
+    .gc-panel .ph h3 { margin: 0; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink2); font-weight: 500; }
+    .gc-panel .pb { flex: 1; overflow-y: auto; padding: 0 14px 16px; }
+    .gc-panel .lead { font-size: 13px; color: var(--ink2); line-height: 1.5; margin: 0 0 10px; }
+    .rq { border: 1px solid var(--line); border-radius: 12px; padding: 12px; margin-bottom: 10px; }
+    .rq.done { background: #f8fafd; }
+    .rq .top { display: flex; gap: 10px; align-items: center; }
+    .rq .av { width: 32px; height: 32px; border-radius: 50%; background: #7986cb; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 500; flex: none; }
+    .rq .nm { font-weight: 500; } .rq .ty { font-size: 12px; color: var(--ink2); }
+    .rq .kind { margin-left: auto; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 10px; background: #e8f0fe; color: #0b57d0; white-space: nowrap; }
+    .rq .kind.move { background: #fef7e0; color: #b06000; } .rq .kind.cancel { background: #fce8e6; color: #c5221f; }
+    .rq dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 10px; margin: 10px 0 8px; font-size: 12.5px; }
+    .rq dt { color: var(--mute); } .rq dd { margin: 0; }
+    .rq q { display: block; font-size: 13px; line-height: 1.5; color: var(--ink); background: #f8fafd; border-radius: 8px; padding: 8px 10px; quotes: '“' '”'; }
+    .rq .av2 { font-size: 12.5px; margin-top: 8px; color: var(--ink2); } .rq .av2 b { color: var(--ink); font-weight: 500; }
+    .rq .acts { display: flex; gap: 6px; margin-top: 8px; align-items: center; flex-wrap: wrap; }
+    .rq .acts label { display: flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--ink2); margin-left: auto; cursor: pointer; }
+    .rules h4 { margin: 14px 0 6px; font-size: 13px; } .rules ul, .rules ol { margin: 0; padding-left: 18px; font-size: 13px; line-height: 1.55; color: var(--ink2); }
+    .res-top { display: flex; align-items: center; gap: 14px; margin: 4px 0 12px; }
+    .res-ring { width: 76px; height: 76px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 700; border: 6px solid; flex: none; }
+    .res-r { border: 1px solid var(--line); border-radius: 10px; padding: 10px; margin-bottom: 8px; font-size: 12.5px; }
+    .res-r h5 { margin: 0 0 6px; font-size: 13px; display: flex; justify-content: space-between; gap: 8px; }
+    .res-r ul { list-style: none; margin: 0; padding: 0; }
+    /* 💾 saved to the trainee's account (gcal.js cloudHtml) */
+    .cloud { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 12.5px; color: var(--ink2); background: #f1f3f4; border-radius: 8px; padding: 4px 4px 4px 10px; margin-bottom: 12px; }
+    .cloud.saved { background: #e6f4ea; color: #137333; } .cloud.error, .cloud.off { background: #fef7e0; color: #8a5300; }
+    /* My evaluations (gcal.js evalsHtml): the trainer's final feedback report */
+    .ev-st { font-size: 12.5px; color: var(--ink2); } .ev-new { background: #d93025; color: #fff; border-radius: 10px; padding: 1px 8px; font-size: 11px; font-weight: 700; }
+    .ev-rep { font-size: 13px; line-height: 1.5; } .ev-rep h4 { margin: 12px 0 4px; font-size: 13.5px; } .ev-meta { color: var(--mute); font-size: 12px; margin-bottom: 8px; }
+    .ev-sum { margin: 6px 0; } .ev-notes { margin: 4px 0; white-space: normal; } .ev-none { color: var(--mute); margin: 2px 0; }
+    .ev-l { margin: 0; padding-left: 18px; } .ev-l li { margin: 3px 0; } .ev-l.ok li::marker { color: #188038; } .ev-l.mid li::marker { color: #e37400; } .ev-l.no li::marker { color: #d93025; } .ev-l.tr li::marker { color: #0b57d0; }
+    .res-r li { display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: 6px; padding: 2px 0; line-height: 1.45; }
+    .res-r li.ok::before { content: '✓'; color: #188038; font-weight: 700; } .res-r li.no::before { content: '✗'; color: #d93025; font-weight: 700; }
+    /* an appointment the trainee changed: its mark keeps the 16px column, so the text gets the rest of the line */
+    .res-r li.chg::before { content: '↻'; color: #5f6368; font-weight: 700; }
+    /* popovers, editor, dialogs */
+    .gc-pop { position: absolute; z-index: 50; width: 448px; max-width: calc(100% - 16px); max-height: calc(100% - 16px); overflow-y: auto; background: #fff; border-radius: 16px; box-shadow: 0 24px 38px 3px rgba(0,0,0,.14), 0 9px 46px 8px rgba(0,0,0,.12), 0 11px 15px -7px rgba(0,0,0,.2); }
+    .gc-pop .tools { display: flex; justify-content: flex-end; padding: 6px 6px 0; gap: 2px; }
+    .gc-pop .row { display: grid; grid-template-columns: 40px minmax(0, 1fr); align-items: start; gap: 4px 12px; padding: 4px 20px 4px 18px; min-height: 32px; }
+    .gc-pop .row > svg.i, .gc-pop .row > .sq { margin-top: 6px; color: var(--ink2); justify-self: center; }
+    .gc-pop .sq { width: 14px; height: 14px; border-radius: 4px; }
+    .gc-pop h2 { margin: 0; font-size: 22px; font-weight: 400; line-height: 1.3; word-break: break-word; }
+    .gc-pop .sub { font-size: 14px; color: var(--ink2); line-height: 1.6; }
+    .gc-pop .desc { font-size: 14px; line-height: 1.5; color: var(--ink2); word-break: break-word; max-height: 180px; overflow-y: auto; padding-top: 6px; }
+    .gc-pop .join { background: var(--blue); color: #fff; border-radius: 18px; height: 36px; padding: 0 18px; font-weight: 500; display: inline-flex; align-items: center; gap: 8px; }
+    .gc-pop .link { color: var(--ink2); font-size: 12.5px; margin-top: 4px; }
+    .gc-pop .qin { width: 100%; border: 0; border-bottom: 1px solid var(--line); font: inherit; font-size: 22px; padding: 6px 0; outline: none; }
+    .gc-pop .qin:focus { border-bottom: 2px solid var(--blue); }
+    .gc-pop .fin { width: 100%; border: 0; background: #f1f3f4; border-radius: 4px; font: inherit; padding: 8px 10px; outline: none; }
+    .gc-pop .fin:focus { box-shadow: inset 0 -2px 0 var(--blue); } .gc-pop .rowbtn:hover { background: var(--hover); }
+    .gc-pop .foot { display: flex; justify-content: flex-end; gap: 8px; padding: 12px 18px 16px; }
+    .gc-pop .meetbtn { background: var(--blue); color: #fff; border-radius: 4px; padding: 8px 12px; font-weight: 500; }
+    .gc-ed { position: absolute; inset: 0; z-index: 55; background: #fff; display: flex; flex-direction: column; overflow-y: auto; }
+    .ed-top { display: flex; align-items: center; gap: 10px; padding: 8px 16px; position: sticky; top: 0; background: #fff; z-index: 2; }
+    .ed-top input { flex: 1; min-width: 0; font: inherit; font-size: 22px; border: 0; border-bottom: 1px solid var(--line); padding: 8px 4px; background: #f1f3f4; border-radius: 4px 4px 0 0; outline: none; }
+    .ed-top input:focus { border-bottom: 2px solid var(--blue); }
+    .ed-when { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 4px 16px 4px 66px; }
+    .ed-when select, .ed-when input, .ed-body select, .ed-body input[type=number] { font: inherit; font-size: 14px; border: 0; background: #f1f3f4; border-radius: 4px; padding: 8px 10px; color: var(--ink); max-width: 100%; }
+    .ed-when label { display: flex; align-items: center; gap: 6px; }
+    .ed-cols { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 24px; padding: 12px 16px 24px 16px; }
+    .ed-tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin: 0 0 12px 50px; }
+    .ed-tabs button { padding: 10px 14px; font-weight: 500; color: var(--ink2); border-bottom: 3px solid transparent; }
+    .ed-tabs button.on { color: var(--blue); border-bottom-color: var(--blue); }
+    .ed-body .row { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 16px; align-items: start; padding: 6px 0; }
+    .ed-body .row > svg.i { margin-top: 8px; color: var(--ink2); justify-self: end; }
+    .ed-body .fld { width: 100%; font: inherit; border: 0; background: #f1f3f4; border-radius: 4px; padding: 9px 10px; outline: none; }
+    .ed-body .fld:focus { box-shadow: inset 0 -2px 0 var(--blue); }
+    .ed-body .meetbox { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .ed-body .meetbox .join { background: var(--blue); color: #fff; border-radius: 4px; padding: 7px 12px; font-weight: 500; }
+    .ed-body .ntf { display: flex; gap: 8px; align-items: center; margin-bottom: 6px; flex-wrap: wrap; }
+    .ed-body .ntf input { width: 72px; }
+    .ed-body .two { display: flex; gap: 8px; flex-wrap: wrap; }
+    .rte { border: 1px solid var(--line); border-radius: 4px; }
+    .rte .bar { display: flex; gap: 2px; border-bottom: 1px solid var(--line); padding: 2px 4px; flex-wrap: wrap; }
+    .rte .bar button { width: 32px; height: 32px; border-radius: 4px; font-weight: 700; color: var(--ink2); }
+    .rte .bar button:hover { background: var(--hover); }
+    .rte .area { min-height: 150px; padding: 10px 12px; outline: none; line-height: 1.5; }
+    .rte .area:empty::before { content: attr(data-ph); color: var(--mute); }
+    .guests h4 { margin: 4px 0 8px; font-size: 14px; font-weight: 500; }
+    .guests .g { display: flex; align-items: center; gap: 10px; padding: 4px 0; font-size: 13.5px; }
+    .guests .g .gav { width: 28px; height: 28px; border-radius: 50%; background: #7cb342; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 13px; flex: none; }
+    .guests .perm { margin-top: 10px; font-size: 13px; color: var(--ink2); } .guests .perm label { display: flex; gap: 8px; align-items: center; padding: 3px 0; }
+    .find { display: grid; grid-template-columns: 56px minmax(0, 1fr); border: 1px solid var(--line); border-radius: 8px; max-height: 420px; overflow-y: auto; position: relative; }
+    .gc-dlg { position: absolute; inset: 0; z-index: 70; background: rgba(32,33,36,.4); display: flex; align-items: center; justify-content: center; padding: 16px; }
+    .gc-dlg .box { background: #fff; border-radius: 24px; padding: 22px 24px 16px; width: 380px; max-width: 100%; box-shadow: 0 24px 38px 3px rgba(0,0,0,.14); }
+    .gc-dlg h3 { margin: 0 0 14px; font-size: 22px; font-weight: 400; }
+    .gc-dlg label { display: flex; gap: 12px; align-items: center; padding: 6px 0; cursor: pointer; }
+    .gc-dlg .acts { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
+    .gc-snack { position: absolute; left: 24px; bottom: 76px; z-index: 80; background: #1f1f1f; color: #f2f2f2; border-radius: 4px; padding: 10px 8px 10px 16px; display: flex; align-items: center; gap: 16px; font-size: 14px; box-shadow: 0 3px 5px -1px rgba(0,0,0,.2), 0 6px 10px rgba(0,0,0,.14); max-width: calc(100% - 48px); }
+    .gc-snack button { color: #a8c7fa; font-weight: 500; padding: 6px 10px; border-radius: 4px; } .gc-snack button:hover { background: rgba(255,255,255,.08); }
+    /* 🎨 the trainer's Color coding dialog (gcal.js colorDialog) */
+    .cc h4 { margin: 12px 0 4px; font-size: 13px; font-weight: 500; color: var(--ink2); } .cc h4:first-child { margin-top: 0; }
+    .cc-row { display: flex; flex-direction: column; gap: 5px; padding: 6px 0; border-top: 1px solid var(--line); font-size: 14px; } .cc-row em { font-style: normal; color: var(--mute); font-size: 12px; margin-left: 4px; }
+    .cc-sw { display: flex; flex-wrap: wrap; gap: 6px; } .cc-sw button { width: 22px; height: 22px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1px #dadce0; }
+    .cc-sw button.on { box-shadow: 0 0 0 2px #fff, 0 0 0 4px #5f6368; } .cc-sw .cc-def { background-image: linear-gradient(135deg, transparent 45%, #fff 45%, #fff 55%, transparent 55%); }
+    .cc-note { margin: 10px 0 6px; font-size: 12px; color: var(--mute); line-height: 1.45; }
+    /* The read-only key a trainee sees (colorLegend in gcal.js): the same rows as the trainer's
+       dialog, but a plain swatch instead of a row of pickable buttons. */
+    .cc-dot { width: 14px; height: 14px; border-radius: 50%; display: inline-block; flex: 0 0 auto; box-shadow: 0 0 0 1px #dadce0; }
+    .cc-key { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--ink2); }
+    .gc-colors { display: grid; grid-template-columns: repeat(6, 26px); gap: 8px; padding: 10px 14px; }
+    .gc-colors button { width: 22px; height: 22px; border-radius: 50%; }
+    .gc-colors button.on { box-shadow: 0 0 0 2px #fff, 0 0 0 4px #5f6368; }
+    /* the mock Google Meet */
+    .meet { position: absolute; inset: 0; z-index: 90; background: #202124; color: #e8eaed; display: flex; flex-direction: column; font-family: Roboto, Arial, sans-serif; }
+    .meet .mtop { display: flex; align-items: center; justify-content: space-between; padding: 12px 18px; font-size: 14px; }
+    .meet .mmain { flex: 1; display: flex; align-items: center; justify-content: center; gap: 28px; padding: 16px; flex-wrap: wrap; min-height: 0; overflow: auto; }
+    .meet .tile { width: min(560px, 90%); aspect-ratio: 16/9; background: #3c4043; border-radius: 10px; position: relative; display: flex; align-items: center; justify-content: center; }
+    .meet .tile.sm { width: min(300px, 44%); }
+    .meet .tile .big { width: 96px; height: 96px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 40px; color: #fff; }
+    .meet .tile .nm { position: absolute; left: 12px; bottom: 10px; font-size: 13px; }
+    .meet .ready { text-align: center; } .meet .ready h3 { font-size: 28px; font-weight: 400; margin: 0 0 8px; } .meet .ready p { color: #9aa0a6; margin: 0 0 18px; }
+    .meet .jn { background: #8ab4f8; color: #202124; border-radius: 24px; height: 48px; padding: 0 28px; font-weight: 500; font-size: 15px; }
+    .meet .mbar { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 14px; flex-wrap: wrap; }
+    .meet .mb { width: 48px; height: 48px; border-radius: 50%; background: #3c4043; color: #e8eaed; display: flex; align-items: center; justify-content: center; }
+    .meet .mb.off { background: #ea4335; } .meet .mb.end { width: 64px; border-radius: 24px; background: #ea4335; }
+    .meet .mb svg { width: 22px; height: 22px; fill: currentColor; }
+    .meet .clock { position: absolute; left: 18px; bottom: 26px; font-size: 14px; color: #e8eaed; }
+    /* 📖 the blue card holds this track's attorney's rules (gcal.js heroRules): folded to a line where the card is on top */
+    .hero-rules-wrap { max-height: 45vh; overflow-y: auto; margin-top: 2px; }
+    .hero-rules summary { cursor: pointer; font-weight: 800; font-size: 14.5px; color: #fff; padding: 2px 0; }
+    .hero-rules summary::marker { color: #c4b5fd; }
+    .hero-rules .rules p.lead { margin: 8px 0 0; color: #e0e7ff; font-size: 13.5px; font-weight: 600; line-height: 1.55; max-width: none; }
+    .hero-rules .rules h4 { margin: 12px 0 4px; font-size: 11.5px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: #c4b5fd; }
+    .hero-rules .rules ul, .hero-rules .rules ol { margin: 0; padding-left: 18px; font-size: 13.5px; font-weight: 600; line-height: 1.55; color: #f1f5ff; }
+    .hero-rules .rules b, .hero-rules .rules strong { font-weight: 800; color: #fff; }
+    .hero-rules .rules li { margin: 0 0 5px; }
+    .hero-rules-wrap::-webkit-scrollbar { width: 6px; } .hero-rules-wrap::-webkit-scrollbar-thumb { background: rgba(199,210,254,.35); border-radius: 3px; }
+    /* The simulator fits one screen (laptops and up): the page is as tall as the window, the intro stays small and
+       the calendar takes the height that's left. From 1400px wide the intro sits in a column on the LEFT of the
+       calendar; between 1100 and 1400px it stays on top, trimmed, so the week still shows five days. */
+    @media (min-width: 1100px) {
+        .sim-wrap { max-width: none; height: calc(100vh - var(--gc-top, 62px));   /* --gc-top: the top bar's real height (gcal.js fitScreen) */ display: flex; flex-direction: column; gap: 14px; padding: 16px 20px; }
+        .sim-hero { flex: none; margin: 0; padding: 16px 22px; }
+        .sim-hero .eyebrow { font-size: 10px; letter-spacing: .06em; padding: 4px 9px; margin-bottom: 8px; }
+        .sim-hero h1 { font-size: 22px; margin-bottom: 6px; }
+        .sim-hero p { font-size: 13px; line-height: 1.5; max-width: none; }
+        #app { flex: 1 1 auto; min-height: 0; min-width: 0; display: flex; flex-direction: column; }
+        .gc { flex: 1 1 auto; height: auto; min-height: max(440px, 62vh); }
+        /* 📊 the scores below the calendar (a trainer's forms; a trainee's with the sidebar hidden), past the first screen: the page scrolls to them */
+        #app > .gc-scores { flex: none; margin-bottom: 16px; }
+    }
+    @media (min-width: 1400px) {
+        .sim-wrap { flex-direction: row; align-items: stretch; gap: 18px; padding: 16px; }
+        .sim-hero { flex: 0 0 264px; width: 264px; padding: 22px 18px; }
+        .sim-hero h1 { font-size: 24px; margin-bottom: 8px; }
+        .sim-hero p { font-size: 13.5px; line-height: 1.55; }
+        .gc-panel { width: 300px; }
+        /* 📖 the blue card: the title and the attorney's rules, scrolling when they're long */
+        .sim-hero { display: flex; flex-direction: column; min-height: 0; }
+        .sim-hero .eyebrow { align-self: flex-start; }
+        .sim-hero .hero-rules-wrap { flex: 1 1 auto; min-height: 80px; max-height: none; margin-right: -8px; padding-right: 8px; }
+    }
+    @media (max-width: 1100px) { .gc-panel { position: absolute; right: 0; top: 0; bottom: 0; z-index: 30; box-shadow: -4px 0 12px rgba(0,0,0,.12); } .ed-cols { grid-template-columns: minmax(0, 1fr); } }
+    @media (max-width: 900px) { .gc-side { position: absolute; left: 0; top: 0; bottom: 0; z-index: 30; background: #fff; box-shadow: 4px 0 12px rgba(0,0,0,.12); } .gc-logo span, .gc-logo small { display: none; } }
+    @media (max-width: 640px) {
+        .gc { height: calc(100vh - 90px); border-radius: 12px; }
+        .gc-head { gap: 2px; padding: 0 4px; } .gc-title { font-size: 16px; margin-left: 4px; } .gc-head .pill.today { padding: 0 10px; }
+        .gc-rail .rb span:not(.badge) { display: none; } .gc-rail .rb { padding: 0 10px; }
+        .gc-panel { right: 0; width: 100%; }
+        .wk-gut, .wk-hours { width: 44px; } .wk-gut.two, .wk-hours.two { width: 44px; } .wk-hours span em { display: none; }
+        .wk-day .dd { width: 36px; height: 36px; font-size: 18px; }
+        .ed-when { padding-left: 16px; } .ed-tabs { margin-left: 0; }
+        .ag-d { grid-template-columns: 70px minmax(0, 1fr); } .ag-e { grid-template-columns: 10px 96px minmax(0, 1fr); }
+        .gc-hide-sm { display: none !important; }
+    }
+</style>
+<link rel="stylesheet" href="/theme.css">
+</head>
+<body>
+<div id="topbar"></div>
+<div class="sim-wrap">
+    <section class="sim-hero">
+        <div class="eyebrow">Sim · Calendar Management</div>
+        <h1>Basic Calendaring</h1>
+        <p>The attorney’s calendar, as in Google Calendar. Callers ask for appointments: put each one on the <b>Attorney’s Calendar</b> under the attorney’s rules, with the right title, a full description, a Google Meet link when it’s a video call, and an email reminder a day before. Move or cancel what callers ask you to. Then press <b>Check my calendar</b>.</p>
+    </section>
+    <div id="app"></div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/4.2.1/jspdf.umd.min.js"></script>
+<script src="/app.js"></script>
+<script src="/portal-nav.js"></script>
+<script src="/portal.js"></script>
+<script src="/simulators/sim.js"></script>
+<script src="/simulators/eval-report.js"></script>
+<script src="/simulators/gcal-data.js"></script>
+<script src="/simulators/cal-scorecard.js"></script>
+<script src="/simulators/gcal-activity.js"></script>
+<script src="/simulators/gcal.js"></script>
+</body>
+</html>

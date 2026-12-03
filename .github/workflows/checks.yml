@@ -1,0 +1,176 @@
+# Runs on every pull request and every push to main. A failure shows as a red
+# "Checks" status on the PR/commit with a readable log, and GitHub emails the
+# person who pushed. Nothing here deploys.
+name: Checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: Syntax, files and build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: JavaScript syntax, local files, JSON
+        run: node .github/scripts/check-site.mjs
+      - name: Batch IDs (B + MMDDYY, no trainee number)
+        run: node .github/scripts/batch.mjs
+      - name: Registering (any password of 8+ characters, the registration waits for approval, the same password signs in)
+        run: node --no-warnings .github/scripts/registration.mjs
+      - name: Choosing a password (a new trainer sets their first one; Forgot password resets with username + registered email; the account stays approved)
+        run: node --no-warnings .github/scripts/set-password.mjs
+      - name: Trainer names (a trainee sees a trainer by name, never by username)
+        run: node --no-warnings .github/scripts/trainer-names.mjs
+      - name: Front door (signed-in trainees and admins go straight to LSH Academy Index; only a signed-out browser sees a sign-in box)
+        run: node --no-warnings .github/scripts/front-door.mjs
+      - name: Only @legalsupporthelp.com Google accounts (with GOOGLE_CLIENT_ID, a personal account is refused before the password and told to switch Chrome profile; every page and API needs it)
+        run: node --no-warnings .github/scripts/google-only.mjs
+      - name: Master Control (a trainer's own admin account opens it; only the site lock is the master account's)
+        run: node --no-warnings .github/scripts/master-control.mjs
+      - name: Program access (Suspend / Restore keep Passed, a suspended program won't launch, orphaned requests can be cleared)
+        run: node --no-warnings .github/scripts/program-access.mjs
+      - name: Standard Foundational Training's block list follows the Portal (a revoked / suspended program, a revoked account; only the Portal's own entries come off)
+        run: node --no-warnings .github/scripts/ft-block.mjs
+      - name: Admin registrations (a trainer sets an admin account up; any trainer or the master account approves and edits it)
+        run: node --no-warnings .github/scripts/admin-approval.mjs
+      - name: New-registration popup's list (trainers only, every pending registration; on /api/live only when asked)
+        run: node --no-warnings .github/scripts/pending-registrations.mjs
+      - name: Revoking an account files their records to their batch folder first, then leaves nothing of their work (any trainer revokes another trainer, never themselves or the master account)
+        run: node --no-warnings .github/scripts/revoke-purge.mjs
+      - name: Sim SSO (a simulator framed beside a lesson keeps its session; another site cannot spend it)
+        run: node --no-warnings .github/scripts/sso-frame.mjs
+      - name: Calendaring Sims' saved work (trainee saves, admin-only feedback)
+        run: node --no-warnings .github/scripts/calsim.mjs
+      - name: Calendar Management Mock Call scorecard shared with the Foundational Training
+        run: node --no-warnings .github/scripts/calsim-scorecard.mjs
+      - name: Calendar evaluations (submit, AI review, the trainer's live review and final report; trainees see it only once final)
+        run: node --no-warnings .github/scripts/gcal-reviews.mjs
+      - name: Drafting letters saved to the trainee's account (saved and back, an older copy never over a newer one, only their own, Start over)
+        run: node --no-warnings .github/scripts/drafting-drafts.mjs
+      - name: Google Calendar weekly schedule (Standard Training as it was; the Case Management and EA / PA clones apart; Admin only; unknown tracks refused)
+        run: node --no-warnings .github/scripts/gcal-schedule.mjs
+      - name: AI gateway (one shared budget for every call flow; per-flow share, per-minute and per-person limits)
+        run: node --no-warnings .github/scripts/ai-gateway.mjs
+      - name: The Call Sim opens LSH CommX's practice phone (signed in, on the link's line, graded when it asks)
+        run: node --no-warnings .github/scripts/calls-route.mjs
+      - name: LSH CommX opens from the Portal (signed in; admins to its trainer sign-in; linked on the Portal)
+        run: node --no-warnings .github/scripts/ringchannel.mjs
+      - name: A sign-in ticket names the one program or tool it is for, and the tools' check refuses a program's ticket
+        run: node --no-warnings .github/scripts/sso-audience.mjs
+      - name: A trainee's graded submission says which objective answers were right, never the answer key
+        run: node --no-warnings .github/scripts/submission-marks.mjs
+      - name: Completion and the leaderboard count only the activities a trainee can see
+        run: node --no-warnings .github/scripts/grade-counts.mjs
+      - name: Usernames match in any capitals; a case-only duplicate is refused, never guessed
+        run: node --no-warnings .github/scripts/username-case.mjs
+      - name: Trainee Monitoring keeps two trainees with one name in two batches apart
+        run: node --no-warnings .github/scripts/progress-identity.mjs
+      - name: Attendance names every course's days as the course does (FT's 8 lessons, EA / PA's titles, CM's Case Flow days 11-15)
+        run: node --no-warnings .github/scripts/attendance-days.mjs
+      - name: Graded calls from the Call Sim count in the trainee's course (the Portal's results and each course's store)
+        run: node --no-warnings .github/scripts/call-results.mjs
+      - name: Sim results count in the trainee's own record and course (the account's name, each course's store)
+        run: node --no-warnings .github/scripts/sim-results.mjs
+      - name: Backup Drive (the CM course's structure, graded automatically and scored; built in the trainee's own Google Drive; tokens sealed; trainers read only)
+        run: node --no-warnings .github/scripts/drive-backup.mjs
+      - name: Email Replies is scored on the five fixed scorecard metrics
+        run: node --no-warnings .github/scripts/email-scorecard.mjs
+      - name: Build the Pages Functions without deploying
+        run: npx --yes wrangler@3.114.17 pages functions build --outdir "$RUNNER_TEMP/dist"
+
+  smoke:
+    name: Smoke test in a browser
+    runs-on: ubuntu-24.04   # (Playwright 1.56 has no Chromium for ubuntu-latest, now 26.04)
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Install Playwright and Chromium
+        run: |
+          npm install --no-save --no-package-lock --prefix "$RUNNER_TEMP/pw" playwright@1.56.1 jspdf@4.2.1
+          "$RUNNER_TEMP/pw/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Open every page and simulator (desktop and phone)
+        env:
+          NODE_PATH: ${{ runner.temp }}/pw/node_modules
+        run: node .github/scripts/smoke.cjs
+      - name: Server requests from an open page (one /api/live every 20 s, heartbeat every 30 s)
+        env:
+          NODE_PATH: ${{ runner.temp }}/pw/node_modules
+        run: node .github/scripts/requests.cjs
+      - name: Email practice opens where the step needs it (?email= a scenario, ?inbox= an inbox)
+        env:
+          NODE_PATH: ${{ runner.temp }}/pw/node_modules
+        run: node .github/scripts/email-targeting.cjs
+      - name: Sim pages keep a signed-in person (a trainee's session and heartbeat, a new tab asks /api/me once, retry on SESSION_EXPIRED, a second trainee starts clean)
+        env:
+          NODE_PATH: ${{ runner.temp }}/pw/node_modules
+        run: node .github/scripts/sim-session.cjs
+      - name: Whose score is it (every simulator page records the signed-in trainee's score under their own account, never a name from the link or the browser)
+        env:
+          NODE_PATH: ${{ runner.temp }}/pw/node_modules
+        run: node .github/scripts/sim-identity.cjs
+      - name: Google Calendar Sim (the week, every request doable, the check, the page, an Admin's schedule)
+        env:
+          NODE_PATH: ${{ runner.temp }}/pw/node_modules
+        run: node .github/scripts/gcal.cjs
+      - name: Google Calendar Sim submit and trainer review
+        env:
+          NODE_PATH: ${{ runner.temp }}/pw/node_modules
+        run: node .github/scripts/gcal-review.cjs
+      - name: Trainee Evaluations page in a new tab (a signed-in admin sees the review; trainees and signed-out visitors get the trainers-only note)
+        env:
+          NODE_PATH: ${{ runner.temp }}/pw/node_modules
+        run: node .github/scripts/gcal-review-page.cjs
+      - name: My Evaluations (the trainee's own section - drafts with a way back in, submitted status, the sent report and its PDF)
+        env:
+          NODE_PATH: ${{ runner.temp }}/pw/node_modules
+        run: node .github/scripts/my-evaluations.cjs
+      - name: Trainees' calendars on Trainee Evaluations (the table with View & score, search, each trainee's submission and a button into its review)
+        env:
+          NODE_PATH: ${{ runner.temp }}/pw/node_modules
+        run: node .github/scripts/trainees-on-evaluations.cjs
+      - name: The trainee's side (a newer saved copy is never overwritten, today, big calendars, track names, PDF accents, the cards, a trainee's calendar in a new tab)
+        env:
+          NODE_PATH: ${{ runner.temp }}/pw/node_modules
+        run: node .github/scripts/gcal-trainee-side.cjs
+      - name: Medical Records Requests (a produced request is a real records document and itemized bill, a PDF named the firm's way, filed into the case the trainee came from)
+        env:
+          NODE_PATH: ${{ runner.temp }}/pw/node_modules
+        run: node .github/scripts/records-docs.cjs
+      - name: Drafting Activities filing (each letter's Doc Hub tab, the firm's file name and no drift from records-docs.js, a wrong tab or name refused, the drafted PDF filed into the case the trainee came from, and the grade)
+        env:
+          NODE_PATH: ${{ runner.temp }}/pw/node_modules
+        run: node .github/scripts/drafting-docs.cjs
+      - name: Drafting tool (the letters and steps on the left, the document on the right; the firm's original read-only; Edit here in the platform's editor with Download as Word and the trainee's own file name; one Upload for the letter saved as PDF, checked for the conversion and the edits; cases listed by the client's name; no PDF merging; the uploaded Word file or PDF checked, kept on the account and scored to progress; the MedLOR's signed HIPAA drawn under it; every letter opens)
+        env:
+          NODE_PATH: ${{ runner.temp }}/pw/node_modules
+        run: node .github/scripts/drafting-tool.cjs
+      - name: Demand Packets & Binders (many PDFs per section, the cover letter, index, PIP log, page and Bates numbers, bookmarks and tab sheets in one PDF; the .zip and .csv; Check my packet; kept after a reload)
+        env:
+          NODE_PATH: ${{ runner.temp }}/pw/node_modules
+        run: node .github/scripts/demand-packet.cjs
+      - name: Medical Records Requests clock (every date tracks the system date; same-day receipt works a whole collection in one sitting without changing a rule or a score)
+        env:
+          NODE_PATH: ${{ runner.temp }}/pw/node_modules
+        run: node .github/scripts/records-clock.cjs
+      - name: Blueprint (the admin track for admins only; each track downloads as a PDF with the deploy stamp)
+        env:
+          NODE_PATH: ${{ runner.temp }}/pw/node_modules
+        run: node .github/scripts/blueprint.cjs

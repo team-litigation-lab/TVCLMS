@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LSH Nexus</title>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+    :root {
+        --navy: #1e3a8a;
+        --navy-deep: #0b1f5e;
+        --navy-mid: #1e40af;
+        --orange: #7c3aed;
+        --orange-soft: #a78bfa;
+        /* Orange as TEXT on a navy panel. --orange is a fill colour: as
+           lettering on navy it measures 2.6-3.3:1, and the panels are
+           translucent now, which lifts the navy and costs a little more.
+           This is the step that clears AA (6.97:1 on --navy) while still
+           reading as the brand's orange. */
+        --orange-lift: #c4b5fd;
+        --slate: #334155;
+        /* Slate on the page's own backdrop. #64748b measures 4.52 on bare
+           paper — a hair over AA — and the office photo behind the wash takes
+           it to 3.6. This is the lightest step that still clears 4.5 there
+           (7.9), and it is the same colour LSH Academy Index moved its
+           on-backdrop text to when it gained a photo. Cards keep --slate:
+           they are white, and it passes comfortably on white. */
+        --slate-on-paper: #334155;
+        --paper: #fefce8;
+        --paper-warm: #fef9c3;
+        --success: #166534;
+        --gold: #eab308;
+    }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    html { scroll-behavior: smooth; }
+    body {
+        margin: 0;
+        font-family: 'IBM Plex Sans', Arial, Helvetica, sans-serif;
+        background: var(--paper);
+        color: var(--navy);
+        -webkit-font-smoothing: antialiased;
+    }
+    .mono { font-family: 'IBM Plex Mono', 'Courier New', monospace; }
+    /* Eyebrows/labels use bold sans + letter-spacing for that "label" feel
+       instead of a monospace typeface — mono is now reserved only for
+       genuinely code-like data (Batch IDs), not running UI text. */
+    .eyebrow {
+        font-size: 12px; font-weight: 700; letter-spacing: 0.14em;
+        text-transform: uppercase; color: var(--orange);
+    }
+
+    /* ===== NAV — dark, sits flush with the hero below it ===== */
+    nav {
+        position: sticky; top: 0; z-index: 50;
+        background: var(--navy-deep);
+        border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    /* Frosted panel behind the logo, faded out before the wordmark: the standard logo is
+       navy down its left side and through its own wordmark, and on flat navy that half
+       disappeared. Same treatment as the portal's top bars (theme.css). */
+    nav::before {
+        content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 248px;
+        background: linear-gradient(to right, rgba(210,223,239,.50) 0, rgba(210,223,239,.50) 26%, rgba(210,223,239,.41) 44%,
+            rgba(210,223,239,.26) 60%, rgba(210,223,239,.13) 76%, rgba(210,223,239,.045) 88%, rgba(210,223,239,0) 100%);
+        pointer-events: none;
+    }
+    .nav-inner { position: relative; z-index: 1; }
+    .nav-inner {
+        max-width: none; margin: 0; padding: 10px 32px;
+        display: flex; align-items: center; justify-content: space-between;
+        /* a gap the brand and the pill row can never close, so a pill scrolled
+           half out of view never looks like it is running into the wordmark */
+        gap: 20px;
+    }
+    .brand { display: flex; align-items: center; gap: 74px; font-weight: 800; font-size: 16px; color: #fff; }
+    .brand-mark {
+        width: 36px; height: 36px; border-radius: 0;
+        background: #fff; padding: 3px; box-sizing: border-box;
+        display: flex; align-items: center; justify-content: center;
+        overflow: hidden; flex-shrink: 0;
+    }
+    .brand-mark img { width: 100%; height: 100%; object-fit: contain; }
+    .brand-logo { height: 84px; width: auto; display: block; }
+    /* Between the phone layout and a roomy desktop the wordmark is the widest
+       thing that can afford to give: 425px of brand against a 965px pill row is
+       what forced the row to scroll at all below ~1300px. */
+    @media (max-width: 1280px) { .brand-logo { height: 70px; } .brand .brand-title { font-size: 32px; } .brand { gap: 52px; } }
+    @media (max-width: 760px) { .brand-logo { height: 60px; } .brand .brand-title { font-size: 26px; } .brand { gap: 20px; }
+        /* Wrapped bar: the panel is held to the brand's own row, clear of the pills below. */
+        nav::before { width: 186px; bottom: auto; height: 86px; } }
+    /* The standard page header (LSH Academy Index's): the mark, then the page's name in capitals. */
+    .brand-title { font-size: 40px; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }
+    /* The landing page's grand lockup, in the portal's own IBM Plex Sans: the name,
+       a fine gold rule with a diamond, then NEXUS in polished gold that a slow band
+       of light crosses now and then. Sized in em so the breakpoints above only have
+       to set .brand-title's font-size. */
+    .brand-title:has(.bt-main) { display: inline-grid; justify-items: stretch; line-height: 1; letter-spacing: 0; }
+    .brand-title .bt-top { font-size: .32em; font-weight: 700; letter-spacing: .5em; color: #f6efe2; text-align: justify; text-align-last: justify; margin-right: -.5em; }
+    .brand-title .bt-rule { position: relative; height: 1px; margin: .2em 0 .16em; background: linear-gradient(90deg, transparent, rgba(245,196,81,.9) 18%, rgba(245,196,81,.9) 82%, transparent); }
+    .brand-title .bt-rule::after { content: ""; position: absolute; left: 50%; top: 50%; width: .16em; height: .16em; background: #f5c451; transform: translate(-50%, -50%) rotate(45deg); box-shadow: 0 0 0 .07em #0b1730, 0 0 .3em rgba(245,196,81,.8); }
+    .brand-title .bt-main {
+        font-size: 1em; font-weight: 900; letter-spacing: .16em; margin-right: -.16em; text-align: center;
+        background: linear-gradient(100deg, #c8902c 0%, #f5c451 22%, #fff4d0 32%, #f5c451 42%, #d99a2b 60%, #f8d77a 80%, #c8902c 100%);
+        background-size: 250% 100%; background-position: 100% 0;
+        -webkit-background-clip: text; background-clip: text; color: transparent;
+        filter: drop-shadow(0 1px 0 rgba(0,0,0,.35)) drop-shadow(0 0 12px rgba(245,196,81,.28));
+        animation: bt-sheen 7s ease-in-out 1s infinite;
+    }
+    @keyframes bt-sheen { 0% { background-position: 100% 0; } 45%, 100% { background-position: 0% 0; } }
+    @media (prefers-reduced-motion: reduce) { .brand-title .bt-main { animation: none; background-position: 60% 0; } }
+    .nav-links { display: flex; gap: 28px; align-items: center; }
+    .nav-links a { color: rgba(255,255,255,0.7); font-size: 13.5px; font-weight: 600; text-decoration: none; transition: color 0.15s ease; }
+    .nav-links a:hover { color: #fff; }
+    @media (max-width: 760px) {
+        .nav-inner { flex-wrap: wrap; gap: 12px; padding: 14px 16px; }
+        .nav-links { order: 3; width: 100%; gap: 20px; overflow-x: auto; white-space: nowrap; padding: 4px 0 2px; }
+        .nav-inner .btn-primary { display: none; }
+    }
+
+    .btn-primary {
+        background: var(--orange); color: #0f172a; font-weight: 800; font-size: 14px;
+        padding: 12px 26px; border-radius: 999px; text-decoration: none;
+        transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+        box-shadow: 0 10px 28px rgba(167, 139, 250, 0.28);
+        display: inline-block; border: none; cursor: pointer;
+    }
+    button.btn-primary { font-family: inherit; }
+    .btn-primary:hover { background: var(--orange-soft); transform: translateY(-1px); box-shadow: 0 14px 34px rgba(167, 139, 250, 0.36); }
+    /* the hero's one way in, Access LSH Academy Index: in LSH gold (the Index's tool-banner gold) with navy words */
+    .hero-ctas .btn-primary { background: linear-gradient(180deg, #fde7b0 0%, #f5c451 50%, #e0a43a 100%); color: #1e3a8a; border: 1px solid #f5d27a;
+        box-shadow: inset 0 1px 0 rgba(255,255,255,.6), 0 12px 28px -8px rgba(224,164,58,.65); }
+    .hero-ctas .btn-primary:hover { background: linear-gradient(180deg, #ffefc4 0%, #f7cf6a 50%, #e8b04a 100%); color: #1e3a8a; box-shadow: inset 0 1px 0 rgba(255,255,255,.7), 0 16px 34px -8px rgba(224,164,58,.8); }
+    .btn-ghost-dark {
+        color: #fff; font-weight: 700; font-size: 13.5px; text-decoration: none;
+        padding: 11px 22px; border-radius: 999px; border: 1.5px solid rgba(255,255,255,0.25);
+        transition: border-color 0.15s ease, background 0.15s ease;
+        display: inline-block;
+    }
+    .btn-ghost-dark:hover { border-color: #fff; background: rgba(255,255,255,0.06); }
+    .btn-ghost {
+        color: var(--navy); font-weight: 700; font-size: 14px; text-decoration: none;
+        padding: 11px 22px; border-radius: 999px; border: 1.5px solid rgba(30, 58, 138, 0.15);
+        transition: border-color 0.15s ease, background 0.15s ease;
+        display: inline-block;
+    }
+    .btn-ghost:hover { border-color: var(--navy); background: rgba(30, 58, 138, 0.04); }
+
+    /* ===== HERO — dark, bold, signature gradient rings ===== */
+    .hero {
+        position: relative; overflow: hidden; background: var(--navy-deep);
+        padding: 90px 24px 130px;
+    }
+    .hero-rings {
+        position: absolute; top: 50%; right: -180px; transform: translateY(-50%);
+        width: 750px; height: 750px; pointer-events: none; opacity: 0.9;
+    }
+    @media (max-width: 900px) { .hero-rings { right: -320px; opacity: 0.5; } }
+    /* the hero's text starts at the logo's left edge (the nav bar's 32px), not in a centred column */
+    .hero-inner {
+        position: relative; z-index: 1; max-width: none; margin: 0; padding: 0 8px;
+        display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 40px; align-items: center;
+    }
+    @media (max-width: 900px) { .hero-inner { grid-template-columns: 1fr; padding: 0; } }
+    .hero .eyebrow { color: var(--orange-soft); }
+    .hero h1 {
+        font-size: clamp(38px, 5.2vw, 62px); font-weight: 900; line-height: 1.04; letter-spacing: -0.03em;
+        margin: 18px 0 20px; color: #fff;
+    }
+    .hero h1 span { color: var(--orange); }
+    .hero p.tagline { font-size: 19px; font-weight: 700; color: var(--orange-soft); margin: 0 0 16px; }
+    .hero p.lead { font-size: 16.5px; line-height: 1.65; color: rgba(255,255,255,0.62); max-width: 640px; margin-bottom: 32px; }
+    .hero-ctas { display: flex; gap: 14px; flex-wrap: wrap; }
+
+    .reveal { opacity: 0; transform: translateY(16px); animation: revealUp 0.7s ease forwards; }
+    .reveal.d1 { animation-delay: 0.05s; }
+    .reveal.d2 { animation-delay: 0.15s; }
+    .reveal.d3 { animation-delay: 0.25s; }
+    .reveal.d4 { animation-delay: 0.35s; }
+    @keyframes revealUp { to { opacity: 1; transform: translateY(0); } }
+    @media (prefers-reduced-motion: reduce) { .reveal, .file-card { animation: none !important; opacity: 1 !important; transform: none !important; } }
+
+    /* Floating case-file cards, now on dark glass panels to sit inside the dark hero */
+    .file-stack { position: relative; height: 400px; z-index: 1; }
+    .file-card {
+        position: absolute; width: 295px; border-radius: 20px;
+        background: rgba(255,255,255,0.06); backdrop-filter: blur(8px);
+        border: 1px solid rgba(255,255,255,0.12);
+        box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+        padding: 21px 24px; animation: floatCard 7s ease-in-out infinite;
+    }
+    .file-card .tag {
+        font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+        padding: 4px 11px; border-radius: 999px; display: inline-block; margin-bottom: 11px;
+    }
+    .file-card .tag.orange { background: rgba(167, 139, 250, 0.22); color: var(--orange-soft); }
+    .file-card .tag.navy { background: rgba(255,255,255,0.12); color: #fff; }
+    .file-card .tag.green { background: rgba(34, 197, 94, 0.18); color: #4ade80; }
+    .file-card .tag.blue { background: rgba(96, 165, 250, 0.2); color: #93c5fd; }
+    .file-card .title { font-weight: 700; font-size: 16px; color: #fff; margin-bottom: 7px; }
+    .file-card .meta { font-size: 13px; color: rgba(255,255,255,0.5); }
+    .file-card.c1 { top: 0px; left: 20px; z-index: 3; animation-delay: 0s; }
+    .file-card.c2 { top: 118px; left: 205px; z-index: 2; animation-delay: 1.2s; }
+    .file-card.c3 { top: 242px; left: 6px; z-index: 1; animation-delay: 2.4s; }
+    @keyframes floatCard { 0%, 100% { transform: translateY(0) rotate(var(--rot, 0deg)); } 50% { transform: translateY(-10px) rotate(var(--rot, 0deg)); } }
+    .file-card.c1 { --rot: -3deg; }
+    .file-card.c2 { --rot: 2deg; }
+    .file-card.c3 { --rot: -1.5deg; }
+
+    /* ===== STATS — donut-ring badges (Image 1 language) ===== */
+    .stats-strip { background: var(--navy-deep); padding: 8px 24px 64px; position: relative; z-index: 1; }
+    .stats-inner.three { grid-template-columns: repeat(3, 1fr); }
+    @media (max-width: 760px) { .stats-inner.three { grid-template-columns: 1fr; } }
+    .stats-inner .stat-num { font-size: 18px; line-height: 1.3; }
+    .stats-inner .stat-ring { background: none; }
+    /* The pills stay on ONE line, always. They give up size first — the gap, the
+       padding and the type all scale with the viewport — and only once there is
+       genuinely no room left does the row scroll sideways, which is what
+       .nav-links below already does on a phone. Wrapping is what it must not do:
+       the row is 965px of pills against a 425px brand, so from about 1400px down
+       a second line appeared under ADMIN carrying nothing but LOG IN, and by
+       900px there were four of them pushing the hero off the screen.
+       min-width: 0 is the load-bearing part: without it this flex item refuses to
+       shrink below its content and overflows the bar instead of scrolling.
+       It packs from the left, not the right, even though the row sits on the
+       right of the bar: .nav-inner is space-between, so this item is already
+       held against the right edge, and a scroll container told to justify to
+       flex-end puts its overflow off the START edge, where several engines will
+       not let you scroll back to it. Packing from the left keeps every pill
+       reachable. */
+    .nav-pills {
+        display: flex; gap: clamp(4px, .42vw, 6px); flex-wrap: nowrap; justify-content: flex-start;
+        min-width: 0; overflow-x: auto; scrollbar-width: none; -ms-overflow-style: none;
+    }
+    .nav-pills::-webkit-scrollbar { display: none; }
+    .nav-pills .pill { flex: 0 0 auto; font: inherit; font-size: clamp(9.5px, .72vw, 11.5px); font-weight: 800; letter-spacing: .02em; text-transform: uppercase; white-space: nowrap; color: #fff; background: rgba(255,255,255,0.06); border: 1.5px solid rgba(255,255,255,0.28); border-radius: 12px; padding: 8px clamp(6px, .6vw, 10px); text-decoration: none; cursor: pointer; transition: background .15s ease, border-color .15s ease; }
+    .nav-pills .pill:hover { background: rgba(255,255,255,0.14); border-color: var(--orange); }
+    /* Stacked under the brand on a phone, the row still holds its one line: full
+       width, starting at the left, scrolling for the rest. */
+    @media (max-width: 900px) { .nav-inner { flex-direction: column; gap: 12px; align-items: flex-start; } .nav-pills { justify-content: flex-start; width: 100%; } }
+    footer .footer-inner { justify-content: space-between; }
+    footer .footer-bottom { border: 0; padding: 0; max-width: none; text-align: left; }
+    .stats-inner { max-width: none; margin: 0; padding: 0 8px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    @media (max-width: 760px) { .stats-inner { grid-template-columns: repeat(2, 1fr); } }
+    .stat-card {
+        background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08);
+        border-radius: 20px; padding: 22px 20px; display: flex; align-items: center; gap: 16px;
+    }
+    .stat-ring { width: 54px; height: 54px; flex-shrink: 0; }
+    .stat-num { font-size: 22px; font-weight: 800; color: #fff; line-height: 1; }
+    .stat-label { font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-top: 4px; font-weight: 600; }
+
+    /* ===== SECTIONS (light body) ===== */
+    /* The breathing room between the sticky nav and an anchored heading. The
+       one-screen height below subtracts it too — a section that starts this far
+       down and is a full 100vh-minus-nav tall ends exactly that far past the
+       fold. */
+    :root { --anchor-gap: 6px; }
+    /* Every screen lines up with the main one. The hero's copy starts at the
+       logo's left edge — the nav's 32px — while the sections below sat in a
+       centred 1180px column, so their content began at 154px on a 1440 window
+       and 394px on a 1920 one and nothing down the page shared an edge with
+       anything above it. They are full-width now with the hero's own 32px.
+       The band keeps its full bleed for free: calc(50% - 50vw) resolves to
+       exactly -32px once the section is the width of the viewport, which is
+       the padding it has to escape. */
+    .section { --sec-pad-top: 96px; max-width: none; margin: 0; padding: var(--sec-pad-top) 32px 96px; }
+    /* Width is not the same thing as measure. The hero caps its own lead at
+       640px inside a full-bleed container, and these do the same: a line of FAQ
+       answer 1856px wide is aligned and unreadable. The cap is on the text, so
+       every block still starts on the 32px line. */
+    #faq-list { max-width: 1100px; }
+    .section-head { max-width: 640px; margin-bottom: 52px; }
+    .section-head h2 { font-size: clamp(26px, 3.4vw, 38px); font-weight: 800; letter-spacing: -0.015em; margin: 12px 0 12px; color: var(--navy); }
+    .section-head p { font-size: 15.5px; color: var(--slate-on-paper); line-height: 1.6; }
+
+
+
+
+
+    /* ===== FOUNDER, TEAM, ABOUT, VISION, VALUES ===== */
+    /* The nav is sticky, so an anchor has to stop below it — and its height is
+       not a constant: the pill row wraps on a narrower window, taking it from
+       83px to 105px. 112px cleared it either way, but by 7px on one and 29px on
+       the other. --nav-h is measured from the nav in script below, so the gap is
+       the same everywhere; the literal here is only the pre-script fallback. */
+    section[id], .founder-block, .history-block { scroll-margin-top: calc(var(--nav-h, 105px) + var(--anchor-gap)); }
+    /* One screen of its own, like #team: the two timelines and the text that
+       explains them belong together, and the block was running past the fold
+       with the images stacked. The section's own anchor offset already clears
+       the sticky nav, so the height to fill is the viewport minus that. */
+    /* The band sits flush under the nav, the way #team's does, and only what
+       is below it is centred in the leftover height. justify-content: center
+       centred the band too, so on a tall window a strip of the page's photo
+       showed above it and the heading no longer met the nav. #team does this
+       by leaving the band at the top and giving the content margin: auto;
+       these sections now do the same. */
+    #faq { min-height: calc(100vh - var(--nav-h, 105px) - var(--anchor-gap)); display: flex; flex-direction: column; }
+    #faq > #faq-list { margin-top: auto; margin-bottom: auto; }
+    .history-block {
+        margin-top: 72px;
+        min-height: calc(100vh - var(--nav-h, 105px) - var(--anchor-gap));
+        display: flex; flex-direction: column; justify-content: center;
+    }
+    /* About Legal Support Help: the founder and the history read as one subject,
+       so from a desktop width they sit next to each other on a single screen
+       instead of taking one each. #about becomes the grid itself — the band
+       spans both columns and the two blocks fall into place either side — so
+       nothing in the markup had to move.
+       Everything inside is tightened to the half-width it now has: the photo
+       takes four parts to the text's six, the type steps down, and the two
+       timelines stay abreast because they read left to right as one sequence.
+       The pair runs about 1649px stacked against the 789px a 900px-tall window
+       leaves, so the trimming is the point, not decoration.
+       Below 1100px there is not enough width for two readable columns and this
+       whole block is skipped: the stacked layout underneath is unchanged. */
+    @media (min-width: 1100px) {
+        #about {
+            min-height: calc(100vh - var(--nav-h, 105px) - var(--anchor-gap));
+            display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            /* Row 1 is the band, pinned at the top; row 2 takes the rest and
+               its two columns centre inside it. align-content: center centred
+               the band along with them and pushed it 137px down the screen at
+               1920, leaving the page's photo showing above the heading. */
+            grid-template-rows: auto minmax(0, 1fr); align-content: stretch; column-gap: clamp(32px, 3.4vw, 56px);
+        }
+        #about > .band { grid-column: 1 / -1; align-self: start; }
+        #about > .founder-block, #about > .history-block { align-self: center; }
+        /* it was a screen of its own; now it is a column of one */
+        #about .history-block { margin-top: 0; min-height: 0; display: block; }
+        #about .founder-block { min-width: 0; }
+        #about .sub-head { font-size: clamp(19px, 1.5vw, 24px); }
+        #about .founder-grid { grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); gap: clamp(16px, 1.5vw, 24px); margin-top: 16px; align-items: start; }
+        #about .name-pill { font-size: clamp(14px, 1.15vw, 17px); padding: 8px 16px; margin-bottom: 12px; }
+        #about .founder-text p { font-size: clamp(12.5px, .95vw, 14px); line-height: 1.6; margin: 0 0 10px; }
+        #about .founder-text .btn-ghost-dark { font-size: 12.5px; padding: 8px 16px; }
+        #about .about-grid { grid-template-columns: minmax(0, 1fr); gap: 14px; margin-top: 16px; }
+        #about .about-imgs { grid-template-columns: 1fr 1fr; gap: 12px; }
+        #about .about-text p { font-size: clamp(12.5px, .95vw, 14px); line-height: 1.6; margin: 0 0 10px; }
+        #about .founder-text, #about .about-text { padding: 18px 20px; }
+        #about .about-text p:last-child, #about .founder-text p:last-child { margin-bottom: 0; }
+        /* A short window has less to give than a narrow one, and the founder
+           column is the taller of the two, so that is what gives way. */
+        @media (max-height: 860px) {
+            #about .founder-text p, #about .about-text p { font-size: 12.5px; line-height: 1.55; margin-bottom: 8px; }
+            #about .founder-text, #about .about-text { padding: 16px 18px; }
+            #about .sub-head { font-size: 19px; }
+            #about .name-pill { font-size: 14px; padding: 6px 13px; margin-bottom: 9px; }
+        }
+        /* 1280x720 is the shortest window this layout is held to, and it was
+           the one width still 20px past the fold. The two grids' top margins
+           and the gap between the timeline images are what pay for it. */
+        @media (max-height: 745px) {
+            #about .founder-grid, #about .about-grid { margin-top: 8px; }
+            #about .about-grid { gap: 8px; }
+            #about .about-imgs { gap: 9px; }
+            #about .sub-head { font-size: 18px; }
+            #about .founder-text p, #about .about-text p { margin-bottom: 5px; line-height: 1.5; }
+        }
+    }
+    .vlf-link { font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+    .vlf-link:hover { color: var(--orange-soft); }
+    .sub-head { font-size: clamp(22px, 2.6vw, 30px); font-weight: 800; letter-spacing: -0.01em; color: var(--navy); margin: 0; }
+    .founder-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 44px; align-items: start; margin-top: 36px; }
+    .founder-photo { width: 100%; height: auto; border-radius: 18px; box-shadow: 0 24px 50px -24px rgba(30, 58, 138,.45); }
+    /* Navy, but see-through: --panel-navy is the one place the whole page's
+       panel colour is set, so the backdrop reads through the cards instead of
+       stopping at them. At .82 the office photo is visible in the panel
+       without the copy on it dropping below 9:1. */
+    .founder-text, .about-text { background: var(--panel-navy); border: 2px solid rgba(255,255,255,.18); border-radius: 22px;
+        box-shadow: 0 16px 34px -20px rgba(30, 58, 138,.6); padding: 26px 30px; }
+    .founder-text p { font-size: 16.5px; line-height: 1.75; color: rgba(255,255,255,.88); margin: 0 0 16px; }
+    /* on the card the pill's navy would vanish into it, so it keeps the orange on a lift */
+    /* A white lift on a card that is translucent now can land over a bright
+       part of the photo, which took the pill's label to 4.35:1. Lifting with
+       the deep navy instead holds it at 7:1 wherever the photo goes. */
+    .founder-text .name-pill { background: rgba(11, 31, 94,.45); border: 1px solid rgba(196, 181, 253,.45); }
+    /* Orange on a navy card: --orange measures 2.62:1 there, the soft orange
+       6.97:1. Every orange-on-navy label on this page uses --orange-lift. */
+    .name-pill { display: inline-block; font-size: 22px; font-weight: 800; color: var(--orange-lift); background: var(--navy); border-radius: 14px; padding: 12px 24px; margin-bottom: 20px; }
+    .hl { color: var(--orange-lift); }
+    /* The team chart is sized to sit in one screen, heading and all, on a laptop. */
+    /* One full screen of its own: exactly the height left under the sticky nav,
+       so the chart neither shares the screen with the section below it nor runs
+       past the fold. The band already starts flush at the top of the section —
+       --sec-pad-top cancels the pull-up — so the chart takes the rest and sits
+       centred in it. */
+    #team {
+        /* No cap of its own any more. It had one because .section used to hold
+           every screen to a centred 1180px and the chart is three cards across;
+           .section is full-width now, so the cap only did harm — it left the
+           section narrower than the viewport, and the band's calc(50% - 50vw)
+           full bleed is measured against the section, so the heading stopped
+           170px short of the right edge instead of reaching it. The chart keeps
+           its own 1500px and stays centred under the band. */
+        --sec-pad-top: 54px; padding-bottom: 40px;
+        min-height: calc(100vh - var(--nav-h, 105px) - var(--anchor-gap));
+        display: flex; flex-direction: column;
+    }
+    #team .org { margin-top: auto; margin-bottom: auto; }
+    .org { max-width: 1500px; margin: 26px auto 0; display: flex; flex-direction: column; align-items: center; }
+    .org-card { display: flex; align-items: center; gap: 20px; background: var(--navy); color: #fff; border-radius: 22px; border: 2px solid rgba(255,255,255,.18); padding: 15px 30px 15px 15px; min-width: 470px; box-sizing: border-box; box-shadow: 0 16px 34px -20px rgba(30, 58, 138,.6); }
+    .org-card img { width: 128px; height: 128px; object-fit: cover; border-radius: 12px; flex: none; background: #fff; }
+    .org-name { font-size: 22px; font-weight: 800; color: var(--orange); line-height: 1.25; }
+    .org-role { font-size: 16px; letter-spacing: .04em; text-transform: uppercase; color: rgba(255,255,255,.85); margin-top: 5px; line-height: 1.35; }
+    .org-arrow { width: 2px; height: 32px; background: var(--orange); position: relative; margin: 0 auto; }
+    .org-arrow::after { content: ''; position: absolute; left: -5px; bottom: -2px; border: 6px solid transparent; border-top: 9px solid var(--orange); border-bottom: 0; }
+    .org-stem { width: 2px; height: 16px; background: var(--orange); margin: 0 auto; }
+    .org-branch { position: relative; width: 66%; height: 32px; border-top: 2px solid var(--orange); }
+    .org-branch i { position: absolute; top: -2px; width: 2px; height: 32px; background: var(--orange); }
+    .org-branch i::after { content: ''; position: absolute; left: -5px; bottom: -2px; border: 6px solid transparent; border-top: 9px solid var(--orange); border-bottom: 0; }
+    .org-branch i:nth-child(1) { left: 0; } .org-branch i:nth-child(2) { left: calc(50% - 1px); } .org-branch i:nth-child(3) { right: 0; }
+    .org-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; width: 100%; }
+    .org-row .org-card { min-width: 0; padding-right: 22px; gap: 18px; }
+    .org-row .org-card img { width: 112px; height: 112px; }
+    .org-row .org-name { white-space: nowrap; font-size: 20px; }
+    /* The chart is sized for a tall window; on a short one it would run past the
+       fold, and #team's whole point is to be one screen. These steps shrink the
+       photos (which drive the row heights) and tighten the spacing. Every size
+       here stays under the sharpness ceiling: the smallest source is 278px on
+       its short side, and object-fit:cover on a square box needs box x DPR to
+       fit inside that, so 139px is the most a 2x screen can show without
+       upscaling — these are all well below it. */
+    @media (max-height: 820px) {
+        .org { margin-top: 18px; }
+        .org-card { min-width: 430px; padding: 12px 26px 12px 12px; }
+        .org-card img { width: 104px; height: 104px; }
+        .org-row .org-card img { width: 92px; height: 92px; }
+        .org-name { font-size: 20px; } .org-role { font-size: 15px; }
+        .org-row .org-name { font-size: 18.5px; }
+        #team { padding-bottom: 28px; }
+    }
+    @media (max-height: 745px) {
+        .org { margin-top: 12px; }
+        .org-card { min-width: 400px; padding: 10px 22px 10px 10px; }
+        .org-card img { width: 92px; height: 92px; }
+        .org-row .org-card img { width: 80px; height: 80px; }
+        .org-name { font-size: 18.5px; } .org-role { font-size: 14px; }
+        .org-row .org-name { font-size: 17px; }
+        .org-arrow, .org-branch, .org-branch i { height: 24px; }
+        #team { padding-bottom: 20px; }
+    }
+    @media (max-width: 1100px) { .org-row .org-name { font-size: 14.5px; } .org-row .org-card img { width: 60px; height: 60px; } }
+    /* The timelines read left-to-right as one sequence (2018-2022, then
+       2022-2025), so they sit side by side rather than stacked. Two of them
+       abreast need more of the row than the text does, hence 7fr/5fr. */
+    .about-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 36px; align-items: center; margin-top: 28px; }
+    .about-imgs { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: center; }
+    /* Each timeline carries its own title hard against its left edge: "LSH History
+       Timeline" starts at pixel 5 of a 900px-wide file, so by the time the image is
+       drawn here that margin is under 2px — while border-radius stays a flat 14px
+       whatever the image is scaled to. The corner curve was cutting the L off.
+       The radius goes on a mount around the image rather than on the image, so the
+       corner rounds the matte and every pixel of the timeline, title included,
+       survives. padding on a replaced element insets the picture inside the
+       painted background, which is exactly a photo mount. */
+    .about-imgs img { width: 100%; height: auto; box-sizing: border-box; padding: 4px; background: #fff; border-radius: 14px; box-shadow: 0 18px 40px -22px rgba(30, 58, 138,.5); }
+    /* The tilt was a flourish on a stacked pair; side by side at this width the
+       corners of the two would run into each other, so it goes. */
+    .about-text p { font-size: 15.5px; line-height: 1.7; }
+    .about-text p { color: rgba(255,255,255,.88); margin: 0 0 16px; }
+    /* Mission, Vision and the nine values are one screen now, so the block is
+       sized to the room under the sticky nav and everything in it is tightened
+       to fit: the two halves together ran about 1209px against the 789px a
+       900px-tall window leaves. */
+    #vision { min-height: calc(100vh - var(--nav-h, 105px) - var(--anchor-gap)); display: flex; flex-direction: column; padding-bottom: 40px; }
+    /* Three children below the band, so the auto margins go on the first and
+       the last of them: that centres the group without wrapping it in a box. */
+    #vision > .vm-grid { margin-top: auto; }
+    #vision > .values-grid { margin-bottom: auto; }
+    .vm-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; margin-top: 20px; }
+    .vm-col { display: flex; gap: 20px; align-items: stretch; }
+    .vm-tag { flex: none; width: 54px; border-radius: 16px; background: var(--navy); border: 2px solid rgba(255,255,255,.18); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: var(--orange); font-weight: 900; font-size: 24px; }
+    /* The statements used to sit directly on the page's own backdrop (the office
+       photo, under its paper wash) with nothing of their own — legible by the
+       numbers, but visually the quietest thing on a screen that now has a photo
+       behind it and bold navy value-cards below it. A white card lifts them off
+       that backdrop the same way the value-cards already are a solid block of
+       colour, not ink typed onto photo; the tag strip stays flush against it so
+       the two read as one piece, label and statement. */
+    .vm-body { background: #fff; border: 1px solid rgba(30, 58, 138,.08); border-radius: 18px; padding: 16px 20px; box-shadow: 0 18px 36px -26px rgba(30, 58, 138,.5); }
+    /* On a white card, orange has to go darker, not lighter: --orange is
+       2.80:1 on white and --orange-lift 1.69:1, while this burnt orange is
+       7.31:1 and still unmistakably the brand's. */
+    .vm-body h3 { margin: 0 0 5px; font-size: 17px; font-weight: 900; color: #5b21b6; letter-spacing: .02em; text-transform: uppercase; }
+    /* 600 (semibold), not just higher contrast: on bare paper the navy was
+       already well past AA, so the ask was presence, not legibility. */
+    .vm-body p { font-size: 13.5px; font-weight: 600; line-height: 1.6; color: var(--navy); margin: 0 0 14px; }
+    .vm-body p:last-child { margin-bottom: 0; }
+    .vm-values-head { margin: 26px 0 0; font-size: 19px; font-weight: 900; color: var(--navy); letter-spacing: .01em; text-align: center; scroll-margin-top: calc(var(--nav-h, 105px) + var(--anchor-gap)); }
+    /* the section's own width, so the cards line up with the Mission and Vision columns above them */
+    .values-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
+    .value-card { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 64px; padding: 10px 14px; border-radius: 13px; background: var(--navy); border: 2px solid var(--orange); color: #fff; font-size: 13.5px; font-weight: 800; line-height: 1.3; }
+    @media (max-width: 860px) {
+        .founder-grid, .about-grid, .vm-grid { grid-template-columns: 1fr; }
+        .about-imgs { grid-template-columns: 1fr; }
+        .history-block { min-height: 0; display: block; }
+        .org-row, .values-grid { grid-template-columns: 1fr; }
+        #vision, #faq { min-height: 0; display: block; }
+        .vm-body h3 { font-size: 20px; } .vm-body p { font-size: 15px; }
+        .value-card { min-height: 84px; font-size: 16px; }
+        .org-branch { display: none; } .org-row { margin-top: 0; } .org-card { min-width: 0; width: 100%; }
+        .org-stem { height: 34px; position: relative; } .org-stem::after { content: ''; position: absolute; left: -5px; bottom: -2px; border: 6px solid transparent; border-top: 9px solid var(--orange); border-bottom: 0; }
+        .org-row .org-name { white-space: normal; }
+    }
+
+    /* The standard panel: the shell .org-card gives "Meet the training team" — a navy
+       card with a pale hairline, a soft shadow and a 22px corner. Anything that would
+       otherwise sit straight on the page's photo backdrop goes in one, so the words
+       are read off a solid colour rather than off a picture of an office. */
+    .std-panel { background: var(--panel-navy); border: 2px solid rgba(255,255,255,.18); border-radius: 22px;
+        box-shadow: 0 16px 34px -20px rgba(30, 58, 138,.6); }
+
+    /* ===== FAQ ===== */
+    #faq-list { display: flex; flex-direction: column; gap: 10px; margin-inline: auto; }   /* the measure cap above stays; this just centres it under its band */
+    .faq-item { background: var(--panel-navy); border: 2px solid rgba(255,255,255,.18); border-radius: 18px;
+        box-shadow: 0 16px 34px -20px rgba(30, 58, 138,.6); overflow: hidden; }
+    .faq-question {
+        width: 100%; text-align: left; background: none; border: none; cursor: pointer;
+        padding: 16px 22px; font-size: 15px; font-weight: 700; color: #fff;
+        display: flex; justify-content: space-between; align-items: center; gap: 12px;
+        font-family: inherit;
+    }
+    .faq-item.open .faq-question { color: var(--orange); }
+    .faq-question .chev { transition: transform 0.2s ease; color: var(--orange-lift); font-size: 13px; flex-shrink: 0; }
+    .faq-item.open .faq-question .chev { transform: rotate(180deg); }
+    .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.25s ease; }
+    .faq-item.open .faq-answer { max-height: 240px; }
+    .faq-answer p { font-size: 13.5px; color: rgba(255,255,255,.82); line-height: 1.6; padding: 0 22px 18px; margin: 0; }
+    /* Short windows: both of these are sized to one screen, and at 768 or 720
+       tall the room under the nav is ~664px — the merged Mission/Vision/Values
+       block came to 761 and the FAQ list to 677. Tighten the type and the
+       spacing rather than let either spill past the fold. */
+    @media (max-height: 820px) {
+        #vision { padding-bottom: 24px; }
+        .vm-grid { gap: 20px; margin-top: 14px; }
+        .vm-body h3 { font-size: 15px; margin-bottom: 3px; }
+        .vm-body p { font-size: 12px; line-height: 1.5; margin-bottom: 10px; }
+        .vm-tag { width: 42px; font-size: 19px; }
+        .vm-values-head { margin-top: 16px; font-size: 16px; }
+        .values-grid { gap: 9px; margin-top: 10px; }
+        .value-card { min-height: 50px; padding: 7px 10px; font-size: 11.5px; border-radius: 11px; }
+        .faq-question { padding: 12px 16px; font-size: 14px; }
+        .faq-answer p { font-size: 12.5px; padding: 0 16px 14px; }
+    }
+    @media (max-height: 745px) {
+        #vision { padding-bottom: 12px; }
+        .vm-body p { margin-bottom: 8px; }
+        .values-grid { gap: 7px; }
+        .value-card { min-height: 44px; }
+    }
+
+
+    /* ===== FOOTER ===== */
+    footer { border-top: 1px solid rgba(30, 58, 138, 0.08); padding: 36px 24px 0; }
+    .footer-inner { max-width: 1180px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; padding-bottom: 20px; }
+    footer .foot-brand { font-weight: 700; font-size: 13px; color: var(--navy); }
+    .social-row { display: flex; gap: 12px; }
+    .social-link svg { width: 20px; height: 20px; fill: currentColor; }
+    .social-link svg[fill="none"] { fill: none; }
+    .social-link {
+        width: 36px; height: 36px; border-radius: 50%; background: rgba(30, 58, 138,0.06);
+        display: flex; align-items: center; justify-content: center; text-decoration: none;
+        font-size: 13px; font-weight: 700; color: var(--orange); transition: background 0.15s ease, color 0.15s ease;
+    }
+    .social-link:hover { background: var(--navy); color: var(--orange); }
+    .footer-bottom { max-width: 1180px; margin: 0 auto; border-top: 1px solid rgba(30, 58, 138,0.06); padding: 16px 0; font-size: 11.5px; color: var(--slate-on-paper); text-align: center; }
+    .footer-bottom em { color: #334155; }
+
+    /* Section bands ("segregators"): a full-width navy bar, the title in white capitals, a thin orange rule under it. */
+    html, body { overflow-x: clip; }
+    .section > .band { margin: calc(var(--sec-pad-top) * -1) calc(50% - 50vw) 52px; padding: 22px 24px; background: var(--navy-mid); border-top: 1px solid rgba(255,255,255,0.08); border-bottom: 3px solid var(--orange); text-align: center; }
+    /* Every one of these sections is an anchor on the landing page itself, so there was no way
+       back to the top once you had jumped into one. Each band carries a Home pill that returns
+       to the hero; on a narrow screen it drops under the heading instead of overlapping it. */
+    .section > .band { position: relative; }
+    .band-home { position: absolute; right: 24px; top: 50%; transform: translateY(-50%);
+        display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 800;
+        letter-spacing: .06em; text-transform: uppercase; color: #fff; text-decoration: none;
+        background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.3);
+        border-radius: 999px; padding: 7px 14px; white-space: nowrap;
+        transition: background .15s ease, border-color .15s ease, color .15s ease; }
+    .band-home:hover { background: var(--orange); border-color: var(--orange); color: #0f172a; }
+    .band-home:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+    @media (max-width: 900px) { .band-home { position: static; transform: none; margin: 10px auto 0; } }
+    .band h2 { margin: 0; color: #fff; font-size: clamp(20px, 2.6vw, 30px); font-weight: 900; letter-spacing: .12em; text-transform: uppercase; line-height: 1.2; }
+    .section { border-top: 0 !important; }
+
+    @media (max-width: 760px) { .section > .band { padding: 16px 16px; } .band h2 { letter-spacing: .08em; } }
+    /* Log In / Log Out: one of the two shows, from /api/me. */
+    .nav-pills .pill.pill-auth { background: var(--orange); border-color: var(--orange); color: #0b1f5e !important; }
+    .nav-pills .pill.pill-auth:hover { background: var(--orange-soft); }
+    /* Sign in is the one thing on the bar that must never be the pill you have to
+       go looking for, so once the row is narrow enough to scroll it stays pinned
+       to the right edge and the rest travels underneath it. Sticky does nothing
+       while everything fits; its solid orange is what hides the pills passing
+       behind, and the shadow gives that edge somewhere to land. */
+    .nav-pills .pill.pill-auth { position: sticky; right: 0; margin-left: 2px; box-shadow: -8px 0 10px -6px var(--navy-deep); }
+    .pill[hidden] { display: none !important; }
+    /* Footer: the copyright line in italics, the three icons in orange. */
+    footer .footer-bottom { font-style: italic; margin: 0; }
+    .social-link, .social-link:hover { background: transparent !important; color: var(--navy) !important; }
+    .social-link:hover { opacity: .8; }
+    .social-link svg { width: 24px; height: 24px; }
+
+    /* ===== Main screen: the dark hero and the three feature cards fill the first screen; everything below is on cream ===== */
+    /* The office behind the whole page. The backdrop itself is theme.css's
+       shared one (body.portal-bg) — one background shorthand, no
+       pseudo-element, so nothing is stacked over the content and the sticky
+       nav and the dialogs are unaffected. This page only swaps in its own
+       photo and its own wash: 28% of the office shows now rather than 12%,
+       which is as far as it goes while the section intros still sit directly
+       on it (#334155 measures 4.92:1 over the photo's darkest area at this
+       strength). The copy that reads like a document is all on navy cards,
+       which have their own surface. */
+    body {
+        --portal-photo: url('/img/landing-bg-office.webp');
+        --portal-wash: rgba(254, 252, 232, .72);
+        --portal-base: var(--paper);
+        /* Every navy panel on the page — the founder and about cards, the
+           standard panel, the FAQ rows — is this one colour, so the photo
+           behind them is adjusted in one place. */
+        --panel-navy: rgba(30, 58, 138, .82);
+    }
+    /* A fixed backdrop on a phone either judders as the page scrolls or is
+       ignored outright; theme.css switches it to a scrolling one there. */
+    /* The nav used to live in here, which is why it stopped sticking past the
+       hero: a sticky element is only sticky inside its own parent, so once this
+       box scrolled by, the nav went with it — and every anchor below it then
+       reserved scroll-margin for a bar that was no longer on screen, which is
+       the blank strip that left above those headings. The nav is a sibling now,
+       sticky for the whole page, so the offset is always paying for something.
+       Its height comes off the hero's 100vh, or the first view would be the nav
+       plus a full screen and start out scrollable. */
+    .first-screen { display: flex; flex-direction: column; min-height: calc(100vh - var(--nav-h, 105px)); background: var(--navy-deep); }
+    .main-screen { flex: 1; display: flex; flex-direction: column; min-height: 0; background: var(--navy-deep); }
+    .main-screen .hero { flex: 1; display: flex; align-items: center; }
+    .main-screen .hero-inner { width: 100%; }
+    .main-screen .stats-strip { padding-bottom: 34px; padding-top: 0; }
+    .main-screen .hero { padding-top: 40px; padding-bottom: 30px; }
+    @media (max-height: 820px) { .brand-logo { height: 62px; } .main-screen .hero { padding-top: 24px; padding-bottom: 18px; } .hero h1 { font-size: clamp(32px, 4.2vw, 48px); } .hero p.lead { margin-bottom: 22px; } .hero-rings { width: 490px; height: 490px; } .file-stack { height: 330px; } }
+    /* the rings: a full circle, lower in the hero, not cut off at the edge */
+    .hero-rings { top: auto; bottom: 16px; right: 20px; transform: none; width: 610px; height: 610px; }
+    @media (max-width: 900px) { .hero-rings { right: -140px; width: 480px; height: 480px; opacity: .45; } }
+    /* org chart arrows in light gray */
+    .org-arrow, .org-stem, .org-branch i { background: #aab4c3; }
+    .org-branch { border-top-color: #aab4c3; }
+    .org-arrow::after, .org-branch i::after, .org-stem::after { border-top-color: #aab4c3 !important; }
+    /* org chart lines prominent (the trainer asked): thick, in a blue-to-gold gradient, bigger gold arrowheads, so they read over the office photo */
+    .org-arrow, .org-stem, .org-branch i { background: linear-gradient(180deg, #1e3a8a 0%, #2C4A8C 40%, #E9CC7E 80%, #C99A2E 100%) !important; width: 6px !important; }
+    .org-arrow { height: 40px; } .org-branch i { top: -6px !important; height: 40px !important; }
+    .org-branch { border-top: 5px solid #C99A2E !important; border-top-width: 6px !important; border-image: linear-gradient(90deg, #C99A2E, #2C4A8C 30%, #1e3a8a 50%, #2C4A8C 70%, #C99A2E) 1 !important; height: 40px; }
+    .org-branch i:nth-child(2) { left: calc(50% - 3px) !important; }
+    .org-arrow::after, .org-branch i::after, .org-stem::after { left: -7.5px !important; bottom: -4px !important; border-width: 10px !important; border-top-width: 14px !important; border-bottom: 0 !important; border-color: transparent !important; border-top-color: #C99A2E !important; filter: drop-shadow(0 1px 0 rgba(30, 58, 138,.35)); }
+    /* CLIENTS / VA in black, on a light tag */
+    .vm-tag { background: #fff; border: 2px solid rgba(30, 58, 138,.15); color: #000; }
+    /* footer back on cream */
+    footer { background: var(--paper); border-top: 1px solid rgba(30, 58, 138,.1); }
+    footer .footer-bottom { color: var(--slate-on-paper); }
+    .founder-text .btn-ghost-dark:hover { background: rgba(255,255,255,.08) !important; }
+    /* ===== Bigger, bolder, more prominent (the trainer asked for it on every section below the first screen) ===== */
+    /* the office photo a little more visible behind the page: the wash over it from .72 to .62 */
+    body { --portal-wash: rgba(254, 252, 232, .62); }
+    /* the training team, a size larger */
+    body .org { max-width: 1640px; }
+    body .org-card { min-width: 540px; padding: 18px 36px 18px 18px; gap: 24px; }
+    body .org-card img { width: 150px; height: 150px; }
+    body .org-name { font-size: 26px; font-weight: 900; }
+    body .org-role { font-size: 18px; font-weight: 700; }
+    body .org-row .org-card img { width: 132px; height: 132px; }
+    body .org-row .org-name { font-size: 23px; }
+    /* Mission and Vision: bigger, bolder type */
+    body .vm-body { padding: 20px 26px; }
+    body .vm-body h3 { font-size: 21px; }
+    body .vm-body p { font-size: 16.5px; font-weight: 700; line-height: 1.6; }
+    /* the nine values: bigger, bolder; their heading highlighted (a gold-edged navy ribbon) */
+    body .value-card { min-height: 78px; font-size: 17.5px; font-weight: 900; letter-spacing: .01em; }
+    body .vm-values-head { display: table; margin: 26px auto 0; padding: 8px 26px; border-radius: 999px; font-size: 22px; font-weight: 900; letter-spacing: .04em;
+        color: #fff; background: linear-gradient(135deg, #0b1230, #1e3a8a 55%, #2D3762); border: 2px solid #e0a43a; box-shadow: 0 10px 24px -12px rgba(30, 58, 138,.65); }
+    /* the FAQs: bigger, bolder questions and answers */
+    body .faq-question { font-size: 18px; font-weight: 800; padding: 18px 24px; }
+    body .faq-answer p { font-size: 16px; font-weight: 600; color: rgba(255,255,255,.92); }
+    body .faq-item.open .faq-answer { max-height: 320px; }
+    /* the founder and the history: bigger, bolder type */
+    body #about .founder-text p, body #about .about-text p { font-size: clamp(14.5px, 1.1vw, 17px); font-weight: 600; color: #fff; }
+    body #about .name-pill { font-size: clamp(16px, 1.3vw, 20px); }
+    body #about .sub-head { font-size: clamp(21px, 1.7vw, 27px); font-weight: 900; }
+    /* short windows (a 1366×768 laptop): a step down so each section still fits its screen */
+    @media (max-height: 820px) {
+        body .org-card { min-width: 460px; padding: 12px 28px 12px 12px; }
+        body .org-card img { width: 112px; height: 112px; }
+        body .org-row .org-card img { width: 96px; height: 96px; }
+        body .org-name { font-size: 21px; } body .org-role { font-size: 15.5px; }
+        body .org-row .org-name { font-size: 19px; }
+        body .vm-body { padding: 14px 20px; }
+        body .vm-body h3 { font-size: 17px; }
+        body .vm-body p { font-size: 13.5px; line-height: 1.5; margin-bottom: 9px; }
+        body .vm-values-head { margin-top: 14px; font-size: 17px; padding: 5px 20px; }
+        body .value-card { min-height: 50px; font-size: 14px; }
+        body .faq-question { font-size: 15.5px; padding: 13px 18px; }
+        body .faq-answer p { font-size: 14px; }
+        body #about .founder-text p, body #about .about-text p { font-size: 13.5px; }
+    }
+    @media (max-width: 1100px) { body .org-card { min-width: 0; } body .org-row .org-name { font-size: 16px; } body .org-row .org-card img { width: 72px; height: 72px; } }
+    @media (max-width: 760px) { body .org-card img { width: 96px; height: 96px; } body .value-card { font-size: 16px; } body .vm-body p { font-size: 15px; } }
+</style>
+<link rel="stylesheet" href="/theme.css">
+</head>
+<body>
+
+<nav>
+    <div class="nav-inner">
+        <div class="brand"><span class="brand-title"><span class="bt-top">Legal Support Help</span><span class="bt-rule" aria-hidden="true"></span><span class="bt-main">Nexus</span></span></div>
+        <div class="nav-pills">
+            <!-- The pills that scroll this page come first, in the order the sections appear on it
+                 (team, about, vision, values, faq), then the places that leave it, then the actions. -->
+            <a class="pill" href="#about">About</a>
+            <a class="pill" href="#team">Meet your training team</a>
+            <a class="pill" href="#vision">Mission, Vision and Values</a>
+            <a class="pill" href="#faq">FAQs</a>
+            <button type="button" class="pill" onclick="openReferral()">Got a referral?</button>
+            <a class="pill" href="/admin-login.html" title="Admin monitoring (sign-in required)">Admin</a>
+            <a class="pill pill-auth" id="pill-login" href="/trainee-login.html">Log In</a>
+            <button type="button" class="pill pill-auth" id="pill-logout" onclick="PortalNav.logout()" hidden>Log Out</button>
+        </div>
+    </div>
+</nav>
+
+<div class="first-screen" id="top">
+<div class="main-screen">
+<section class="hero">
+    <svg class="hero-rings" viewBox="0 0 640 640" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="320" cy="320" r="300" stroke="#7c3aed" stroke-width="1.5"/>
+        <circle cx="320" cy="320" r="265" stroke="#dc6a1f" stroke-width="1.5"/>
+        <circle cx="320" cy="320" r="230" stroke="#c06128" stroke-width="1.5"/>
+        <circle cx="320" cy="320" r="195" stroke="#a35830" stroke-width="1.5"/>
+        <circle cx="320" cy="320" r="160" stroke="#864e39" stroke-width="1.5"/>
+        <circle cx="320" cy="320" r="125" stroke="#694542" stroke-width="1.5"/>
+        <circle cx="320" cy="320" r="90" stroke="#4c3c4a" stroke-width="1.5"/>
+        <circle cx="320" cy="320" r="55" stroke="#303353" stroke-width="1.5"/>
+        <circle cx="320" cy="320" r="24" fill="#1e40af"/>
+    </svg>
+    <div class="hero-inner">
+        <div>
+            <div class="eyebrow reveal d1">Cross-Program Onboarding</div>
+            <h1 class="reveal d2">Welcome to your Learning Hub</h1>
+            <p class="tagline reveal d2">Accelerate your growth into a high-impact Legal Support Specialist.</p>
+            <p class="lead reveal d3">Master Key Practice areas with structured learning. Access guided modules and on-demand lectures with live progress tracking - guiding you from foundational basics to advanced specialization.</p>
+            <div class="hero-ctas reveal d4">
+                <a href="/programs.html" class="btn-primary">Access LSH Academy Index</a>
+            </div>
+        </div>
+        <div class="file-stack reveal d3">
+            <div class="file-card c1">
+                <span class="tag orange">Case Management</span>
+                <div class="title">Intake Protocols &amp; Triage</div>
+                <div class="meta">Auto-graded &middot; 12 questions</div>
+            </div>
+            <div class="file-card c2">
+                <span class="tag green">Family Law</span>
+                <div class="title">Custody Filing Basics</div>
+                <div class="meta">Score: 100 / 100</div>
+            </div>
+            <div class="file-card c3">
+                <span class="tag blue">Mass Tort</span>
+                <div class="title">Case Digest Walkthrough</div>
+                <div class="meta">18 min lecture</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="stats-strip">
+    <div class="stats-inner three">
+        <div class="stat-card">
+            <svg class="stat-ring" viewBox="0 0 54 54"><circle cx="27" cy="27" r="22" fill="none" stroke="#6d3df0" stroke-width="5"/></svg>
+            <div><div class="stat-num">Unified SSO for all modules.</div></div>
+        </div>
+        <div class="stat-card">
+            <svg class="stat-ring" viewBox="0 0 54 54"><circle cx="27" cy="27" r="22" fill="none" stroke="#ff5fb4" stroke-width="5"/></svg>
+            <div><div class="stat-num">Real-time scoring and feedback</div></div>
+        </div>
+        <div class="stat-card">
+            <svg class="stat-ring" viewBox="0 0 54 54"><circle cx="27" cy="27" r="22" fill="none" stroke="#4fd8e0" stroke-width="5"/></svg>
+            <div><div class="stat-num">Realistic simulators</div></div>
+        </div>
+    </div>
+</div>
+</div>
+</div>
+
+<section class="section" id="about">
+    <div class="band"><h2>About Legal Support Help</h2><a class="band-home" href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});history.replaceState(null,'',location.pathname+location.search);return false;" title="Back to the top of the page">&#8962; Home</a></div>
+    <div class="founder-block" id="founder">
+        <h3 class="sub-head">Meet our Founder</h3>
+        <div class="founder-grid">
+            <img class="founder-photo" src="/img/founder.jpg" alt="Sandy Van, Esq., CEO of Legal Support Help" width="760" height="815" loading="lazy">
+            <div class="founder-text">
+                <div class="name-pill">CEO Sandy Van, Esq.</div>
+                <p>Attorney Sandy Van is the CEO of Legal Support Help, a virtual staffing agency that sources, trains, and onboards high-performing Virtual Assistants for law firms and medical facilities nationwide.</p>
+                <p>She is also the founder and managing partner of <a class="hl vlf-link" href="https://www.vanlawfirm.com/" target="_blank" rel="noopener">Van Law Firm Injury and Accident Attorneys</a>, where she leads a team specializing in personal injury, mass tort, and sexual abuse litigation.</p>
+                <p>With over 15 years of legal experience and more than a decade in real estate, Attorney Van combines deep industry expertise with operational excellence. She has managed hundreds of multi-skilled Virtual Assistants, featured in Inc.com, and frequently speaks at industry conventions, events, and podcasts.</p>
+                <a class="btn-ghost-dark" href="https://www.vanlawfirm.com/" target="_blank" rel="noopener">Visit Van Law Firm ↗</a>
+            </div>
+        </div>
+    </div>
+    <div class="history-block" id="history">
+        <h3 class="sub-head">Our History</h3>
+        <div class="about-grid">
+            <div class="about-imgs">
+                <img src="/img/timeline-1.jpg" alt="LSH history timeline, 2018 to 2022" width="900" height="496" loading="lazy">
+                <img src="/img/timeline-2.jpg" alt="LSH history timeline, December 2022 to 2025" width="900" height="506" loading="lazy">
+            </div>
+            <div class="about-text">
+                <p>Legal Support Help (LSH) was established to assist professionals (e.g. Attorneys) and businesses (e.g. Law Firms, Medical Facilities) in delegating highly administrative, routine, and time-consuming tasks to reclaim their time and be more productive and efficient in both their professional and personal priorities. Founded in 2018.</p>
+                <p>Officially registered in Las Vegas, Nevada. 100% remote. Setting standards in legal and medical VA outsourcing. Providing law firm standard training to qualified virtual assistants. Making outsourcing processes faster for potential clients. Providing better virtual assistant services at affordable prices to clients.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section" id="team">
+    <div class="band"><h2>Meet the training team</h2><a class="band-home" href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});history.replaceState(null,'',location.pathname+location.search);return false;" title="Back to the top of the page">&#8962; Home</a></div>
+    <div class="org">
+        <div class="org-card"><img src="/img/team/gwen.jpg" alt="Gwen Paiso-Adams" width="320" height="320" loading="lazy"><div><div class="org-name">Gwen Paiso-Adams</div><div class="org-role">General Manager</div></div></div>
+        <div class="org-arrow" aria-hidden="true"></div>
+        <div class="org-card"><img src="/img/team/martin.jpg" alt="Martin Anthony Gan" width="320" height="320" loading="lazy"><div><div class="org-name">Martin Anthony “Matt” Gan</div><div class="org-role">Training Specialist and Coordinator</div></div></div>
+        <div class="org-stem" aria-hidden="true"></div>
+        <div class="org-branch" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="org-row">
+            <div class="org-card"><img src="/img/team/michelle.jpg" alt="Michelle Velarde" width="306" height="320" loading="lazy"><div><div class="org-name">Michelle “Mitch” Velarde</div><div class="org-role">Training Facilitator</div></div></div>
+            <div class="org-card"><img src="/img/team/john.jpg" alt="John Dela Cruz" width="287" height="320" loading="lazy"><div><div class="org-name">John “Mikee” Dela Cruz</div><div class="org-role">Upskill Coach</div></div></div>
+            <div class="org-card"><img src="/img/team/lei.jpg" alt="Lei Lee Ann Abut" width="278" height="278" loading="lazy"><div><div class="org-name">Lei Lee Ann “Lei” Abut</div><div class="org-role">Lesson Developer &amp; Upskill Coach</div></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="section" id="vision">
+    <div class="band"><h2>Mission, Vision and Core Values</h2><a class="band-home" href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});history.replaceState(null,'',location.pathname+location.search);return false;" title="Back to the top of the page">&#8962; Home</a></div>
+    <div class="vm-grid">
+        <div class="vm-col">
+            <div class="vm-tag" aria-label="Clients"><span>C</span><span>L</span><span>I</span><span>E</span><span>N</span><span>T</span><span>S</span></div>
+            <div class="vm-body">
+                <h3>Mission</h3>
+                <p>To empower law firms, medical facilities, and businesses to grow and thrive by providing pre-trained, multi-skilled virtual assistants who deliver reliable, efficient, and cost-effective virtual support, with fast onboarding and flexible staffing solutions.</p>
+                <h3>Vision</h3>
+                <p>To be the leading and most trusted provider of pre-trained, multi-skilled virtual assistants, empowering law firms, medical facilities, and businesses to grow and thrive. By setting the standard for reliable, efficient, and cost-effective virtual support without compromising quality, we help our clients achieve sustainable, long-term success.</p>
+            </div>
+        </div>
+        <div class="vm-col">
+            <div class="vm-tag" aria-label="Virtual assistants"><span>V</span><span>A</span></div>
+            <div class="vm-body">
+                <h3>Mission</h3>
+                <p>To empower aspiring virtual assistants by equipping them with foundational knowledge and essential skills, enabling them to become multi-skilled virtual assistants who are competitive and can thrive in both legal and business environments.</p>
+                <h3>Vision</h3>
+                <p>To become the leading and most trusted staffing agency for aspiring virtual assistants by providing and delivering industry-standard quality training, structured onboarding, and reliable operational support. By providing a strong operational backbone, we empower virtual assistants to grow their careers and enhance their quality of life.</p>
+            </div>
+        </div>
+    </div>
+    <h3 class="vm-values-head" id="values">Our 9 Core Values</h3>
+    <div class="values-grid">
+        <div class="value-card">Integrity &amp; Loyalty Through Compliance</div>
+        <div class="value-card">Accountability</div>
+        <div class="value-card">Ownership &amp; Follow-Through</div>
+        <div class="value-card">Taking Initiative &amp; Proactive Problem-Solving</div>
+        <div class="value-card">Adaptability &amp; Flexibility</div>
+        <div class="value-card">Excellence in Detail &amp; Quality</div>
+        <div class="value-card">Transparent &amp; Proactive Communication</div>
+        <div class="value-card">Results-Driven Time Management</div>
+        <div class="value-card">Growth Mindset &amp; Continuous Improvement</div>
+    </div>
+</section>
+
+<section class="section" id="faq">
+    <div class="band"><h2>Frequently Asked Questions</h2><a class="band-home" href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});history.replaceState(null,'',location.pathname+location.search);return false;" title="Back to the top of the page">&#8962; Home</a></div>
+    <div id="faq-list">
+        <div class="faq-item">
+            <button class="faq-question" onclick="this.parentElement.classList.toggle('open')">What is LSH Nexus? <span class="chev">&#9660;</span></button>
+            <div class="faq-answer"><p>It's where LSH trainees across every program — Case Management, EA/PA, Business Law, Family Law, Mass Tort, and more — complete structured activities, watch recorded lectures, practice in LSH Elev8, look things up in LSH Atlas and track their progress — and where admins manage batches, grading, and announcements.</p></div>
+        </div>
+        <div class="faq-item">
+            <button class="faq-question" onclick="this.parentElement.classList.toggle('open')">🛠 What is LSH Elev8? <span class="chev">&#9660;</span></button>
+            <div class="faq-answer"><p>Practice versions of the tools and tasks you'll use on the job — phone calls, an email inbox, calendaring, docketing, medical records requests and court e-filing. Nothing you do there reaches a real client or court. You're signed in, so your scores go to your trainer under your own name — there is nothing to fill in first.</p></div>
+        </div>
+        <div class="faq-item">
+            <button class="faq-question" onclick="this.parentElement.classList.toggle('open')">📚 What's in LSH Atlas? <span class="chev">&#9660;</span></button>
+            <div class="faq-answer"><p>Official LSH SOPs and resources, plus tips, guides and lessons shared by LSH VAs. It's for our team only: open it from LSH Academy Index once you're logged in, and you're signed in to it already.</p></div>
+        </div>
+        <div class="faq-item">
+            <button class="faq-question" onclick="this.parentElement.classList.toggle('open')">How long does training take? <span class="chev">&#9660;</span></button>
+            <div class="faq-answer"><p>Training length varies by batch and role — your Batch ID and assigned schedule will have the specifics for your cohort.</p></div>
+        </div>
+        <div class="faq-item">
+            <button class="faq-question" onclick="this.parentElement.classList.toggle('open')">Do I need any special software? <span class="chev">&#9660;</span></button>
+            <div class="faq-answer"><p>No — everything runs in your web browser. You'll just need a stable internet connection.</p></div>
+        </div>
+        <div class="faq-item">
+            <button class="faq-question" onclick="this.parentElement.classList.toggle('open')">How is my progress graded? <span class="chev">&#9660;</span></button>
+            <div class="faq-answer"><p>Most activities are auto-graded instantly on submission. Anything needing a human eye is reviewed by an admin, and you'll see the released grade and feedback on your Grades &amp; Submissions page.</p></div>
+        </div>
+        <div class="faq-item">
+            <button class="faq-question" onclick="this.parentElement.classList.toggle('open')">🧭 Where can I find my programs and lessons? <span class="chev">&#9660;</span></button>
+            <div class="faq-answer"><p>On <b>LSH Academy Index</b>, the page you land on once you're logged in. Each program is a card there: press <b>Enter Program</b> on yours to open its lessons, activities and recorded lectures.</p></div>
+        </div>
+        <div class="faq-item">
+            <button class="faq-question" onclick="this.parentElement.classList.toggle('open')">🏅 Where can I find my grades and my trainer's feedback? <span class="chev">&#9660;</span></button>
+            <div class="faq-answer"><p>Inside your program: open it from LSH Academy Index, then go to its <b>Grades &amp; Submissions</b> page. Released grades and feedback show there as soon as your trainer sends them.</p></div>
+        </div>
+        <div class="faq-item">
+            <button class="faq-question" onclick="this.parentElement.classList.toggle('open')">📚 Where can I find the SOPs and how-to guides? <span class="chev">&#9660;</span></button>
+            <div class="faq-answer"><p>In <b>LSH Atlas</b>. Open it from the LSH Atlas banner at the top of LSH Academy Index, then search for the task or SOP you need.</p></div>
+        </div>
+        <div class="faq-item">
+            <button class="faq-question" onclick="this.parentElement.classList.toggle('open')">☎ Where can I practice my mock calls? <span class="chev">&#9660;</span></button>
+            <div class="faq-answer"><p>In <b>LSH CommX</b>, from its banner on LSH Academy Index. Your calls ring there, with your trainer or an AI caller, and are recorded and reviewed. Use a headset.</p></div>
+        </div>
+        <div class="faq-item">
+            <button class="faq-question" onclick="this.parentElement.classList.toggle('open')">🗂 Where can I find the mock case files and practice CMS? <span class="chev">&#9660;</span></button>
+            <div class="faq-answer"><p>In <b>LSH CaseWorX</b>, from its banner on LSH Academy Index. It holds the mock case files every program uses and your own practice cases.</p></div>
+        </div>
+        <div class="faq-item">
+            <button class="faq-question" onclick="this.parentElement.classList.toggle('open')">🛠 Where can I practice the tools I'll use on the job? <span class="chev">&#9660;</span></button>
+            <div class="faq-answer"><p>In <b>LSH Elev8</b>, from its banner on LSH Academy Index: pick a simulator (email, calendaring, docketing, records requests, e-filing and more), work the scenario and get a scored debrief.</p></div>
+        </div>
+        <div class="faq-item">
+            <button class="faq-question" onclick="this.parentElement.classList.toggle('open')">📢 Where can I see announcements? <span class="chev">&#9660;</span></button>
+            <div class="faq-answer"><p>In the <b>Announcement</b> bar across the top of LSH Academy Index. Your trainer posts schedule changes and reminders there.</p></div>
+        </div>
+        <div class="faq-item">
+            <button class="faq-question" onclick="this.parentElement.classList.toggle('open')">📬 Where can I find my Daily Digest? <span class="chev">&#9660;</span></button>
+            <div class="faq-answer"><p>On LSH Academy Index: press <b>Your Daily Digest</b> for today's card. A new one comes every day.</p></div>
+        </div>
+        <div class="faq-item">
+            <button class="faq-question" onclick="this.parentElement.classList.toggle('open')">Do I need to log in here? <span class="chev">&#9660;</span></button>
+            <div class="faq-answer"><p>Yes, once. Press <b>Log In</b> at the top of this page (or <b>Register</b> first if you're new). After that, your programs, LSH Elev8 and LSH Atlas open without asking you to sign in again. If you can't get in, reach out to your batch administrator.</p></div>
+        </div>
+    </div>
+</section>
+
+
+<!-- Got a referral? — the pop-up card. Sends to /api/referrals; admins see referrals in /referrals.html. -->
+<style>
+    .rf-back { position: fixed; inset: 0; z-index: 1000; background: rgba(11, 31, 94,.62); display: none; align-items: flex-start; justify-content: center; padding: 28px 14px; overflow-y: auto; }
+    .rf-back.open { display: flex; }
+    .rf-card { background: #fff; color: var(--navy); width: 100%; max-width: 620px; border-radius: 22px; box-shadow: 0 30px 70px -20px rgba(0,0,0,.5); padding: 26px 26px 22px; position: relative; }
+    .rf-card h2 { font-size: 24px; font-weight: 900; margin: 4px 0 6px; letter-spacing: -.01em; }
+    .rf-card p.rf-sub { font-size: 14px; color: var(--slate); margin: 0 0 16px; line-height: 1.5; }
+    .rf-x { position: absolute; top: 14px; right: 14px; width: 36px; height: 36px; border-radius: 50%; border: 1px solid #e2e8f0; background: #fff; font-size: 16px; cursor: pointer; color: var(--navy); }
+    .rf-sec { font-size: 11.5px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--orange); margin: 16px 0 8px; }
+    .rf-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 12px; }
+    .rf-grid .full { grid-column: 1 / -1; }
+    @media (max-width: 560px) { .rf-grid { grid-template-columns: 1fr; } .rf-card { padding: 22px 16px 18px; } }
+    .rf-card label { display: block; font-size: 12.5px; font-weight: 700; color: #334155; }
+    .rf-card label i { font-style: normal; font-weight: 500; color: var(--slate); }
+    .rf-card input[type=text], .rf-card input[type=email], .rf-card input[type=tel], .rf-card input[type=url], .rf-card textarea {
+        display: block; width: 100%; margin-top: 4px; font: inherit; font-size: 14px; color: var(--navy); border: 1px solid #aab4c3; border-radius: 10px; padding: 9px 11px; background: #fff; }
+    .rf-card textarea { min-height: 70px; resize: vertical; }
+    .rf-card input:focus, .rf-card textarea:focus { outline: 2px solid var(--orange); outline-offset: 0; border-color: var(--orange); }
+    .rf-file { margin-top: 4px; border: 1.5px dashed #aab4c3; border-radius: 12px; padding: 12px; font-size: 13px; color: var(--slate); background: #fefce8; }
+    .rf-file input { font: inherit; font-size: 13px; max-width: 100%; }
+    .rf-consent { display: flex !important; gap: 10px; align-items: flex-start; font-weight: 600 !important; margin-top: 14px; line-height: 1.45; }
+    .rf-consent input { margin-top: 3px; width: 16px; height: 16px; flex: 0 0 auto; }
+    .rf-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+    .rf-err { display: none; margin-top: 12px; font-size: 13.5px; color: #b91c1c; background: #fef2f2; border: 1px solid #fecaca; border-radius: 10px; padding: 9px 12px; }
+    .rf-acts { display: flex; gap: 10px; justify-content: flex-end; margin-top: 16px; flex-wrap: wrap; }
+    .rf-cancel { font: inherit; font-weight: 700; font-size: 14px; padding: 11px 20px; border-radius: 999px; border: 1px solid #aab4c3; background: #fff; color: var(--navy); cursor: pointer; }
+    .rf-done { text-align: center; padding: 18px 6px 6px; }
+    .rf-done .big { font-size: 44px; }
+</style>
+<div class="rf-back" id="rfBack" onclick="if(event.target===this) closeReferral()">
+    <div class="rf-card" role="dialog" aria-modal="true" aria-labelledby="rfTitle">
+        <button type="button" class="rf-x" onclick="closeReferral()" aria-label="Close">✕</button>
+        <form id="rfForm" novalidate>
+            <div class="eyebrow">Refer someone to LSH</div>
+            <h2 id="rfTitle">Got a referral?</h2>
+            <p class="rf-sub">Know someone who'd be a great fit? Send us their contact details and CV, and our team will reach out to them.</p>
+
+            <div class="rf-sec">Who are you referring?</div>
+            <div class="rf-grid">
+                <label class="full">Full name<input type="text" name="name" autocomplete="off" required maxlength="120"></label>
+                <label>Email<input type="email" name="email" autocomplete="off" required maxlength="160"></label>
+                <label>Phone<input type="tel" name="phone" autocomplete="off" required maxlength="40" placeholder="Include the country code"></label>
+                <label>Location <i>(optional)</i><input type="text" name="location" autocomplete="off" maxlength="120" placeholder="City, country"></label>
+                <label>Role they're interested in <i>(optional)</i><input type="text" name="role" autocomplete="off" maxlength="120" placeholder="e.g. Virtual Assistant"></label>
+                <label class="full">LinkedIn <i>(optional)</i><input type="url" name="linkedin" autocomplete="off" maxlength="300" placeholder="https://linkedin.com/in/…"></label>
+                <label class="full">CV / résumé
+                    <div class="rf-file"><input type="file" name="cv" id="rfCv" accept=".pdf,.doc,.docx" required><div style="margin-top:6px;">PDF, DOC or DOCX, up to 10 MB.</div></div>
+                </label>
+                <label class="full">Why they'd be a great fit <i>(optional)</i><textarea name="note" maxlength="1500"></textarea></label>
+            </div>
+
+            <div class="rf-sec">About you</div>
+            <div class="rf-grid">
+                <label>Your name<input type="text" name="referrer_name" autocomplete="name" required maxlength="120"></label>
+                <label>Your email or Batch ID <i>(optional)</i><input type="text" name="referrer_contact" maxlength="160"></label>
+            </div>
+            <label class="rf-hp" aria-hidden="true">Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+
+            <label class="rf-consent"><input type="checkbox" name="consent" value="yes" required> The person I'm referring agreed to share their contact details and CV with LSH.</label>
+            <div class="rf-err" id="rfErr" role="alert"></div>
+            <div class="rf-acts">
+                <button type="button" class="rf-cancel" onclick="closeReferral()">Cancel</button>
+                <button type="submit" class="btn-primary" id="rfSend">Send referral</button>
+            </div>
+        </form>
+        <div class="rf-done" id="rfDone" hidden>
+            <div class="big">🎉</div>
+            <h2>Thank you!</h2>
+            <p class="rf-sub" id="rfDoneMsg">We've received your referral. Our team will reach out to them.</p>
+            <div class="rf-acts" style="justify-content:center;"><button type="button" class="rf-cancel" onclick="resetReferral()">Refer someone else</button><button type="button" class="btn-primary" onclick="closeReferral()">Done</button></div>
+        </div>
+    </div>
+</div>
+<script>
+(function () {
+    const back = document.getElementById('rfBack'), form = document.getElementById('rfForm'), err = document.getElementById('rfErr');
+    let lastFocus = null;
+    function showErr(m) { err.textContent = m; err.style.display = m ? 'block' : 'none'; }
+    window.openReferral = function () {
+        lastFocus = document.activeElement;
+        back.classList.add('open'); document.body.style.overflow = 'hidden';
+        setTimeout(() => { const f = back.querySelector(form.hidden ? '#rfDone button' : 'input[name=name]'); if (f) f.focus(); }, 30);
+    };
+    window.closeReferral = function () {
+        back.classList.remove('open'); document.body.style.overflow = '';
+        if (lastFocus && lastFocus.focus) lastFocus.focus();
+    };
+    window.resetReferral = function () {
+        form.reset(); showErr(''); form.hidden = false; document.getElementById('rfDone').hidden = true;
+        const f = form.querySelector('input[name=name]'); if (f) f.focus();
+    };
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && back.classList.contains('open')) closeReferral(); });
+    form.addEventListener('submit', async function (e) {
+        e.preventDefault(); showErr('');
+        const v = n => (form.elements[n].value || '').trim();
+        if (v('name').length < 2) return showErr("Enter the person's full name.");
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('email'))) return showErr("Enter the person's email address.");
+        if (v('phone').replace(/\D/g, '').length < 7) return showErr("Enter the person's phone number.");
+        const file = document.getElementById('rfCv').files[0];
+        if (!file) return showErr('Attach their CV (PDF, DOC or DOCX).');
+        if (!/\.(pdf|docx?)$/i.test(file.name)) return showErr('The CV must be a PDF, DOC or DOCX file.');
+        if (file.size > 10 * 1024 * 1024) return showErr('The CV is over 10 MB. Please attach a smaller file.');
+        if (v('referrer_name').length < 2) return showErr('Enter your name.');
+        if (!form.elements.consent.checked) return showErr('Please confirm the person agreed to share their details and CV.');
+        const btn = document.getElementById('rfSend'); btn.disabled = true; btn.textContent = 'Sending…';
+        try {
+            const res = await fetch('/api/referrals', { method: 'POST', body: new FormData(form) });
+            let data = {}; try { data = await res.json(); } catch (x) {}
+            if (!res.ok || !data.success) throw new Error(data.error || 'Something went wrong. Please try again.');
+            document.getElementById('rfDoneMsg').textContent = `We've received your referral for ${v('name')}. Our team will reach out to them.`;
+            form.hidden = true; document.getElementById('rfDone').hidden = false;
+            document.querySelector('#rfDone .btn-primary').focus();
+        } catch (x) {
+            showErr(x.message || 'Something went wrong. Please try again.');
+        } finally {
+            btn.disabled = false; btn.textContent = 'Send referral';
+        }
+    });
+})();
+</script>
+
+<script src="/portal-nav.js"></script>
+<script>
+// Log In or Log Out in the header, from who is signed in on this browser (the cookie, via /api/me).
+// The 🧭 Blueprint menu is not here: the Platform Blueprint and the program and tool decks all open
+// from LSH Academy Index's own bar (portal-nav.js), and nowhere else.
+fetch('/api/me', { credentials: 'include', cache: 'no-store' }).then(r => r.json()).then(d => {
+    if (!d || !d.success) return;
+    document.getElementById('pill-login').hidden = true;
+    document.getElementById('pill-logout').hidden = false;
+}).catch(() => {});
+
+// --nav-h: the sticky nav's real height, for the anchor offset and for #team's
+// one-screen height. It is not a constant — the pill row wraps on a narrower
+// window and the nav grows from 83px to 105px — so measure it rather than
+// hard-coding, and keep it measured as the window changes. ResizeObserver
+// catches the wrap itself, which a resize listener alone can miss when the
+// height changes without the window doing so (a font loading late, say).
+(function () {
+    var nav = document.querySelector('nav');
+    if (!nav) return;
+    var set = function () {
+        document.documentElement.style.setProperty('--nav-h', Math.round(nav.getBoundingClientRect().height) + 'px');
+    };
+    set();
+    if (window.ResizeObserver) new ResizeObserver(set).observe(nav);
+    else window.addEventListener('resize', set);
+})();
+
+// ← Back, for jumping around this page. portal-nav.js deliberately skips the
+// landing page with its floating Back — that one goes to a PARENT page, and
+// this page has none. What is wanted here is a way back from a section you
+// reached by a nav pill, so this appears only once a pill has been used and
+// steps back through those jumps.
+(function () {
+    var btn = null, hops = 0;
+    function show() {
+        if (btn) { btn.hidden = false; return; }
+        btn = document.createElement('a');
+        btn.className = 'pn-back pn-float'; btn.id = 'lp-back';
+        btn.textContent = '← Back'; btn.title = 'Back to where you were on this page';
+        btn.setAttribute('role', 'button'); btn.tabIndex = 0;
+        btn.onclick = function () {
+            // history.back() replays the hash jumps in order. Once the last one
+            // is spent there is nothing left to go back to on this page, so the
+            // top is the honest destination rather than leaving the site.
+            if (hops > 0) { hops--; history.back(); } else { window.scrollTo({ top: 0, behavior: 'smooth' }); btn.hidden = true; }
+        };
+        btn.onkeydown = function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); btn.click(); } };
+        document.body.appendChild(btn);
+    }
+    document.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('a[href^="#"]');
+        if (!a || a.getAttribute('href') === '#') return;
+        hops++; show();
+    });
+    // Back to the top of the page with no jumps left behind it: nothing to return to.
+    window.addEventListener('hashchange', function () { if (!location.hash && btn) btn.hidden = true; });
+})();
+</script>
+</body>
+</html>

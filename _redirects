@@ -1,0 +1,29 @@
+# Keep repository files that aren't part of the site off the web.
+# (Cloudflare Pages publishes everything in the output directory, which is the repo root.)
+# A new file at the repo root is public the moment it is committed, so a rule has to be
+# added here for it. Check with: curl -o /dev/null -w '%{http_code}' <site>/<file>
+# — 302 means covered, 200 means it is being served.
+/wrangler.toml / 302
+/README.md / 302
+/SIMULATORS.md / 302
+/CODEMAP.md / 302
+/topics_seed.sql / 302
+/.github/* / 302
+/functions/* / 302
+/simulators/drafting/make-drafting-data.py / 302
+/COURSE-PROGRAMS.md / 302
+/.gitignore / 302
+/reports/* / 302
+/.claude/* / 302
+/node_modules/* / 302
+/img/README.md / 302
+/img/make-logo-svg.py / 302
+# (/attendance-sync.gs is not here: functions/_middleware.js serves it to signed-in admins only, ADMIN_PAGES.)
+
+# LSH Atlas is its own site now: the old address opens it (signed in, no second sign-in).
+/kb.html /api/launch?tool=kb 302
+/kb /api/launch?tool=kb 302
+/kb-files/* /api/launch?tool=kb 302
+
+# An old bookmark to the retired trainee sign-in page.
+/bridge.html /programs.html 302

@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>System Management — LSH Nexus</title>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/simulators/sim.css">
+<!-- Admin: System Management, the Master Control of the whole platform, laid out as a control room in the platform's current
+     design (control-room.css): a hero band with the one way into 🛡 Master Control, then one engineered card per function under
+     three section pills. Each card: its main action as the navy button, its other actions as rows.
+     The admin bar's "System Management" pill comes here (portal-nav.js). -->
+<script src="/portal-nav.js"></script>
+<link rel="stylesheet" href="/theme.css">
+<link rel="stylesheet" href="/control-room.css">
+<style>
+    /* System Management only: bold type throughout, and on a laptop or desktop every control on one screen with no scrolling.
+       The hero is one compact band; the five cards sit in one row (Access & People 2, Platform Health 2, Releases & Feedback 1)
+       and share the height under it, each card's buttons on its foot. */
+    .cr-page .cr-desc { font-weight: 700; color: #1e293b; }
+    .cr-page .cr-row .lb small { font-weight: 600; color: #475569; }
+    .cr-page .cr-hero p, .cr-page .cr-hero-cta small, .cr-page .cr-note { font-weight: 700; }
+    @media (min-width: 1180px) and (min-height: 600px) {
+        body.cr-page { min-height: 100vh; display: flex; flex-direction: column; }
+        .cr-page .sim-wrap { flex: 1 1 auto; display: flex; flex-direction: column; width: 100%; box-sizing: border-box; padding-top: 14px; padding-bottom: 10px; }
+        .cr-page .cr-hero { flex: none; flex-wrap: nowrap; padding: 12px 22px; margin-bottom: 14px; }
+        .cr-page .cr-hero .eyebrow { margin-bottom: 4px; }
+        .cr-page .cr-hero h1 { font-size: 24px; margin-bottom: 2px; }
+        .cr-page .cr-hero p { font-size: 13.5px; line-height: 1.4; margin: 0; }
+        .cr-page .cr-groups { flex: 1 1 auto; min-height: 0; grid-template-columns: 2fr 2fr 1fr; gap: 0 18px; }
+        .cr-page .cr-group.wide { grid-column: auto; }
+        .cr-page .cr-group .topic-group-head { margin-bottom: 10px; }
+        .cr-page .cr-cards, .cr-page .cr-group.wide .cr-cards { grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: 16px; }
+        .cr-page .cr-card { padding: 14px 16px 12px; gap: 10px; }
+        .cr-page .cr-icon { width: 44px; height: 44px; border-radius: 13px; font-size: 22px; }
+        .cr-page .cr-head { gap: 12px; }
+        .cr-page .cr-head h3 { font-size: 17px; }
+        .cr-page .cr-desc { font-size: 13px; line-height: 1.45; }
+        .cr-page .cr-row { min-height: 0; padding: 7px 10px; font-size: 13px; }
+        .cr-page .cr-foot { margin-top: auto; }
+        .cr-page .cr-spec { display: none; }   /* five cards to a row: the foot keeps just its button (the spec label had no room) */
+        .cr-page .cr-foot { justify-content: flex-end; }
+        .cr-page .cr-note { flex: none; margin: 10px 0 0; font-size: 12.5px; }
+        .cr-page .lsh-footer { flex: none; padding-top: 6px; padding-bottom: 6px; font-size: 12px; }
+        /* the Releases & Feedback card is one card of five in the row here, so it stacks like the others (not the wide two-column layout) */
+        .cr-page .cr-card.wide { display: flex; }
+        .cr-page .cr-card.wide > .cr-rows { display: flex; }
+        .cr-page .cr-card.wide > .cr-rows li:nth-child(2n) { border-left: 0; }
+        .cr-page .cr-card.wide > .cr-rows li + li { border-top: 1px solid #eef2f7; }
+    }
+    /* a tall screen: the cards have height to spare, so the type grows into it */
+    @media (min-width: 1600px) and (min-height: 900px) {
+        .cr-page .cr-card { padding: 18px 18px 14px; gap: 14px; }
+        .cr-page .cr-icon { width: 52px; height: 52px; font-size: 26px; }
+        .cr-page .cr-head h3 { font-size: 19.5px; }
+        .cr-page .cr-desc { font-size: 15px; line-height: 1.55; }
+        .cr-page .cr-row { padding: 10px 12px; font-size: 14.5px; }
+        .cr-page .cr-row .lb small { font-size: 12.5px; }
+        .cr-page .cr-tag, .cr-page .cr-state { font-size: 11.5px; }
+    }
+    /* a shorter screen: a size down, so the cards' rows still fit */
+    @media (min-width: 1180px) and (min-height: 600px) and (max-height: 820px) {
+        .cr-page .cr-hero .eyebrow { display: none; }
+        .cr-page .cr-hero h1 { font-size: 21px; }
+        .cr-page .cr-card { padding: 11px 14px 10px; gap: 8px; }
+        .cr-page .cr-icon { width: 38px; height: 38px; font-size: 19px; }
+        .cr-page .cr-head h3 { font-size: 15.5px; }
+        .cr-page .cr-desc { font-size: 12.5px; line-height: 1.38; }
+        .cr-page .cr-row { padding: 5px 9px; font-size: 12.5px; }
+        .cr-page .cr-row .lb small { font-size: 11px; }
+    }
+</style>
+</head>
+<body class="cr-page">
+<script>
+    // Admins only (the server sends everyone else to admin sign-in too: functions/_middleware.js).
+    (function () {
+        try {
+            const raw = sessionStorage.getItem('LSH_SESSION_V1') || localStorage.getItem('LSH_SESSION_V1');
+            const s = raw && raw !== 'null' ? JSON.parse(raw) : null;
+            if (!s || s.userType !== 'Admin') window.location.replace('/admin-login.html');
+        } catch (e) { window.location.replace('/admin-login.html'); }
+    })();
+</script>
+<div class="sim-top">
+    <a class="sim-brand" href="/programs.html"><span>LSH Nexus<small>System Management</small></span></a>
+    <div class="sim-nav">
+        <script>document.write(PortalNav.adminHtml('sys', { back: '/programs.html' }));</script>
+    </div>
+</div>
+<div class="sim-wrap">
+    <section class="sim-hero cr-hero">
+        <div class="cr-hero-text">
+            <div class="eyebrow">Admin · Master Control</div>
+            <h1>⚙ System Management</h1>
+            <p>Every control for LSH Nexus, one card per job: who gets in, how the platform is running, and what changes and why.</p>
+        </div>
+    </section>
+
+    <div class="cr-groups">
+        <section class="cr-group">
+            <div class="topic-group-head"><h2>Access &amp; People</h2></div>
+            <div class="cr-cards">
+                <article class="cr-card" style="--ac:#c9a227">
+                    <div class="cr-top"><span class="cr-tag"><b>CONTROL 01</b> <i>// ACCESS</i></span><span class="cr-state" id="sy-access-state">Portal</span></div>
+                    <div class="cr-head"><span class="cr-icon">🔑</span><h3>Access Management</h3></div>
+                    <p class="cr-desc">Approve log-ins and access requests; grant, suspend, restore or revoke each trainee's programs and tools (and mark them passed).</p>
+                    <ul class="cr-rows">
+                        <li><a class="cr-row" href="/core.html#access-requests"><span class="ic">🙋</span><span class="lb">Access Requests &amp; Program Access<small>Approve or deny · suspend, restore, revoke</small></span><b class="sy-badge" id="sy-acc"></b><span class="go">→</span></a></li>
+                        <li><a class="cr-row" href="/core.html#users"><span class="ic">👥</span><span class="lb">Users &amp; Accounts<small>Edit, suspend, restore or revoke a whole account</small></span><span class="go">→</span></a></li>
+                        <li><a class="cr-row" href="/core.html#site-lock" title="Does every platform accept the admin password? (Master Control → Site Lock &amp; Admin Password)"><span class="ic">🔐</span><span class="lb">Admin password check<small>Does every platform accept it?</small></span><span class="go">→</span></a></li>
+                    </ul>
+                    <div class="cr-foot"><span class="cr-spec">People &amp; Access</span><a class="cr-go" href="/core.html#registrations">🛡 Master Control <b class="sy-badge" id="sy-reg"></b><span class="arr">→</span></a></div>
+                </article>
+                <article class="cr-card" style="--ac:#0d9488">
+                    <div class="cr-top"><span class="cr-tag"><b>CONTROL 02</b> <i>// REFERRALS</i></span><span class="cr-state">Portal</span></div>
+                    <div class="cr-head"><span class="cr-icon">🤝</span><h3>Referrals</h3></div>
+                    <p class="cr-desc">People referred with "Got a referral?" on the main page: their contact details and CV, a status and a note for each.</p>
+                    <div class="cr-foot"><span class="cr-spec">Contacts · CVs · Status</span><a class="cr-go" href="/referrals.html">Open Referrals <span class="arr">→</span></a></div>
+                </article>
+            </div>
+        </section>
+
+        <section class="cr-group">
+            <div class="topic-group-head"><h2>Platform Health</h2></div>
+            <div class="cr-cards">
+                <article class="cr-card" style="--ac:#7c3aed">
+                    <div class="cr-top"><span class="cr-tag"><b>CONTROL 03</b> <i>// AI BUDGET</i></span><span class="cr-state live"><i></i>Today</span></div>
+                    <div class="cr-head"><span class="cr-icon">🤖</span><h3>AI Usage Monitoring</h3></div>
+                    <p class="cr-desc">Today's use of the shared AI budget that every LSH platform draws on, flow by flow, and the last seven days.</p>
+                    <div class="cr-foot"><span class="cr-spec">Shared budget · By flow</span><a class="cr-go" href="/api/ai-usage">Open AI usage <span class="arr">→</span></a></div>
+                </article>
+                <article class="cr-card" style="--ac:#2563eb">
+                    <div class="cr-top"><span class="cr-tag"><b>CONTROL 04</b> <i>// CODE</i></span><span class="cr-state">External ↗</span></div>
+                    <div class="cr-head"><span class="cr-icon">🛰</span><h3>GitHub, Cloudflare &amp; Version Control</h3></div>
+                    <p class="cr-desc">The code behind every LSH platform, its automatic checks and the history of every change, and the live sites on Cloudflare.</p>
+                    <ul class="cr-rows">
+                        <li><a class="cr-row" href="https://github.com/team-litigation-lab/Training-Portal/actions" target="_blank" rel="noopener"><span class="ic">✅</span><span class="lb">Portal checks (Actions)</span><span class="go">↗</span></a></li>
+                        <li><a class="cr-row" href="https://github.com/team-litigation-lab/Training-Portal/commits/main" target="_blank" rel="noopener"><span class="ic">🕘</span><span class="lb">Version history<small>Every change to the Portal</small></span><span class="go">↗</span></a></li>
+                        <li><a class="cr-row" href="https://dash.cloudflare.com/" target="_blank" rel="noopener"><span class="ic">☁</span><span class="lb">Cloudflare dashboard</span><span class="go">↗</span></a></li>
+                    </ul>
+                    <div class="cr-foot"><span class="cr-spec">GitHub · Cloudflare</span><a class="cr-go" href="https://github.com/team-litigation-lab" target="_blank" rel="noopener">GitHub <span class="arr">↗</span></a></div>
+                </article>
+            </div>
+        </section>
+
+        <section class="cr-group wide">
+            <div class="topic-group-head"><h2>Releases &amp; Feedback</h2></div>
+            <div class="cr-cards">
+                <article class="cr-card wide" style="--ac:#db2777">
+                    <div class="cr-top"><span class="cr-tag"><b>CONTROL 05</b> <i>// FEEDBACK &amp; UPDATES</i></span><span class="cr-state">Portal</span></div>
+                    <div class="cr-head"><span class="cr-icon">💬</span><h3>Platform Feedback, Updates &amp; Blueprint</h3></div>
+                    <p class="cr-desc">What trainees say about the platform and the training, announcements to everyone, and the Platform Blueprint (its PDF carries the live version).</p>
+                    <ul class="cr-rows">
+                        <li><a class="cr-row" href="/core.html#announce"><span class="ic">📣</span><span class="lb">Broadcast &amp; Ping<small>Ticker announcement, full-screen alert, ping</small></span><span class="go">→</span></a></li>
+                        <li><a class="cr-row" href="/blueprint.html?track=admin"><span class="ic">🧭</span><span class="lb">Platform Blueprint<small>For trainers and trainees, with its PDF</small></span><span class="go">→</span></a></li>
+                    </ul>
+                    <div class="cr-foot"><span class="cr-spec">Ratings · Announcements</span><a class="cr-go" href="/progress.html">Feedback from trainees <span class="arr">→</span></a></div>
+                </article>
+            </div>
+        </section>
+    </div>
+    <p class="cr-note">LSH Academy Index, 🛠 LSH Elev8, 📚 LSH Atlas, ☎️ LSH CommX and 🗂 LSH CaseWorX open from LSH Academy Index.</p>
+</div>
+
+<script src="/app.js"></script>
+<script src="/portal.js"></script>
+<script>
+    // Registrations waiting for approval, on the Registrations link.
+    fetch('/api/users', { credentials: 'include' }).then(r => r.ok ? r.json() : []).then(users => {
+        const n = (Array.isArray(users) ? users : []).filter(u => u.status === 'Pending' && u.userType === 'Trainee').length;
+        if (!n) return;
+        ['sy-reg', 'idx-reg-badge'].forEach(id => { const b = document.getElementById(id); if (b) { b.textContent = n; b.classList.add('has'); } });
+        if (typeof waiting === 'function') waiting();
+    }).catch(() => {});
+    // Access requests waiting, on the Access Requests link (and the System Management menu's)
+    fetch('/api/topics', { credentials: 'include', cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(d => {
+        const n = d && d.success ? (d.access || []).filter(a => a.status === 'Pending').length : 0;
+        if (!n) return;
+        ['sy-acc', 'idx-access-badge'].forEach(id => { const b = document.getElementById(id); if (b) { b.textContent = n; b.classList.add('has'); } });
+    }).catch(() => {}).finally(waiting);
+    // CONTROL 01's status pill: how many log-ins and requests are waiting, together
+    function waiting() {
+        const n = ['sy-reg', 'sy-acc'].reduce((a, id) => a + (Number((document.getElementById(id) || {}).textContent) || 0), 0);
+        const st = document.getElementById('sy-access-state');
+        if (st && n) { st.className = 'cr-state hot'; st.innerHTML = '<i></i>' + n + ' waiting'; }
+    }
+</script>
+</body>
+</html>

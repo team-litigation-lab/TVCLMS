@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LSH Academy Index — LSH Nexus</title>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="styles.css">
+<style>
+    :root {
+        --navy: #1e3a8a; --navy-deep: #0b1f5e; --navy-mid: #1e40af;
+        --orange: #7c3aed; --orange-soft: #a78bfa; --slate: #334155; --paper: #fefce8;
+    }
+    * { box-sizing: border-box; }
+    body {
+        margin: 0; font-family: 'IBM Plex Sans', Arial, Helvetica, sans-serif; color: var(--navy);
+        /* The scales-of-justice backdrop itself now comes from theme.css
+           (body.portal-bg), which every portal screen shares; the photo and
+           the iOS-Safari fallback live there. What stays here is this page's
+           own wash: 40% rather than the 30% it used to be, because the
+           program cards above it are translucent now — the photo reads
+           through the cards, so the page no longer has to spend its whole
+           contrast budget on the gaps between them.
+           --paper is the fallback colour under both layers. */
+        --portal-wash: rgba(150, 190, 236, .62);   /* a blue wash over the photo (the trainer: "more bluish for contrast"): the light cards stand out on it */
+        --portal-base: var(--paper);
+        /* styles.css (shared with core.html) sets body to height:100vh +
+           overflow:hidden — correct for core.html's fixed "app shell" with
+           its own internally-scrolling panels, but this page has no such
+           inner scroll container, so inheriting that rule blocked the
+           whole page from scrolling at all. Restored to normal flow. */
+        height: auto; overflow: visible;
+    }
+
+    /* Announcement ticker — the same broadcast an admin sets in Master Control
+       (Broadcast & Ping → /api/announcement). It used to show only on the admin
+       screen (core.html's classification bar), so trainees never saw it; the
+       LSH Academy Index is the first page they land on, so it belongs here.
+       The ids are the ones app.js already fills (loadAnnouncement/refreshClock),
+       and app.js is loaded further down this page. */
+    .idx-ticker-bar {
+        display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+        padding: 8px 28px; background: var(--navy-deep); color: #cbd5e1;
+        border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .idx-ticker-bar .top-ticker-mini { flex: 1 1 260px; max-width: none; min-width: 0; }
+    .idx-ticker-bar .ticker-viewport { min-width: 0; overflow: hidden; }
+    .idx-ticker-bar .idx-ann-tag-edit { cursor: pointer; } .idx-ticker-bar .idx-ann-tag-edit:hover, .idx-ticker-bar .idx-ann-tag-edit:focus-visible { filter: brightness(1.12); box-shadow: 0 0 0 2px #f5c451; outline: none; }   /* a trainer: the pill opens the editor */
+    .idx-ticker-bar .top-clock { color: #cbd5e1; font-size: 11px; font-weight: 600; white-space: nowrap; }
+    .idx-ticker-bar select { border: none; background: none; font: inherit; font-weight: 600; color: #c4b5fd; cursor: pointer; }
+    @media (max-width: 640px) { .idx-ticker-bar { padding: 8px 16px; gap: 8px 14px; } }
+
+    .idx-top { display: flex; align-items: center; justify-content: space-between; padding: 16px 28px; background: var(--navy-deep); }
+    .idx-brand { display: flex; align-items: center; gap: 10px; color: #fff; font-weight: 800; font-size: 14px; }
+    .idx-brand-mark { width: 34px; height: 34px; border-radius: 0; background: #fff; padding: 3px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0; }
+    .idx-brand-mark img { width: 100%; height: 100%; object-fit: contain; }
+    .idx-user { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; justify-content: flex-end; }
+    @media (max-width: 640px) { .idx-top { flex-wrap: wrap; gap: 10px; padding: 14px 16px; } .idx-user { justify-content: flex-start; gap: 6px 14px; } }
+    .idx-user-name { color: rgba(255,255,255,0.85); font-size: 12.5px; font-weight: 700; }
+    .idx-logout { color: rgba(255,255,255,0.5); font-size: 12px; font-weight: 600; text-decoration: none; cursor: pointer; }
+    .idx-logout:hover, .idx-logout.on { color: #fff; }
+    .idx-logout.on { font-weight: 800; }
+    @media (max-width: 760px) { .idx-top { flex-wrap: wrap; gap: 10px; padding: 14px 16px; } .idx-user { flex-wrap: wrap; gap: 10px 14px; } }
+
+    .idx-wrap { max-width: 1880px; margin: 0 auto; padding: 12px 32px 12px; width: 100%; box-sizing: border-box; }   /* (a flex item with auto margins is only as narrow as its content: a wide table, the access requests, then pushed a phone sideways) */
+
+    .queue-card { background: #f5f3ff; border: 1px solid #ddd6fe; border-radius: 16px; padding: 18px 20px; margin-bottom: 28px; }
+    .topic-free { display: inline-block; margin-left: 6px; padding: 2px 8px; border-radius: 999px; background: #dcfce7; color: #166534; font-size: 11px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; vertical-align: middle; }
+    .queue-card h3 { font-size: 13px; font-weight: 800; color: #5b21b6; margin: 0 0 12px; text-transform: uppercase; letter-spacing: 0.03em; }
+    .queue-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 0; border-top: 1px solid #ddd6fe; font-size: 12.5px; }
+    .queue-row:first-of-type { border-top: none; }
+    .queue-actions { display: flex; gap: 6px; flex-shrink: 0; }
+    .queue-btn { padding: 5px 12px; border-radius: 6px; font-size: 11px; font-weight: 700; border: none; cursor: pointer; }
+    .queue-btn.approve { background: #166534; color: #fff; }
+    .queue-btn.deny { background: #fff; color: #b91c1c; border: 1px solid #fca5a5; }
+    .queue-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+    .queue-head h3 { margin: 0; }
+    .queue-head a { font-size: 12px; font-weight: 700; color: #5b21b6; text-decoration: underline; }
+    .queue-table { width: 100%; border-collapse: collapse; font-size: 12.5px; background: #fff; border-radius: 10px; overflow: hidden; }
+    .queue-table th { text-align: left; font-size: 10px; text-transform: uppercase; letter-spacing: 0.04em; color: #5b21b6; padding: 8px 10px; border-bottom: 1px solid #ddd6fe; background: #fffaf5; }
+    .queue-table td { padding: 8px 10px; border-top: 1px solid #ede9fe; vertical-align: middle; }
+    .queue-table .queue-actions { justify-content: flex-end; }
+    .queue-table .sub { color: #64748b; font-size: 11.5px; }
+    .queue-wrap { overflow-x: auto; }
+
+    /* Four across is the default, but a group's last row should not be a stub:
+       a group of six is 4 + 2 on a four-column grid and a
+       balanced 3 + 3 on a three-column one. groupedTopicsHtml() picks the count
+       that divides the group evenly (see cols-3) rather than this being a
+       one-off for that one section. */
+    .topic-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(8px, 1.1vh, 15px) 15px; }
+    .topic-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+    /* A group of nine (Beyond-Legal Skills): five across, then four, with 📬 Your Daily Digest taking the last row's two slots. */
+    @media (min-width: 1001px) { .topic-grid[style*="--cols:5"] { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+        .topic-grid[style*="--cols:5"] > .tool-card:nth-child(9):last-child { grid-column: span 2; } }
+    .topic-group { margin-bottom: clamp(8px, 1.1vh, 12px); }
+    .topic-group-head { display: flex; align-items: center; justify-content: center; text-align: center; gap: 14px; flex-wrap: nowrap; margin: 0 0 7px; }
+    /* The group's name sits in a dark pill, and a thin muted orange rule runs out from both sides of it. */
+    /* the line either side of a section's name: 2px, solid orange where it meets the name and fading out, with a soft glow */
+    .topic-group-head::before, .topic-group-head::after { content: ""; flex: 1 1 0; min-width: 16px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, rgba(167, 139, 250,0), rgba(167, 139, 250,.55) 45%, #7c3aed); box-shadow: 0 0 8px rgba(167, 139, 250,.45); }
+    .topic-group-head::after { background: linear-gradient(90deg, #7c3aed, rgba(167, 139, 250,.55) 55%, rgba(167, 139, 250,0)); }
+    /* the lines beside each playbook's heading, clearer: 3px, solid orange most of the way (fading only at the far end) with a soft glow */
+    .topic-group-head::before { height: 3px; background: linear-gradient(90deg, rgba(201, 162, 39,0), #c9a227 18%, #c9a227); box-shadow: 0 0 10px rgba(201, 162, 39,.5); }
+    .topic-group-head::after { height: 3px; background: linear-gradient(90deg, #c9a227, #c9a227 82%, rgba(201, 162, 39,0)); box-shadow: 0 0 10px rgba(201, 162, 39,.5); }
+    /* A quiet signpost, so the track cards stay the main thing on the page: a pill in the Portal's navy (the same gradient
+       as the 📬 Daily Digest card), a thin muted orange edge, no glow, and slightly smaller capitals. */
+    .topic-group-head h2 { display: inline-flex; align-items: center; gap: 8px; flex: 0 0 auto; font-size: 15px; line-height: 1.15; font-weight: 800; margin: 0; padding: 4px 18px; color: rgba(255,255,255,.92); letter-spacing: .1em; text-transform: uppercase; white-space: nowrap;
+        background: linear-gradient(135deg, var(--navy-deep) 0%, var(--navy) 55%, var(--navy-mid) 100%); border: 1px solid rgba(167, 139, 250,.45); border-radius: 999px;
+        box-shadow: 0 6px 14px -10px rgba(0,0,0,.55); }
+    .topic-group-head h2::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: rgba(167, 139, 250,.85); flex-shrink: 0; }
+    /* These section notes sit directly on the body backdrop, not on a card,
+       so the wash behind them is all the contrast they get. The photo's
+       darkest area composites to about rgb(151,149,150) under the 40% wash
+       this page now uses, where the old #334155 measures 3.49:1 — under WCAG
+       AA for 12px text. The navy ink reads 5.31:1 on that same spot, so the
+       note takes the heading's colour and separates itself by weight and
+       size instead of by being a lighter grey. */
+    .topic-group-head span { font-size: 12px; color: var(--navy); font-weight: 600; }
+    @media (max-width: 1000px) { .topic-grid, .topic-grid.cols-3 { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 560px) { .topic-grid, .topic-grid.cols-3 { grid-template-columns: 1fr; } }
+    /* The cards keep their gridlines: the navy frame around the card and around its title,
+       so they read as a grid over the page's photo backdrop. */
+    .topic-card { background: #fff; border-radius: 14px; padding: clamp(7px, 1.2vh - 2px, 15px) 16px; border: 2px solid rgba(30, 58, 138,.35); box-shadow: 0 14px 28px -18px rgba(30, 58, 138,.35);
+        display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "title title" "status action"; align-items: center; gap: clamp(5px, 1vh - 2px, 11px) 10px; }
+    .topic-card h3 { grid-area: title; }
+    .topic-card .topic-status { grid-area: status; }
+    /* The action is a compact pill at the card's right, not a full-width bar: the track's title is what the eye should land on. */
+    .topic-card .topic-action-btn { grid-area: action; margin-top: 0; justify-self: end; width: fit-content; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    /* Centered, so the title reads as the card's headline rather than being pinned to one side. */
+    .topic-card h3 { font-size: calc(16px + 1pt); font-weight: 800; margin: 0; color: var(--navy); border: 2px solid var(--navy); border-radius: 10px; padding: clamp(6px, 0.9vh - 1px, 10px) 11px; line-height: 1.25; text-align: center; }
+    /* 🎨 Track identity: the card's top edge, its title frame and its name take the track's colour (--tk); the emblem
+       sits before the name. A light shimmer passes over every name; an available track's frame also glows softly and
+       its emblem bobs, so open programs are easy to spot. Nothing here changes a card's size; all motion stops for
+       anyone whose system asks for reduced motion. */
+    .topic-card.tk { box-shadow: inset 0 4px 0 var(--tk), 0 14px 28px -18px rgba(30, 58, 138,.35); }
+    /* The name is the track's colour, deeper (--tk-ink: 72% of it with 28% navy), in the boldest weight with its shine: on the
+       light frame below it reads well above WCAG AA. */
+    .topic-card h3 { background: color-mix(in srgb, var(--navy) 9%, #fff); }
+    .topic-card.tk { --tk-ink: color-mix(in srgb, var(--tk) 72%, #0f172a); }   /* the name's ink: the track's colour, deeper, so it reads at WCAG AA (5.0:1 or better) on the wash */
+    /* ✨ The title frame, lighter and glossy: a pale wash of the track's colour that brightens to near-white at the top-left (a soft
+       sheen), inside a gradient border of that colour (deep, light, deep), with a thin white highlight along its top edge. */
+    .topic-card.tk h3 { border-color: transparent;
+        background: linear-gradient(135deg, rgba(255,255,255,.95) 0%, color-mix(in srgb, var(--tk) 7%, #fff) 38%, color-mix(in srgb, var(--tk) 14%, #fff) 100%) padding-box,
+            linear-gradient(120deg, var(--tk) 0%, color-mix(in srgb, var(--tk) 35%, #fff) 50%, var(--tk) 100%) border-box;
+        box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 6px 14px -10px color-mix(in srgb, var(--tk) 55%, transparent); }
+    /* ★ The tracks are the stars of the Index: every track's name sits in a framed badge — a 3px border of the track's colour
+       (deep, light, deep), a richer sheen of it, and a soft glow — so the eye lands on the programs first. */
+    .topic-card.tk h3 { border-width: 3px;
+        background: linear-gradient(135deg, #fff 0%, color-mix(in srgb, var(--tk) 10%, #fff) 40%, color-mix(in srgb, var(--tk) 20%, #fff) 100%) padding-box,
+            linear-gradient(120deg, color-mix(in srgb, var(--tk) 80%, #000) 0%, color-mix(in srgb, var(--tk) 40%, #fff) 50%, color-mix(in srgb, var(--tk) 80%, #000) 100%) border-box;
+        box-shadow: inset 0 1px 0 rgba(255,255,255,.95), 0 0 0 1px color-mix(in srgb, var(--tk) 22%, transparent), 0 8px 18px -10px color-mix(in srgb, var(--tk) 70%, transparent); }
+    .topic-card.tk.live h3 .tk-name { font-weight: 900; letter-spacing: .005em; animation-duration: 4.5s; }   /* an open track's name: the boldest weight, and its shine passes a little more often */
+    .tk-ic { display: inline-block; margin-right: .32em; }
+    /* Every track's name is one size, on one line (an open track and a Coming Soon one alike). A name that would not fit
+       its card on one line goes onto two at the same size (.two-line, Beyond-Legal Skills only); otherwise it is drawn smaller,
+       just enough to fit (fitTrackTitles below). */
+    .topic-card h3 { white-space: nowrap; }
+    .topic-card h3.two-line { white-space: normal; text-wrap: balance; line-height: 1.15; }
+    /* A Free Upskill track: its badge sits in the card's bottom row, centred between the status and the action, not in the title. */
+    .topic-card.has-free { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); grid-template-areas: "title title title" "status free action"; column-gap: 4px; }
+    .topic-card.has-free .topic-free { grid-area: free; justify-self: center; margin: 0; white-space: nowrap; }
+    /* three labels on one row: on a narrow card they get a size smaller and less air, so all three fit */
+    .topic-card.has-free { container-type: inline-size; }
+    @container (max-width: 300px) {
+        #idx-topics .topic-card.has-free .topic-status, #idx-topics .topic-card.has-free .topic-action-btn, .topic-card.has-free .topic-free { font-size: 9px; padding-left: 6px; padding-right: 6px; letter-spacing: 0; }
+    }
+    .topic-card.has-free .topic-status { justify-self: start; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    /* room below the letters: the name is painted with background-clip:text, which only paints inside its box, so at the pill's 1.1 line height
+       the tails of g, y and p (Legal, Negotiator, Property) were cut off. The padding gives them room; the negative margin keeps the pill's height. */
+    .tk-name { display: inline-block; line-height: 1.2; padding: .06em 0 .2em; margin: -.06em 0 -.2em; }
+    .tk-name { background: linear-gradient(100deg, var(--tk-ink) 0%, var(--tk-ink) 38%, color-mix(in srgb, var(--tk) 45%, #fff) 50%, var(--tk-ink) 62%, var(--tk-ink) 100%);
+        background-size: 260% 100%; background-position: 100% 0; -webkit-background-clip: text; background-clip: text; color: transparent;
+        animation: tkShine 6s ease-in-out infinite; animation-delay: var(--tkd, 0s); }
+    @keyframes tkShine { 0%, 45% { background-position: 100% 0; } 85%, 100% { background-position: 0 0; } }
+    .topic-card.tk.live h3 { animation: tkGlow 3.2s ease-in-out infinite; animation-delay: var(--tkd, 0s); }
+    @keyframes tkGlow { 0%, 100% { box-shadow: inset 0 1px 0 rgba(255,255,255,.95), 0 0 0 1px color-mix(in srgb, var(--tk) 22%, transparent), 0 8px 18px -10px color-mix(in srgb, var(--tk) 70%, transparent); } 50% { box-shadow: inset 0 1px 0 rgba(255,255,255,.95), 0 0 0 4px color-mix(in srgb, var(--tk) 22%, transparent), 0 0 20px color-mix(in srgb, var(--tk) 42%, transparent); } }
+    .topic-card.tk.live .tk-ic { animation: tkBob 3.2s ease-in-out infinite; animation-delay: var(--tkd, 0s); }
+    @keyframes tkBob { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-2px) rotate(-6deg); } }
+    .topic-card.tk:not(.live) .tk-name { animation-duration: 9s; }
+    /* ⏳ A Coming Soon track steps back so the open programs lead: the card draws smaller inside its grid slot (the grid
+       doesn't move), on a softer white with no shadow, a smaller title in a thinner, muted frame, and no shimmer.
+       The words keep their full colour, so they still read at WCAG AA. */
+    .topic-card.soon { background: rgba(255,255,255,.84); box-shadow: none; border-color: rgba(30, 58, 138,.18); }   /* the same size as an open track's card: it steps back by its softer white, not by shrinking */
+    .topic-card.tk.soon { box-shadow: inset 0 3px 0 color-mix(in srgb, var(--tk) 45%, transparent); }
+    .topic-card.soon h3 { border-width: 2px; border-color: color-mix(in srgb, var(--tk, var(--navy)) 40%, #fff); background: color-mix(in srgb, var(--tk, var(--navy)) 11%, #fff); }
+    .topic-card.tk.soon h3 { border-color: transparent; box-shadow: inset 0 1px 0 rgba(255,255,255,.9);
+        background: linear-gradient(135deg, rgba(255,255,255,.95) 0%, color-mix(in srgb, var(--tk) 5%, #fff) 45%, color-mix(in srgb, var(--tk) 9%, #fff) 100%) padding-box,
+            linear-gradient(120deg, color-mix(in srgb, var(--tk) 45%, #fff), color-mix(in srgb, var(--tk) 18%, #fff) 50%, color-mix(in srgb, var(--tk) 45%, #fff)) border-box; }
+    .topic-card.soon .tk-name { animation: none; background-position: 0 0; }
+    .topic-card.soon .tk-ic { filter: grayscale(.45); opacity: .85; }
+    /* The Legal VA Foundational and Executive/Personal Assistant Tracks' cards stand still: no glow, no bobbing emblem, no shine over its name (.still, STILL_TRACKS). */
+    /* ... and so does every card in Personal Injury Playbooks (.tg-still, groupedTopicsHtml). */
+    .topic-card.tk.still h3, .topic-card.tk.still .tk-ic, .topic-card.tk.still .tk-name,
+    .tg-still .topic-card.tk h3, .tg-still .topic-card.tk .tk-ic, .tg-still .topic-card.tk .tk-name { animation: none; }
+    .topic-card.tk.still .tk-name, .tg-still .topic-card.tk .tk-name { background-position: 0 0; }
+    /* Every track's name looks embossed, raised off its pill (a light edge above, a soft shadow below), and the pill is gently
+       bevelled (a highlight along its top, a shade along its foot). (It was the Legal VA Foundational Track's alone.) */
+    .topic-card.tk .tk-name { filter: drop-shadow(0 -1px 0 rgba(255,255,255,.95)) drop-shadow(0 1.5px 0 rgba(30, 58, 138,.28)) drop-shadow(0 3px 3px rgba(30, 58, 138,.22)); }
+    .topic-card.tk h3, .topic-card.tk.soon h3 { box-shadow: inset 0 2px 0 rgba(255,255,255,.95), inset 0 -3px 6px rgba(30, 58, 138,.12), 0 4px 10px -4px rgba(30, 58, 138,.35) !important; }
+    /* 🎨 One colour per set of playbooks, so the Index reads calm (each track had its own): Personal Injury in LSH navy-blue,
+       Cross-Practice in deep teal, Beyond-Legal Skills in bronze. The name's ink (--tk-ink) follows from it. */
+    .tg-pi .topic-card.tk { --tk: #2563eb !important; }
+    .tg-cross .topic-card.tk { --tk: #0f5f66 !important; }
+    .tg-beyond .topic-card.tk { --tk: #8a4b12 !important; }
+    /* ✨ each title a shiny metallic gradient in its set's colour (one hue per set, so the page isn't a fiesta): light at the
+       top, the set's ink through the middle, deeper at the foot, with a bright band across it; still, no animation */
+    .topic-card.tk .tk-name { background: linear-gradient(180deg, color-mix(in srgb, var(--tk) 82%, #fff) 0%, var(--tk-ink) 45%, color-mix(in srgb, var(--tk-ink) 70%, #000) 100%) !important;
+        background-size: 100% 100% !important; background-position: 0 0 !important; -webkit-background-clip: text !important; background-clip: text !important;
+        color: transparent !important; -webkit-text-fill-color: transparent !important; animation: none !important;
+        filter: none !important; }   /* no emboss shadow behind the gradient: it showed through the letters as a faded double */
+    /* ▪ The track-name pill, simplified: a plain black frame on white, no coloured border, sheen or glow (the name keeps its colour) */
+    .topic-card h3, .topic-card.tk h3, .topic-card.soon h3, .topic-card.tk.soon h3 { border: 2px solid #111827; background: #fff; box-shadow: none; animation: none; }
+    /* ▬ No pill inside the card: the track's name sits straight on the card, whose outer frame is the only border, with one
+       subtle line under it between the title and the status / action row. */
+    #idx-topics .topic-card h3 { border: 0 !important; border-bottom: 1px solid rgba(30, 58, 138,.16) !important; border-radius: 0 !important;
+        background: none !important; box-shadow: none !important; padding: 2px 4px clamp(6px, .9vh, 10px) !important; }
+    /* the line under the name, clearer: 2px LSH navy (it was gold, and a faint 1px grey before that) */
+    #idx-topics .topic-card h3 { border-bottom: 2px solid #1e3a8a !important; }
+    /* 🎨 The emblem, big, on the card's left the full height of the card (in a soft tile of the set's colour); the name beside it,
+       left-aligned; Available / Coming Soon moved aside to the right, beside Enter Program (Free Upskill just before them). */
+    #idx-topics .topic-card.tk { grid-template-columns: auto minmax(0, 1fr) auto auto auto !important; grid-template-rows: minmax(0, 1fr) auto !important;
+        grid-template-areas: "icon title title title title" "icon . free status action" !important; column-gap: 10px !important; }
+    #idx-topics .topic-card.tk .tk-big { grid-area: icon; align-self: stretch; display: flex; align-items: center; justify-content: center; aspect-ratio: 1 / 1;
+        height: 100%; min-height: 0; font-size: clamp(26px, 4.2vh, 46px); line-height: 1; border-radius: 12px;
+        background: linear-gradient(160deg, #fff, color-mix(in srgb, var(--tk, #1e3a8a) 12%, #fff)); border: 1.5px solid color-mix(in srgb, var(--tk, #1e3a8a) 30%, #fff);
+        box-shadow: inset 0 1px 0 #fff, 0 4px 10px -6px color-mix(in srgb, var(--tk, #1e3a8a) 50%, transparent); }
+    #idx-topics .topic-card.tk .tk-big img { display: block; width: 1.1em; height: 1.1em; }
+    #idx-topics .topic-card.tk h3 { justify-content: flex-start !important; text-align: left; padding-left: 2px !important; }
+    #idx-topics .topic-card.tk .topic-status { grid-area: status; justify-self: end; }
+    #idx-topics .topic-card.tk .topic-action-btn { grid-area: action; justify-self: end; }
+    #idx-topics .topic-card.tk .topic-free { grid-area: free; justify-self: end; }
+    /* Beyond-Legal Skills' cards are five across (narrower): their chips and Enter Program a little tighter so they never clip */
+    #idx-topics .tg-beyond .topic-card.tk { column-gap: 6px !important; }
+    #idx-topics .tg-beyond .topic-card .topic-action-btn, #idx-topics .tg-beyond .topic-card .topic-status, #idx-topics .tg-beyond .topic-card .topic-free {
+        letter-spacing: .01em !important; padding-left: 8px !important; padding-right: 8px !important; }
+    #idx-topics .topic-card .topic-action-btn, #idx-topics .topic-card .topic-status, #idx-topics .topic-card .topic-free { min-width: max-content; max-width: none; }   /* never clipped */
+    @media (max-width: 1700px) { #idx-topics .tg-beyond .topic-card.tk:has(.topic-action-btn.primary) .topic-status { display: none; } }   /* a laptop: an open track's gold frame and Enter Program say it's available */
+    /* ▬ the chips and Enter Program never ride up over the line under the name: the name's row never shrinks below the name
+       (on a short window, or with a font a little taller, the squeezed row let the name push the line down onto them), and
+       the chips keep a clear gap under the line */
+    #idx-topics .topic-card.tk { grid-template-rows: minmax(0, 1fr) max-content !important; row-gap: 7px !important; }
+    /* (the name sits at the foot of its row: a font that sets a little taller grows the name up into the card's top padding,
+       never down onto the chips, so the line under it always keeps the gap above them) */
+    #idx-topics .topic-card.tk h3 { padding-bottom: 4px !important; align-self: end; }
+    #idx-topics .topic-card.tk .topic-status, #idx-topics .topic-card.tk .topic-action-btn, #idx-topics .topic-card.tk .topic-free { margin-top: 0 !important; min-height: max-content; align-self: end; }
+    /* a laptop-height window: Beyond-Legal's two-line names a little tighter, so the name, its line and the chips all fit */
+    @media (max-height: 860px) {
+        #idx-topics .tg-beyond .topic-card.tk .tk-name { line-height: 1.08 !important; padding-top: 0 !important; padding-bottom: .08em !important; margin: 0 !important; }
+        #idx-topics .tg-beyond .topic-card.tk h3 { padding-top: 0 !important; padding-bottom: 3px !important; }
+        #idx-topics .tg-beyond .topic-card.tk { row-gap: 6px !important; }
+    }
+    @media (max-height: 760px) {
+        #idx-topics .tg-beyond .topic-card.tk h3 { font-size: 13px !important; }
+        #idx-topics .topic-card.tk h3 { padding-bottom: 3px !important; }
+    }
+    .topic-card.soon .tk-big { filter: grayscale(.35); }
+    @media (prefers-reduced-motion: reduce) { .tk-name, .topic-card.tk.live h3, .topic-card.tk.live .tk-ic { animation: none; } .tk-name { background-position: 0 0; } }
+    .topic-status { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; padding: 3px 9px; border-radius: 999px; display: inline-block; width: fit-content; }
+    .topic-status.approved { background: #f0fdf4; color: #166534; }
+    .topic-status.passed { background: #f5f3ff; color: #5b21b6; }
+    .topic-status.pending { background: #fffbeb; color: #b45309; }
+    .topic-status.locked { background: #f1f5f9; color: #334155; }
+    .topic-status.denied { background: #fef2f2; color: #b91c1c; }
+    /* ✨ The card's outline, as on the LSH course cards: a thick rounded frame, navy along the top fading to gold at the bottom.
+       Nothing inside the card changes. A Coming Soon card's frame is the same, softer. */
+    #idx-topics .topic-card { border: 4px solid transparent; border-radius: 18px;
+        background: linear-gradient(#fff, #fff) padding-box, linear-gradient(180deg, #1e3a8a 0%, #2c3360 30%, #a8692f 78%, #c9a227 100%) border-box;
+        box-shadow: 0 16px 30px -16px rgba(30, 58, 138,.45), 0 4px 10px -6px rgba(30, 58, 138,.2); }
+    #idx-topics .topic-card.soon { background: linear-gradient(rgba(255,255,255,.9), rgba(255,255,255,.9)) padding-box, linear-gradient(180deg, rgba(30, 58, 138,.55) 0%, rgba(201, 162, 39,.55) 100%) border-box; box-shadow: none; }
+    .topic-status.suspended, .topic-status.suspended-passed { background: #eef2ff; color: #3730a3; }
+    .topic-action-btn {
+        margin-top: auto; padding: 5px 14px; border-radius: 999px; border: none; font-weight: 700; font-size: 10.5px;
+        text-transform: uppercase; letter-spacing: 0.03em; text-align: center; text-decoration: none; cursor: pointer;
+    }
+    .topic-action-btn.primary { background: var(--navy); color: #f5c451; }   /* Enter Program: navy with gold words (the Index's accents are gold) */
+    .topic-action-btn.request { background: var(--orange); color: #0f172a; }
+    .topic-action-btn.disabled { background: #f1f5f9; color: #334155; cursor: default; }
+    /* 📬 Your Daily Digest: the Flash Cards card is one button that opens today's card in a popup (the popup's styles are below). */
+    .tool-card { padding: clamp(6px, 1vh - 2px, 12px); }
+    .tool-card .dd-open { grid-column: 1 / -1; grid-row: 1 / -1; align-self: stretch; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(4px, .8vh, 9px);
+        border: 2px solid #ecc98a; border-radius: 10px; background: linear-gradient(135deg, #fffdf7 0%, #fdf2dc 45%, #f7dfb0 100%); color: var(--navy-deep); cursor: pointer; font: inherit; padding: 6px 10px; box-shadow: inset 5px 0 0 var(--orange); transition: transform .15s ease, box-shadow .15s ease; }
+    .tool-card .dd-open:hover { transform: translateY(-2px); box-shadow: inset 5px 0 0 var(--orange), 0 10px 20px -12px rgba(160,100,30,.45); }
+    /* no inner pill: the button fills the card with no frame, fill or edge of its own (the card's own frame is the only one) */
+    .tool-card:has(.dd-open) { padding: 0; }
+    .tool-card .dd-open { border: 0 !important; background: transparent !important; box-shadow: none !important; border-radius: inherit; padding: 8px 12px; }
+    .tool-card .dd-open:hover { transform: none; background: rgba(245,196,81,.10) !important; }
+    .tool-card .dd-open:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+    .dd-open .dd-t { font-size: clamp(13px, 1.9vh, 20px); font-weight: 900; letter-spacing: .01em; white-space: nowrap; }
+    .dd-open .dd-c { font-size: clamp(10.5px, 1.3vh, 13px); font-weight: 800; color: #1e3a8a; background: linear-gradient(180deg, #fde7b0 0%, #f5c451 50%, #e0a43a 100%); border-radius: 999px; padding: 3px 14px; white-space: nowrap; }
+    /* The popup: today's one card (flashcards-data.js one()), a daily dose rather than a stack, in the banners' elite look:
+       a navy header with the gold title, the question, and the answer
+       shown straight away (no Reveal button). */
+    #dd-pop { position: fixed; inset: 0; z-index: 9000; display: none; align-items: center; justify-content: center; background: rgba(6,10,22,.62); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); padding: 16px; }
+    #dd-pop.open { display: flex; }
+    #dd-pop .dd-box { width: min(680px, 100%); max-height: calc(100vh - 32px); overflow-y: auto; border-radius: 18px; background: #fffdf8; border: 1px solid rgba(245,196,81,.55);
+        box-shadow: 0 0 0 1px rgba(11, 31, 94,.9), 0 30px 70px -24px rgba(0,0,0,.75), 0 0 40px -18px rgba(245,196,81,.55); animation: dd-in .22s ease-out; }
+    @keyframes dd-in { from { opacity: 0; transform: translateY(10px) scale(.98); } to { opacity: 1; transform: none; } }
+    #dd-pop .dd-head { position: relative; padding: 18px 22px 14px; background: linear-gradient(135deg, var(--navy-deep), var(--navy) 55%, var(--navy-mid)); border-bottom: 2px solid var(--orange); color: #fff; }
+    #dd-pop .dd-head::after { content: ""; position: absolute; left: 22px; right: 22px; bottom: -2px; height: 2px; background: linear-gradient(90deg, transparent, #f5c451, transparent); }
+    #dd-pop h2 { margin: 0; font-size: 22px; font-weight: 900; letter-spacing: .04em; text-transform: uppercase;
+        background: linear-gradient(180deg, #ffffff 0%, #fde7b0 45%, #f5c451 75%, #e0a43a 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+    #dd-pop .dd-sub { margin: 4px 0 0; color: #c7d2fe; font-size: 13px; font-weight: 600; }
+    #dd-pop .dd-x { position: absolute; top: 12px; right: 12px; width: 34px; height: 34px; border-radius: 999px; border: 1px solid rgba(255,255,255,.28); background: rgba(255,255,255,.06); color: #fff; font-size: 16px; line-height: 1; cursor: pointer; }
+    #dd-pop .dd-x:hover { background: rgba(255,255,255,.16); }
+    #dd-pop .dd-body { padding: 20px 22px 6px; }
+    #dd-pop .dd-deck { display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #5b21b6; background: #fff3e0; border: 1px solid #ddd6fe; border-radius: 999px; padding: 3px 11px; }
+    #dd-pop .dd-q { margin: 12px 0 16px; font-size: 19px; font-weight: 800; color: var(--navy-deep); line-height: 1.35; }
+    #dd-pop .dd-show { display: inline-flex; align-items: center; gap: 6px; border: 0; border-radius: 999px; padding: 9px 20px; font: inherit; font-size: 13.5px; font-weight: 900; letter-spacing: .03em; cursor: pointer; color: #0b1f5e;
+        background: linear-gradient(180deg, #fde7b0, #f5c451 55%, #e0a43a); box-shadow: 0 8px 18px -10px rgba(224,164,58,.9); transition: transform .12s ease; }
+    #dd-pop .dd-show:hover { transform: translateY(-1px); }
+    #dd-pop .dd-show:focus-visible, #dd-pop .dd-x:focus-visible, #dd-pop .dd-foot a:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+    #dd-pop .dd-a { margin: 0; font-size: 15.5px; font-weight: 600; color: #1e293b; line-height: 1.55; background: linear-gradient(180deg, #ffffff, #fbf6ea); border: 1px solid #f1e3c2; border-left: 4px solid #e0a43a; border-radius: 10px; padding: 12px 14px; animation: dd-in .2s ease-out; }
+    #dd-pop .dd-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 14px 22px 18px; color: #64748b; font-size: 12.5px; }
+    #dd-pop .dd-foot b { color: var(--navy-deep); }
+    #dd-pop .dd-foot a { font-size: 13px; font-weight: 800; color: var(--navy-deep); text-decoration: none; border-bottom: 1.5px solid #f5c451; }
+    @media (max-width: 520px) { #dd-pop .dd-head, #dd-pop .dd-body, #dd-pop .dd-foot { padding-left: 16px; padding-right: 16px; } #dd-pop h2 { font-size: 19px; padding-right: 36px; } #dd-pop .dd-q { font-size: 17px; } }
+    @media (prefers-reduced-motion: reduce) { #dd-pop .dd-box, #dd-pop .dd-a { animation: none; } }
+    .sim-banner { display: flex; align-items: center; gap: 16px; background: linear-gradient(135deg, var(--navy-deep), var(--navy-mid)); color: #fff; border-radius: 18px; padding: 18px 22px; margin-bottom: 28px; text-decoration: none; box-shadow: 0 10px 24px -14px rgba(11, 31, 94,.6); }
+    .sim-banner:hover { transform: translateY(-2px); }
+    .sim-banner-tx .tm { font-size: calc(.72em + 2pt); font-weight: 900; letter-spacing: 0; margin-left: .08em; vertical-align: baseline; position: relative; top: -.62em; line-height: 0; color: #f5c451; -webkit-text-fill-color: #f5c451; }   /* ™ on each tool's name: larger, in gold */
+    .sim-banner-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 10px; }
+    .sim-banner-row .sim-banner { margin-bottom: 0; padding: 10px 12px; gap: 10px; border-radius: 14px; }
+    /* The name alone — these are signposts to four tools, not the tools'
+       documentation. The blurb lives on the title attribute, so it is still
+       one hover away, and the name gets the room it used to take. */
+    .sim-banner-row .sim-banner-ic { width: 38px; height: 38px; border-radius: 10px; font-size: 19px; }
+    .sim-banner-row .sim-banner-tx b { font-size: 16px; line-height: 1.25; }
+    .sim-banner-row .sim-banner-go { font-size: 10.5px; padding: 6px 10px; }
+    /* Bigger names and a little life: the tool's name grows (it still fits inside the
+       icon's height, so the banner is no taller and the page keeps its one-screen fit), a
+       light sweep crosses each banner in turn, the icon breathes with an orange glow, and
+       hovering lifts the banner, lights its edge and nudges the Open arrow. All motion
+       stops for anyone who asks their system for reduced motion. */
+    .sim-banner-row .sim-banner { position: relative; overflow: hidden; isolation: isolate;
+        outline: 1px solid rgba(196, 181, 253,.28); outline-offset: -1px;
+        transition: transform .22s ease, box-shadow .22s ease, outline-color .22s ease; }
+    .sim-banner-row .sim-banner::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+        background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,.13) 48%, rgba(196, 181, 253,.18) 52%, transparent 65%);
+        background-size: 250% 100%; background-position: 130% 0; animation: sb-sweep 7s ease-in-out infinite; }
+    .sim-banner-row .sim-banner:nth-child(2)::before { animation-delay: 1.75s; }
+    .sim-banner-row .sim-banner:nth-child(3)::before { animation-delay: 3.5s; }
+    .sim-banner-row .sim-banner:nth-child(4)::before { animation-delay: 5.25s; }
+    @keyframes sb-sweep { 0%, 55% { background-position: 130% 0; } 85%, 100% { background-position: -30% 0; } }
+    /* Each tool's name in a white-to-gold gradient (the text is the gradient: background-clip), its glow a drop shadow
+       so it reads on the navy. */
+    .sim-banner-row .sim-banner-tx b { font-size: 21px; font-weight: 900; letter-spacing: .09em; line-height: 1.15;
+        background: linear-gradient(180deg, #ffffff 0%, #fde7b0 45%, #f5c451 75%, #e0a43a 100%); -webkit-background-clip: text; background-clip: text;
+        color: transparent; -webkit-text-fill-color: transparent; filter: drop-shadow(0 0 10px rgba(245,196,81,.30)) drop-shadow(0 2px 2px rgba(0,0,0,.45)); }
+    .sim-banner-row .sim-banner-go { font-size: 12.5px; font-weight: 900; padding: 6px 12px;
+        box-shadow: 0 0 0 0 rgba(224,164,58,.6); animation: sb-go 2.8s ease-out infinite; transition: transform .2s ease; }
+    @keyframes sb-go { 0% { box-shadow: 0 0 0 0 rgba(224,164,58,.6); } 70%, 100% { box-shadow: 0 0 0 9px rgba(224,164,58,0); } }
+    .sim-banner-row .sim-banner-ic { font-size: 21px; box-shadow: 0 0 0 rgba(167, 139, 250,0); animation: sb-ic 3.2s ease-in-out infinite; }
+    .sim-banner-row .sim-banner:nth-child(2) .sim-banner-ic { animation-delay: .8s; }
+    .sim-banner-row .sim-banner:nth-child(3) .sim-banner-ic { animation-delay: 1.6s; }
+    .sim-banner-row .sim-banner:nth-child(4) .sim-banner-ic { animation-delay: 2.4s; }
+    @keyframes sb-ic { 0%, 100% { transform: translateY(0) scale(1); box-shadow: 0 0 0 rgba(167, 139, 250,0); }
+        50% { transform: translateY(-2px) scale(1.06); box-shadow: 0 0 16px rgba(167, 139, 250,.55); } }
+    .sim-banner-row .sim-banner:hover, .sim-banner-row .sim-banner:focus-visible { transform: translateY(-3px);
+        outline-color: rgba(196, 181, 253,.9); box-shadow: 0 16px 30px -14px rgba(11, 31, 94,.75), 0 0 0 2px rgba(167, 139, 250,.45), 0 0 22px rgba(167, 139, 250,.35); }
+    .sim-banner-row .sim-banner:hover .sim-banner-go { transform: translateX(3px); }
+    /* the tool banners stand still: no shimmer across them, no pulse on Open, no bobbing icon (the hover lift stays) */
+    .sim-banner-row .sim-banner::before, .sim-banner-row .sim-banner-go, .sim-banner-row .sim-banner-ic { animation: none !important; }
+    @media (prefers-reduced-motion: reduce) {
+        .sim-banner-row .sim-banner::before, .sim-banner-row .sim-banner-go, .sim-banner-row .sim-banner-ic { animation: none; }
+        .sim-banner-row .sim-banner, .sim-banner-row .sim-banner-go { transition: none; }
+    }
+    @media (max-width: 1150px) { .sim-banner-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 620px) { .sim-banner-row { grid-template-columns: 1fr; } }
+    .sim-banner-ic { width: 48px; height: 48px; border-radius: 14px; background: rgba(167, 139, 250,.18); border: 1px solid rgba(196, 181, 253,.45); display: flex; align-items: center; justify-content: center; font-size: 24px; flex-shrink: 0; }
+    .sim-banner-tx { flex: 1; min-width: 0; text-align: center; } .sim-banner-tx b { display: block; font-size: 16px; text-transform: uppercase; letter-spacing: .06em; } .sim-banner-tx span { font-size: 13px; color: #c7d2fe; }
+    .sim-banner-go { background: linear-gradient(180deg, #fde7b0 0%, #f5c451 50%, #e0a43a 100%); color: #1e3a8a; font-weight: 800; font-size: 12px; border-radius: 999px; padding: 8px 16px; white-space: nowrap; }
+
+    /* The top bar: the LSH logo, the page's name, and the pill bar (trainees, visitors, or the admin bar). */
+    .idx-top { --brand-panel: 200px; --brand-panel-sm: 162px; position: relative; z-index: 5; gap: 20px; padding: 8px 28px; background: var(--navy); border-bottom: 2px solid #e0a43a; }   /* a gold rule under the bar */
+    .idx-brand { flex-shrink: 0; margin-right: 72px; }
+    body .idx-top .idx-logo { height: 84px; width: auto; aspect-ratio: 646 / 397; display: block; }   /* the vector logo (sharp at any size), a size bigger */
+    .idx-title { flex: 0 1 auto; margin: 0 auto 0 0; font-size: clamp(16px, 2vw, 28px); font-weight: 900; letter-spacing: .08em; text-transform: uppercase; color: #fff; white-space: nowrap; }
+    .idx-title span { background: linear-gradient(180deg, #fff3cf 0%, #f5c451 50%, #e0a43a 100%); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }   /* "Index" in LSH gold */
+    .idx-user { gap: 6px; }
+    .idx-user .pn-pill { font-size: 11.5px !important; padding: 5px 10px !important; }
+    .idx-user .pn-back { font-size: 12px; font-weight: 700; padding: 5px 10px !important; }
+    @media (max-width: 1400px) { .idx-title { white-space: normal; max-width: 11em; line-height: 1.1; } }
+    @media (max-width: 900px) { .idx-top { flex-wrap: wrap; } .idx-title { order: 2; flex-basis: auto; } .idx-user { order: 3; width: 100%; justify-content: flex-start; } }
+    .pn-trainee-view { position: relative; z-index: 5; }
+
+    /* Desktop: the program cards fill the screen. The page is one screen tall; the space left under the
+       banners goes to the groups by their number of rows of cards (style --rows, set in groupedTopicsHtml),
+       and every row of cards stretches to share it, so the cards are as big as the screen allows. */
+    @media (min-width: 1001px) and (min-height: 700px) {
+        body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
+        .idx-wrap { flex: 1 1 auto; min-height: 0; width: 100%; box-sizing: border-box; display: flex; flex-direction: column; }
+        #idx-topics { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+        #idx-topics .topic-group:last-child { margin-bottom: 0; }
+        #idx-topics .topic-group { flex: var(--rows, 1) 1 auto; min-height: 0; display: flex; flex-direction: column; }
+        /* Beyond-Legal Skills' cards shorter (their group is only as tall as its cards need), and the room goes to a bigger
+           top bar: more air above and below, the page's name a size up */
+        /* every card the same height in all three sets (each set is two rows of cards): the groups share the height equally,
+           so Beyond-Legal's cards are no taller than the others and the Personal Injury and Cross-Practice cards get their room */
+        #idx-topics .topic-group, #idx-topics .topic-group.tg-beyond { flex: var(--rows, 1) 1 0 !important; }
+        body .idx-top { padding-top: 14px; padding-bottom: 14px; }
+        body .idx-title { font-size: clamp(20px, 2.35vw, 36px); }
+        @media (max-width: 1400px) { body .idx-title { font-size: clamp(18px, 1.75vw, 24px); white-space: nowrap; max-width: none; } }   /* a laptop: one line, beside the admin bar */
+        #idx-topics .topic-group .topic-grid { flex: 1 1 auto; min-height: 0; grid-auto-rows: minmax(0, 1fr); }
+        /* min-height:0 on the card and its title: without it a row can never shrink below the
+           card's own content, so on a screen that is a little too short the last group was
+           clipped by the body's overflow:hidden instead of the rows giving up their spare air. */
+        #idx-topics .topic-card { grid-template-rows: minmax(0, 1fr) auto; align-content: stretch; min-height: 0; overflow: hidden; padding-top: 6px; padding-bottom: 6px; row-gap: 5px; }   /* ★ the card's spare height goes to the name's pill, not to padding */
+        #idx-topics .topic-card h3 { align-self: stretch; display: flex; align-items: center; justify-content: center; min-height: 0; font-size: calc(clamp(13px, 1.95vh, 21px) + 1pt); padding: .45em 1em; line-height: 1.1; }   /* the pill's air in step with the name, so it never looks crammed */
+        /* ✦ Beyond-Legal Skills, the highlight lessons: their names a size down, with room either side, so that row doesn't look crammed */
+        #idx-topics .tg-beyond .topic-card h3 { font-size: calc(clamp(13px, 1.55vh, 17px) + 1pt); padding-left: 14px; padding-right: 14px; }
+        #idx-topics .topic-action-btn { font-size: clamp(9.5px, 1.05vh, 11.5px); padding: clamp(4px, 0.6vh, 7px) clamp(11px, 1vw, 16px); }
+        #idx-topics .topic-status { font-size: clamp(9.5px, 1.1vh, 12px); padding: 3px 10px; }
+    }
+    /* A shorter screen (desktop, under 940px tall): the card's height is what limits the name's pill, so the card gives it
+       the room: less padding top and bottom, a gap of 4px, and a slimmer Available / Enter Program row. */
+    @media (min-width: 1001px) and (min-height: 700px) and (max-height: 940px) {
+        #idx-topics .topic-card { padding-top: 5px; padding-bottom: 5px; row-gap: 4px; }
+        #idx-topics .topic-action-btn { padding-top: 3px; padding-bottom: 3px; line-height: 1.15; }
+        #idx-topics .topic-status { padding-top: 2px; padding-bottom: 2px; line-height: 1.15; }
+    }
+
+    /* Short screens. The target now is the whole directory on one screen: the top bar, the
+       four tools and all three groups of programs, with nothing cut off and nothing overlapping.
+       The base above fits a 900px-tall screen; these steps buy back what a 864px, 800px and
+       720px one needs. The words are all still there, with less air around them — except the
+       hero's strap-line, which repeats what the page obviously is, and the banners', whose
+       full text is on hover.*/
+    @media (max-height: 940px) {
+        .idx-wrap { padding: 10px 24px 10px; }
+        .idx-top { padding: 6px 24px; }
+        body .idx-top .idx-logo { height: 70px; }
+        .sim-banner-row { gap: 9px; margin-bottom: 9px; }
+        .sim-banner-row .sim-banner { padding: 9px 11px; }
+        .topic-card { padding: 8px 10px; gap: 6px; }
+    }
+    @media (max-height: 800px) {
+        .idx-top { padding: 5px 22px; gap: 16px; }
+        body .idx-top .idx-logo { height: 60px; }
+        .idx-user .pn-pill { font-size: 10.5px !important; padding: 4px 8px !important; }
+        .sim-banner-row { gap: 8px; margin-bottom: 8px; }
+        .sim-banner-row .sim-banner { padding: 7px 10px; gap: 9px; }
+        .sim-banner-row .sim-banner-ic { width: 32px; height: 32px; font-size: 16px; }
+        .sim-banner-row .sim-banner-tx b { font-size: 18px; }
+        .sim-banner-row .sim-banner-go { font-size: 11.5px; padding: 5px 10px; }
+        .topic-group { margin-bottom: 9px; }
+        .topic-group-head { margin-bottom: 5px; }
+        .topic-group-head h2 { font-size: 14px; padding: 3px 16px; }
+        .topic-grid { gap: 8px; }
+        .topic-card { padding: 7px 9px; gap: 5px; }
+        .topic-card h3 { font-size: 12px; padding: 5px 7px; }
+        .topic-action-btn { padding: 4px 11px; font-size: 9.5px; }
+        .topic-status { font-size: 9.5px; padding: 3px 8px; }
+    }
+    @media (max-height: 730px) {
+        .idx-wrap { padding: 8px 20px 8px; }
+        .idx-top { padding: 8px 20px; }
+        body .idx-top .idx-logo { height: 52px; }
+        .sim-banner-row { gap: 7px; margin-bottom: 7px; }
+        .sim-banner-row .sim-banner { padding: 6px 9px; }
+        .topic-grid { gap: 7px; }
+        .topic-group { margin-bottom: 7px; }
+        .topic-card { padding: 6px 8px; gap: 4px; }
+        .topic-card h3 { font-size: 11.5px; padding: 4px 6px; }
+    }
+    /* Every track's name pill: square-cornered, and never squeezed thinner than 34px when a short screen makes the cards give up height. */
+    .topic-card h3 { border-radius: 6px; }
+    #idx-topics .topic-card h3 { min-height: 34px; }
+    @media (min-width: 1001px) and (min-height: 700px) {
+        /* a row of cards is never shorter than a 34px pill, its status row and the card's own frame need (34 + 17 + 4 + 10 + 8),
+           so the pill can't cover the status */
+        #idx-topics .topic-group .topic-grid { grid-auto-rows: minmax(73px, 1fr); }
+    }
+    /* A short desktop screen: the footer, the tool banners and the gaps between the groups give up a little height,
+       so the cards keep their 34px pills and the page still fits one screen. */
+    @media (min-width: 1001px) and (min-height: 700px) and (max-height: 800px) {
+        body .lsh-footer { padding-top: 5px; padding-bottom: 5px; font-size: 13px; }
+        .sim-banner-row { margin-bottom: 5px; }
+        .sim-banner-row .sim-banner { padding-top: 4px; padding-bottom: 4px; }
+        .sim-banner-row .sim-banner-ic { width: 28px; height: 28px; }
+        .topic-group { margin-bottom: 8px; }
+        .topic-group-head { margin-bottom: 3px; }
+        .topic-grid { row-gap: 5px; }
+    }
+</style>
+<script src="/portal-nav.js"></script>
+<script src="/flashcards-data.js"></script>
+<script src="/online-now.js"></script>
+<link rel="stylesheet" href="/theme.css">
+</head>
+<body>
+<script>
+    // Trainees and admins sign in on this portal, so their session is kept. Anything else (a malformed
+    // or leftover record) is dropped, so it can't change what this page shows.
+    (function () {
+        try {
+            [sessionStorage, localStorage].forEach(function (st) {
+                const raw = st.getItem('LSH_SESSION_V1');
+                if (!raw || raw === 'null') return;
+                const s = JSON.parse(raw);
+                if (!s || (s.userType !== 'Admin' && s.userType !== 'Trainee')) st.removeItem('LSH_SESSION_V1');
+            });
+        } catch (e) {}
+    })();
+</script>
+
+<!-- Announcement ticker: the admin broadcast, now visible to trainees here on the
+     LSH Academy Index (it used to appear only on the admin screen). Filled by
+     app.js: loadAnnouncement() → #ticker-text, refreshClock() → #live-clock. -->
+<div class="idx-ticker-bar no-print">
+    <div class="top-ticker-mini" id="announcement-ticker">
+        <span class="tag" id="announcement-tag">Announcement:</span>
+        <div class="ticker-viewport">
+            <div class="ticker-track" id="ticker-track"><span id="ticker-text">Welcome to LSH Nexus.</span></div>
+        </div>
+    </div>
+    <div class="top-clock">
+        <span id="live-clock">--:--:--</span>
+        <select id="tz-select" onchange="refreshClock()" aria-label="Time zone">
+            <option value="Asia/Manila">Manila (PHT)</option>
+            <option value="UTC">UTC</option>
+            <option value="America/New_York">New York (ET)</option>
+            <option value="America/Los_Angeles">Los Angeles (PT)</option>
+        </select>
+    </div>
+</div>
+
+<div class="idx-top">
+    <h1 class="idx-title" id="idx-heading">LSH Academy <span>Index</span></h1>
+    <div class="idx-user" id="idx-user">
+        <script>document.write(PortalNav.traineeHtml('', { back: '/index.html?stay=1' }));</script>
+        <a class="pn-pill" href="/admin-login.html" title="Admin monitoring (sign-in required)">Admin</a>
+    </div>
+</div>
+
+<div class="idx-wrap">
+    <div class="sim-banner-row">
+    <a class="sim-banner" href="/kb.html">
+        <span class="sim-banner-ic">📚</span>
+        <span class="sim-banner-tx" title="Official SOPs and resources, plus tips, guides and lessons shared by LSH VAs. Search it, and share what you know."><b>LSH Atlas<sup class="tm" aria-label="trademark">™</sup></b></span>
+        <span class="sim-banner-go">Open →</span>
+    </a>
+    <a class="sim-banner" href="/simulators.html">
+        <span class="sim-banner-ic">🛠</span>
+        <span class="sim-banner-tx" title="Calls, live mock calls, calendaring, email, docketing, medical records requests and court e-filing: live and shared by every program. Chat is on the way."><b>LSH Elev8<sup class="tm" aria-label="trademark">™</sup></b></span>
+        <span class="sim-banner-go">Open →</span>
+    </a>
+    <a class="sim-banner" id="ring-banner" href="/api/launch?tool=ringchannel" target="_blank" rel="noopener">
+        <span class="sim-banner-ic">☎</span>
+        <span class="sim-banner-tx" title="Mock calls on your training phone, with your trainer or a 🤖 AI caller: it rings, you answer, take the note, and the call is recorded and reviewed. Reception, Calendar and Intake. Use a headset. You are signed in from the Portal."><b>LSH CommX<sup class="tm" aria-label="trademark">™</sup></b></span>
+        <span class="sim-banner-go">Open →</span>
+    </a>
+    <a class="sim-banner" id="cms-banner" href="/api/launch?tool=cms" target="_blank" rel="noopener">
+        <span class="sim-banner-ic">🗂</span>
+        <span class="sim-banner-tx" title="LSH CaseWorX, the practice CMS every program uses: mock case files, the scored Front Desk Drill and your own practice cases. You are signed in from the Portal; your work is saved for your trainer."><b>LSH CaseWorX<sup class="tm" aria-label="trademark">™</sup></b></span>
+        <span class="sim-banner-go">Open →</span>
+    </a>
+    </div>
+    <div id="idx-queue-wrap"></div>
+    <div id="idx-topics" class="topic-grid">
+        <div style="grid-column:1/-1; font-size:13px; color:#334155; padding:20px;">Loading programs...</div>
+    </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/4.2.1/jspdf.umd.min.js"></script>
+<script src="app.js"></script>
+<script src="portal.js"></script>
+<script src="/refresh-all.js"></script>
+<script src="/name-fit.js"></script>
+<script src="/tool-tips.js"></script>
+<script>
+    // The programs with their own site, which open through this portal's single sign-in (/api/launch): their own site has
+    // no trainee sign-in, and trainees come in with a signed ticket. The list comes with /api/topics (programs), from the
+    // Portal's one list of programs (functions/_programs.js; launch.js holds each one's address), so this page keeps no copy
+    // that could drift. Everything else in the topics table is reference-only ("Coming Soon") until its own site exists.
+    // Admins go through it too (no admin password again in the program).
+    let SSO_PROGRAMS = [];
+    // Opening a program asks the Portal to vouch for you (/api/launch), which needs a live Portal session. A Portal tab that sat in the
+    // background has its heartbeat slowed by the browser, so the session can look timed out right when you click. Wake it first, then go.
+    document.addEventListener('click', function (e) {
+        const a = e.target && e.target.closest ? e.target.closest('a[href^="/api/launch"]') : null;
+        if (!a || e.defaultPrevented || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey) return;
+        e.preventDefault();
+        const w = a.target === '_blank' ? window.open('', '_blank') : null;   // opened at once, so a popup blocker doesn't stop it
+        if (w) { try { w.opener = null; } catch (err) { /* keep going */ } }
+        const go = () => { if (w) w.location.href = a.href; else location.href = a.href; };
+        const ctl = typeof AbortController === 'function' ? new AbortController() : null;
+        const timer = setTimeout(() => { if (ctl) ctl.abort(); }, 3000);
+        let who = '';
+        try { const sess = typeof getSession === 'function' ? getSession() : null; who = (sess && (sess.fullName || sess.username)) || ''; } catch (err) { /* no name needed */ }
+        fetch('/api/heartbeat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'include', signal: ctl ? ctl.signal : undefined,
+            body: JSON.stringify({ fullName: who, currentCase: 'Opening a program' }) })
+            .catch(() => {}).finally(() => { clearTimeout(timer); go(); });
+    }, true);
+    // An admin in 👁 trainee view (Switch view) opens a program the way a trainee sees it, too (&view=trainee)
+    const programHref = (key) => SSO_PROGRAMS.includes(key) ? '/api/launch?program=' + encodeURIComponent(key) + (PortalNav.traineeView() ? '&view=trainee' : '') : null;
+
+    // Display names that replace the topics table's `name`, so a program can
+    // be renamed without editing the live database. topics_seed.sql carries
+    // the same names for new databases.
+    // Every card ends in "Track" (was "Playbook", and "Training" before that); the
+    // section badges above them say Playbooks.
+    const PROGRAM_NAMES = {
+        'STANDARD TRAINING': 'Legal VA Foundational Track',
+        // The live topics table still carries the old "CM Training" / "Revised CM Training"
+        // from before the rename; these put the full names on the cards without a migration.
+        'CM TRAINING': 'Case Management Track',
+        'REVISED CM TRAINING': 'Revised Case Management Track',
+        'EA  PA TRAINING-OUTSOURCED MANP': 'Executive/Personal Assistant Track',
+        'REVISED EA PA TRAINING': 'Revised Executive/Personal Assistant Track',
+        'CALENDAR MANAGEMENT TRAINING': 'Calendar Management Track',
+        'PROPERTY DAMAGE': 'Property Damage Claims Track',
+        'MEDSUM AND DEMAND': 'Medsum & Demand Track',
+        'LIEN NEGOTIATION': 'Lien Negotiator Track',
+        'HEALTH SUBRO': 'Health Subro Track',
+        'LIEN VERIFICATION': 'Lien Verification Track',
+        'LITIGATION': 'Litigation Track',
+        'MASS TORT': 'Mass Tort Track',
+        'BUSINESS LAW': 'Business Law Track',
+        'ESTATE PLANNING': 'Estate Planning Track',
+        'FAMILY LAW': 'Family Law Track',
+        'IMMIGRATION LAW': 'Immigration Law Track',
+        'INTELLECTUAL PROPERTY LAW': 'Intellectual Property Law Track',
+        'REAL ESTATE LAW': 'Real Estate Law Track',
+        'FREE UPSKILL PROGRAMS': 'Communication Mastery Track',
+        'SETTLEMENTS CLOSING': 'Closing Specialist Track',
+        'CLIENT INTERVIEW PREP': 'Client Matching Essentials Track',
+        'SOCIAL MEDIA MANAGEMENT': 'Social Media Management Track',
+        'BOOKKEEPING': 'Bookkeeping Track',
+        'LEAD GENERATION OUTREACH': 'Lead Generation & Outreach Track',
+        'AUTOMATION UPSKILL': 'Automation Upskill Track',
+        'WEBSITE MANAGEMENT': 'Website Management Track',
+        'FLASH CARDS': 'Flash Cards'
+    };
+
+    // 🎨 Each track's identity on the LSH Academy Index: [emblem, colour]. The colours are dark enough to read as text
+    // on the white card (the name is drawn in its track's colour, with a light shimmer passing over it).
+    const TRACK_LOOK = {
+        'STANDARD TRAINING': ['🧭', '#1d4ed8'], 'LIEN NEGOTIATION': ['🤝', '#b45309'], 'MEDSUM AND DEMAND': ['🩺', '#be123c'],
+        'CM TRAINING': ['🗂', '#0f766e'], 'REVISED CM TRAINING': ['🗂', '#0f766e'], 'PROPERTY DAMAGE': ['🏠', '#6d28d9'],
+        'HEALTH SUBRO': ['💊', '#7e22ce'], 'LIEN VERIFICATION': ['🔎', '#0369a1'], 'SETTLEMENTS CLOSING': ['💰', '#15803d'],
+        'LITIGATION': ['⚖️', '#334155'], 'MASS TORT': ['🏭', '#9f1239'], 'BUSINESS LAW': ['💼', '#1e40af'],
+        'ESTATE PLANNING': ['📜', '#92400e'], 'FAMILY LAW': ['👪', '#be185d'], 'IMMIGRATION LAW': ['🌎', '#0e7490'],
+        'INTELLECTUAL PROPERTY LAW': ['💡', '#6d28d9'], 'REAL ESTATE LAW': ['🏢', '#166534'],
+        'EA  PA TRAINING-OUTSOURCED MANP': ['🗓', '#a16207'], 'REVISED EA PA TRAINING': ['🗓', '#a16207'],
+        'FREE UPSKILL PROGRAMS': ['🚀', '#0e7490'], 'CLIENT INTERVIEW PREP': ['🎙', '#4338ca'], 'CALENDAR MANAGEMENT TRAINING': ['📅', '#1d4ed8'],
+        'SOCIAL MEDIA MANAGEMENT': ['📣', '#c026d3'], 'BOOKKEEPING': ['📒', '#4d7c0f'], 'LEAD GENERATION OUTREACH': ['🎯', '#dc2626'],
+        'AUTOMATION UPSKILL': ['⚡', '#ca8a04'], 'WEBSITE MANAGEMENT': ['🌐', '#2563eb']
+    };
+    // 🖼 Each emblem drawn from the site's own picture (img/tracks: Microsoft's Fluent emoji, MIT), not the computer's emoji
+    // font: Windows 10, Windows 11, a Mac and a phone each draw 🧭 differently, so two trainees saw two different Indexes.
+    const TRACK_IMG = { '🧭': 'compass', '🤝': 'handshake', '🩺': 'stethoscope', '🗂': 'dividers', '🏠': 'house', '💊': 'pill', '🔎': 'magnify',
+        '💰': 'moneybag', '⚖️': 'scale', '🏭': 'factory', '💼': 'briefcase', '📜': 'scroll', '👪': 'family', '🌎': 'globeam', '💡': 'bulb',
+        '🏢': 'office', '🗓': 'spiralcal', '🚀': 'rocket', '🎙': 'mic', '📅': 'calendar', '📣': 'megaphone', '📒': 'ledger', '🌐': 'globe' };
+    const TRACK_IMG_DIR = '/img/tracks/';
+    const emblem = (e) => TRACK_IMG[e] ? `<img src="${TRACK_IMG_DIR + TRACK_IMG[e]}.svg" alt="" width="32" height="32" decoding="async">` : e;
+    // Tracks taken off the Index (the trainer: "remove this"), even while the topics table still lists them.
+    const HIDDEN_TRACKS = ['LEAD GENERATION OUTREACH', 'AUTOMATION UPSKILL'];
+
+    // Programs shown on the index that aren't in the live topics table yet.
+    // Added to the list only when the database doesn't already have the key,
+    // so seeding it later (topics_seed.sql carries it) changes nothing here.
+    // Not in TOPIC_SEQUENCE: free programs aren't gated behind progression.
+    // It opens once it is in functions/_programs.js and launch.js (its own site).
+    const EXTRA_PROGRAMS = [
+        { key: 'FREE UPSKILL PROGRAMS', name: 'Communication Mastery Track', sort_order: 0 },
+        { key: 'LIEN NEGOTIATION', name: 'Lien Negotiator Track', sort_order: 13 },
+        { key: 'SETTLEMENTS CLOSING', name: 'Closing Specialist Track', sort_order: 13 },
+        { key: 'CLIENT INTERVIEW PREP', name: 'Client Matching Essentials Track', sort_order: 0 },
+        // Beyond-Legal Skills, Coming Soon (no site yet, so not in functions/_programs.js)
+        { key: 'SOCIAL MEDIA MANAGEMENT', name: 'Social Media Management Track', sort_order: 0 },
+        { key: 'BOOKKEEPING', name: 'Bookkeeping Track', sort_order: 0 },
+        { key: 'WEBSITE MANAGEMENT', name: 'Website Management Track', sort_order: 0 },
+        { key: 'FLASH CARDS', name: 'Flash Cards', sort_order: 0 }
+    ];
+    // Portal pages anyone can open from a card, with no access request: they live on this site.
+    // 🃏 Flash Cards: one flash card a day on its own card (decks in flashcards-data.js); flashcards.html has the full digest.
+    const PORTAL_TOOLS = { 'FLASH CARDS': '/flashcards.html' };
+    const toolCard = (t) => `
+                <div class="topic-card tool-card">
+                    <button type="button" class="dd-open" onclick="openDailyDigest()" aria-haspopup="dialog" title="Today's flash card: one a day, a few minutes of the legal industry">
+                        <span class="dd-t">📬 Your Daily Digest</span><span class="dd-c">Click Here</span>
+                    </button>
+                </div>`;
+    // 📬 Your Daily Digest: a daily dose, not a stack. One card a day (flashcards-data.js one(): the same card for everyone
+    // today, from the next deck in turn: Rules, Trivia, Terminologies, Process, FAQs), so trainees get familiar with the
+    // legal industry a little at a time without leaving their training. A Terminologies card asks what its term means;
+    // the answer (a short paragraph: what to do, why, and a tip) shows with the question (no Reveal button).
+    function openDailyDigest() {
+        const F = window.LSH_FLASHCARDS; if (!F) return;
+        let pop = document.getElementById('dd-pop');
+        if (!pop) {
+            pop = document.createElement('div'); pop.id = 'dd-pop'; pop.setAttribute('role', 'dialog'); pop.setAttribute('aria-modal', 'true'); pop.setAttribute('aria-labelledby', 'dd-title');
+            document.body.appendChild(pop);
+            pop.addEventListener('click', (ev) => { if (ev.target === pop || ev.target.closest('.dd-x')) closeDailyDigest();
+                const b = ev.target.closest('.dd-show'); if (b) { const a = b.nextElementSibling; a.hidden = false; b.remove(); } });
+            document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && pop.classList.contains('open')) closeDailyDigest(); });
+        }
+        const when = new Date().toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' });
+        const { deck, i } = F.one(), [q, a] = deck.cards[i], next = F.one(F.day() + 1).deck;
+        const ask = deck.id === 'terms' ? `What does “${q}” mean?` : q;
+        pop.innerHTML = `<div class="dd-box"><div class="dd-head"><h2 id="dd-title">📬 Your Daily Digest</h2><button type="button" class="dd-x" aria-label="Close">✕</button>
+                <p class="dd-sub">${escapeHtml(when)} · today's card, a minute of the legal industry</p></div>
+            <div class="dd-body"><span class="dd-deck">${escapeHtml(deck.icon + ' ' + deck.label)}</span><p class="dd-q">${escapeHtml(ask)}</p>
+                <p class="dd-a">${escapeHtml(a)}</p></div>
+            <div class="dd-foot"><span>A new card every day.</span><span>Tomorrow: <b>${escapeHtml(next.icon + ' ' + next.label)}</b></span></div></div>`;
+        pop.classList.add('open');
+        const x = pop.querySelector('.dd-x'); if (x) x.focus();
+    }
+    function closeDailyDigest() { const pop = document.getElementById('dd-pop'); if (pop) pop.classList.remove('open'); const b = document.querySelector('.tool-card .dd-open'); if (b) b.focus(); }
+    // Shown first on the index, ahead of the progression, with a "Free" badge.
+    const PINNED_PROGRAMS = ['FREE UPSKILL PROGRAMS'];
+    // Tracks whose card has no animation (the glow, the bobbing emblem and the shine over the name)
+    const STILL_TRACKS = ['STANDARD TRAINING', 'EA  PA TRAINING-OUTSOURCED MANP'];
+
+    // Fixed VA progression order — display order only now: the topics API
+    // no longer gates by sequence (its old gated copy is gone). Anything
+    // NOT in this list (Handouts, Training Tools and Resources, Other
+    // Resources) is reference material, not a gated training — always
+    // freely requestable regardless of progression.
+    const TOPIC_SEQUENCE = [
+        'STANDARD TRAINING', 'LITIGATION', 'MEDSUM AND DEMAND', 'CM TRAINING',
+        'EA  PA TRAINING-OUTSOURCED MANP', 'REVISED EA PA TRAINING', 'REVISED CM TRAINING',
+        'BUSINESS LAW', 'ESTATE PLANNING', 'FAMILY LAW',
+        'HEALTH SUBRO', 'IMMIGRATION LAW', 'INTELLECTUAL PROPERTY LAW', 'LIEN VERIFICATION', 'LIEN NEGOTIATION', 'SETTLEMENTS CLOSING',
+        'MASS TORT', 'PROPERTY DAMAGE', 'REAL ESTATE LAW'
+    ];
+
+    // The number of registrations waiting for approval, on the 📝 Registrations link (admins only).
+    async function showPendingRegistrations() {
+        try {
+            const res = await fetch('/api/users', { credentials: 'include' });
+            if (!res.ok) return;
+            const users = await res.json();
+            const n = (Array.isArray(users) ? users : []).filter(u => u.status === 'Pending' && u.userType === 'Trainee').length;
+            const b = document.getElementById('idx-reg-badge');
+            if (b && n > 0) { b.textContent = n; b.classList.add('has'); }
+        } catch (e) { /* no badge */ }
+    }
+    window.showPendingRegistrations = showPendingRegistrations;
+    setInterval(() => { if (document.getElementById('idx-reg-badge') && !document.getElementById('idx-reg-badge').dataset.done) { document.getElementById('idx-reg-badge').dataset.done = '1'; showPendingRegistrations(); } }, 800);
+
+    let __topicsCache = [];
+    let __accessCache = [];
+
+    async function loadTrainingIndex() {
+        // Trainees and admins sign in on this portal. A trainee's session opens the programs from here
+        // (no second sign-in inside them); an admin's adds the approval queue and Master Control link.
+        let stored = getSession();
+        if (!stored) {   // a new tab (back from a program, a bookmark): the cookie says who is signed in even though this tab has no copy yet
+            try {
+                const me = await fetch('/api/me', { credentials: 'include', cache: 'no-store' });
+                if (me.ok) { const d = await me.json(); if (d && d.user) { setSession(d.user); stored = d.user; if (typeof startHeartbeat === 'function') startHeartbeat(); } }
+            } catch (e) { /* signed out: the directory shows its public view */ }
+        }
+        const session = (stored && (stored.userType === 'Admin' || stored.userType === 'Trainee')) ? stored : { userType: 'Public' };
+        // 👁 Switch view: an admin looking at the Directory as a trainee does (no approval queue, no admin heading).
+        const asTrainee = session.userType === 'Admin' && PortalNav.traineeView();
+
+        if (session.userType === 'Admin') {
+            const userEl = document.getElementById('idx-user');
+            // One admin bar on every main page (portal-nav.js); everything else is under System Management.
+            if (userEl) userEl.innerHTML = PortalNav.adminHtml('', { back: '/index.html?stay=1', blueprintMenu: true });
+            // 📢 the announcement is edited in Master Control → Broadcast & Ping: ✏️ Edit on the ticker goes straight there
+            // (no ✏️ Edit button: a trainer clicks the Announcement pill itself to open the editor; a trainee's pill does nothing)
+            if (!asTrainee) { const tk = document.getElementById('announcement-ticker'), tag = document.getElementById('announcement-tag');
+                if (tag && !tag.dataset.edit) { tag.dataset.edit = '1'; tag.classList.add('idx-ann-tag-edit'); tag.setAttribute('role', 'link'); tag.tabIndex = 0;
+                    tag.title = 'Edit the announcement (Master Control → Broadcast & Ping)';
+                    const go = () => { location.href = '/core.html#announce'; };
+                    tag.addEventListener('click', go); tag.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } }); }
+                if (tk && window.OnlineNow) OnlineNow.mount(tk); }
+            if (asTrainee) document.querySelector('.idx-top').insertAdjacentHTML('afterend',
+                `<div class="pn-trainee-view">👁 Trainee view: LSH Academy Index as trainees see it.<button type="button" onclick="PortalNav.switchView()">Back to the admin view</button></div>`);
+        }
+
+        if (session.userType === 'Trainee') {
+            const userEl = document.getElementById('idx-user');
+            if (userEl) userEl.innerHTML = PortalNav.traineeHtml('', { back: '/index.html?stay=1', signedIn: true });
+        }
+
+        // The hero bar is gone; the page's name lives in the top bar, so the admin view renames that.
+        const headingEl = document.querySelector('.idx-title');
+        const subheadEl = document.getElementById('idx-subhead');
+        if ((session.userType !== 'Admin' || asTrainee) && subheadEl) subheadEl.textContent = 'Every LSH training program in one place. Trainees log in once here, then open each program from this page: no separate sign-in inside it.';
+        if (session.userType === 'Admin' && !asTrainee) {
+            if (headingEl) headingEl.innerHTML = 'LSH Academy <span>Index</span> — Admin View';
+            if (subheadEl) subheadEl.style.display = 'none';
+        }
+
+        try {
+            const res = await fetch('/api/topics', { credentials: 'include' });
+            const data = await res.json();
+            if (!data.success) throw new Error(data.error || 'Failed to load the training index.');
+            __topicsCache = (data.topics || []).map(t => PROGRAM_NAMES[t.key] ? { ...t, name: PROGRAM_NAMES[t.key] } : t);
+            EXTRA_PROGRAMS.forEach(x => { if (!__topicsCache.some(t => t.key === x.key)) __topicsCache.push({ ...x }); });
+            __accessCache = data.access || [];
+            SSO_PROGRAMS = Array.isArray(data.programs) ? data.programs : [];
+            if (!asTrainee) renderQueue(session);
+            renderTopics(session);
+            startLiveAccess(session);
+        } catch (e) {
+            const grid = document.getElementById('idx-topics');
+            if (grid) grid.innerHTML = `<div style="grid-column:1/-1; font-size:13px; color:#b91c1c; padding:20px; background:#fff; border-radius:12px;">${escapeHtml(e.message)}</div>`;
+        }
+    }
+
+    // 🙋 Access requests (admins): every trainee waiting to open a program or tool, as a table at the top of the Directory,
+    // with Approve / Deny. The same list, with Suspend / Restore / Revoke for access already given, is Master Control's
+    // 🙋 Access Requests (core.html#access-requests), linked from here and from the System Management menu.
+    let __queueUsers = null;
+    async function queueUsers() {
+        if (__queueUsers) return __queueUsers;
+        try { const r = await fetch('/api/users', { credentials: 'include' }); const d = r.ok ? await r.json() : []; __queueUsers = Array.isArray(d) ? d : []; }
+        catch (e) { __queueUsers = []; }
+        return __queueUsers;
+    }
+    async function renderQueue(session) {
+        const wrap = document.getElementById('idx-queue-wrap');
+        if (!wrap) return;
+        if (session.userType !== 'Admin') { wrap.innerHTML = ''; return; }
+
+        const topicName = key => (__topicsCache.find(t => t.key === key) || {}).name || key;
+        const pending = __accessCache.filter(a => a.status === 'Pending')
+            .sort((a, b) => String(a.requested_at || '').localeCompare(String(b.requested_at || '')));
+        const badge = document.getElementById('idx-access-badge');
+        if (badge) { badge.textContent = pending.length || ''; badge.classList.toggle('has', pending.length > 0); }
+        // (Marking a program as passed, suspending and restoring live in the admin screen: Program Access.)
+        if (!pending.length) { wrap.innerHTML = ''; return; }
+        const users = await queueUsers();
+        const when = v => { if (!v) return ''; const d = new Date(String(v).replace(' ', 'T') + (/[zZ]$/.test(String(v)) ? '' : 'Z')); return isNaN(d) ? escapeHtml(v) : d.toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }); };
+        wrap.innerHTML = `
+            <div class="queue-card" id="access-requests">
+                <div class="queue-head"><h3>🙋 Access Requests waiting (${pending.length})</h3><a href="/core.html#access-requests">Open in Master Control &rarr;</a></div>
+                <div class="queue-wrap"><table class="queue-table">
+                    <thead><tr><th>Trainee</th><th>Batch</th><th>Program / tool</th><th>Requested</th><th style="text-align:right;">Decision</th></tr></thead>
+                    <tbody>${pending.map(a => {
+                        const u = users.find(x => x.username === a.trainee_username);
+                        const k = escapeHtml(a.topic_key), n = escapeHtml(a.trainee_username);
+                        return `<tr>
+                            <td><b>${escapeHtml(u ? u.fullName : a.trainee_username)}</b><br><span class="sub">${n}</span></td>
+                            <td class="sub">${u && typeof batchLabel === 'function' ? escapeHtml(batchLabel(u.batchId)) : ''}</td>
+                            <td>${escapeHtml(topicName(a.topic_key))}</td>
+                            <td class="sub">${when(a.requested_at)}</td>
+                            <td><span class="queue-actions">${u
+                                ? `<button class="queue-btn approve" onclick="decideTopicAccess('${k}','${n}','APPROVE')">Approve</button>
+                                   <button class="queue-btn deny" onclick="decideTopicAccess('${k}','${n}','DENY')">Deny</button>`
+                                : `<span class="sub">No account any more</span><button class="queue-btn deny" onclick="decideTopicAccess('${k}','${n}','CLEAR')">Clear</button>`}</span></td>
+                        </tr>`;
+                    }).join('')}</tbody>
+                </table></div>
+            </div>`;
+    }
+
+    // Archived — old/superseded modules kept in the database (and in any
+    // trainee's history) but hidden from the active LSH Academy Index. Purely
+    // a display-level exclusion; nothing is deleted.
+    const ARCHIVED_TOPICS = ['REVISED CM TRAINING', 'REVISED EA PA TRAINING', 'CALENDAR MANAGEMENT TRAINING'];   // keep in step with PA_HIDDEN in app.js (same list; app.js loads into this page's global scope, so the names must differ)
+    // Reference cards that aren't on the index either (they were the whole "More Training &
+    // Resources" section, all Coming Soon). A program added later still shows up there.
+    const HIDDEN_TOPICS = ['HANDOUTS', 'TRAINING TOOLS AND RESOURCES', 'OTHER RESOURCES'];
+
+    // TOPIC_SEQUENCE was only being used for gating logic below, never for
+    // the actual card order — so the grid was still showing the database's
+    // original sort_order regardless of the stated progression. This sorts
+    // by sequence position first (topics not in the sequence — Handouts,
+    // Training Tools, Other Resources — fall to the end, in their original
+    // relative order).
+    function orderedTopics() {
+        const seqIndex = key => { const i = TOPIC_SEQUENCE.indexOf(key); return i === -1 ? Infinity : i; };
+        return __topicsCache
+            .filter(t => !ARCHIVED_TOPICS.includes(t.key) && !HIDDEN_TOPICS.includes(t.key))
+            .slice()
+            .sort((a, b) => {
+                const pa = PINNED_PROGRAMS.indexOf(a.key), pb = PINNED_PROGRAMS.indexOf(b.key);
+                if (pa !== pb) return (pa === -1 ? Infinity : pa) < (pb === -1 ? Infinity : pb) ? -1 : 1;
+                const ia = seqIndex(a.key), ib = seqIndex(b.key);
+                // Compare directly: Infinity - Infinity is NaN, which left the
+                // unsequenced cards (Handouts, Communication Mastery…) in random order.
+                if (ia !== ib) return ia < ib ? -1 : 1;
+                return (a.sort_order || 0) - (b.sort_order || 0);
+            });
+    }
+
+    function renderTopics(session) {
+        const grid = document.getElementById('idx-topics');
+        if (!grid) return;
+        const isAdmin = session.userType === 'Admin';
+
+        // 🎨 Each track's own identity on its card: an emblem and a colour, with the name in that colour (TRACK_LOOK).
+        const tkOpen = (t, live) => { const k = TRACK_LOOK[t.key], free = (PINNED_PROGRAMS.includes(t.key) ? ' has-free' : '') + (STILL_TRACKS.includes(t.key) ? ' still' : ''); return k ? `<div class="topic-card tk${live ? ' live' : ' soon'}${free}${t.key === 'STANDARD TRAINING' ? ' tk-ft' : ''}" style="--tk:${k[1]};--tkd:${(t.key.length * 0.37) % 3}s">` : `<div class="topic-card${live ? '' : ' soon'}${free}">`; };
+        const tkTitle = (t) => { const k = TRACK_LOOK[t.key];
+            // the track's emblem is a big tile on the card's left, the full height of the card (.tk-big); the name sits beside it
+            const big = k ? `<span class="tk-big" aria-hidden="true">${emblem(k[0])}</span>` : '';
+            const line = k ? `<span class="tk-name">${escapeHtml(t.name)}</span>` : escapeHtml(t.name);
+            // the Free Upskill badge goes in the bottom row (.has-free), just before the status and the action
+            return big + `<h3>${line}</h3>` + (PINNED_PROGRAMS.includes(t.key) ? '<span class="topic-free">Free Upskill</span>' : ''); };
+        const cardFor = (t) => {
+            if (PORTAL_TOOLS[t.key]) return toolCard(t);
+            const built = SSO_PROGRAMS.includes(t.key);
+            const myAccess = isAdmin ? null : __accessCache.find(a => a.topic_key === t.key);
+            const status = isAdmin ? 'approved' : (myAccess ? myAccess.status.toLowerCase() : 'locked');
+
+            if (session.userType === 'Public') {
+                return `
+                ${tkOpen(t, !!built)}
+                    ${tkTitle(t)}
+                    ${built ? `<span class="topic-status approved">Available</span>` : ''}
+                    ${built ? `<a class="topic-action-btn primary" href="/trainee-login.html">Log in to open &rarr;</a>` : `<span class="topic-action-btn disabled">Coming Soon</span>`}
+                </div>`;
+            }
+
+            let statusLabel = { approved: 'Approved', passed: 'Completed', pending: 'Pending Approval', denied: 'Access Denied', locked: 'Not Yet Requested', suspended: 'Access Suspended', 'suspended-passed': 'Access Suspended' }[status];
+            let actionHtml;
+
+            // No required order: any built program can be requested at any time, and an admin approves it.
+
+            if (!built) {
+                actionHtml = `<span class="topic-action-btn disabled">Coming Soon</span>`;
+            } else if (isAdmin || status === 'approved' || status === 'passed') {   // finished: the program stays open
+                actionHtml = `<a class="topic-action-btn primary" href="${programHref(t.key)}" target="_blank" rel="noopener">Enter Program &rarr;</a>`;
+            } else if (status === 'pending') {
+                actionHtml = `<span class="topic-action-btn disabled">Awaiting Admin Approval</span>`;
+            } else if (status.startsWith('suspended')) {   // ⏸ an admin paused it (Program Access → Suspend): no asking again until restored
+                actionHtml = `<span class="topic-action-btn disabled" title="Your trainer suspended your access for now">Suspended: talk to your trainer</span>`;
+            } else {
+                // not requested yet, or denied: (re)request it
+                actionHtml = `<button class="topic-action-btn request" onclick="requestTopicAccess('${escapeHtml(t.key)}')">Request Access</button>`;
+            }
+
+            return `
+                ${tkOpen(t, !!built)}
+                    ${tkTitle(t)}
+                    ${built ? `<span class="topic-status ${status}">${isAdmin ? 'Available' : statusLabel}</span>` : ''}
+                    ${actionHtml}
+                </div>
+            `;
+        };
+        grid.className = 'topic-groups';
+        grid.innerHTML = groupedTopicsHtml(cardFor);
+        fitTrackTitles();
+    }
+    // One size for every track name; a name too long for its card on one line steps down (half a pixel at a time, to 9px at
+    // the least) until it fits, and only that name.
+    function fitTrackTitles() {
+        document.querySelectorAll('#idx-topics .topic-card h3').forEach(h => {
+            h.style.fontSize = ''; h.classList.remove('two-line');
+            // a long name (Executive/Personal Assistant Track) goes onto two lines at the same size, if the card has the height
+            if (h.scrollWidth > h.clientWidth + 1 && h.closest('.tg-beyond')) {
+                h.classList.add('two-line');
+                if (h.scrollHeight > h.clientHeight + 1 || h.scrollWidth > h.clientWidth + 1) h.classList.remove('two-line');
+            }
+            let px = parseFloat(getComputedStyle(h).fontSize);
+            while (h.scrollWidth > h.clientWidth + 1 && px > 9) { px -= 0.5; h.style.fontSize = px + 'px'; }
+        });
+    }
+    window.addEventListener('resize', () => { clearTimeout(window.__fitTitlesT); window.__fitTitlesT = setTimeout(fitTrackTitles, 120); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => fitTrackTitles());
+
+    // The cards are grouped by practice area: everything personal injury is in one place.
+    const TOPIC_GROUPS = [
+        { title: 'Personal Injury Playbooks', note: '',
+          keys: ['STANDARD TRAINING', 'LIEN NEGOTIATION', 'MEDSUM AND DEMAND', 'CM TRAINING', 'PROPERTY DAMAGE', 'HEALTH SUBRO', 'LIEN VERIFICATION', 'SETTLEMENTS CLOSING'] },
+        { title: 'Cross-Practice Playbooks', note: '',
+          keys: ['LITIGATION', 'MASS TORT', 'BUSINESS LAW', 'ESTATE PLANNING', 'FAMILY LAW', 'IMMIGRATION LAW', 'INTELLECTUAL PROPERTY LAW', 'REAL ESTATE LAW'] },
+        { title: 'Beyond-Legal Skills Playbooks', note: '',
+          keys: ['EA  PA TRAINING-OUTSOURCED MANP', 'FREE UPSKILL PROGRAMS', 'CLIENT INTERVIEW PREP',
+                 'FLASH CARDS', 'BOOKKEEPING', 'WEBSITE MANAGEMENT', 'SOCIAL MEDIA MANAGEMENT'] }   // (📬 Your Daily Digest in Social Media Management's old place, the trainer's swap)
+    ];
+    // How many across, so a group's last row is not a stub. Four is the default
+    // and the widest the cards look right at; three when the count divides by
+    // three and not by four. Personal Injury Playbooks' eight reads 4 + 4;
+    // Cross-Practice Playbooks' eight stays 4 + 4; Beyond-Legal Skills' seven reads 4 + 3. A group of more than eight
+    // takes two rows, five + four, so the directory still fits one screen.
+    const columnsFor = (n) => (n > 8 ? Math.ceil(n / 2) : n % 4 === 0 ? 4 : n % 3 === 0 ? 3 : 4);
+
+    function groupedTopicsHtml(cardFor) {
+        const all = orderedTopics().filter(t => !HIDDEN_TRACKS.includes(t.key));
+        const used = new Set();
+        const sections = TOPIC_GROUPS.map(g => {
+            const cards = g.keys.map(k => all.find(t => t.key === k)).filter(Boolean);
+            cards.forEach(t => used.add(t.key));
+            return { title: g.title, note: g.note, cards };
+        });
+        // anything not named above (new programs, reference material) goes last, so nothing disappears
+        const rest = all.filter(t => !used.has(t.key));
+        if (rest.length) sections.push({ title: 'More Training & Resources', note: '', cards: rest });
+        return sections.filter(sec => sec.cards.length).map(sec =>
+            `<section class="topic-group${sec.title === 'Beyond-Legal Skills Playbooks' ? ' tg-beyond' : ''}${sec.title === 'Personal Injury Playbooks' ? ' tg-still tg-pi' : ''}${sec.title === 'Cross-Practice Playbooks' ? ' tg-cross' : ''}" style="--rows:${Math.ceil(sec.cards.length / columnsFor(sec.cards.length))}"><div class="topic-group-head"><h2>${escapeHtml(sec.title)}</h2>${sec.note ? `<span>${escapeHtml(sec.note)}</span>` : ''}</div>`
+            + `<div class="topic-grid${columnsFor(sec.cards.length) === 3 ? ' cols-3' : ''}" style="--cols:${columnsFor(sec.cards.length)}">${sec.cards.map(cardFor).join('')}</div></section>`).join('');
+    }
+
+    // Live access: while a trainee has a request waiting for approval, the page asks for the latest every 12 seconds (only while the tab is
+    // in view, and again the moment they come back to it), so an approved program turns into "Enter Program" without a refresh.
+    let __liveTimer = null, __liveSession = null;
+    const sameAccess = (a, b) => JSON.stringify((a || []).map(x => x.topic_key + ':' + x.status).sort()) === JSON.stringify((b || []).map(x => x.topic_key + ':' + x.status).sort());
+    function startLiveAccess(session) {
+        if (__liveTimer) { clearInterval(__liveTimer); __liveTimer = null; }
+        __liveSession = session;
+        if (!session || session.userType !== 'Trainee') return;
+        if (!__accessCache.some(a => String(a.status).toLowerCase() === 'pending')) return;
+        __liveTimer = setInterval(checkAccessNow, 12000);
+    }
+    async function checkAccessNow() {
+        if (document.hidden || !__liveSession) return;
+        try {
+            const res = await fetch('/api/topics', { credentials: 'include', cache: 'no-store' });
+            if (!res.ok) return;
+            const data = await res.json();
+            if (!data.success) return;
+            const next = data.access || [];
+            if (sameAccess(__accessCache, next)) return;
+            const nameOf = key => ((__topicsCache.find(t => t.key === key) || {}).name) || key;
+            next.forEach(n => {
+                const was = __accessCache.find(a => a.topic_key === n.topic_key);
+                const now = String(n.status).toLowerCase(), before = was ? String(was.status).toLowerCase() : '';
+                if (before === 'pending' && (now === 'approved' || now === 'passed')) showToast('Approved: you can now open ' + nameOf(n.topic_key) + '.', 'success');
+                else if (before === 'pending' && now === 'denied') showToast('Your request for ' + nameOf(n.topic_key) + ' was not approved.', 'error');
+            });
+            __accessCache = next;
+            renderTopics(__liveSession);
+            startLiveAccess(__liveSession);
+        } catch (e) { /* try again on the next tick */ }
+    }
+    document.addEventListener('visibilitychange', () => { if (!document.hidden && __liveTimer) checkAccessNow(); });
+
+    async function requestTopicAccess(topicKey) {
+        try {
+            await postJson('/api/topics', { action: 'REQUEST_ACCESS', topicKey });
+            showToast('Access requested — an admin will review it.', 'success');
+            loadTrainingIndex();
+        } catch (e) {
+            showToast(e.message, 'error');
+        }
+    }
+
+    async function decideTopicAccess(topicKey, traineeUsername, action) {
+        try {
+            await postJson('/api/topics', { action, topicKey, traineeUsername });
+            showToast(action === 'APPROVE' ? 'Access approved.' : action === 'CLEAR' ? 'Request cleared.' : 'Access denied.', 'success');
+            loadTrainingIndex();
+        } catch (e) {
+            showToast(e.message, 'error');
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', loadTrainingIndex);
+</script>
+</body>
+</html>

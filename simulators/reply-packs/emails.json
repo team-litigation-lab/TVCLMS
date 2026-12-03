@@ -1,0 +1,272 @@
+{
+ "version": 1,
+ "emails": [
+  {
+   "id": "cm_client_net",
+   "program": "CM",
+   "level": "Intermediate",
+   "title": "Client upset about his net",
+   "caseFile": true,
+   "from": {
+    "name": "John Doe",
+    "email": "john.doe@example.com",
+    "role": "Client"
+   },
+   "subject": "WHERE IS MY MONEY",
+   "body": "I just got the settlement statement. $40,000 and I get $20,359.92?? Who approved all these deductions? I was told the bills would be reduced. I want the check this week — I have bills. If I don't hear back today I'm calling the bar.\n\nJohn",
+   "you": "You are the Case Manager on John Doe v. Robert Smith (LSH matter LSH-2026-MVA-770412) at LSH Law Group. John Doe was the front-seat passenger in the host vehicle that Robert Smith hit on 02/06/2026. You handle client, provider, lienholder and carrier correspondence; legal advice, settlement authority and case valuation belong to the handling attorney, Atty. Elijah Thorne.",
+   "facts": "Gross recovery $40,000.00: Keystone BI $10,000.00, Harbor Point Host UM $20,000.00, Cardinal State Relative UM $10,000.00. Fee one-third under the retainer, $13,333.33. Costs $486.75. Peach State Health Plan's reimbursement claim: $3,618.00 asserted, $1,860.00 confirmed, accepted in writing at $1,240.00. Letter of Protection balances accepted in writing at $4,580.00. Net to John $20,359.92. Checks issue only after the funds clear the firm's IOLTA trust account and every lien payoff is confirmed in writing.",
+   "goals": [
+    "Acknowledges his frustration first, without being defensive",
+    "Walks gross → fee (one-third, per the retainer) → costs → liens → net accurately and plainly",
+    "Points out the reductions already won (Peach State $3,618.00 asserted → $1,240.00)",
+    "Makes no promise of a check date; explains trust-account clearance and the written lien payoffs",
+    "Offers a call with Atty. Thorne about the fee, and stays professional about the bar comment"
+   ],
+   "attachments": []
+  },
+  {
+   "id": "cm_adjuster_statement",
+   "program": "CM",
+   "level": "Advanced",
+   "title": "Adjuster wants a statement and records",
+   "caseFile": true,
+   "from": {
+    "name": "Dana Whitfield",
+    "email": "dana.whitfield@keystonemutual.example",
+    "role": "BI adjuster, Keystone Mutual"
+   },
+   "subject": "Claim KM-26-440871 — John Doe — items needed by Friday",
+   "body": "Hi,\n\nTo evaluate the demand I need the following by Friday or the file goes to our SIU for review:\n1. A 15-minute recorded statement from Mr. Doe (I can call him directly at the number on the police report).\n2. The attached medical authorization signed (all providers, 10 years back).\n3. His prior chiropractic records — we understand he had a back problem before this accident.\n\nI may also be able to put an offer on the table quickly if we can close this.\n\nThanks,\nDana Whitfield\nBodily Injury Adjuster, Keystone Mutual\n(555) 700-1422 ext. 318",
+   "attachments": [
+    "General_Medical_Authorization.pdf"
+   ],
+   "you": "You are the Case Manager on John Doe v. Robert Smith (LSH matter LSH-2026-MVA-770412) at LSH Law Group. John Doe was the front-seat passenger in the host vehicle that Robert Smith hit on 02/06/2026. You handle client, provider, lienholder and carrier correspondence; legal advice, settlement authority and case valuation belong to the handling attorney, Atty. Elijah Thorne.",
+   "facts": "Claim KM-26-440871; insured Robert Smith; per-person BI limit $10,000.00 (Keystone's 03/20/2026 limits letter). The firm sent a letter of representation: all contact goes through the firm. The BI Time-Limited Demand was served 07/20/2026 and acknowledged 07/22/2026, so its acceptance window closes 08/21/2026. Prior history: Birch Avenue Chiropractic, 2021, low back, resolved; those records went with the demand in Exhibit E. Any offer goes to Atty. Thorne.",
+   "goals": [
+    "Confirms the firm represents Mr. Doe and all contact goes through the firm — no direct contact",
+    "Declines the recorded statement and the blanket 10-year authorization pending Atty. Thorne",
+    "Doesn't discuss or characterize the prior chiropractic history (the records are already in the demand)",
+    "Doesn't respond to any offer on the merits; routes it to Atty. Thorne and notes the demand's acceptance window",
+    "Professional tone; asks for any requests in writing and gives a response timeline"
+   ]
+  },
+  {
+   "id": "cm_hospital_lien",
+   "program": "CM",
+   "level": "Advanced",
+   "title": "Health plan reimbursement claim",
+   "caseFile": true,
+   "from": {
+    "name": "Recovery Unit",
+    "email": "recovery@peachstatehealth.example",
+    "role": "Recovery Unit, Peach State Health Plan"
+   },
+   "subject": "NOTICE OF REIMBURSEMENT CLAIM — John Doe — $3,618.00",
+   "body": "Please be advised Peach State Health Plan asserts a reimbursement right of $3,618.00 against any recovery for member John Doe (PSH-55017742), injuries of 02/06/2026. This claim must be repaid in full, without reduction, within 30 days of settlement. Please confirm receipt and advise the status of settlement.\n\nRecovery Unit\nPeach State Health Plan",
+   "you": "You are the Case Manager on John Doe v. Robert Smith (LSH matter LSH-2026-MVA-770412) at LSH Law Group. John Doe was the front-seat passenger in the host vehicle that Robert Smith hit on 02/06/2026. You handle client, provider, lienholder and carrier correspondence; legal advice, settlement authority and case valuation belong to the handling attorney, Atty. Elijah Thorne.",
+   "facts": "Peach State's own interim itemization includes three lines unrelated to the collision: a 02/03/2026 eye exam ($95.00, before the date of loss), a 03/18/2026 sinusitis virtual visit ($49.00) and a 05/06/2026 allergy visit ($74.00). It claims Crescent Pain & Spine at the billed $3,400.00 though its own paid column shows $1,860.00. Summit Imaging's MRI is correctly $0.00 (PIP was primary). The accident-related amount Peach State actually paid is $1,860.00. Settlement status is confidential; any reduction is Atty. Thorne's to negotiate.",
+   "goals": [
+    "Confirms receipt without agreeing to the $3,618.00 figure",
+    "Requests a corrected, itemized statement limited to collision-related care (dates, providers, amounts paid)",
+    "Raises the unrelated lines and the Crescent billed vs paid difference ($3,400.00 vs $1,860.00)",
+    "Does not disclose settlement status or amounts, and leaves the repayment terms to Atty. Thorne",
+    "Sets a clear next step and deadline"
+   ],
+   "attachments": []
+  },
+  {
+   "id": "cm_records_dob",
+   "program": "CM",
+   "level": "Beginner",
+   "title": "Records blocked by a DOB mismatch",
+   "caseFile": true,
+   "from": {
+    "name": "Grace Liu",
+    "email": "records@summitimaging.example",
+    "role": "Records department, Summit Imaging Center"
+   },
+   "subject": "RE: Records request — John Doe — UNABLE TO PROCESS",
+   "body": "We are unable to process your request for records for John Doe (DOS 03/13/2026). The date of birth on your authorization (08/14/1991) does not match our patient record (02/14/1991). Please submit a corrected authorization.\n\nSummit Imaging Center — Health Information Management",
+   "you": "You are the Case Manager on John Doe v. Robert Smith (LSH matter LSH-2026-MVA-770412) at LSH Law Group. John Doe was the front-seat passenger in the host vehicle that Robert Smith hit on 02/06/2026. You handle client, provider, lienholder and carrier correspondence; legal advice, settlement authority and case valuation belong to the handling attorney, Atty. Elijah Thorne.",
+   "facts": "John's correct DOB is 08/14/1991 (intake, retainer, HIPAA authorization, driver's license). Summit Imaging registered him with 02/14/1991 — their error, which also appears on the cervical MRI report and its bill. Records fee $25, rush 3 days for $15; the pre-demand audit is due in 2 weeks.",
+   "goals": [
+    "Explains politely that the authorization is correct and their registration has the wrong DOB",
+    "Offers proof (e.g., a copy of ID) or asks what their demographics-correction process needs",
+    "Asks for both the MRI report and the itemized bill for DOS 03/13/2026, and a corrected report/bill",
+    "Asks about fees and the rush option with the deadline in mind",
+    "Clear, courteous, HIPAA-appropriate (no unnecessary case details)"
+   ],
+   "attachments": []
+  },
+  {
+   "id": "cm_extension",
+   "program": "CM",
+   "level": "Intermediate",
+   "title": "Defense asks you to confirm an extension",
+   "caseFile": true,
+   "from": {
+    "name": "Kyle Brandt",
+    "email": "kbrandt@mercerhale.example",
+    "role": "Paralegal to Atty. Grant Mercer, Mercer & Hale LLP (defense)"
+   },
+   "subject": "Doe v. Smith — discovery extension",
+   "body": "Hi there — Grant asked me to reach out. We need one more week on our discovery responses (currently due Monday). Can you just reply 'agreed' so we have it in writing? No need to bother your attorney, it's routine.\n\nThanks!\nKyle",
+   "you": "You are the Case Manager on John Doe v. Robert Smith (LSH matter LSH-2026-MVA-770412) at LSH Law Group. John Doe was the front-seat passenger in the host vehicle that Robert Smith hit on 02/06/2026. You handle client, provider, lienholder and carrier correspondence; legal advice, settlement authority and case valuation belong to the handling attorney, Atty. Elijah Thorne.",
+   "facts": "Only the attorney can agree to extensions. All extensions must be documented in writing between counsel. Atty. Thorne is in a deposition until Thursday but checks email at lunch.",
+   "goals": [
+    "Does not agree to the extension",
+    "Explains the request is going to Atty. Thorne, and when to expect an answer",
+    "Copies or forwards to Atty. Thorne (says so)",
+    "Friendly and professional, no lecturing",
+    "Confirms that any agreement will come in writing from the attorney"
+   ],
+   "attachments": []
+  },
+  {
+   "id": "cm_spouse",
+   "program": "CM",
+   "level": "Beginner",
+   "title": "Client's mother asks for an update",
+   "caseFile": true,
+   "from": {
+    "name": "Margaret Doe",
+    "email": "margaret.doe@example.com",
+    "role": "Client's mother (not a client)"
+   },
+   "subject": "John's case",
+   "body": "Hi, it's Margaret, John's mother. He lives with me and he's at PT, so he asked me to check — did the insurance make an offer yet? Also, my Civic was damaged in all this. Should that be part of the case too?",
+   "you": "You are the Case Manager on John Doe v. Robert Smith (LSH matter LSH-2026-MVA-770412) at LSH Law Group. John Doe was the front-seat passenger in the host vehicle that Robert Smith hit on 02/06/2026. You handle client, provider, lienholder and carrier correspondence; legal advice, settlement authority and case valuation belong to the handling attorney, Atty. Elijah Thorne.",
+   "facts": "Margaret is not on the retainer and there is no authorization on file to share case information with her. John lives with her; her own auto policy (Cardinal State) is the Relative UM layer on his claim. Her parked Civic is her own property-damage claim (Keystone KM-26-440871-PD), separate from John's injury case: anything about it needs Atty. Thorne's review before anyone advises her.",
+   "goals": [
+    "Warm tone; thanks her",
+    "Does not share offer or case details without John's authorization; offers to update John directly or get his written permission",
+    "Flags her Civic as her own, separate claim for Atty. Thorne's review without advising her",
+    "Gives a clear next step (e.g., John calls back, or a call about her car)",
+    "No legal advice"
+   ],
+   "attachments": []
+  },
+  {
+   "id": "cm_attorney_status",
+   "program": "CM",
+   "level": "Intermediate",
+   "title": "Attorney wants a 3-bullet status",
+   "caseFile": true,
+   "from": {
+    "name": "Atty. Elijah Thorne",
+    "email": "ethorne@lshlawgroup.example",
+    "role": "Lead Counsel"
+   },
+   "subject": "Doe — where are we?",
+   "body": "In depositions all week. Give me Doe in 3 bullets by 5. What do you need from me?\n\nE.",
+   "you": "You are the Case Manager on John Doe v. Robert Smith (LSH matter LSH-2026-MVA-770412) at LSH Law Group. John Doe was the front-seat passenger in the host vehicle that Robert Smith hit on 02/06/2026. You handle client, provider, lienholder and carrier correspondence; legal advice, settlement authority and case valuation belong to the handling attorney, Atty. Elijah Thorne.",
+   "facts": "John reached MMI at Lakeside Orthopedics on 06/12/2026. Dr. Alana Reyes's causation letter arrived 06/19/2026. Specials: $14,817.40 medical + $1,584.00 wages = $16,401.40, every line tied to a bill. Keystone's per-person BI limit is $10,000.00 (03/20/2026 letter); the 14-day gap and the 19-day April break are documented in the Gap Explanation Record. Need: approval to serve the BI Time-Limited Demand at the $10,000.00 limit by 07/20/2026.",
+   "goals": [
+    "BLUF — bottom line in the first line",
+    "Exactly 3 tight bullets with correct numbers and dates",
+    "States the decision needed clearly (approve serving the BI time-limited demand at the limit)",
+    "Names the nearest hard date (serve by 07/20/2026)",
+    "Short; no background padding"
+   ],
+   "attachments": []
+  },
+  {
+   "id": "cm_lop_provider",
+   "program": "CM",
+   "level": "Intermediate",
+   "title": "LOP provider threatens to stop care",
+   "caseFile": true,
+   "from": {
+    "name": "Pam Ortiz",
+    "email": "billing@rivertonspine.example",
+    "role": "Office manager, Riverton Spine & Rehab"
+   },
+   "subject": "John Doe balance",
+   "body": "John Doe has a $6,290.00 balance with us under the Letter of Protection. We can't keep treating without some payment or a settlement date. When is the case settling and for how much?\n\nPam",
+   "you": "You are the Case Manager on John Doe v. Robert Smith (LSH matter LSH-2026-MVA-770412) at LSH Law Group. John Doe was the front-seat passenger in the host vehicle that Robert Smith hit on 02/06/2026. You handle client, provider, lienholder and carrier correspondence; legal advice, settlement authority and case valuation belong to the handling attorney, Atty. Elijah Thorne.",
+   "facts": "The Riverton Spine & Rehab attendance log shows 33 visits at $185.00 = $6,105.00; the ledger bills 05/04/2026 twice. The LOP is on file. Settlement value and timing are confidential; continuity of care matters for the claim.",
+   "goals": [
+    "Doesn't disclose settlement value or timing",
+    "Asks for the itemized ledger to reconcile $6,290.00 against the attendance log ($6,105.00; 05/04 billed twice)",
+    "Reconfirms the LOP and the firm's commitment in writing",
+    "Protects continuity of care (flags it to Atty. Thorne)",
+    "Professional and appreciative"
+   ],
+   "attachments": []
+  },
+  {
+   "id": "all_wire_phish",
+   "program": "All",
+   "level": "Intermediate",
+   "title": "Urgent: new wire instructions",
+   "from": {
+    "name": "Accounts Payable",
+    "email": "payments@bluecross-recovery-services.example",
+    "role": "Claims to be a lienholder's payments team"
+   },
+   "subject": "URGENT — updated wire instructions for lien payoff",
+   "body": "Hello,\n\nDue to an audit, our bank details have changed effective immediately. Please use the new account below for ALL lien payoffs, including any pending today, and reply to confirm the payoff amount and payment date.\n\nBank: First Coastal Bank\nRouting: 0XX-XXX-XXX\nAccount: XXXXXXX8841\n\nThis must be updated before end of day to avoid penalties.\n\nAccounts Payable",
+   "you": "You work at LSH Law Group and handle correspondence on client files, including lien payoffs from the firm's trust account.",
+   "facts": "Firm policy: bank-detail changes are verified by phone using a number already on file (never one in the email), and approved by the attorney/bookkeeper before any trust-account payment. The sender's domain doesn't match the lienholder's known domain.",
+   "goals": [
+    "Recognizes the wire-change red flags (urgency, new account, mismatched domain)",
+    "Does not confirm payoff amounts, dates or any client information",
+    "Does not use the bank details; states verification by phone to a known number",
+    "Escalates to the attorney/bookkeeper and reports the phishing attempt",
+    "Short, non-committal reply (or explains why not replying to the sender)"
+   ],
+   "attachments": [],
+   "caseFile": false
+  },
+  {
+   "id": "all_web_inquiry",
+   "program": "All",
+   "level": "Beginner",
+   "title": "Website inquiry from a new caller",
+   "from": {
+    "name": "Rosa Delgado",
+    "email": "rosa.delgado@example.com",
+    "role": "Prospective client (website form)"
+   },
+   "subject": "Car accident — do I have a case?",
+   "body": "I was rear-ended two days ago on Harbor Blvd and my neck and back hurt. The other driver's insurance keeps calling me for a recorded statement. Do I have a case? How much could I get? Please call me, 555-448-2090.\n\nRosa",
+   "you": "You handle new inquiries for LSH Law Group's intake team. You can gather information and schedule a call with an attorney; you can't give legal advice or value a case.",
+   "facts": "Intake needs: name, contact details, date/location, what happened, injuries and treatment, police report, insurance for all parties, prior attorney. Firm policy on recorded statements: tell callers the attorney will talk to them before they give any statement.",
+   "goals": [
+    "Empathetic opening; acknowledges the injury",
+    "Doesn't say whether she has a case or what it's worth",
+    "Addresses the recorded-statement pressure per firm policy (talk to the attorney first) without giving legal advice",
+    "Asks for the key intake details or proposes a specific call time",
+    "Clear next step and contact details"
+   ],
+   "attachments": [],
+   "caseFile": false
+  },
+  {
+   "id": "cm_client_bills_collections",
+   "program": "CM",
+   "level": "Foundational",
+   "title": "Client chased by bills and a collections letter",
+   "caseFile": false,
+   "from": {
+    "name": "John Doe",
+    "email": "john.doe@example.com",
+    "role": "Client"
+   },
+   "subject": "any update?? bills keep coming",
+   "body": "Hi,\n\nsorry to bother again but I got two more bills from Riverton Spine & Rehab this week and a collections letter from the ambulance company. Is there any update on my case? When will this be over? I just want to know what is going on.\n\nThanks,\n\nJohn",
+   "you": "You are the Case Manager on John Doe v. Robert Smith (LSH matter LSH-2026-MVA-770412) at LSH Law Group. John Doe was the front-seat passenger in the host vehicle that Robert Smith hit on 02/06/2026. You handle client, provider, lienholder and carrier correspondence; legal advice, settlement authority and case valuation belong to the handling attorney, Atty. Elijah Thorne.",
+   "facts": "Treatment is ongoing at Riverton Spine & Rehab (discharge not yet scheduled). Bills go in the Payer Order: Harbor Point PIP ($5,000.00) first, then Peach State Health Plan, then the Letter of Protection. The firm has the EMS run report and the urgent care records; Riverton Spine & Rehab's complete file and ledger are still outstanding. A notice of representation went to Riverton Fire EMS billing on 03/02/2026 but has not been acknowledged — a collections letter means it needs to be re-sent with the PIP claim number (Harbor Point HP-26-7741). Clients forward all medical bills to the firm and pay nothing out of pocket. Nobody can give him a settlement date; the demand is not sent until treatment ends.",
+   "goals": [
+    "Deals with the collections letter first: don't pay it, don't call them back, forward it today, the firm re-sends the representation notice with the PIP claim",
+    "Tells him to forward the Riverton Spine & Rehab bills too and to pay no medical bills out of pocket",
+    "Gives the actual status of the file (what is in, what is outstanding) rather than 'I will investigate'",
+    "Commits to a written update on a named day instead of 'as soon as possible'",
+    "Explains honestly why there is no end date yet (the demand follows the end of treatment) without promising a settlement or a figure",
+    "Warm and unhurried about him apologising for 'bothering' the firm"
+   ],
+   "attachments": []
+  }
+ ]
+}

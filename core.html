@@ -1,0 +1,1169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LSH Nexus</title>
+<link rel="icon" type="image/png" href="/favicon.png">
+<!-- A link straight into Master Control (/core.html#registrations, #site-lock, …): hide the page from the first paint until that panel
+     is open, so the workspace underneath never flashes for a moment first (the opener below shows it again; 6 s at most). -->
+<script>(function(){var h=(location.hash||'').slice(1);if(/^(master|registrations|users|access|access-requests|monitoring|announce|site-lock|people)$/.test(h)){document.documentElement.classList.add('mc-opening');setTimeout(function(){document.documentElement.classList.remove('mc-opening');},9000);}})();</script>
+<style>html.mc-opening body{visibility:hidden;}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="/theme.css">
+<style>
+    /* Check & Release Grades: the toolbar over the submissions table. */
+    .grades-toolbar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 0 0 14px; }
+    .grades-toolbar button { padding: 7px 14px; border-radius: 8px; font-size: 11.5px; font-weight: 800; cursor: pointer; border: none; }
+    .grades-toolbar .grades-danger { color: #b91c1c; border: 1px solid #fecaca; background: #fff; }
+    .grades-toolbar .grades-danger:hover:not([disabled]) { background: #fef2f2; border-color: #b91c1c; }
+    .grades-toolbar .grades-danger[disabled] { opacity: .45; cursor: not-allowed; }
+    .grades-hint { font-size: 11.5px; color: #475569; }
+    .grades-hint.ready { color: #166534; font-weight: 700; }
+    /* On a phone (and a narrow tablet) the top bar (announcement, clock, time zone, two links, the user) is far wider than the screen, and body has
+       overflow: hidden, so it used to push the dashboard off the right edge with no way to scroll to it. It wraps instead:
+       the announcement takes its own line, the clock and time-zone picker (the computer's clock is on the phone already) go.
+       (From 1080px down: the bar's own contents, with a long name, fit in one 38px line down to about 1040px; above that it stays one line.) */
+    /* 📢 The announcement fills the bar's free width (as on LSH Academy Index), in the bold sans type, not a narrow box of mono */
+    #classification-bar .top-bar-right { flex: 1 1 auto; min-width: 0; }
+    #classification-bar .top-ticker-mini { flex: 1 1 auto; max-width: none; min-width: 0; }
+    #classification-bar .top-ticker-mini .ticker-viewport { flex: 1 1 auto; min-width: 0; overflow: hidden; }
+    #classification-bar .top-ticker-mini, #classification-bar .top-ticker-mini #ticker-text, #classification-bar .top-clock, #classification-bar .top-user-name, #classification-bar .top-user-role { font-family: 'IBM Plex Sans', system-ui, sans-serif; }
+    #classification-bar .top-ticker-mini #ticker-text { font-size: 13.5px; font-weight: 800; letter-spacing: .01em; }
+    @media (max-width: 1080px) {
+        #classification-bar .top-bar-right { flex-wrap: wrap; justify-content: flex-end; gap: 8px 14px; min-width: 0; max-width: 100%; }
+        #classification-bar .top-ticker-mini { flex: 1 1 100%; max-width: 100%; min-width: 0; order: 9; }
+    }
+    @media (max-width: 1080px) { #classification-bar { height: auto; min-height: 38px; padding-top: 6px; padding-bottom: 6px; } }
+    @media (max-width: 700px) {
+        #classification-bar { padding: 8px 14px; gap: 8px; }
+        #classification-bar .top-clock { display: none; }
+        /* and the 280px side menu sits above the dashboard (its own scroll) instead of beside it, so the cards get the width */
+        #app-shell { flex-direction: column; }
+        #app-shell > aside.custom-sidebar-panel { width: 100% !important; max-height: 38vh; overflow-y: auto; flex-shrink: 0; border-right: none !important; border-bottom: 1px solid #0d1c3d; }
+        #app-shell > aside.custom-sidebar-panel > div:first-child { display: none !important; }   /* (the logo: the top bar already says where they are) */
+        #app-shell > aside.custom-sidebar-panel { max-height: 46vh; }
+        #app-shell > main { min-height: 0; }
+    }
+
+    /* 🧭 Dashboard & Directory (Master Control → Overview) and the ⓘ How to use pop-outs (mc-directory.js).
+       Built to fit one wide screen: one line of live counts, then every admin feature in one table. */
+    body.admin-merged .mc-body { padding: 16px 22px; }
+    .ov-kpis { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 8px; margin-bottom: 14px; }
+    @media (max-width: 1500px) { .ov-kpis { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+    @media (max-width: 900px) { .ov-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .ov-kpi { background: #fff; border: 1px solid #e2e8f0; border-left: 4px solid var(--navy); border-radius: 10px; padding: 8px 12px; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .ov-kpi.good { border-left-color: #16a34a; } .ov-kpi.warn { border-left-color: var(--orange); }
+    .ov-kpi span { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; color: #334155; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    #admin-dash-overview .ov-kpi .admin-stat { font-size: 22px; font-weight: 900; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ov-dir-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-bottom: 8px; }
+    #ov-dir-find { flex: 0 1 340px; padding: 7px 11px; border: 1.5px solid #94a3b8; border-radius: 8px; font-size: 14px; font-weight: 600; color: #0f172a; }
+    .ov-dir-tip { font-size: 12.5px; color: #475569; }
+    .ov-dir { width: 100%; border-collapse: separate; border-spacing: 0; background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden; font-size: 13.5px; }
+    .ov-dir th { text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: #475569; background: #f1f5f9; padding: 7px 12px; border-bottom: 1px solid #e2e8f0; }
+    .ov-dir td { padding: 6px 12px; border-bottom: 1px solid #f1f5f9; vertical-align: middle; color: #0f172a; }
+    .ov-dir tr.ov-grp td { background: var(--navy-deep, #102a78); color: #fff; font-size: 11.5px; font-weight: 900; text-transform: uppercase; letter-spacing: .08em; padding: 6px 12px; }
+    .ov-dir tr.ov-grp td small { font-weight: 600; text-transform: none; letter-spacing: 0; color: #cbd5e1; margin-left: 8px; font-size: 12px; }
+    .ov-dir tr.ov-row:hover td { background: #f5f3ff; }
+    .ov-dir .ov-feat { font-weight: 800; white-space: nowrap; }
+    .ov-dir .ov-what { color: #334155; }
+    .ov-dir .ov-stat { white-space: nowrap; font-family: 'IBM Plex Mono', monospace; font-weight: 700; color: #0f172a; }
+    .ov-dir .ov-stat .hot { background: var(--orange); color: #fff; border-radius: 999px; padding: 1px 8px; }
+    .ov-dir .ov-act { white-space: nowrap; text-align: right; }
+    .ov-open, .ov-info, .mc-howto, .mc-home { font: inherit; font-size: 12px; font-weight: 800; border-radius: 999px; padding: 4px 12px; cursor: pointer; text-decoration: none; display: inline-block; }
+    .ov-open { background: var(--navy); color: var(--orange); border: 0; }
+    .ov-open:hover { background: var(--orange); color: var(--navy-deep, #102a78); }
+    .ov-info, .mc-howto, .mc-home { background: #fff; color: var(--navy); border: 1.5px solid #94a3b8; margin-left: 6px; }
+    .ov-info:hover, .mc-howto:hover, .mc-home:hover, .ov-info[aria-expanded="true"], .mc-howto[aria-expanded="true"] { border-color: var(--orange); color: #6d28d9; }
+    .mc-pane-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: -4px 0 12px; padding-bottom: 10px; border-bottom: 2px solid #e2e8f0; }
+    .mc-pane-bar h3 { margin: 0 auto 0 0; font-size: 18px; font-weight: 900; color: var(--navy); }
+    #mc-guide-pop { position: fixed; z-index: 5000; width: min(420px, calc(100vw - 24px)); background: #fff; border: 2px solid var(--navy); border-radius: 14px; box-shadow: 0 20px 44px -12px rgba(11,22,51,.45); padding: 14px 16px; display: none; }
+    #mc-guide-pop.open { display: block; animation: viewFadeInGlow .25s ease; }
+    #mc-guide-pop h4 { margin: 0 28px 4px 0; font-size: 15px; font-weight: 900; color: var(--navy); }
+    #mc-guide-pop p { margin: 0 0 8px; font-size: 13px; color: #334155; }
+    #mc-guide-pop ol { margin: 0 0 10px; padding-left: 20px; font-size: 13px; line-height: 1.5; color: #0f172a; } #mc-guide-pop li { margin: 3px 0; }
+    #mc-guide-pop .x { position: absolute; top: 8px; right: 10px; border: 0; background: none; font-size: 18px; cursor: pointer; color: #475569; }
+    #mc-guide-pop .where { font-size: 12px; color: #475569; margin-bottom: 10px; }
+</style>
+<!-- Master Control in the control-room design System Management uses: panel bars as hero bands, section pills, blue-gold frames, the directory as cards on a phone -->
+<link rel="stylesheet" href="/control-room.css">
+</head>
+<body>
+<script>
+    // Login now lives on its own pages, not embedded in this one — so an
+    // unauthenticated visitor landing here directly (bookmark, stale tab,
+    // expired session) has nowhere to log in from on this page anymore.
+    // Redirect to the landing page immediately, before any dashboard
+    // markup renders, rather than showing a broken/empty shell.
+    // Duplicates app.js's getSession() check inline (rather than waiting
+    // for app.js to load) specifically to run before first paint.
+    (function () {
+        try {
+            const raw = sessionStorage.getItem('LSH_SESSION_V1') || localStorage.getItem('LSH_SESSION_V1');
+            const s = raw && raw !== 'null' ? JSON.parse(raw) : null;
+            // Trainees don't sign in on the main portal any more — only
+            // admins use this page (Master Control / monitoring).
+            if (!s) {
+                window.location.replace('/admin-login.html');
+            } else if (s.userType !== 'Admin') {
+                sessionStorage.removeItem('LSH_SESSION_V1'); localStorage.removeItem('LSH_SESSION_V1');
+                window.location.replace('/programs.html');
+            }
+        } catch (e) {
+            window.location.replace('/admin-login.html');
+        }
+    })();
+</script>
+
+    <!-- CLASSIFICATION / TIME BAR -->
+    <div class="top-bar-modern no-print" id="classification-bar">
+        <div class="top-bar-right">
+            <!-- no announcement in Master Control: it is set here (📢 Broadcast & Ping) and shown to trainees elsewhere; the elements stay, hidden, for app.js -->
+            <div class="top-ticker-mini" id="announcement-ticker" hidden style="display:none" aria-hidden="true">
+                <span class="tag" id="announcement-tag">Announcement:</span>
+                <div class="ticker-viewport">
+                    <div class="ticker-track" id="ticker-track"><span id="ticker-text">Welcome to LSH Nexus.</span></div>
+                </div>
+            </div>
+            <div class="top-clock">
+                <span id="live-clock">--:--:--</span>
+                <select id="tz-select" onchange="refreshClock()" style="border:none;background:none;font-size:11px;font-weight:600;">
+                    <option value="Asia/Manila">Manila (PHT)</option>
+                    <option value="UTC">UTC</option>
+                    <option value="America/New_York">New York (ET)</option>
+                    <option value="America/Los_Angeles">Los Angeles (PT)</option>
+                </select>
+            </div>
+            <!-- ?stay=1: functions/_middleware.js sends a signed-in person who asks
+                 for /index.html on to /programs.html, so without it this button would
+                 land an admin back on LSH Academy Index, not the landing page. -->
+            <!-- the bar's links as orange pills (portal-nav.js .pn-pill: a white frame, orange words), as on every admin bar -->
+            <a href="/index.html?stay=1" class="pn-pill" style="white-space:nowrap;" title="The LSH Nexus landing page">&#127968; Main Portal</a>
+            <a href="/programs.html" class="pn-pill" style="white-space:nowrap;" title="Back to all programs">&larr; LSH Academy Index</a>
+            <div class="top-user">
+                <div class="top-user-avatar" id="top-user-avatar">--</div>
+                <div>
+                    <div class="top-user-name" id="top-user-name">&nbsp;</div>
+                    <div class="top-user-role" id="top-user-role">&nbsp;</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <span id="portal-title" class="hidden"></span>
+
+    <div id="app-shell">
+        <!-- TRAINEE SIDEBAR -->
+        <aside id="sidebar-trainee" class="no-print custom-sidebar-panel hidden" style="width:280px; background:var(--navy-deep); color:white; flex-direction:column; border-right:1px solid #0d1c3d;">
+            <div id="sidebar-header" style="padding:24px 26px 22px; border-bottom:1px solid #0d1c3d; display:flex; flex-direction:column; gap:14px; align-items:center; text-align:center;">
+                <div id="agency-seal" style="width:184px; height:114px; border-radius:0; padding:0; box-sizing:border-box; overflow:hidden; display:flex; align-items:center; justify-content:center; background:transparent;"></div>
+                <div>
+                    <div class="text-violet-500 mono" style="font-size:11px; font-weight:800; letter-spacing:1px; text-transform:uppercase; margin-top:4px;">Trainee Workspace</div>
+                </div>
+            </div>
+            <div class="p-6 flex-1 overflow-y-auto custom-scrollbar space-y-2">
+                <button onclick="switchView('trainee-landing')" class="side-nav-btn active view-nav-btn" id="nav-trainee-landing"><span>🏠</span> Landing Page</button>
+                <button onclick="switchView('trainee-activities')" class="side-nav-btn view-nav-btn" id="nav-trainee-activities"><span>📋</span> Lesson Decks &amp; Activities</button>
+                <button onclick="switchView('trainee-lectures')" class="side-nav-btn view-nav-btn" id="nav-trainee-lectures"><span>🎬</span> Recorded Lectures</button>
+                <button onclick="switchView('trainee-grades')" class="side-nav-btn view-nav-btn" id="nav-trainee-grades"><span>📊</span> Grades &amp; Submissions</button>
+            </div>
+            <div id="session-footer-trainee" style="margin:16px;"></div>
+        </aside>
+
+        <!-- ADMIN SIDEBAR -->
+        <aside id="sidebar-admin" class="no-print custom-sidebar-panel hidden" style="width:280px; background:var(--navy-deep); color:white; flex-direction:column; border-right:1px solid #0d1c3d;">
+            <div id="sidebar-header-admin" style="padding:24px 26px 22px; border-bottom:1px solid #0d1c3d; display:flex; flex-direction:column; gap:14px; align-items:center; text-align:center;">
+                <div id="agency-seal-admin" style="width:184px; height:114px; border-radius:0; padding:0; box-sizing:border-box; overflow:hidden; display:flex; align-items:center; justify-content:center; background:transparent;"></div>
+                <div>
+                    <div class="text-red-500 mono" style="font-size:11px; font-weight:800; letter-spacing:1px; text-transform:uppercase; margin-top:4px;">Admin Control Portal</div>
+                </div>
+            </div>
+            <div class="p-6 flex-1 overflow-y-auto custom-scrollbar space-y-2" id="admin-nav">
+                <!-- Grouped by job, in the order an admin's day goes. The 🧭 Dashboard lists every one of these in a table with a ⓘ How to use pop-out (mc-directory.js). -->
+                <div class="admin-nav-group">1 · People &amp; Access</div>
+                <!-- 👥 Log-in Approvals, Program Access & Requests and Users & Accounts are one job, so one entry (people-access.js): it opens where
+                     something is waiting, and tabs across the top of the panel move between the three. Both waiting counts sit on it. -->
+                <button onclick="openPeople()" class="side-nav-btn mc-nav-btn" data-mc="people" title="The dashboard (live counts and the Control Directory), log-in approvals, program access with every account, and the site lock and admin password check: one place, four tabs"><span>👥</span> People &amp; Access <span id="reg-pending-badge-side" class="admin-nav-badge"></span><span id="access-req-badge-side" class="admin-nav-badge"></span></button>
+                <a class="side-nav-btn" href="/referrals.html" style="text-decoration:none" title="People referred from the home page, with their CVs"><span>🤝</span> Referrals</a>
+                <div class="admin-nav-group">2 · Grading &amp; Progress</div>
+                <!-- 📊 Grades & Progress, one entry: the Grades Report (grades-report.js), with a tab across its top to 📈 Progress & Feedback (/progress.html) -->
+                <button onclick="switchView('admin-grades')" class="side-nav-btn active view-nav-btn" id="nav-admin-grades" title="Every grader’s scores across every program, and each trainee’s progress and feedback"><span>📊</span> Grades &amp; Progress</button>
+                <a class="side-nav-btn" href="/attendance.html" style="text-decoration:none" title="Take and review attendance, batch by batch"><span>🕘</span> Attendance</a>
+                <div class="admin-nav-group">3 · Monitoring &amp; Comms</div>
+                <!-- 🛰 Who's Online and Activity Logs are one job, so one entry (online-activity.js): tabs across the top move between them -->
+                <button onclick="openOnlineActivity()" class="side-nav-btn mc-nav-btn" data-mc="online-activity" title="Who is signed in right now, and the audit trail of uploads, gradings and submissions: one place, two tabs"><span>🛰</span> Online &amp; Activity</button>
+                <button onclick="mcGo('announce')" class="side-nav-btn mc-nav-btn" data-mc="announce" title="Ticker announcement, full-screen alert, ping"><span>📢</span> Broadcast &amp; Ping</button>
+                <a class="side-nav-btn" href="/api/ai-usage" style="text-decoration:none" title="Today's use of the shared AI budget, flow by flow"><span>🤖</span> AI Usage</a>
+            </div>
+            <div id="session-footer-admin" style="margin:16px;"></div>
+        </aside>
+
+        <!-- MAIN CONTENT WORKSPACE -->
+        <main class="flex-1 flex flex-col overflow-hidden" id="main-workspace">
+            <div class="flex-1 overflow-y-auto p-8 custom-scrollbar" id="capture-area">
+                
+                <!-- 1. TRAINEE LANDING PAGE -->
+                <div id="view-trainee-landing" class="portal-view-section">
+                    <div class="dash-hero mb-6">
+                        <svg class="dash-hero-rings" viewBox="0 0 260 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="130" cy="130" r="120" stroke="#7c3aed" stroke-width="1.5"/>
+                            <circle cx="130" cy="130" r="95" stroke="#c06128" stroke-width="1.5"/>
+                            <circle cx="130" cy="130" r="70" stroke="#864e39" stroke-width="1.5"/>
+                            <circle cx="130" cy="130" r="45" stroke="#4c3c4a" stroke-width="1.5"/>
+                        </svg>
+                        <div class="dash-hero-copy">
+                            <div class="eyebrow">Welcome back</div>
+                            <h2>Let's keep your training moving.</h2>
+                            <p>Complete activities, watch lectures, and climb the leaderboard — your progress updates live below.</p>
+                        </div>
+                        <div class="dash-hero-stats">
+                            <div class="dash-hero-stat"><div class="num" id="trainee-batch-display-hero">—</div><div class="lbl">Batch</div></div>
+                            <div class="dash-hero-stat"><div class="num">Active</div><div class="lbl">Standing</div></div>
+                        </div>
+                    </div>
+
+                    <div class="stat-cards-row mb-6">
+                        <div class="stat-card-v2">
+                            <div class="stat-icon-badge navy">📘</div>
+                            <div><div class="val" id="trainee-batch-display">Batch —</div><div class="lbl">Current Batch</div></div>
+                        </div>
+                        <div class="stat-card-v2">
+                            <div class="stat-icon-badge orange">📈</div>
+                            <div><div class="val" id="trainee-progress-pct-card">—</div><div class="lbl">Your Progress</div></div>
+                        </div>
+                        <div class="stat-card-v2">
+                            <div class="stat-icon-badge green">🏁</div>
+                            <div><div class="val" id="batch-progress-pct-card">—</div><div class="lbl">Batch Progress</div></div>
+                        </div>
+                        <div class="stat-card-v2">
+                            <div class="stat-icon-badge red">🎓</div>
+                            <div><div class="val">Active</div><div class="lbl">Curriculum Phase</div></div>
+                        </div>
+                    </div>
+
+                    <div class="dash-card mb-6">
+                        <div class="dash-card-head"><h3>Your Training Progress</h3></div>
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-xs font-bold text-slate-500 uppercase">Your Progress</span>
+                            <span class="font-bold" style="color:var(--orange);" id="trainee-progress-pct">—</span>
+                        </div>
+                        <div class="dash-progress-track mb-1"><div class="dash-progress-fill" style="width:0%; background:linear-gradient(90deg, var(--orange), #a78bfa);" id="trainee-progress-bar"></div></div>
+                        <div class="text-[10px] text-slate-700 mb-5" id="trainee-progress-detail">Loading your progress...</div>
+
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-xs font-bold text-slate-500 uppercase">Batch Progress</span>
+                            <span class="font-bold text-emerald-600" id="batch-progress-pct">—</span>
+                        </div>
+                        <div class="dash-progress-track"><div class="dash-progress-fill" style="width:0%; background:linear-gradient(90deg, #15803d, #22c55e);" id="batch-progress-bar"></div></div>
+                        <div class="text-[10px] text-slate-700 mt-1" id="batch-progress-detail">Loading batch progress...</div>
+                    </div>
+
+                    <div class="dash-card">
+                        <div class="dash-card-head">
+                            <h3>Batch Leaderboard</h3>
+                            <span class="dash-live-pill"><span class="dot"></span>Live<span id="leaderboard-updated" class="text-slate-700 font-normal normal-case" style="margin-left:4px;"></span></span>
+                        </div>
+                        <table class="treat-table w-full">
+                            <thead>
+                                <tr>
+                                    <th width="60">Rank</th>
+                                    <th>Trainee Name</th>
+                                    <th>Batch ID</th>
+                                    <th>Activities Completed</th>
+                                    <th>Current Rating</th>
+                                </tr>
+                            </thead>
+                            <tbody id="leaderboard-body">
+                                <tr><td colspan="5" class="text-xs text-slate-700 p-4">Loading leaderboard...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- 2. TRAINEE ACTIVITIES & LESSON DECKS -->
+                <div id="view-trainee-activities" class="portal-view-section hidden">
+                    <div class="flex justify-between items-center mb-6">
+                        <h2 class="text-xl font-black uppercase tracking-wide text-navy">Lesson Decks &amp; Activities</h2>
+                        <span class="text-xs font-bold text-slate-500 uppercase">Organized by Training Day</span>
+                    </div>
+                    <div id="trainee-days-accordion" class="space-y-4">
+                        <div class="text-xs text-slate-500 p-4">Loading decks &amp; activities...</div>
+                    </div>
+                </div>
+
+                <!-- 3. TRAINEE LECTURES -->
+                <div id="view-trainee-lectures" class="portal-view-section hidden">
+                    <div class="mb-6">
+                        <h2 class="text-xl font-black uppercase tracking-wide text-navy">Recorded Lectures</h2>
+                        <p class="text-xs text-slate-500">Access video recordings embedded via Google Drive or YouTube.</p>
+                    </div>
+                    <div id="trainee-lectures-list" class="space-y-3"></div>
+                </div>
+
+                <!-- 4. TRAINEE GRADES & SUBMISSIONS -->
+                <div id="view-trainee-grades" class="portal-view-section hidden">
+                    <div class="pdf-card border-l-4 border-emerald-600">
+                        <div class="section-head" style="background:#f0fdf4; color:#166534;">My Grades &amp; Submissions</div>
+                        <table class="treat-table w-full">
+                            <thead>
+                                <tr>
+                                    <th>Activity Title</th>
+                                    <th>Date Submitted</th>
+                                    <th>Status</th>
+                                    <th>Grade Released</th>
+                                    <th>Feedback / Notes</th>
+                                    <th>Report</th>
+                                </tr>
+                            </thead>
+                            <tbody id="trainee-grades-body">
+                                <tr><td colspan="6" class="text-xs text-slate-700 p-4">Loading your submissions...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- 6. ADMIN LESSON DECKS & ACTIVITIES -->
+                <div id="view-admin-activities" class="portal-view-section hidden">
+                    <div class="admin-tile" role="note" style="text-align:left;margin-bottom:16px;border-left:4px solid #d97706;background:#fffbeb;font-size:12px;color:#78350f;">
+                        <b>Trainees don't see the activities and decks published here right now.</b> This dashboard is for administrators only, and the trainees' navigation has no link to the Portal's own activities or lectures, so nothing published here reaches a trainee. Put trainee work in the training programs (the Training Directory) instead.
+                    </div>
+                    <div class="flex justify-between items-center mb-6">
+                        <h2 class="text-xl font-black uppercase tracking-wide text-navy">Manage Decks &amp; Activities</h2>
+                        <div class="flex gap-2">
+                            <button onclick="toggleArchivePanel()" class="btn-ghost" style="padding:9px 16px; border-radius:6px; font-size:11px;">View Archive</button>
+                            <button onclick="openAddActivityModal()" class="add-btn">+ Add Activity</button>
+                        </div>
+                    </div>
+                    <div id="admin-days-accordion" class="space-y-4">
+                        <div class="text-xs text-slate-500 p-4">Loading decks &amp; activities...</div>
+                    </div>
+
+                    <div id="admin-archive-panel" class="hidden pdf-card border-l-4 mt-6" style="border-left-color:#334155;">
+                        <div class="section-head" style="background:#fffdf0; color:#475569;">Archived Activities</div>
+                        <table class="treat-table w-full">
+                            <thead>
+                                <tr>
+                                    <th>Title</th>
+                                    <th>Day</th>
+                                    <th>Status at Removal</th>
+                                    <th>Archived By</th>
+                                    <th>Archived On</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-archive-body">
+                                <tr><td colspan="5" class="text-xs text-slate-700 p-4">Loading archive...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- 7. ADMIN LECTURES -->
+                <div id="view-admin-lectures" class="portal-view-section hidden">
+                    <div class="admin-tile" role="note" style="text-align:left;margin-bottom:16px;border-left:4px solid #d97706;background:#fffbeb;font-size:12px;color:#78350f;">
+                        <b>Trainees don't see the lectures added here right now.</b> This dashboard is for administrators only, and the trainees' navigation has no link to the Portal's own activities or lectures, so nothing published here reaches a trainee. Put trainee work in the training programs (the Training Directory) instead.
+                    </div>
+                    <div class="flex justify-between items-center mb-6">
+                        <div>
+                            <h2 class="text-xl font-black uppercase tracking-wide text-navy">Recorded Lectures</h2>
+                            <p class="text-xs text-slate-500">Use YouTube or Google Drive embed URLs to conserve storage.</p>
+                        </div>
+                        <button onclick="openAddLectureModal()" class="add-btn">+ Add Recorded Lecture</button>
+                    </div>
+                    <div id="admin-lectures-list" class="space-y-3"></div>
+                </div>
+
+                <!-- 5. ADMIN GRADING — batch statistics, trainee progress, submissions and standings on one screen -->
+                <div id="view-admin-grades" class="portal-view-section hidden">
+
+                    <div class="dash-hero mb-6">
+                        <svg class="dash-hero-rings" viewBox="0 0 260 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="130" cy="130" r="120" stroke="#7c3aed" stroke-width="1.5"/>
+                            <circle cx="130" cy="130" r="95" stroke="#c06128" stroke-width="1.5"/>
+                            <circle cx="130" cy="130" r="70" stroke="#864e39" stroke-width="1.5"/>
+                            <circle cx="130" cy="130" r="45" stroke="#4c3c4a" stroke-width="1.5"/>
+                        </svg>
+                        <div class="dash-hero-copy">
+                            <div class="eyebrow">Master Control</div>
+                            <h2>Check &amp; release grades.</h2>
+                            <p>Every batch's numbers, each trainee's progress, every submitted activity and the standings — checked, graded and released from this one screen.</p>
+                        </div>
+                        <div class="dash-hero-stats">
+                            <div class="dash-hero-stat"><div class="num" id="admin-landing-active-trainees-hero">—</div><div class="lbl">Active</div></div>
+                            <div class="dash-hero-stat"><div class="num" id="admin-landing-pending-grades-hero">—</div><div class="lbl">Pending</div></div>
+                        </div>
+                    </div>
+
+                    <div class="stat-cards-row mb-6">
+                        <div class="stat-card-v2">
+                            <div class="stat-icon-badge navy">🧑‍🎓</div>
+                            <div><div class="val" id="admin-landing-active-trainees">—</div><div class="lbl">Active Trainees</div></div>
+                        </div>
+                        <div class="stat-card-v2">
+                            <div class="stat-icon-badge orange">📥</div>
+                            <div><div class="val" id="admin-landing-total-submissions">—</div><div class="lbl">Total Submissions</div></div>
+                        </div>
+                        <div class="stat-card-v2">
+                            <div class="stat-icon-badge green">📈</div>
+                            <div><div class="val" id="admin-landing-avg-score">—</div><div class="lbl">Avg Batch Score</div></div>
+                        </div>
+                        <div class="stat-card-v2">
+                            <div class="stat-icon-badge red">⏳</div>
+                            <div><div class="val" id="admin-landing-pending-grades">—</div><div class="lbl">Pending Grades</div></div>
+                        </div>
+                    </div>
+
+                    <div class="dash-card mb-6">
+                        <div class="dash-card-head"><h3>Trainee Progress Tracker</h3></div>
+                        <table class="treat-table w-full">
+                            <thead>
+                                <tr>
+                                    <th>Trainee Name</th>
+                                    <th>Batch ID</th>
+                                    <th>Completion Rate</th>
+                                    <th>Pending Checks</th>
+                                    <th>Overall Grade</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-progress-tracker-body">
+                                <tr><td colspan="5" class="text-xs text-slate-700 p-4">Loading trainee progress...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="pdf-card border-l-4 border-navy mb-6">
+                        <div class="section-head">Submitted Activities &amp; Grading</div>
+                        <!-- Download before delete: the CSV is what outlives the rows, so the delete
+                             buttons stay disabled until this screen's grades have been downloaded in
+                             this session (app.js, __gradesExported). -->
+                        <div class="grades-toolbar">
+                            <button class="btn-primary" onclick="exportGradesCsv()">&#11015; Download grades &amp; progress (CSV)</button>
+                            <button class="grades-danger" id="grades-del-selected" onclick="deleteSubmissions('selected')" disabled>&#128465; Delete selected</button>
+                            <button class="grades-danger" id="grades-del-all" onclick="deleteSubmissions('all')" disabled>&#128465; Delete all shown</button>
+                            <span class="grades-hint" id="grades-del-hint">Download the CSV first — deleting is permanent, and the file is the only copy left.</span>
+                        </div>
+                        <table class="treat-table w-full">
+                            <thead>
+                                <tr>
+                                    <th style="width:34px;"><input type="checkbox" id="grades-check-all" onclick="toggleAllSubmissions(this.checked)" aria-label="Select every submission"></th>
+                                    <th>Trainee Name</th>
+                                    <th>Activity Title</th>
+                                    <th>Date Submitted</th>
+                                    <th>Answers</th>
+                                    <th>Status / Grade</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-submissions-body">
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="dash-card">
+                        <div class="dash-card-head">
+                            <h3>Live Leaderboard — All Trainees</h3>
+                            <span class="dash-live-pill"><span class="dot"></span>Live<span id="admin-leaderboard-updated" class="text-slate-700 font-normal normal-case" style="margin-left:4px;"></span></span>
+                        </div>
+                        <table class="treat-table w-full">
+                            <thead>
+                                <tr>
+                                    <th width="60">Rank</th>
+                                    <th>Trainee Name</th>
+                                    <th>Batch ID</th>
+                                    <th>Activities Completed</th>
+                                    <th>Current Rating</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-leaderboard-body">
+                                <tr><td colspan="5" class="text-xs text-slate-700 p-4">Loading leaderboard...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- ===== AUTH GATE: LOGIN / REGISTER ===== -->
+    <!-- Login and Registration now live on their own pages
+         (admin-login.html, trainee-login.html, registration.html) — see
+         the session guard script at the top of <body> for how an
+         unauthenticated visitor lands there instead of seeing this page.
+         auth-gate itself is kept as an empty, harmless target for
+         applySessionUI()'s existing (defensively null-checked) reference
+         to it, so that shared function doesn't need a special case for
+         this page. -->
+    <div id="auth-gate" class="no-print hidden"></div>
+
+    <!-- ===== MODALS ===== -->
+    <!-- ADD ACTIVITY MODAL (Admin) — Title only. Starts as a Draft; everything else is filled in via the edit view. -->
+    <div class="modal-overlay no-print" id="modal-add-activity">
+        <div class="modal-box">
+            <h2>Add New Activity</h2>
+            <div class="sub">Starts as a Draft &middot; training day is assigned automatically</div>
+            <label>Title</label>
+            <input type="text" id="act-title-input" placeholder="e.g. Activity 2.1: Discovery Requests">
+            <div class="modal-btn-row">
+                <button class="btn-ghost" onclick="closeModals()">Cancel</button>
+                <button class="btn-primary" onclick="saveNewActivity()">Create Draft</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ACTIVITY FULL VIEW / EDIT MODAL (Admin) -->
+    <div class="modal-overlay no-print" id="modal-activity-detail">
+        <div class="modal-box wide" style="max-height:90vh; overflow-y:auto;">
+            <div class="flex justify-between items-start mb-1" style="gap:10px;">
+                <input type="text" id="ad-title-input" style="font-size:17px; font-weight:800; padding:8px 10px; margin:0; flex:1;" placeholder="Activity title">
+                <span id="ad-status-badge" class="status-pill" style="flex-shrink:0; margin-top:4px;">Draft</span>
+            </div>
+            <div class="sub" id="ad-day-label" style="margin-bottom:14px;">Day &mdash;</div>
+
+            <div id="ad-action-row" class="flex gap-2 mb-4" style="flex-wrap:wrap;"></div>
+            <div id="ad-lock-notice" class="hidden text-[10px] text-slate-700 mb-3" style="margin-top:-8px;">This activity is locked from editing in its current status.</div>
+
+            <label>Instructions</label>
+            <textarea id="ad-instructions-input" rows="4" class="prof-input" style="width:100%; font-family:inherit; margin-bottom:12px;" placeholder="Instructions for the trainee..."></textarea>
+
+            <label>Deadline</label>
+            <div class="flex items-center gap-3 mb-4" style="flex-wrap:wrap;">
+                <input type="datetime-local" id="ad-deadline-input" class="prof-input" style="flex:1; min-width:220px; margin:0;">
+                <label style="display:flex; align-items:center; gap:6px; font-size:11px; font-weight:700; text-transform:none; margin:0; white-space:nowrap;">
+                    <input type="checkbox" id="ad-open-deadline-input" onchange="onOpenDeadlineToggle()"> Open deadline (no due date)
+                </label>
+            </div>
+
+            <label>Attached Deck / Reference File</label>
+            <div class="flex items-center gap-2 mb-4">
+                <input type="text" id="ad-file-input" placeholder="GDrive / Attachment URL" style="flex:1;">
+                <button type="button" class="btn-ghost" style="padding:9px 14px; border-radius:6px; font-size:11px; white-space:nowrap;" onclick="previewAttachedDeck()">Preview</button>
+            </div>
+
+            <button type="button" class="btn-primary hidden" id="ad-save-btn" style="width:100%; margin-bottom:16px;" onclick="saveActivityEdits()">Save Changes</button>
+
+            <div class="flex items-center justify-between mb-2" style="border-top:1px solid #e2e8f0; padding-top:14px;">
+                <label style="margin:0;">Activity Items</label>
+                <button type="button" class="mini-btn approve" id="ad-add-item-btn" onclick="toggleAddItemForm()">+ Add Item</button>
+            </div>
+
+            <div id="ad-add-item-form" class="hidden admin-tile" style="text-align:left; margin-bottom:12px;">
+                <label style="font-size:10px; display:block; margin-bottom:4px;">Scenario <span style="text-transform:none; color:#334155;">(case context, optional)</span></label>
+                <textarea id="ad-item-scenario" rows="3" style="width:100%; margin-bottom:8px;" placeholder="Describe the situation the trainee is responding to..."></textarea>
+                <label style="font-size:10px; display:block; margin-bottom:4px;">Question</label>
+                <input type="text" id="ad-item-prompt" style="width:100%; margin-bottom:8px;" placeholder="What is the trainee being asked?">
+                <div class="flex gap-2 mb-2">
+                    <select id="ad-item-type" class="prof-input" style="margin:0;" onchange="onNewItemTypeChange()">
+                        <option value="mcq">Multiple Choice</option>
+                        <option value="truefalse">True / False</option>
+                        <option value="short">Short Answer</option>
+                        <option value="essay">Essay (manual grading)</option>
+                    </select>
+                    <input type="number" id="ad-item-points" min="1" value="1" class="prof-input" style="width:90px; margin:0;" placeholder="Points">
+                </div>
+                <div id="ad-item-type-fields" class="mb-2"></div>
+                <div class="modal-btn-row" style="margin-top:8px;">
+                    <button class="btn-ghost" onclick="toggleAddItemForm()">Cancel</button>
+                    <button class="btn-primary" onclick="saveNewItem()">Save Item</button>
+                </div>
+            </div>
+
+            <div id="ad-items-list" class="space-y-3 mb-4"></div>
+
+            <div class="modal-btn-row">
+                <button class="btn-ghost" onclick="closeModals()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ADD LECTURE MODAL (Admin) -->
+    <div class="modal-overlay no-print" id="modal-add-lecture">
+        <div class="modal-box">
+            <h2>Embed Recorded Lecture</h2>
+            <div class="sub">GDrive or YouTube URL Required</div>
+            <label>Lecture Title</label>
+            <input type="text" id="lec-title-input" placeholder="e.g. Lecture 2: Rules of Discovery">
+            <label>Embed Link (YouTube / GDrive Video)</label>
+            <input type="text" id="lec-url-input" placeholder="https://www.youtube.com/embed/...">
+            <label>Summary</label>
+            <input type="text" id="lec-summary-input" placeholder="Brief overview of lecture...">
+            <div class="modal-btn-row">
+                <button class="btn-ghost" onclick="closeModals()">Cancel</button>
+                <button class="btn-primary" onclick="saveNewLecture()">Embed Lecture</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ANSWER & SUBMIT ACTIVITY MODAL (Trainee) — answered, submitted, and auto-graded in-page -->
+    <div class="modal-overlay no-print" id="modal-answer-activity">
+        <div class="modal-box wide" style="max-height:88vh; overflow-y:auto;">
+            <h2>Answer Activity</h2>
+            <div class="sub" id="answer-activity-title">Activity Title</div>
+            <div id="answer-activity-meta" class="mb-4"></div>
+            <div id="answer-activity-questions" class="space-y-4 mb-4"></div>
+            <label>Notes / Remarks <span style="text-transform:none;">(optional)</span></label>
+            <input type="text" id="sub-notes-input" placeholder="Optional comments for your evaluator...">
+            <div class="modal-btn-row">
+                <button class="btn-ghost" onclick="closeModals()">Cancel</button>
+                <button class="btn-primary" onclick="confirmSubmission()">Submit for Grading</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- GRADE SUBMISSION MODAL (Admin) -->
+    <div class="modal-overlay no-print" id="modal-grade-submission">
+        <div class="modal-box wide" style="max-height:88vh; overflow-y:auto;">
+            <h2>Grade Trainee Submission</h2>
+            <div class="sub" id="grade-modal-subtitle">Trainee Name - Activity Title</div>
+            <div id="grade-modal-answers" class="mb-4"></div>
+            <label>Grade / Score (0 - 100)</label>
+            <input type="text" id="grade-score-input" placeholder="e.g. 95">
+            <label>Evaluator Feedback / Remarks</label>
+            <input type="text" id="grade-feedback-input" placeholder="Enter constructive feedback...">
+            <div class="modal-btn-row">
+                <button class="btn-ghost" onclick="downloadSubmissionReport(Number(document.getElementById('modal-grade-submission').dataset.submissionId))">Download Report</button>
+                <button class="btn-ghost" onclick="closeModals()">Cancel</button>
+                <button class="btn-primary" onclick="releaseGrade()">Release Grade</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Trainee's own read-only view of a past submission — same rendering
+         as the admin grade modal above, minus the grading controls. -->
+    <div class="modal-overlay no-print" id="modal-my-submission">
+        <div class="modal-box wide" style="max-height:88vh; overflow-y:auto;">
+            <h2>Submission Details</h2>
+            <div class="sub" id="my-submission-subtitle">Activity Title</div>
+            <div id="my-submission-meta" style="font-size:12px; color:#334155; margin-bottom:14px;"></div>
+            <div id="my-submission-answers" class="mb-4"></div>
+            <div class="modal-btn-row">
+                <button class="btn-ghost" onclick="downloadSubmissionReport(Number(document.getElementById('modal-my-submission').dataset.submissionId))">Download Report</button>
+                <button class="btn-primary" onclick="closeModals()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== MASTER CONTROL (Admin Control — Full Page) ===== -->
+    <div id="master-control-page" class="no-print">
+        <div class="mc-header">
+            <div>
+                <h2>Master Control</h2>
+                <div class="sub" id="admin-dash-session">Administrator Session</div>
+            </div>
+            <div style="display:flex; gap:10px;">
+                <button class="portal-toggle-btn" onclick="exitMasterControl()">Back to Workspace</button>
+                <button class="portal-toggle-btn" style="background:rgba(185,28,28,0.35); border-color:#b91c1c;" onclick="logoutSession()">Log Out</button>
+            </div>
+        </div>
+        <div class="mc-tabs">
+            <button class="mc-tab active" onclick="showAdminDashTab('overview')">Overview</button>
+            <a class="mc-tab" href="/progress.html" style="text-decoration:none;" title="Every trainee's progress and feedback in every program">📊 Progress &amp; Feedback</a>
+            <a class="mc-tab" href="/attendance.html" style="text-decoration:none;" title="Take and review attendance: every program, batch by batch. The one place it is taken.">🕘 Attendance</a>
+            <a class="mc-tab" href="/api/launch?tool=kb" style="text-decoration:none;" title="Review VA posts and manage LSH Atlas">📚 LSH Atlas</a>
+            <a class="mc-tab" href="/referrals.html" style="text-decoration:none;" title="People referred from “Got a referral?” on the home page, with their CVs">🤝 Referrals</a>
+            <button class="mc-tab" onclick="showAdminDashTab('registrations')">Log-in Approvals <span id="reg-pending-badge"></span></button>
+            <button class="mc-tab" onclick="showAdminDashTab('users')">Users</button>
+            <button class="mc-tab" onclick="showAdminDashTab('monitoring')">Monitoring</button>
+            <button class="mc-tab" onclick="showAdminDashTab('activity-logs')">Activity Logs</button>
+            <button class="mc-tab" onclick="showAdminDashTab('announce')">Broadcast &amp; Ping</button>
+            <button class="mc-tab" onclick="showAdminDashTab('access')">Access Control</button>
+        </div>
+        <div class="mc-body">
+
+            <!-- OVERVIEW: the admin dashboard. A KPI strip (every live count on one line), then the Control Directory:
+                 every admin feature in one table, grouped by job, with its live status, an Open button and a
+                 ⓘ How to use pop-out (mc-directory.js). The ids on the KPI strip are the ones app.js fills. -->
+            <div class="mc-pane active" id="admin-dash-overview">
+                <div class="ov-kpis" role="list" aria-label="Live counts">
+                    <div class="ov-kpi" role="listitem" title="Published activities trainees can see"><span>Assigned Activities</span><b class="admin-stat" id="admin-stat-total-activities">0</b></div>
+                    <div class="ov-kpi" role="listitem" title="Every trainee upload"><span>Submissions</span><b class="admin-stat" id="admin-stat-submissions">0</b></div>
+                    <div class="ov-kpi" role="listitem" title="Approved admin + trainee accounts"><span>Total Users</span><b class="admin-stat" id="admin-stat-total-users">0</b></div>
+                    <div class="ov-kpi good" role="listitem" title="Active in the last 60 seconds"><span>Online</span><b class="admin-stat" id="admin-stat-online">0</b></div>
+                    <div class="ov-kpi" role="listitem" title="Approved accounts not currently active"><span>Offline</span><b class="admin-stat" id="admin-stat-offline">0</b></div>
+                    <div class="ov-kpi warn" role="listitem" title="Registrations awaiting review (Log-in Approvals)"><span>Pending Registration</span><b class="admin-stat" id="admin-stat-pending">0</b></div>
+                    <div class="ov-kpi" role="listitem" title="Pause / Resume from Site Lock &amp; Access Control"><span>Activity State</span><b class="admin-stat" id="ov-pause-state">Active</b></div>
+                    <div class="ov-kpi" role="listitem" title="Lock / Unlock from Site Lock &amp; Access Control"><span>Access State</span><b class="admin-stat" id="ov-lock-state">Unlocked</b></div>
+                    <div class="ov-kpi" role="listitem" title="Manage from Broadcast &amp; Ping"><span>Current Alert</span><b class="admin-stat" id="ov-alert-state">None Active</b></div>
+                </div>
+                <div class="ov-dir-head">
+                    <div class="mc-section-title" style="margin:0">🧭 Control Directory</div>
+                    <input type="search" id="ov-dir-find" placeholder="Find a feature (e.g. grades, revoke, alert)…" aria-label="Find a feature" autocomplete="off">
+                    <span class="ov-dir-tip">Click <b>Open</b> to go there, or <b>ⓘ</b> for step-by-step instructions. Every panel has the same ⓘ How to use button at its top.</span>
+                </div>
+                <div id="ov-directory"></div>
+            </div>
+
+            <!-- REGISTRATIONS -->
+            <div class="mc-pane" id="admin-dash-registrations">
+                <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:14px;">
+                    <p style="font-size:16px;font-weight:600;line-height:1.6;color:#0f172a;margin:0;">Log-in approvals: every registration waiting, 🧑‍🏫 trainers on their own, then trainees by the batch they will join (oldest registration first in each), whether someone signed up on the login screen or a trainer set the account up here. <b>Approve</b> moves the account into the <b>Users</b> tab and issues its Batch ID.</p>
+                    <button class="btn-primary" style="padding:10px 18px;font-size:15px;font-weight:900;border-radius:8px;flex-shrink:0;" onclick="openCreateUser()">+ Create account</button>
+                </div>
+                <div id="registrations-list"></div>
+            </div>
+
+            <!-- USERS -->
+            <div class="mc-pane" id="admin-dash-users">
+                <p style="font-size:16px;font-weight:600;line-height:1.6;color:#0f172a;margin-bottom:16px;">All approved logins: 🧑‍🏫 trainers on their own, then one table per batch (newest first; click a batch to open or close it). <b>Edit</b> changes a login's Batch ID, name, email, username or password; <b>Suspend</b>, <b>Restore</b> and <b>Revoke</b> (the whole account) are on each row. For one program at a time, use <b>Program Access</b>.</p>
+                <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 14px;padding:10px 12px;border:1.5px solid #cbd5e1;border-radius:10px;background:#fffdf0;">
+                    <button class="btn-primary" id="users-revoked-sweep-btn" style="padding:10px 18px;font-size:15px;font-weight:800;border-radius:8px;" onclick="usersRevokedSweep()">🧹 Wipe revoked trainees from every program</button>
+                    <span style="font-size:15px;font-weight:600;color:#0f172a;line-height:1.6;flex:1;min-width:240px;"><b>Revoke</b> takes a trainee out of every training program (Foundational, EA / PA, Case Management, PD Claims, Medsum &amp; Demand, Lien Negotiator), so they leave every Batch Sheet, ranking and scorecard there. This button does the same for anyone revoked <b>before</b> that: their records are filed to their batch's folder (or downloaded), then deleted.</span>
+                </div>
+                <div id="users-list"></div>
+            </div>
+
+            <!-- MONITORING -->
+            <div class="mc-pane" id="admin-dash-monitoring">
+                <div class="mc-section-title">🟢 Users Online</div>
+                <p style="font-size:16px;font-weight:600;line-height:1.6;color:#0f172a;margin-bottom:16px;">Who is signed in to this page: 🧑‍🏫 trainers on their own, then one table per batch (newest first; click a batch to open or close it). Each row shows what they are viewing and when their page last checked in. <b>Away</b> means no check-in for over 90 seconds: the tab was closed or went to sleep without logging out. <b>↻ Refresh</b> reloads the list.</p>
+                <div id="monitoring-online-list"></div>
+
+                <div class="mc-section-title">🗄 Server Logs</div>
+                <p style="font-size:16px;font-weight:600;line-height:1.6;color:#0f172a;margin-bottom:16px;">Timestamped log of log-ins, log-outs, and the functions used by Admins and Trainees on this page.</p>
+                <div class="admin-tile" style="cursor:pointer;" onclick="openServerLogs()" onkeydown="if(event.key==='Enter')openServerLogs()" tabindex="0" role="button">
+                    <h4>Server Logs</h4>
+                    <p style="font-size:15px;color:var(--navy);font-weight:800;margin:0;">Click to view the full activity record &rarr;</p>
+                </div>
+            </div>
+
+            <!-- ACTIVITY LOGS -->
+            <div class="mc-pane" id="admin-dash-activity-logs">
+                <div class="mc-section-title">🗂 Activity Logs</div>
+                <p style="font-size:16px;font-weight:600;line-height:1.6;color:#0f172a;margin-bottom:16px;">Audit trail of activity and lecture uploads and gradings (by trainers) and submissions (by trainees), each timestamped as it happens: 🧑‍🏫 trainers on their own, then one table per batch (newest first; click a section to open or close it). Shows the latest 100; a search looks through all of them.</p>
+                <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px;">
+                    <input type="text" id="activity-logs-search" oninput="activityLogsSearchSoon()" placeholder="Search name, username, batch or activity title" autocomplete="off" style="flex:1;min-width:220px;max-width:460px;padding:12px 14px;border:1.5px solid #94a3b8;border-radius:8px;font-size:16px;font-weight:600;color:#0f172a;outline:none;">
+                    <div class="pa-toolbar" style="margin:0;"><button class="btn-primary" onclick="renderActivityLogs()">↻ Refresh</button><button class="btn-ghost" onclick="paExpandAll(true, 'activity-logs-list')">Expand all</button><button class="btn-ghost" onclick="paExpandAll(false, 'activity-logs-list')">Collapse all</button></div>
+                </div>
+                <div id="activity-logs-list">
+                </div>
+            </div>
+
+            <!-- ANNOUNCEMENTS & ALERTS (Broadcast & Ping) -->
+            <div class="mc-pane" id="admin-dash-announce">
+                <div class="mc-section-title">📢 Announcement (shows in the scrolling ticker, top bar only)</div>
+                <div class="admin-tile">
+                    <p id="announce-current-preview" style="font-size:13px;font-weight:700;color:var(--navy);margin-bottom:14px;">Welcome to LSH Nexus.</p>
+                    <textarea id="announce-text-input" placeholder="Type the message to broadcast in the ticker..." style="width:100%;min-height:70px;padding:10px;border:1px solid #e2e8f0;border-radius:6px;font-family:'IBM Plex Sans',Arial,sans-serif;font-size:13px;margin-bottom:12px;"></textarea>
+                    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                        <button class="btn-primary" style="border-radius:6px;padding:10px 16px;font-size:11px;" onclick="makeAnnouncement()">📢 Broadcast Announcement</button>
+                        <button class="btn-ghost" style="border-radius:6px;padding:10px 16px;" onclick="clearAnnouncement()">Clear Ticker</button>
+                    </div>
+                </div>
+
+                <div class="mc-section-title">⚠ Alert (covers the entire screen for every user of this page until stopped or expired)</div>
+                <div class="admin-tile">
+                    <div id="alert-status-line" style="font-size:12px; font-weight:800; color:var(--classified-red); margin-bottom:12px;">No alert is currently active.</div>
+
+                    <label style="font-size:10px;font-weight:800;text-transform:uppercase;color:#334155;">Alert Text</label>
+                    <textarea id="alert-text-input" placeholder="Type the full-screen alert message..." style="width:100%;min-height:60px;padding:10px;border:1px solid #e2e8f0;border-radius:6px;font-family:'IBM Plex Sans',Arial,sans-serif;font-size:13px;margin:6px 0 14px;"></textarea>
+
+                    <label style="font-size:10px;font-weight:800;text-transform:uppercase;color:#334155;">Attach Image (optional)</label>
+                    <div style="display:flex;align-items:center;gap:12px;margin:6px 0 14px;">
+                        <label class="btn-ghost" style="cursor:pointer;padding:8px 14px;border-radius:6px;font-size:10.5px;">
+                            Choose Image
+                            <input type="file" accept="image/*" class="hidden" id="alert-image-input" onchange="previewAlertImage(this)">
+                        </label>
+                        <img id="alert-image-preview" style="display:none;height:44px;border-radius:6px;">
+                        <button class="btn-ghost" style="border-radius:6px;padding:8px 14px;font-size:10.5px;" onclick="clearAlertImage()">Remove Image</button>
+                    </div>
+
+                    <label style="font-size:10px;font-weight:800;text-transform:uppercase;color:#334155;">Background Color</label>
+                    <div class="swatch-row" id="alert-bg-swatches" style="margin-top:6px;"></div>
+                    <input type="color" id="alert-bg-color" value="#b91c1c" style="width:60px;height:32px;border:none;border-radius:6px;cursor:pointer;margin-bottom:14px;">
+
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;">
+                        <div>
+                            <label style="font-size:10px;font-weight:800;text-transform:uppercase;color:#334155;">Duration</label><br>
+                            <select id="alert-duration-select" style="width:100%;padding:9px;border-radius:6px;border:1px solid #e2e8f0;font-size:12px;margin-top:6px;">
+                                <option value="0">Until manually stopped</option>
+                                <option value="15">15 seconds</option>
+                                <option value="30">30 seconds</option>
+                                <option value="60">1 minute</option>
+                                <option value="300">5 minutes</option>
+                                <option value="900">15 minutes</option>
+                                <option value="3600">1 hour</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label style="font-size:10px;font-weight:800;text-transform:uppercase;color:#334155;">Set Alert Time (optional — leave blank to fire immediately)</label><br>
+                            <input type="datetime-local" id="alert-schedule-input" style="width:100%;padding:8px;border-radius:6px;border:1px solid #e2e8f0;font-size:12px;margin-top:6px;">
+                        </div>
+                    </div>
+
+                    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                        <button class="btn-primary" style="background:var(--classified-red);color:white;border-radius:6px;padding:10px 16px;font-size:11px;" onclick="setAlert()">⚠ Set Alert</button>
+                        <button class="btn-ghost" style="border-radius:6px;padding:10px 16px;" onclick="stopAlert()">⏹ Stop / Cancel Alert</button>
+                    </div>
+                </div>
+
+                <div class="mc-section-title">📣 Ping (instant toast notification with a loud, distinct alert tone)</div>
+                <div class="admin-tile">
+                    <p style="font-size:11px;color:#334155;margin-bottom:12px;">Sends an instant on-screen notification to one user or to everyone currently on this page. It uses its own louder, longer alert tone (not the login-confirmation sound) so it actually gets noticed, and shows who it's from — no full-screen takeover, no ticker change, just a quick attention-getter.</p>
+
+                    <div style="display:flex; gap:8px; margin-bottom:12px;">
+                        <button type="button" class="mini-btn" id="ping-mode-single-btn" style="background:var(--navy);color:white;padding:8px 14px;" onclick="setPingMode('single')">👤 Specific User(s)</button>
+                        <button type="button" class="mini-btn" id="ping-mode-all-btn" style="background:#94a3b8;color:white;padding:8px 14px;" onclick="setPingMode('all')">📢 All Users</button>
+                    </div>
+
+                    <div id="ping-user-row" style="margin-bottom:12px;">
+                        <label style="font-size:10px;font-weight:800;text-transform:uppercase;color:#334155;">Recipient(s)</label><br>
+                        <div id="ping-user-chips" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;"></div>
+                        <div style="position:relative;">
+                            <input type="text" id="ping-user-search" placeholder="Search by name, username, batch ID, or type…" autocomplete="off"
+                                style="width:100%;padding:9px;border-radius:6px;border:1px solid #e2e8f0;font-size:12px;margin-top:6px;"
+                                oninput="filterPingUserList()" onfocus="openPingUserList()"
+                                onkeydown="if(event.key==='Escape'){closePingUserList();this.blur();}">
+                            <div id="ping-user-list" style="display:none;position:absolute;top:100%;left:0;right:0;max-height:230px;overflow-y:auto;background:white;border:1px solid #e2e8f0;border-radius:6px;box-shadow:0 10px 26px rgba(0,0,0,0.14);z-index:80;margin-top:4px;"></div>
+                        </div>
+                        <div style="font-size:10px;color:#334155;margin-top:4px;">Click a name to toggle it &middot; click outside or press Esc to close the list</div>
+                    </div>
+
+                    <label style="font-size:10px;font-weight:800;text-transform:uppercase;color:#334155;">Message</label>
+                    <textarea id="ping-text-input" placeholder="Type the ping message..." style="width:100%;min-height:56px;padding:10px;border:1px solid #e2e8f0;border-radius:6px;font-family:'IBM Plex Sans',Arial,sans-serif;font-size:13px;margin:6px 0 14px;"></textarea>
+
+                    <button class="btn-primary" style="border-radius:6px;padding:10px 16px;font-size:11px;" onclick="sendPing()">📣 Send Ping</button>
+                </div>
+            </div>
+
+            <!-- ACCESS CONTROL (Pause vs Lock) -->
+            <div class="mc-pane" id="admin-dash-program-access">
+                <div class="mc-section-sub">👥 Each trainee's programs, by batch · 🧑‍🏫 trainers on their own</div>
+                <input type="text" id="pa-search" placeholder="Search by name, username or batch" oninput="renderProgramAccess()" style="width:100%;max-width:460px;padding:12px 14px;border:1.5px solid #94a3b8;border-radius:8px;margin-bottom:12px;font-size:16px;font-weight:600;color:#0f172a;">
+                <div id="program-access-list"></div>
+                <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:18px 0 14px;padding:10px 12px;border:1.5px solid #cbd5e1;border-radius:10px;background:#fffdf0;">
+                    <button class="btn-primary" id="pa-ft-sweep-btn" style="padding:10px 18px;font-size:15px;font-weight:800;border-radius:8px;" onclick="paFtSweep()">🧹 Clear revoked trainees from every program's scorecards</button>
+                    <span style="font-size:15px;font-weight:600;color:#0f172a;line-height:1.6;flex:1;min-width:240px;">Revoking or suspending a program here takes the trainee off <b>that program's</b> sheets and scorecards (Batch Sheet, rankings, Trainee Audit…) at once, in every program, and granting or restoring it brings them back. This button does the same for anyone revoked <b>before</b>: a revoked account, or a program's access revoked or suspended. Nothing is deleted.</span>
+                </div>
+                <div id="access-requests-list"></div>
+            </div>
+
+            <div class="mc-pane" id="admin-dash-access">
+                <div class="mc-section-title">🔒 Site-Wide Access Control</div>
+                <div class="admin-tile">
+                    <p style="font-size:11px; color:#334155; margin-bottom:14px; line-height:1.6;">Pause and Lock now live on a dedicated, server-gated page rather than here in the main dashboard — the session check happens before that page is ever sent to your browser, so this content can't be revealed by anyone without a valid admin session, even via browser dev tools.</p>
+                    <a href="/access-control" class="btn-primary" style="display:inline-block;text-decoration:none;border-radius:6px;padding:10px 16px;font-size:11px;">🔒 Open Access Control &rarr;</a>
+                </div>
+                <!-- 🔄 Refresh everyone's Portal and programs (refresh-all.js; the programs' lsh-refresh.js): every open Portal and program page reloads the latest version -->
+                <div class="admin-tile" id="refresh-all" style="margin-top:16px;">
+                    <div class="mc-section-sub">🔄 Refresh everyone's Portal and programs</div>
+                    <p style="font-size:13px; color:#334155; margin:6px 0 12px; line-height:1.6;">Someone seeing an older version? This reloads the latest version on every open Portal page within about 20 seconds, and on every open program page (each course, CommX, CaseWorX and the other LSH sites) within about 30. A copy opened from an old bookmark moves to the live site. Nobody is signed out. Someone on a call or typing gets a "Reload now" bar instead, and their page reloads once they finish.</p>
+                    <button type="button" class="btn-primary" id="refresh-all-btn" style="border-radius:6px;padding:10px 16px;font-size:12px;" onclick="refreshEveryone()">🔄 Refresh everyone's Portal and programs now</button>
+                    <span id="refresh-all-at" style="display:block;font-size:12px;color:#166534;font-weight:700;margin-top:8px;"></span>
+                </div>
+                    <!-- 🔐 Admin password check (pw-check.js): does every platform accept the admin password? It was a page of its own (/api/admin-password-check, still there). -->
+                <div class="admin-tile" id="pw-check" style="margin-top:16px;">
+                    <div class="mc-section-sub">🔐 Admin password check: does every platform accept it?</div>
+                    <p style="font-size:14px;font-weight:600;color:#0f172a;margin:4px 0 10px;line-height:1.5;">Type the admin password once; each platform is asked whether it accepts it, so you can see which has a different MASTER_ADMIN_PASSWORD. Nothing is stored.</p>
+                    <form id="pw-check-form" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0;" autocomplete="off">
+                        <input type="password" id="pw-check-input" placeholder="Admin password" required style="padding:10px 12px;border-radius:10px;border:1.5px solid #94a3b8;width:280px;max-width:100%;font-size:15px;font-weight:600;">
+                        <button type="submit" class="btn-primary" id="pw-check-btn" style="padding:10px 16px;border-radius:10px;font-weight:800;">Check every platform →</button>
+                    </form>
+                    <div id="pw-check-out" style="margin-top:12px;"></div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Lock Confirm modal moved to functions/access-control.js — that
+         page is the only place LOCK can actually be triggered from now,
+         so this modal has no reason to exist in a file trainees also load. -->
+
+    <!-- ===== PAUSE OVERLAY (page frozen, nobody logged out) ===== -->
+    <div id="pause-overlay">
+        <div style="font-size:40px;">⏸</div>
+        <h2 class="serif" style="margin:14px 0 4px;">Activity Paused by Administrator</h2>
+        <p class="mono" id="pause-overlay-message" style="font-size:11px; color:#cbd5e1; max-width:360px;">Your session and progress are safe. This screen will disappear automatically the moment an administrator resumes activity.</p>
+    </div>
+
+    <!-- ===== ALERT OVERLAY (full-screen, separate from ticker announcement) ===== -->
+    <div id="alert-overlay">
+        <div class="alert-box">
+            <span class="alert-tag">⚠ ALERT</span>
+            <img id="alert-overlay-image" class="alert-image" style="display:none;">
+            <div class="alert-text" id="alert-overlay-text"></div>
+            <button class="alert-dismiss" onclick="dismissAlertLocally()">Dismiss</button>
+        </div>
+    </div>
+
+    <!-- ===== LOCK SCREEN ===== -->
+    <div id="lock-overlay">
+        <div style="font-size:40px;">🔒</div>
+        <h2 class="serif" style="margin:14px 0 4px;">Page Locked by Administrator</h2>
+        <div id="lock-locked-by">Locked By: Batch ID —</div>
+        <p class="mono" style="font-size:11px; color:#334155; margin-bottom:20px;">Enter the system administrator's credentials to resume access.</p>
+        <div style="width:300px;">
+            <input type="text" id="unlock-user" placeholder="Username" style="width:100%;padding:10px;margin-bottom:8px;border-radius:6px;border:none;font-family:'IBM Plex Mono', 'Courier New', monospace;background:#ffffff;color:#0f172a;">
+            <input type="password" id="unlock-pass" placeholder="Password" style="width:100%;padding:10px;margin-bottom:12px;border-radius:6px;border:none;font-family:'IBM Plex Mono', 'Courier New', monospace;background:#ffffff;color:#0f172a;">
+            <div id="unlock-error" style="display:none;color:#f87171;font-size:11px;margin-bottom:8px;">Invalid credentials.</div>
+            <button class="btn-primary" style="width:100%;padding:10px;border-radius:6px;" onclick="attemptUnlock()">Unlock Page</button>
+        </div>
+    </div>
+
+    <!-- ===== SERVER LOGS MODAL (Admin > Monitoring > Server Logs) ===== -->
+    <div class="modal-overlay no-print" id="server-logs-modal" style="z-index:2960;">
+        <div class="modal-box wide" id="admin-dash-server-logs" style="width:min(1180px, 96vw); max-width:96vw; max-height:88vh; display:flex; flex-direction:column;">
+            <h2 class="serif">Server Logs</h2>
+            <div class="sub mono">Log-ins, log-outs, pauses, pings, locks &amp; revocations — this page only, the latest 500 events</div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px;">
+                <input type="text" id="server-logs-search" placeholder="Search name, username, batch or event" oninput="renderServerLogs()" autocomplete="off" style="flex:1;min-width:220px;max-width:460px;margin:0;padding:12px 14px;border:1.5px solid #94a3b8;border-radius:8px;font-size:16px;font-weight:600;color:#0f172a;font-family:inherit;">
+                <div class="pa-toolbar" style="margin:0;"><button class="btn-primary" onclick="loadServerLogs()">↻ Refresh</button><button class="btn-ghost" onclick="paExpandAll(true, 'server-logs-list')">Expand all</button><button class="btn-ghost" onclick="paExpandAll(false, 'server-logs-list')">Collapse all</button></div>
+            </div>
+            <div id="server-logs-list" style="overflow-y:auto; flex:1;"></div>
+            <div class="modal-btn-row">
+                <button class="btn-ghost" onclick="closeServerLogs()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== LESSON DECK VIEWER (Draggable, View-Only PPTX Pane) ===== -->
+    <style>
+        #deck-viewer-pane {
+            position: fixed;
+            top: 90px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 820px;
+            max-width: calc(100vw - 40px);
+            height: 600px;
+            max-height: calc(100vh - 120px);
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+            display: none;
+            flex-direction: column;
+            z-index: 3000;
+            overflow: hidden;
+            resize: both;
+            min-width: 420px;
+            min-height: 320px;
+        }
+        #deck-viewer-pane.open { display: flex; }
+        #deck-viewer-header {
+            background: var(--navy-deep, #0f172a);
+            color: #fff;
+            padding: 10px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: move;
+            user-select: none;
+            flex-shrink: 0;
+            border-bottom: 2px solid var(--classified-red, #dc2626);
+        }
+        #deck-viewer-title {
+            font-family: 'IBM Plex Sans', Arial, sans-serif;
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            padding-right: 12px;
+        }
+        #deck-viewer-close {
+            background: transparent;
+            border: 1px solid rgba(255,255,255,0.4);
+            color: #fff;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            border-radius: 5px;
+            padding: 4px 10px;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+        #deck-viewer-close:hover { background: var(--classified-red, #dc2626); border-color: var(--classified-red, #dc2626); }
+        #deck-viewer-body {
+            flex: 1;
+            position: relative;
+            background: #f1f5f9;
+        }
+        #deck-viewer-body iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        #deck-viewer-watermark {
+            position: absolute;
+            top: 8px;
+            right: 12px;
+            font-family: 'IBM Plex Mono', 'Courier New', monospace;
+            font-size: 10px;
+            font-weight: 700;
+            color: var(--classified-red, #dc2626);
+            background: rgba(255,255,255,0.85);
+            padding: 2px 8px;
+            border-radius: 4px;
+            pointer-events: none;
+            z-index: 2;
+        }
+        #deck-viewer-fallback {
+            padding: 40px 24px;
+            text-align: center;
+            font-family: 'IBM Plex Sans', Arial, sans-serif;
+            font-size: 12px;
+            color: #334155;
+        }
+    </style>
+    <div id="deck-viewer-pane" class="no-print">
+        <div id="deck-viewer-header">
+            <span id="deck-viewer-title">Lesson Deck</span>
+            <button id="deck-viewer-close" onclick="closeDeckViewer()">✕ Close</button>
+        </div>
+        <div id="deck-viewer-body">
+            <span id="deck-viewer-watermark">VIEW ONLY</span>
+            <div id="deck-viewer-frame-holder"></div>
+        </div>
+    </div>
+
+    <!-- ===== RECORDED LECTURE VIEWER (Draggable, small pop-out window) ===== -->
+    <style>
+        #lecture-viewer-pane {
+            position: fixed;
+            right: 24px;
+            bottom: 24px;
+            width: 380px;
+            max-width: calc(100vw - 48px);
+            height: 250px;
+            max-height: calc(100vh - 48px);
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+            display: none;
+            flex-direction: column;
+            z-index: 3000;
+            overflow: hidden;
+        }
+        #lecture-viewer-pane.open { display: flex; }
+        #lecture-viewer-header {
+            background: var(--navy-deep, #0f172a);
+            color: #fff;
+            padding: 10px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: move;
+            user-select: none;
+            flex-shrink: 0;
+            border-bottom: 2px solid var(--classified-red, #dc2626);
+        }
+        #lecture-viewer-title {
+            font-family: 'IBM Plex Sans', Arial, sans-serif;
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            padding-right: 12px;
+        }
+        #lecture-viewer-actions { display: flex; gap: 6px; flex-shrink: 0; align-items: center; }
+        #lecture-viewer-open-link, #lecture-viewer-fullscreen, #lecture-viewer-close {
+            background: transparent;
+            border: 1px solid rgba(255,255,255,0.4);
+            color: #fff;
+            font-size: 12px;
+            font-weight: 700;
+            border-radius: 5px;
+            padding: 4px 8px;
+            cursor: pointer;
+            text-decoration: none;
+            line-height: 1.4;
+            display: inline-block;
+        }
+        #lecture-viewer-open-link:hover, #lecture-viewer-fullscreen:hover { background: rgba(255,255,255,0.15); }
+        #lecture-viewer-close:hover { background: var(--classified-red, #dc2626); border-color: var(--classified-red, #dc2626); }
+        #lecture-viewer-body {
+            flex: 1;
+            position: relative;
+            background: #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        #lecture-viewer-body iframe {
+            /* Fallback only — fitLectureIframeToBox() in app.js sets exact
+               pixel width/height to preserve the video's 16:9 aspect ratio
+               within whatever size the pane currently is. */
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        #lecture-viewer-fallback {
+            padding: 40px 24px;
+            text-align: center;
+            font-family: 'IBM Plex Sans', Arial, sans-serif;
+            font-size: 12px;
+            color: #334155;
+        }
+        #lecture-viewer-fallback a { color: var(--classified-red, #dc2626); font-weight: 700; }
+    </style>
+    <div id="lecture-viewer-pane" class="no-print">
+        <div id="lecture-viewer-header">
+            <span id="lecture-viewer-title">Recorded Lecture</span>
+            <div id="lecture-viewer-actions">
+                <a id="lecture-viewer-open-link" href="#" target="_blank" rel="noopener noreferrer" title="Open the original link in a new tab">↗</a>
+                <button id="lecture-viewer-fullscreen" onclick="toggleLectureFullscreen()" title="Full Screen">⛶</button>
+                <button id="lecture-viewer-close" onclick="closeLectureViewer()" title="Close">✕</button>
+            </div>
+        </div>
+        <div id="lecture-viewer-body">
+            <div id="lecture-viewer-frame-holder"></div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/4.2.1/jspdf.umd.min.js"></script>
+    <script src="/portal-nav.js"></script>
+<script src="app.js"></script>
+    <script src="portal.js"></script>
+    <script src="/mc-directory.js"></script>
+    <script src="/batch-picker.js"></script>
+    <script src="/people-access.js"></script>
+    <script src="/online-activity.js"></script>
+    <script src="/grades-report.js"></script>
+    <script src="/pw-check.js"></script>
+    <script src="/refresh-all.js"></script>
+<script>
+// /core.html#master, #registrations, #users, #access, #access-requests, #people, #monitoring, #announce and #site-lock (🔒 Site Lock & Admin Password) (📢 Broadcast & Ping) open Master Control (the admin screen, not the trainee workspace) on that tab:
+// the admin bar's System Management menu (portal-nav.js) uses them.
+(function () {
+    const want = (location.hash || '').replace('#', '');
+    const tabs = { master: 'overview', registrations: 'registrations', users: 'users', access: 'program-access', 'access-requests': 'program-access', people: 'program-access', monitoring: 'monitoring', announce: 'announce', 'site-lock': 'access' };
+    const show = () => document.documentElement.classList.remove('mc-opening');
+    if (!tabs[want]) { show(); return; }
+    function open() {
+        if (typeof openAdminDashboard !== 'function' || typeof showAdminDashTab !== 'function' || !document.getElementById('admin-dash-' + tabs[want])) return false;
+        openAdminDashboard();
+        showAdminDashTab(tabs[want]);
+        // 🙋 Access Requests and 🔑 Program Access are one panel: #access-requests opens it at the requests, as the admin menu's entry does
+        if (want === 'access-requests') setTimeout(() => { const el = document.getElementById('access-requests-list'); if (el && el.scrollIntoView) el.scrollIntoView({ block: 'start' }); }, 900);
+        return true;
+    }
+    // The page's own start-up (app.js on DOMContentLoaded) switches to the workspace view, which closes Master Control, and it may
+    // run after this. So keep opening it until it has stayed open for 300 ms, and only then let the page be seen (9 s at most).
+    const isOpen = () => { const mc = document.getElementById('master-control-page'), pane = document.getElementById('admin-dash-' + (tabs[want] === 'users' ? 'program-access' : tabs[want]));   // (Users opens inside Program Access: people-access.js)
+        return !!(mc && mc.classList.contains('open') && pane && pane.classList.contains('active')); };
+    let ticks = 0, steady = 0; open();
+    const t = setInterval(() => {
+        if (isOpen()) { if (++steady >= 6) { clearInterval(t); show(); } } else { steady = 0; open(); }
+        if (++ticks > 180) { clearInterval(t); show(); }
+    }, 50);
+})();
+</script>
+<script>
+// 🙋 the number of access requests waiting, on the admin menu's Access Requests, once the page has its session
+(function () { let n = 0; const t = setInterval(() => { const s = typeof getSession === 'function' ? getSession() : null;
+    if (s && s.userType === 'Admin' && typeof refreshAccessRequestBadge === 'function') { clearInterval(t); refreshAccessRequestBadge(); } else if (++n > 40) clearInterval(t); }, 500); })();
+</script>
+<script src="/show-password.js?v=1"></script>
+</body>
+
+</html>

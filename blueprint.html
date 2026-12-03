@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blueprint — LSH Nexus</title>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<!--
+  Platform Blueprint for LSH Nexus (the master portal).
+  The deck itself is drawn by /lsh-blueprint.js, the Blueprint engine every LSH platform shares:
+  the same navy cover band with the numbered contents, the same points / where to find it / tip
+  slide, and the same real-text PDF — so the portal's blueprint and every program's blueprint
+  read as one deck. This page is its front door: the standard portal header and the two tracks.
+  Every blueprint link stays here: nothing on this page opens a deck inside a program or a tool.
+    • Trainees: the portal, LSH Academy Index, program sign-in, LSH Elev8, LSH Atlas.
+    • Trainers & Admins: admin sign-in, LSH Academy Index's admin view, System Management,
+      Trainee Monitoring, Attendance, program admin, LSH Atlas review, the daily workflow.
+  Public page: nothing private is shown (no passwords, access codes or trainee data).
+  Trainees read it on screen; ⬇ Download PDF is a trainer's, for sharing the deck outside the portal.
+  Slides are in SLIDES below. Deep link: /blueprint.html?track=admin&slide=3 (/orientation.html forwards here)
+  In the deck: ← → (or Page Up / Page Down), the contents strip, Esc to close.
+-->
+<style>
+    :root {
+        --navy: #1e3a8a; --navy-deep: #0b1f5e; --navy-mid: #1e40af;
+        --orange: #7c3aed; --orange-soft: #a78bfa; --orange-deep: #6d28d9; --orange-pale: #f5f3ff;
+        --slate: #334155; --paper: #fefce8; --line: rgba(30, 58, 138,.1);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: 'IBM Plex Sans', Arial, Helvetica, sans-serif; background: var(--paper); color: var(--navy); -webkit-font-smoothing: antialiased; }
+    a { color: inherit; }
+
+    .or-wrap { max-width: 1240px; margin: 0 auto; padding: 22px 16px 40px; }
+    .or-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin-bottom: 16px; }
+    /* This label sits straight on the page's photo backdrop. No orange in the
+       brand's range clears AA there (--orange measures 1.25:1, the darkest
+       burnt orange 3.15:1), so the eyebrow takes the navy ink, 5.31:1, and
+       keeps its size, weight and letter-spacing to stay a label. */
+    .eyebrow { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--navy); }
+    .or-head h1 { margin: 4px 0 0; font-size: clamp(24px, 3.2vw, 32px); font-weight: 900; letter-spacing: -.01em; }
+    .or-tools { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .or-tabs { display: inline-flex; background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 4px; }
+    .or-tabs button { border: 0; background: none; font: inherit; font-size: 13px; font-weight: 700; color: var(--slate); padding: 7px 14px; border-radius: 999px; cursor: pointer; }
+    .or-tabs button.on { background: var(--navy); color: #fff; }
+    .btn { font: inherit; font-size: 13px; font-weight: 700; border-radius: 10px; padding: 8px 14px; cursor: pointer; border: 1px solid var(--line); background: #fff; color: var(--navy); text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+    .btn:hover { border-color: var(--orange); }
+    /* .btn sets display, which beats the browser's own [hidden] rule — without this a hidden button still shows. */
+    .btn[hidden] { display: none !important; }
+    .btn.pri { background: var(--orange); border-color: var(--orange); color: #111827; }
+    /* This line sits straight on the page's photo backdrop with no card
+       under it, and --slate measures 3.49:1 over the darkest part of that
+       photo — under AA for 12.5px. The navy ink reads 5.31:1 there, so the
+       tip keeps its size and loses the grey. */
+    .or-tip { font-size: 12.5px; color: var(--navy); }
+
+    /* The front door for the deck. The deck itself is the engine's, full screen over this page:
+       the navy cover band, the numbered contents and the slides, exactly as on every program. */
+    .bp-open { background: linear-gradient(135deg, #1f2440 0%, #2b3158 60%, #353c68 100%); border-radius: 20px; padding: 44px 28px; text-align: center; color: #fff; box-shadow: 0 18px 40px -22px rgba(20,24,48,.65); }
+    .bp-open h2 { font-size: clamp(21px, 2.4vw, 27px); margin: 0 0 8px; font-weight: 800; }
+    .bp-open p { margin: 0 auto 20px; max-width: 64ch; font-size: 14.5px; line-height: 1.6; color: #c9cde3; }
+    .bp-open .btn.pri { font-size: 15px; padding: 12px 22px; }
+    .bp-contents { margin: 26px auto 0; max-width: 940px; list-style: none; padding: 0; columns: 2; column-gap: 40px; text-align: left; }
+    .bp-contents li { break-inside: avoid; display: flex; align-items: center; gap: 12px; font-size: 14.5px; color: #e8ebf5; margin-bottom: 11px; }
+    /* White on the orange fill is 2.80:1; the dark navy every other orange
+       control on the portal uses for its label is 6.66:1. */
+    .bp-contents li span { flex: 0 0 auto; width: 26px; height: 23px; border-radius: 6px; background: var(--orange); color: #0b1f5e; font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+    @media (max-width: 640px) { .bp-contents { columns: 1; } }
+</style>
+<link rel="stylesheet" href="/simulators/sim.css">
+<script src="/portal-nav.js"></script>
+<link rel="stylesheet" href="/theme.css">
+</head>
+<body>
+
+<script>
+// Who is reading this page: the header (the standard portal bar) and the deck both ask.
+function lshSession() {
+    try { return JSON.parse(sessionStorage.getItem('LSH_SESSION_V1') || localStorage.getItem('LSH_SESSION_V1') || 'null'); }
+    catch (e) { return null; }
+}
+function isAdmin() { const s = lshSession(); return !!(s && s.userType === 'Admin'); }
+function signedIn() { return !!lshSession(); }
+</script>
+
+<div class="sim-top">
+    <a class="sim-brand" href="/programs.html"><span>LSH Nexus<small>Blueprint</small></span></a>
+    <div class="sim-nav">
+        <script>document.write(isAdmin() ? PortalNav.adminHtml('orient', { back: '/programs.html' })
+            : PortalNav.traineeHtml('orient', { back: '/index.html?stay=1', signedIn: signedIn() }));</script>
+    </div>
+</div>
+
+<main class="or-wrap">
+    <div class="or-head">
+        <div>
+            <div class="eyebrow">Platform Blueprint · for screen sharing</div>
+            <h1>🧭 Welcome to LSH Nexus</h1>
+        </div>
+        <div class="or-tools">
+            <div class="or-tabs" role="tablist" aria-label="Blueprint track">
+                <button type="button" role="tab" data-track="trainee" onclick="setTrack('trainee')">Trainees</button>
+                <button type="button" role="tab" data-track="admin" onclick="setTrack('admin')">Trainers &amp; Admins</button>
+            </div>
+            <button type="button" class="btn pri" id="orPdf" hidden onclick="downloadTrackPdf()" title="Download this track as a PDF, made from the live site">⬇ Download PDF</button>
+        </div>
+    </div>
+    <p class="or-tip" style="margin:-4px 0 14px;">Share this tab in Google Meet: nothing private is shown here. In the deck, ← → move between slides and Esc closes it.</p>
+
+    <section class="bp-open">
+        <h2 id="bpTitle">The Trainee blueprint</h2>
+        <p id="bpSub"></p>
+        <button type="button" class="btn pri" onclick="openDeck()">🧭 Open the blueprint</button>
+        <ol class="bp-contents" id="bpContents"></ol>
+    </section>
+</main>
+
+<script>
+const PROGRAMS_LIVE = 'Legal VA Foundational Track, Case Management Track, Executive/Personal Assistant Track, Property Damage Claims Track, Medsum & Demand Track and Lien Negotiator Track';
+
+/* The slides, in the Blueprint engine's own shape: { icon, title, points, where, tip }.
+   The engine draws them, and builds the PDF from the same objects. */
+const SLIDES = {
+trainee: [
+{ icon: '🏠', title: 'One portal for all of your LSH training', points: [
+    'LSH Nexus is the master portal: the front door to every LSH training program, plus the practice tools and resources all programs share.',
+    'Main page → Log In → LSH Academy Index → your program, with LSH Elev8 and LSH Atlas beside it.',
+    'One log in: sign in once on the portal. Your programs, LSH Elev8 and LSH Atlas open without asking you to sign in again.',
+    'Your program holds your lessons, activities, scores, feedback and certificate.',
+    'LSH Elev8 and LSH Atlas are where you practice real work, and look up the SOPs.'],
+  where: 'The main page of LSH Nexus — Home on any section band brings you back to it.',
+  tip: 'Bookmark the main page rather than a program: everything else opens from here, already signed in.' },
+{ icon: '🔑', title: 'Register once, then log in once', points: [
+    'New to LSH? Press Register on the log-in page and choose a username and password. An admin approves your registration and gives you your Batch ID.',
+    'After that, press Log In on the main page and use your username and password. You land on LSH Academy Index.',
+    "You won't be asked to sign in again inside a Program, LSH Elev8 or LSH Atlas: the portal signs you in for you.",
+    'Your progress is saved to your account, not your browser, so you can pick up on any computer.',
+    'Log-in details for work tools (email, CMS, time tracker) are never posted on the portal. Your trainer shares them privately.'],
+  where: 'Log In on the main page (/trainee-login.html).',
+  tip: 'Registered already but unsure of your Batch ID? Ask your trainer — registering a second time makes a duplicate account they then have to clean up.' },
+{ icon: '📚', title: 'Find your program in LSH Academy Index', points: [
+    'LSH Academy Index lists every LSH program as a Track, with the training tools (🛠 LSH Elev8, 📚 LSH Atlas, ☎️ LSH CommX, 🗂 LSH CaseWorX) on the banner above it.',
+    'Tracks are grouped: Personal Injury Playbooks, Cross-Practice Playbooks, and Beyond-Legal Skills Playbooks (EA PA, Communication Mastery (marked Free Upskill), Client Matching Essentials Track, the Coming Soon Social Media Management, Bookkeeping and Website Management Tracks, and 📬 Your Daily Digest).',
+    'Request Access asks for a program; it shows Awaiting Admin Approval until a trainer approves it.',
+    'Enter Program opens the program in a new tab, already signed in.',
+    'Completed: a program your trainer marked passed keeps Enter Program, so you can go back into it.',
+    'Coming Soon tracks are listed too, such as the new Closing Specialist Track.',
+    'Programs open now: ' + PROGRAMS_LIVE + '.'],
+  where: 'LSH Academy Index (/programs.html), straight after you log in.',
+  tip: 'A program you cannot open yet shows Request Access. Press it once and carry on; your trainer sees the request.' },
+{ icon: '🎓', title: 'What you do inside your program', points: [
+    '📚 Lessons: slides you move through one at a time, with Full screen. Your trainer opens each lesson or day for your batch.',
+    '▶ Videos and files: lecture videos and documents open right on the page, or in a new tab.',
+    '🧪 Practice: activities, Knowledge Checks and Practice Labs. Your work saves as you go.',
+    "🎯 Trainer Feedback: your trainer's notes on your work — strengths, areas to build and what to focus on next.",
+    '💬 Your feedback: rate the lessons and the training. You can send it anonymously.',
+    '🎓 Certificate: unlocks when you complete the program.'],
+  where: 'LSH Academy Index → Enter Program, which opens in a new tab.',
+  tip: 'Leave the portal tab open. It is what signs you in to the Program, LSH Elev8 and LSH Atlas.' },
+{ icon: '🛠', title: 'Practice on LSH Elev8', points: [
+    'LSH Elev8 lets you practice real work safely, with fictional cases, and send your scores to your trainer.',
+    '📞 Call Sim on ☎️ LSH CommX: every mock call on one training phone — a caller rings your line, you answer with a headset, and the call is graded on your line\'s Mock Calls Metrics (practice with an 🤖 AI caller, take a graded call, or answer a trainer-led mock call).',
+    '📆 Calendaring Sims: Google Calendar for your program — book and manage the attorney’s week, then Submit to trainer for review.',
+    '✉️ Email Sims: triage a practice inbox, and answer emails like you would at work.',
+    '⚖️ Docket, 🗂 Records and 🏛 E-Filing: docket court deadlines, request medical records and bills, and file with the court.',
+    "You're already signed in, so every run is saved under your name and batch. My recent results shows your scores."],
+  where: 'LSH Academy Index → LSH Elev8 (/simulators.html).',
+  tip: 'Put your name in when a Sim asks for it, or the run is practice only and your trainer never sees the score.' },
+{ icon: '🃏', title: 'Daily practice: Flash Cards, CaseWorX and My Evaluations', points: [
+    '🃏 Flash Cards: the Daily Digest — one card a day from each deck: Rules, Trivia, Terminologies, Process and FAQs. Everyone gets the same card on the same day, so the batch can talk about it.',
+    'Open a deck straight from its pill on the Flash Cards card in LSH Academy Index; Got it marks the cards you know (kept in this browser).',
+    '🗂 LSH CaseWorX: the practice case management system every program uses — mock case files, the scored Front Desk Drill and your own practice cases, saved for your trainer.',
+    '📋 My Evaluations: your calendars in progress, the ones you submitted, and your trainer’s reports on them.'],
+  where: 'LSH Academy Index → Beyond-Legal Skills (📬 Your Daily Digest); the tool banner (LSH CaseWorX); My Evaluations in the top bar.',
+  tip: 'Make the Daily Digest the first five minutes of your day: five cards, every day, adds up fast.' },
+{ icon: '📖', title: 'Look things up in LSH Atlas', points: [
+    "LSH Atlas is where LSH VAs find the firm's SOPs and share what they know. It's for the team only.",
+    'Open it from LSH Academy Index: the portal signs you in, so there is no access code to type.',
+    'Featured, Library, Glossary and SOPs, each official SOP with its original file to download.',
+    'From the team: tips, how-to guides and templates. Mark them 👍 Helpful, or comment with your own experience.',
+    'Contribute your own. An admin reviews every post before it is published; your contributor profile shows who wrote it.'],
+  where: 'LSH Academy Index → LSH Atlas.',
+  tip: 'Search it before messaging your trainer: most of what gets asked is already written up there as an SOP.' },
+{ icon: '✅', title: 'Tips for a smooth training', points: [
+    'Use Google Chrome, and keep the portal and your program open in separate tabs.',
+    'Most links open in a new tab, so you never lose your place. ← Back on every page takes you up one level.',
+    'Never share passwords in chat, notes or LSH Atlas.',
+    'Log Out when you are done on a shared computer.',
+    "Can't get into a program, or something looks wrong? Message your trainer or batch administrator with your name, Batch ID and a screenshot."],
+  where: 'Everywhere — your progress is saved to your account, not to the computer you used.',
+  tip: "Do a day's activities on the day. Scores and trainer feedback are far easier to act on while the lesson is fresh." },
+{ icon: '🚀', title: "You're ready: your first steps", points: [
+    '1. Bookmark LSH Nexus.',
+    '2. Log In (or Register first, and wait for approval).',
+    '3. In LSH Academy Index, request your program, then press Enter Program once it is approved.',
+    '4. Start your first open lesson.',
+    '5. Try a Sim, and look around LSH Atlas.'],
+  where: 'Log In on the main page, then pick your program in LSH Academy Index.',
+  tip: 'Something not working? Message your trainer with your name, your Batch ID and a screenshot — that is everything they need to fix it.' }
+],
+admin: [
+{ icon: '🔒', title: 'Running training from the Master Portal', points: [
+    'Trainers and Admins sign in to the Portal to run every batch, monitor trainees, and review what they share.',
+    'Sign in with Admin in the main page header.',
+    'Every main page then has the same admin bar: Blueprint ▾ · System Management ▾ · Trainee Monitoring · Attendance · Referrals · Switch view · Logout.',
+    'Blueprint ▾ also opens every Track’s own blueprint and the LSH CaseWorX, LSH CommX and LSH Atlas blueprints.',
+    "The portal signs you in to each program's admin, LSH Atlas and LSH Elev8: one admin password everywhere."],
+  where: 'Admin in the main page header (/admin-login.html).',
+  tip: 'Sign in before you start screen sharing, never during it.' },
+{ icon: '📚', title: 'LSH Academy Index, admin view', points: [
+    'Every built program opens directly for you with Enter Program.',
+    "Pending Topic Requests: approve or deny trainees' program requests. Approved programs turn into Enter Program for the trainee without a refresh.",
+    'Mark a trainee passed in System Management → Program Access when they complete a program; they can then download its certificate from LSH Academy Index.',
+    'Switch view shows LSH Academy Index exactly as a trainee sees it (this tab only); press it again to come back.'],
+  where: 'LSH Academy Index (/programs.html), with the admin bar across the top.',
+  tip: 'Press Switch view before a demo so the batch sees LSH Academy Index as they will see it; press it again to get your admin view back.' },
+{ icon: '🛡', title: 'System Management: everything else in one menu', points: [
+    "🛡 Master Control: users, program access, who's online, activity logs, Broadcast & Ping, and pausing or locking the workspace.",
+    "📝 Registrations: approve new sign-ups; approving issues the trainee's Batch ID.",
+    '👥 Users and 🔑 Program Access: revoke access, or change which programs a trainee can open.',
+    '🛠 LSH Elev8, 📚 LSH Atlas and ☎️ LSH CommX: open each tool already signed in as an admin.',
+    '🔐 Checks and 🤖 AI Usage: sign-in and admin password checks across platforms, and today’s use of the shared AI budget.'],
+  where: 'System Management ▾ in the admin bar (/system.html).',
+  tip: "Approving a registration is what issues the trainee's Batch ID — clear the queue before the batch's first day, not during it." },
+{ icon: '📈', title: 'Trainee Monitoring: every trainee on one page', points: [
+    'A tab per program, with trainees grouped by batch, the latest batch first.',
+    'For each trainee: days completed, Knowledge Check and practice averages, Trainer Feedback, their own feedback, Sim scores, and when they were last active.',
+    'Click a trainee for the full record. Filter, sort by "furthest behind", search, and download a CSV.',
+    '📦 Archive batch when a batch finishes: its records are kept and can be restored.',
+    '💬 Feedback from trainees shows ratings and comments; anonymous feedback stays anonymous.'],
+  where: 'Trainee Monitoring in the admin bar (/progress.html).',
+  tip: 'Sort by "furthest behind" at the start of each day. It finds the people who need you faster than reading the whole table.' },
+{ icon: '🕘', title: 'Attendance, batch by batch', points: [
+    'Take and review attendance in every program from Attendance in the admin bar. This is the one place it is taken: the programs have no Attendance tab of their own.',
+    'Pick the batch and the day; the training shown is the one the batch is on, and it can be changed for the batch or one trainee.',
+    'Attendance logs stay with the batch and show in Trainee Monitoring.'],
+  where: 'Attendance in the admin bar (/attendance.html).',
+  tip: 'Take attendance while the batch is still all on the call, before you open the day’s lessons.' },
+{ icon: '🖥', title: 'Program admin: running the day', points: [
+    "Each program's own 🛡 Admin is where you run it day to day.",
+    "Open lessons or days for a batch when you're ready to teach them.",
+    'Run the live session in 🖥 Presenter view, and check what trainees see with 👁 Trainee view.',
+    'Grade activities, and write each trainee’s Trainer Feedback.',
+    'Credentials are never posted on the platform. Share log-in details with trainees privately.'],
+  where: 'The program’s own 🛡 Admin, reached with Enter Program.',
+  tip: 'Open only the day you are teaching. Trainees read ahead, and a day you have opened cannot be un-seen.' },
+{ icon: '🤝', title: 'LSH Atlas review, Referrals and Sim reviews', points: [
+    '📚 LSH Atlas review: approve posts, comments and profile changes, or send a post back with a note. Feature, archive, mark obsolete, edit or delete articles.',
+    '🤝 Referrals: people referred with "Got a referral?" on the main page — contact details and CV. Set a status, keep a note, delete when done.',
+    "📆 Trainee Evaluations: trainees' Google Calendar work, one block per trainee (a row per track) with Last saved, Scorecard, Submitted and Review status; review it and your result shows on their My Evaluations.",
+    "🛠 Sim Scores: every run is saved under the trainee's name and batch, and shows in Trainee Monitoring."],
+  where: 'LSH Atlas review inside LSH Atlas; Referrals in the admin bar.',
+  tip: 'Send a post back with a note rather than deleting it — every post carries its contributor’s profile, so the author can fix it themselves.' },
+{ icon: '🧭', title: 'Master Control Dashboard & Directory', points: [
+    'Dashboard comes first: a one-line KPI strip (registrations waiting, access requests, users, submissions, who’s online).',
+    'The Control Directory lists every admin feature in one table, with its live status, Open → and an ⓘ How to use pop-out with the steps.',
+    'Grouped by job, the same as the menu: 1 · People & Access, 2 · Grading & Progress, 3 · Monitoring & Comms, 4 · System.',
+    '📊 Check & Release Grades: grade submissions, then release the grades to trainees when ready.',
+    'Every panel has the same bar on top: its name, ⓘ How to use, and 🧭 Dashboard to get back.'],
+  where: 'System Management ▾ → 🛡 Master Control (/core.html), Dashboard & Directory.',
+  tip: 'New to a panel? Press ⓘ How to use before you press anything else — the steps are written for that exact screen.' },
+{ icon: '📋', title: 'Your daily checklist', points: [
+    '1. Approve new registrations and program requests.',
+    "2. Take attendance, and open today's lessons for the batch.",
+    '3. Post an announcement in Broadcast & Ping if the batch needs it.',
+    '4. Grade activities (Check & Release Grades) and Trainee Evaluations, and write Trainer Feedback.',
+    '5. Check Trainee Monitoring for anyone falling behind.',
+    '6. Review new LSH Atlas posts and comments, and any new referrals.'],
+  where: 'The admin bar, left to right: System Management, Trainee Monitoring, Attendance, Referrals.',
+  tip: 'Keep this order: approvals first, so nobody is locked out of the day you are about to open.' }
+]
+};
+
+/* ---------- 🧭 Who sees which track, and the deck (README → 🧭 Blueprint) ----------
+   Trainees (and visitors) get the Trainees track only; the Trainers & Admins track is for a signed-in Admin.
+   The deck and its PDF are lsh-blueprint.js, the same Blueprint engine as every LSH platform: it is made from
+   the slides deployed right now, stamped with the deploy and the date. */
+const SUBS = {
+    trainee: 'LSH Nexus: how to find and use your training',
+    admin: 'LSH Nexus: running training from the admin side'
+};
+let track = 'trainee';
+const $ = id => document.getElementById(id);
+const deckKey = () => (track === 'admin' ? 'trainer' : 'trainee');
+
+let ver = null;
+function version() {
+    if (!ver) ver = fetch(location.pathname, { method: 'HEAD', cache: 'no-store' })
+        .then(r => { const t = (r.headers.get('etag') || '').replace(/^W\//, '').replace(/[^A-Za-z0-9]/g, ''); return t ? 'deploy ' + t.slice(0, 8) : ''; }).catch(() => '');
+    return ver;
+}
+window.LSH_BLUEPRINT = {
+    product: 'LSH Nexus', site: 'LSH Nexus', file: 'LSH_Nexus', 
+    trainee: { sub: SUBS.trainee, slides: SLIDES.trainee },
+    get trainer() { return SLIDES.admin ? { sub: SUBS.admin, slides: SLIDES.admin } : null; },
+    role: () => (isAdmin() ? 'trainer' : 'trainee'),
+    version
+};
+
+/* The page itself: the contents of the track that's showing, and the button that opens the deck over it. */
+function renderTrack() {
+    const slides = track === 'admin' ? SLIDES.admin : SLIDES.trainee;
+    $('bpTitle').textContent = track === 'admin' ? 'The Trainer blueprint' : 'The Trainee blueprint';
+    $('bpSub').textContent = `${SUBS[track]} — ${slides.length} slides. ← → or the contents strip move through it${isAdmin() && track === 'admin' ? ', ⬇ Download PDF saves it' : ''}, Esc closes it.`;
+    $('bpContents').innerHTML = slides.map((s, i) => `<li><span>${i + 1}</span>${s.title}</li>`).join('');
+    document.querySelectorAll('.or-tabs button').forEach(b => { const on = b.dataset.track === track; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
+    // ⬇ Download PDF belongs to the Trainers & Admins track alone: it is a trainer's way of sharing
+    // the deck outside the portal, so it is not on the Trainees track even for an admin.
+    const pdf = $('orPdf');
+    if (pdf) pdf.hidden = !(isAdmin() && track === 'admin');
+    document.title = (track === 'admin' ? 'Trainer Blueprint' : 'Blueprint') + ' — LSH Nexus';
+    const q = new URLSearchParams(location.search);
+    q.set('track', track);
+    history.replaceState(null, '', location.pathname + '?' + q);
+}
+function openDeck(slide) {
+    if (!window.LSHBlueprint) return false;
+    LSHBlueprint.open(deckKey());
+    if (slide) LSHBlueprint.go(slide, true);
+    return true;
+}
+function setTrack(t) {
+    if (!SLIDES[t]) return;
+    track = t;
+    renderTrack();
+    if (window.LSHBlueprint && LSHBlueprint.isOpen()) LSHBlueprint.deck(deckKey());
+}
+function downloadTrackPdf() { return window.LSHBlueprint ? LSHBlueprint.pdf(deckKey()) : null; }
+
+// A trainee (or a visitor) reads the blueprint on screen: no track to switch to, and no PDF to take
+// away. ⬇ Download PDF is a trainer's, and renderTrack() shows it on the Trainers & Admins track only.
+if (!isAdmin()) { delete SLIDES.admin; document.querySelectorAll('.or-tabs').forEach(t => t.hidden = true); }
+
+(function init() {
+    const q = new URLSearchParams(location.search);
+    if (SLIDES[q.get('track')]) track = q.get('track');
+    else if (isAdmin() && !q.get('track')) track = 'admin';
+    renderTrack();
+    // A deep link to a slide (?slide=3) opens the deck straight on it; otherwise the page shows
+    // the track's contents and waits, so the header, the program blueprints and ⬇ Download PDF
+    // are there to use without the deck covering them.
+    const slide = parseInt(q.get('slide'), 10) || 0;
+    if (slide) { const open = () => { if (!openDeck(slide)) setTimeout(open, 50); }; window.addEventListener('load', open); }
+})();
+</script>
+<script src="/lsh-blueprint.js"></script>
+</body>
+</html>
