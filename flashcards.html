@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="/simulators/sim.css">
 <!-- 🃏 Flash Cards: the Daily Digest. One card a day from each of five decks (Rules, Trivia, Terminologies, Process, FAQs),
      the same card for everyone on the same day, so a batch can talk about it. Opened from the Flash Cards card under
-     Beyond-Legal Skills on the Virtual Circle Academy Index (programs.html); a deck link there lands on that deck (#rules, #trivia …).
+     Beyond-Legal Skills on the Virtual Circle Training Hub (programs.html); a deck link there lands on that deck (#rules, #trivia …).
      Signed-in people only (functions/_middleware.js MEMBER_PAGES). Nothing is saved on the server: "Got it" marks live
      in this browser only. To add cards, add them to DECKS below; the daily pick moves through each deck in order. -->
 <style>
@@ -79,10 +79,10 @@
         const nav = document.getElementById('fc-nav');
         if (s && s.userType === 'Admin') nav.innerHTML = PortalNav.adminHtml('', { back: '/programs.html' });
         else if (s && s.userType === 'Trainee') nav.innerHTML = PortalNav.traineeHtml('', { back: '/programs.html', signedIn: true });
-        else nav.innerHTML = '<a class="pn-pill" href="/programs.html">← Virtual Circle Academy Index</a>';
+        else nav.innerHTML = '<a class="pn-pill" href="/programs.html">← Virtual Circle Training Hub</a>';
     } catch (e) { /* the page works without the bar */ }
 
-    const { DECKS } = window.TVC_FLASHCARDS;   // the decks live in /flashcards-data.js (shared with the Virtual Circle Academy Index card)
+    const { DECKS } = window.TVC_FLASHCARDS;   // the decks live in /flashcards-data.js (shared with the Virtual Circle Training Hub card)
 
     const DAY = window.TVC_FLASHCARDS.day();   // today, in the viewer's own time zone
     const store = { get(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* not saved */ } } };

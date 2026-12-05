@@ -90,9 +90,9 @@ export async function onRequestPost({ request, env }) {
     // the Knowledge Base (it asks the Portal, so this also tests that link)
     jobs.push((async () => {
         const url = courseUrl(env, SSO_TOOLS.kb);
-        if (!url) return { name: 'Virtual Circle Atlas', url: '', v: ['NOT SET UP', 'warn', 'COURSE_DOMAIN isn\'t set on the Portal.'] };
+        if (!url) return { name: 'Virtual Circle Knowledge Vault', url: '', v: ['NOT SET UP', 'warn', 'COURSE_DOMAIN isn\'t set on the Portal.'] };
         const r = await ask(url + 'api/session', { action: 'admin-login', username: MASTER_USERNAME, password });
-        return { name: 'Virtual Circle Atlas', url, v: verdict(r, x => x.status === 200 && x.body && x.body.success, []) };
+        return { name: 'Virtual Circle Knowledge Vault', url, v: verdict(r, x => x.status === 200 && x.body && x.body.success, []) };
     })());
     rows.push(...await Promise.all(jobs));
     return out(rows, '');

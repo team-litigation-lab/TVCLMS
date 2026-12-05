@@ -28,8 +28,8 @@ const server = http.createServer((req, res) => {
     // Ann is a Case Management trainee: the packets are open to her (Standard Foundational Training's trainees get a locked page).
     if (u.pathname === '/api/topics') return send({ success: true, access: [{ topic_key: TOPIC, status: 'Approved' }] });
     if (u.pathname.startsWith('/api/')) return send({ success: true });
-    // The course, with the packet builder in its tool frame: it answers cms-doc-file the way the course relays Virtual Circle CaseWorX'
-    // answer (Case-Management-Training js/cm-doc-filing.js → Virtual Circle CaseWorX' caseFileName), and keeps what it was sent.
+    // The course, with the packet builder in its tool frame: it answers cms-doc-file the way the course relays Virtual Circle Case Desk'
+    // answer (Case-Management-Training js/cm-doc-filing.js → Virtual Circle Case Desk' caseFileName), and keeps what it was sent.
     if (u.pathname === '/__course.html') {
         res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
         return res.end(`<!doctype html><body style="margin:0"><iframe id="t" style="width:1400px;height:950px;border:0" src="/simulators/demand-packet.html?program=CM&type=demand&case=TVC-2026-MVA-770412"></iframe><script>
@@ -91,7 +91,7 @@ const check = (name, cond, detail) => (cond ? oks : fails).push(name + (cond ? '
 
     // ---- the case ----
     const caseVals = { client: 'John Doe', caseId: 'TVC-2026-MVA-770412', insured: 'Robert Smith', dol: '03/14/2026', carrier: 'Keystone Mutual',
-        claimNo: 'KM-55120', adjuster: 'Dana Mercer', email: 'dmercer@keystone.example', limit: '10000', deadline: '11/20/2026', attorney: 'Atty. Elijah Thorne', firm: 'Virtual Circle Law Group' };
+        claimNo: 'KM-55120', adjuster: 'Dana Mercer', email: 'dmercer@keystone.example', limit: '10000', deadline: '11/20/2026', attorney: 'Atty. Elijah Thorne', firm: 'Harbor & Pine Injury Law' };
     for (const [k, v] of Object.entries(caseVals)) await page.fill(`[data-case="${k}"]`, v);
     check('the file name is the firm\'s convention', /^TVC-2026-MVA-770412_Doe-John_Others_\d{4}-\d\d-\d\d\.pdf$/.test(await page.textContent('.pk-name')), await page.textContent('.pk-name'));
 
@@ -112,7 +112,7 @@ const check = (name, cond, detail) => (cond ? oks : fails).push(name + (cond ? '
 
     // ---- describe the documents ----
     const describe = async (title, i, vals) => { for (const [k, v] of Object.entries(vals)) await page.evaluate(({ title, i, k, v }) => { const s = TVCPacket.packet().sections.find(x => x.title === title); TVCPacket.setDoc(s.id, i, k, v); }, { title, i, k, v }); };
-    await describe('Demand Letter', 0, { desc: 'Policy limits demand', source: 'Virtual Circle Law Group' });
+    await describe('Demand Letter', 0, { desc: 'Policy limits demand', source: 'Harbor & Pine Injury Law' });
     await describe('Medical Bills', 0, { desc: 'Itemized bill', date: '07/31/2026', source: 'Riverton Spine & Rehab', amount: '6,290.00' });
     await describe('Medical Bills', 1, { desc: 'Itemized bill', date: '05/02/2026', source: 'Crescent Imaging', amount: '$1,540.00' });
     await describe('Medical Records', 0, { desc: 'Treatment records', date: '07/31/2026', source: 'Riverton Spine & Rehab' });
@@ -233,7 +233,7 @@ const check = (name, cond, detail) => (cond ? oks : fails).push(name + (cond ? '
     const sent = RESULTS[RESULTS.length - 1] || {};
     check('sent to the trainer as Drafting — Demand Packet, with the score and the index', sent.simulator === 'Drafting — Demand Packet' && sent.score === 100 && sent.details && sent.details.index && sent.details.index.length > 5 && sent.who && sent.who.name === 'Ann Lee', JSON.stringify(sent).slice(0, 300));
 
-    // ---- filed into the case in Virtual Circle CaseWorX, from the course's tool frame ----
+    // ---- filed into the case in Virtual Circle Case Desk, from the course's tool frame ----
     const host = await ctx.newPage();
     host.on('pageerror', e => errors.push('course frame: ' + e.message));
     host.on('dialog', d => d.accept());
@@ -247,11 +247,11 @@ const check = (name, cond, detail) => (cond ? oks : fails).push(name + (cond ? '
     await f.fill('[data-file="name"]', 'TVC-2026-MVA-770412_Doe-John_Medical-Records_' + new Date().toISOString().slice(0, 10) + '.pdf');
     let out = await f.evaluate(() => TVCPacket.file());
     check('a wrong tab is refused with the tab the firm uses, and nothing is sent', !out.ok && /under <b>Others<\/b>/.test(out.problems.join(' ')) && (await host.evaluate(() => FILED.length)) === 0, JSON.stringify(out));
-    // a wrong name: Virtual Circle CaseWorX refuses it
+    // a wrong name: Virtual Circle Case Desk refuses it
     await f.selectOption('[data-file="tab"]', 'Others');
     await f.fill('[data-file="name"]', 'John Doe demand.pdf');
     out = await f.evaluate(() => TVCPacket.file());
-    check('a wrong name is refused by Virtual Circle CaseWorX, with what it expects', !out.ok && /Others_\d{4}-\d\d-\d\d\.pdf/.test(await f.textContent('[data-file-msg]')), await f.textContent('[data-file-msg]'));
+    check('a wrong name is refused by Virtual Circle Case Desk, with what it expects', !out.ok && /Others_\d{4}-\d\d-\d\d\.pdf/.test(await f.textContent('[data-file-msg]')), await f.textContent('[data-file-msg]'));
     // right: filed, the packet itself
     const loc = new Date(), iso = loc.getFullYear() + '-' + String(loc.getMonth() + 1).padStart(2, '0') + '-' + String(loc.getDate()).padStart(2, '0');
     await f.fill('[data-file="name"]', `TVC-2026-MVA-770412_Doe-John_Others_${iso}.pdf`);
@@ -260,7 +260,7 @@ const check = (name, cond, detail) => (cond ? oks : fails).push(name + (cond ? '
     check('the right tab and name file the packet into the case', out.ok && filed.ok && filed.category === 'Others', JSON.stringify(out));
     check('what is filed is the whole packet', (await f.evaluate(async (b) => (await PDFLib.PDFDocument.load(new Uint8Array(b))).getPageCount(), filed.bytes)) === 18, 'not 18 pages');
     check('the filing is graded by attempts (third time: 60)', out.score === 60 && RESULTS.some(r => r.simulator === 'Document Filing' && r.score === 60 && /Others/.test(r.scenario)), JSON.stringify(RESULTS.map(r => [r.simulator, r.score])));
-    check('Check my packet counts the filing when opened from a course', (await f.evaluate(() => TVCPacket.check())).checks.some(c => /Filed in Virtual Circle CaseWorX/.test(c.label) && c.ok), 'no filing check');
+    check('Check my packet counts the filing when opened from a course', (await f.evaluate(() => TVCPacket.check())).checks.some(c => /Filed in Virtual Circle Case Desk/.test(c.label) && c.ok), 'no filing check');
     await host.close();
 
     // ---- a binder: tab sheets before each section ----

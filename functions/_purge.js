@@ -93,7 +93,7 @@ const OTHER_PREFIXES = COURSE_PROGRAMS.map(p => p.prefix).filter(Boolean);
 export function keyOfTrainee(name, prefix, id) {
     if (!id || !name.startsWith(prefix)) return false;
     if (!prefix && OTHER_PREFIXES.some(op => name.startsWith(op))) return false;   // (EA / PA's '' prefix: never another program's key)
-    // (nor, under that '' prefix, a key of another app sharing the KV: Ring Channel's, the KB's, the Portal's own, ticket ledgers)
+    // (nor, under that '' prefix, a key of another app sharing the KV: Training Line's, the KB's, the Portal's own, ticket ledgers)
     if (!prefix && /^(rc|kb|tvc|portal|cms|ring|ringchannel|ticket|tickets|sso-used|session|sessions|sess|cache)[:]/i.test(name)) return false;
     const segs = name.slice(prefix.length).split(':');
     if (segs.length < 2 || segs[0] === 'access' || segs[0] === 'trainee-alias' || segs[0] === 'uid') return false;

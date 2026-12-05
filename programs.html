@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Virtual Circle Academy Index — The Virtual Circle VA Bootcamp</title>
+<title>Virtual Circle Training Hub — The Virtual Circle VA Bootcamp</title>
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -39,7 +39,7 @@
     /* Announcement ticker — the same broadcast an admin sets in Master Control
        (Broadcast & Ping → /api/announcement). It used to show only on the admin
        screen (core.html's classification bar), so trainees never saw it; the
-       Virtual Circle Academy Index is the first page they land on, so it belongs here.
+       Virtual Circle Training Hub is the first page they land on, so it belongs here.
        The ids are the ones app.js already fills (loadAnnouncement/refreshClock),
        and app.js is loaded further down this page. */
     .idx-ticker-bar {
@@ -507,7 +507,7 @@
 <script src="/online-now.js"></script>
 <link rel="stylesheet" href="/theme.css">
 <style>
-    /* ===== 2026 redesign: Virtual Circle Academy Index =====
+    /* ===== 2026 redesign: Virtual Circle Training Hub =====
        After theme.css on purpose, so it can re-lay the page's own card rules.
        The four tools are light tiles with a round icon; each pillar of tracks
        is a left-aligned heading with a rule; each track is a white card with
@@ -661,7 +661,7 @@
 </script>
 
 <!-- Announcement ticker: the admin broadcast, now visible to trainees here on the
-     Virtual Circle Academy Index (it used to appear only on the admin screen). Filled by
+     Virtual Circle Training Hub (it used to appear only on the admin screen). Filled by
      app.js: loadAnnouncement() → #ticker-text, refreshClock() → #live-clock. -->
 <div class="idx-ticker-bar no-print">
     <div class="top-ticker-mini" id="announcement-ticker">
@@ -693,22 +693,22 @@
     <div class="sim-banner-row">
     <a class="sim-banner" href="/kb.html">
         <span class="sim-banner-ic">📚</span>
-        <span class="sim-banner-tx" title="Official SOPs and resources, plus tips, guides and lessons shared by Virtual Circle VAs. Search it, and share what you know."><b>Virtual Circle Atlas<sup class="tm" aria-label="trademark">™</sup></b></span>
+        <span class="sim-banner-tx" title="Official SOPs and resources, plus tips, guides and lessons shared by Virtual Circle VAs. Search it, and share what you know."><b>Virtual Circle Knowledge Vault</b></span>
         <span class="sim-banner-go">Open →</span>
     </a>
     <a class="sim-banner" href="/simulators.html">
         <span class="sim-banner-ic">🛠</span>
-        <span class="sim-banner-tx" title="Calls, live mock calls, calendaring, email, docketing, medical records requests and court e-filing: live and shared by every program. Chat is on the way."><b>Virtual Circle Elev8<sup class="tm" aria-label="trademark">™</sup></b></span>
+        <span class="sim-banner-tx" title="Calls, live mock calls, calendaring, email, docketing, medical records requests and court e-filing: live and shared by every program. Chat is on the way."><b>Virtual Circle Toolkit</b></span>
         <span class="sim-banner-go">Open →</span>
     </a>
     <a class="sim-banner" id="ring-banner" href="/api/launch?tool=ringchannel" target="_blank" rel="noopener">
         <span class="sim-banner-ic">☎</span>
-        <span class="sim-banner-tx" title="Mock calls on your training phone, with your trainer or a 🤖 AI caller: it rings, you answer, take the note, and the call is recorded and reviewed. Reception, Calendar and Intake. Use a headset. You are signed in from the Portal."><b>Virtual Circle CommX<sup class="tm" aria-label="trademark">™</sup></b></span>
+        <span class="sim-banner-tx" title="Mock calls on your training phone, with your trainer or a 🤖 AI caller: it rings, you answer, take the note, and the call is recorded and reviewed. Reception, Calendar and Intake. Use a headset. You are signed in from the Portal."><b>Virtual Circle Call Studio</b></span>
         <span class="sim-banner-go">Open →</span>
     </a>
     <a class="sim-banner" id="cms-banner" href="/api/launch?tool=cms" target="_blank" rel="noopener">
         <span class="sim-banner-ic">🗂</span>
-        <span class="sim-banner-tx" title="Virtual Circle CaseWorX, the practice CMS every program uses: mock case files, the scored Front Desk Drill and your own practice cases. You are signed in from the Portal; your work is saved for your trainer."><b>Virtual Circle CaseWorX<sup class="tm" aria-label="trademark">™</sup></b></span>
+        <span class="sim-banner-tx" title="Virtual Circle Case Desk, the practice CMS every program uses: mock case files, the scored Front Desk Drill and your own practice cases. You are signed in from the Portal; your work is saved for your trainer."><b>Virtual Circle Case Desk</b></span>
         <span class="sim-banner-go">Open →</span>
     </a>
     </div>
@@ -789,7 +789,7 @@
         'FLASH CARDS': 'Flash Cards'
     };
 
-    // 🎨 Each track's identity on the Virtual Circle Academy Index: [emblem, colour]. The colours are dark enough to read as text
+    // 🎨 Each track's identity on the Virtual Circle Training Hub: [emblem, colour]. The colours are dark enough to read as text
     // on the white card (the name is drawn in its track's colour, with a light shimmer passing over it).
     const TRACK_LOOK = {
         'STANDARD TRAINING': ['🧭', '#1d4ed8'], 'LIEN NEGOTIATION': ['🤝', '#b45309'], 'MEDSUM AND DEMAND': ['🩺', '#be123c'],
@@ -969,7 +969,7 @@
                     tag.addEventListener('click', go); tag.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } }); }
                 if (tk && window.OnlineNow) OnlineNow.mount(tk); }
             if (asTrainee) document.querySelector('.idx-top').insertAdjacentHTML('afterend',
-                `<div class="pn-trainee-view">👁 Trainee view: Virtual Circle Academy Index as trainees see it.<button type="button" onclick="PortalNav.switchView()">Back to the admin view</button></div>`);
+                `<div class="pn-trainee-view">👁 Trainee view: Virtual Circle Training Hub as trainees see it.<button type="button" onclick="PortalNav.switchView()">Back to the admin view</button></div>`);
         }
 
         if (session.userType === 'Trainee') {
@@ -1052,7 +1052,7 @@
     }
 
     // Archived — old/superseded modules kept in the database (and in any
-    // trainee's history) but hidden from the active Virtual Circle Academy Index. Purely
+    // trainee's history) but hidden from the active Virtual Circle Training Hub. Purely
     // a display-level exclusion; nothing is deleted.
     const ARCHIVED_TOPICS = ['REVISED CM TRAINING', 'REVISED EA PA TRAINING', 'CALENDAR MANAGEMENT TRAINING'];   // keep in step with PA_HIDDEN in app.js (same list; app.js loads into this page's global scope, so the names must differ)
     // Reference cards that aren't on the index either (they were the whole "More Training &
@@ -1144,7 +1144,7 @@
         renderPicker(session, grid);
     }
     // 💳 The Training Picker: every training and playbook in a dropdown (one per group), and the chosen one in a single panel beside
-    // it, so the whole Academy Index is one screen. A training is unlocked for a subscriber once an admin approves it (after they paid
+    // it, so the whole Training Hub is one screen. A training is unlocked for a subscriber once an admin approves it (after they paid
     // through its payment link, topics.payment_url); free ones are open. Its lessons are written out on lesson cards (lessons.js), and
     // the server keeps a locked training's lessons closed too (functions/_paywall.js).
     const FREE_TRACKS = PINNED_PROGRAMS;

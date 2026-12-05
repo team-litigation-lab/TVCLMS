@@ -215,7 +215,7 @@ body.portal-bg-dark {
 .sim-title { font-size: clamp(20px, 2.1vw, 28px); }
 .idx-title span, .sim-title span { color: var(--tvc-gold-text); -webkit-text-fill-color: currentColor; }
 
-/* The announcement strip (Academy Index, the dashboard): a gold ANNOUNCEMENT tag and
+/* The announcement strip (Training Hub, the dashboard): a gold ANNOUNCEMENT tag and
    the message in white on a quiet band, no glow. */
 .top-ticker-mini .tag { background: var(--tvc-gold); color: var(--tvc-ink); box-shadow: none; font-size: 11.5px; padding: 5px 12px; }
 .top-ticker-mini .tag::before { background: var(--tvc-ink); }
@@ -433,7 +433,7 @@ body.portal-bg-dark {
 .queue-card h3 { color: var(--tvc-purple); font-family: var(--font-display); font-size: 15px; }
 .queue-table { border: 1px solid var(--tvc-line); }
 
-/* Panels and feature cards (System Management, the Elev8 hub): white, a hairline
+/* Panels and feature cards (System Management, the Toolkit hub): white, a hairline
    border, a 2px accent rule along the top in the card's own colour, quiet icon tiles. */
 .cr-card,
 .cr-panel,
@@ -467,7 +467,7 @@ body.portal-bg-dark {
 .hc-live i, .cr-state.live i { animation: none !important; }
 .hc-go.lock { background: var(--tvc-lilac-50) !important; color: var(--tvc-muted) !important; border: 1px dashed var(--tvc-line-strong) !important; box-shadow: none !important; }
 
-/* Section headings (Academy Index pillars, System Management groups): left-aligned,
+/* Section headings (Training Hub pillars, System Management groups): left-aligned,
    small capitals in navy, a gold ring before the name and a hairline running out. */
 .topic-group-head,
 .cr-group .topic-group-head { justify-content: flex-start !important; gap: 14px; }

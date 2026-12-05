@@ -111,7 +111,7 @@ const Sim = {
             : s.userType === 'Trainee' ? `<span class="who" title="Your results are saved to your account">Practicing as ${Sim.esc(w.name)}${w.batch ? ' · ' + Sim.esc(typeof batchLabel === 'function' ? batchLabel(w.batch) : w.batch) : ''}</span>`
             : w.name ? `<span class="who" title="The link that opened this page says who is practicing">Practicing as ${Sim.esc(w.name)}${w.batch ? ' · ' + Sim.esc(w.batch) : ''}</span>` : `<a class="who" href="/trainee-login.html">Sign in</a>`;
         return `<div class="sim-top">
-            <a class="sim-brand" href="/index.html?stay=1"><span class="sim-title">🛠 Virtual Circle Elev8</span></a>
+            <a class="sim-brand" href="/index.html?stay=1"><span class="sim-title">🛠 Virtual Circle Toolkit</span></a>
             <div class="sim-nav">
                 ${PortalNav.html(active === 'hub' ? 'sims' : '', { back: active === 'hub' ? '/programs.html' : '/simulators.html', blueprint: false })}
                 ${active === 'hub' ? `<a href="${admin ? '/simulators/gcal-review.html' : '/simulators/my-evaluations.html'}" title="${admin ? 'Each trainee\u2019s calendars with their AI review and your feedback' : 'My calendars and the reports my trainer sent'}">${admin ? '\u{1F5A5} Trainee Evaluations' : '\u{1F4CB} My Evaluations'}</a>` : ''}

@@ -12,17 +12,17 @@ const ADMIN_PAGES = [/^\/(core|attendance|progress|referrals|system)(\.html)?\/?
     // The attendance Google Sheet's Apps Script (attendance.html's 📋 Copy the sheet script): for the trainers who set the sheet up.
     // It holds no secret (the feed key is typed into the sheet), but it is trainer material and stays off the public site.
     /^\/attendance-sync\.gs$/i];
-// Virtual Circle Academy Index is for signed-in people: a visitor who opens it (or presses "Access Virtual Circle Academy Index" on the main
+// Virtual Circle Training Hub is for signed-in people: a visitor who opens it (or presses "Access Virtual Circle Training Hub" on the main
 // page) is sent to the trainee sign-in, and comes back here once signed in. The main page itself stays public.
 const MEMBER_PAGES = [/^\/programs(\.html)?\/?$/i, /^\/flashcards(\.html)?\/?$/i, /^\/decks(\/|$)/i];   // + the Virtual Circle training decks (/decks/, their slides in /decks/data/)   // 🃏 Flash Cards (Daily Digest) too
 const PROTECTED = [/^\/simulators(\.html)?\/?$/i, /^\/simulators\//i];
-// The Call Simulator is Virtual Circle Ring Channel's (the training phone itself): a link to the Portal's opens it there, through the
+// The Call Simulator is Virtual Circle Training Line's (the training phone itself): a link to the Portal's opens it there, through the
 // Portal's sign-in (/api/launch?tool=ringchannel&to=calls), on the line the link names and with a graded call ringing at
 // once when it asks for one (api/launch.js callsQuery).
 const CALL_SIMULATOR = /^\/simulators\/call(\.html)?\/?$/i;
 
 // The main page (/) is the Main Portal for everyone, signed in or not: it is the site's landing page and is never redirected.
-// Only the sign-in pages send a signed-in person on to Virtual Circle Academy Index, so nobody sees a sign-in box while already signed
+// Only the sign-in pages send a signed-in person on to Virtual Circle Training Hub, so nobody sees a sign-in box while already signed
 // in. This looks at the signed cookie, not the heartbeat (a person coming back from a program, with the Portal tab closed, has a
 // valid cookie and a stale heartbeat), and restarts the heartbeat so the Portal treats them as signed in again. A locked site and
 // a revoked account get the sign-in page.
@@ -91,7 +91,7 @@ async function gate(context) {
             // A trainee who wants to sign in as an admin must see the admin sign-in, so only an admin is sent on from it.
             const person = await signedInPerson(request, env);
             const adminDoor = /^\/admin-login(\.html)?\/?$/i.test(path);
-            // back to the page that sent them here (a simulator a course opened), else Virtual Circle Academy Index
+            // back to the page that sent them here (a simulator a course opened), else Virtual Circle Training Hub
             // (only a path on this site: the browser drops tabs and line breaks from an address, so '/<TAB>/evil' would be
             // '//evil', another site; the address is resolved here as the browser will and must stay on this origin)
             const nxt = new URL(request.url).searchParams.get('next') || '';
@@ -106,7 +106,7 @@ async function gate(context) {
         // 💳 a lesson of a training that isn't unlocked for this subscriber yet (_paywall.js): not served
         const slug = lessonSlug(path);
         if (slug && !(await trackUnlocked(env, who, lessonTrack(slug)).catch(() => false))) {
-            return new Response(JSON.stringify({ success: false, code: 'LOCKED', error: 'This training is locked. Subscribe to it on the Academy Index to unlock its lessons.' }),
+            return new Response(JSON.stringify({ success: false, code: 'LOCKED', error: 'This training is locked. Subscribe to it on the Training Hub to unlock its lessons.' }),
                 { status: 403, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
         }
         if (slug) {   // (a subscriber's own lesson: never kept in a shared cache)
@@ -158,6 +158,6 @@ async function gate(context) {
         try { const renewed = await renewedSessionCookie(env, auth.session); if (renewed) out.headers.append('Set-Cookie', renewed); } catch (e) { /* keep the page */ }
         return out;
     }
-    // the sign-in brings them back to this simulator, not to Virtual Circle Academy Index
+    // the sign-in brings them back to this simulator, not to Virtual Circle Training Hub
     return new Response(null, { status: 302, headers: { Location: '/trainee-login.html?next=' + encodeURIComponent(url.pathname + url.search), 'Cache-Control': 'no-store' } });
 }

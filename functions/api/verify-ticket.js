@@ -2,7 +2,7 @@ import { b64url } from '../_utils.js';
 
 // POST /api/verify-ticket { ticket }  → { ok:true, admin:true, name, p? } | { ok:true, first, last, batch, full?, p? } | { ok:false, code }
 // (code 'audience': the ticket was made for a training program, not for a tool or the Portal)
-// (name: the administrator's, on the tickets made for Ring Channel; '' on others)
+// (name: the administrator's, on the tickets made for Training Line; '' on others)
 //
 // For sites that open from the Portal but don't hold the shared sign-in secret themselves (the CMS): they send the ticket
 // they were handed back here, and trust only this answer. The ticket is signed with PORTAL_SSO_SECRET (see launch.js), so
@@ -11,7 +11,7 @@ const MAX_AHEAD_MS = 10 * 60 * 1000;
 // 🎯 A ticket's audience (p): the Portal's /api/launch names the program (its topic key) or the tool (kb, cms, ringchannel) it
 // made the ticket for, and a course names the tool its /api/auth/tool-ticket ticket is for ('tool', 'portal', 'kb'). Only the
 // tools' and the Portal's own audiences are good here: a ticket made for a program is that program's alone, so it can't be
-// turned into a Portal session or a CMS / KB / Ring Channel sign-in. A ticket with no p (made before the audience existed,
+// turned into a Portal session or a CMS / KB / Training Line sign-in. A ticket with no p (made before the audience existed,
 // or by a course not yet updated) is still taken.
 export const TOOL_AUDIENCES = ['kb', 'cms', 'ringchannel', 'portal', 'tool'];
 const enc = new TextEncoder();

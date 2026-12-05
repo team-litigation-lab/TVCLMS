@@ -1,5 +1,5 @@
 // Graded calls from the Call Simulator count in the trainee's course (functions/api/call-results.js), on an in-memory
-// SQLite database and a stand-in for the courses' shared KV. The Call Simulator is Virtual Circle Ring Channel's (via=ringchannel);
+// SQLite database and a stand-in for the courses' shared KV. The Call Simulator is Virtual Circle Training Line's (via=ringchannel);
 // the CMS's older panel sends them the same way (via=cms). Run: node --no-warnings .github/scripts/call-results.mjs
 import { DatabaseSync } from 'node:sqlite';
 import { onRequestPost, onRequestGet, courseTraineeId } from '../../functions/api/call-results.js';
@@ -84,7 +84,7 @@ const md = JSON.parse(kv.get('md:callsim:jamie-cruz--b100526') || 'null');
 if (r.status !== 200 || !md || !md.best['line:Client Messaging'] || md.best['line:Client Messaging'].score !== 88) fail(`MD's conversation wasn't kept under md: ${r.status} ${JSON.stringify(md)}`);
 r = await post({ first: 'Jamie', last: 'Cruz', batch: 'B100526', call: call({ id: 'md_call', program: 'MD', line: 'Demand Calls', lesson: null }) });
 if (r.status !== 400) fail(`an MD call (not a conversation) should be refused: ${r.status}`);
-// … and a 💬 Automated Messaging thread from Ring Channel comes the same way (kind: 'message'), on its own
+// … and a 💬 Automated Messaging thread from Training Line comes the same way (kind: 'message'), on its own
 // line: it is filed as the Client Messaging simulator, and it counts in the course by that line.
 r = await post({ first: 'Jamie', last: 'Cruz', batch: 'B100526', via: 'ringchannel', kind: 'message', call: convo({ id: 'am_settlement', program: 'EA', line: 'Automated Messaging', title: 'Check notice: the client wants a number and a date', score: 91 }) });
 const autoRow = sql.prepare(`SELECT * FROM simulator_results ORDER BY id DESC LIMIT 1`).get();
@@ -101,4 +101,4 @@ r = await post({ first: 'Jamie', last: 'Cruz', batch: 'B100526', call: call({ id
 if (r.data.course.key !== 'pd:callsim:jamie-cruz--b010126' || !kv.has('pd:callsim:jamie-cruz--b010126')) fail(`a PD call didn't follow the moved record's alias: ${JSON.stringify(r.data)}`);
 kv.delete('pd:trainee-alias:jamie-cruz--b100526');
 if (failures.length) { console.log(`${failures.length} failure(s):`); failures.forEach((f, i) => console.log(`${i + 1}. ${f}`)); process.exit(1); }
-console.log('Call results test passed (only a Call Simulator with the shared secret; Ring Channel\'s and the CMS\'s; the trainee\'s Portal results; each course\'s store by lesson or line, with its prefix and id; the EA / PA alias; Client Messaging conversations on their own line, Ring Channel\'s Automated Messaging threads too, MD conversations only).');
+console.log('Call results test passed (only a Call Simulator with the shared secret; Training Line\'s and the CMS\'s; the trainee\'s Portal results; each course\'s store by lesson or line, with its prefix and id; the EA / PA alias; Client Messaging conversations on their own line, Training Line\'s Automated Messaging threads too, MD conversations only).');

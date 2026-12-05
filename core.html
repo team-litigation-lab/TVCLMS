@@ -28,7 +28,7 @@
        overflow: hidden, so it used to push the dashboard off the right edge with no way to scroll to it. It wraps instead:
        the announcement takes its own line, the clock and time-zone picker (the computer's clock is on the phone already) go.
        (From 1080px down: the bar's own contents, with a long name, fit in one 38px line down to about 1040px; above that it stays one line.) */
-    /* 📢 The announcement fills the bar's free width (as on Virtual Circle Academy Index), in the bold sans type, not a narrow box of mono */
+    /* 📢 The announcement fills the bar's free width (as on Virtual Circle Training Hub), in the bold sans type, not a narrow box of mono */
     #classification-bar .top-bar-right { flex: 1 1 auto; min-width: 0; }
     #classification-bar .top-ticker-mini { flex: 1 1 auto; max-width: none; min-width: 0; }
     #classification-bar .top-ticker-mini .ticker-viewport { flex: 1 1 auto; min-width: 0; overflow: hidden; }
@@ -140,10 +140,10 @@
             </div>
             <!-- ?stay=1: functions/_middleware.js sends a signed-in person who asks
                  for /index.html on to /programs.html, so without it this button would
-                 land an admin back on Virtual Circle Academy Index, not the landing page. -->
+                 land an admin back on Virtual Circle Training Hub, not the landing page. -->
             <!-- the bar's links as orange pills (portal-nav.js .pn-pill: a white frame, orange words), as on every admin bar -->
             <a href="/index.html?stay=1" class="pn-pill" style="white-space:nowrap;" title="The Virtual Circle VA Bootcamp landing page">&#127968; Main Portal</a>
-            <a href="/programs.html" class="pn-pill" style="white-space:nowrap;" title="Back to all programs">&larr; Virtual Circle Academy Index</a>
+            <a href="/programs.html" class="pn-pill" style="white-space:nowrap;" title="Back to all programs">&larr; Virtual Circle Training Hub</a>
             <div class="top-user">
                 <div class="top-user-avatar" id="top-user-avatar">--</div>
                 <div>
@@ -661,7 +661,7 @@
             <button class="mc-tab active" onclick="showAdminDashTab('overview')">Overview</button>
             <a class="mc-tab" href="/progress.html" style="text-decoration:none;" title="Every trainee's progress and feedback in every program">📊 Progress &amp; Feedback</a>
             <a class="mc-tab" href="/attendance.html" style="text-decoration:none;" title="Take and review attendance: every program, batch by batch. The one place it is taken.">🕘 Attendance</a>
-            <a class="mc-tab" href="/api/launch?tool=kb" style="text-decoration:none;" title="Review VA posts and manage Virtual Circle Atlas">📚 Virtual Circle Atlas</a>
+            <a class="mc-tab" href="/api/launch?tool=kb" style="text-decoration:none;" title="Review VA posts and manage Virtual Circle Knowledge Vault">📚 Virtual Circle Knowledge Vault</a>
             <a class="mc-tab" href="/referrals.html" style="text-decoration:none;" title="People referred from “Got a referral?” on the home page, with their CVs">🤝 Referrals</a>
             <button class="mc-tab" onclick="showAdminDashTab('registrations')">Log-in Approvals <span id="reg-pending-badge"></span></button>
             <button class="mc-tab" onclick="showAdminDashTab('users')">Users</button>
@@ -848,7 +848,7 @@
                 <!-- 🔄 Refresh everyone's Portal and programs (refresh-all.js; the programs' tvc-refresh.js): every open Portal and program page reloads the latest version -->
                 <div class="admin-tile" id="refresh-all" style="margin-top:16px;">
                     <div class="mc-section-sub">🔄 Refresh everyone's Portal and programs</div>
-                    <p style="font-size:13px; color:#334155; margin:6px 0 12px; line-height:1.6;">Someone seeing an older version? This reloads the latest version on every open Portal page within about 20 seconds, and on every open program page (each course, CommX, CaseWorX and the other Virtual Circle sites) within about 30. A copy opened from an old bookmark moves to the live site. Nobody is signed out. Someone on a call or typing gets a "Reload now" bar instead, and their page reloads once they finish.</p>
+                    <p style="font-size:13px; color:#334155; margin:6px 0 12px; line-height:1.6;">Someone seeing an older version? This reloads the latest version on every open Portal page within about 20 seconds, and on every open program page (each course, Call Studio, Case Desk and the other Virtual Circle sites) within about 30. A copy opened from an old bookmark moves to the live site. Nobody is signed out. Someone on a call or typing gets a "Reload now" bar instead, and their page reloads once they finish.</p>
                     <button type="button" class="btn-primary" id="refresh-all-btn" style="border-radius:6px;padding:10px 16px;font-size:12px;" onclick="refreshEveryone()">🔄 Refresh everyone's Portal and programs now</button>
                     <span id="refresh-all-at" style="display:block;font-size:12px;color:#166534;font-weight:700;margin-top:8px;"></span>
                 </div>

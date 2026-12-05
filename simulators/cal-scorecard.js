@@ -1,4 +1,4 @@
-/* The firm's CALENDAR MANAGEMENT MOCK CALL scorecard: the sheet on the Foundational Training's Day 6, the same one Virtual Circle CaseWorX
+/* The firm's CALENDAR MANAGEMENT MOCK CALL scorecard: the sheet on the Foundational Training's Day 6, the same one Virtual Circle Case Desk
    Call Sim grades the Calendar Management Mock Calls on. Each metric is rated 0 to 5 (in half points, as Graders gives them) with the trainer's feedback; the
    weighted average is out of 5, and as a percentage.
    A trainer scores a trainee's calendar with it in the Google Calendar Sim (gcal.js, ?trainee=<username>: their calendar,
@@ -23,7 +23,7 @@
         { name: 'Calendar Creation & Attorney Reminder Setup', weight: 1, about: 'The calendar entry: the right calendar, a specific title, the day, date, time, time zone, place or video link, who attends, the description, and the reminder for the attorney.' },
         { name: 'Notes, Recap & Call Closing', weight: 1, about: 'Reads the booking back and gets the caller’s OK; closes politely with what happens next; the notes are accurate and complete.' },
         // 🛠 ends every scorecard on the Foundational Training (js/ft-rubrics.js WRITING): how the trainee used the systems and tools
-        { name: 'Tools Utilization', weight: 1, about: 'How the trainee used the systems and tools for the call: the phone’s keys on Virtual Circle CommX, 🔎 Case lookup and Virtual Circle CaseWorX, and the Google Calendar Sim.' }
+        { name: 'Tools Utilization', weight: 1, about: 'How the trainee used the systems and tools for the call: the phone’s keys on Virtual Circle Call Studio, 🔎 Case lookup and Virtual Circle Case Desk, and the Google Calendar Sim.' }
     ];
     // As on the Foundational Training: Passed at 3/5 (60%) or more, Failed below.
     const PASS_PCT = 60;

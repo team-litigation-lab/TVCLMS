@@ -58,7 +58,7 @@ const PAGES = [
     ['Docket System', '/simulators/docket.html'],
     ['Medical Records Requests', '/simulators/records.html'],
     ['Court E-Filing', '/simulators/efiling.html'],
-    ['Virtual Circle Elev8 hub', '/simulators.html']
+    ['Virtual Circle Toolkit hub', '/simulators.html']
 ];
 (async () => {
     await new Promise(r => server.listen(0, r));

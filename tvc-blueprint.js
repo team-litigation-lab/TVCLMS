@@ -12,8 +12,8 @@
    deploy always gives an up-to-date PDF.
 
    Each platform sets window.TVC_BLUEPRINT (its blueprint-content.js) before or after this file:
-     product   the platform's name on the cover, e.g. "Virtual Circle CaseWorX"
-     site      the footer line, e.g. "Virtual Circle CaseWorX"
+     product   the platform's name on the cover, e.g. "Virtual Circle Case Desk"
+     site      the footer line, e.g. "Virtual Circle Case Desk"
      file      the PDF file name's start, e.g. "TVC_CMS" → TVC_CMS_Blueprint_Trainee.pdf
      logo      an image for the navy cover band (the white-lettered Virtual Circle logo, or with brand: the Virtual Circle mark)
      brand     optional: the name shown as real text under the logo, e.g. "The Virtual Circle" (sharp at any

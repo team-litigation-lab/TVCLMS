@@ -1,6 +1,6 @@
 // 💳 Subscriptions: a training's lessons open only once it is unlocked for the subscriber. Unlocked means an admin has
 // approved it (Approved, or Passed once finished) after the subscriber paid through the training's payment link
-// (topics.payment_url, set by an admin on the Academy Index). Free trainings are open to every signed-in subscriber.
+// (topics.payment_url, set by an admin on the Training Hub). Free trainings are open to every signed-in subscriber.
 import { DECK_TRACKS } from './_deck-tracks.js';
 
 export const FREE_TRACKS = ['FREE UPSKILL PROGRAMS'];
