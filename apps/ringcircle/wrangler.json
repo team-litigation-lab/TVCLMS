@@ -1,0 +1,65 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "tvc-ringcircle",
+  "main": "src/worker.js",
+  "compatibility_date": "2025-09-01",
+  "assets": {
+    "directory": "public",
+    "binding": "ASSETS"
+  },
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "SWITCHBOARD",
+        "class_name": "Switchboard"
+      },
+      {
+        "name": "GRADER",
+        "class_name": "Grader"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": [
+        "Switchboard"
+      ]
+    },
+    {
+      "tag": "v2",
+      "new_sqlite_classes": [
+        "Grader"
+      ]
+    }
+  ],
+  "kv_namespaces": [
+    {
+      "binding": "TVC_KV",
+      "id": "SET-ME"
+    }
+  ],
+  "vars": {
+    "RECORDING_DAYS": "90",
+    "AI_MAX_MINUTES": "8",
+    "PORTAL_URL": "",
+    "COURSE_DOMAIN": ""
+  },
+  "previews": {
+    "vars": {
+      "RECORDING_DAYS": "90",
+      "AI_MAX_MINUTES": "8",
+      "PORTAL_URL": "",
+      "COURSE_DOMAIN": ""
+    },
+    "kv_namespaces": [
+      {
+        "binding": "TVC_KV",
+        "id": "SET-ME"
+      }
+    ]
+  },
+  "observability": {
+    "enabled": true
+  }
+}

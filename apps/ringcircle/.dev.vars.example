@@ -1,0 +1,9 @@
+# Local secrets for `npx wrangler dev` (copy to .dev.vars; .dev.vars is git-ignored)
+ADMIN_PASSPHRASE=change-me
+# Local sign-in links: `node tests/portal-ticket.js trainee "Jamie Cruz" B093026` (or `trainer "Coach Ana"`) signs them with this.
+PORTAL_SSO_SECRET=portal-test-secret
+# The Portal (the tvclms Worker) and the sibling apps' domain (https://<name>.<COURSE_DOMAIN>/); blank = not connected.
+# PORTAL_URL=http://127.0.0.1:8788
+# COURSE_DOMAIN=
+# GEMINI_API_KEY5=
+# AI_GATEWAY_SECRET=
