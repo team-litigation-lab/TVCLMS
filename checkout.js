@@ -1,5 +1,7 @@
 // 💰 Checkout (functions/api/payments.js): payment is per Suite. A subscriber pays for a Suite or the Full Suite straight to the
 // Master Account: GCash or bank transfer (QR) in pesos, Wise or PayPal in dollars, then types the reference from the receipt.
+// 🌐 When PayMongo is set up (functions/api/paymongo.js), "Pay online" comes first: the subscriber pays on PayMongo's secure
+// page (GCash, Maya, card, GrabPay) and the Suite unlocks by itself, with nothing to type.
 // Account details are shown masked (the server never sends them in full). The Master Account verifies it and the Suite unlocks.
 // window.VCCheckout = { load() → the payments data, priceOf(item), pendingFor(item), open(item, title, onDone) }
 (function () {
@@ -18,6 +20,10 @@
     const priceOf = (item) => (data && data.prices && data.prices[item]) || null;
     const pendingFor = (item) => !!(data && (data.mine || []).some((p) => p.item === item && p.status === 'Submitted'));
     const label = (item) => { const p = priceOf(item); return p ? [money(p.php, 'PHP'), money(p.usd, 'USD')].filter(Boolean).join(' · ') : ''; };
+    // the same, as HTML: a discounted price shows its original struck through (<s>₱499</s> ₱299)
+    const was = (now, before, cur) => before && before > now ? `<s class="co-was">${money(before, cur)}</s> ` : '';
+    const off = (now, before) => before && now && before > now ? `<span class="co-off">${Math.round((1 - now / before) * 100)}% off</span>` : '';
+    const labelHtml = (item) => { const p = priceOf(item); return p ? [p.php ? was(p.php, p.phpWas, 'PHP') + money(p.php, 'PHP') : '', p.usd ? was(p.usd, p.usdWas, 'USD') + money(p.usd, 'USD') : ''].filter(Boolean).join(' · ') : ''; };
 
     const CSS = `
     #vc-co{position:fixed;inset:0;z-index:2147483000;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(15,27,77,.55);backdrop-filter:blur(6px)}
@@ -35,7 +41,10 @@
     .co-lock{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;color:#127a52;margin:0 0 10px}
     .co-cur button{border:1.5px solid var(--tvc-line,#e4e2f0);background:#fff;border-radius:14px;padding:12px;font:inherit;cursor:pointer;text-align:left;color:inherit}
     .co-cur button b{display:block;font:800 22px var(--font-display,'Outfit',sans-serif)}
+    .co-cur button b s,.co-was{font-weight:600;opacity:.6;text-decoration-thickness:2px}.co-cur button b s{font-size:15px;margin-right:4px}
+    .co-off,.co-cur button .co-off{display:inline-block;margin-left:6px;padding:2px 7px;border-radius:999px;background:#127a52;color:#fff;font:800 10px var(--font-body,'Plus Jakarta Sans',system-ui,sans-serif);vertical-align:middle}
     .co-cur button span{font-size:12px;font-weight:700;color:var(--tvc-muted,#5b6178)}
+    .co-cur button .co-off{color:#fff;font-size:10px;font-weight:800}
     .co-cur button[aria-pressed="true"]{border-color:var(--tvc-blue,#2545d3);box-shadow:0 0 0 3px rgba(37,69,211,.15);background:#f5f7ff}
     .co-cur button:disabled{opacity:.4;cursor:not-allowed}
     .co-step{display:flex;gap:12px;margin:0 0 14px}
@@ -67,32 +76,64 @@
     }
     function close() { if (sheet) sheet.classList.remove('open'); }
 
-    const WAYS = { PHP: ['gcash', 'bank'], USD: ['wise', 'paypal'] };
-    const WAY_NAME = { gcash: 'GCash', bank: 'Bank transfer', wise: 'Wise', paypal: 'PayPal' };
-    const ways = (cur) => WAYS[cur].filter((k) => data && data.settings && data.settings.methods && data.settings.methods[k]);
+    const WAYS = { PHP: ['online', 'gcash', 'bank'], USD: ['wise', 'paypal'] };
+    const WAY_NAME = { online: 'Pay online', gcash: 'GCash', bank: 'Bank transfer', wise: 'Wise', paypal: 'PayPal' };
+    const ways = (cur) => WAYS[cur].filter((k) => data && data.settings && (k === 'online' ? data.settings.online : data.settings.methods && data.settings.methods[k]));
     // a PayPal.me link can carry the amount (paypal.me/name/49USD)
     const payLink = (k, m, amount) => k === 'paypal' && /^https:\/\/(www\.)?paypal\.me\/[^/?#]+\/?$/i.test(m.link) ? m.link.replace(/\/?$/, '/') + (amount / 100).toFixed(2) + 'USD' : m.link;
 
+    function top(title) {
+        return `<div class="co-top"><small>Unlock the Suite</small><h2 id="co-title">${esc(title)}</h2><button type="button" class="co-x" aria-label="Close">✕</button></div>`;
+    }
+    function curButtons(p, cur) {
+        return `<div class="co-cur" role="group" aria-label="Currency">
+              <button type="button" data-cur="PHP" aria-pressed="${cur === 'PHP'}"${p.php && ways('PHP').length ? '' : ' disabled'}><b>${p.php ? was(p.php, p.phpWas, 'PHP') : ''}${money(p.php, 'PHP') || '—'}${off(p.php, p.phpWas)}</b><span>Pesos · ${data.settings.online ? 'GCash, Maya or card' : 'GCash or bank'}</span></button>
+              <button type="button" data-cur="USD" aria-pressed="${cur === 'USD'}"${p.usd && ways('USD').length ? '' : ' disabled'}><b>${p.usd ? was(p.usd, p.usdWas, 'USD') : ''}${money(p.usd, 'USD') || '—'}${off(p.usd, p.usdWas)}</b><span>Dollars · Wise or PayPal</span></button>
+            </div>
+            <div class="co-ways" role="group" aria-label="Pay with">${ways(cur).map((k) => `<button type="button" data-way="${k}" aria-pressed="${k === current.way}">${WAY_NAME[k]}</button>`).join('')}</div>`;
+    }
+    function wire() {
+        sheet.querySelectorAll('[data-cur]').forEach((b) => b.onclick = () => { current.cur = b.dataset.cur; current.way = ways(current.cur)[0]; render(); });
+        sheet.querySelectorAll('[data-way]').forEach((b) => b.onclick = () => { current.way = b.dataset.way; render(); });
+    }
+    // 🌐 Pay online: off to PayMongo's checkout page; it sends the subscriber back to /paid.html, which unlocks the Suite
+    function renderOnline() {
+        const { title, cur } = current, p = priceOf(current.item) || {}, s = (data && data.settings) || {};
+        sheet.innerHTML = `<div class="co-panel">${top(title)}<div class="co-body">${curButtons(p, cur)}
+            <div class="co-step"><span class="co-n">1</span><p>Pay <b>${money(p.php, 'PHP')}</b> on PayMongo's secure page with <b>GCash, Maya, a card or GrabPay</b>.</p></div>
+            <div class="co-step"><span class="co-n">2</span><p>That's it. <b>${esc(title)}</b> unlocks by itself as soon as you've paid. Nothing to type.</p></div>
+            <button type="button" class="co-go" id="co-go">Pay ${money(p.php, 'PHP')} securely &rarr;</button>
+            <p class="co-msg" id="co-msg"></p>
+            <span class="co-lock">🔒 Payments go to ${esc(s.payeeName || 'TVC Learning Suite')}, processed by PayMongo</span>
+          </div></div>`;
+        wire();
+        sheet.querySelector('#co-go').onclick = async () => {
+            const btn = sheet.querySelector('#co-go'), msg = sheet.querySelector('#co-msg');
+            btn.disabled = true; msg.className = 'co-msg'; msg.textContent = 'Opening the secure payment page…';
+            try {
+                const r = await fetch('/api/paymongo', { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'START', item: current.item }) });
+                const out = await r.json().catch(() => ({}));
+                if (!r.ok || !out.success || !out.url) throw new Error(out.error || 'The payment page could not be opened. Please try again.');
+                location.href = out.url;
+            } catch (e) { msg.className = 'co-msg bad'; msg.textContent = e.message; btn.disabled = false; }
+        };
+    }
+
     function render() {
+        if (current.way === 'online') return renderOnline();
         const { item, title, cur, way } = current, p = priceOf(item) || {}, s = (data && data.settings) || {}, m = (s.methods || {})[way] || {};
         const amount = cur === 'USD' ? p.usd : p.php;
-        const rows = [m.bank ? ['Bank', esc(m.bank)] : null, m.name ? ['Account name', esc(m.name)] : null, m.number ? [way === 'gcash' ? 'GCash number' : 'Account number', esc(m.number)] : null,
-            m.email ? ['Email', esc(m.email)] : null, ['Amount', money(amount, cur)]].filter(Boolean);
+        const rows = [m.bank ? ['Bank', esc(m.bank)] : null, ['Pay to', esc(m.name || s.payeeName || 'TVC Learning Suite')], m.number ? [way === 'gcash' ? 'GCash number' : 'Account number', esc(m.number)] : null, ['Amount', money(amount, cur)]].filter(Boolean);
         const link = m.link ? payLink(way, m, amount) : '';
         const how = m.qr ? `Scan the QR with your ${way === 'gcash' ? 'GCash' : way === 'bank' ? 'banking or GCash' : WAY_NAME[way]} app and send exactly <b>${money(amount, cur)}</b>.`
             : link ? `Pay exactly <b>${money(amount, cur)}</b> through the secure ${WAY_NAME[way]} link.` : `Send exactly <b>${money(amount, cur)}</b>.`;
         const refLabel = way === 'gcash' ? 'GCash reference number' : way === 'bank' ? 'Bank reference / transaction number' : WAY_NAME[way] + ' transaction ID';
-        sheet.innerHTML = `<div class="co-panel"><div class="co-top"><small>Unlock the Suite</small><h2 id="co-title">${esc(title)}</h2><button type="button" class="co-x" aria-label="Close">✕</button></div>
-          <div class="co-body">
-            <div class="co-cur" role="group" aria-label="Currency">
-              <button type="button" data-cur="PHP" aria-pressed="${cur === 'PHP'}"${p.php && ways('PHP').length ? '' : ' disabled'}><b>${money(p.php, 'PHP') || '—'}</b><span>Pesos · GCash or bank</span></button>
-              <button type="button" data-cur="USD" aria-pressed="${cur === 'USD'}"${p.usd && ways('USD').length ? '' : ' disabled'}><b>${money(p.usd, 'USD') || '—'}</b><span>Dollars · Wise or PayPal</span></button>
-            </div>
-            <div class="co-ways" role="group" aria-label="Pay with">${ways(cur).map((k) => `<button type="button" data-way="${k}" aria-pressed="${k === way}">${WAY_NAME[k]}</button>`).join('')}</div>
+        sheet.innerHTML = `<div class="co-panel">${top(title)}
+          <div class="co-body">${curButtons(p, cur)}
             <div class="co-step"><span class="co-n">1</span><p>${how}</p></div>
             <div class="co-gcash">${m.qr ? `<img src="${esc(m.qr)}" alt="${WAY_NAME[way]} QR code">` : ''}<dl>${rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl></div>
             ${link ? `<p style="margin:-4px 0 14px 38px"><a class="co-link" href="${esc(link)}" target="_blank" rel="noopener">Pay ${money(amount, cur)} with ${WAY_NAME[way]} &rarr;</a></p>` : ''}
-            <span class="co-lock">🔒 Account details are masked for your security</span>
+            <span class="co-lock">🔒 Payments go to ${esc(s.payeeName || 'TVC Learning Suite')}. Account details are masked for your security</span>
             <div class="co-step"><span class="co-n">2</span><p>Type the <b>${way === 'gcash' ? '13-digit reference number' : 'reference / transaction ID'}</b> from your receipt.</p></div>
             <label class="co-field"><span>${refLabel}</span><input id="co-ref" ${way === 'gcash' ? 'inputmode="numeric" placeholder="e.g. 1009 876 543 210" maxlength="20"' : 'placeholder="from your receipt" maxlength="40"'} autocomplete="off"></label>
             <label class="co-field"><span>Name on the payment <small style="font-weight:600;color:#5b6178">(optional)</small></span><input id="co-name" autocomplete="name" maxlength="80"></label>
@@ -100,8 +141,7 @@
             <p class="co-msg" id="co-msg"></p>
             <p class="co-fine">${esc(s.paymentsNote || 'We check your payment and unlock the Suite for you, usually within the day. Every reference number can be used once.')}</p>
           </div></div>`;
-        sheet.querySelectorAll('[data-cur]').forEach((b) => b.onclick = () => { current.cur = b.dataset.cur; current.way = ways(current.cur)[0]; render(); });
-        sheet.querySelectorAll('[data-way]').forEach((b) => b.onclick = () => { current.way = b.dataset.way; render(); });
+        wire();
         sheet.querySelector('#co-go').onclick = submit;
         setTimeout(() => { const r = sheet.querySelector('#co-ref'); if (r) r.focus(); }, 30);
     }
@@ -134,5 +174,5 @@
         current = { item, title, onDone, cur, way: ways(cur)[0] };
         render(); sheet.classList.add('open');
     }
-    window.VCCheckout = { load, priceOf, pendingFor, label, money, open, close };
+    window.VCCheckout = { load, priceOf, pendingFor, label, labelHtml, money, open, close };
 })();

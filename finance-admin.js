@@ -136,13 +136,15 @@
         const p = data.prices[item] || {}, id = 'fp-' + item.replace(/[^a-z0-9]/gi, '_');
         const v = (m) => m ? (m / 100).toFixed(m % 100 ? 2 : 0) : '';
         return `<tr><td>${esc(name)}</td><td><input class="fi-price" id="${id}-php" inputmode="decimal" placeholder="₱" value="${v(p.php)}"></td>
+          <td><input class="fi-price" id="${id}-phpwas" inputmode="decimal" placeholder="₱" value="${v(p.phpWas)}" aria-label="Original peso price"></td>
           <td><input class="fi-price" id="${id}-usd" inputmode="decimal" placeholder="$" value="${v(p.usd)}"></td>
+          <td><input class="fi-price" id="${id}-usdwas" inputmode="decimal" placeholder="$" value="${v(p.usdWas)}" aria-label="Original dollar price"></td>
           <td class="act"><button class="fi-btn" onclick="fiPrice('${esc(item)}','${id}')">Save</button></td></tr>`;
     }
     function prices() {
-        const head = '<thead><tr><th>Item</th><th>Pesos (₱)</th><th>Dollars ($)</th><th></th></tr></thead>';
+        const head = '<thead><tr><th>Item</th><th>Pesos (₱)</th><th>Original ₱</th><th>Dollars ($)</th><th>Original $</th><th></th></tr></thead>';
         const nLessons = (key) => lessons.filter((l) => l.track === key).length;
-        return `<p class="fi-note">Payment is per Suite: one price opens every lesson (day) in it and its program. Leave a price blank to not sell it in that currency. Pesos are paid by GCash or bank transfer, dollars by Wise or PayPal.</p>
+        return `<p class="fi-note">Payment is per Suite: one price opens every lesson (day) in it and its program. Leave a price blank to not sell it in that currency. Fill in an <b>original</b> price to show a discount: subscribers see it struck through (<s>₱499</s> ₱299). Pesos are paid by GCash or bank transfer, dollars by Wise or PayPal.</p>
           <div class="fi-scroll"><table class="fi-table">${head}<tbody>${priceRow('suite', '♛ Full Suite (everything)')}</tbody></table></div>
           <div class="fi-h">Suites</div><div class="fi-scroll"><table class="fi-table">${head}<tbody>${topics.map((t) => priceRow('topic:' + t.key, t.name + (nLessons(t.key) ? ` · ${nLessons(t.key)} lessons` : ''))).join('')}</tbody></table></div>
           <div class="fi-msg" id="fi-p-msg"></div>`;
@@ -150,10 +152,12 @@
 
     const WAYS = [['gcash', 'GCash', '₱ pesos', ['name', 'number', 'qr']], ['bank', 'Bank account', '₱ pesos', ['bank', 'name', 'number', 'qr']],
         ['wise', 'Wise', '$ dollars', ['name', 'email', 'link', 'qr']], ['paypal', 'PayPal', '$ dollars', ['name', 'email', 'link', 'qr']]];
-    const FIELD = { bank: ['Bank', 'BDO, BPI, UnionBank…'], name: ['Account name', ''], number: ['Account number', ''], email: ['Email', ''], link: ['Payment link', 'https://…'] };
+    const FIELD = { bank: ['Bank', 'BDO, BPI, UnionBank…'], name: ['Account name (private: never shown)', ''], number: ['Account number', ''], email: ['Email', ''], link: ['Payment link', 'https://…'] };
     function settings() {
         const m = data.settings.methods || {};
-        return `<p class="fi-note">The ways subscribers pay. They see account names, numbers and emails <b>masked</b> (e.g. 0917 ••• •567, L***** F.), so they pay by scanning your QR or through your link. Only you see the full details here.</p>
+        return `<p class="fi-note">The ways subscribers pay. They never see your account name or email: every account shows as paid to the <b>payee name</b> below, with the number masked (e.g. 0917 ••• •567). Only you see the full details here.</p>
+          <p class="fi-note" style="margin:0 0 12px">${data.settings.online ? '🌐 <b>Pay online (PayMongo) is on</b>: subscribers can pay with GCash, Maya, a card or GrabPay on the website, and the Suite unlocks by itself. Those payments appear in the ledger as Verified.' : '🌐 Pay online (PayMongo) is off. Add the <code>PAYMONGO_SECRET_KEY</code> secret in Cloudflare to turn it on (SETUP.md).'}</p>
+          <div class="fi-form"><label>Payee name (what subscribers see)<input id="fi-s-payee" value="${esc(data.settings.payeeName || '')}" maxlength="80" placeholder="TVC Learning Suite"></label></div>
           <div class="fi-ways">${WAYS.map(([k, title, cur, fields]) => { const v = m[k] || {}; return `<div class="fi-way"><div class="fi-way-h"><b>${title}</b><span>${cur}</span>${v.ready ? '<i>On</i>' : '<i class="off">Off</i>'}</div>
             ${fields.filter((f) => f !== 'qr').map((f) => `<label>${FIELD[f][0]}${k === 'gcash' && f === 'number' ? ' (09XX XXX XXXX)' : ''}<input data-w="${k}" data-f="${f}" value="${esc(v[f] || '')}" placeholder="${esc(FIELD[f][1])}"${f === 'number' ? ' inputmode="numeric"' : ''}></label>`).join('')}
             <div class="fi-qr">${v.qr ? `<img id="fi-qr-${k}" src="${esc(v.qr)}" alt="${title} QR">` : `<img id="fi-qr-${k}" alt="" style="display:none">`}
@@ -227,12 +231,13 @@
         } catch (e) { say('fi-r-msg', e.message); }
     };
     window.fiPrice = async (item, id) => {
-        try { const r = await api({ action: 'SET_PRICE', item, php: document.getElementById(id + '-php').value, usd: document.getElementById(id + '-usd').value });
-            data.prices[item] = { php: r.php, usd: r.usd }; say('fi-p-msg', itemName(item) + ': price saved.', true); }
+        try { const val = (k) => document.getElementById(id + '-' + k).value;
+            const r = await api({ action: 'SET_PRICE', item, php: val('php'), usd: val('usd'), phpWas: val('phpwas'), usdWas: val('usdwas') });
+            data.prices[item] = { php: r.php, usd: r.usd, phpWas: r.phpWas, usdWas: r.usdWas }; say('fi-p-msg', itemName(item) + ': price saved.', true); }
         catch (e) { say('fi-p-msg', e.message); }
     };
     window.fiSettings = async () => {
-        const body = { action: 'SET_SETTINGS', paymentsNote: document.getElementById('fi-s-note').value };
+        const body = { action: 'SET_SETTINGS', payeeName: document.getElementById('fi-s-payee').value, paymentsNote: document.getElementById('fi-s-note').value };
         WAYS.forEach(([k]) => { body[k] = {}; if (pendingQr[k] !== undefined) body[k].qr = pendingQr[k]; });
         document.querySelectorAll('#finance-panel input[data-w]').forEach((i) => { body[i.dataset.w][i.dataset.f] = i.value; });
         try { const r = await api(body); data.settings = r.settings; WAYS.forEach(([k]) => delete pendingQr[k]); render(); say('fi-s-msg', 'Payment details saved.', true); }

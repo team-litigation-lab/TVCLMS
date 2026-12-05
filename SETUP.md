@@ -43,3 +43,21 @@ Deploying:
    buttons say "Not set up yet" instead of opening anything.
 5. **Google sign-in** (optional): `GOOGLE_CLIENT_ID` turns it on, and `GOOGLE_ALLOWED_DOMAIN` is the company's Google
    Workspace domain (only its accounts may sign in). Set both, or neither.
+
+## Pay on the website (PayMongo)
+
+Subscribers can pay for a Suite on the website with GCash, Maya, a card or GrabPay. The Suite unlocks by itself, and the
+payment shows in Financials → Ledger as Verified. PayMongo's page shows only the business name on your PayMongo
+account, so use your business name there (e.g. TVC Learning Suite). Until the key below is added, checkout works as
+before (QR and reference number). Online payment is in pesos; dollar payments stay on Wise and PayPal.
+
+1. Sign up at paymongo.com and finish the business verification. Test keys work right away; live keys come after approval.
+2. PayMongo dashboard → **Developers → API keys**: copy the **secret key** (`sk_test_…` to test, `sk_live_…` when live).
+   Cloudflare → Workers & Pages → `tvclms` → Settings → Variables and Secrets → add the **secret** `PAYMONGO_SECRET_KEY`.
+3. PayMongo dashboard → **Developers → Webhooks → Create**: URL `https://<your portal>/api/paymongo-webhook`, event
+   `checkout_session.payment.paid`. Copy its **secret key** (`whsk_…`) into the Cloudflare secret `PAYMONGO_WEBHOOK_SECRET`.
+   (Without the webhook, a payment is still recorded when the subscriber comes back to the site after paying; the
+   webhook also covers someone who closes the tab.)
+4. Optional variable `PAYMONGO_METHODS`: the ways to pay, default `gcash,paymaya,card,grab_pay`. Add `qrph` or `dob`
+   (online banking) only once PayMongo has turned them on for your account.
+5. Test with the `sk_test_` key and PayMongo's test GCash / card, then swap in the `sk_live_` key and a live webhook.

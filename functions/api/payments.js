@@ -4,7 +4,8 @@ import { ensurePaywallTables, cleanPaymentUrl } from '../_paywall.js';
 // 💰 /api/payments: the platform's payments and financials. Payment is per Suite (never per lesson / day): a subscriber pays
 // for one Suite or the Full Suite straight to the Master Account: GCash or bank transfer (QR) in pesos, Wise or PayPal in
 // dollars, then submits the reference / transaction ID here. The Master Account checks it and presses Verify: the Suite
-// unlocks at once and the payment counts in the financials. Account numbers and names reach subscribers masked only.
+// unlocks at once and the payment counts in the financials. Subscribers never see the account holder's name or email: every
+// account is shown as paid to the payee name (default 'TVC Learning Suite'), with its number masked.
 //
 // Items: 'suite' (the Full Suite: everything) and 'topic:<KEY>' (one Suite of lessons and its program).
 // Amounts are whole centavos / cents. A payment is Submitted → Verified (unlocked) | Rejected; a Verified one can be Refunded
@@ -16,11 +17,13 @@ import { ensurePaywallTables, cleanPaymentUrl } from '../_paywall.js';
 //   SUBMIT {item, method: GCash|Bank transfer|Wise|PayPal, reference, payerName}   a subscriber
 //   VERIFY {id} | REJECT {id, note} | REFUND {id, note}          Master
 //   RECORD {username, item, currency, amount, method, reference, note}   Master (an offline payment, Verified)
-//   SET_PRICE {item, php, usd}  (amounts in pesos / dollars; '' clears)  Master
+//   SET_PRICE {item, php, usd, phpWas, usdWas}  (pesos / dollars; '' clears; *Was = the original price, shown struck
+//             through next to a discounted one; left out = unchanged)  Master
 //   SET_SETTINGS {gcash: {name, number, qr}, bank: {bank, name, number, qr}, wise: {name, email, link, qr},
-//                 paypal: {name, email, link, qr}, paymentsNote}                Master
+//                 paypal: {name, email, link, qr}, payeeName, paymentsNote}     Master
+export const DEFAULT_PAYEE = 'TVC Learning Suite';
 const CURRENCIES = ['PHP', 'USD'];
-const METHODS = ['GCash', 'Bank transfer', 'Wise', 'PayPal', 'Cash', 'Other'];
+const METHODS = ['GCash', 'Bank transfer', 'Wise', 'PayPal', 'PayMongo', 'Cash', 'Other'];
 // the ways a subscriber pays at checkout: the currency each takes and the fields it keeps
 const PAY = {
     gcash: { method: 'GCash', currency: 'PHP', fields: ['name', 'number', 'qr'] },
@@ -33,20 +36,22 @@ const noCache = { 'Cache-Control': 'no-store' };
 const QR_MAX = 400000;   // a GCash QR as a data: image, at most ~400 KB
 
 let tablesOk = false;
-async function ensureTables(db) {
+export async function ensureTables(db) {
     await ensurePaywallTables(db);
     if (tablesOk) return;
     for (const q of [
         `CREATE TABLE IF NOT EXISTS payments (id INTEGER PRIMARY KEY AUTOINCREMENT, username TEXT NOT NULL, item TEXT NOT NULL, item_label TEXT, currency TEXT NOT NULL, amount INTEGER NOT NULL, method TEXT, reference TEXT, payer_name TEXT, status TEXT NOT NULL DEFAULT 'Submitted', note TEXT, submitted_at TEXT DEFAULT (datetime('now')), decided_at TEXT, decided_by TEXT)`,
         `CREATE INDEX IF NOT EXISTS payments_ref ON payments (reference)`,
-        `CREATE TABLE IF NOT EXISTS prices (item TEXT PRIMARY KEY, php INTEGER, usd INTEGER, updated_by TEXT, updated_at TEXT)`,
+        `CREATE TABLE IF NOT EXISTS prices (item TEXT PRIMARY KEY, php INTEGER, usd INTEGER, php_was INTEGER, usd_was INTEGER, updated_by TEXT, updated_at TEXT)`,
         `CREATE TABLE IF NOT EXISTS payment_settings (key TEXT PRIMARY KEY, value TEXT, updated_by TEXT, updated_at TEXT)`
     ]) await db.prepare(q).run();
+    // (a prices table from before the original-price columns)
+    for (const c of ['php_was', 'usd_was']) { try { await db.prepare(`ALTER TABLE prices ADD COLUMN ${c} INTEGER`).run(); } catch (e) { /* already there */ } }
     tablesOk = true;
 }
 
 // the item a payment is for: its kind, and its name for the ledger ('' = no such item)
-async function itemInfo(db, item) {
+export async function itemInfo(db, item) {
     const s = String(item || '');
     if (s === 'suite') return { kind: 'suite', label: 'Full Suite (everything)' };
     if (s.startsWith('topic:')) {
@@ -58,7 +63,7 @@ async function itemInfo(db, item) {
 }
 
 // unlock (or lock again) what a payment paid for
-async function setAccess(db, info, username, status, by) {
+export async function setAccess(db, info, username, status, by) {
     if (info.kind === 'suite') return db.prepare(`INSERT INTO suite_access (trainee_username, status, requested_at, decided_at, decided_by) VALUES (?, ?, datetime('now'), datetime('now'), ?)
         ON CONFLICT(trainee_username) DO UPDATE SET status = excluded.status, decided_at = excluded.decided_at, decided_by = excluded.decided_by`).bind(username, status, by).run();
     // a Suite of lessons: its program access (the same row Program Access shows); never over a suspension or a completion
@@ -83,41 +88,33 @@ function cleanReference(method, v) {
     const c = t.replace(/\s+/g, '');
     return /^[A-Za-z0-9#-]{6,40}$/.test(c) ? c.toUpperCase() : null;
 }
-// what a subscriber sees of an account: GCash's own style, e.g. "0917 ••• •567" and "L***** F."
+// what a subscriber sees of an account number: GCash's own style, e.g. "0917 ••• •567"
 export function maskNumber(v) {
     const d = String(v || '').replace(/\s+/g, '');
     if (!d) return '';
     if (d.length <= 4) return '•'.repeat(d.length);
     return d.slice(0, Math.min(4, d.length - 4)) + ' ••• •' + d.slice(-3);
 }
-export function maskName(v) {
-    const parts = String(v || '').trim().split(/\s+/).filter(Boolean);
-    if (!parts.length) return '';
-    return parts.map((w, i) => i === parts.length - 1 && parts.length > 1 ? w[0].toUpperCase() + '.' : w[0].toUpperCase() + '*'.repeat(Math.max(2, Math.min(6, w.length - 1)))).join(' ');
-}
-export function maskEmail(v) {
-    const m = /^([^@\s]+)@([^@\s]+)$/.exec(String(v || '').trim());
-    if (!m) return '';
-    return m[1][0] + '***@' + m[2].replace(/^[^.]+/, (h) => h[0] + '***');
-}
 
 async function settingsOf(db, full) {
     const { results } = await db.prepare(`SELECT key, value FROM payment_settings`).all();
     const m = Object.fromEntries((results || []).map((r) => [r.key, r.value || '']));
-    const methods = {};
+    const methods = {}, payeeName = m.payee_name || DEFAULT_PAYEE;
     for (const [k, def] of Object.entries(PAY)) {
         const v = Object.fromEntries(def.fields.map((f) => [f, m[k + '_' + f] || '']));
         const ready = !!(v.qr || v.link || v.number);
         if (full) { methods[k] = { ...v, method: def.method, currency: def.currency, ready }; continue; }
-        if (!ready) continue;   // a subscriber sees only the ways set up, and only masked
+        if (!ready) continue;   // a subscriber sees only the ways set up: paid to the payee name, number masked, no email
         methods[k] = { method: def.method, currency: def.currency, qr: v.qr, link: v.link, bank: v.bank,
-            name: maskName(v.name), number: maskNumber(v.number), email: maskEmail(v.email) };
+            name: payeeName, number: maskNumber(v.number) };
     }
-    return { methods, paymentsNote: m.payments_note || '' };
+    return { methods, payeeName, paymentsNote: m.payments_note || '' };
 }
-async function pricesOf(db) {
-    const { results } = await db.prepare(`SELECT item, php, usd FROM prices`).all();
-    return Object.fromEntries((results || []).map((r) => [r.item, { php: r.php, usd: r.usd }]));
+export async function pricesOf(db) {
+    const { results } = await db.prepare(`SELECT * FROM prices`).all();
+    // an original price shows only when it is above the price (a discount)
+    const was = (now, before) => before && now && before > now ? before : null;
+    return Object.fromEntries((results || []).map((r) => [r.item, { php: r.php, usd: r.usd, phpWas: was(r.php, r.php_was), usdWas: was(r.usd, r.usd_was) }]));
 }
 
 function summarize(rows) {
@@ -149,6 +146,7 @@ export async function onRequestGet({ request, env }) {
         await ensureTables(db);
         const [settings, prices, mine] = await Promise.all([settingsOf(db, isMaster(me)), pricesOf(db),
             db.prepare(`SELECT id, item, item_label, currency, amount, method, reference, status, note, submitted_at, decided_at FROM payments WHERE username = ? ORDER BY id DESC LIMIT 100`).bind(me.username).all()]);
+        settings.online = !!env.PAYMONGO_SECRET_KEY;   // 🌐 pay on the website through PayMongo (functions/api/paymongo.js)
         const out = { success: true, master: isMaster(me), settings, prices, mine: mine.results || [] };
         if (new URL(request.url).searchParams.get('view') === 'ledger') {
             if (!isMaster(me)) return json({ success: false, error: 'The financials are for the Master Account only.' }, 403, noCache);
@@ -234,13 +232,16 @@ export async function onRequestPost({ request, env }) {
         if (action === 'SET_PRICE') {
             if (!(await itemInfo(db, body.item))) return json({ success: false, error: 'Unknown item.' }, 404);
             const php = toMinor(body.php), usd = toMinor(body.usd);
-            if (php === null || usd === null) return json({ success: false, error: 'A price is a number, like 1500 or 29.99.' }, 400);
+            const old = (await db.prepare(`SELECT php_was, usd_was FROM prices WHERE item = ?`).bind(body.item).first()) || {};
+            const phpWas = body.phpWas === undefined ? (old.php_was || '') : toMinor(body.phpWas), usdWas = body.usdWas === undefined ? (old.usd_was || '') : toMinor(body.usdWas);
+            if (php === null || usd === null || phpWas === null || usdWas === null) return json({ success: false, error: 'A price is a number, like 1500 or 29.99.' }, 400);
             if (php === '' && usd === '') await db.prepare(`DELETE FROM prices WHERE item = ?`).bind(body.item).run();
-            else await db.prepare(`INSERT INTO prices (item, php, usd, updated_by, updated_at) VALUES (?, ?, ?, ?, datetime('now'))
-                ON CONFLICT(item) DO UPDATE SET php = excluded.php, usd = excluded.usd, updated_by = excluded.updated_by, updated_at = excluded.updated_at`)
-                .bind(body.item, php || null, usd || null, me.username).run();
-            await log('PRICE_SET', { item: body.item, php, usd });
-            return json({ success: true, php: php || null, usd: usd || null });
+            else await db.prepare(`INSERT INTO prices (item, php, usd, php_was, usd_was, updated_by, updated_at) VALUES (?, ?, ?, ?, ?, ?, datetime('now'))
+                ON CONFLICT(item) DO UPDATE SET php = excluded.php, usd = excluded.usd, php_was = excluded.php_was, usd_was = excluded.usd_was, updated_by = excluded.updated_by, updated_at = excluded.updated_at`)
+                .bind(body.item, php || null, usd || null, phpWas || null, usdWas || null, me.username).run();
+            await log('PRICE_SET', { item: body.item, php, usd, phpWas, usdWas });
+            const p = (await pricesOf(db))[body.item] || { php: null, usd: null, phpWas: null, usdWas: null };
+            return json({ success: true, ...p });
         }
 
         if (action === 'SET_SETTINGS') {
@@ -263,6 +264,7 @@ export async function onRequestPost({ request, env }) {
                     rows.push([k + '_' + f, val]);
                 }
             }
+            if (body.payeeName !== undefined) rows.push(['payee_name', String(body.payeeName || '').trim().replace(/\s+/g, ' ').slice(0, 80)]);
             if (body.paymentsNote !== undefined) rows.push(['payments_note', String(body.paymentsNote || '').trim().slice(0, 300)]);
             for (const [key, val] of rows) await db.prepare(`INSERT INTO payment_settings (key, value, updated_by, updated_at) VALUES (?, ?, ?, datetime('now'))
                 ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_by = excluded.updated_by, updated_at = excluded.updated_at`).bind(key, val, me.username).run();
