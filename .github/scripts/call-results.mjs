@@ -1,5 +1,5 @@
 // Graded calls from the Call Simulator count in the trainee's course (functions/api/call-results.js), on an in-memory
-// SQLite database and a stand-in for the courses' shared KV. The Call Simulator is LSH Ring Channel's (via=ringchannel);
+// SQLite database and a stand-in for the courses' shared KV. The Call Simulator is TVC Ring Channel's (via=ringchannel);
 // the CMS's older panel sends them the same way (via=cms). Run: node --no-warnings .github/scripts/call-results.mjs
 import { DatabaseSync } from 'node:sqlite';
 import { onRequestPost, onRequestGet, courseTraineeId } from '../../functions/api/call-results.js';
@@ -68,7 +68,7 @@ if (r.data.username !== 'cms:pat.lee' || !kv.has('ft:callsim:pat-lee--b9')) fail
 
 // 4. an Admin lists them
 const tok = await createSessionToken({ username: 'boss', userType: 'Admin', fullName: 'Tina Trainer', batchId: 'B1' }, env.SESSION_SECRET);
-const g = await (await onRequestGet({ request: new Request('https://portal.test/api/call-results', { headers: { cookie: `lsh_session=${tok}` } }), env })).json();
+const g = await (await onRequestGet({ request: new Request('https://portal.test/api/call-results', { headers: { cookie: `tvc_session=${tok}` } }), env })).json();
 if (!g.success || g.results.length !== 7) fail(`an Admin's list of graded calls: ${JSON.stringify(g).slice(0, 200)}`);
 
 // 5. a graded text conversation from the CMS's 💬 Client Messaging (kind: 'message'): filed as that simulator, on its own
@@ -92,7 +92,7 @@ if (r.status !== 200 || !autoRow || autoRow.simulator !== 'Client Messaging' || 
 const ea = JSON.parse(kv.get('callsim:jamie-cruz') || 'null');   // EA / PA's own store, under the alias set above
 if (!ea || !ea.best['line:Automated Messaging'] || ea.best['line:Automated Messaging'].score !== 91) fail(`EA / PA's store doesn't have the thread on its own line: ${JSON.stringify(ea)}`);
 // the Admin's list of graded calls stays calls only
-const g2 = await (await onRequestGet({ request: new Request('https://portal.test/api/call-results', { headers: { cookie: `lsh_session=${tok}` } }), env })).json();
+const g2 = await (await onRequestGet({ request: new Request('https://portal.test/api/call-results', { headers: { cookie: `tvc_session=${tok}` } }), env })).json();
 if (!g2.success || g2.results.length !== 7) fail(`conversations leaked into the Admin's list of graded calls: ${g2.results && g2.results.length}`);
 
 // ... and any course's trainee whose record was kept under an earlier id after a Batch ID change (<prefix>trainee-alias:)

@@ -1,14 +1,14 @@
 // 🔄 Refresh everyone's Portal and programs (Master Control → 🔒 Site-Wide Access Control): an admin's button that makes every open Portal
 // page, trainees' and trainers', reload the latest version within about 20 seconds, with nobody signed out. Each open page
 // already asks /api/live every 20 s (portal.js pollLive); its siteState now carries refreshAll, the moment the button was last
-// pressed, and a page that sees it change since it opened reloads. The program sites hear the same moment through lsh-refresh.js
+// pressed, and a page that sees it change since it opened reloads. The program sites hear the same moment through tvc-refresh.js
 // (functions/api/refresh-signal.js). A page opened from an old bookmarked copy of the Portal (a
 // past deployment's own address) is moved to the live Portal instead (functions/_middleware.js does the same for a new visit).
 (function () {
-    const LIVE = 'cm-training-activity.pages.dev';
+    const LIVE = '';   // (no per-deployment copies on this site: a Worker)
     let seen;   // refreshAll as this page first saw it
     function reloadLatest() {
-        if (location.hostname.endsWith('.' + LIVE)) { location.replace('https://' + LIVE + location.pathname + location.search + location.hash); return; }
+        if (LIVE && location.hostname.endsWith('.' + LIVE)) { location.replace('https://' + LIVE + location.pathname + location.search + location.hash); return; }
         location.reload();
     }
     function check(data) {

@@ -17,7 +17,7 @@
 //   - Sim.saveResult posts the score, and posts it as the signed-in trainee.
 // Then two cases that hang off the same answer:
 //   - a shared training-room machine: the previous trainee's name, calendar and history are dropped for the person now
-//     signed in (LSH_SIM_USER / Sim.claim(), which could only run once who is signed in was known);
+//     signed in (TVC_SIM_USER / Sim.claim(), which could only run once who is signed in was known);
 //   - a signed-out visitor is still asked who is practicing and their result is still saved: only *when* that is decided
 //     changed, not the decision.
 // Usage: node .github/scripts/sim-identity.cjs   (from the repository root; needs `npm i playwright`)
@@ -27,7 +27,7 @@ const ROOT = process.cwd();
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png' };
 const failures = []; const fail = (m) => failures.push(m);
 // The signed-in trainee, and the other identities the page must ignore.
-const LEI = { username: 'labut', fullName: 'Lei Abut', userType: 'Trainee', batchId: 'B250926' };
+const LEI = { username: 'labut', fullName: 'Ana Cruz', userType: 'Trainee', batchId: 'B250926' };
 const LINK = '?program=FT&name=Someone%20Else&batch=B999999';      // what the course's link says
 const KEPT = { name: 'Maria Santos', batch: 'B010126' };           // an earlier trainee on this browser
 let log = [], signedOut = false;
@@ -58,7 +58,7 @@ const PAGES = [
     ['Docket System', '/simulators/docket.html'],
     ['Medical Records Requests', '/simulators/records.html'],
     ['Court E-Filing', '/simulators/efiling.html'],
-    ['LSH Elev8 hub', '/simulators.html']
+    ['TVC Elev8 hub', '/simulators.html']
 ];
 (async () => {
     await new Promise(r => server.listen(0, r));
@@ -71,7 +71,7 @@ const PAGES = [
         const errs = []; page.on('pageerror', e => errs.push(e.message)); page.on('dialog', d => d.dismiss());
         // An earlier trainee's name is kept in this browser; the tab itself knows nobody (a new tab, opened with noopener).
         await page.goto(base + '/simulators.html', { waitUntil: 'commit' }).catch(() => {});
-        await page.evaluate(([w]) => { localStorage.setItem('LSH_SIM_WHO', JSON.stringify(w)); localStorage.setItem('LSH_SIM_USER', 'msantos'); sessionStorage.clear(); }, [KEPT]).catch(() => {});
+        await page.evaluate(([w]) => { localStorage.setItem('TVC_SIM_WHO', JSON.stringify(w)); localStorage.setItem('TVC_SIM_USER', 'msantos'); sessionStorage.clear(); }, [KEPT]).catch(() => {});
         log = [];
         await page.goto(base + url + LINK, { waitUntil: 'load' });
         await page.waitForTimeout(1800);
@@ -88,13 +88,13 @@ const PAGES = [
         else {
             if (/✎/.test(who.text)) fail(`${label}: a signed-in trainee is offered the editable name ("${who.text}"), so they can practice as someone else`);
             if (who.tag !== 'SPAN') fail(`${label}: the name is a <${who.tag}>, not fixed text, so a signed-in trainee can change who they practice as`);
-            if (!/Lei Abut/.test(who.text)) fail(`${label}: the top bar says "${who.text}", not the signed-in trainee`);
+            if (!/Ana Cruz/.test(who.text)) fail(`${label}: the top bar says "${who.text}", not the signed-in trainee`);
             if (/Someone Else|Maria Santos|B999999|B010126/.test(who.text)) fail(`${label}: the top bar shows a name from the link or this browser: "${who.text}"`);
         }
         if (asked) fail(`${label}: the "Who's practicing?" box came back — everyone signs in through the Portal now`);
         if (!beats) fail(`${label}: no heartbeat at load, so the Portal treats the trainee as signed out after 90 s and refuses their score`);
         if (!sent.length) fail(`${label}: the score was not sent to the trainer at all`);
-        else if (sent[0].name !== 'Lei Abut' || sent[0].batch !== 'B250926') fail(`${label}: the score was posted as ${JSON.stringify(sent[0])}, not the signed-in trainee`);
+        else if (sent[0].name !== 'Ana Cruz' || sent[0].batch !== 'B250926') fail(`${label}: the score was posted as ${JSON.stringify(sent[0])}, not the signed-in trainee`);
         if (errs.length) fail(`${label}: page error — ${errs.join(' | ')}`);
         await ctx.close();
     }
@@ -104,7 +104,7 @@ const PAGES = [
         await ctx.route(x => !/^(localhost|127\.0\.0\.1)$/.test(x.hostname), r => r.abort());
         const page = await ctx.newPage(); page.on('dialog', d => d.dismiss());
         await page.goto(base + '/simulators.html', { waitUntil: 'commit' }).catch(() => {});
-        await page.evaluate(() => { localStorage.setItem('LSH_SIM_WHO', JSON.stringify({ skipped: true })); sessionStorage.clear(); }).catch(() => {});
+        await page.evaluate(() => { localStorage.setItem('TVC_SIM_WHO', JSON.stringify({ skipped: true })); sessionStorage.clear(); }).catch(() => {});
         log = [];
         await page.goto(base + '/simulators/calendar.html' + LINK, { waitUntil: 'load' });
         await page.waitForTimeout(1600);
@@ -113,11 +113,11 @@ const PAGES = [
         await page.waitForTimeout(500);
         const sent = log.filter(x => x.path === '/api/sim-results' && x.method === 'POST').map(x => (JSON.parse(x.body || '{}').who) || {});
         if (!sent.length) fail('a signed-in trainee whose browser was left on "just practice" has their score dropped');
-        else if (sent[0].name !== 'Lei Abut') fail(`"just practice" kept for a signed-in trainee: posted as ${JSON.stringify(sent[0])}`);
+        else if (sent[0].name !== 'Ana Cruz') fail(`"just practice" kept for a signed-in trainee: posted as ${JSON.stringify(sent[0])}`);
         await ctx.close();
     }
     // A shared training-room machine: the trainee before them left their name, calendar and history in this browser.
-    // LSH_SIM_USER / Sim.claim() is meant to drop all of it for the next person (so nobody practices under the previous
+    // TVC_SIM_USER / Sim.claim() is meant to drop all of it for the next person (so nobody practices under the previous
     // trainee's name, and their page never uploads the previous calendar as its own draft) — but Sim.claim() only runs
     // once who is signed in is known, so on a page that rendered before /api/me answered it never ran at all.
     {
@@ -126,19 +126,19 @@ const PAGES = [
         const page = await ctx.newPage(); page.on('dialog', d => d.dismiss());
         await page.goto(base + '/seed.html', { waitUntil: 'load' });
         await page.evaluate(() => {
-            localStorage.setItem('LSH_SIM_USER', 'ann');
-            localStorage.setItem('LSH_SIM_WHO', JSON.stringify({ name: 'Ann Prior', batch: 'B000001' }));
-            localStorage.setItem('LSH_SIM_HISTORY', JSON.stringify([{ simulator: 'Calendaring', score: 99 }]));
-            localStorage.setItem('lsh_gcal:ann prior', JSON.stringify({ v: 1, events: [{ id: 'x', title: "Ann's appointment" }] }));
+            localStorage.setItem('TVC_SIM_USER', 'ann');
+            localStorage.setItem('TVC_SIM_WHO', JSON.stringify({ name: 'Ann Prior', batch: 'B000001' }));
+            localStorage.setItem('TVC_SIM_HISTORY', JSON.stringify([{ simulator: 'Calendaring', score: 99 }]));
+            localStorage.setItem('tvc_gcal:ann prior', JSON.stringify({ v: 1, events: [{ id: 'x', title: "Ann's appointment" }] }));
             sessionStorage.clear();
         });
         await page.goto(base + '/simulators/calendar.html' + LINK, { waitUntil: 'load' });
         await page.waitForTimeout(1800);
         const kept = await page.evaluate(() => { const o = {}; for (let i = 0; i < localStorage.length; i++) o[localStorage.key(i)] = localStorage.getItem(localStorage.key(i)); return o; });
-        if (kept.LSH_SIM_USER !== 'labut') fail(`a shared browser was not taken over by the trainee now signed in (LSH_SIM_USER=${kept.LSH_SIM_USER})`);
-        if (kept['lsh_gcal:ann prior']) fail("a shared browser kept the previous trainee's calendar, which this trainee's page would upload as their own draft");
-        if (/Ann Prior/.test(kept.LSH_SIM_WHO || '')) fail("a shared browser kept the previous trainee's name");
-        if (/"score":99/.test(kept.LSH_SIM_HISTORY || '')) fail("a shared browser kept the previous trainee's results history");
+        if (kept.TVC_SIM_USER !== 'labut') fail(`a shared browser was not taken over by the trainee now signed in (TVC_SIM_USER=${kept.TVC_SIM_USER})`);
+        if (kept['tvc_gcal:ann prior']) fail("a shared browser kept the previous trainee's calendar, which this trainee's page would upload as their own draft");
+        if (/Ann Prior/.test(kept.TVC_SIM_WHO || '')) fail("a shared browser kept the previous trainee's name");
+        if (/"score":99/.test(kept.TVC_SIM_HISTORY || '')) fail("a shared browser kept the previous trainee's results history");
         await ctx.close();
     }
     // A signed-out visitor is never asked who is practicing: everyone reaches the simulators signed in through the Portal.

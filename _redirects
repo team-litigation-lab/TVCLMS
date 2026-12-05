@@ -20,7 +20,7 @@
 /img/make-logo-svg.py / 302
 /decks/build-index.py / 302
 /decks/build-pptx.js / 302
-/SETUP-CLONE.md / 302
+/SETUP.md / 302
 # (/attendance-sync.gs is not here: functions/_middleware.js serves it to signed-in admins only, ADMIN_PAGES.)
 
 # Virtual Circle Atlas is its own site now: the old address opens it (signed in, no second sign-in).

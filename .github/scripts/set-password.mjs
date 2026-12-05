@@ -48,7 +48,7 @@ if (!r.data.success) fail(`a new trainer could not choose a password: ${JSON.str
 let row = sql.prepare(`SELECT * FROM users WHERE username = 'MattG'`).get();
 if (row.status !== 'Approved' || !/^pbkdf2:/.test(row.password)) fail(`after choosing a password the trainer should be Approved with a hashed password: ${row.status} ${row.password.slice(0, 7)}`);
 r = await post(login, { portalMode: 'Admin', username: 'MattG', password: 'Matt-pass-2026' });
-if (r.status !== 200 || !/lsh_session=/.test(r.cookie)) fail(`the trainer's new password doesn't sign in: ${JSON.stringify(r.data)}`);
+if (r.status !== 200 || !/tvc_session=/.test(r.cookie)) fail(`the trainer's new password doesn't sign in: ${JSON.stringify(r.data)}`);
 
 // 3. once set, the first-password step can't replace it
 r = await post(setpw, { mode: 'first', username: 'MattG', portalMode: 'Admin', newPassword: 'someone-else-1' });
@@ -68,7 +68,7 @@ if (!r.data.success) fail(`forgot password refused the right email: ${JSON.strin
 row = sql.prepare(`SELECT * FROM users WHERE username = 'nia'`).get();
 if (row.status !== 'Approved') fail(`a reset sent the account back to ${row.status}`);
 r = await post(login, { portalMode: 'Trainee', username: 'nia', password: 'new-password-2' });
-if (!/lsh_session=/.test(r.cookie)) fail(`the reset password doesn't sign in: ${JSON.stringify(r.data)}`);
+if (!/tvc_session=/.test(r.cookie)) fail(`the reset password doesn't sign in: ${JSON.stringify(r.data)}`);
 r = await post(login, { portalMode: 'Trainee', username: 'nia', password: 'old-password-1' });
 if (r.cookie) fail('the old password still signs in after a reset');
 
@@ -76,7 +76,7 @@ if (r.cookie) fail('the old password still signs in after a reset');
 for (const [body, why] of [
     [{ mode: 'forgot', username: 'MattG', email: '', newPassword: 'x-password-9' }, 'an account with no email on file'],
     [{ mode: 'forgot', username: 'pending1', email: 'p@example.com', newPassword: 'x-password-9' }, 'a pending registration'],
-    [{ mode: 'forgot', username: 'LSHADMIN123', email: 'a@b.co', newPassword: 'x-password-9' }, 'the Master Account'],
+    [{ mode: 'forgot', username: 'TVCADMIN123', email: 'a@b.co', newPassword: 'x-password-9' }, 'the Master Account'],
     [{ mode: 'forgot', username: 'nia', email: 'nia@example.com', newPassword: 'short' }, 'a password under 8 characters']
 ]) { r = await post(setpw, body); if (r.data.success) fail(`forgot password should refuse ${why}`); }
 

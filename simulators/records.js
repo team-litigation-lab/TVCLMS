@@ -1,4 +1,4 @@
-/* Virtual Circle Nexus — Medical Records Requests simulator.
+/* The Virtual Circle VA Bootcamp — Medical Records Requests simulator.
    A records request center: check the HIPAA authorization, request records and itemized bills
    from providers, move the simulated calendar forward, and handle what comes back: rejections,
    invoices, silence, partial records. Review what arrives, flag problems, log it to the case
@@ -25,7 +25,7 @@
    away), because those are the training content rather than a delay. Turned off, the business-day
    clock behaves as it always did. */
 (function () {
-const E = Sim.esc, KEY = 'LSH_RECORDS_V1', SC = MR_SCENARIO;
+const E = Sim.esc, KEY = 'TVC_RECORDS_V1', SC = MR_SCENARIO;
 // The case file this collection belongs to: the platform the trainee opened the simulator from.
 let DEST = MRDocs.dest();
 (function styles() { const s = document.createElement('style'); s.textContent = MRDocs.css; document.head.appendChild(s); })();

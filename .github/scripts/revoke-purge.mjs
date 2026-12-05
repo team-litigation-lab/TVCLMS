@@ -84,7 +84,7 @@ const env = { DB: { prepare: stmt }, TRAINING_DB: { prepare: stmt }, COURSE_KV: 
 
 const failures = [];
 const check = (ok, m) => { console.log((ok ? 'PASS ' : 'FAIL ') + m); if (!ok) failures.push(m); };
-const cookieFor = async (username, userType, batchId = 'B1') => 'lsh_session=' + await u.createSessionToken({ username, userType, fullName: username, batchId }, env.SESSION_SECRET);
+const cookieFor = async (username, userType, batchId = 'B1') => 'tvc_session=' + await u.createSessionToken({ username, userType, fullName: username, batchId }, env.SESSION_SECRET);
 const req = (cookie, body) => new Request('https://p/api/x', { method: 'POST', headers: { cookie, 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
 const read = async (res) => ({ status: res.status, body: await res.json().catch(() => ({})) });
 const one = (q, ...a) => sql.prepare(q).get(...a);
@@ -142,7 +142,7 @@ for (const [name, prefix, id, want] of [['cm:feedback:t-x', 'cm:', 't-x', true],
     ['cm:feedback:t-x1', 'cm:', 't-x', false], ['cm:actup:t-x1:a1', 'cm:', 't-x', false], ['cm:access:blocked', 'cm:', 'blocked', false],
     ['feedback:t-x', '', 't-x', true], ['cm:feedback:t-x', '', 't-x', false], ['ft:trainee:t-x', '', 't-x', false], ['pd:actup:t-x:a2', 'pd:', 't-x', true],
     // (data-safety review 2026-11-19) another app's keys under EA / PA's '' prefix are never taken
-    ['rc:calls:t-x', '', 't-x', false], ['kb:sess:t-x', '', 't-x', false], ['lsh:t-x', '', 't-x', false], ['ticket:t-x', '', 't-x', false], ['merged:bob--b1', '', 't-x', false]])
+    ['rc:calls:t-x', '', 't-x', false], ['kb:sess:t-x', '', 't-x', false], ['tvc:t-x', '', 't-x', false], ['ticket:t-x', '', 't-x', false], ['merged:bob--b1', '', 't-x', false]])
     check(purge.keyOfTrainee(name, prefix, id) === want, `keyOfTrainee(${name}, '${prefix}', ${id}) is ${want}`);
 
 // 5. The rest of the batch is untouched.
@@ -166,14 +166,14 @@ check(kvData.has('ft:trainee:mark-christian-lucban--b010125'), 'the same name in
 
 // 7. A trainer revokes another trainer; never their own account, and nobody the Master Account.
 sql.exec(`INSERT INTO users (username, first_name, last_name, email, status, user_type, batch_id) VALUES
- ('jo','Jo','Lim','j@x','Approved','Admin',NULL), ('LSHADMIN123','System','Administrator','s@x','Approved','Admin','MASTER-ADMIN')`);
+ ('jo','Jo','Lim','j@x','Approved','Admin',NULL), ('TVCADMIN123','System','Administrator','s@x','Approved','Admin','MASTER-ADMIN')`);
 r = await revokeAll(trainer, { userId: idOf('jo'), backupSaved: true });
 check(r.status === 200 && r.body.success, `a trainer revokes another trainer: ${r.status} ${r.body.error || ''}`);
 check(!one(`SELECT id FROM users WHERE username = 'jo'`), "the other trainer's account is gone");
 r = await revokeAll(trainer, { userId: idOf('matt'), backupSaved: true });
 check(r.status === 403 && !!one(`SELECT id FROM users WHERE username = 'matt'`), `a trainer cannot revoke their own account: ${r.status}`);
-r = await revokeAll(trainer, { userId: idOf('LSHADMIN123'), backupSaved: true });
-check(r.status === 403 && !!one(`SELECT id FROM users WHERE username = 'LSHADMIN123'`), `nobody revokes the Master Account: ${r.status}`);
+r = await revokeAll(trainer, { userId: idOf('TVCADMIN123'), backupSaved: true });
+check(r.status === 403 && !!one(`SELECT id FROM users WHERE username = 'TVCADMIN123'`), `nobody revokes the Master Account: ${r.status}`);
 
 // 8. ⚙ In steps, and never left half-done. The revoke goes collect → account → course → block, each its own request
 //    (a Cloudflare request allows about 1,000 storage operations; the course search alone takes up to 800).

@@ -1,9 +1,9 @@
-// 🔐 Only @legalsupporthelp.com Google accounts (functions/_utils.js verifyGoogleCredential, sessionGoogleOk; google-gate.js):
+// 🔐 Only @example.com Google accounts (functions/_utils.js verifyGoogleCredential, sessionGoogleOk; google-gate.js):
 // with GOOGLE_CLIENT_ID set, the Portal's sign-in takes a Google sign-in of the domain as well as the username and password, and
 // every page and API refuses a session without one, so no program or tool can be opened (/api/launch needs the session).
 // Checks: /api/auth-config says whether the rule is on; no Google sign-in, a personal (gmail) account, a look-alike domain, a token
 // for another app, an expired one and an unverified address are refused before any password is looked at (the person is told
-// to switch to their @legalsupporthelp.com Chrome profile); the domain's account signs in and its session carries the address;
+// to switch to their @example.com Chrome profile); the domain's account signs in and its session carries the address;
 // an older session without one is refused by requireSession, the page guard and /api/me, and sent to the sign-in; a course's
 // ticket doesn't sign anyone in while the rule is on; with the rule off everything is as before; the sign-in pages load the step.
 // Run: node --no-warnings .github/scripts/google-only.mjs   (from the repository root; Node 22.13+)
@@ -55,7 +55,7 @@ globalThis.fetch = async (url, opts) => {
     return realFetch(url, opts);
 };
 const later = Math.floor(Date.now() / 1000) + 3600;
-const tok = (over) => JSON.stringify(Object.assign({ iss: 'https://accounts.google.com', aud: CLIENT, exp: String(later), email: 'ann.lee@legalsupporthelp.com', email_verified: 'true', hd: 'legalsupporthelp.com' }, over));
+const tok = (over) => JSON.stringify(Object.assign({ iss: 'https://accounts.google.com', aud: CLIENT, exp: String(later), email: 'ann.lee@example.com', email_verified: 'true', hd: 'example.com' }, over));
 const post = async (env, body) => { const r = await login.onRequestPost({ request: new Request('https://p/api/login', { method: 'POST', body: JSON.stringify(body) }), env });
     return { status: r.status, cookie: r.headers.get('set-cookie') || '', data: await r.json() }; };
 const creds = { portalMode: 'Trainee', username: 'ann', password: 'Tr@ining2026!' };
@@ -63,7 +63,7 @@ const creds = { portalMode: 'Trainee', username: 'ann', password: 'Tr@ining2026!
 // 1. /api/auth-config
 {
     const on = await (await cfg.onRequestGet({ env: ON })).json(), off = await (await cfg.onRequestGet({ env: OFF })).json();
-    if (!on.google || on.google.clientId !== CLIENT || on.google.domain !== 'legalsupporthelp.com') fail(`/api/auth-config with the rule on: ${JSON.stringify(on)}`);
+    if (!on.google || on.google.clientId !== CLIENT || on.google.domain !== 'example.com') fail(`/api/auth-config with the rule on: ${JSON.stringify(on)}`);
     if (off.google !== null) fail(`/api/auth-config with the rule off should say google: null: ${JSON.stringify(off)}`);
 }
 // 2. refused before the password: no Google sign-in, a personal account, a look-alike domain, another app's token, an expired one,
@@ -71,7 +71,7 @@ const creds = { portalMode: 'Trainee', username: 'ann', password: 'Tr@ining2026!
 const refusals = [
     ['no Google sign-in', undefined, 'GOOGLE_REQUIRED'],
     ['a gmail account', tok({ email: 'ann.personal@gmail.com', hd: undefined }), 'GOOGLE_WRONG_ACCOUNT'],
-    ['a look-alike domain', tok({ email: 'ann@evil-legalsupporthelp.com', hd: 'evil-legalsupporthelp.com' }), 'GOOGLE_WRONG_ACCOUNT'],
+    ['a look-alike domain', tok({ email: 'ann@evil-example.com', hd: 'evil-example.com' }), 'GOOGLE_WRONG_ACCOUNT'],
     ['an address of the domain without its Workspace (no hd)', tok({ hd: undefined }), 'GOOGLE_WRONG_ACCOUNT'],
     ['an unverified address', tok({ email_verified: 'false' }), 'GOOGLE_WRONG_ACCOUNT'],
     ["another app's token", tok({ aud: 'someone-else.apps.googleusercontent.com' }), 'GOOGLE_INVALID'],
@@ -84,7 +84,7 @@ for (const [what, g, code] of refusals) {
 }
 {   // the person on a personal profile is told which account and what to do
     const r = await post(ON, Object.assign({}, creds, { googleCredential: tok({ email: 'ann.personal@gmail.com', hd: undefined }) }));
-    if (!/ann\.personal@gmail\.com/.test(r.data.error) || !/Chrome profile/.test(r.data.error) || !/@legalsupporthelp\.com/.test(r.data.error)) fail(`the refusal doesn't say which account and to switch Chrome profile: ${r.data.error}`);
+    if (!/ann\.personal@gmail\.com/.test(r.data.error) || !/Chrome profile/.test(r.data.error) || !/@example\.com/.test(r.data.error)) fail(`the refusal doesn't say which account and to switch Chrome profile: ${r.data.error}`);
     // (and before the password: a wrong password on a personal account is still "switch your account", not "incorrect")
     const w = await post(ON, { portalMode: 'Trainee', username: 'ann', password: 'nope', googleCredential: tok({ email: 'x@gmail.com', hd: undefined }) });
     if (w.data.code !== 'GOOGLE_WRONG_ACCOUNT') fail(`the Google check should come before the password: ${JSON.stringify(w.data)}`);
@@ -93,33 +93,33 @@ for (const [what, g, code] of refusals) {
 let good;
 {
     const r = await post(ON, Object.assign({}, creds, { googleCredential: tok() }));
-    if (r.status !== 200 || !/lsh_session=/.test(r.cookie)) fail(`the @legalsupporthelp.com account didn't sign in: ${r.status} ${JSON.stringify(r.data)}`);
-    good = (r.cookie.match(/lsh_session=([^;]+)/) || [])[1];
+    if (r.status !== 200 || !/tvc_session=/.test(r.cookie)) fail(`the @example.com account didn't sign in: ${r.status} ${JSON.stringify(r.data)}`);
+    good = (r.cookie.match(/tvc_session=([^;]+)/) || [])[1];
     const s = await u.verifySessionToken(good, ON.SESSION_SECRET);
-    if (!s || s.gEmail !== 'ann.lee@legalsupporthelp.com') fail(`the session doesn't carry the Google address: ${JSON.stringify(s)}`);
+    if (!s || s.gEmail !== 'ann.lee@example.com') fail(`the session doesn't carry the Google address: ${JSON.stringify(s)}`);
     const log = sql.prepare("SELECT details FROM activity_log WHERE action = 'login' ORDER BY id DESC").get();
-    if (!log || !/ann\.lee@legalsupporthelp\.com/.test(log.details || '')) fail(`the sign-in log doesn't name the Google account: ${JSON.stringify(log)}`);
+    if (!log || !/ann\.lee@example\.com/.test(log.details || '')) fail(`the sign-in log doesn't name the Google account: ${JSON.stringify(log)}`);
     const w = await post(ON, { portalMode: 'Trainee', username: 'ann', password: 'wrong-pass', googleCredential: tok() });
     if (w.status === 200 || w.cookie) fail('a wrong password signed in with a good Google account');
-    const a = await post(ON, { portalMode: 'Admin', username: 'boss', password: 'Tr@ining2026!', googleCredential: tok({ email: 'bo@legalsupporthelp.com' }) });
-    if (a.status !== 200) fail(`an admin with a @legalsupporthelp.com account didn't sign in: ${a.status} ${JSON.stringify(a.data)}`);
-    const ma = await post(ON, { portalMode: 'Admin', username: 'LSHADMIN123', password: 'ci-master-pass' });
+    const a = await post(ON, { portalMode: 'Admin', username: 'boss', password: 'Tr@ining2026!', googleCredential: tok({ email: 'bo@example.com' }) });
+    if (a.status !== 200) fail(`an admin with a @example.com account didn't sign in: ${a.status} ${JSON.stringify(a.data)}`);
+    const ma = await post(ON, { portalMode: 'Admin', username: 'TVCADMIN123', password: 'ci-master-pass' });
     if (ma.status !== 403 || ma.data.code !== 'GOOGLE_REQUIRED') fail(`the master account signed in without Google: ${ma.status} ${JSON.stringify(ma.data)}`);
 }
 // 4. every gate: a session with the address passes; an older one without it (and a gmail one) is refused and sent to sign in
 const oldTok = await u.createSessionToken({ username: 'ann', userType: 'Trainee', fullName: 'Ann Lee', batchId: 'B110326' }, ON.SESSION_SECRET);
 const gmailTok = await u.createSessionToken({ username: 'ann', userType: 'Trainee', fullName: 'Ann Lee', batchId: 'B110326', gEmail: 'ann@gmail.com' }, ON.SESSION_SECRET);
-const req = (p, t) => new Request('https://p' + p, { headers: Object.assign({ origin: 'https://p' }, t ? { cookie: 'lsh_session=' + t } : {}) });
+const req = (p, t) => new Request('https://p' + p, { headers: Object.assign({ origin: 'https://p' }, t ? { cookie: 'tvc_session=' + t } : {}) });
 const page = async (p, t, env = ON) => { let passed = false; const r = await mw.onRequest({ request: req(p, t), env, next: async () => { passed = true; return new Response('page'); } }); return { status: r.status, loc: r.headers.get('location') || '', passed }; };
 {
     let a = await u.requireSession(req('/api/x', good), ON);
-    if (!a.ok) fail(`requireSession refused a @legalsupporthelp.com session: ${JSON.stringify(await a.response.json())}`);
+    if (!a.ok) fail(`requireSession refused a @example.com session: ${JSON.stringify(await a.response.json())}`);
     for (const [what, t] of [['an older session (no Google account)', oldTok], ['a gmail session', gmailTok]]) {
         a = await u.requireSession(req('/api/x', t), ON);
         if (a.ok) fail(`requireSession let ${what} through`);
         else { const j = await a.response.json(); if (a.response.status !== 401 || j.code !== 'GOOGLE_REQUIRED') fail(`requireSession on ${what}: ${a.response.status} ${JSON.stringify(j)}`); }
         const dir = await page('/programs.html', t);
-        if (dir.passed || dir.status !== 302 || !/trainee-login/.test(dir.loc)) fail(`LSH Academy Index let ${what} in: ${JSON.stringify(dir)}`);
+        if (dir.passed || dir.status !== 302 || !/trainee-login/.test(dir.loc)) fail(`TVC Academy Index let ${what} in: ${JSON.stringify(dir)}`);
         const sim = await page('/simulators/gcal.html', t);
         if (sim.passed) fail(`a simulator page let ${what} in`);
         const door = await page('/trainee-login.html', t);
@@ -128,7 +128,7 @@ const page = async (p, t, env = ON) => { let passed = false; const r = await mw.
         if (m.status !== 401 || (await m.json()).code !== 'GOOGLE_REQUIRED') fail(`/api/me answered for ${what}`);
     }
     const dir = await page('/programs.html', good);
-    if (!dir.passed) fail(`LSH Academy Index refused a @legalsupporthelp.com session: ${JSON.stringify(dir)}`);
+    if (!dir.passed) fail(`TVC Academy Index refused a @example.com session: ${JSON.stringify(dir)}`);
 }
 // 5. a course's ticket doesn't sign anyone in to the Portal while the rule is on
 {
@@ -159,11 +159,11 @@ for (const p of ['trainee-login.html', 'admin-login.html']) {
 {
     const pj = fs.readFileSync('portal.js', 'utf8');
     if (!/payload\.googleCredential = G\.credential/.test(pj)) fail("portal.js attemptLogin doesn't send the Google credential");
-    if (!/LSHGoogle\.reset\(data\.error/.test(pj)) fail("portal.js doesn't show a Google refusal on the step");
+    if (!/TVCGoogle\.reset\(data\.error/.test(pj)) fail("portal.js doesn't show a Google refusal on the step");
     const gg = fs.readFileSync('google-gate.js', 'utf8');
     if (!/accounts\.google\.com\/gsi\/client/.test(gg) || !/hd: cfg\.domain/.test(gg) || !/Chrome profile/.test(gg)) fail('google-gate.js: the Google button, its domain hint or the switch-profile message is missing');
 }
 
 globalThis.fetch = realFetch;
 if (failures.length) { console.error('Google-only sign-in test FAILED:\n- ' + failures.join('\n- ')); process.exit(1); }
-console.log('Google-only sign-in test passed (/api/auth-config; no Google sign-in, a gmail account, a look-alike domain, no Workspace, an unverified address, another app\'s, an expired or an unreadable token refused before the password, saying to switch to the @legalsupporthelp.com Chrome profile; the domain\'s account signs in with the address in its session and the log; the master account needs it too; an older or gmail session refused by requireSession, LSH Academy Index, the simulators and /api/me, and sent to the sign-in; a course ticket signs no one in; the rule off: as before; the sign-in pages load the step).');
+console.log('Google-only sign-in test passed (/api/auth-config; no Google sign-in, a gmail account, a look-alike domain, no Workspace, an unverified address, another app\'s, an expired or an unreadable token refused before the password, saying to switch to the @example.com Chrome profile; the domain\'s account signs in with the address in its session and the log; the master account needs it too; an older or gmail session refused by requireSession, TVC Academy Index, the simulators and /api/me, and sent to the sign-in; a course ticket signs no one in; the rule off: as before; the sign-in pages load the step).');

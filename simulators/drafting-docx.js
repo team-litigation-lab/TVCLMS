@@ -13,7 +13,7 @@
    and a finished letter has none. A field left empty keeps its highlight, so what is
    still missing is obvious in the download too.
 
-   window.LSHDraftingDocx.fill(arrayBuffer, answers) -> Promise<Blob>
+   window.TVCDraftingDocx.fill(arrayBuffer, answers) -> Promise<Blob>
      answers: { f1: "…", f2: "…" }  (missing or empty = leave the firm's text as it is)
    The Word-style editor (drafting-editor.js) uses the rest: markEditXml to draw a
    letter it can map back, applyEditsXml to write the trainee's edits into the same
@@ -22,7 +22,7 @@
 (function (root, factory) {
     const api = factory();
     if (typeof module !== 'undefined' && module.exports) module.exports = api;   // the Node test harness
-    if (root) root.LSHDraftingDocx = api;
+    if (root) root.TVCDraftingDocx = api;
 }(typeof window !== 'undefined' ? window : null, function () {
     'use strict';
     const W = 'http://schemas.openxmlformats.org/wordprocessingml/2006/main';

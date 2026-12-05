@@ -35,17 +35,17 @@ const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(
    ?from= (Virtual Circle CaseWorX and the courses open their tools with it) or ?program=, and nothing else changes:
    an unknown launcher is the Portal itself, and the download still works. */
 const DESTS = {
-    cms:    { key: 'cms',    name: 'Virtual Circle CaseWorX', url: 'https://lshcasemanagementtraining-trainingcrm.pages.dev/?program=cm&from=cm',
+    cms:    { key: 'cms',    name: 'Virtual Circle CaseWorX', url: '/programs.html',
               files: 'the case\'s Doc Hub (records under Medical Records, bills under Bills)', wired: true },
-    cm:     { key: 'cm',     name: 'Case Management Training', url: 'https://case-management-training.legalsupporthelp.workers.dev/',
+    cm:     { key: 'cm',     name: 'Case Management Training', url: '/programs.html',
               files: 'the Doc Hub of your case in Virtual Circle CaseWorX beside the lesson', wired: true },
-    md:     { key: 'md',     name: 'Medical Summary & Demand Training', url: 'https://medsumanddemandtraining.legalsupporthelp.workers.dev/',
+    md:     { key: 'md',     name: 'Medical Summary & Demand Training', url: '/programs.html',
               files: 'the Doc Hub of your case in Virtual Circle CaseWorX (records under Medical Records, bills under Bills), and your case folder in Drive', wired: false },
-    portal: { key: 'portal', name: 'Virtual Circle Nexus', url: '/simulators.html', files: 'your own case file', wired: false }
+    portal: { key: 'portal', name: 'The Virtual Circle VA Bootcamp', url: '/simulators.html', files: 'your own case file', wired: false }
 };
 // what each program's course calls itself when it opens a tool (?program=CM, ?program=md, …)
 const BY_PROGRAM = { cm: 'cm', 'case management': 'cm', md: 'md', medsum: 'md', 'medsum and demand': 'md', cms: 'cms' };
-const CASE_KEY = 'LSH_RECORDS_DEST_V1';
+const CASE_KEY = 'TVC_RECORDS_DEST_V1';
 
 function dest() {
     const q = new URLSearchParams(location.search);
@@ -219,7 +219,7 @@ function download(doc, onError) {
 /* ---------- filing it into the case file the trainee came from ----------
    The platform that opened this simulator frames or opens it, so it is window.parent (⧉ Side by side,
    the course's tool frame) or window.opener (New tab). Either way it is asked in Virtual Circle CaseWorX' own
-   protocol — {lsh:'cms-doc-file', name, category, bytes} answered with {lsh:'cms-doc-filed'} — so a
+   protocol — {tvc:'cms-doc-file', name, category, bytes} answered with {tvc:'cms-doc-filed'} — so a
    platform that already files the course's documents files this one with nothing new to learn.
    Nobody listening is not a failure: the trainee downloads it and adds it on Files themselves. */
 const NO_LISTENER = 'nothing-listening';
@@ -238,11 +238,11 @@ function send(doc) {
     if (!to.length) return Promise.resolve({ ok: false, reason: NO_LISTENER,
         error: `This simulator wasn't opened from ${doc.dest.name}, so there is nowhere to file it. Download it and add it on ${doc.dest.files}.` });
     const id = 'mrd' + Math.random().toString(36).slice(2, 10);
-    const msg = { lsh: 'cms-doc-file', id, name: doc.name, category: doc.category, original: doc.name,
+    const msg = { tvc: 'cms-doc-file', id, name: doc.name, category: doc.category, original: doc.name,
         mime: 'application/pdf', summary: `${doc.title.toLowerCase().replace(/^./, c => c.toUpperCase())} — ${doc.provider.name} (${doc.reqNo})`, bytes };
     return new Promise(res => {
         let done = false;
-        const on = (e) => { if (!e.data || e.data.lsh !== 'cms-doc-filed' || e.data.id !== id) return;
+        const on = (e) => { if (!e.data || e.data.tvc !== 'cms-doc-filed' || e.data.id !== id) return;
             done = true; window.removeEventListener('message', on); res(e.data); };
         window.addEventListener('message', on);
         // The bytes are transferred, so each target needs its own copy.

@@ -12,7 +12,7 @@ const EF_SCENARIOS = [
       docket: [ { n: 1, text: 'COMPLAINT against Tri-County Transit Authority filed by Dana Harlow.' }, { n: 3, text: 'SUMMONS Returned Executed by Dana Harlow.' },
                 { n: 4, text: 'MOTION to Dismiss for Failure to State a Claim by Tri-County Transit Authority.' }, { n: 5, text: 'NOTICE OF HEARING ON MOTION re [4] MOTION to Dismiss.' } ],
       events: ['Answer to Complaint', 'Amended Complaint', 'Motion to Dismiss', 'Memorandum in Support of Motion', 'Response in Opposition to Motion', 'Reply to Response to Motion', 'Notice of Appearance', 'Notice (Other)'],
-      recipients: ['A. Rivera (rivera@lshpartner.training)', 'Morgan Lee (mlee@leehart.training)'],
+      recipients: ['A. Rivera (rivera@tvcpartner.training)', 'Morgan Lee (mlee@leehart.training)'],
       folder: [
         { id: 'opp', name: 'Harlow_Opposition_to_MTD_FINAL.pdf', kind: 'pdf', what: 'Opposition to the Motion to Dismiss (final, approved)', pages: 18, sizeMB: 1.4, searchable: false, signed: false, cos: false, password: false, pii: [] },
         { id: 'exA', name: 'Exhibit_A_ER_Record.pdf', kind: 'pdf', what: 'Exhibit A: Metro General ER record (02/14/2026)', pages: 6, sizeMB: 2.1, searchable: true, signed: null, cos: null, password: false, pii: ['Full date of birth (03/22/1987)', 'Social Security number (412-55-8830)'] },

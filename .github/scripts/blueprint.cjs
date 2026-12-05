@@ -1,4 +1,4 @@
-// The Blueprint and its PDFs (blueprint.html with lsh-blueprint.js, the Blueprint engine every LSH platform shares,
+// The Blueprint and its PDFs (blueprint.html with tvc-blueprint.js, the Blueprint engine every TVC platform shares,
 // which draws the deck itself now: the same cover, slides and PDF as every program's blueprint).
 // Static files; jsPDF served from node_modules in place of cdnjs.
 // Checks: a visitor or trainee gets the Trainees track only (no tab to the Trainers & Admins track, even with
@@ -47,7 +47,7 @@ function inspect(buf) {
         page.on('pageerror', e => fail(`page error: ${e.message}`));
         await page.route(/cdnjs\.cloudflare\.com\/ajax\/libs\/jspdf\/4\.2\.1\/jspdf\.umd\.min\.js/, r => r.fulfill({ contentType: 'text/javascript', body: JSPDF }));
         await page.route(/fonts\.(googleapis|gstatic)\.com/, r => r.fulfill({ contentType: 'text/css', body: '' }));
-        if (session) await page.addInitScript((s) => sessionStorage.setItem('LSH_SESSION_V1', JSON.stringify(s)), session);
+        if (session) await page.addInitScript((s) => sessionStorage.setItem('TVC_SESSION_V1', JSON.stringify(s)), session);
         await page.goto(base + '/blueprint.html' + q, { waitUntil: 'load' }); await page.waitForTimeout(500);
         return page;
     };
@@ -72,12 +72,12 @@ function inspect(buf) {
     // slide's header and footer; the last slide is "n / n", as its button; nothing says n + 1
     const walk = (page, which) => page.evaluate(async (which) => {
         const out = [];
-        if (!LSHBlueprint.open(which) || LSHBlueprint.current().deck !== which) return [`the engine's ${which} deck didn't open`];
-        // n slides and the cover, from the open deck (not LSHBlueprint.decks(): it reads every deck, and on a trainee's page
+        if (!TVCBlueprint.open(which) || TVCBlueprint.current().deck !== which) return [`the engine's ${which} deck didn't open`];
+        // n slides and the cover, from the open deck (not TVCBlueprint.decks(): it reads every deck, and on a trainee's page
         // the trainer one is gone with SLIDES.admin)
-        const n = LSH_BLUEPRINT[LSHBlueprint.current().deck].slides.length, total = n + 1, nums = (s) => (s.match(/\d+/g) || []).map(Number);
+        const n = TVC_BLUEPRINT[TVCBlueprint.current().deck].slides.length, total = n + 1, nums = (s) => (s.match(/\d+/g) || []).map(Number);
         for (let i = 0; i < total; i++) {
-            LSHBlueprint.go(i, true); await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+            TVCBlueprint.go(i, true); await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
             const card = document.getElementById('lbp-slide').firstElementChild, name = i === 0 ? `the engine's ${which} cover` : `the engine's ${which} slide ${i}`;
             if (!card) { out.push(`${name}: nothing drawn`); continue; }
             const count = document.getElementById('lbp-count').textContent.trim(), on = ((document.querySelector('#lbp-toc button.on') || {}).textContent || '').trim();
@@ -98,7 +98,7 @@ function inspect(buf) {
                 if (!last || count !== `${last.textContent.trim()} / ${n}`) out.push(`${name} (the last): the counter "${count}" doesn't match the last contents button "${last ? last.textContent.trim() : ''}"`);
             }
         }
-        LSHBlueprint.close();
+        TVCBlueprint.close();
         return out;
     }, which);
 
@@ -126,7 +126,7 @@ function inspect(buf) {
     if (!st.tabs || !st.admin || st.track !== 'admin') fail(`an Admin should get both tracks, starting on the admin one: ${JSON.stringify(st)}`);
     if (await hidden(page, '#orPdf')) fail('an Admin has no ⬇ Download PDF button');
     pdf = await pdfOf(page);
-    if (pdf.name !== 'LSH_Nexus_Blueprint_Trainer.pdf' || pdf.pages !== st.adminSlides + 1) fail(`the admin PDF: ${pdf.name}, ${pdf.pages} pages for ${st.adminSlides} slides`);
+    if (pdf.name !== 'VA_Bootcamp_Blueprint_Trainer.pdf' || pdf.pages !== st.adminSlides + 1) fail(`the admin PDF: ${pdf.name}, ${pdf.pages} pages for ${st.adminSlides} slides`);
     const missing = st.adminTitles.map(t => t.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/[^\x00-\xff]/g, '').trim()).filter(t => !pdf.text.includes(t));
     if (missing.length) fail(`the admin PDF is missing slides: ${missing.join(' | ')}`);
     numbered(pdf, st.adminSlides, 'admin');
@@ -136,9 +136,9 @@ function inspect(buf) {
     // ⬇ Download PDF is the Trainers & Admins track's: on the Trainees track it is gone, for an Admin too.
     // The trainee deck's PDF is still the engine's to make, and is checked here through the engine itself.
     if (!await hidden(page, '#orPdf')) fail('⬇ Download PDF is still there on the Trainees track');
-    pdf = await pdfVia(page, () => page.evaluate(() => LSHBlueprint.pdf('trainee')));
-    if (pdf.name !== 'LSH_Nexus_Blueprint_Trainee.pdf' || !pdf.pdf || pdf.pages !== st.slides + 1) fail(`an Admin on the Trainees track downloaded ${pdf.name}, ${pdf.pages} pages for ${st.slides} slides`);
-    if (!/One portal for all of your LSH training/.test(pdf.text) || !/deploy 7a1c9e0b/.test(pdf.text)) fail('the trainee PDF is missing its first slide or the deploy stamp');
+    pdf = await pdfVia(page, () => page.evaluate(() => TVCBlueprint.pdf('trainee')));
+    if (pdf.name !== 'VA_Bootcamp_Blueprint_Trainee.pdf' || !pdf.pdf || pdf.pages !== st.slides + 1) fail(`an Admin on the Trainees track downloaded ${pdf.name}, ${pdf.pages} pages for ${st.slides} slides`);
+    if (!/One portal for all of your TVC training/.test(pdf.text) || !/deploy 7a1c9e0b/.test(pdf.text)) fail('the trainee PDF is missing its first slide or the deploy stamp');
     if (/Master Control|Access queue/.test(pdf.text)) fail('the trainee PDF has admin slides');
     numbered(pdf, st.slides, 'trainee (an Admin\'s)');
     (await walk(page, 'trainer')).forEach(fail);

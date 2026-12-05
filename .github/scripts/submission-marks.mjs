@@ -38,7 +38,7 @@ const stmt = (q) => { let a = []; const o = { bind: (...x) => { a = x; return o;
 const env = { DB: { prepare: stmt }, TRAINING_DB: { prepare: stmt }, SESSION_SECRET: 'test-secret' };
 const get = async (username, userType) => {
     const token = await u.createSessionToken({ username, userType, fullName: username, batchId: 'B1' }, env.SESSION_SECRET);
-    const r = await subs.onRequestGet({ request: new Request('https://p/api/submissions', { headers: { cookie: `lsh_session=${token}` } }), env });
+    const r = await subs.onRequestGet({ request: new Request('https://p/api/submissions', { headers: { cookie: `tvc_session=${token}` } }), env });
     return r.json();
 };
 
@@ -70,7 +70,7 @@ sql.prepare('INSERT INTO activities VALUES (2, ?, ?, ?)').run('Objective quiz', 
     const stmtLast = (q) => { const o = stmt(q); const run = o.run; o.run = async () => { const r = await run(); return { meta: { last_row_id: Number(r.lastInsertRowid) } }; }; return o; };
     const env2 = Object.assign({}, env, { TRAINING_DB: { prepare: stmtLast } });
     const token = await u.createSessionToken({ username: 'ann', userType: 'Trainee', fullName: 'Ann Lee', batchId: 'B1' }, env.SESSION_SECRET);
-    const r = await subs.onRequestPost({ request: new Request('https://p/api/submissions', { method: 'POST', headers: { cookie: `lsh_session=${token}`, 'Content-Type': 'application/json' },
+    const r = await subs.onRequestPost({ request: new Request('https://p/api/submissions', { method: 'POST', headers: { cookie: `tvc_session=${token}`, 'Content-Type': 'application/json' },
         body: JSON.stringify({ action: 'SUBMIT', activityId: 2, activityTitle: 'Objective quiz', answers: [{ questionId: 'a', response: 'B' }, { questionId: 'b', response: 'A' }, { questionId: 'c', response: 'Lien' }] }) }), env: env2, waitUntil: () => {} });
     const out = await r.json();
     const row = sql.prepare('SELECT auto_score, score, status FROM submissions WHERE activity_id = 2').get();

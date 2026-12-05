@@ -1,4 +1,4 @@
-import { requireSession, b64url, isMaster, buildFullName } from '../_utils.js';
+import { requireSession, b64url, isMaster, buildFullName, courseUrl } from '../_utils.js';
 
 // Opens a training program for the signed-in trainee or administrator, with no second sign-in there.
 //
@@ -23,27 +23,27 @@ import { requireSession, b64url, isMaster, buildFullName } from '../_utils.js';
 // Only programs whose site accepts tickets are listed. The others still open directly, until they
 // get js/portal-gate.js and the Worker endpoints too (see the Foundational-Training repo).
 export const SSO_PROGRAMS = {
-    'STANDARD TRAINING': 'https://foundational-training.legalsupporthelp.workers.dev/',
-    'EA  PA TRAINING-OUTSOURCED MANP': 'https://ea-pa-training.legalsupporthelp.workers.dev/',
-    'CM TRAINING': 'https://case-management-training.legalsupporthelp.workers.dev/',
-    'PROPERTY DAMAGE': 'https://propertydamageclaimstraining.legalsupporthelp.workers.dev/',
-    'MEDSUM AND DEMAND': 'https://medsumanddemandtraining.legalsupporthelp.workers.dev/',
-    'LIEN NEGOTIATION': 'https://liennegotiatortraining.legalsupporthelp.workers.dev/',
-    'SETTLEMENTS CLOSING': 'https://closingspecialisttraining.legalsupporthelp.workers.dev/',
-    'HEALTH SUBRO': 'https://healthsubrotraining.legalsupporthelp.workers.dev/',
-    'LIEN VERIFICATION': 'https://lienverificationtraining.legalsupporthelp.workers.dev/',
+    'STANDARD TRAINING': 'https://foundational-training.COURSE_DOMAIN/',
+    'EA  PA TRAINING-OUTSOURCED MANP': 'https://ea-pa-training.COURSE_DOMAIN/',
+    'CM TRAINING': 'https://case-management-training.COURSE_DOMAIN/',
+    'PROPERTY DAMAGE': 'https://propertydamageclaimstraining.COURSE_DOMAIN/',
+    'MEDSUM AND DEMAND': 'https://medsumanddemandtraining.COURSE_DOMAIN/',
+    'LIEN NEGOTIATION': 'https://liennegotiatortraining.COURSE_DOMAIN/',
+    'SETTLEMENTS CLOSING': 'https://closingspecialisttraining.COURSE_DOMAIN/',
+    'HEALTH SUBRO': 'https://healthsubrotraining.COURSE_DOMAIN/',
+    'LIEN VERIFICATION': 'https://lienverificationtraining.COURSE_DOMAIN/',
     // (a static five-day course: it opens from here once an admin approves access, and keeps its progress in the browser for now)
-    'IMMIGRATION LAW': 'https://immigrationlawtraining.legalsupporthelp.workers.dev/'
+    'IMMIGRATION LAW': 'https://immigrationlawtraining.COURSE_DOMAIN/'
 };
 // Shared tools that aren't programs: any signed-in, approved person opens them (no program access to request).
-// ringchannel is Virtual Circle Ring Channel (the lshringchannel repo), the VOIP phone for trainer-led mock calls and the home of the
+// ringchannel is Virtual Circle Ring Channel (the ringchannel repo), the VOIP phone for trainer-led mock calls and the home of the
 // 📞 Call Simulator (to=calls). It has no sign-in of its own:
 // a trainee's ticket opens their phone, and an administrator's opens the console as a trainer (ADMIN_TICKET_TOOLS). It checks
 // tickets at its /api/auth/portal (with PORTAL_SSO_SECRET, or here at /api/verify-ticket), and each one works only once there.
 export const SSO_TOOLS = {
-    cms: 'https://lshcasemanagementtraining-trainingcrm.pages.dev/',
-    kb: 'https://lsh-knowledge-base.legalsupporthelp.workers.dev/',
-    ringchannel: 'https://lshringchannel.legalsupporthelp.workers.dev/'
+    cms: 'https://trainingcrm.COURSE_DOMAIN/',
+    kb: 'https://knowledge-base.COURSE_DOMAIN/',
+    ringchannel: 'https://ringchannel.COURSE_DOMAIN/'
 };
 // Administrators sign in once, here on the Portal, with their own admin account. Every training program and the
 // tools listed here open signed in as that trainer from a ticket { r: 'a', n: their name }, which each accepts only once
@@ -172,6 +172,8 @@ async function launch({ request, env }) {
     const isTool = Object.prototype.hasOwnProperty.call(SSO_TOOLS, tool);
     const target = isTool ? SSO_TOOLS[tool] : (Object.prototype.hasOwnProperty.call(SSO_PROGRAMS, program) ? SSO_PROGRAMS[program] : null);
     if (!target) return page(400, 'Unknown program', 'That program can\'t be opened this way.');
+    const targetUrl = courseUrl(env, target);
+    if (!targetUrl) return page(503, 'Not set up yet', 'This program isn\'t connected to the Portal yet. An administrator sets COURSE_DOMAIN in the Portal\'s settings.');
 
     const auth = await requireSession(request, env);
     if (!auth.ok) {
@@ -201,9 +203,9 @@ async function launch({ request, env }) {
             // An admin in the Portal's 👁 trainee view: the program opens in its own trainee view (it only hides; the
             // admin can switch back there), so what they see matches what a trainee sees
             const view = !isTool && params.get('view') === 'trainee' ? '&view=trainee' : '';
-            return Response.redirect(`${target}?ticket=${ticket}${view}${to.query}${to.hash}`, 302);
+            return Response.redirect(`${targetUrl}?ticket=${ticket}${view}${to.query}${to.hash}`, 302);
         }
-        return Response.redirect(`${target}?admin=1${to.query}${to.hash}`, 302);
+        return Response.redirect(`${targetUrl}?admin=1${to.query}${to.hash}`, 302);
     }
     if (auth.session.userType !== 'Trainee') return page(403, 'Not available', 'This account can\'t open programs.');
 
@@ -224,5 +226,5 @@ async function launch({ request, env }) {
     const ticket = await makeTicket(secret, { first: user.first_name.trim(), last: user.last_name.trim(), batch: String(user.batch_id || '').trim(),
         uid: user.id != null ? String(user.id) : '', full: buildFullName(user), aud: isTool ? tool : program });
     const to = landing(params.get('to') || '', isTool, params, tool);
-    return Response.redirect(`${target}?ticket=${ticket}${to.query}${to.hash}`, 302);
+    return Response.redirect(`${targetUrl}?ticket=${ticket}${to.query}${to.hash}`, 302);
 }

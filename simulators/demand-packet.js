@@ -21,14 +21,14 @@
    nothing password-protected, built after the last change); ✓ Send it to my trainer reports that score
    through Sim.saveResult as "Drafting — Demand Packet".
 
-   What the trainee typed is kept in this browser (LSH_PACKET_V1, per trainee); the PDFs themselves are
-   kept in this browser's IndexedDB (LSH_PACKET_FILES), so a packet half built is still there tomorrow.
+   What the trainee typed is kept in this browser (TVC_PACKET_V1, per trainee); the PDFs themselves are
+   kept in this browser's IndexedDB (TVC_PACKET_FILES), so a packet half built is still there tomorrow.
    Nothing is uploaded: the files never leave the trainee's computer.
    ============================================================ */
 (function () {
 'use strict';
 
-const KEY = 'LSH_PACKET_V1';
+const KEY = 'TVC_PACKET_V1';
 const esc = (v) => Sim.esc(String(v == null ? '' : v));
 const app = () => document.getElementById('app');
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
@@ -129,7 +129,7 @@ let dbp = null;
 function db() {
     if (!dbp) dbp = new Promise((resolve) => {
         try {
-            const r = indexedDB.open('LSH_PACKET_FILES', 1);
+            const r = indexedDB.open('TVC_PACKET_FILES', 1);
             r.onupgradeneeded = () => r.result.createObjectStore('files');
             r.onsuccess = () => resolve(r.result);
             r.onerror = () => resolve(null);
@@ -535,7 +535,7 @@ async function assemble() {
 
     // The merge, then the numbers on every page.
     const out = await PDFDocument.create();
-    out.setTitle(`${TYPES[S.type].name} — ${P().case.client || 'Client'}`); out.setCreator('Virtual Circle Nexus'); out.setProducer('Virtual Circle Nexus (pdf-lib)');
+    out.setTitle(`${TYPES[S.type].name} — ${P().case.client || 'Client'}`); out.setCreator('The Virtual Circle VA Bootcamp'); out.setProducer('The Virtual Circle VA Bootcamp (pdf-lib)');
     for (const p of parts) (await out.copyPages(p.pdf, p.pdf.getPageIndices())).forEach(pg => out.addPage(pg));
     const font = await out.embedFont(StandardFonts.Helvetica), bold = await out.embedFont(StandardFonts.HelveticaBold);
     out.getPages().forEach((pg, i) => {
@@ -615,8 +615,8 @@ function runChecks() {
 
 /* ---------- the page ---------- */
 const field = (k, label, ph, wide, area) => `<label class="${wide ? 'wide' : ''}">${esc(label)}${area
-    ? `<textarea rows="2" style="min-height:52px;font-family:inherit;font-size:12.5px;" data-case="${k}" placeholder="${esc(ph)}" oninput="LSHPacket.setCase('${k}', this.value)">${esc(P().case[k])}</textarea>`
-    : `<input data-case="${k}" value="${esc(P().case[k])}" placeholder="${esc(ph)}" oninput="LSHPacket.setCase('${k}', this.value)">`}</label>`;
+    ? `<textarea rows="2" style="min-height:52px;font-family:inherit;font-size:12.5px;" data-case="${k}" placeholder="${esc(ph)}" oninput="TVCPacket.setCase('${k}', this.value)">${esc(P().case[k])}</textarea>`
+    : `<input data-case="${k}" value="${esc(P().case[k])}" placeholder="${esc(ph)}" oninput="TVCPacket.setCase('${k}', this.value)">`}</label>`;
 function caseHtml() {
     return `<div class="pk-card"><h3>The case</h3>
         <p>What the cover letter, the index and the file name are made from. Take every detail from the case file in Virtual Circle CaseWorX.</p>
@@ -631,59 +631,59 @@ function caseHtml() {
             ${field('firm', 'Firm name (letterhead)', '')}${field('firmAddress', 'Firm address', '', false)}
         </div></div>`;
 }
-const MOVE = (s, i, n) => `<select title="Move to another section" onchange="LSHPacket.moveTo('${s.id}', ${i}, this.value)">
+const MOVE = (s, i, n) => `<select title="Move to another section" onchange="TVCPacket.moveTo('${s.id}', ${i}, this.value)">
     <option value="">Move to…</option>${P().sections.filter(x => x.kind !== 'index' && x.id !== s.id).map(x => `<option value="${x.id}">${esc(x.title)}</option>`).join('')}</select>`;
 function docsHtml(s) {
     const lostNote = (d) => d.lost ? '<b>Not in this browser any more: remove it and add the file again.</b> ' : d.err ? `<b>${esc(d.err)}.</b> ` : '';
     return `<ul class="pk-docs">${s.docs.map((d, i) => `
-        <li class="pk-doc ${d.lost || d.err ? 'lost' : ''}" draggable="true" data-doc="${d.id}" ondragstart="LSHPacket.drag(event, '${s.id}', ${i})">
+        <li class="pk-doc ${d.lost || d.err ? 'lost' : ''}" draggable="true" data-doc="${d.id}" ondragstart="TVCPacket.drag(event, '${s.id}', ${i})">
             <span class="ex" title="Exhibit number">${s.kind === 'cover' ? '—' : exhibit(s, i)}</span>
             <div class="meta">
-                <label class="wide">Description<input value="${esc(d.desc)}" oninput="LSHPacket.setDoc('${s.id}', ${i}, 'desc', this.value)"></label>
-                <label>Date<input value="${esc(d.date)}" placeholder="mm/dd/yyyy" oninput="LSHPacket.setDoc('${s.id}', ${i}, 'date', this.value)"></label>
-                <label>${s.bills || s.records ? 'Provider' : 'Source'}<input value="${esc(d.source)}" placeholder="${s.bills || s.records ? 'Provider' : 'Who it is from'}" oninput="LSHPacket.setDoc('${s.id}', ${i}, 'source', this.value)"></label>
-                ${s.bills ? `<label>Amount billed<input value="${esc(d.amount)}" placeholder="$0.00" oninput="LSHPacket.setDoc('${s.id}', ${i}, 'amount', this.value)"></label>` : ''}
+                <label class="wide">Description<input value="${esc(d.desc)}" oninput="TVCPacket.setDoc('${s.id}', ${i}, 'desc', this.value)"></label>
+                <label>Date<input value="${esc(d.date)}" placeholder="mm/dd/yyyy" oninput="TVCPacket.setDoc('${s.id}', ${i}, 'date', this.value)"></label>
+                <label>${s.bills || s.records ? 'Provider' : 'Source'}<input value="${esc(d.source)}" placeholder="${s.bills || s.records ? 'Provider' : 'Who it is from'}" oninput="TVCPacket.setDoc('${s.id}', ${i}, 'source', this.value)"></label>
+                ${s.bills ? `<label>Amount billed<input value="${esc(d.amount)}" placeholder="$0.00" oninput="TVCPacket.setDoc('${s.id}', ${i}, 'amount', this.value)"></label>` : ''}
                 <div class="file">${lostNote(d)}📄 ${esc(d.file)} · ${d.pages} page${d.pages === 1 ? '' : 's'}</div>
             </div>
             <div class="ops">
-                <button type="button" title="Up" onclick="LSHPacket.docUp('${s.id}', ${i}, -1)" ${i === 0 ? 'disabled' : ''}>↑</button>
-                <button type="button" title="Down" onclick="LSHPacket.docUp('${s.id}', ${i}, 1)" ${i === s.docs.length - 1 ? 'disabled' : ''}>↓</button>
-                <button type="button" title="View" onclick="LSHPacket.view('${d.id}')">👁</button>
-                <button type="button" title="Remove" onclick="LSHPacket.remove('${s.id}', ${i})">✕</button>
+                <button type="button" title="Up" onclick="TVCPacket.docUp('${s.id}', ${i}, -1)" ${i === 0 ? 'disabled' : ''}>↑</button>
+                <button type="button" title="Down" onclick="TVCPacket.docUp('${s.id}', ${i}, 1)" ${i === s.docs.length - 1 ? 'disabled' : ''}>↓</button>
+                <button type="button" title="View" onclick="TVCPacket.view('${d.id}')">👁</button>
+                <button type="button" title="Remove" onclick="TVCPacket.remove('${s.id}', ${i})">✕</button>
                 ${MOVE(s, i)}
             </div>
         </li>`).join('')}</ul>
         <label class="pk-drop">⬆ <b>Add PDFs</b> — choose several at once, or drop them here (scans and photos: JPG/PNG)
-            <input type="file" multiple accept="application/pdf,.pdf,image/jpeg,image/png,.jpg,.jpeg,.png" onchange="LSHPacket.add('${s.id}', this.files); this.value='';"></label>`;
+            <input type="file" multiple accept="application/pdf,.pdf,image/jpeg,image/png,.jpg,.jpeg,.png" onchange="TVCPacket.add('${s.id}', this.files); this.value='';"></label>`;
 }
 function pipHtml(s) {
     const p = P().pip, n = (v) => esc(v);
-    const cell = (i, k, ph, m) => `<td class="${m ? 'm' : ''}"><input class="${m ? 'm' : ''}" value="${n(p.rows[i][k])}" placeholder="${ph}" oninput="LSHPacket.setPip(${i}, '${k}', this.value)"></td>`;
+    const cell = (i, k, ph, m) => `<td class="${m ? 'm' : ''}"><input class="${m ? 'm' : ''}" value="${n(p.rows[i][k])}" placeholder="${ph}" oninput="TVCPacket.setPip(${i}, '${k}', this.value)"></td>`;
     return `<div class="pk-choice">
-            <label><input type="radio" name="pipmode-${s.id}" ${pipMade() ? 'checked' : ''} onchange="LSHPacket.pipMode('make')"> Make the PIP log here</label>
-            <label><input type="radio" name="pipmode-${s.id}" ${pipMade() ? '' : 'checked'} onchange="LSHPacket.pipMode('upload')"> Use a PIP log I already have (PDF)</label>
+            <label><input type="radio" name="pipmode-${s.id}" ${pipMade() ? 'checked' : ''} onchange="TVCPacket.pipMode('make')"> Make the PIP log here</label>
+            <label><input type="radio" name="pipmode-${s.id}" ${pipMade() ? '' : 'checked'} onchange="TVCPacket.pipMode('upload')"> Use a PIP log I already have (PDF)</label>
         </div>
         ${pipMade() ? `<div class="pk-form" style="margin-bottom:8px;">
-            <label>PIP carrier<input value="${n(p.carrier)}" placeholder="The client's own carrier" oninput="LSHPacket.setPipHead('carrier', this.value)"></label>
-            <label>PIP limit<input value="${n(p.limit)}" placeholder="10000" oninput="LSHPacket.setPipHead('limit', this.value)"></label></div>
+            <label>PIP carrier<input value="${n(p.carrier)}" placeholder="The client's own carrier" oninput="TVCPacket.setPipHead('carrier', this.value)"></label>
+            <label>PIP limit<input value="${n(p.limit)}" placeholder="10000" oninput="TVCPacket.setPipHead('limit', this.value)"></label></div>
         <div class="pk-pip-wrap"><table class="pk-pip"><thead><tr><th>Provider</th><th>Dates of service</th><th class="m">Billed</th><th class="m">PIP paid</th><th>Paid on</th><th class="m">Other paid</th><th class="m">Balance</th><th></th></tr></thead>
             <tbody>${p.rows.map((r, i) => `<tr>${cell(i, 'provider', 'Provider')}${cell(i, 'dos', 'mm/dd/yyyy – mm/dd/yyyy')}${cell(i, 'billed', '0.00', 1)}${cell(i, 'pip', '0.00', 1)}${cell(i, 'paidOn', 'mm/dd/yyyy')}${cell(i, 'other', '0.00', 1)}
-                <td class="m" data-bal="${i}">${usd(balance(r))}</td><td><button type="button" title="Remove the row" onclick="LSHPacket.pipDel(${i})">✕</button></td></tr>`).join('')}
+                <td class="m" data-bal="${i}">${usd(balance(r))}</td><td><button type="button" title="Remove the row" onclick="TVCPacket.pipDel(${i})">✕</button></td></tr>`).join('')}
             <tr class="tot"><td>Total</td><td></td><td class="m" data-tot="billed">${usd(pipTot('billed'))}</td><td class="m" data-tot="pip">${usd(pipTot('pip'))}</td><td></td><td class="m" data-tot="other">${usd(pipTot('other'))}</td><td class="m" data-tot="bal">${usd(pipRows().reduce((a, r) => a + balance(r), 0))}</td><td></td></tr>
             </tbody></table></div>
-        <div class="pk-add" style="margin:8px 0 10px;"><button class="sim-btn ghost" type="button" onclick="LSHPacket.pipAdd()">+ Add a row</button>
-            ${billDocs().length ? `<button class="sim-btn ghost" type="button" onclick="LSHPacket.pipFromBills()">+ A row for each bill in the packet</button>` : ''}</div>
+        <div class="pk-add" style="margin:8px 0 10px;"><button class="sim-btn ghost" type="button" onclick="TVCPacket.pipAdd()">+ Add a row</button>
+            ${billDocs().length ? `<button class="sim-btn ghost" type="button" onclick="TVCPacket.pipFromBills()">+ A row for each bill in the packet</button>` : ''}</div>
         <p class="hint">"Other paid" is what the health plan (or anyone else) paid; the balance is billed less what was paid. Take every figure from the EOBs and the PIP payment history, not from memory.</p>` : ''}
         ${!pipMade() || s.bills ? (s.bills && pipMade() ? '<p class="hint" style="margin-top:6px;">The providers\' bills go after the PIP log, here:</p>' : '') + docsHtml(s) : ''}`;
 }
 function coverHtml(s) {
     return `<div class="pk-choice">
-            <label><input type="radio" name="covermode" ${coverMade() ? 'checked' : ''} onchange="LSHPacket.coverMode('make')"> Make the cover letter here</label>
-            <label><input type="radio" name="covermode" ${coverMade() ? '' : 'checked'} onchange="LSHPacket.coverMode('upload')"> Use my own letter (PDF)</label>
+            <label><input type="radio" name="covermode" ${coverMade() ? 'checked' : ''} onchange="TVCPacket.coverMode('make')"> Make the cover letter here</label>
+            <label><input type="radio" name="covermode" ${coverMade() ? '' : 'checked'} onchange="TVCPacket.coverMode('upload')"> Use my own letter (PDF)</label>
         </div>
         ${coverMade() ? `<p class="hint">The letterhead, date, "VIA E-MAIL", the adjuster's address block, the Re: lines, the enclosures list and the signature are written for you from the case above. The body is yours: <b>{client}</b>, <b>{insured}</b>, <b>{claim}</b>, <b>{dol}</b>, <b>{limit}</b>, <b>{deadline}</b>, <b>{carrier}</b> are filled in from the case.</p>
-            <div class="pk-form"><label class="wide">The letter's body<textarea oninput="LSHPacket.setCover(this.value)">${esc(P().cover.body)}</textarea></label></div>
-            <div class="pk-add" style="margin-top:8px;"><button class="sim-btn ghost" type="button" onclick="LSHPacket.coverReset()">↺ The firm's standard wording</button></div>`
+            <div class="pk-form"><label class="wide">The letter's body<textarea oninput="TVCPacket.setCover(this.value)">${esc(P().cover.body)}</textarea></label></div>
+            <div class="pk-add" style="margin-top:8px;"><button class="sim-btn ghost" type="button" onclick="TVCPacket.coverReset()">↺ The firm's standard wording</button></div>`
         : docsHtml(s)}`;
 }
 function sectionHtml(s, i) {
@@ -691,14 +691,14 @@ function sectionHtml(s, i) {
     const kind = s.kind === 'cover' ? 'Cover' : s.kind === 'index' ? 'Made for you' : s.kind === 'piplog' ? (s.bills ? 'PIP log + bills' : 'PIP log') : s.bills ? 'Bills' : s.records ? 'Records' : 'Documents';
     const body = s.kind === 'cover' ? coverHtml(s) : s.kind === 'index' ? `<p class="hint" style="margin:0;">Written when the packet is built: every section and document in order, with its exhibit number, date, source, page range and Bates range, counted from the pages actually in the file${billDocs().length || pipMade() ? ', and the total of the medical specials' : ''}. Describe each document well below — the index is only as good as its descriptions.</p>`
         : s.kind === 'piplog' ? pipHtml(s) : docsHtml(s);
-    return `<section class="pk-sec" data-sec="${s.id}" ondragover="LSHPacket.over(event, '${s.id}')" ondragleave="LSHPacket.leave(event)" ondrop="LSHPacket.drop(event, '${s.id}')">
+    return `<section class="pk-sec" data-sec="${s.id}" ondragover="TVCPacket.over(event, '${s.id}')" ondragleave="TVCPacket.leave(event)" ondrop="TVCPacket.drop(event, '${s.id}')">
         <div class="pk-sec-h">
             <span class="no">${s.kind === 'cover' || s.kind === 'index' ? '•' : (P().opts.tabs ? 'Tab ' : '') + secNo(s)}</span>
-            <input class="ttl" value="${esc(s.title)}" aria-label="Section title" oninput="LSHPacket.setTitle('${s.id}', this.value)">
+            <input class="ttl" value="${esc(s.title)}" aria-label="Section title" oninput="TVCPacket.setTitle('${s.id}', this.value)">
             <span class="kind">${kind}${s.req ? ' · required' : ''}</span>
-            <button type="button" title="Move the section up" onclick="LSHPacket.secUp(${i}, -1)" ${i === 0 ? 'disabled' : ''}>↑</button>
-            <button type="button" title="Move the section down" onclick="LSHPacket.secUp(${i}, 1)" ${i === n - 1 ? 'disabled' : ''}>↓</button>
-            ${s.kind === 'index' ? '' : `<button type="button" title="Remove the section" onclick="LSHPacket.secDel(${i})">✕</button>`}
+            <button type="button" title="Move the section up" onclick="TVCPacket.secUp(${i}, -1)" ${i === 0 ? 'disabled' : ''}>↑</button>
+            <button type="button" title="Move the section down" onclick="TVCPacket.secUp(${i}, 1)" ${i === n - 1 ? 'disabled' : ''}>↓</button>
+            ${s.kind === 'index' ? '' : `<button type="button" title="Remove the section" onclick="TVCPacket.secDel(${i})">✕</button>`}
         </div>
         <div class="pk-sec-b">${s.hint && s.kind !== 'cover' ? `<p class="hint">${esc(s.hint)}</p>` : ''}${body}</div>
     </section>`;
@@ -738,12 +738,12 @@ function sideHtml() {
         </div>
         <div class="pk-card"><h3>Build it</h3>
             <div class="pk-actions">
-                <button class="sim-btn orange" type="button" onclick="LSHPacket.build()">⬇ Build the packet (one PDF)</button>
-                <button class="sim-btn ghost" type="button" onclick="LSHPacket.build('zip')">⬇ Each section as its own PDF (.zip)</button>
-                <button class="sim-btn ghost" type="button" onclick="LSHPacket.csv()">⬇ The index (.csv)</button>
-                <button class="sim-btn ghost" type="button" onclick="LSHPacket.check()">✔ Check my packet</button>
-                <button class="sim-btn ghost" type="button" onclick="LSHPacket.submit()">✓ Send it to my trainer</button>
-                <button class="sim-btn ghost" type="button" onclick="LSHPacket.reset()">Start over</button>
+                <button class="sim-btn orange" type="button" onclick="TVCPacket.build()">⬇ Build the packet (one PDF)</button>
+                <button class="sim-btn ghost" type="button" onclick="TVCPacket.build('zip')">⬇ Each section as its own PDF (.zip)</button>
+                <button class="sim-btn ghost" type="button" onclick="TVCPacket.csv()">⬇ The index (.csv)</button>
+                <button class="sim-btn ghost" type="button" onclick="TVCPacket.check()">✔ Check my packet</button>
+                <button class="sim-btn ghost" type="button" onclick="TVCPacket.submit()">✓ Send it to my trainer</button>
+                <button class="sim-btn ghost" type="button" onclick="TVCPacket.reset()">Start over</button>
             </div>
             <p style="margin:12px 0 4px;color:#64748b;">Saved as</p>
             <div class="pk-name">${esc(fileName())}.pdf</div>
@@ -752,12 +752,12 @@ function sideHtml() {
         ${fileHtml()}
         <div class="pk-card"><h3>On every page</h3>
             <div class="pk-opts">
-                <label><input type="checkbox" ${o.bates ? 'checked' : ''} onchange="LSHPacket.opt('bates', this.checked)"> Bates numbers, from
-                    <input type="text" value="${esc(o.prefix)}" placeholder="${esc(prefix())}" title="Prefix" style="width:70px;" oninput="LSHPacket.opt('prefix', this.value, true)">
-                    <input type="text" value="${esc(o.start)}" title="First number" style="width:60px;" oninput="LSHPacket.opt('start', this.value, true)"></label>
-                <label><input type="checkbox" ${o.numbers ? 'checked' : ''} onchange="LSHPacket.opt('numbers', this.checked)"> "Page 1 of N" at the bottom</label>
-                <label><input type="checkbox" ${o.tabs ? 'checked' : ''} onchange="LSHPacket.opt('tabs', this.checked)"> A tab sheet before each section</label>
-                <label><input type="checkbox" ${o.bookmarks ? 'checked' : ''} onchange="LSHPacket.opt('bookmarks', this.checked)"> Bookmarks for every section and document</label>
+                <label><input type="checkbox" ${o.bates ? 'checked' : ''} onchange="TVCPacket.opt('bates', this.checked)"> Bates numbers, from
+                    <input type="text" value="${esc(o.prefix)}" placeholder="${esc(prefix())}" title="Prefix" style="width:70px;" oninput="TVCPacket.opt('prefix', this.value, true)">
+                    <input type="text" value="${esc(o.start)}" title="First number" style="width:60px;" oninput="TVCPacket.opt('start', this.value, true)"></label>
+                <label><input type="checkbox" ${o.numbers ? 'checked' : ''} onchange="TVCPacket.opt('numbers', this.checked)"> "Page 1 of N" at the bottom</label>
+                <label><input type="checkbox" ${o.tabs ? 'checked' : ''} onchange="TVCPacket.opt('tabs', this.checked)"> A tab sheet before each section</label>
+                <label><input type="checkbox" ${o.bookmarks ? 'checked' : ''} onchange="TVCPacket.opt('bookmarks', this.checked)"> Bookmarks for every section and document</label>
             </div>
         </div>
         <div class="pk-card"><h3>How the firm sends it</h3>
@@ -789,11 +789,11 @@ function fileHtml() {
     return `<div class="pk-card" id="pk-file"><h3>📤 File it in Virtual Circle CaseWorX</h3>
         <p>Into your case in ${esc(d.name === 'Case Management Training' ? 'Virtual Circle CaseWorX beside the lesson' : d.name)}: choose the Doc Hub tab and write the file name, the firm's way. Graded: first time right is the whole mark.</p>
         <div class="pk-form" style="grid-template-columns:1fr;">
-            <label>Case ID<input data-file="case" value="${esc(c.caseId)}" placeholder="TVC-2026-…" oninput="LSHPacket.setCase('caseId', this.value)"></label>
+            <label>Case ID<input data-file="case" value="${esc(c.caseId)}" placeholder="TVC-2026-…" oninput="TVCPacket.setCase('caseId', this.value)"></label>
             <label>Doc Hub tab<select data-file="tab"><option value="">Choose the tab…</option>${DD.TABS.map(t => `<option ${r.tab === t ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select></label>
             <label>File name<input data-file="name" value="${esc(r.typed || '')}" placeholder="${esc(`${c.caseId || '<Case ID>'}_<Last-First>_<Type>_${DD.today()}.pdf`)}"></label>
         </div>
-        <div class="pk-actions" style="margin-top:10px;"><button class="sim-btn orange" type="button" onclick="LSHPacket.file()">📤 File it in Virtual Circle CaseWorX</button></div>
+        <div class="pk-actions" style="margin-top:10px;"><button class="sim-btn orange" type="button" onclick="TVCPacket.file()">📤 File it in Virtual Circle CaseWorX</button></div>
         <div data-file-msg>${r.filed ? `<p class="pk-ok">✔ Filed as <b>${esc(r.name)}</b> under ${esc(r.category)}${r.attempts === 1 ? ' — first time right' : ` in ${r.attempts} attempts`}.</p>` : r.last ? `<p class="pk-bad">${r.last}</p>` : ''}</div>
     </div>`;
 }
@@ -827,9 +827,9 @@ async function fileIt() {
     say('Sending it to Virtual Circle CaseWorX…');
     const out = await new Promise(res => {
         let done = false;
-        const on = (e) => { if (!e.data || e.data.lsh !== 'cms-doc-filed' || e.data.id !== id) return; done = true; window.removeEventListener('message', on); res(e.data); };
+        const on = (e) => { if (!e.data || e.data.tvc !== 'cms-doc-filed' || e.data.id !== id) return; done = true; window.removeEventListener('message', on); res(e.data); };
         window.addEventListener('message', on);
-        to.forEach(w => { try { w.postMessage({ lsh: 'cms-doc-file', id, name, category: tab, original: fileName() + '.pdf', mime: 'application/pdf',
+        to.forEach(w => { try { w.postMessage({ tvc: 'cms-doc-file', id, name, category: tab, original: fileName() + '.pdf', mime: 'application/pdf',
             summary: `${TYPES[S.type].name} — ${S.built.total} pages`, bytes: bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength) }, '*'); } catch (err) { /* that one can't be reached */ } });
         setTimeout(() => { if (done) return; window.removeEventListener('message', on); res({ ok: false, reason: DD.NO_LISTENER }); }, 30000);
     });
@@ -855,14 +855,14 @@ function render() {
     if (!ALLOWED) return;
     const pk = P(), showPrev = S.preview && S.built && S.built.type === S.type;
     app().innerHTML = `
-        <div class="pk-bar">${Object.keys(TYPES).map(k => `<button class="pk-tab ${k === S.type ? 'on' : ''}" type="button" onclick="LSHPacket.type('${k}')">${esc(TYPES[k].name)}</button>`).join('')}</div>
+        <div class="pk-bar">${Object.keys(TYPES).map(k => `<button class="pk-tab ${k === S.type ? 'on' : ''}" type="button" onclick="TVCPacket.type('${k}')">${esc(TYPES[k].name)}</button>`).join('')}</div>
         <div class="pk-grid">
             <div class="pk-main">
                 ${caseHtml()}
                 ${pk.sections.map(sectionHtml).join('')}
-                <div class="pk-add"><button class="sim-btn ghost" type="button" onclick="LSHPacket.secAdd()">+ Add a section</button>
-                    ${pk.sections.some(s => s.kind === 'piplog') ? '' : `<button class="sim-btn ghost" type="button" onclick="LSHPacket.secAdd('piplog')">+ Add a PIP log</button>`}
-                    ${pk.sections.some(s => s.kind === 'cover') ? '' : `<button class="sim-btn ghost" type="button" onclick="LSHPacket.secAdd('cover')">+ Add a cover letter</button>`}</div>
+                <div class="pk-add"><button class="sim-btn ghost" type="button" onclick="TVCPacket.secAdd()">+ Add a section</button>
+                    ${pk.sections.some(s => s.kind === 'piplog') ? '' : `<button class="sim-btn ghost" type="button" onclick="TVCPacket.secAdd('piplog')">+ Add a PIP log</button>`}
+                    ${pk.sections.some(s => s.kind === 'cover') ? '' : `<button class="sim-btn ghost" type="button" onclick="TVCPacket.secAdd('cover')">+ Add a cover letter</button>`}</div>
                 <div class="pk-card" id="pk-prev" ${showPrev ? '' : 'hidden'}><h3>The packet as built</h3>
                     ${showPrev ? `<iframe class="pk-preview" title="The packet" src="${S.preview}"></iframe>` : ''}</div>
             </div>
@@ -1044,7 +1044,7 @@ const API = {
     file: fileIt,
     state: () => S, packet: P, files: FILES      // for the tests
 };
-window.LSHPacket = API;
+window.TVCPacket = API;
 
 // Files this browser no longer has (cleared site data) are marked, so the trainee knows to add them again.
 async function markLost() {

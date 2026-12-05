@@ -463,7 +463,7 @@ function checkPlan(st, reqs, today) {
 }
 
 /* ---------- state (this browser, one calendar per trainee) ---------- */
-const KEY = () => 'lsh_gcal' + (TRK ? '.' + TRK : '') + ':' + String(Sim.who().name || 'guest').trim().toLowerCase();
+const KEY = () => 'tvc_gcal' + (TRK ? '.' + TRK : '') + ':' + String(Sim.who().name || 'guest').trim().toLowerCase();
 let S = null;
 const G = { pop: null, temp: null, drag: null, undo: null, q: '', menu: null, meet: null, ed: null };
 function fresh() {
@@ -521,7 +521,7 @@ async function cloudLoad(force) {
 function cloudText() {
     const t = (ms) => new Date(ms).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
     return ({ pending: 'Unsaved changes…', saving: 'Saving…', saved: CLOUD.at ? `✓ Saved to your account ${t(CLOUD.at)}` : '✓ Saved to your account',
-        error: '⚠ Not saved to your account yet (kept in this browser). Try 💾 Save again.', newer: '⚠ A newer copy of this calendar is saved to your account (another tab or device). Your changes here are kept in this browser, not sent.', off: 'Sign in to Virtual Circle Nexus to save your calendar to your account (it’s kept in this browser for now).' })[CLOUD.state] || 'Your calendar saves to your account as you work.';
+        error: '⚠ Not saved to your account yet (kept in this browser). Try 💾 Save again.', newer: '⚠ A newer copy of this calendar is saved to your account (another tab or device). Your changes here are kept in this browser, not sent.', off: 'Sign in to The Virtual Circle VA Bootcamp to save your calendar to your account (it’s kept in this browser for now).' })[CLOUD.state] || 'Your calendar saves to your account as you work.';
 }
 function cloudHtml() {
     if (!cloudOn() || RV) return '';   // (a trainer looking at a trainee's calendar saves nothing)
@@ -759,7 +759,7 @@ function renderWeek(days) {
     let lines = ''; for (let h = 1; h < 24; h++) lines += `<div class="ln" style="top:${h * HH}px"></div>`;
     const cols = days.map(d => {
         const timed = layoutDay(evs.filter(e => e.date === d && !e.allDay));
-        const temp = G.temp && G.temp.date === d ? evHtml(Object.assign({ iid: 'temp', title: G.temp.title || '(No title)', cal: G.temp.cal || 'lsh', _n: 1, _c: 0 }, G.temp), 'temp') : '';
+        const temp = G.temp && G.temp.date === d ? evHtml(Object.assign({ iid: 'temp', title: G.temp.title || '(No title)', cal: G.temp.cal || 'tvc', _n: 1, _c: 0 }, G.temp), 'temp') : '';
         return `<div class="wk-col" data-d="${d}">${lines}${timed.map(e => evHtml(e)).join('')}${temp}${d === today ? `<div class="now" style="top:${nowM / 60 * HH}px"></div>` : ''}</div>`;
     }).join('');
     const allDay = days.map(d => `<div class="cell">${evs.filter(e => e.date === d && e.allDay).map(e => chipHtml(e)).join('')}</div>`).join('');
@@ -893,14 +893,14 @@ function openQuick(temp, rect) {
         <div class="row">${ic('video')}<div id="q-meet"><button class="meetbtn" data-a="q-meet">Add Google Meet video conferencing</button></div></div>
         <div class="row">${ic('place')}<input class="fin" id="q-loc" placeholder="${BLANK ? '' : 'Add location'}" aria-label="Location"></div>
         <div class="row">${ic('notes')}<textarea class="fin" id="q-desc" rows="2" placeholder="${BLANK ? '' : 'Add description'}" aria-label="Description"></textarea></div>
-        <div class="row">${ic('cal')}${calSelect('q-cal', temp.cal || 'lsh')}</div>
+        <div class="row">${ic('cal')}${calSelect('q-cal', temp.cal || 'tvc')}</div>
         <div class="foot"><button class="txt" data-a="q-more">More options</button><button class="blue" data-a="q-save">Save</button></div>`;
     gc().appendChild(el); place(el, rect); G.pop = el;
     setTimeout(() => { const t = $('#q-title'); if (t) t.focus(); }, 20);
 }
 function quickDraft() {
     const t = G.temp;
-    return { title: ($('#q-title') || {}).value || '', date: t.date, start: t.start, end: t.end, allDay: !!t.allDay, tz: ET, repeat: 'none', cal: ($('#q-cal') || {}).value || 'lsh', color: '',
+    return { title: ($('#q-title') || {}).value || '', date: t.date, start: t.start, end: t.end, allDay: !!t.allDay, tz: ET, repeat: 'none', cal: ($('#q-cal') || {}).value || 'tvc', color: '',
         location: ($('#q-loc') || {}).value || '', meet: G.qmeet || '', desc: textToHtml(($('#q-desc') || {}).value || ''), guests: [], notifs: [{ m: 'popup', v: 30, u: 'minutes' }], busy: true, vis: 'default', perms: { modify: false, invite: true, see: true } };
 }
 function createEvent(draft) {
@@ -1196,7 +1196,7 @@ function goDay(d) { S.anchor = d; S.view = 'day'; S.mini = d.slice(0, 7); G.q = 
 function createAt(date, start) {
     if (RV) return;
     const st = start != null ? start : Math.max(9 * 60, Math.min(mins(etNow().time) + 30 - (mins(etNow().time) % 30), 16 * 60));
-    openEditor({ title: '', date: date || S.anchor, start: hhmm(st), end: hhmm(Math.min(st + S.set.dur, 1439)), allDay: false, tz: ET, repeat: 'none', cal: G.admin || BLANK ? 'attorney' : 'lsh', color: '', location: '', meet: '', desc: '', guests: [], notifs: [{ m: 'popup', v: 30, u: 'minutes' }], busy: true, vis: 'default' }, null);
+    openEditor({ title: '', date: date || S.anchor, start: hhmm(st), end: hhmm(Math.min(st + S.set.dur, 1439)), allDay: false, tz: ET, repeat: 'none', cal: G.admin || BLANK ? 'attorney' : 'tvc', color: '', location: '', meet: '', desc: '', guests: [], notifs: [{ m: 'popup', v: 30, u: 'minutes' }], busy: true, vis: 'default' }, null);
 }
 async function doCheck() {
     if (RV) return;
@@ -1593,7 +1593,7 @@ async function submitEval() {
         try {
             const res = await Sim.fetchRetry(EV_API, { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.assign({ action: 'submit' }, p)) });
             const d = await res.json().catch(() => ({}));
-            if (res.status === 401) { snack('Sign in to Virtual Circle Nexus to submit.'); return; }
+            if (res.status === 401) { snack('Sign in to The Virtual Circle VA Bootcamp to submit.'); return; }
             if (!res.ok || !d.success) { snack(d.error || 'Could not submit. Try again.'); return; }
             S.panel = 'evals'; EV.open = null; save(); renderPanel(); renderRail(); snack('Submitted to your trainer'); loadEvals();
         } catch (e) { snack('Could not submit: check your connection.'); }
@@ -1611,7 +1611,7 @@ async function loadEvals() {
     // While a submission is still with the trainer and the panel is open, look again every 20 seconds (not in a background tab).
     if (S && S.panel === 'evals' && EV.list.some(r => r.status !== 'final')) EV.timer = setTimeout(() => { if (!document.hidden) loadEvals(); else document.addEventListener('visibilitychange', function v() { if (!document.hidden) { document.removeEventListener('visibilitychange', v); loadEvals(); } }); }, 20000);
 }
-const SEEN = 'lsh_gcal_seen';
+const SEEN = 'tvc_gcal_seen';
 const seenFinal = (id) => { try { return (JSON.parse(localStorage.getItem(SEEN) || '[]')).includes(id); } catch (e) { return true; } };
 const markSeen = (id) => { try { const a = JSON.parse(localStorage.getItem(SEEN) || '[]'); if (!a.includes(id)) { a.push(id); localStorage.setItem(SEEN, JSON.stringify(a.slice(-200))); } } catch (e) { /* storage blocked */ } };
 const evWhen = (t) => { try { return new Date(t).toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }); } catch (e) { return t; } };
@@ -1789,7 +1789,7 @@ function onMove(ev) {
         g.col = document.querySelector(`.wk-col[data-d="${g.date}"]`) || g.col;   // (the grid is redrawn on every move)
         g.b = yMin(g.col, ev.clientY);
         const s = snap(Math.min(g.a, g.b), 15), e = Math.max(snap(Math.max(g.a, g.b), 15), s + 15);
-        G.temp = { date: g.date, start: hhmm(s), end: hhmm(Math.min(e, 1439)), cal: G.admin || BLANK ? 'attorney' : 'lsh' };
+        G.temp = { date: g.date, start: hhmm(s), end: hhmm(Math.min(e, 1439)), cal: G.admin || BLANK ? 'attorney' : 'tvc' };
         renderMain(); return;
     }
     if (g.inst.readOnly) return;
@@ -1805,7 +1805,7 @@ function onUp(ev) {
     document.removeEventListener('pointermove', onMove);
     const g = G.drag; G.drag = null; if (!g) return;
     if (g.kind === 'new') {
-        if (!g.moved) { const s = Math.min(Math.floor(g.a / 30) * 30, 1440 - S.set.dur); G.temp = { date: g.date, start: hhmm(s), end: hhmm(Math.min(s + S.set.dur, 1439)), cal: G.admin || BLANK ? 'attorney' : 'lsh' }; }
+        if (!g.moved) { const s = Math.min(Math.floor(g.a / 30) * 30, 1440 - S.set.dur); G.temp = { date: g.date, start: hhmm(s), end: hhmm(Math.min(s + S.set.dur, 1439)), cal: G.admin || BLANK ? 'attorney' : 'tvc' }; }
         renderMain();
         const el = document.querySelector('.ev.temp');
         openQuick(G.temp, el ? el.getBoundingClientRect() : null);
@@ -1829,7 +1829,7 @@ async function start() {
     fitScreen();
     await Sim.restore();   // opened in a new tab: the cookie says who is signed in (an admin must not be treated as a trainee), and the heartbeat starts
     const tb = document.getElementById('topbar'); if (tb) tb.innerHTML = Sim.topbar('gcal');
-    if (TRK) document.title = 'Basic Calendaring · ' + CFG.label + ' — Virtual Circle Nexus';
+    if (TRK) document.title = 'Basic Calendaring · ' + CFG.label + ' — The Virtual Circle VA Bootcamp';
     if (TRK) { const eb = document.querySelector('.eyebrow'); if (eb) eb.textContent = 'Sim · ' + CFG.scenario; }
     heroRules();
     if (RV) { if (RV.live) liveStart(); else reviewStart(); return; }

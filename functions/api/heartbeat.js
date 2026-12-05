@@ -27,7 +27,7 @@ export async function onRequestPost({ request, env }) {
     // "is there already a live heartbeat" check, since that check doesn't
     // make sense for the endpoint that establishes liveness in the first
     // place.
-    const token = getCookie(request, 'lsh_session');
+    const token = getCookie(request, 'tvc_session');
     const session = await verifySessionToken(token, env.SESSION_SECRET);
     if (!session) {
         return json({ success: false, error: 'Not authenticated.', code: 'NOT_AUTHENTICATED' }, 401);

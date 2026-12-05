@@ -19,18 +19,18 @@
    Trainers see the trainers' name filled in. A trainee sees only the case their trainer assigned them, never the list.
    The platform never combines files into one PDF: a MedLOR's packet with the HIPAA is put together outside it.
    A MedLOR's original comes with the client's signed HIPAA under it, drawn from the firm's PDF (pdf.js).
-   What the trainee did is kept in their browser and on their account (LSH_DRAFTING_DOCS_V1: each uploaded Word
-   letter's document.xml, deflated; LSH_DRAFTING_V1: the case, provider and the HIPAA's answers; the uploaded files
+   What the trainee did is kept in their browser and on their account (TVC_DRAFTING_DOCS_V1: each uploaded Word
+   letter's document.xml, deflated; TVC_DRAFTING_V1: the case, provider and the HIPAA's answers; the uploaded files
    themselves as '<letter>:docx' / '<letter>:pdf'); each upload's score goes through Sim.saveResult like every other
    simulator, so it counts in the Portal's per-module scores.
    ============================================================ */
 (function () {
 'use strict';
-if (!window.LSH_DRAFTING_TEMPLATES) return;
+if (!window.TVC_DRAFTING_TEMPLATES) return;
 
-const TEMPLATES = window.LSH_DRAFTING_TEMPLATES, CASES = window.LSH_DRAFTING_CASES || [];
-const PROVIDERS = window.LSH_DRAFTING_PROVIDERS || [];
-const KEY = 'LSH_DRAFTING_V1';
+const TEMPLATES = window.TVC_DRAFTING_TEMPLATES, CASES = window.TVC_DRAFTING_CASES || [];
+const PROVIDERS = window.TVC_DRAFTING_PROVIDERS || [];
+const KEY = 'TVC_DRAFTING_V1';
 const esc = (v) => Sim.esc(String(v == null ? '' : v));
 const app = () => document.getElementById('app');
 // tab: a letter template's id, or 'prov' for the medical providers' letters, which are a letter
@@ -168,11 +168,11 @@ function runHtml(t, r) {
         : 'The firm highlighted this — fill it in.';
     if (r.k === 'long') {
         return `<textarea class="dr-f${filled}" data-f="${esc(r.f)}" rows="3" placeholder="${esc(r.ph)}" title="${esc(title)}"
-            oninput="LSHDrafting.set('${esc(r.f)}', this.value)">${esc(v)}</textarea>`;
+            oninput="TVCDrafting.set('${esc(r.f)}', this.value)">${esc(v)}</textarea>`;
     }
     const size = Math.max(10, Math.min(70, (String(v) || r.ph).length + 2));
     return `<input class="dr-f${filled}" data-f="${esc(r.f)}" size="${size}" value="${esc(v)}" placeholder="${esc(r.ph)}"
-        title="${esc(title)}" oninput="LSHDrafting.set('${esc(r.f)}', this.value)">`;
+        title="${esc(title)}" oninput="TVCDrafting.set('${esc(r.f)}', this.value)">`;
 }
 function paperHtml(t) {
     return t.blocks.map(b => {
@@ -208,7 +208,7 @@ async function templateBytes(t) {
     return (await docxCache[src]).slice(0);
 }
 // The letter's text as last uploaded from Word, deflated (a letter's XML is ~60 KB; deflated, a tenth of that).
-const DOCS = 'LSH_DRAFTING_DOCS_V1';
+const DOCS = 'TVC_DRAFTING_DOCS_V1';
 function docsAll() { try { return JSON.parse(localStorage.getItem(DOCS) || '{}'); } catch (e) { return {}; } }
 const inflate = async (d) => { try { return await (await JSZip.loadAsync(d.z, { base64: true })).file('d').async('string'); } catch (e) { return null; } };
 function keepLocal(tid, d) {
@@ -240,12 +240,12 @@ let CUR = null;
 async function openViewer(t) {
     const host = document.getElementById('dr-paper'), shell = document.getElementById('dr-wd');
     CUR = null;
-    if (!host || !window.docx || !window.docx.renderAsync || !window.LSHDraftingEditor || !window.JSZip) { if (shell) shell.classList.add('wd-off'); return; }
+    if (!host || !window.docx || !window.docx.renderAsync || !window.TVCDraftingEditor || !window.JSZip) { if (shell) shell.classList.add('wd-off'); return; }
     const mine = ++drawing;
     try {
-        const bytes = await templateBytes(t), tplXml = await LSHDraftingDocx.documentXml(bytes);
+        const bytes = await templateBytes(t), tplXml = await TVCDraftingDocx.documentXml(bytes);
         if (mine !== drawing || !document.body.contains(host)) return;
-        const ed = await LSHDraftingEditor.open({ host, status: document.getElementById('dr-status'), title: shell.querySelector('.wd-title'), baseXml: tplXml, bytes, readOnly: true });
+        const ed = await TVCDraftingEditor.open({ host, status: document.getElementById('dr-status'), title: shell.querySelector('.wd-title'), baseXml: tplXml, bytes, readOnly: true });
         if (mine !== drawing) return;
         CUR = { t, ed, bytes, mode: 'view' };
         const st = shell.querySelector('.wd-title [data-state]'); if (st) st.textContent = 'Original · read-only';
@@ -259,18 +259,18 @@ async function openViewer(t) {
 async function openEditor(t) {
     const host = document.getElementById('dr-paper'), shell = document.getElementById('dr-wd'), ribbon = document.getElementById('dr-ribbon');
     CUR = null;
-    if (!host || !window.docx || !window.docx.renderAsync || !window.LSHDraftingEditor || !window.JSZip) { if (shell) shell.classList.add('wd-off'); return; }
+    if (!host || !window.docx || !window.docx.renderAsync || !window.TVCDraftingEditor || !window.JSZip) { if (shell) shell.classList.add('wd-off'); return; }
     const mine = ++drawing;
     try {
         const bytes = await templateBytes(t), draft = await loadDoc(t.id);
-        const base = draft || await LSHDraftingDocx.documentXml(bytes);
+        const base = draft || await TVCDraftingDocx.documentXml(bytes);
         if (mine !== drawing || !document.body.contains(host)) return;
         let ed = null;
-        ed = await LSHDraftingEditor.open({ host, ribbon, status: document.getElementById('dr-status'), title: shell.querySelector('.wd-title'),
+        ed = await TVCDraftingEditor.open({ host, ribbon, status: document.getElementById('dr-status'), title: shell.querySelector('.wd-title'),
             baseXml: base, bytes, onChange: () => { if (ed && CUR && CUR.ed === ed) keepDraft(t, ed); }, onAction: (a) => API.action(a) });
         if (mine !== drawing) return;
         CUR = { t, ed, bytes, mode: 'edit' };
-        if (draft) LETTER[t.id] = LSHDraftingDocx.auditXml(draft);
+        if (draft) LETTER[t.id] = TVCDraftingDocx.auditXml(draft);
         const st = shell.querySelector('.wd-title [data-state]'); if (st) st.textContent = draft ? 'Your draft · editing' : 'From the firm\'s template · editing';
         refreshNames(t);
     } catch (e) {
@@ -282,7 +282,7 @@ async function openEditor(t) {
 async function keepDraft(t, ed) {
     let xml;
     try { xml = ed.xml(); } catch (e) { ed.unsaved('Not saved: ' + (e && e.message || e)); return null; }
-    LETTER[t.id] = LSHDraftingDocx.auditXml(xml);
+    LETTER[t.id] = TVCDraftingDocx.auditXml(xml);
     await saveDoc(t.id, xml);
     ed.saved();
     refreshNames(t);
@@ -293,7 +293,7 @@ async function restoreLetter(t) {
     if (LETTER[t.id]) return;
     const xml = await loadDoc(t.id);
     if (!xml || LETTER[t.id] || tpl().id !== t.id) return;
-    LETTER[t.id] = LSHDraftingDocx.auditXml(xml);
+    LETTER[t.id] = TVCDraftingDocx.auditXml(xml);
     refreshNames(t);
 }
 // Fonts and sizes a Word upload sets on its runs, by how many characters use them (what the run inherits is the template's own).
@@ -422,11 +422,11 @@ function providerBar() {
     const p = provider(); if (!p) return '';
     const kinds = Object.keys(p.letters);
     return `<div class="dr-bar">
-        <select onchange="LSHDrafting.pickProvider(this.value)" aria-label="Medical provider"
+        <select onchange="TVCDrafting.pickProvider(this.value)" aria-label="Medical provider"
             style="flex:1 1 320px;min-width:0;padding:8px;border:1px solid #cbd5e1;border-radius:8px;font:inherit;font-size:12.5px;">
             ${PROVIDERS.map((x, i) => `<option value="${i}" ${i === S.prov ? 'selected' : ''}>${esc(x.name)}</option>`).join('')}
         </select>
-        ${kinds.map(k => `<button class="dr-tab ${k === S.kind ? 'on' : ''}" onclick="LSHDrafting.pickKind('${esc(k)}')">${esc(LETTER_KIND[k] || k)}</button>`).join('')}
+        ${kinds.map(k => `<button class="dr-tab ${k === S.kind ? 'on' : ''}" onclick="TVCDrafting.pickKind('${esc(k)}')">${esc(LETTER_KIND[k] || k)}</button>`).join('')}
     </div>`;
 }
 
@@ -465,7 +465,7 @@ function caseHtml() {
     return `<div class="dr-note">
         <h3>Case notes · ${S.tab === 'lor3p' ? '3P' : '1P'}</h3>
         ${S.assigned != null ? `<p style="margin:0 0 10px;padding:6px 8px;border:1px solid #e2e8f0;border-radius:6px;font-size:12px;background:#fffdf0;"><b>Your assigned case: ${esc(caseLabel(c, S.assigned))}</b></p>`
-        : `<select onchange="LSHDrafting.pickCase(this.value)" style="width:100%;padding:6px;border:1px solid #e2e8f0;border-radius:6px;font:inherit;font-size:12px;margin-bottom:10px;">
+        : `<select onchange="TVCDrafting.pickCase(this.value)" style="width:100%;padding:6px;border:1px solid #e2e8f0;border-radius:6px;font:inherit;font-size:12px;margin-bottom:10px;">
             ${CASES.map((x, i) => `<option value="${i}" ${i === S.caseNo ? 'selected' : ''}>${esc(caseLabel(x, i))}</option>`).join('')}
         </select>`}
         ${rows ? `<dl>${rows}</dl>` : '<p style="margin:0;color:#64748b;">This case has no notes for this side.</p>'}
@@ -598,7 +598,7 @@ function packetHtml(t) {
         <p style="margin:0 0 8px;">Intake has the client's signed HIPAA (under the letter, on the right). Fill in what the VA completes on it — it is graded with your MedLOR.</p>
         <a class="sim-btn ghost" href="${HIPAA_SRC}" download="INTAKE - HIPAA 2.0 (John Test Doe).pdf" style="display:block;text-align:center;margin-bottom:10px;">⬇ The client's signed HIPAA (PDF)</a>
         ${HIPAA_FIELDS.map(f => `<label style="display:block;margin:0 0 8px;font-weight:700;color:#334155;">${esc(f.label)}
-            <input class="dr-hip" data-h="${f.id}" value="${esc(hipaaVal(t, f.id))}" oninput="LSHDrafting.setHipaa('${f.id}', this.value)"
+            <input class="dr-hip" data-h="${f.id}" value="${esc(hipaaVal(t, f.id))}" oninput="TVCDrafting.setHipaa('${f.id}', this.value)"
                 style="display:block;width:100%;box-sizing:border-box;margin-top:3px;padding:7px 9px;border:1px solid #cbd5e1;border-radius:7px;font:inherit;font-weight:500;"></label>`).join('')}
         ${admin ? `<p style="margin:12px 0 0;"><b>For trainers:</b> <a href="${MODEL_SRC}" download>the firm's finished packet</a> (model answer — trainees can't open it).</p>` : ''}
     </div>`;
@@ -683,8 +683,8 @@ function packetTabHtml() {
 function navHtml() {
     return `<nav class="dr-nav dr-note" aria-label="Documents">
             <h3>Documents</h3>
-            ${TEMPLATES.map(x => `<button class="dr-tab dr-navbtn ${x.id === S.tab ? 'on' : ''}" onclick="LSHDrafting.tab('${esc(x.id)}')">${esc(x.title)}</button>`).join('')}
-            ${PROVIDERS.length ? `<button class="dr-tab dr-navbtn ${S.tab === 'prov' ? 'on' : ''}" onclick="LSHDrafting.tab('prov')">Medical provider letters</button>` : ''}
+            ${TEMPLATES.map(x => `<button class="dr-tab dr-navbtn ${x.id === S.tab ? 'on' : ''}" onclick="TVCDrafting.tab('${esc(x.id)}')">${esc(x.title)}</button>`).join('')}
+            ${PROVIDERS.length ? `<button class="dr-tab dr-navbtn ${S.tab === 'prov' ? 'on' : ''}" onclick="TVCDrafting.tab('prov')">Medical provider letters</button>` : ''}
             ${S.tab === 'prov' ? providerBar() : ''}
             ${packetTabHtml()}
         </nav>`;
@@ -696,23 +696,23 @@ function docBarHtml(t) {
         <div class="dr-docrow">
             <span class="dr-docname" title="${esc(origName(t))}">📄 ${esc(t.provider ? t.provider + ' — ' : '')}${esc(t.title)}</span>
             <span class="dr-modes" role="tablist" aria-label="View or edit">
-                <button role="tab" class="dr-mode ${edit ? '' : 'on'}" aria-selected="${!edit}" data-mode="view" onclick="LSHDrafting.mode('view')">👁 Original</button>
-                <button role="tab" class="dr-mode ${edit ? 'on' : ''}" aria-selected="${edit}" data-mode="edit" onclick="LSHDrafting.mode('edit')">✎ Edit here</button>
+                <button role="tab" class="dr-mode ${edit ? '' : 'on'}" aria-selected="${!edit}" data-mode="view" onclick="TVCDrafting.mode('view')">👁 Original</button>
+                <button role="tab" class="dr-mode ${edit ? 'on' : ''}" aria-selected="${edit}" data-mode="edit" onclick="TVCDrafting.mode('edit')">✎ Edit here</button>
             </span>
         </div>
         <div class="dr-docrow">
             <label class="dr-fname"><span>File name</span>
                 <span class="dr-fbox"><input id="dr-fname" value="${esc(docName(t))}" spellcheck="false" autocomplete="off" aria-describedby="dr-fname-hint"
                     ${trainee() ? 'placeholder="Type the file name, as the naming convention gives it"' : ''}
-                    oninput="LSHDrafting.rename(this.value)" onblur="LSHDrafting.renamed()"><button type="button" class="dr-freset" data-fname-reset ${!trainee() && customName(t) ? '' : 'hidden'}
-                    title="Back to the trainers' name" aria-label="Back to the trainers' name" onclick="LSHDrafting.rename('')">↺</button></span>
+                    oninput="TVCDrafting.rename(this.value)" onblur="TVCDrafting.renamed()"><button type="button" class="dr-freset" data-fname-reset ${!trainee() && customName(t) ? '' : 'hidden'}
+                    title="Back to the trainers' name" aria-label="Back to the trainers' name" onclick="TVCDrafting.rename('')">↺</button></span>
                 <small id="dr-fname-hint" data-fname-hint>${esc(hintText(t))}</small>
             </label>
             <span class="dr-docacts">
-                <button class="sim-btn orange" data-dlword onclick="LSHDrafting.download()" title="${edit ? 'Your letter as on screen, as the firm\'s own Word file' : 'Your latest draft (edited here or uploaded), else the firm\'s original'}">⬇ Download as Word (.docx)</button>
-                ${edit ? '<button class="sim-btn ghost" data-checkhere onclick="LSHDrafting.checkHere()">✔ Check my letter</button>' : ''}
+                <button class="sim-btn orange" data-dlword onclick="TVCDrafting.download()" title="${edit ? 'Your letter as on screen, as the firm\'s own Word file' : 'Your latest draft (edited here or uploaded), else the firm\'s original'}">⬇ Download as Word (.docx)</button>
+                ${edit ? '<button class="sim-btn ghost" data-checkhere onclick="TVCDrafting.checkHere()">✔ Check my letter</button>' : ''}
                 <label class="sim-btn primary dr-upload" data-upload title="Your finished letter, saved as PDF (or the Word file): checked for the conversion and your edits, and scored">⬆ Upload my letter (PDF)
-                    <input type="file" accept="application/pdf,.pdf,.docx,${MIME.docx}" hidden onchange="LSHDrafting.upload(this)"></label>
+                    <input type="file" accept="application/pdf,.pdf,.docx,${MIME.docx}" hidden onchange="TVCDrafting.upload(this)"></label>
             </span>
         </div>
         <div class="dr-upline" id="dr-edit">
@@ -766,7 +766,7 @@ async function showSaved(t) {
     } catch (e) { /* offline: say nothing is known */ }
     if (!document.body.contains(box) || tpl().id !== t.id) return;
     const row = (kind, label) => at[kind] ? `<span class="dr-kept">Your ${label} is on the platform (${esc(new Date(at[kind]).toLocaleString())})
-        <button type="button" class="dr-linkbtn" onclick="LSHDrafting.savedFile('${kind}')">⬇ Download my ${label}</button></span>` : '';
+        <button type="button" class="dr-linkbtn" onclick="TVCDrafting.savedFile('${kind}')">⬇ Download my ${label}</button></span>` : '';
     box.innerHTML = row('pdf', 'PDF') + row('docx', 'Word file') || 'Nothing uploaded for this letter yet.';
 }
 function titleHtml() {
@@ -880,10 +880,10 @@ const API = {
                 letter = { from: 'pdf', paras: p.paras, yellow: p.yellow, highlighted: [], checks: [], fonts: null };
             } else {
                 let xml = null;
-                try { xml = await LSHDraftingDocx.documentXml(bytes.slice(0)); } catch (e) { /* not a .docx */ }
+                try { xml = await TVCDraftingDocx.documentXml(bytes.slice(0)); } catch (e) { /* not a .docx */ }
                 if (!xml) { alert('That file is not a Word document (.docx). In your word processor, choose Save As › Word Document (.docx) and choose it again.'); return; }
                 say('Reading your Word file…');
-                const au = LSHDraftingDocx.auditXml(xml);
+                const au = TVCDraftingDocx.auditXml(xml);
                 letter = Object.assign({ from: 'word', fonts: fontsOfXml(xml) }, au);
                 LETTER[t.id] = au;                      // the client as the trainee wrote it, for the file name
                 await saveDoc(t.id, xml);
@@ -968,10 +968,10 @@ const API = {
             if (CUR && CUR.mode === 'edit' && CUR.t.id === t.id) {
                 const xml = await keepDraft(t, CUR.ed);
                 if (xml == null) throw new Error('the letter on screen could not be read');
-                blob = await LSHDraftingDocx.pack(CUR.bytes, xml);
+                blob = await TVCDraftingDocx.pack(CUR.bytes, xml);
             } else {
                 const bytes = await templateBytes(t), draft = await loadDoc(t.id);
-                blob = draft ? await LSHDraftingDocx.pack(bytes, draft) : new Blob([bytes], { type: MIME.docx });
+                blob = draft ? await TVCDraftingDocx.pack(bytes, draft) : new Blob([bytes], { type: MIME.docx });
             }
             const left = LETTER[t.id] && LETTER[t.id].highlighted ? LETTER[t.id].highlighted.length : 0;
             fileOut(blob, saveAs(t) + '.docx');
@@ -984,7 +984,7 @@ const API = {
         if (!CUR || CUR.mode !== 'edit' || CUR.t.id !== t.id) { alert('Open ✎ Edit here first.'); return null; }
         const xml = await keepDraft(t, CUR.ed);
         if (xml == null) return null;
-        const au = LSHDraftingDocx.auditXml(xml);
+        const au = TVCDraftingDocx.auditXml(xml);
         let fonts = null;
         try { fonts = CUR.ed.fonts ? fontsOfXml(xml) : null; } catch (e) { fonts = null; }
         const res = await runChecks(t, Object.assign({ from: 'platform', fonts, fileName: docName(t) }, au));
@@ -1013,7 +1013,7 @@ const API = {
         }
     },
 };
-window.LSHDrafting = API;
+window.TVCDrafting = API;
 
 document.getElementById('topbar').innerHTML = Sim.topbar('drafting');
 Sim.label('Drafting');

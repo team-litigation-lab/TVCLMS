@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Attendance — Virtual Circle Nexus</title>
+<title>Attendance — The Virtual Circle VA Bootcamp</title>
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -66,14 +66,14 @@
     // Admins only (the API checks the session too). Anyone else goes to admin sign-in.
     (function () {
         try {
-            const raw = sessionStorage.getItem('LSH_SESSION_V1') || localStorage.getItem('LSH_SESSION_V1');
+            const raw = sessionStorage.getItem('TVC_SESSION_V1') || localStorage.getItem('TVC_SESSION_V1');
             const s = raw && raw !== 'null' ? JSON.parse(raw) : null;
             if (!s || s.userType !== 'Admin') window.location.replace('/admin-login.html');
         } catch (e) { window.location.replace('/admin-login.html'); }
     })();
 </script>
 <div class="sim-top">
-    <a class="sim-brand" href="/programs.html"><span>Virtual Circle Nexus<small>Attendance</small></span></a>
+    <a class="sim-brand" href="/programs.html"><span>The Virtual Circle VA Bootcamp<small>Attendance</small></span></a>
     <div class="sim-nav">
         <script>document.write(PortalNav.adminHtml('attendance', { back: '/programs.html' }));</script>
     </div>
@@ -92,7 +92,8 @@
 <script>
 // The attendance Google Sheet: its 🕘 Platform Attendance menu (attendance-sync.gs) fills a
 // "Platform Attendance" tab from /api/attendance-feed every 15 minutes.
-const SHEET_URL = 'https://docs.google.com/spreadsheets/d/1zs7lqZiHaDYef3XymhoK9cUj2SV-AR3_IgWRUA1iRn8/edit';
+// This platform's own attendance Google Sheet: put its link here once it exists ('' hides the button).
+const SHEET_URL = '';
 const PROGRAM_ORDER = ['ft', 'eapa', 'cm', 'pd', 'md', 'ln', 'cs'];   // keep in step with PROGRAM_ORDER (and the label fallback) in progress-records.js
 // The attendance sheet's statuses and colors (keep in step with STATUSES in functions/_attendance.js).
 const STATUSES = [
@@ -280,7 +281,7 @@ function paint() {
             <button type="button" class="sim-btn ghost" onclick="load()">Refresh</button>
         </div>
         <div class="at-sheet">
-            <a class="sim-btn primary" href="${SHEET_URL}" target="_blank" rel="noopener">📗 Open the attendance Google Sheet</a>
+            ${SHEET_URL ? `<a class="sim-btn primary" href="${SHEET_URL}" target="_blank" rel="noopener">📗 Open the attendance Google Sheet</a>` : '<span class="at-muted"><b>No attendance sheet linked yet.</b> Make a Google Sheet, follow the steps below, and put its link in <code>attendance.html</code> (SHEET_URL).</span>'}
             <span class="at-muted">Its “Platform Attendance” tab updates itself every 15 minutes from every program, and edits made there come back here.</span>
             <details><summary>Set up the sheet’s sync (once)</summary>
                 <ol>

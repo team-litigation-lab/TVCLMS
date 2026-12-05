@@ -105,7 +105,7 @@ const EMAIL_PACKS = {
     "body": "Your request for the records of John Doe (cervical MRI, DOS 03/13/2026) has been received. A processing fee of $25.00 is due before release. Payment can be made by firm check or through our records portal.\n\nNote: the authorization on file is unsigned and undated. We cannot release until a corrected authorization is received.\n\nSummit Imaging Center — Health Information Management"
    },
    {
-    "from": "Atty. Elijah Thorne <ethorne@lshlawgroup.example>",
+    "from": "Atty. Elijah Thorne <ethorne@tvclawgroup.example>",
     "subject": "Doe — medical chronology and specials by Thursday",
     "time": "7:45 AM",
     "label": "Internal / Team",
@@ -132,7 +132,7 @@ const EMAIL_PACKS = {
     "body": "Hi,\n\nI'm John's mother. My Civic was parked outside when all this happened and it was damaged too. The insurance company keeps calling me about it.\n\nJohn says your firm handles everything. Is my car part of his case, or do I need to do something myself? Nobody has sent me anything to sign.\n\nMargaret Doe"
    },
    {
-    "from": "IT Help Desk <it@lshlawgroup.example>",
+    "from": "IT Help Desk <it@tvclawgroup.example>",
     "subject": "Scheduled password reset — Friday (use the intranet as usual)",
     "time": "7:10 AM",
     "label": "Internal / Team",
@@ -209,7 +209,7 @@ const EMAIL_PACKS = {
     "redFlags": []
    },
    {
-    "from": "IT Security Team <security@lsh-support-verify.com>",
+    "from": "IT Security Team <security@tvc-support-verify.com>",
     "subject": "URGENT: Your Mailbox Storage Is Full",
     "time": "8:47 AM",
     "body": "Your mailbox has exceeded its storage limit. Click below immediately to verify your account, or you will lose access to your email within 24 hours.\n\n{{LINK:Verify My Account Now}}\n\nIT Security Team",

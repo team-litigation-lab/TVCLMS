@@ -1,4 +1,4 @@
-/* Virtual Circle Nexus — shared navigation.
+/* The Virtual Circle VA Bootcamp — shared navigation.
    Every portal page shows the same links (Home, Virtual Circle Academy Index, Blueprint)
    plus a Back button. Virtual Circle Elev8 and Virtual Circle Atlas aren't in the top bar:
    they open from the Home page and Virtual Circle Academy Index. Portal pages open in the
@@ -80,10 +80,10 @@ const PortalNav = {
         return `<button type="button" class="pn-pill${active === 'orient' ? ' on' : ''}" aria-haspopup="true" aria-expanded="false" onclick="PortalNav.toggleMenu(this, event)" title="The Platform Blueprint, and every program's and tool's own blueprint">Blueprint ▾</button><div class="pn-menu">${items}</div>`;
     },
     // 👁 Switch view: an admin sees Virtual Circle Academy Index as a trainee does (this tab only).
-    traineeView() { try { return sessionStorage.getItem('LSH_VIEW_AS') === 'trainee'; } catch (e) { return false; } },
+    traineeView() { try { return sessionStorage.getItem('TVC_VIEW_AS') === 'trainee'; } catch (e) { return false; } },
     switchView() {
         const tv = PortalNav.traineeView();
-        try { if (tv) sessionStorage.removeItem('LSH_VIEW_AS'); else sessionStorage.setItem('LSH_VIEW_AS', 'trainee'); } catch (e) {}
+        try { if (tv) sessionStorage.removeItem('TVC_VIEW_AS'); else sessionStorage.setItem('TVC_VIEW_AS', 'trainee'); } catch (e) {}
         if (location.pathname === '/programs.html') location.reload(); else location.href = '/programs.html';
     },
     // The admin top bar. active: 'orient' | 'sys' | 'monitor' | 'attendance' | 'referrals'; opts.back as in html()
@@ -98,7 +98,7 @@ const PortalNav = {
         // it goes on those pages, and the smoke test wants the Back button on every page.
         const tv = PortalNav.traineeView();
         return back
-            + (PortalNav.isMain(backTo) ? '' : pill('home', '/index.html?stay=1', '🏠 Main Portal', 'The Virtual Circle Nexus landing page'))
+            + (PortalNav.isMain(backTo) ? '' : pill('home', '/index.html?stay=1', '🏠 Main Portal', 'The Virtual Circle VA Bootcamp landing page'))
             + (opts.blueprintMenu ? PortalNav.blueprintMenuHtml(active, '/blueprint.html?track=admin')
                 : pill('orient', '/blueprint.html?track=admin', 'Blueprint', 'The Platform Blueprint: how the portal works, for screen sharing'))
             + pill('sys', '/system.html', 'System Management <b class="pn-reg-badge" id="idx-reg-badge"></b>', 'Master Control: access, AI usage, feedback, referrals, GitHub and Cloudflare, the Blueprint')
@@ -117,7 +117,7 @@ const PortalNav = {
         const back = backTo ? `<a class="pn-back" onclick="PortalNav.back('${backTo}')" title="Go back">← Back</a>` : '';
         // As in adminHtml: no Home pill beside a Back button that already goes there.
         return back
-            + (PortalNav.isMain(backTo) ? '' : pill('home', '/index.html?stay=1', 'Home', 'The Virtual Circle Nexus main page'))
+            + (PortalNav.isMain(backTo) ? '' : pill('home', '/index.html?stay=1', 'Home', 'The Virtual Circle VA Bootcamp main page'))
             + pill('orient', '/blueprint.html', 'Blueprint', 'The Platform Blueprint: how the portal works')
             + (opts.signedIn
                 ? pill('decks', '/decks/', 'Training Decks', 'Every training deck, in The Virtual Circle look')
@@ -127,9 +127,9 @@ const PortalNav = {
     },
     // app.js's logoutSession where the page loads it; otherwise the same steps by hand.
     logout() {
-        try { sessionStorage.removeItem('LSH_VIEW_AS'); } catch (e) {}
+        try { sessionStorage.removeItem('TVC_VIEW_AS'); } catch (e) {}
         if (typeof logoutSession === 'function') return logoutSession();
-        try { sessionStorage.removeItem('LSH_SESSION_V1'); localStorage.removeItem('LSH_SESSION_V1'); } catch (e) {}
+        try { sessionStorage.removeItem('TVC_SESSION_V1'); localStorage.removeItem('TVC_SESSION_V1'); } catch (e) {}
         Promise.race([fetch('/api/logout', { method: 'POST', credentials: 'include' }).catch(() => {}), new Promise(r => setTimeout(r, 2500))])
             .then(() => { location.href = '/index.html?stay=1'; });
     },
@@ -230,35 +230,35 @@ window.addEventListener('scroll', () => PortalNav.closeMenus(), true);
     }
     if (document.body) start(); else document.addEventListener('DOMContentLoaded', start);
 })();
-// The standard footer on every portal page: one copyright line, the same everywhere (theme.css .lsh-footer).
+// The standard footer on every portal page: one copyright line, the same everywhere (theme.css .tvc-footer).
 // Not inside a course's frame, where the course's own page is the one with the footer.
 (function () {
     function addFooter() {
-        if (PortalNav.embedded() || document.querySelector('.lsh-footer')) return;
+        if (PortalNav.embedded() || document.querySelector('.tvc-footer')) return;
         const f = document.createElement('footer');
-        f.className = 'lsh-footer'; f.setAttribute('role', 'contentinfo');
+        f.className = 'tvc-footer'; f.setAttribute('role', 'contentinfo');
         f.textContent = '\u00a9 ' + new Date().getFullYear() + ' The Virtual Circle. All Rights Reserved.';
         document.body.appendChild(f);
     }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', addFooter); else addFooter();
 })();
-// The standard Virtual Circle logo leads each page's hero card instead of sitting in the top bar (theme.css .lsh-hero-logo).
+// The standard Virtual Circle logo leads each page's hero card instead of sitting in the top bar (theme.css .tvc-hero-logo).
 // The first hero on the page gets it: a simulator's or a Portal page's .sim-hero, or the Blueprint's .or-head. A
-// page with no hero card (Virtual Circle Academy Index, the dashboard) keeps the logo in its top bar. body.lsh-logo-in-hero tells
+// page with no hero card (Virtual Circle Academy Index, the dashboard) keeps the logo in its top bar. body.tvc-logo-in-hero tells
 // theme.css to take the logo out of the bar. Run again when a page draws its hero after load.
 (function () {
-    function heroLogo() { return;   // no logo in this copy
+    function heroLogo() { return;   // no logo on this platform
 
         if (PortalNav.embedded()) return;
         const hero = document.querySelector('.sim-hero, .or-head');
-        if (!hero || hero.querySelector(':scope > .lsh-hero-logo')) return;
+        if (!hero || hero.querySelector(':scope > .tvc-hero-logo')) return;
         const img = document.createElement('img');
-        img.className = 'lsh-hero-logo'; img.src = '/lsh-logo-dark.svg'; img.alt = 'The Virtual Circle'; img.width = 646; img.height = 397;   // the logo made for dark backgrounds: white outline and wordmark
+        img.className = 'tvc-hero-logo'; img.src = '/tvc-logo-dark.svg'; img.alt = 'The Virtual Circle'; img.width = 646; img.height = 397;   // the logo made for dark backgrounds: white outline and wordmark
         hero.insertBefore(img, hero.firstChild);
-        hero.classList.add('has-lsh-logo');
-        document.body.classList.add('lsh-logo-in-hero');
+        hero.classList.add('has-tvc-logo');
+        document.body.classList.add('tvc-logo-in-hero');
         // a narrow hero (a simulator's side panel, 264px): the logo above the text, not beside it squeezing the text to a sliver
-        const fit = () => hero.classList.toggle('lsh-logo-stack', hero.getBoundingClientRect().width < 560);
+        const fit = () => hero.classList.toggle('tvc-logo-stack', hero.getBoundingClientRect().width < 560);
         fit(); if (window.ResizeObserver) new ResizeObserver(fit).observe(hero); else window.addEventListener('resize', fit);
     }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', heroLogo); else heroLogo();

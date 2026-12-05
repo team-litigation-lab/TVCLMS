@@ -1,5 +1,5 @@
 /* ============================================================================
-   Virtual Circle Nexus — gradient / futuristic accent layer.
+   The Virtual Circle VA Bootcamp — gradient / futuristic accent layer.
 
    Loaded LAST on every page, after that page's own stylesheet and its inline
    <style>, so these rules win on source order without needing !important or
@@ -660,7 +660,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
    line along its top, the text large and light enough to read at a glance.
    flex-shrink:0 so a page laid out as one full-height column (Virtual Circle Academy
    Index, the dashboard) keeps it whole at the foot of the screen. */
-.lsh-footer {
+.tvc-footer {
     position: relative; z-index: 2; flex-shrink: 0;
     width: 100%; box-sizing: border-box;
     display: flex; align-items: center; justify-content: center;
@@ -670,51 +670,51 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
     font: 600 14.5px/1.4 'IBM Plex Sans', Arial, Helvetica, sans-serif; letter-spacing: .02em;
 }
 /* the sign-in pages: the panel is the whole screen, so the footer sits on its foot */
-body.auth-uni .lsh-footer { position: fixed; left: 0; right: 0; bottom: 0; z-index: 3; }
+body.auth-uni .tvc-footer { position: fixed; left: 0; right: 0; bottom: 0; z-index: 3; }
 body.auth-uni .auth-form-side { padding-bottom: 92px; }
 body.auth-uni { background: #0b1f5e; }
 body.auth-uni .auth-visual { justify-content: flex-start; padding-bottom: 96px; }
 body.auth-uni .visual-copy { margin: auto 0; }
 /* a long form (Registration) and any phone: the page scrolls, so the footer ends the page instead of covering the form */
-body.auth-uni[data-role="register"] .lsh-footer { position: relative; }
+body.auth-uni[data-role="register"] .tvc-footer { position: relative; }
 body.auth-uni[data-role="register"] .auth-form-side { padding-bottom: 48px; }
 @media (max-width: 860px) {
-    body.auth-uni .lsh-footer { position: relative; }
+    body.auth-uni .tvc-footer { position: relative; }
     body.auth-uni .auth-form-side { padding-bottom: 40px; }
 }
-@media (max-width: 560px) { .lsh-footer { font-size: 13px; padding: 11px 14px; } }
-@media print { .lsh-footer { background: none; color: #334155; border-top: 1px solid #cbd5e1; } }
+@media (max-width: 560px) { .tvc-footer { font-size: 13px; padding: 11px 14px; } }
+@media print { .tvc-footer { background: none; color: #334155; border-top: 1px solid #cbd5e1; } }
 
 /* ---------- the logo in the hero card, and one slim top bar ---------- */
 /* The standard Virtual Circle logo leads each page's hero card (portal-nav.js puts it there), at one size everywhere, straight on
    the hero with no plate behind it. It sits at
    the hero's left edge, centred top to bottom, and the hero's own content moves over by the logo's width: nothing
    inside the hero is rearranged, and the hero is at least as tall as the logo. */
-.lsh-hero-logo { display: block; height: 100px; width: auto; }
-.sim-hero.has-lsh-logo { position: relative; padding-left: 222px !important; min-height: 132px; }
-.sim-hero.has-lsh-logo > .lsh-hero-logo { position: absolute; left: 28px; top: 50%; transform: translateY(-50%); z-index: 1; }
-.or-head.has-lsh-logo { align-items: center; }
-.or-head.has-lsh-logo > .lsh-hero-logo { margin-right: 12px; }
+.tvc-hero-logo { display: block; height: 100px; width: auto; }
+.sim-hero.has-tvc-logo { position: relative; padding-left: 222px !important; min-height: 132px; }
+.sim-hero.has-tvc-logo > .tvc-hero-logo { position: absolute; left: 28px; top: 50%; transform: translateY(-50%); z-index: 1; }
+.or-head.has-tvc-logo { align-items: center; }
+.or-head.has-tvc-logo > .tvc-hero-logo { margin-right: 12px; }
 /* tablets: a step smaller; phones: the logo sits above the hero's text instead of beside it */
 @media (max-width: 1000px) {
-    .lsh-hero-logo { height: 80px; }
-    .sim-hero.has-lsh-logo { padding-left: 184px !important; min-height: 112px; }
-    .sim-hero.has-lsh-logo > .lsh-hero-logo { left: 22px; }
+    .tvc-hero-logo { height: 80px; }
+    .sim-hero.has-tvc-logo { padding-left: 184px !important; min-height: 112px; }
+    .sim-hero.has-tvc-logo > .tvc-hero-logo { left: 22px; }
 }
 /* a narrow hero (a simulator's side panel): the logo above the hero's text, centred, a step smaller */
-.sim-hero.has-lsh-logo.lsh-logo-stack { padding-left: 18px !important; min-height: 0; }
-.sim-hero.has-lsh-logo.lsh-logo-stack > .lsh-hero-logo { position: static; transform: none; height: 64px; margin: 0 auto 12px; align-self: center; flex: none; }
+.sim-hero.has-tvc-logo.tvc-logo-stack { padding-left: 18px !important; min-height: 0; }
+.sim-hero.has-tvc-logo.tvc-logo-stack > .tvc-hero-logo { position: static; transform: none; height: 64px; margin: 0 auto 12px; align-self: center; flex: none; }
 @media (max-width: 560px) {
     /* a phone: no logo in the hero card (the trainer: "no need for this"), so the hero's text has the card's full width */
-    .sim-hero.has-lsh-logo > .lsh-hero-logo, .or-head.has-lsh-logo > .lsh-hero-logo { display: none !important; }
-    .sim-hero.has-lsh-logo { padding-left: 20px !important; min-height: 0; }
+    .sim-hero.has-tvc-logo > .tvc-hero-logo, .or-head.has-tvc-logo > .tvc-hero-logo { display: none !important; }
+    .sim-hero.has-tvc-logo { padding-left: 20px !important; min-height: 0; }
 }
 
 /* One compact top bar on every page. Where the hero carries the logo the bar drops it (and the slate panel that
    was there to light it); Virtual Circle Academy Index, with no hero, keeps a smaller logo in the same slim bar. */
 .sim-top, .idx-top { padding-top: 8px; padding-bottom: 8px; min-height: 60px; align-items: center; }
-body.lsh-logo-in-hero .sim-top .sim-brand img { display: none; }
-body.lsh-logo-in-hero .sim-top .sim-brand { gap: 0; }
+body.tvc-logo-in-hero .sim-top .sim-brand img { display: none; }
+body.tvc-logo-in-hero .sim-top .sim-brand { gap: 0; }
 /* The one Virtual Circle logo is the one made for dark backgrounds (white outline and wordmark), so the light slate panel the
    bars used to light the old logo goes everywhere, the landing page's nav included. */
 .sim-top::before, .idx-top::before, nav::before { display: none !important; }

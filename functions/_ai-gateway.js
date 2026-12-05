@@ -136,7 +136,11 @@ const MODELS = ['gemini-3.5-flash-lite', 'gemini-3.8-flash', 'gemini-3.6-flash',
 let turn = Math.floor(Math.random() * 1000);
 
 async function viaRelay(env, { system, messages, json, maxTokens, signal }) {
-    const r = await fetch(env.AI_RELAY_URL || 'https://ea-pa-training.legalsupporthelp.workers.dev/api/ai-relay', {
+    // AI_RELAY_URL, else the EA / PA course on COURSE_DOMAIN (see courseUrl in _utils.js); neither set: no relay.
+    const dom = String(env.COURSE_DOMAIN || '').trim().replace(/^https?:\/\//i, '').replace(/^\.+|\/+$/g, '');
+    const at = env.AI_RELAY_URL || (/^[a-z0-9.-]+$/i.test(dom) ? `https://ea-pa-training.${dom}/api/ai-relay` : '');
+    if (!at) throw new Error('AI relay not set up (AI_RELAY_URL or COURSE_DOMAIN)');
+    const r = await fetch(at, {
         method: 'POST', signal,
         headers: { 'Content-Type': 'application/json', 'X-Relay-Key': env.AI_RELAY_SECRET },
         body: JSON.stringify({

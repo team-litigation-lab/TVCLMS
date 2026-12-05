@@ -15,7 +15,7 @@ const isPreviewHost = (host) => /\.pages\.dev$/.test(host) && host.split('.').le
 async function guard(request, env) {
     const auth = await requireSession(request, env, { adminOnly: true });
     if (!auth.ok) return { res: auth.response };
-    if (!env.COURSE_KV) return { res: json({ success: false, connected: false, error: 'Course data isn’t connected yet: add the COURSE_KV binding (the courses’ LSH_KV namespace) to this Pages project.' }, 200, noStore) };
+    if (!env.COURSE_KV) return { res: json({ success: false, connected: false, error: 'Course data isn’t connected yet: add the COURSE_KV binding (the courses’ TVC_KV namespace) to this Pages project.' }, 200, noStore) };
     return { auth };
 }
 

@@ -1,4 +1,4 @@
-import { requireSession } from '../_utils.js';
+import { requireSession, courseUrl } from '../_utils.js';
 import { makeTicket, SSO_PROGRAMS } from './launch.js';
 
 // Admin-only: does each program accept the Portal's sign-in ticket?
@@ -27,9 +27,11 @@ export async function onRequestGet({ request, env }) {
     if (!auth.ok) return auth.response;
     const secret = String(env.PORTAL_SSO_SECRET || '').trim();
     const rows = [];
-    for (const [key, url] of Object.entries(SSO_PROGRAMS)) {
+    for (const [key, at] of Object.entries(SSO_PROGRAMS)) {
         let result;
-        if (!secret) result = ['PORTAL HAS NO SECRET', 'bad', 'PORTAL_SSO_SECRET isn\'t set on the Portal (Production), or the Portal hasn\'t been redeployed since it was added.'];
+        const url = courseUrl(env, at);
+        if (!url) result = ['NOT SET UP', 'warn', 'COURSE_DOMAIN isn\'t set on the Portal, so it doesn\'t know where this program is.'];
+        else if (!secret) result = ['PORTAL HAS NO SECRET', 'bad', 'PORTAL_SSO_SECRET isn\'t set on the Portal (Production), or the Portal hasn\'t been redeployed since it was added.'];
         else {
             try {
                 const ticket = await makeTicket(secret, { system: true, aud: key });

@@ -24,14 +24,14 @@ sql.exec(`CREATE TABLE users (id INTEGER PRIMARY KEY AUTOINCREMENT, username TEX
     CREATE TABLE site_state (id INTEGER PRIMARY KEY, locked INTEGER, locked_by_batch TEXT, paused INTEGER);`);
 const kv = new Map();
 const env = { DB: d1(sql), TRAINING_DB: d1(sql), COURSE_KV: { get: async (k) => kv.has(k) ? kv.get(k) : null, put: async (k, v) => { kv.set(k, v); } }, SESSION_SECRET: 'ci-secret' };
-const cookie = async (username, userType) => 'lsh_session=' + await createSessionToken({ username, userType, fullName: username, batchId: 'B100526' }, env.SESSION_SECRET);
+const cookie = async (username, userType) => 'tvc_session=' + await createSessionToken({ username, userType, fullName: username, batchId: 'B100526' }, env.SESSION_SECRET);
 const post = async (body, c) => {
     const r = await onRequestPost({ request: new Request('https://portal.test/api/sim-results', { method: 'POST', headers: { 'Content-Type': 'application/json', cookie: c }, body: JSON.stringify(body) }), env });
     return { status: r.status, data: await r.json() };
 };
 const jamie = await cookie('jcruz', 'Trainee');
 // opened from the Foundational course, with someone else's name typed earlier in this browser
-let r = await post({ simulator: 'Google Calendar', scenario: 'Attorney Rivera', score: 72, summary: 'ok', who: { name: 'Lei Abut', batch: 'B250926', program: 'FT' } }, jamie);
+let r = await post({ simulator: 'Google Calendar', scenario: 'Attorney Rivera', score: 72, summary: 'ok', who: { name: 'Ana Cruz', batch: 'B250926', program: 'FT' } }, jamie);
 if (r.status !== 200 || r.data.course !== 'ft:simresults:jamie-cruz--b100526') fail(`the result didn't reach the course's store: ${JSON.stringify(r)}`);
 const row = sql.prepare(`SELECT username, full_name FROM simulator_results ORDER BY id DESC LIMIT 1`).get();
 if (row.username !== 'jcruz') fail(`the Portal saved it under ${row.username}, not the signed-in trainee`);
@@ -40,7 +40,7 @@ await post({ simulator: 'Google Calendar', scenario: 'Attorney Rivera', score: 6
 const rec = JSON.parse(kv.get('ft:simresults:jamie-cruz--b100526') || 'null');
 if (!rec || rec.results.length !== 3 || rec.best['Google Calendar'].score !== 90 || rec.best['Google Calendar'].count !== 3) fail(`the course record: ${JSON.stringify(rec)}`);
 // read back under the same identity it was written under: the trainee's own rows, the trainer's list, and the course id a
-// graded call from the Call Sim (LSH CommX) uses for the same person (so a score and a call meet on one trainee record).
+// graded call from the Call Sim (TVC CommX) uses for the same person (so a score and a call meet on one trainee record).
 {
     const mine = await onRequestGet({ request: new Request('https://portal.test/api/sim-results', { headers: { cookie: jamie } }), env });
     const d = await mine.json();

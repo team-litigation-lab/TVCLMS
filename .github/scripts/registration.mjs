@@ -40,7 +40,7 @@ else if (!/^pbkdf2:/.test(row.password)) fail('the password was not hashed');
 // 2. the same password signs in, once an admin approves — no password edit in between
 sql.prepare("UPDATE users SET status = 'Approved' WHERE username = 'nia'").run();
 r = await post(login, { portalMode: 'Trainee', username: 'nia', password: signUp().password });
-if (r.status !== 200 || !/lsh_session=/.test(r.cookie)) fail(`the password just registered with doesn't sign in: ${r.status} ${JSON.stringify(r.data)}`);
+if (r.status !== 200 || !/tvc_session=/.test(r.cookie)) fail(`the password just registered with doesn't sign in: ${r.status} ${JSON.stringify(r.data)}`);
 r = await post(login, { portalMode: 'Trainee', username: 'nia', password: 'Tr@ining2026' });
 if (r.status === 200 || r.cookie) fail('a wrong password signed in');
 

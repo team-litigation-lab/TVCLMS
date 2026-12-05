@@ -7,7 +7,7 @@ import fs from 'fs';
 import os from 'os';
 import path from 'path';
 import { pathToFileURL } from 'url';
-let s=fs.readFileSync('functions/api/calsim.js','utf8').replace("import { json, requireSession } from '../_utils.js';","const json=(d,s=200)=>new Response(JSON.stringify(d),{status:s,headers:{'Content-Type':'application/json'}});let CUR=null;const requireSession=async()=>CUR?{ok:true,session:CUR}:{ok:false,response:json({success:false},401)};globalThis.__setSession=(x)=>{CUR=x};");
+let s=fs.readFileSync('functions/api/calsim.js','utf8').replace("import { json, requireSession, courseUrl } from '../_utils.js';", "const courseUrl=(e,u)=>e&&e.COURSE_DOMAIN?u.replace('COURSE_DOMAIN',e.COURSE_DOMAIN):'';"+"const json=(d,s=200)=>new Response(JSON.stringify(d),{status:s,headers:{'Content-Type':'application/json'}});let CUR=null;const requireSession=async()=>CUR?{ok:true,session:CUR}:{ok:false,response:json({success:false},401)};globalThis.__setSession=(x)=>{CUR=x};");
 const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'cs-'));fs.writeFileSync(path.join(tmp,'calsim.mjs'),s);
 const m=await import(pathToFileURL(path.join(tmp,'calsim.mjs')).href);
 const sql=new DatabaseSync(':memory:');

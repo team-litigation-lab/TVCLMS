@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Virtual Circle Academy Index — Virtual Circle Nexus</title>
+<title>Virtual Circle Academy Index — The Virtual Circle VA Bootcamp</title>
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -477,7 +477,7 @@
     /* A short desktop screen: the footer, the tool banners and the gaps between the groups give up a little height,
        so the cards keep their 34px pills and the page still fits one screen. */
     @media (min-width: 1001px) and (min-height: 700px) and (max-height: 800px) {
-        body .lsh-footer { padding-top: 5px; padding-bottom: 5px; font-size: 13px; }
+        body .tvc-footer { padding-top: 5px; padding-bottom: 5px; font-size: 13px; }
         .sim-banner-row { margin-bottom: 5px; }
         .sim-banner-row .sim-banner { padding-top: 4px; padding-bottom: 4px; }
         .sim-banner-row .sim-banner-ic { width: 28px; height: 28px; }
@@ -514,10 +514,10 @@
     (function () {
         try {
             [sessionStorage, localStorage].forEach(function (st) {
-                const raw = st.getItem('LSH_SESSION_V1');
+                const raw = st.getItem('TVC_SESSION_V1');
                 if (!raw || raw === 'null') return;
                 const s = JSON.parse(raw);
-                if (!s || (s.userType !== 'Admin' && s.userType !== 'Trainee')) st.removeItem('LSH_SESSION_V1');
+                if (!s || (s.userType !== 'Admin' && s.userType !== 'Trainee')) st.removeItem('TVC_SESSION_V1');
             });
         } catch (e) {}
     })();
@@ -530,7 +530,7 @@
     <div class="top-ticker-mini" id="announcement-ticker">
         <span class="tag" id="announcement-tag">Announcement:</span>
         <div class="ticker-viewport">
-            <div class="ticker-track" id="ticker-track"><span id="ticker-text">Welcome to Virtual Circle Nexus.</span></div>
+            <div class="ticker-track" id="ticker-track"><span id="ticker-text">Welcome to The Virtual Circle VA Bootcamp.</span></div>
         </div>
     </div>
     <div class="top-clock">
@@ -706,7 +706,7 @@
     // legal industry a little at a time without leaving their training. A Terminologies card asks what its term means;
     // the answer (a short paragraph: what to do, why, and a tip) shows with the question (no Reveal button).
     function openDailyDigest() {
-        const F = window.LSH_FLASHCARDS; if (!F) return;
+        const F = window.TVC_FLASHCARDS; if (!F) return;
         let pop = document.getElementById('dd-pop');
         if (!pop) {
             pop = document.createElement('div'); pop.id = 'dd-pop'; pop.setAttribute('role', 'dialog'); pop.setAttribute('aria-modal', 'true'); pop.setAttribute('aria-labelledby', 'dd-title');

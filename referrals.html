@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Referrals — Virtual Circle Nexus</title>
+<title>Referrals — The Virtual Circle VA Bootcamp</title>
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -43,14 +43,14 @@
     // Admins only (the API checks the session too). Anyone else goes to admin sign-in.
     (function () {
         try {
-            const raw = sessionStorage.getItem('LSH_SESSION_V1') || localStorage.getItem('LSH_SESSION_V1');
+            const raw = sessionStorage.getItem('TVC_SESSION_V1') || localStorage.getItem('TVC_SESSION_V1');
             const s = raw && raw !== 'null' ? JSON.parse(raw) : null;
             if (!s || s.userType !== 'Admin') window.location.replace('/admin-login.html');
         } catch (e) { window.location.replace('/admin-login.html'); }
     })();
 </script>
 <div class="sim-top">
-    <a class="sim-brand" href="/programs.html"><span>Virtual Circle Nexus<small>Referrals</small></span></a>
+    <a class="sim-brand" href="/programs.html"><span>The Virtual Circle VA Bootcamp<small>Referrals</small></span></a>
     <div class="sim-nav">
         <script>document.write(PortalNav.adminHtml('referrals', { back: '/programs.html' }));</script>
     </div>
@@ -158,7 +158,7 @@ function downloadCsv() {
     const csv = [cols.join(',')].concat(shown().map(r => cols.map(c => cell(r[c])).join(','))).join('\r\n');
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob(['﻿' + csv], { type: 'text/csv' }));
-    a.download = `lsh-referrals-${new Date().toISOString().slice(0, 10)}.csv`; a.click();
+    a.download = `tvc-referrals-${new Date().toISOString().slice(0, 10)}.csv`; a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
 load();

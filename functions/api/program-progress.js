@@ -6,7 +6,7 @@ import { personKeyOf } from './call-results.js';
 // All-program trainee progress and feedback for admins (/progress.html).
 //
 // Each training program keeps its own trainees in the shared Cloudflare KV
-// namespace the course Workers use (LSH_KV). This reads it through the
+// namespace the course Workers use (TVC_KV). This reads it through the
 // COURSE_KV binding (wrangler.toml) and returns one summary row per trainee
 // per program, with:
 //   - the trainer's day-by-day feedback to that trainee (course key feedback:<id>)
@@ -36,15 +36,15 @@ import { personKeyOf } from './call-results.js';
 const PROGRAMS = [
     // (Standard Foundational Training's dayProgress is kept per lesson, 1 to 8: its 16 schedule days teach 8 lessons, and its
     // certificate is 8 of 8. The old Lesson 9, Lien Negotiator, left the programme. Platform QA 2026-11-19, FT finding 2.)
-    { id: 'ft', label: 'Standard Foundational Training', prefix: 'ft:', days: 8, unit: 'lessons', url: 'https://foundational-training.legalsupporthelp.workers.dev/' },
-    { id: 'eapa', label: 'EA / PA Training', prefix: '', days: 10, url: 'https://ea-pa-training.legalsupporthelp.workers.dev/' },
-    { id: 'cm', label: 'Case Management Training', prefix: 'cm:', days: 5, dayIds: [11, 12, 13, 14, 15], url: 'https://case-management-training.legalsupporthelp.workers.dev/' },
-    { id: 'pd', label: 'PD Claims Training', prefix: 'pd:', days: 5, url: 'https://propertydamageclaimstraining.legalsupporthelp.workers.dev/' },
-    { id: 'md', label: 'Medsum & Demand Training', prefix: 'md:', days: 5, url: 'https://medsumanddemandtraining.legalsupporthelp.workers.dev/' },
-    { id: 'ln', label: 'Lien Negotiator Training', prefix: 'ln:', days: 3, url: 'https://liennegotiatortraining.legalsupporthelp.workers.dev/' },
-    { id: 'cs', label: 'Closing Specialist Training', prefix: 'cs:', days: 5, url: 'https://closingspecialisttraining.legalsupporthelp.workers.dev/' },
-    { id: 'hs', label: 'Health Subrogation Training', prefix: 'hs:', days: 5, url: 'https://healthsubrotraining.legalsupporthelp.workers.dev/' },
-    { id: 'lv', label: 'Lien Verification Training', prefix: 'lv:', days: 3, url: 'https://lienverificationtraining.legalsupporthelp.workers.dev/' }
+    { id: 'ft', label: 'Standard Foundational Training', prefix: 'ft:', days: 8, unit: 'lessons', url: 'https://foundational-training.COURSE_DOMAIN/' },
+    { id: 'eapa', label: 'EA / PA Training', prefix: '', days: 10, url: 'https://ea-pa-training.COURSE_DOMAIN/' },
+    { id: 'cm', label: 'Case Management Training', prefix: 'cm:', days: 5, dayIds: [11, 12, 13, 14, 15], url: 'https://case-management-training.COURSE_DOMAIN/' },
+    { id: 'pd', label: 'PD Claims Training', prefix: 'pd:', days: 5, url: 'https://propertydamageclaimstraining.COURSE_DOMAIN/' },
+    { id: 'md', label: 'Medsum & Demand Training', prefix: 'md:', days: 5, url: 'https://medsumanddemandtraining.COURSE_DOMAIN/' },
+    { id: 'ln', label: 'Lien Negotiator Training', prefix: 'ln:', days: 3, url: 'https://liennegotiatortraining.COURSE_DOMAIN/' },
+    { id: 'cs', label: 'Closing Specialist Training', prefix: 'cs:', days: 5, url: 'https://closingspecialisttraining.COURSE_DOMAIN/' },
+    { id: 'hs', label: 'Health Subrogation Training', prefix: 'hs:', days: 5, url: 'https://healthsubrotraining.COURSE_DOMAIN/' },
+    { id: 'lv', label: 'Lien Verification Training', prefix: 'lv:', days: 3, url: 'https://lienverificationtraining.COURSE_DOMAIN/' }
 ];
 
 // Workers KV allows 1,000 operations per request. Stay under it; if a very
@@ -338,7 +338,7 @@ export async function onRequestGet({ request, env }) {
     const kv = env.COURSE_KV;
     if (!kv) {
         return json({ ...base, connected: false, trainees: [], traineeFeedback: [],
-            note: 'Course data isn’t connected yet: add the COURSE_KV binding (the courses’ LSH_KV namespace) to this Pages project.' }, 200, noStore);
+            note: 'Course data isn’t connected yet: add the COURSE_KV binding (the courses’ TVC_KV namespace) to this Pages project.' }, 200, noStore);
     }
     try {
         const ctx = makeKv(kv);

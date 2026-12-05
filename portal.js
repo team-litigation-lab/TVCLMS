@@ -98,8 +98,8 @@ function attemptLogin(switched) {
         // An empty password is sent anyway: an account still waiting for its first password (a new trainer's)
         // has none to type, and the server answers SET_PASSWORD. Anyone else is told to enter both.
         payload = { username: usernameInput, password: passwordInput, portalMode: currentPortalMode };
-        // 🔐 the @legalsupporthelp.com Google sign-in (google-gate.js), when the Portal asks for it
-        const G = window.LSHGoogle;
+        // 🔐 the @example.com Google sign-in (google-gate.js), when the Portal asks for it
+        const G = window.TVCGoogle;
         if (G && G.required) {
             if (!G.credential) {
                 if (loginMsgDiv) { loginMsgDiv.innerText = `First sign in with your @${G.domain} Google account (Step 1 above).`; loginMsgDiv.className = "auth-msg error"; loginMsgDiv.style.display = ""; }
@@ -167,8 +167,8 @@ function attemptLogin(switched) {
                 window.location.href = next;
             }, 900);
         } else if (/^GOOGLE_/.test(data.code || '')) {
-            // 🔐 not a @legalsupporthelp.com Google account (or the sign-in expired): Step 1 again, with why
-            if (window.LSHGoogle) window.LSHGoogle.reset(data.error, data.email);
+            // 🔐 not a @example.com Google account (or the sign-in expired): Step 1 again, with why
+            if (window.TVCGoogle) window.TVCGoogle.reset(data.error, data.email);
             if (loginMsgDiv) { loginMsgDiv.className = "auth-msg error"; loginMsgDiv.innerText = data.error || "Sign in with your Google account first."; }
             playSound('loginError');
         } else if (data.code === 'SET_PASSWORD') {
@@ -537,7 +537,7 @@ function applyAlertData(data) {
         // stay dismissed until an admin sets a genuinely new one (a
         // different data.id), not just until the next reload.
         let dismissedId = null;
-        try { dismissedId = localStorage.getItem('LSH_ALERT_DISMISSED_ID'); } catch (e) { /* storage unavailable: the in-memory fallback below still holds */ }
+        try { dismissedId = localStorage.getItem('TVC_ALERT_DISMISSED_ID'); } catch (e) { /* storage unavailable: the in-memory fallback below still holds */ }
         if (dismissedId === String(data.id) || (__alertDismissedId != null && String(__alertDismissedId) === String(data.id))) { __alertDismissedId = data.id; return; }
 
         const textEl = document.getElementById('alert-overlay-text');
@@ -580,7 +580,7 @@ function dismissAlertLocally() {
     if (overlay) overlay.classList.remove('open');
     __alertDismissedId = __lastShownAlertId;
     if (__lastShownAlertId !== null && __lastShownAlertId !== undefined) {
-        try { localStorage.setItem('LSH_ALERT_DISMISSED_ID', String(__lastShownAlertId)); } catch (e) { /* storage unavailable — dismissal still holds for this page load via __alertDismissedId */ }
+        try { localStorage.setItem('TVC_ALERT_DISMISSED_ID', String(__lastShownAlertId)); } catch (e) { /* storage unavailable — dismissal still holds for this page load via __alertDismissedId */ }
     }
 }
 
@@ -972,10 +972,10 @@ async function pollLive() {
    An Admin / Trainer registration is the Master Account's to decide, so only the Master Account sees those.
    ===================================================================== */
 const ApprovalPopup = (() => {
-    const ID = 'lshApprovalPopup';
+    const ID = 'tvcApprovalPopup';
     const esc = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     const onLanding = () => /^\/(index(\.html)?)?$/.test(location.pathname);
-    const traineeView = () => { try { return sessionStorage.getItem('LSH_VIEW_AS') === 'trainee'; } catch (e) { return false; } };
+    const traineeView = () => { try { return sessionStorage.getItem('TVC_VIEW_AS') === 'trainee'; } catch (e) { return false; } };
     const toast = (m, t) => { if (typeof showToast === 'function') showToast(m, t); };
     const title = (n) => `⏳ New registration${n === 1 ? '' : 's'} waiting for approval (${n})`;
 

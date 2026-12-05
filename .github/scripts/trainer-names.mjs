@@ -25,17 +25,17 @@ sql.exec(`CREATE TABLE users (id INTEGER PRIMARY KEY AUTOINCREMENT, first_name T
     CREATE TABLE lectures (id INTEGER PRIMARY KEY AUTOINCREMENT, title TEXT, created_by TEXT, created_at TEXT);
     INSERT INTO users (first_name, last_name, user_type, username, status) VALUES ('Matt', 'G', 'Admin', 'MattG', 'Approved'), ('Nia', 'N', 'Trainee', 'nia', 'Approved');
     INSERT INTO heartbeats (username, last_seen) VALUES ('nia', datetime('now')), ('MattG', datetime('now'));
-    INSERT INTO pings (text, target, fired_at, by) VALUES ('Hi all', 'ALL', datetime('now'), 'MattG'), ('From master', 'ALL', datetime('now'), 'LSHADMIN123');
+    INSERT INTO pings (text, target, fired_at, by) VALUES ('Hi all', 'ALL', datetime('now'), 'MattG'), ('From master', 'ALL', datetime('now'), 'TVCADMIN123');
     INSERT INTO lectures (title, created_by, created_at) VALUES ('Intro', 'MattG', datetime('now'));`);
 const env = { DB: d1(sql), TRAINING_DB: d1(sql), SESSION_SECRET: 'ci-secret' };
-const as = async (who, type) => 'lsh_session=' + await createSessionToken({ sub: 1, username: who, batchId: '', userType: type, fullName: who }, env.SESSION_SECRET);
+const as = async (who, type) => 'tvc_session=' + await createSessionToken({ sub: 1, username: who, batchId: '', userType: type, fullName: who }, env.SESSION_SECRET);
 const get = async (mod, cookie) => { const r = await mod.onRequestGet({ request: new Request('https://x/api', { headers: { Cookie: cookie } }), env }); return r.json(); };
 
 let r = await get(pings, await as('nia', 'Trainee'));
 if (!r.success) fail('trainee could not read pings: ' + JSON.stringify(r));
 else {
     const bys = r.pings.map(p => p.by);
-    if (bys.includes('MattG') || bys.includes('LSHADMIN123')) fail('a trainee saw a trainer username in a ping: ' + bys);
+    if (bys.includes('MattG') || bys.includes('TVCADMIN123')) fail('a trainee saw a trainer username in a ping: ' + bys);
     if (!bys.includes('Matt G')) fail('a trainee should see the trainer by name: ' + bys);
     if (!bys.includes('Trainer')) fail('the master account should show as "Trainer": ' + bys);
 }

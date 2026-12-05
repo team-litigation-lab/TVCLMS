@@ -1,4 +1,4 @@
-import { json, requireSession } from '../_utils.js';
+import { json, requireSession, courseUrl } from '../_utils.js';
 
 // The Calendaring Simulators' saved work (Standard Training, Litigation Week, Executive Week: /simulators/calsim.html).
 // One record per person in D1 (table calsim_records, made on first use):
@@ -48,14 +48,16 @@ export function scorecardResult(rows) {
 const SCORECARD_TRACKS = ['standard', 'cm', 'ea'];
 // The Foundational Training's Worker, where a Standard Training scorecard is mirrored (server to server, the shared
 // AI_GATEWAY_SECRET); FT_URL overrides it. Never throws: a scorecard is saved here whatever the other side answers.
-const FT_DEFAULT = 'https://foundational-training.legalsupporthelp.workers.dev';
+const FT_DEFAULT = 'https://foundational-training.COURSE_DOMAIN';
 export async function mirrorToFt(env, user, card) {
     const key = String(env.AI_GATEWAY_SECRET || '').trim(); if (!key) return { ok: false, off: true };
     try {
         const u = await env.DB.prepare(`SELECT first_name, last_name, batch_id FROM users WHERE username = ?`).bind(user).first();
         const name = u ? [u.first_name, u.last_name].filter(Boolean).join(' ') : '';
         if (!name) return { ok: false, error: 'no name' };
-        const r = await fetch(String(env.FT_URL || FT_DEFAULT).replace(/\/+$/, '') + '/api/calsim-card-in', { method: 'POST',
+        const ft = String(env.FT_URL || courseUrl(env, FT_DEFAULT) || '');
+        if (!ft) return { ok: false, off: true };
+        const r = await fetch(ft.replace(/\/+$/, '') + '/api/calsim-card-in', { method: 'POST',
             headers: { 'Content-Type': 'application/json', 'X-Gateway-Key': key }, body: JSON.stringify({ name, batch: u.batch_id || '', card }) });
         const j = await r.json().catch(() => ({}));
         return j && j.ok ? { ok: true } : { ok: false, error: (j && (j.error || j.skipped)) || ('HTTP ' + r.status) };

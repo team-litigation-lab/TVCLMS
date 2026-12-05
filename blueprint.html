@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Blueprint — Virtual Circle Nexus</title>
+<title>Blueprint — The Virtual Circle VA Bootcamp</title>
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <!--
-  Platform Blueprint for Virtual Circle Nexus (the master portal).
-  The deck itself is drawn by /lsh-blueprint.js, the Blueprint engine every Virtual Circle platform shares:
+  Platform Blueprint for The Virtual Circle VA Bootcamp (the master portal).
+  The deck itself is drawn by /tvc-blueprint.js, the Blueprint engine every Virtual Circle platform shares:
   the same navy cover band with the numbered contents, the same points / where to find it / tip
   slide, and the same real-text PDF — so the portal's blueprint and every program's blueprint
   read as one deck. This page is its front door: the standard portal header and the two tracks.
@@ -77,16 +77,16 @@
 
 <script>
 // Who is reading this page: the header (the standard portal bar) and the deck both ask.
-function lshSession() {
-    try { return JSON.parse(sessionStorage.getItem('LSH_SESSION_V1') || localStorage.getItem('LSH_SESSION_V1') || 'null'); }
+function tvcSession() {
+    try { return JSON.parse(sessionStorage.getItem('TVC_SESSION_V1') || localStorage.getItem('TVC_SESSION_V1') || 'null'); }
     catch (e) { return null; }
 }
-function isAdmin() { const s = lshSession(); return !!(s && s.userType === 'Admin'); }
-function signedIn() { return !!lshSession(); }
+function isAdmin() { const s = tvcSession(); return !!(s && s.userType === 'Admin'); }
+function signedIn() { return !!tvcSession(); }
 </script>
 
 <div class="sim-top">
-    <a class="sim-brand" href="/programs.html"><span>Virtual Circle Nexus<small>Blueprint</small></span></a>
+    <a class="sim-brand" href="/programs.html"><span>The Virtual Circle VA Bootcamp<small>Blueprint</small></span></a>
     <div class="sim-nav">
         <script>document.write(isAdmin() ? PortalNav.adminHtml('orient', { back: '/programs.html' })
             : PortalNav.traineeHtml('orient', { back: '/index.html?stay=1', signedIn: signedIn() }));</script>
@@ -97,7 +97,7 @@ function signedIn() { return !!lshSession(); }
     <div class="or-head">
         <div>
             <div class="eyebrow">Platform Blueprint · for screen sharing</div>
-            <h1>🧭 Welcome to Virtual Circle Nexus</h1>
+            <h1>🧭 Welcome to The Virtual Circle VA Bootcamp</h1>
         </div>
         <div class="or-tools">
             <div class="or-tabs" role="tablist" aria-label="Blueprint track">
@@ -125,12 +125,12 @@ const PROGRAMS_LIVE = 'Legal VA Foundational Track, Case Management Track, Execu
 const SLIDES = {
 trainee: [
 { icon: '🏠', title: 'One portal for all of your Virtual Circle training', points: [
-    'Virtual Circle Nexus is the master portal: the front door to every Virtual Circle training program, plus the practice tools and resources all programs share.',
+    'The Virtual Circle VA Bootcamp is the master portal: the front door to every Virtual Circle training program, plus the practice tools and resources all programs share.',
     'Main page → Log In → Virtual Circle Academy Index → your program, with Virtual Circle Elev8 and Virtual Circle Atlas beside it.',
     'One log in: sign in once on the portal. Your programs, Virtual Circle Elev8 and Virtual Circle Atlas open without asking you to sign in again.',
     'Your program holds your lessons, activities, scores, feedback and certificate.',
     'Virtual Circle Elev8 and Virtual Circle Atlas are where you practice real work, and look up the SOPs.'],
-  where: 'The main page of Virtual Circle Nexus — Home on any section band brings you back to it.',
+  where: 'The main page of The Virtual Circle VA Bootcamp — Home on any section band brings you back to it.',
   tip: 'Bookmark the main page rather than a program: everything else opens from here, already signed in.' },
 { icon: '🔑', title: 'Register once, then log in once', points: [
     'New to The Virtual Circle? Press Register on the log-in page and choose a username and password. An admin approves your registration and gives you your Batch ID.',
@@ -192,7 +192,7 @@ trainee: [
   where: 'Everywhere — your progress is saved to your account, not to the computer you used.',
   tip: "Do a day's activities on the day. Scores and trainer feedback are far easier to act on while the lesson is fresh." },
 { icon: '🚀', title: "You're ready: your first steps", points: [
-    '1. Bookmark Virtual Circle Nexus.',
+    '1. Bookmark The Virtual Circle VA Bootcamp.',
     '2. Log In (or Register first, and wait for approval).',
     '3. In Virtual Circle Academy Index, request your program, then press Enter Program once it is approved.',
     '4. Start your first open lesson.',
@@ -275,11 +275,11 @@ admin: [
 
 /* ---------- 🧭 Who sees which track, and the deck (README → 🧭 Blueprint) ----------
    Trainees (and visitors) get the Trainees track only; the Trainers & Admins track is for a signed-in Admin.
-   The deck and its PDF are lsh-blueprint.js, the same Blueprint engine as every Virtual Circle platform: it is made from
+   The deck and its PDF are tvc-blueprint.js, the same Blueprint engine as every Virtual Circle platform: it is made from
    the slides deployed right now, stamped with the deploy and the date. */
 const SUBS = {
-    trainee: 'Virtual Circle Nexus: how to find and use your training',
-    admin: 'Virtual Circle Nexus: running training from the admin side'
+    trainee: 'The Virtual Circle VA Bootcamp: how to find and use your training',
+    admin: 'The Virtual Circle VA Bootcamp: running training from the admin side'
 };
 let track = 'trainee';
 const $ = id => document.getElementById(id);
@@ -291,8 +291,8 @@ function version() {
         .then(r => { const t = (r.headers.get('etag') || '').replace(/^W\//, '').replace(/[^A-Za-z0-9]/g, ''); return t ? 'deploy ' + t.slice(0, 8) : ''; }).catch(() => '');
     return ver;
 }
-window.LSH_BLUEPRINT = {
-    product: 'Virtual Circle Nexus', site: 'Virtual Circle Nexus', file: 'LSH_Nexus', 
+window.TVC_BLUEPRINT = {
+    product: 'The Virtual Circle VA Bootcamp', site: 'The Virtual Circle VA Bootcamp', file: 'VA_Bootcamp', 
     trainee: { sub: SUBS.trainee, slides: SLIDES.trainee },
     get trainer() { return SLIDES.admin ? { sub: SUBS.admin, slides: SLIDES.admin } : null; },
     role: () => (isAdmin() ? 'trainer' : 'trainee'),
@@ -310,24 +310,24 @@ function renderTrack() {
     // the deck outside the portal, so it is not on the Trainees track even for an admin.
     const pdf = $('orPdf');
     if (pdf) pdf.hidden = !(isAdmin() && track === 'admin');
-    document.title = (track === 'admin' ? 'Trainer Blueprint' : 'Blueprint') + ' — Virtual Circle Nexus';
+    document.title = (track === 'admin' ? 'Trainer Blueprint' : 'Blueprint') + ' — The Virtual Circle VA Bootcamp';
     const q = new URLSearchParams(location.search);
     q.set('track', track);
     history.replaceState(null, '', location.pathname + '?' + q);
 }
 function openDeck(slide) {
-    if (!window.LSHBlueprint) return false;
-    LSHBlueprint.open(deckKey());
-    if (slide) LSHBlueprint.go(slide, true);
+    if (!window.TVCBlueprint) return false;
+    TVCBlueprint.open(deckKey());
+    if (slide) TVCBlueprint.go(slide, true);
     return true;
 }
 function setTrack(t) {
     if (!SLIDES[t]) return;
     track = t;
     renderTrack();
-    if (window.LSHBlueprint && LSHBlueprint.isOpen()) LSHBlueprint.deck(deckKey());
+    if (window.TVCBlueprint && TVCBlueprint.isOpen()) TVCBlueprint.deck(deckKey());
 }
-function downloadTrackPdf() { return window.LSHBlueprint ? LSHBlueprint.pdf(deckKey()) : null; }
+function downloadTrackPdf() { return window.TVCBlueprint ? TVCBlueprint.pdf(deckKey()) : null; }
 
 // A trainee (or a visitor) reads the blueprint on screen: no track to switch to, and no PDF to take
 // away. ⬇ Download PDF is a trainer's, and renderTrack() shows it on the Trainers & Admins track only.
@@ -345,6 +345,6 @@ if (!isAdmin()) { delete SLIDES.admin; document.querySelectorAll('.or-tabs').for
     if (slide) { const open = () => { if (!openDeck(slide)) setTimeout(open, 50); }; window.addEventListener('load', open); }
 })();
 </script>
-<script src="/lsh-blueprint.js"></script>
+<script src="/tvc-blueprint.js"></script>
 </body>
 </html>

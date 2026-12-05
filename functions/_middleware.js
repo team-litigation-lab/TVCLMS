@@ -27,12 +27,12 @@ const CALL_SIMULATOR = /^\/simulators\/call(\.html)?\/?$/i;
 // a revoked account get the sign-in page.
 const FRONT_DOORS = [/^\/trainee-login(\.html)?\/?$/i, /^\/admin-login(\.html)?\/?$/i];
 async function signedInPerson(request, env) {
-    const session = await verifySessionToken(getCookie(request, 'lsh_session'), env.SESSION_SECRET);
+    const session = await verifySessionToken(getCookie(request, 'tvc_session'), env.SESSION_SECRET);
     if (!session) return null;
-    // (🔐 a session from before the @legalsupporthelp.com Google rule, or without it: the sign-in page, to sign in with Google)
+    // (🔐 a session from before the @example.com Google rule, or without it: the sign-in page, to sign in with Google)
     if (!sessionGoogleOk(env, session)) return null;
     if ((await getSiteState(env.DB)).locked) return null;
-    if (session.username !== 'LSHADMIN123') {
+    if (session.username !== 'TVCADMIN123') {
         const u = await env.DB.prepare(`SELECT status FROM users WHERE username = ?`).bind(session.username).first();
         if (!u || u.status !== 'Approved') return null;
     }
@@ -53,16 +53,17 @@ export function sameSitePath(next, base) {
     } catch (e) { return ''; }
 }
 
-// 🔁 One Portal for everyone: Cloudflare keeps every past deployment at its own address (<id>.cm-training-activity.pages.dev,
-// and a branch's at <branch>.cm-training-activity.pages.dev), each a frozen copy of the site as it was. A trainee who
+// 🔁 One Portal for everyone: Cloudflare keeps every past deployment at its own address (<id>.tvclms.pages.dev,
+// and a branch's at <branch>.tvclms.pages.dev), each a frozen copy of the site as it was. A trainee who
 // bookmarked one kept seeing that old Portal. Those addresses now send the visitor to the live Portal, same page. A
 // developer checking a preview opens it with ?preview=1 once (a cookie keeps it for that browser).
-export const LIVE_HOST = 'cm-training-activity.pages.dev';
+// (Off on this site: it runs as a Worker, which has no per-deployment addresses. Set the live host here to turn it on.)
+export const LIVE_HOST = '';
 export function snapshotRedirect(request) {
     const url = new URL(request.url);
-    if (!url.hostname.endsWith('.' + LIVE_HOST)) return null;
+    if (!LIVE_HOST || !url.hostname.endsWith('.' + LIVE_HOST)) return null;
     if (url.searchParams.get('preview') === '1') return null;
-    if (/(?:^|;\s*)lsh_preview=1/.test(request.headers.get('Cookie') || '')) return null;
+    if (/(?:^|;\s*)tvc_preview=1/.test(request.headers.get('Cookie') || '')) return null;
     return new Response(null, { status: 302, headers: { Location: 'https://' + LIVE_HOST + url.pathname + url.search, 'Cache-Control': 'no-store' } });
 }
 
@@ -72,7 +73,7 @@ export async function onRequest(context) {
     const res = await gate(context);
     if (new URL(context.request.url).searchParams.get('preview') !== '1') return res;
     const out = new Response(res.body, res);
-    out.headers.append('Set-Cookie', 'lsh_preview=1; Path=/; Secure; SameSite=Lax; Max-Age=86400');
+    out.headers.append('Set-Cookie', 'tvc_preview=1; Path=/; Secure; SameSite=Lax; Max-Age=86400');
     return out;
 }
 
@@ -115,13 +116,13 @@ async function gate(context) {
         return new Response(null, { status: 302, headers: { Location: '/admin-login.html', 'Cache-Control': 'no-store' } });
     }
     if (!PROTECTED.some((re) => re.test(path))) return next();
-    // A course opened a simulator with a signed ticket (?ticket=, its js/lsh-tool-links.js): sign the trainee in from it (the same session
+    // A course opened a simulator with a signed ticket (?ticket=, its js/tvc-tool-links.js): sign the trainee in from it (the same session
     // as /api/login), then reload the address without the ticket, so they never see the sign-in page. A signed-in admin keeps their
     // session; a refused or expired ticket goes on as before (an existing session, else the sign-in page).
     const url = new URL(request.url);
     if (request.method === 'GET' && url.searchParams.has('ticket')) {
         const ticket = url.searchParams.get('ticket'); url.searchParams.delete('ticket');
-        const cur = await verifySessionToken(getCookie(request, 'lsh_session'), env.SESSION_SECRET).catch(() => null);
+        const cur = await verifySessionToken(getCookie(request, 'tvc_session'), env.SESSION_SECRET).catch(() => null);
         if (!(cur && cur.userType === 'Admin')) {
             try {
                 const out = await ticketSession(env, ticket);

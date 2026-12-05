@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Virtual Circle Nexus</title>
+<title>The Virtual Circle VA Bootcamp</title>
 <link rel="icon" type="image/png" href="/favicon.png">
 <!-- A link straight into Master Control (/core.html#registrations, #site-lock, …): hide the page from the first paint until that panel
      is open, so the workspace underneath never flashes for a moment first (the opener below shows it again; 6 s at most). -->
@@ -103,14 +103,14 @@
     // for app.js to load) specifically to run before first paint.
     (function () {
         try {
-            const raw = sessionStorage.getItem('LSH_SESSION_V1') || localStorage.getItem('LSH_SESSION_V1');
+            const raw = sessionStorage.getItem('TVC_SESSION_V1') || localStorage.getItem('TVC_SESSION_V1');
             const s = raw && raw !== 'null' ? JSON.parse(raw) : null;
             // Trainees don't sign in on the main portal any more — only
             // admins use this page (Master Control / monitoring).
             if (!s) {
                 window.location.replace('/admin-login.html');
             } else if (s.userType !== 'Admin') {
-                sessionStorage.removeItem('LSH_SESSION_V1'); localStorage.removeItem('LSH_SESSION_V1');
+                sessionStorage.removeItem('TVC_SESSION_V1'); localStorage.removeItem('TVC_SESSION_V1');
                 window.location.replace('/programs.html');
             }
         } catch (e) {
@@ -126,7 +126,7 @@
             <div class="top-ticker-mini" id="announcement-ticker" hidden style="display:none" aria-hidden="true">
                 <span class="tag" id="announcement-tag">Announcement:</span>
                 <div class="ticker-viewport">
-                    <div class="ticker-track" id="ticker-track"><span id="ticker-text">Welcome to Virtual Circle Nexus.</span></div>
+                    <div class="ticker-track" id="ticker-track"><span id="ticker-text">Welcome to The Virtual Circle VA Bootcamp.</span></div>
                 </div>
             </div>
             <div class="top-clock">
@@ -142,7 +142,7 @@
                  for /index.html on to /programs.html, so without it this button would
                  land an admin back on Virtual Circle Academy Index, not the landing page. -->
             <!-- the bar's links as orange pills (portal-nav.js .pn-pill: a white frame, orange words), as on every admin bar -->
-            <a href="/index.html?stay=1" class="pn-pill" style="white-space:nowrap;" title="The Virtual Circle Nexus landing page">&#127968; Main Portal</a>
+            <a href="/index.html?stay=1" class="pn-pill" style="white-space:nowrap;" title="The Virtual Circle VA Bootcamp landing page">&#127968; Main Portal</a>
             <a href="/programs.html" class="pn-pill" style="white-space:nowrap;" title="Back to all programs">&larr; Virtual Circle Academy Index</a>
             <div class="top-user">
                 <div class="top-user-avatar" id="top-user-avatar">--</div>
@@ -744,7 +744,7 @@
             <div class="mc-pane" id="admin-dash-announce">
                 <div class="mc-section-title">📢 Announcement (shows in the scrolling ticker, top bar only)</div>
                 <div class="admin-tile">
-                    <p id="announce-current-preview" style="font-size:13px;font-weight:700;color:var(--navy);margin-bottom:14px;">Welcome to Virtual Circle Nexus.</p>
+                    <p id="announce-current-preview" style="font-size:13px;font-weight:700;color:var(--navy);margin-bottom:14px;">Welcome to The Virtual Circle VA Bootcamp.</p>
                     <textarea id="announce-text-input" placeholder="Type the message to broadcast in the ticker..." style="width:100%;min-height:70px;padding:10px;border:1px solid #e2e8f0;border-radius:6px;font-family:'IBM Plex Sans',Arial,sans-serif;font-size:13px;margin-bottom:12px;"></textarea>
                     <div style="display:flex; gap:8px; flex-wrap:wrap;">
                         <button class="btn-primary" style="border-radius:6px;padding:10px 16px;font-size:11px;" onclick="makeAnnouncement()">📢 Broadcast Announcement</button>
@@ -845,7 +845,7 @@
                     <p style="font-size:11px; color:#334155; margin-bottom:14px; line-height:1.6;">Pause and Lock now live on a dedicated, server-gated page rather than here in the main dashboard — the session check happens before that page is ever sent to your browser, so this content can't be revealed by anyone without a valid admin session, even via browser dev tools.</p>
                     <a href="/access-control" class="btn-primary" style="display:inline-block;text-decoration:none;border-radius:6px;padding:10px 16px;font-size:11px;">🔒 Open Access Control &rarr;</a>
                 </div>
-                <!-- 🔄 Refresh everyone's Portal and programs (refresh-all.js; the programs' lsh-refresh.js): every open Portal and program page reloads the latest version -->
+                <!-- 🔄 Refresh everyone's Portal and programs (refresh-all.js; the programs' tvc-refresh.js): every open Portal and program page reloads the latest version -->
                 <div class="admin-tile" id="refresh-all" style="margin-top:16px;">
                     <div class="mc-section-sub">🔄 Refresh everyone's Portal and programs</div>
                     <p style="font-size:13px; color:#334155; margin:6px 0 12px; line-height:1.6;">Someone seeing an older version? This reloads the latest version on every open Portal page within about 20 seconds, and on every open program page (each course, CommX, CaseWorX and the other Virtual Circle sites) within about 30. A copy opened from an old bookmark moves to the live site. Nobody is signed out. Someone on a call or typing gets a "Reload now" bar instead, and their page reloads once they finish.</p>

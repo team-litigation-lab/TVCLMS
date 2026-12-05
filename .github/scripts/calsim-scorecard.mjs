@@ -9,7 +9,7 @@ import path from 'path';
 import { pathToFileURL } from 'url';
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'css-'));
 const JSON_FN = "const json=(d,s=200)=>new Response(JSON.stringify(d),{status:s,headers:{'Content-Type':'application/json'}});";
-fs.writeFileSync(path.join(tmp, 'calsim.js'), fs.readFileSync('functions/api/calsim.js', 'utf8').replace("import { json, requireSession } from '../_utils.js';", JSON_FN + "const requireSession=async()=>({ok:false,response:json({},401)});"));
+fs.writeFileSync(path.join(tmp, 'calsim.js'), fs.readFileSync('functions/api/calsim.js', 'utf8').replace("import { json, requireSession, courseUrl } from '../_utils.js';", "const courseUrl=(e,u)=>e&&e.COURSE_DOMAIN?u.replace('COURSE_DOMAIN',e.COURSE_DOMAIN):'';"+ JSON_FN + "const requireSession=async()=>({ok:false,response:json({},401)});"));
 fs.writeFileSync(path.join(tmp, 'calsim-scorecard.mjs'), fs.readFileSync('functions/api/calsim-scorecard.js', 'utf8')
     .replace("import { json, sameSecret } from '../_utils.js';", JSON_FN + "const sameSecret=(a,b)=>a===b;"));
 const m = await import(pathToFileURL(path.join(tmp, 'calsim-scorecard.mjs')).href);

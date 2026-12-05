@@ -1,5 +1,5 @@
 /* ============================================================
-   Virtual Circle Nexus ⇄ Google Sheet: 🕘 Platform Attendance
+   The Virtual Circle VA Bootcamp ⇄ Google Sheet: 🕘 Platform Attendance
    Keeps a "Platform Attendance" tab in this spreadsheet in step with the
    attendance on the platform, both ways, for every program and batch:
      • platform → sheet: each trainee's automatic Time In (recorded when they
@@ -29,7 +29,7 @@
        the attendance sheet's status dropdown and colors.
    ============================================================ */
 var TAB = 'Platform Attendance';
-var FEED_URL = 'https://cm-training-activity.pages.dev/api/attendance-feed';
+var FEED_URL = 'https://<your-portal-address>/api/attendance-feed';
 var FEED_DAYS = 14;
 var EVERY_MINUTES = 15;
 var HEAD = ['Date', 'Day', 'Program', 'Batch', 'Name', 'Training', 'Time In (EST)', 'Time Out (EST)', 'Status', 'Notes', 'Updated on platform', 'Sync note', 'Key'];

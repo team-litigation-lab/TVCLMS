@@ -72,7 +72,7 @@ const GCAL_COLORS = { tomato: '#d50000', flamingo: '#e67c73', tangerine: '#f4511
     peacock: '#039be5', blueberry: '#3f51b5', lavender: '#7986cb', grape: '#8e24aa', graphite: '#616161' };
 const GCAL_CALENDARS = [
     { id: 'attorney', name: 'Attorney\'s Calendar', color: '#039be5', owner: 'Atty. (the firm\'s attorney)', mine: false },
-    { id: 'lsh', name: 'Virtual Circle Calendar', color: '#f09300', owner: 'You', mine: true },
+    { id: 'tvc', name: 'Virtual Circle Calendar', color: '#f09300', owner: 'You', mine: true },
     { id: 'holidays', name: 'Holidays in United States', color: '#0b8043', other: true, readOnly: true }
 ];
 // US holidays (all day, on the Holidays calendar)
@@ -452,8 +452,8 @@ const GCAL_ACT_INSTRUCTIONS = {
         'Add the guests’ email addresses (if applicable).'],
     colors: [['basil', 'Green', 'Client Meetings'], ['peacock', 'Blue', 'Internal Meetings'], ['tomato', 'Red', 'Court-Related Tasks'], ['grape', 'Purple', 'External Events'],
         ['banana', 'Yellow', 'Internal Tasks'], ['tangerine', 'Orange', 'Personal Wellness'], ['flamingo', 'Pink', 'Personal Events']],
-    guests: [['Martin Anthony', 'martin@legalsupporthelp.com'], ['Michelle Velarde', 'michelle.velarde@legalsupporthelp.com'],
-        ['John Michael Dela Cruz', 'john.delacruz@legalsupporthelp.com'], ['Lei Lee Abut', 'team-litigation@legalsupporthelp.com']]
+    guests: [['Daniel Reyes', 'daniel.reyes@example.com'], ['Grace Lim', 'grace.lim@example.com'],
+        ['Paolo Santos', 'paolo.santos@example.com'], ['Training Team', 'training-team@example.com']]
 };
 
 // The track this page runs (gcal.html?track=standard|cm|ea|activity): the original Google Calendar Sim is "standard".

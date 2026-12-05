@@ -1,7 +1,7 @@
 // The front door: the main page (/) is the Main Portal for everyone; a browser that is already signed in (trainee or admin) goes from
-// the Portal's sign-in pages straight to LSH Academy Index, and only a signed-out one sees a sign-in box. Also /api/me (who is signed in on this browser).
+// the Portal's sign-in pages straight to TVC Academy Index, and only a signed-out one sees a sign-in box. Also /api/me (who is signed in on this browser).
 // Checks: the main page is never redirected; a valid cookie is redirected from /trainee-login.html and (an admin's only) /admin-login.html; a signed-out
-// visitor on LSH Academy Index goes to the sign-in and back after it (even with no live heartbeat, and the heartbeat
+// visitor on TVC Academy Index goes to the sign-in and back after it (even with no live heartbeat, and the heartbeat
 // is restarted); no cookie, a revoked account, a locked site and ?stay=1 all get the page; a tampered cookie gets the page.
 // A simulator page opened with a course's ticket (?ticket=) signs the trainee in first, and a named trainer's their own admin account
 // (a bad, expired or revoked ticket, a nameless admin's or the system's, doesn't).
@@ -33,7 +33,7 @@ const env = { DB: { prepare: stmt }, SESSION_SECRET: 'test-secret', PORTAL_SSO_S
 
 const failures = [];
 const check = (ok, m) => { console.log((ok ? 'PASS ' : 'FAIL ') + m); if (!ok) failures.push(m); };
-const cookieFor = async (username, userType) => 'lsh_session=' + await u.createSessionToken({ username, userType, fullName: username, batchId: 'B1' }, env.SESSION_SECRET);
+const cookieFor = async (username, userType) => 'tvc_session=' + await u.createSessionToken({ username, userType, fullName: username, batchId: 'B1' }, env.SESSION_SECRET);
 const hit = async (pathname, cookie, extra = '') => {
     let passed = false;
     const res = await mw.onRequest({ request: new Request('https://p' + pathname + extra, { headers: cookie ? { cookie } : {} }), env, next: async () => { passed = true; return new Response('page'); } });
@@ -68,19 +68,19 @@ check(!/^\/attendance-sync\.gs\s/m.test(fs.readFileSync('_redirects', 'utf8')), 
 check(fs.existsSync('attendance-sync.gs') && /function\s/.test(fs.readFileSync('attendance-sync.gs', 'utf8')), 'attendance-sync.gs is a script');
 tr = await hit('/simulators/drafting/hipaa/INTAKE%20-%20HIPAA%202.0%20for%20training%20purposes.pdf', ann); check(tr.passed, 'a trainee gets the HIPAA they work from');
 let rr = await hit('/trainee-login.html', ann);
-check(rr.status === 302 && rr.loc === '/programs.html', 'a signed-in trainee on the sign-in page goes to LSH Academy Index');
+check(rr.status === 302 && rr.loc === '/programs.html', 'a signed-in trainee on the sign-in page goes to TVC Academy Index');
 let r = await hit('/admin-login.html', ann); check(r.passed && r.status === 200, 'a signed-in trainee gets the admin sign-in (to sign in as an admin)');
 r = await hit('/admin-login', ann); check(r.passed, 'the same at /admin-login (no .html)');
-r = await hit('/admin-login.html', boss); check(r.status === 302 && r.loc === '/programs.html', 'a signed-in admin on the admin sign-in goes to LSH Academy Index');
+r = await hit('/admin-login.html', boss); check(r.status === 302 && r.loc === '/programs.html', 'a signed-in admin on the admin sign-in goes to TVC Academy Index');
 check(!!sql.prepare(`SELECT 1 FROM heartbeats WHERE username = 'ann'`).get(), 'the heartbeat is restarted (the cookie was valid, the heartbeat had lapsed)');
 r = await hit('/trainee-login.html', ''); check(r.passed && r.status === 200, 'signed out: the sign-in page shows');
-r = await hit('/trainee-login.html', 'lsh_session=abc.def'); check(r.passed, 'a tampered cookie gets the sign-in page');
+r = await hit('/trainee-login.html', 'tvc_session=abc.def'); check(r.passed, 'a tampered cookie gets the sign-in page');
 r = await hit('/trainee-login.html', ann, '?stay=1'); check(r.passed, '?stay=1 shows the sign-in page (used right after logging out)');
 r = await hit('/trainee-login.html', await cookieFor('gone', 'Trainee')); check(r.passed, 'a revoked account gets the sign-in page');
-r = await hit('/programs.html', ann); check(r.passed, 'LSH Academy Index itself is not redirected for a signed-in trainee');
-r = await hit('/programs.html', ''); check(r.status === 302 && r.loc === '/trainee-login.html?next=%2Fprograms.html', `a signed-out visitor on LSH Academy Index goes to the sign-in: ${r.status} ${r.loc}`);
+r = await hit('/programs.html', ann); check(r.passed, 'TVC Academy Index itself is not redirected for a signed-in trainee');
+r = await hit('/programs.html', ''); check(r.status === 302 && r.loc === '/trainee-login.html?next=%2Fprograms.html', `a signed-out visitor on TVC Academy Index goes to the sign-in: ${r.status} ${r.loc}`);
 r = await hit('/programs', ''); check(r.status === 302 && /trainee-login/.test(r.loc || ''), 'the same at /programs (no .html)');
-r = await hit('/programs.html', boss); check(r.passed, 'an admin opens LSH Academy Index');
+r = await hit('/programs.html', boss); check(r.passed, 'an admin opens TVC Academy Index');
 sql.exec(`UPDATE site_state SET locked = 1`);
 r = await hit('/trainee-login.html', ann); check(r.passed, 'a locked site shows the sign-in page');
 sql.exec(`UPDATE site_state SET locked = 0`);
@@ -97,8 +97,8 @@ const withTicket = async (t, cookie = '') => {
     return { status: res.status, loc: res.headers.get('location'), cookie: res.headers.get('set-cookie') || '' };
 };
 r = await withTicket(await ticketFor({ first: 'Ann', last: 'Lee', b: 'B1', u: '1', exp: soon() }));
-check(r.status === 302 && r.loc === '/simulators/gcal.html?track=standard' && /lsh_session=/.test(r.cookie), 'a course\'s ticket signs the trainee in on a simulator page, and the address loses the ticket');
-const sess = await u.verifySessionToken(decodeURIComponent((r.cookie.match(/lsh_session=([^;]+)/) || [])[1] || ''), env.SESSION_SECRET);
+check(r.status === 302 && r.loc === '/simulators/gcal.html?track=standard' && /tvc_session=/.test(r.cookie), 'a course\'s ticket signs the trainee in on a simulator page, and the address loses the ticket');
+const sess = await u.verifySessionToken(decodeURIComponent((r.cookie.match(/tvc_session=([^;]+)/) || [])[1] || ''), env.SESSION_SECRET);
 check(sess && sess.username === 'ann' && sess.userType === 'Trainee', 'the session is the trainee\'s own account');
 r = await withTicket(await ticketFor({ first: 'Ann', last: 'Lee', b: 'B1', u: '1', exp: soon() }, 'wrong-secret'));
 check(r.status === 302 && /^\/trainee-login\.html\?next=/.test(r.loc), 'a ticket with the wrong signature gets the sign-in page');
@@ -109,37 +109,37 @@ check(/^\/trainee-login\.html\?next=/.test(r.loc), 'a revoked trainee\'s ticket 
 // (security review 2026-11-19) the account is the ticket's u, never its names: a course signs tool tickets from a record the
 // trainee can edit there, so a ticket naming someone else signs in only the account u is, and one with no u signs in no one
 r = await withTicket(await ticketFor({ first: 'Bo', last: 'Victim', b: 'B1', exp: soon() }));
-check(/^\/trainee-login\.html\?next=/.test(r.loc) && !/lsh_session=/.test(r.cookie), 'a trainee ticket with no account id (u) signs no one in, whatever names it carries');
+check(/^\/trainee-login\.html\?next=/.test(r.loc) && !/tvc_session=/.test(r.cookie), 'a trainee ticket with no account id (u) signs no one in, whatever names it carries');
 r = await withTicket(await ticketFor({ first: 'Gil', last: 'Out', b: 'B1', u: '1', exp: soon() }));
-{ const s2 = await u.verifySessionToken(decodeURIComponent((r.cookie.match(/lsh_session=([^;]+)/) || [])[1] || ''), env.SESSION_SECRET);
+{ const s2 = await u.verifySessionToken(decodeURIComponent((r.cookie.match(/tvc_session=([^;]+)/) || [])[1] || ''), env.SESSION_SECRET);
   check(s2 && s2.username === 'ann', `the names on a ticket are ignored: it signs in the account u is (${s2 && s2.username})`); }
 r = await withTicket(await ticketFor({ first: 'Ann', last: 'Lee', b: 'B1', u: '2', exp: soon() }));
-check(!/lsh_session=/.test(r.cookie), "a trainee ticket whose u is an admin's account signs no one in");
+check(!/tvc_session=/.test(r.cookie), "a trainee ticket whose u is an admin's account signs no one in");
 r = await withTicket(await ticketFor({ first: 'Ann', last: 'Lee', b: 'B1', u: '999', exp: soon() }));
-check(!/lsh_session=/.test(r.cookie), 'a trainee ticket whose u is no account signs no one in');
+check(!/tvc_session=/.test(r.cookie), 'a trainee ticket whose u is no account signs no one in');
 r = await withTicket(await ticketFor({ r: 'a', exp: soon() }));
 check(/^\/trainee-login\.html\?next=/.test(r.loc), 'an administrator\'s ticket with no name (the Master Account\'s) never signs anyone in');
 // single sign-on for trainers: a named administrator's ticket (a course opened from the main Hub) signs in that admin, exactly one
 const bossTicket = await ticketFor({ r: 'a', n: 'Bo Trainer', exp: soon() });
 r = await withTicket(bossTicket);
-check(r.status === 302 && r.loc === '/simulators/gcal.html?track=standard' && /lsh_session=/.test(r.cookie), 'a trainer\'s ticket signs them in on a simulator page');
-const bossSess = await u.verifySessionToken(decodeURIComponent((r.cookie.match(/lsh_session=([^;]+)/) || [])[1] || ''), env.SESSION_SECRET);
+check(r.status === 302 && r.loc === '/simulators/gcal.html?track=standard' && /tvc_session=/.test(r.cookie), 'a trainer\'s ticket signs them in on a simulator page');
+const bossSess = await u.verifySessionToken(decodeURIComponent((r.cookie.match(/tvc_session=([^;]+)/) || [])[1] || ''), env.SESSION_SECRET);
 check(bossSess && bossSess.username === 'boss' && bossSess.userType === 'Admin', 'the session is the trainer\'s own admin account');
 r = await withTicket(bossTicket);
-check(/^\/trainee-login\.html\?next=/.test(r.loc) && !/lsh_session=/.test(r.cookie), 'a trainer\'s ticket works once');
+check(/^\/trainee-login\.html\?next=/.test(r.loc) && !/tvc_session=/.test(r.cookie), 'a trainer\'s ticket works once');
 r = await withTicket(await ticketFor({ r: 'a', n: 'Ann Lee', exp: soon() }));
 check(/^\/trainee-login\.html\?next=/.test(r.loc), 'a trainer\'s ticket naming a trainee (not an admin) signs no one in');
 r = await withTicket(await ticketFor({ r: 's', exp: soon() }));
 check(/^\/trainee-login\.html\?next=/.test(r.loc), 'the Portal\'s system ticket signs no one in');
 r = await withTicket(await ticketFor({ first: 'Ann', last: 'Lee', b: 'B1', u: '1', exp: soon() }), boss);
-check(!/lsh_session=/.test(r.cookie), 'a signed-in admin keeps their own session');
-// the sign-in brings a trainee back to the simulator they were sent from, never to LSH Academy Index
+check(!/tvc_session=/.test(r.cookie), 'a signed-in admin keeps their own session');
+// the sign-in brings a trainee back to the simulator they were sent from, never to TVC Academy Index
 r = await hit('/simulators/email.html', '', '?program=CM&inbox=1');
 check(r.status === 302 && r.loc === '/trainee-login.html?next=' + encodeURIComponent('/simulators/email.html?program=CM&inbox=1'), 'a signed-out simulator visit goes to the sign-in with the page to return to');
 r = await hit('/trainee-login.html', ann, '?next=' + encodeURIComponent('/simulators/email.html?program=CM'));
 check(r.status === 302 && r.loc === '/simulators/email.html?program=CM', 'a signed-in trainee on the sign-in page goes back to that page');
 r = await hit('/trainee-login.html', ann, '?next=' + encodeURIComponent('//evil.example/x'));
-check(r.status === 302 && r.loc === '/programs.html', 'a next address on another site is ignored (LSH Academy Index instead)');
+check(r.status === 302 && r.loc === '/programs.html', 'a next address on another site is ignored (TVC Academy Index instead)');
 // ... in every spelling a browser turns into another site: a tab or line break (browsers drop them), a backslash, //, a scheme
 for (const bad of ['/\t/evil.example/x', '/\n/evil.example', '/\r\n/evil.example', '/\\evil.example', '/\t\\evil.example', '\\\\evil.example', '///evil.example',
     '//evil.example', 'https://evil.example/', 'javascript:alert(1)', ' /\t/evil.example', '/\u0000/evil.example',
@@ -169,7 +169,7 @@ m = await getMe(await cookieFor('gone', 'Trainee')); check(m.status === 401 && m
 
 // Every link and Back target that points at the main page must carry ?stay=1.
 // Without it the redirect checked above sends a signed-in person who presses
-// "Home" or "Back" straight back to LSH Academy Index they just left, so
+// "Home" or "Back" straight back to TVC Academy Index they just left, so
 // the button looks broken. Static check, because that is how it went wrong.
 const LANDING = /(?:href=["']|["'`]|encodeURIComponent\(['"])(\/index(?:\.html)?)(["'`#?])/g;
 // href="/" is the landing page too, and reads as innocent, so it gets its own pattern
@@ -211,7 +211,7 @@ check(!/\.auth-(submit|msg|switch)\s*\{/.test(fs.readFileSync('styles.css', 'utf
         const oldTok = await u.createSessionToken({ username: 'beat', userType: 'Trainee' }, secret, 3600);
         const oldSes = await u.verifySessionToken(oldTok, secret);
         const renewed = await u.renewedSessionCookie(e2, oldSes);
-        const m = /lsh_session=([^;]+);[^]*Max-Age=(\d+)/.exec(renewed || '');
+        const m = /tvc_session=([^;]+);[^]*Max-Age=(\d+)/.exec(renewed || '');
         const back = m && await u.verifySessionToken(m[1], secret);
         check(!!m && Number(m[2]) === u.SESSION_MAX_SECONDS && back && back.username === 'beat' && back.exp - Math.floor(Date.now() / 1000) > 29 * 86400,
             'an old short sign-in comes back as the same session in a fresh 30-day cookie');
@@ -226,11 +226,9 @@ check(!/\.auth-(submit|msg|switch)\s*\{/.test(fs.readFileSync('styles.css', 'utf
 
 // 🔁 an old deployment's own address (a bookmarked frozen copy) goes to the live Portal, same page; ?preview=1 keeps a preview
 {
-    const r = mw.snapshotRedirect(new Request('https://1a2b3c4d.cm-training-activity.pages.dev/programs.html?tab=x'));
-    check(r && r.status === 302 && r.headers.get('Location') === 'https://cm-training-activity.pages.dev/programs.html?tab=x', 'a past deployment\'s address sends the visitor to the live Portal, same page');
-    check(mw.snapshotRedirect(new Request('https://cm-training-activity.pages.dev/programs.html')) === null, 'the live Portal is not redirected');
-    check(mw.snapshotRedirect(new Request('https://my-branch.cm-training-activity.pages.dev/?preview=1')) === null, 'a preview opened with ?preview=1 stays');
-    check(mw.snapshotRedirect(new Request('https://my-branch.cm-training-activity.pages.dev/x', { headers: { Cookie: 'a=1; lsh_preview=1' } })) === null, 'the preview cookie keeps a preview');
+    // (off on this site, LIVE_HOST = '': a Worker has no per-deployment addresses, so nothing is redirected)
+    check(mw.LIVE_HOST === '', 'the snapshot redirect is off (no live host set)');
+    check(mw.snapshotRedirect(new Request('https://1a2b3c4d.portal.example/programs.html?tab=x')) === null, 'no address is redirected while it is off');
 }
 
 fs.rmSync(tmp, { recursive: true, force: true });

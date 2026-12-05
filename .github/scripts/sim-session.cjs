@@ -6,7 +6,7 @@
 //     answer, starts the heartbeat, and the hub shows the right links (an admin's Trainee Evaluations, a trainee's My Evaluations);
 //     signed out it resolves to {} and keeps nothing;
 //   - Sim.fetchRetry: a 401 SESSION_EXPIRED asks /api/me once and repeats the request once (same body); any other answer is returned as it is;
-//   - a second trainee on the same browser does not inherit the first one's name, calendar or history (LSH_SIM_USER), and the first one's
+//   - a second trainee on the same browser does not inherit the first one's name, calendar or history (TVC_SIM_USER), and the first one's
 //     calendar is never uploaded as the second one's draft.
 // Usage: node .github/scripts/sim-session.cjs   (from the repository root; needs `npm i playwright`)
 const { chromium } = require('playwright');
@@ -50,7 +50,7 @@ const server = http.createServer(async (req, res) => {
         if (clock) await page.clock.install();
         if (kept || session) {
             await page.goto(base + '/blank.html', { waitUntil: 'load' });
-            await page.evaluate(([k, s]) => { Object.keys(k || {}).forEach(n => localStorage.setItem(n, typeof k[n] === 'string' ? k[n] : JSON.stringify(k[n]))); if (s) sessionStorage.setItem('LSH_SESSION_V1', JSON.stringify(s)); }, [kept, session]);
+            await page.evaluate(([k, s]) => { Object.keys(k || {}).forEach(n => localStorage.setItem(n, typeof k[n] === 'string' ? k[n] : JSON.stringify(k[n]))); if (s) sessionStorage.setItem('TVC_SESSION_V1', JSON.stringify(s)); }, [kept, session]);
             // blank.html loads sim.js too, and this seeding page has no session of its own yet, so sim.js asks /api/me
             // (Sim.ready) and starts a heartbeat there. Let that finish before the log is cleared, or the seeding page's
             // requests are counted against the page under test.
@@ -62,7 +62,7 @@ const server = http.createServer(async (req, res) => {
         return page;
     }
     const store = (page) => page.evaluate(() => { const o = {}; for (let i = 0; i < localStorage.length; i++) o[localStorage.key(i)] = localStorage.getItem(localStorage.key(i)); return o; });
-    const sess = (page) => page.evaluate(() => sessionStorage.getItem('LSH_SESSION_V1'));
+    const sess = (page) => page.evaluate(() => sessionStorage.getItem('TVC_SESSION_V1'));
     const hub = (page) => page.evaluate(() => document.getElementById('hub-grid').innerText + '\n' + (document.getElementById('topbar') || document.body).innerText);
 
     /* ---------- a Trainee's tab keeps its session and beats ---------- */
@@ -135,46 +135,46 @@ const server = http.createServer(async (req, res) => {
     await page.context().close();
 
     /* ---------- a second trainee on the same browser ---------- */
-    const KEPT = { LSH_SIM_USER: 'jane', LSH_SIM_WHO: { name: 'Ana Reyes', batch: 'B1', program: 'CM', skipped: false }, 'lsh_gcal:ana reyes': { v: 1, reqs: [], events: [], savedAt: 5 }, 'lsh_gcal.cm:ana reyes': { v: 1, reqs: [], events: [], savedAt: 5 },
-        'lsh_gcal.ea:ana reyes': { v: 1, reqs: [], events: [], savedAt: 5 }, lsh_gcal_seen: [7], LSH_SIM_HISTORY: [{ simulator: 'Google Calendar', score: 90 }], other_site_setting: 'keep me' };
-    const leftover = (k) => Object.keys(k).filter(n => n !== 'other_site_setting' && n !== 'LSH_SIM_USER');
+    const KEPT = { TVC_SIM_USER: 'jane', TVC_SIM_WHO: { name: 'Ana Reyes', batch: 'B1', program: 'CM', skipped: false }, 'tvc_gcal:ana reyes': { v: 1, reqs: [], events: [], savedAt: 5 }, 'tvc_gcal.cm:ana reyes': { v: 1, reqs: [], events: [], savedAt: 5 },
+        'tvc_gcal.ea:ana reyes': { v: 1, reqs: [], events: [], savedAt: 5 }, tvc_gcal_seen: [7], TVC_SIM_HISTORY: [{ simulator: 'Google Calendar', score: 90 }], other_site_setting: 'keep me' };
+    const leftover = (k) => Object.keys(k).filter(n => n !== 'other_site_setting' && n !== 'TVC_SIM_USER');
     // the tab knows Bob (he signed in on the Portal): Jane's things are gone before anything reads them
     me = BOB;
     page = await tab('/simulators.html', { session: BOB, kept: KEPT });
     let k = await store(page);
     if (leftover(k).length) fail('a second trainee inherits the first one\'s name, calendars and history: ' + leftover(k).join(', '));
-    if (k.LSH_SIM_USER !== 'bob' || k.other_site_setting !== 'keep me') fail('the new person should be remembered and other keys left alone: ' + JSON.stringify(Object.keys(k)));
+    if (k.TVC_SIM_USER !== 'bob' || k.other_site_setting !== 'keep me') fail('the new person should be remembered and other keys left alone: ' + JSON.stringify(Object.keys(k)));
     if (/Ana Reyes/.test(await page.evaluate(() => document.getElementById('topbar').innerText))) fail('the second trainee\'s top bar says "Practicing as Ana Reyes"');
     await page.context().close();
     // the same person coming back keeps theirs; nobody remembered yet: kept, and now remembered
-    page = await tab('/simulators.html', { session: BOB, kept: Object.assign({}, KEPT, { LSH_SIM_USER: 'bob' }) });
+    page = await tab('/simulators.html', { session: BOB, kept: Object.assign({}, KEPT, { TVC_SIM_USER: 'bob' }) });
     k = await store(page);
     if (leftover(k).length !== leftover(KEPT).length) fail('the same person lost their calendars and name: ' + leftover(k).join(', '));
     await page.context().close();
-    const unknown = Object.assign({}, KEPT); delete unknown.LSH_SIM_USER;
+    const unknown = Object.assign({}, KEPT); delete unknown.TVC_SIM_USER;
     page = await tab('/simulators.html', { session: BOB, kept: unknown });
     k = await store(page);
-    if (leftover(k).length !== leftover(KEPT).length || k.LSH_SIM_USER !== 'bob') fail('with nobody remembered yet the browser\'s calendars should be kept and Bob remembered: ' + JSON.stringify(Object.keys(k)));
+    if (leftover(k).length !== leftover(KEPT).length || k.TVC_SIM_USER !== 'bob') fail('with nobody remembered yet the browser\'s calendars should be kept and Bob remembered: ' + JSON.stringify(Object.keys(k)));
     await page.context().close();
     // a new tab (no session in the tab): /api/me names Bob; the link that brought him names him too
     page = await tab('/simulators.html?name=Bob%20Lee&batch=B2', { kept: KEPT });
     k = await store(page);
-    if (leftover(k).filter(n => n !== 'LSH_SIM_WHO').length) fail('a new tab for a second trainee did not clear the first one\'s calendars: ' + leftover(k).join(', '));
-    const w = JSON.parse(k.LSH_SIM_WHO || 'null');
-    if (!w || w.name !== 'Bob Lee' || w.batch !== 'B2' || w.program) fail('the link\'s ?name=&batch= should be the only thing left in LSH_SIM_WHO: ' + k.LSH_SIM_WHO);
+    if (leftover(k).filter(n => n !== 'TVC_SIM_WHO').length) fail('a new tab for a second trainee did not clear the first one\'s calendars: ' + leftover(k).join(', '));
+    const w = JSON.parse(k.TVC_SIM_WHO || 'null');
+    if (!w || w.name !== 'Bob Lee' || w.batch !== 'B2' || w.program) fail('the link\'s ?name=&batch= should be the only thing left in TVC_SIM_WHO: ' + k.TVC_SIM_WHO);
     await page.context().close();
     // nobody signed in: nothing is cleared (the next person to sign in is compared)
     me = null;
     page = await tab('/simulators.html', { kept: KEPT });
     k = await store(page);
-    if (leftover(k).length !== leftover(KEPT).length || k.LSH_SIM_USER !== 'jane') fail('a signed-out visit changed what the browser keeps: ' + JSON.stringify(Object.keys(k)));
+    if (leftover(k).length !== leftover(KEPT).length || k.TVC_SIM_USER !== 'jane') fail('a signed-out visit changed what the browser keeps: ' + JSON.stringify(Object.keys(k)));
     await page.context().close();
 
     // the calendar page: Jane's calendar is not on Bob's calendar and is not uploaded as his draft
     me = BOB;
     const cal = { v: 1, today: '2026-10-06', view: 'week', anchor: '2026-10-06', mini: '2026-10', side: true, panel: '', hidden: {}, set: { dur: 30, weekends: false, tz2: false }, ex: {}, sx: {}, reqs: [], result: null, savedAt: Date.now(),
         events: [{ id: 'jane1', title: 'JANESMARKER Deposition', date: '2026-10-06', start: '10:00', end: '10:30' }] };
-    page = await tab('/simulators/gcal.html?track=cm', { session: BOB, kept: { LSH_SIM_USER: 'jane', LSH_SIM_WHO: { name: 'Jane Doe', batch: 'B1' }, 'lsh_gcal.cm:jane doe': cal }, clock: false });
+    page = await tab('/simulators/gcal.html?track=cm', { session: BOB, kept: { TVC_SIM_USER: 'jane', TVC_SIM_WHO: { name: 'Jane Doe', batch: 'B1' }, 'tvc_gcal.cm:jane doe': cal }, clock: false });
     await page.waitForTimeout(4500);
     if (log.some(x => x.method === 'POST' && x.path === '/api/gcal-reviews' && /JANESMARKER/.test(x.body))) fail('Jane\'s calendar was uploaded as Bob\'s draft');
     if (/JANESMARKER|Jane Doe/.test(await page.evaluate(() => document.body.innerText))) fail('Bob sees Jane\'s calendar or name on the calendar page');

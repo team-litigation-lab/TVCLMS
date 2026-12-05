@@ -1,5 +1,5 @@
 // Server requests from an open page. Every request that runs a Pages Function counts toward the
-// Cloudflare account's monthly requests (shared by every LSH site), so pages ask sparingly:
+// Cloudflare account's monthly requests (shared by every TVC site), so pages ask sparingly:
 // - the lock/pause, the alert and new pings come in ONE request, /api/live, every 20 s (60 s in a
 //   background tab), not three requests every 3 s; and what it returns is shown (lock screen, alert, ping);
 // - the heartbeat every 30 s (the server allows 90 s), not every 2 s;
@@ -32,7 +32,7 @@ const server = http.createServer((req, res) => {
         return route.fulfill({ status: 200, contentType: 'application/json', body: '{"success":false,"error":"offline test"}' });
     });
     await page.route(/cdn\.tailwindcss\.com/, r => r.fulfill({ contentType: 'text/javascript', body: '' }));
-    await page.addInitScript(() => sessionStorage.setItem('LSH_SESSION_V1', JSON.stringify({ username: 'trainer-ann', fullName: 'Ann Trainer', batchId: 'B1', userType: 'Admin' })));
+    await page.addInitScript(() => sessionStorage.setItem('TVC_SESSION_V1', JSON.stringify({ username: 'trainer-ann', fullName: 'Ann Trainer', batchId: 'B1', userType: 'Admin' })));
     await page.goto(base + '/core.html', { waitUntil: 'load' });
     const t0 = Date.now();
     await page.waitForTimeout(24000);

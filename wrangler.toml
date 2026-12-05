@@ -1,6 +1,5 @@
-# TVCLMS: the Virtual Circle (blue / gold / light purple / light yellow) copy of the Training Portal.
-# Its own databases and KV namespace below, separate from the original portal's: it never reads or writes the
-# original's accounts, activities or course progress.
+# TVCLMS: The Virtual Circle VA Bootcamp (blue / gold / light purple / light yellow). A standalone platform:
+# its own databases and KV namespace below, used by nothing else.
 # name must match the Cloudflare Worker project's name ("tvclms"), or the Workers build fails.
 name = "tvclms"
 compatibility_date = "2025-06-01"

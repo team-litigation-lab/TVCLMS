@@ -13,7 +13,7 @@
    back run by run (applyEditsXml). Formatting is read off the screen as it is displayed, so what
    the trainee sees is what the download has — nothing more is added, nothing of the firm's is lost.
 
-     LSHDraftingEditor.open({ host, ribbon, status, baseXml, bytes, onChange, onAction, readOnly })
+     TVCDraftingEditor.open({ host, ribbon, status, baseXml, bytes, onChange, onAction, readOnly })
        host      the element the letter is drawn in
        baseXml   the letter's word/document.xml (the firm's, or the trainee's saved draft)
        bytes     the firm's .docx (ArrayBuffer): its letterhead, styles, fonts and media
@@ -25,7 +25,7 @@
    ============================================================ */
 (function () {
 'use strict';
-const D = () => window.LSHDraftingDocx;
+const D = () => window.TVCDraftingDocx;
 const FONTS = ['Arial', 'Arial Nova Light', 'Calibri', 'Cambria', 'Courier New', 'Garamond', 'Georgia', 'Helvetica Neue',
     'MS Gothic', 'Tahoma', 'Times New Roman', 'Verdana'];
 const SIZES = [8, 9, 10, 10.5, 11, 12, 14, 16, 18, 20, 24, 28, 36];
@@ -141,8 +141,8 @@ function open(opts) {
         resolveMarkers(stage);
         markFormatting();
         wordLines(stage);
-        if (window.LSHDraftingLetterhead) {
-            try { await LSHDraftingLetterhead.draw(zip, stage); }
+        if (window.TVCDraftingLetterhead) {
+            try { await TVCDraftingLetterhead.draw(zip, stage); }
             catch (e) { if (window.console) console.warn('Drafting: the letterhead could not be drawn —', e && e.message); }
         }
         record();
@@ -549,7 +549,7 @@ function open(opts) {
 
     /* ---------- typing, the Word way ---------- */
     function changed() {
-        if (window.LSHDraftingLetterhead) LSHDraftingLetterhead.retab();
+        if (window.TVCDraftingLetterhead) TVCDraftingLetterhead.retab();
         clearTimeout(E.pg); E.pg = setTimeout(paginate, 380);
         clearTimeout(E.timer);
         E.timer = setTimeout(() => { if (opts.onChange) opts.onChange(); stats(); if (E.marks) spaces(); }, 700);
@@ -1082,7 +1082,7 @@ function open(opts) {
         host.classList.toggle('wd-wide', z > E.fit + 0.001);
         const zl = opts.ribbon && opts.ribbon.querySelector('[data-zoom]'), zs = opts.status && opts.status.querySelector('[data-zoom]');
         [zl, zs].forEach(x => { if (x) x.textContent = Math.round(z * 100) + '%'; });
-        if (window.LSHDraftingLetterhead) LSHDraftingLetterhead.retab();
+        if (window.TVCDraftingLetterhead) TVCDraftingLetterhead.retab();
     }
     window.addEventListener('resize', () => { if (document.body.contains(host)) fit(); });
     // ¶ Show/Hide: every space is shaded, so a double space can't hide (Word shows a dot).
@@ -1125,5 +1125,5 @@ function open(opts) {
     });
 }
 
-window.LSHDraftingEditor = { open, fmtOf, diff };
+window.TVCDraftingEditor = { open, fmtOf, diff };
 }());

@@ -1,7 +1,7 @@
-/* Virtual Circle Nexus — shared simulator helpers (loaded after app.js / portal.js) */
+/* The Virtual Circle VA Bootcamp — shared simulator helpers (loaded after app.js / portal.js) */
 const Sim = {
     esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); },
-    session() { try { return (typeof getSession === 'function' ? getSession() : JSON.parse(sessionStorage.getItem('LSH_SESSION_V1') || localStorage.getItem('LSH_SESSION_V1') || 'null')) || {}; } catch (e) { return {}; } },
+    session() { try { return (typeof getSession === 'function' ? getSession() : JSON.parse(sessionStorage.getItem('TVC_SESSION_V1') || localStorage.getItem('TVC_SESSION_V1') || 'null')) || {}; } catch (e) { return {}; } },
     isAdmin() { return Sim.session().userType === 'Admin'; },
     // Everyone signs in on the Portal (Admin and Trainee alike), and the tab's copy of who is what keeps the heartbeat going (app.js beats
     // only for a person it knows); with no beat for 150 s the Portal's APIs answer 401. A page opened in a new tab (a link that opens
@@ -15,7 +15,7 @@ const Sim = {
                     const r = await fetch('/api/me', { credentials: 'include', cache: 'no-store' });
                     const d = r.ok ? await r.json().catch(() => null) : null;
                     if (d && d.success && d.user && d.user.userType) {
-                        if (typeof setSession === 'function') setSession(d.user); else sessionStorage.setItem('LSH_SESSION_V1', JSON.stringify(d.user));
+                        if (typeof setSession === 'function') setSession(d.user); else sessionStorage.setItem('TVC_SESSION_V1', JSON.stringify(d.user));
                         if (typeof startHeartbeat === 'function') startHeartbeat();
                     }
                 } catch (e) { /* signed out, or offline: the page shows what it shows without a session */ }
@@ -63,12 +63,12 @@ const Sim = {
         return fetch(url, opts);
     },
     // Who is practicing: { name, batch, program }, typed in this browser (not taken from the account; see claim()).
-    whoRaw() { try { return JSON.parse(localStorage.getItem('LSH_SIM_WHO') || '{}') || {}; } catch (e) { return {}; } },
+    whoRaw() { try { return JSON.parse(localStorage.getItem('TVC_SIM_WHO') || '{}') || {}; } catch (e) { return {}; } },
     // A trainee signed in to the Portal is who they are signed in as: their name and batch always come from
     // the account (a name typed earlier in this browser, or passed by a link, never replaces it: their results were saved under that other
     // name). Only the program (?program=) is kept from the link.
     who() { const w = Sim.whoRaw(), s = Sim.session(); if (s && s.userType === 'Trainee' && (s.fullName || s.username)) return Object.assign({}, w, { name: String(s.fullName || s.username).slice(0, 80), batch: String(s.batchId || '').slice(0, 40), skipped: false }); return w; },
-    setWho(w) { try { localStorage.setItem('LSH_SIM_WHO', JSON.stringify(Object.assign(Sim.whoRaw(), w))); } catch (e) {} },
+    setWho(w) { try { localStorage.setItem('TVC_SIM_WHO', JSON.stringify(Object.assign(Sim.whoRaw(), w))); } catch (e) {} },
     // A program can pass who is practicing: /simulators/email.html?program=CM&name=Jane%20Doe&batch=B-2026-014
     fromQuery() {
         try {
@@ -76,26 +76,26 @@ const Sim = {
             if (q.get('name') || q.get('batch') || q.get('program')) {
                 const cur = Sim.whoRaw();
                 ['name', 'batch', 'program'].forEach(k => { if (q.get(k)) cur[k] = q.get(k).slice(0, k === 'name' ? 80 : 40); });
-                localStorage.setItem('LSH_SIM_WHO', JSON.stringify(cur));
+                localStorage.setItem('TVC_SIM_WHO', JSON.stringify(cur));
             }
         } catch (e) {}
     },
-    // The name, the calendars (lsh_gcal[.track]:<name>, lsh_gcal_seen) and the results history live in this browser, not in the account, so a
-    // second trainee on the same browser would inherit the first one's calendar and upload it as their own draft. LSH_SIM_USER remembers whose
+    // The name, the calendars (tvc_gcal[.track]:<name>, tvc_gcal_seen) and the results history live in this browser, not in the account, so a
+    // second trainee on the same browser would inherit the first one's calendar and upload it as their own draft. TVC_SIM_USER remembers whose
     // they are: when someone else is signed in, drop them (their own calendar comes back from their account). Nobody remembered yet (a first
     // visit, or kept before this): take them over as they are.
     claim(user) {
         const id = String((user && user.username) || '').trim().toLowerCase();
         if (!id) return false;
         try {
-            const prev = localStorage.getItem('LSH_SIM_USER');
+            const prev = localStorage.getItem('TVC_SIM_USER');
             if (prev === id) return false;
             if (prev) {
                 const drop = [];
-                for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i) || ''; if (k === 'LSH_SIM_WHO' || k === 'LSH_SIM_HISTORY' || k.indexOf('lsh_gcal') === 0) drop.push(k); }
+                for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i) || ''; if (k === 'TVC_SIM_WHO' || k === 'TVC_SIM_HISTORY' || k.indexOf('tvc_gcal') === 0) drop.push(k); }
                 drop.forEach(k => localStorage.removeItem(k));
             }
-            localStorage.setItem('LSH_SIM_USER', id);
+            localStorage.setItem('TVC_SIM_USER', id);
             if (prev) Sim.fromQuery();   // (the link that brought them may name them: ?name=&batch=)
             return !!prev;
         } catch (e) { return false; }
@@ -139,10 +139,10 @@ const Sim = {
         const w = Sim.who();
         // Trainees keep their own history in this browser (the server list is admin-only).
         try {
-            const mine = JSON.parse(localStorage.getItem('LSH_SIM_HISTORY') || '[]');
+            const mine = JSON.parse(localStorage.getItem('TVC_SIM_HISTORY') || '[]');
             // (user: who was signed in, so another person signing in on this browser never sees these as theirs)
             mine.unshift({ simulator: r.simulator, scenario: r.scenario, score: r.score, summary: r.summary, created_at: new Date().toISOString(), user: Sim.session().username || '' });
-            localStorage.setItem('LSH_SIM_HISTORY', JSON.stringify(mine.slice(0, 50)));
+            localStorage.setItem('TVC_SIM_HISTORY', JSON.stringify(mine.slice(0, 50)));
         } catch (e) {}
         if (!Sim.isAdmin() && !(w.name && w.name.length >= 2)) return;   // "just practice": not sent to the trainer
         try { await Sim.fetchRetry('/api/sim-results', { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.assign({}, r, { who: { name: w.name, batch: w.batch, program: r.program || w.program } })) }); } catch (e) { /* best effort */ }
@@ -174,7 +174,7 @@ const Sim = {
         const me = s.username || '';
         return { success: true, admin: false, results: Sim.mergeHistory(rows, local.filter((l) => l && l.user && l.user === me)) };
     },
-    localHistory() { try { const v = JSON.parse(localStorage.getItem('LSH_SIM_HISTORY') || '[]'); return Array.isArray(v) ? v : []; } catch (e) { return []; } },
+    localHistory() { try { const v = JSON.parse(localStorage.getItem('TVC_SIM_HISTORY') || '[]'); return Array.isArray(v) ? v : []; } catch (e) { return []; } },
     // The server's rows plus the browser's that aren't among them: the same simulator, scenario and score saved within 10 minutes
     // of each other is one run (the browser's copy carries the browser's clock, the server's its own). Newest first.
     mergeHistory(server, local) {

@@ -69,17 +69,17 @@ const titleOf = (kind) => (KINDS[kind] || {}).title || 'Drafted letter';
    ?from= (the courses open their tools with it) or ?program=, and an unknown launcher is the Portal
    itself, where there is nothing to file into and the download still works. */
 const DESTS = {
-    cms:    { key: 'cms',    name: 'Virtual Circle CaseWorX', url: 'https://lshcasemanagementtraining-trainingcrm.pages.dev/?program=cm&from=cm',
+    cms:    { key: 'cms',    name: 'Virtual Circle CaseWorX', url: '/programs.html',
               files: 'the case\'s Doc Hub', wired: true },
-    cm:     { key: 'cm',     name: 'Case Management Training', url: 'https://case-management-training.legalsupporthelp.workers.dev/',
+    cm:     { key: 'cm',     name: 'Case Management Training', url: '/programs.html',
               files: 'the Doc Hub of your case in Virtual Circle CaseWorX beside the lesson', wired: true },
-    ft:     { key: 'ft',     name: 'Standard Foundational Training', url: 'https://foundational-training.legalsupporthelp.workers.dev/',
+    ft:     { key: 'ft',     name: 'Standard Foundational Training', url: '/programs.html',
               files: 'the Doc Hub of your case in Virtual Circle CaseWorX beside the lesson', wired: true },
-    portal: { key: 'portal', name: 'Virtual Circle Nexus', url: '/simulators.html', files: 'your own case file', wired: false }
+    portal: { key: 'portal', name: 'The Virtual Circle VA Bootcamp', url: '/simulators.html', files: 'your own case file', wired: false }
 };
 // what each course calls itself when it opens a tool (?program=CM, ?program=FT, …)
 const BY_PROGRAM = { cm: 'cm', 'case management': 'cm', ft: 'ft', standard: 'ft', foundational: 'ft', cms: 'cms' };
-const CASE_KEY = 'LSH_DRAFTING_DEST_V1';
+const CASE_KEY = 'TVC_DRAFTING_DEST_V1';
 
 function dest() {
     const q = new URLSearchParams(location.search);
@@ -188,7 +188,7 @@ function check(doc, answer) {
 /* ---------- filing it into the case file the trainee came from ----------
    The platform that opened this activity frames or opens it, so it is window.parent (⧉ Side by side,
    the course's tool frame) or window.opener (New tab). Either way it is asked in Virtual Circle CaseWorX' own
-   protocol — {lsh:'cms-doc-file', name, category, bytes} answered with {lsh:'cms-doc-filed'} — so a
+   protocol — {tvc:'cms-doc-file', name, category, bytes} answered with {tvc:'cms-doc-filed'} — so a
    platform that already files the course's documents files this one with nothing new to learn.
    Nobody listening is not a wrong answer: it is not counted as an attempt, and the trainee downloads
    the letter and adds it on Files themselves. */
@@ -212,11 +212,11 @@ function send(doc, answer) {
         error: `This activity wasn't opened from ${doc.dest.name}, so there is nowhere to file it. Download the letter and add it on ${doc.dest.files}.` });
     const id = 'dfd' + Math.random().toString(36).slice(2, 10);
     const name = String(a.name).trim(), tab = String(a.tab).trim();
-    const msg = { lsh: 'cms-doc-file', id, name, category: tab, original: doc.name,
+    const msg = { tvc: 'cms-doc-file', id, name, category: tab, original: doc.name,
         mime: 'application/pdf', summary: doc.title, bytes };
     return new Promise(res => {
         let done = false;
-        const on = (e) => { if (!e.data || e.data.lsh !== 'cms-doc-filed' || e.data.id !== id) return;
+        const on = (e) => { if (!e.data || e.data.tvc !== 'cms-doc-filed' || e.data.id !== id) return;
             done = true; window.removeEventListener('message', on);
             // Virtual Circle CaseWorX has the last word on the name: its answer is the grade for that half
             res(Object.assign({ graded: true, problems: [] }, e.data));

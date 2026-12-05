@@ -35,7 +35,7 @@ await add('Maria', 'Trainee', 'password-two');
 await add('MARIA', 'Trainee', 'password-three');
 await add('CoachAna', 'Admin', 'password-four');
 
-const sessionOf = async (cookie) => u.verifySessionToken(decodeURIComponent((cookie.match(/lsh_session=([^;]+)/) || [])[1] || ''), env.SESSION_SECRET);
+const sessionOf = async (cookie) => u.verifySessionToken(decodeURIComponent((cookie.match(/tvc_session=([^;]+)/) || [])[1] || ''), env.SESSION_SECRET);
 // 1. other capitals sign in to the one account, as that account
 let r = await post(login, { portalMode: 'Trainee', username: 'JSMITH', password: 'password-one' });
 const s1 = r.cookie && await sessionOf(r.cookie);

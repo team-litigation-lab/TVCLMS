@@ -1,4 +1,4 @@
-/* Virtual Circle Nexus — Court E-Filing simulator.
+/* The Virtual Circle VA Bootcamp — Court E-Filing simulator.
    Two kinds of e-filing, as US courts run them:
    - Federal (CM/ECF style): category → event → case → filer → the entry it refers to →
      main document and attachments → docket text → submit → Notice of Electronic Filing.
@@ -8,7 +8,7 @@
    Documents in the filing folder have properties to inspect and fix (OCR, signature,
    certificate of service, redaction, file size, password). Graded after submission. */
 (function () {
-const E = Sim.esc, KEY = 'LSH_EFILING_V1';
+const E = Sim.esc, KEY = 'TVC_EFILING_V1';
 const clone = (o) => JSON.parse(JSON.stringify(o));
 const money = (n) => '$' + Number(n || 0).toFixed(2);
 const STEPS = {

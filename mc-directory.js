@@ -1,4 +1,4 @@
-/* Virtual Circle Nexus — Master Control: 🧭 Dashboard & Directory, and the ⓘ How to use pop-outs (core.html, admins only).
+/* The Virtual Circle VA Bootcamp — Master Control: 🧭 Dashboard & Directory, and the ⓘ How to use pop-outs (core.html, admins only).
    - #ov-directory: every admin feature in one table, grouped by job (the same groups and order as the admin menu on the left),
      with what it is for, its live status (mirrored from the KPI strip and the menu badges that app.js / portal.js keep current),
      an Open button and a ⓘ pop-out with step-by-step instructions.

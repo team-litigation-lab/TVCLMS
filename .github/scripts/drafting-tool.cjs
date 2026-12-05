@@ -94,7 +94,7 @@ const check = (name, cond, detail) => (cond ? oks : fails).push(name + (cond ? '
     const bar = await page.$$eval('.dr-docbar button', bs => bs.map(b => b.textContent.trim()).join(' | '));
     const up = await page.$eval('.dr-docbar [data-upload]', l => ({ t: l.textContent.trim(), acc: l.querySelector('input').accept }));
     check('⬆ Upload over the document, for the PDF (or the Word file)', /Upload my letter \(PDF\)/.test(up.t) && /pdf/.test(up.acc) && /docx/.test(up.acc), JSON.stringify(up));
-    check('over the document: Original / Edit here, Download as Word, and no Save as PDF', /👁 Original/.test(bar) && /✎ Edit here/.test(bar) && /Download as Word \(\.docx\)/.test(bar) && !/Save as PDF/.test(bar) && typeof (await page.evaluate(() => LSHDrafting.pdf)) === 'undefined', bar);
+    check('over the document: Original / Edit here, Download as Word, and no Save as PDF', /👁 Original/.test(bar) && /✎ Edit here/.test(bar) && /Download as Word \(\.docx\)/.test(bar) && !/Save as PDF/.test(bar) && typeof (await page.evaluate(() => TVCDrafting.pdf)) === 'undefined', bar);
     check('the original has no editor', !(await page.$('.wd-ribbon')) && !(await page.$('[contenteditable="true"]')), 'an editor');
 
     // 1. ⬇ Download as Word hands over the firm's .docx (no draft yet). The file name is graded, so a trainee's box is empty:
@@ -182,7 +182,7 @@ const check = (name, cond, detail) => (cond ? oks : fails).push(name + (cond ? '
     check('the MedLOR\'s original shows the client\'s signed HIPAA, the firm\'s own PDF, its two pages drawn',
         fs.existsSync(path.join(ROOT, decodeURIComponent(hipSrc))) && hipPages === 2, hipSrc + ', ' + hipPages + ' pages drawn');
     check('and the HIPAA\'s blanks are there', /The client's signed HIPAA/.test(await page.textContent('.dr-left')) && !!(await page.$('.dr-left .dr-hip')), 'no HIPAA blanks');
-    const merge = await page.evaluate(() => ({ input: !!document.querySelector('#dr-medpdf'), button: /Build the packet/.test(document.body.textContent), api: typeof LSHDrafting.packet, lib: typeof window.PDFLib }));
+    const merge = await page.evaluate(() => ({ input: !!document.querySelector('#dr-medpdf'), button: /Build the packet/.test(document.body.textContent), api: typeof TVCDrafting.packet, lib: typeof window.PDFLib }));
     check('no way to combine files into a PDF on the page', !merge.input && !merge.button && merge.api === 'undefined' && merge.lib === 'undefined', JSON.stringify(merge));
 
     // 5. every letter the firm sent opens as its original, with its PDF for Edit in PDF
@@ -191,11 +191,11 @@ const check = (name, cond, detail) => (cond ? oks : fails).push(name + (cond ? '
             const st = document.querySelector('#dr-wd .wd-title [data-state]'); if (st && /Original/.test(st.textContent)) return true; } return false; };
         const bad = []; let n = 0;
         const pdfOk = async () => null;      // (Edit in PDF is gone: no PDF to hand over)
-        for (const tab of ['lor1p', 'lor3p']) { LSHDrafting.tab(tab); if (await wait()) { n++; const b = await pdfOk(); if (b) bad.push(b); } else bad.push('did not open: ' + tab); }
-        LSHDrafting.tab('prov');
+        for (const tab of ['lor1p', 'lor3p']) { TVCDrafting.tab(tab); if (await wait()) { n++; const b = await pdfOk(); if (b) bad.push(b); } else bad.push('did not open: ' + tab); }
+        TVCDrafting.tab('prov');
         const count = document.querySelectorAll('select[aria-label="Medical provider"] option').length;
         for (let i = 0; i < count; i++) for (const k of ['medlor', 'lienbv']) {
-            LSHDrafting.pickProvider(i); LSHDrafting.pickKind(k);
+            TVCDrafting.pickProvider(i); TVCDrafting.pickKind(k);
             if (!await wait()) { bad.push('did not open: provider ' + i + ' ' + k); continue; }
             n++; const b = await pdfOk(); if (b && bad.indexOf(b) < 0) bad.push(b);
         }
@@ -224,7 +224,7 @@ const check = (name, cond, detail) => (cond ? oks : fails).push(name + (cond ? '
     const as2 = await page.evaluate(() => ({ sel: document.querySelectorAll('select[onchange*="pickCase"]').length, txt: (document.body.innerText.match(/Your assigned case: [^\n]+/) || [''])[0] }));
     check('the assigned case stays without the link', as2.sel === 0 && as2.txt === 'Your assigned case: Jane Doe · DOL May 5, 2023', JSON.stringify(as2));
 
-    // 8. the case assigned in the course (📄 Assign LORs) reaches the tool however it is opened (the LSH Elev8 hub, a bookmark):
+    // 8. the case assigned in the course (📄 Assign LORs) reaches the tool however it is opened (the TVC Elev8 hub, a bookmark):
     // read from the course, it is the only one shown; taken off there, the trainee picks again; a ?case=N link still wins
     const shown = async (q) => { await page.goto(base + '/simulators/drafting.html?tab=lor1p' + (q || ''), { waitUntil: 'load' }); await page.waitForSelector('section.docx > article', { timeout: 30000 });
         await page.waitForTimeout(1000); return page.evaluate(() => ({ sel: document.querySelectorAll('select[onchange*="pickCase"]').length, txt: (document.body.innerText.match(/Your assigned case: [^\n]+/) || [''])[0] })); };
@@ -237,7 +237,7 @@ const check = (name, cond, detail) => (cond ? oks : fails).push(name + (cond ? '
     const as5 = await shown();
     check('taken off in the course: a trainee sees no case, and no list of cases', as5.sel === 0 && as5.txt === '' && !!(await page.$('[data-nocase]')), JSON.stringify(as5));
     // (the tab keeps who is signed in: forgotten, so the page asks /api/me again)
-    const asWho = async (who) => { ME = who; await page.evaluate(() => { sessionStorage.removeItem('LSH_SESSION_V1'); localStorage.removeItem('LSH_SESSION_V1'); }); };
+    const asWho = async (who) => { ME = who; await page.evaluate(() => { sessionStorage.removeItem('TVC_SESSION_V1'); localStorage.removeItem('TVC_SESSION_V1'); }); };
     await asWho(Object.assign({}, ANN, { userType: 'Admin' }));        // a trainer has the list
     await shown();
     const opts = await page.$$eval('select[onchange*="pickCase"] option', os => os.map(o => o.textContent.trim()));
@@ -302,7 +302,7 @@ const check = (name, cond, detail) => (cond ? oks : fails).push(name + (cond ? '
     check('a trainee has no ↺ to the trainers\' name', await page.$eval('.dr-freset', b => b.hidden), 'shown');
     // a Word file uploaded is the draft from then on
     {
-        const tpl3 = fs.readFileSync(path.join(ROOT, 'simulators/drafting/templates', await page.evaluate(() => LSH_DRAFTING_TEMPLATES.find(x => x.id === 'lor3p').file)));
+        const tpl3 = fs.readFileSync(path.join(ROOT, 'simulators/drafting/templates', await page.evaluate(() => TVC_DRAFTING_TEMPLATES.find(x => x.id === 'lor3p').file)));
         const marked = await page.evaluate(async (b64) => { const z = await JSZip.loadAsync(b64, { base64: true }); const x = await z.file('word/document.xml').async('string');
             z.file('word/document.xml', x.replace(/(<w:t(?: [^>]*)?>)(\s*To Whom It May Concern)/, '$1UPLOADEDZZ $2')); return z.generateAsync({ type: 'base64' }); }, tpl3.toString('base64'));
         await upload('docx', Buffer.from(marked, 'base64'), 'mine.docx');

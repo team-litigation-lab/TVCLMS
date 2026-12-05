@@ -5,12 +5,12 @@ import { json, getCookie, verifySessionToken, getSiteState, upsertSessionHeartbe
 // tab's own storage: it asks here, remembers the answer, and the heartbeat starts again, so nobody is sent to the sign-in page
 // while they are signed in. The cookie is the credential; this only reads it (and restarts the heartbeat, like the sign-in does).
 export async function onRequestGet({ request, env }) {
-    const session = await verifySessionToken(getCookie(request, 'lsh_session'), env.SESSION_SECRET);
+    const session = await verifySessionToken(getCookie(request, 'tvc_session'), env.SESSION_SECRET);
     if (!session) return json({ success: false, code: 'NOT_AUTHENTICATED' }, 401, { 'Cache-Control': 'no-store' });
     if (!sessionGoogleOk(env, session)) return json({ success: false, code: 'GOOGLE_REQUIRED', error: googleNeededMessage(env) }, 401, { 'Cache-Control': 'no-store' });
     if ((await getSiteState(env.DB)).locked) return json({ success: false, code: 'SITE_LOCKED' }, 423, { 'Cache-Control': 'no-store' });
     let fullName = session.fullName || session.username;
-    if (session.username !== 'LSHADMIN123') {
+    if (session.username !== 'TVCADMIN123') {
         const u = await env.DB.prepare(`SELECT * FROM users WHERE username = ?`).bind(session.username).first();
         if (!u || u.status !== 'Approved') return json({ success: false, code: 'ACCESS_REVOKED' }, 401, { 'Cache-Control': 'no-store' });
         fullName = buildFullName(u) || fullName;

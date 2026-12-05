@@ -7,7 +7,7 @@ import { json, getCookie, verifySessionToken, clearSessionCookie, logActivity } 
 // know who's logging out; requireSession would needlessly reject exactly
 // the case this endpoint exists to clean up.
 export async function onRequestPost({ request, env }) {
-    const token = getCookie(request, 'lsh_session');
+    const token = getCookie(request, 'tvc_session');
     const session = await verifySessionToken(token, env.SESSION_SECRET);
 
     if (session) {

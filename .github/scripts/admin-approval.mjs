@@ -33,20 +33,20 @@ INSERT INTO users (username, first_name, last_name, email, status, user_type, ba
  ('pendingadmin','Pat','Cruz','p@x','Pending','Admin',NULL),
  ('pendingtrainee','Nia','Reyes','n@x','Pending','Trainee',NULL);
 INSERT INTO heartbeats VALUES ('matt','Matt Gan','B1','Admin',NULL,datetime('now')),
- ('LSHADMIN123','System Administrator','MASTER-ADMIN','Admin',NULL,datetime('now'));`);
+ ('TVCADMIN123','System Administrator','MASTER-ADMIN','Admin',NULL,datetime('now'));`);
 const stmt = (q) => { let a = []; const o = { bind: (...x) => { a = x; return o; }, run: async () => sql.prepare(q).run(...a), first: async () => sql.prepare(q).get(...a) || null, all: async () => ({ results: sql.prepare(q).all(...a) }) }; return o; };
 const env = { DB: { prepare: stmt }, TRAINING_DB: { prepare: stmt }, SESSION_SECRET: 'test-secret', MASTER_ADMIN_PASSWORD: 'master-pw' };
 
 const failures = [];
 const check = (ok, m) => { console.log((ok ? 'PASS ' : 'FAIL ') + m); if (!ok) failures.push(m); };
-const cookieFor = async (username, userType, batchId = 'B1') => 'lsh_session=' + await u.createSessionToken({ username, userType, fullName: username, batchId }, env.SESSION_SECRET);
+const cookieFor = async (username, userType, batchId = 'B1') => 'tvc_session=' + await u.createSessionToken({ username, userType, fullName: username, batchId }, env.SESSION_SECRET);
 const req = (cookie, body) => new Request('https://p/api/x', { method: 'POST', headers: { cookie, 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
 const read = async (res) => ({ status: res.status, body: await res.json().catch(() => ({})) });
 const idOf = (username) => sql.prepare(`SELECT id FROM users WHERE username = ?`).get(username).id;
 const rowOf = (username) => sql.prepare(`SELECT status, batch_id FROM users WHERE username = ?`).get(username);
 
 const trainer = await cookieFor('matt', 'Admin');
-const master = await cookieFor('LSHADMIN123', 'Admin', 'MASTER-ADMIN');
+const master = await cookieFor('TVCADMIN123', 'Admin', 'MASTER-ADMIN');
 
 // A trainer may set an admin account up — that part is theirs.
 let r = await read(await create.onRequestPost({

@@ -15,7 +15,7 @@ import { json, requireSession, sameSecret, canonicalBatch } from '../_utils.js';
 //   It's kept in two places:
 //   - the Portal's simulator_results (the trainee's Portal account, found by first name, last name and batch; otherwise
 //     "cms:<their CMS username>"), so the progress page shows it with the other simulators;
-//   - the course's own store (COURSE_KV, the LSH_KV namespace every course Worker shares), under <prefix>callsim:<id>, where
+//   - the course's own store (COURSE_KV, the TVC_KV namespace every course Worker shares), under <prefix>callsim:<id>, where
 //     <id> is the id the course gives the trainee (the same slug of "first last" and batch: courseTraineeId), and the
 //     course shows it on its progress. a trainee may be on an older id (<prefix>trainee-alias:<id> points to it: EA / PA's linked record, a Batch ID change).
 //     { traineeId, updatedAt, calls: [{ id, line, lesson, title, score, at }] (the latest 60), best: { <lesson or line>: { score, calls, at } } }

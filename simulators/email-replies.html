@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Email Replies — Virtual Circle Nexus</title>
+<title>Email Replies — The Virtual Circle VA Bootcamp</title>
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -82,7 +82,7 @@ const START_PROGRAM = (() => { const p = String(new URLSearchParams(location.sea
 const WANTED = (() => { const v = String(new URLSearchParams(location.search).get('email') || '').trim().toLowerCase(); return /^[a-z0-9_]{2,40}$/.test(v) ? v : ''; })();
 let E = { emails: [], delivery: false, filter: START_PROGRAM, phase: 'list', cur: null, mode: 'here', to: '', draft: '', token: null, poll: null, reply: null, debrief: null, busy: false };
 const $app = () => document.getElementById('app');
-const SENT_KEY = 'LSH_EMAIL_REPLIES_SENT';
+const SENT_KEY = 'TVC_EMAIL_REPLIES_SENT';
 function sent() { try { return JSON.parse(localStorage.getItem(SENT_KEY) || '[]'); } catch (e) { return []; } }
 function saveSent(list) { try { localStorage.setItem(SENT_KEY, JSON.stringify(list.slice(0, 30))); } catch (e) {} }
 function initials(n) { return String(n).replace(/[^A-Za-z ]/g, '').split(' ').filter(Boolean).map(x => x[0]).join('').slice(0, 2).toUpperCase() || '✉'; }
@@ -154,7 +154,7 @@ function renderRead() {
                 <label>Your reply</label><textarea id="draft" oninput="E.draft=this.value">${Sim.esc(E.draft)}</textarea>
                 <div class="actions"><button class="sim-btn orange" onclick="gradeReply(document.getElementById('draft').value,'here')" ${E.busy ? 'disabled' : ''}>Send &amp; score</button></div>`
             : `<label>Your email address</label><input id="toAddr" type="email" autocomplete="email" value="${Sim.esc(E.to)}" placeholder="you@yourcompany.com" oninput="E.to=this.value">
-                <p class="note">We'll email this message to you from Virtual Circle Nexus. Reply from your inbox; your reply comes back here and is scored. Limit: a few practice emails per address per day.</p>
+                <p class="note">We'll email this message to you from The Virtual Circle VA Bootcamp. Reply from your inbox; your reply comes back here and is scored. Limit: a few practice emails per address per day.</p>
                 <div class="actions"><button class="sim-btn orange" onclick="sendToInbox()" ${E.busy ? 'disabled' : ''}>📨 Send it to me</button></div>`}
             ${E.delivery ? '' : '<p class="note">Inbox delivery isn’t set up on this portal yet, so replies are written here for now.</p>'}
         </div>`;

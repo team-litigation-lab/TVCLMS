@@ -35,19 +35,19 @@ INSERT INTO users (username, first_name, last_name, email, status, user_type, ba
  ('rex','Rex','Tan','r@x','Rejected','Trainee',NULL,NULL);
 INSERT INTO heartbeats VALUES ('matt','Matt Gan',NULL,'Admin',NULL,datetime('now')),
  ('ana','Ana Cruz','B110126','Trainee',NULL,datetime('now')),
- ('LSHADMIN123','System Administrator','MASTER-ADMIN','Admin',NULL,datetime('now'));`);
+ ('TVCADMIN123','System Administrator','MASTER-ADMIN','Admin',NULL,datetime('now'));`);
 const stmt = (q) => { let a = []; const o = { bind: (...x) => { a = x; return o; }, run: async () => sql.prepare(q).run(...a), first: async () => sql.prepare(q).get(...a) || null, all: async () => ({ results: sql.prepare(q).all(...a) }) }; return o; };
 const env = { DB: { prepare: stmt }, SESSION_SECRET: 'test-secret' };
 
 const failures = [];
 const check = (ok, m) => { console.log((ok ? 'PASS ' : 'FAIL ') + m); if (!ok) failures.push(m); };
-const cookieFor = async (username, userType, batchId = null) => 'lsh_session=' + await u.createSessionToken({ username, userType, fullName: username, batchId }, env.SESSION_SECRET);
+const cookieFor = async (username, userType, batchId = null) => 'tvc_session=' + await u.createSessionToken({ username, userType, fullName: username, batchId }, env.SESSION_SECRET);
 const get = (url, cookie) => new Request('https://p' + url, { headers: cookie ? { cookie } : {} });
 const read = async (res) => ({ status: res.status, body: await res.json().catch(() => ({})) });
 const names = (list) => (list || []).map(x => x.fullName).sort().join(', ');
 
 const trainer = await cookieFor('matt', 'Admin');
-const master = await cookieFor('LSHADMIN123', 'Admin', 'MASTER-ADMIN');
+const master = await cookieFor('TVCADMIN123', 'Admin', 'MASTER-ADMIN');
 const trainee = await cookieFor('ana', 'Trainee', 'B110126');
 
 let r = await read(await pending.onRequestGet({ request: get('/api/pending-registrations', trainer), env }));

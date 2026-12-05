@@ -28,20 +28,20 @@ const server = http.createServer((req, res) => {
     // Ann is a Case Management trainee: the packets are open to her (Standard Foundational Training's trainees get a locked page).
     if (u.pathname === '/api/topics') return send({ success: true, access: [{ topic_key: TOPIC, status: 'Approved' }] });
     if (u.pathname.startsWith('/api/')) return send({ success: true });
-    // The course, with the packet builder in its tool frame: it answers cms-doc-file the way the course relays LSH CaseWorX'
-    // answer (Case-Management-Training js/cm-doc-filing.js → LSH CaseWorX' caseFileName), and keeps what it was sent.
+    // The course, with the packet builder in its tool frame: it answers cms-doc-file the way the course relays TVC CaseWorX'
+    // answer (Case-Management-Training js/cm-doc-filing.js → TVC CaseWorX' caseFileName), and keeps what it was sent.
     if (u.pathname === '/__course.html') {
         res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
-        return res.end(`<!doctype html><body style="margin:0"><iframe id="t" style="width:1400px;height:950px;border:0" src="/simulators/demand-packet.html?program=CM&type=demand&case=LSH-2026-MVA-770412"></iframe><script>
+        return res.end(`<!doctype html><body style="margin:0"><iframe id="t" style="width:1400px;height:950px;border:0" src="/simulators/demand-packet.html?program=CM&type=demand&case=TVC-2026-MVA-770412"></iframe><script>
             window.FILED = [];
             const today = new Date(), iso = today.getFullYear() + '-' + String(today.getMonth() + 1).padStart(2, '0') + '-' + String(today.getDate()).padStart(2, '0');
             addEventListener('message', (e) => {
-                const d = e.data; if (!d || d.lsh !== 'cms-doc-file') return;
-                const type = d.category.replace(/[^A-Za-z0-9]+/g, '-'), want = 'LSH-2026-MVA-770412_Doe-John_' + type + '_' + iso + '.pdf';
+                const d = e.data; if (!d || d.tvc !== 'cms-doc-file') return;
+                const type = d.category.replace(/[^A-Za-z0-9]+/g, '-'), want = 'TVC-2026-MVA-770412_Doe-John_' + type + '_' + iso + '.pdf';
                 const ok = d.name === want;
                 window.FILED.push({ name: d.name, category: d.category, size: d.bytes.byteLength, bytes: Array.from(new Uint8Array(d.bytes)), ok });
-                e.source.postMessage(ok ? { lsh: 'cms-doc-filed', id: d.id, ok: true, name: d.name, category: d.category }
-                    : { lsh: 'cms-doc-filed', id: d.id, ok: false, problems: ['The name does not follow the convention.'], expected: want }, '*');
+                e.source.postMessage(ok ? { tvc: 'cms-doc-filed', id: d.id, ok: true, name: d.name, category: d.category }
+                    : { tvc: 'cms-doc-filed', id: d.id, ok: false, problems: ['The name does not follow the convention.'], expected: want }, '*');
             });
         </script></body>`);
     }
@@ -69,7 +69,7 @@ const check = (name, cond, detail) => (cond ? oks : fails).push(name + (cond ? '
     page.on('pageerror', e => errors.push(e.message));
     page.on('dialog', d => { dialogs.push(d.message()); d.accept(); });
     await page.goto(base + '/simulators/demand-packet.html');
-    await page.waitForFunction(() => window.LSHPacket && window.PDFLib && document.querySelector('.pk-sec'));
+    await page.waitForFunction(() => window.TVCPacket && window.PDFLib && document.querySelector('.pk-sec'));
     await page.waitForTimeout(300);
 
     // Sample PDFs, made in the page: a labelled page per page, so where each lands in the packet can be read back.
@@ -86,20 +86,20 @@ const check = (name, cond, detail) => (cond ? oks : fails).push(name + (cond ? '
     const sec = (title) => page.locator('.pk-sec', { has: page.locator(`input.ttl[value="${title}"]`) });
     const input = (title) => sec(title).locator('input[type=file]');
     const waitDocs = (title, n) => page.waitForFunction(({ title, n }) => {
-        const s = LSHPacket.packet().sections.find(x => x.title === title); return s && s.docs.length === n;
+        const s = TVCPacket.packet().sections.find(x => x.title === title); return s && s.docs.length === n;
     }, { title, n });
 
     // ---- the case ----
-    const caseVals = { client: 'John Doe', caseId: 'LSH-2026-MVA-770412', insured: 'Robert Smith', dol: '03/14/2026', carrier: 'Keystone Mutual',
-        claimNo: 'KM-55120', adjuster: 'Dana Mercer', email: 'dmercer@keystone.example', limit: '10000', deadline: '11/20/2026', attorney: 'Atty. Elijah Thorne', firm: 'LSH Law Group' };
+    const caseVals = { client: 'John Doe', caseId: 'TVC-2026-MVA-770412', insured: 'Robert Smith', dol: '03/14/2026', carrier: 'Keystone Mutual',
+        claimNo: 'KM-55120', adjuster: 'Dana Mercer', email: 'dmercer@keystone.example', limit: '10000', deadline: '11/20/2026', attorney: 'Atty. Elijah Thorne', firm: 'TVC Law Group' };
     for (const [k, v] of Object.entries(caseVals)) await page.fill(`[data-case="${k}"]`, v);
-    check('the file name is the firm\'s convention', /^LSH-2026-MVA-770412_Doe-John_Others_\d{4}-\d\d-\d\d\.pdf$/.test(await page.textContent('.pk-name')), await page.textContent('.pk-name'));
+    check('the file name is the firm\'s convention', /^TVC-2026-MVA-770412_Doe-John_Others_\d{4}-\d\d-\d\d\.pdf$/.test(await page.textContent('.pk-name')), await page.textContent('.pk-name'));
 
     // ---- many PDFs at once into a section; a Word file refused; a protected PDF flagged ----
     await input('Demand Letter').setInputFiles([await file('Demand Letter 2026-10-20.pdf', 'DEMAND', 3), { name: 'Demand.docx', mimeType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', buffer: Buffer.from('PK') }]);
     await waitDocs('Demand Letter', 1);
     check('a Word file is refused with how to make it a PDF', dialogs.some(m => /Demand\.docx/.test(m) && /Save As › PDF/.test(m)), dialogs.join(' | '));
-    check('the date in a file name becomes the document\'s date', await page.evaluate(() => LSHPacket.packet().sections.find(s => s.title === 'Demand Letter').docs[0].date) === '10/20/2026', 'no date');
+    check('the date in a file name becomes the document\'s date', await page.evaluate(() => TVCPacket.packet().sections.find(s => s.title === 'Demand Letter').docs[0].date) === '10/20/2026', 'no date');
     await input('Medical Bills').setInputFiles([await file('Bill - Riverton.pdf', 'BILL-RIV', 2), await file('Bill - Crescent.pdf', 'BILL-CRE', 1)]);
     await waitDocs('Medical Bills', 2);
     await input('Medical Records').setInputFiles([await file('Records - Riverton.pdf', 'REC-RIV', 4), await file('Records - Crescent.pdf', 'REC-CRE', 2, { rotate: true })]);
@@ -108,11 +108,11 @@ const check = (name, cond, detail) => (cond ? oks : fails).push(name + (cond ? '
     const png = await page.evaluate(() => { const c = document.createElement('canvas'); c.width = 800; c.height = 500; const x = c.getContext('2d'); x.fillStyle = '#c33'; x.fillRect(0, 0, 800, 500); return c.toDataURL('image/png').split(',')[1]; });
     await input('Supporting Documents').setInputFiles([await file('Police Report.pdf', 'POLICE', 2), { name: 'Photo of the car.png', mimeType: 'image/png', buffer: Buffer.from(png, 'base64') }]);
     await waitDocs('Supporting Documents', 2);
-    check('a photo is a page of its own', await page.evaluate(() => { const d = LSHPacket.packet().sections.find(s => s.title === 'Supporting Documents').docs[1]; return d.kind === 'img' && d.pages === 1; }), 'not a page');
+    check('a photo is a page of its own', await page.evaluate(() => { const d = TVCPacket.packet().sections.find(s => s.title === 'Supporting Documents').docs[1]; return d.kind === 'img' && d.pages === 1; }), 'not a page');
 
     // ---- describe the documents ----
-    const describe = async (title, i, vals) => { for (const [k, v] of Object.entries(vals)) await page.evaluate(({ title, i, k, v }) => { const s = LSHPacket.packet().sections.find(x => x.title === title); LSHPacket.setDoc(s.id, i, k, v); }, { title, i, k, v }); };
-    await describe('Demand Letter', 0, { desc: 'Policy limits demand', source: 'LSH Law Group' });
+    const describe = async (title, i, vals) => { for (const [k, v] of Object.entries(vals)) await page.evaluate(({ title, i, k, v }) => { const s = TVCPacket.packet().sections.find(x => x.title === title); TVCPacket.setDoc(s.id, i, k, v); }, { title, i, k, v }); };
+    await describe('Demand Letter', 0, { desc: 'Policy limits demand', source: 'TVC Law Group' });
     await describe('Medical Bills', 0, { desc: 'Itemized bill', date: '07/31/2026', source: 'Riverton Spine & Rehab', amount: '6,290.00' });
     await describe('Medical Bills', 1, { desc: 'Itemized bill', date: '05/02/2026', source: 'Crescent Imaging', amount: '$1,540.00' });
     await describe('Medical Records', 0, { desc: 'Treatment records', date: '07/31/2026', source: 'Riverton Spine & Rehab' });
@@ -121,7 +121,7 @@ const check = (name, cond, detail) => (cond ? oks : fails).push(name + (cond ? '
     await describe('Supporting Documents', 1, { desc: 'Photo of the client\'s vehicle', date: '03/14/2026', source: 'Client' });
 
     // ---- Check my packet before the PIP log is done ----
-    let res = await page.evaluate(() => LSHPacket.check());
+    let res = await page.evaluate(() => TVCPacket.check());
     const failed = (r) => r.checks.filter(c => !c.ok).map(c => c.label);
     check('Check my packet finds the PIP log missing', failed(res).includes('The PIP log has every bill on it'), failed(res).join(', '));
     check('Check my packet wants the packet built', failed(res).includes('The packet was built after your last change'), failed(res).join(', '));
@@ -129,7 +129,7 @@ const check = (name, cond, detail) => (cond ? oks : fails).push(name + (cond ? '
     // ---- the PIP log: a row for each bill, then what PIP paid ----
     await page.fill('input[placeholder="The client\'s own carrier"]', 'Harbor Point Insurance');
     await page.click('text=+ A row for each bill in the packet');
-    check('a row for each bill', await page.evaluate(() => LSHPacket.packet().pip.rows.length) === 2, 'rows: ' + await page.evaluate(() => LSHPacket.packet().pip.rows.length));
+    check('a row for each bill', await page.evaluate(() => TVCPacket.packet().pip.rows.length) === 2, 'rows: ' + await page.evaluate(() => TVCPacket.packet().pip.rows.length));
     await page.locator('.pk-pip tbody tr').nth(0).locator('input').nth(3).fill('5,032.00');
     await page.locator('.pk-pip tbody tr').nth(1).locator('input').nth(3).fill('1,232.00');
     check('the PIP log totals as it is typed', (await page.textContent('[data-tot="pip"]')) === '$6,264.00' && (await page.textContent('[data-tot="billed"]')) === '$7,830.00', await page.textContent('[data-tot="pip"]'));
@@ -137,7 +137,7 @@ const check = (name, cond, detail) => (cond ? oks : fails).push(name + (cond ? '
     // ---- build it ----
     const [dl] = await Promise.all([page.waitForEvent('download'), page.click('text=⬇ Build the packet (one PDF)')]);
     if (process.env.PACKET_OUT) fs.copyFileSync(await dl.path(), process.env.PACKET_OUT);
-    check('the packet downloads named the firm\'s way', /^LSH-2026-MVA-770412_Doe-John_Others_\d{4}-\d\d-\d\d\.pdf$/.test(dl.suggestedFilename()), dl.suggestedFilename());
+    check('the packet downloads named the firm\'s way', /^TVC-2026-MVA-770412_Doe-John_Others_\d{4}-\d\d-\d\d\.pdf$/.test(dl.suggestedFilename()), dl.suggestedFilename());
     const bytes = fs.readFileSync(await dl.path());
     const got = await page.evaluate(async (b) => {
         const { PDFDocument, PDFName, PDFDict, PDFHexString, PDFString } = PDFLib, d = await PDFDocument.load(new Uint8Array(b));
@@ -185,16 +185,16 @@ const check = (name, cond, detail) => (cond ? oks : fails).push(name + (cond ? '
     check('the index as a spreadsheet', /"SECTION 3 — MEDICAL BILLS","3-1","Itemized bill — \$6,290\.00","07\/31\/2026","Riverton Spine & Rehab","pp\. 7–8","DOE 000007 – DOE 000008"/.test(csv), csv.slice(0, 600));
 
     // ---- Check my packet, now complete ----
-    res = await page.evaluate(() => LSHPacket.check());
+    res = await page.evaluate(() => TVCPacket.check());
     check('Check my packet passes a finished packet', res.score === 100, failed(res).join(' | ') + ' ' + JSON.stringify(res.checks.filter(c => !c.ok)));
     // a provider billed with no records: caught
     await describe('Medical Records', 1, { source: 'Crescent Imaging Center' });
-    res = await page.evaluate(() => LSHPacket.check());
+    res = await page.evaluate(() => TVCPacket.check());
     check('a provider billed with no records is caught', res.checks.some(c => !c.ok && /Crescent Imaging/.test(c.detail)) && failed(res).includes('The packet was built after your last change'), failed(res).join(' | '));
     await describe('Medical Records', 1, { source: 'Crescent Imaging' });
     // the bills not matching the PIP log: caught
     await describe('Medical Bills', 1, { amount: '1,450.00' });
-    res = await page.evaluate(() => LSHPacket.check());
+    res = await page.evaluate(() => TVCPacket.check());
     check('bills that don\'t add up to the PIP log are caught', res.checks.some(c => !c.ok && /\$7,740\.00/.test(c.detail)), failed(res).join(' | '));
     await describe('Medical Bills', 1, { amount: '1,540.00' });
 
@@ -220,9 +220,9 @@ const check = (name, cond, detail) => (cond ? oks : fails).push(name + (cond ? '
     check('a document moves to another section, and takes the next exhibit number', (await sec('Medical Records').locator('.pk-doc .ex').nth(2).textContent()) === '4-3', await sec('Medical Records').locator('.pk-doc .ex').nth(2).textContent());
     await page.waitForTimeout(400);
     await page.reload();
-    await page.waitForFunction(() => window.LSHPacket && window.PDFLib && document.querySelector('.pk-sec'));
+    await page.waitForFunction(() => window.TVCPacket && window.PDFLib && document.querySelector('.pk-sec'));
     await page.waitForTimeout(600);
-    check('the packet is still there after a reload', await page.evaluate(() => LSHPacket.packet().sections.find(s => s.title === 'Medical Records').docs.length) === 3 && await page.inputValue('[data-case="claimNo"]') === 'KM-55120', 'lost');
+    check('the packet is still there after a reload', await page.evaluate(() => TVCPacket.packet().sections.find(s => s.title === 'Medical Records').docs.length) === 3 && await page.inputValue('[data-case="claimNo"]') === 'KM-55120', 'lost');
     check('…and so are the PDFs themselves', await page.locator('.pk-doc.lost').count() === 0, await page.locator('.pk-doc.lost').count() + ' lost');
     const [dl2] = await Promise.all([page.waitForEvent('download'), page.click('text=⬇ Build the packet (one PDF)')]);
     check('…and it builds again from them', (await page.evaluate(async (b) => (await PDFLib.PDFDocument.load(new Uint8Array(b))).getPageCount(), Array.from(fs.readFileSync(await dl2.path()))) === 18), 'not 18');
@@ -233,46 +233,46 @@ const check = (name, cond, detail) => (cond ? oks : fails).push(name + (cond ? '
     const sent = RESULTS[RESULTS.length - 1] || {};
     check('sent to the trainer as Drafting — Demand Packet, with the score and the index', sent.simulator === 'Drafting — Demand Packet' && sent.score === 100 && sent.details && sent.details.index && sent.details.index.length > 5 && sent.who && sent.who.name === 'Ann Lee', JSON.stringify(sent).slice(0, 300));
 
-    // ---- filed into the case in LSH CaseWorX, from the course's tool frame ----
+    // ---- filed into the case in TVC CaseWorX, from the course's tool frame ----
     const host = await ctx.newPage();
     host.on('pageerror', e => errors.push('course frame: ' + e.message));
     host.on('dialog', d => d.accept());
     await host.goto(base + '/__course.html');
     const fr = () => host.frame({ url: /demand-packet\.html/ });
-    await host.waitForFunction(() => { const w = document.getElementById('t').contentWindow; return w && w.LSHPacket && w.PDFLib && w.document.querySelector('#pk-file'); }, null, { timeout: 30000 });
+    await host.waitForFunction(() => { const w = document.getElementById('t').contentWindow; return w && w.TVCPacket && w.PDFLib && w.document.querySelector('#pk-file'); }, null, { timeout: 30000 });
     const f = fr();
-    check('opened from the course, the packet keeps the case and offers filing', await f.inputValue('[data-file="case"]') === 'LSH-2026-MVA-770412', await f.inputValue('[data-file="case"]'));
+    check('opened from the course, the packet keeps the case and offers filing', await f.inputValue('[data-file="case"]') === 'TVC-2026-MVA-770412', await f.inputValue('[data-file="case"]'));
     // a wrong tab: refused here, and nothing sent
     await f.selectOption('[data-file="tab"]', 'Medical Records');
-    await f.fill('[data-file="name"]', 'LSH-2026-MVA-770412_Doe-John_Medical-Records_' + new Date().toISOString().slice(0, 10) + '.pdf');
-    let out = await f.evaluate(() => LSHPacket.file());
+    await f.fill('[data-file="name"]', 'TVC-2026-MVA-770412_Doe-John_Medical-Records_' + new Date().toISOString().slice(0, 10) + '.pdf');
+    let out = await f.evaluate(() => TVCPacket.file());
     check('a wrong tab is refused with the tab the firm uses, and nothing is sent', !out.ok && /under <b>Others<\/b>/.test(out.problems.join(' ')) && (await host.evaluate(() => FILED.length)) === 0, JSON.stringify(out));
-    // a wrong name: LSH CaseWorX refuses it
+    // a wrong name: TVC CaseWorX refuses it
     await f.selectOption('[data-file="tab"]', 'Others');
     await f.fill('[data-file="name"]', 'John Doe demand.pdf');
-    out = await f.evaluate(() => LSHPacket.file());
-    check('a wrong name is refused by LSH CaseWorX, with what it expects', !out.ok && /Others_\d{4}-\d\d-\d\d\.pdf/.test(await f.textContent('[data-file-msg]')), await f.textContent('[data-file-msg]'));
+    out = await f.evaluate(() => TVCPacket.file());
+    check('a wrong name is refused by TVC CaseWorX, with what it expects', !out.ok && /Others_\d{4}-\d\d-\d\d\.pdf/.test(await f.textContent('[data-file-msg]')), await f.textContent('[data-file-msg]'));
     // right: filed, the packet itself
     const loc = new Date(), iso = loc.getFullYear() + '-' + String(loc.getMonth() + 1).padStart(2, '0') + '-' + String(loc.getDate()).padStart(2, '0');
-    await f.fill('[data-file="name"]', `LSH-2026-MVA-770412_Doe-John_Others_${iso}.pdf`);
-    out = await f.evaluate(() => LSHPacket.file());
+    await f.fill('[data-file="name"]', `TVC-2026-MVA-770412_Doe-John_Others_${iso}.pdf`);
+    out = await f.evaluate(() => TVCPacket.file());
     const filed = await host.evaluate(() => FILED[FILED.length - 1]);
     check('the right tab and name file the packet into the case', out.ok && filed.ok && filed.category === 'Others', JSON.stringify(out));
     check('what is filed is the whole packet', (await f.evaluate(async (b) => (await PDFLib.PDFDocument.load(new Uint8Array(b))).getPageCount(), filed.bytes)) === 18, 'not 18 pages');
     check('the filing is graded by attempts (third time: 60)', out.score === 60 && RESULTS.some(r => r.simulator === 'Document Filing' && r.score === 60 && /Others/.test(r.scenario)), JSON.stringify(RESULTS.map(r => [r.simulator, r.score])));
-    check('Check my packet counts the filing when opened from a course', (await f.evaluate(() => LSHPacket.check())).checks.some(c => /Filed in LSH CaseWorX/.test(c.label) && c.ok), 'no filing check');
+    check('Check my packet counts the filing when opened from a course', (await f.evaluate(() => TVCPacket.check())).checks.some(c => /Filed in TVC CaseWorX/.test(c.label) && c.ok), 'no filing check');
     await host.close();
 
     // ---- a binder: tab sheets before each section ----
     await page.click('.pk-tab:has-text("Mediation Binder")');
     await page.waitForSelector('input.ttl[value="Liability"]');
-    check('a binder starts with its tabs on', await page.evaluate(() => LSHPacket.packet().opts.tabs) === true, 'off');
+    check('a binder starts with its tabs on', await page.evaluate(() => TVCPacket.packet().opts.tabs) === true, 'off');
     await input('Liability').setInputFiles([await file('Crash report.pdf', 'LIAB', 2)]);
     await waitDocs('Liability', 1);
     const [bdl] = await Promise.all([page.waitForEvent('download'), page.click('text=⬇ Build the packet (one PDF)')]);
     // transmittal 1 + master index 1 + tab 1 + liability 2 = 5
     check('a binder has a tab sheet before each section', (await page.evaluate(async (b) => (await PDFLib.PDFDocument.load(new Uint8Array(b))).getPageCount(), Array.from(fs.readFileSync(await bdl.path())))) === 5, 'pages');
-    check('the demand packet is kept while the binder is worked on', await page.evaluate(() => LSHPacket.state().packets.demand.sections.find(s => s.title === 'Medical Records').docs.length) === 3, 'lost');
+    check('the demand packet is kept while the binder is worked on', await page.evaluate(() => TVCPacket.state().packets.demand.sections.find(s => s.title === 'Medical Records').docs.length) === 3, 'lost');
 
     // ---- phone width ----
     await page.setViewportSize({ width: 390, height: 844 });

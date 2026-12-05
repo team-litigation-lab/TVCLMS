@@ -7,9 +7,9 @@
 // totalling to the ledger, a real PDF out of it, and the name in the firm's convention
 // (<Case ID>_<Last-First>_<Type>_<YYYY-MM-DD>.pdf, the Type being the Doc Hub category).
 // Then where it goes: the platform the trainee came from is read from the link (?from=, ?case=), and
-// "File it" hands the document to that platform in LSH CaseWorX' own cms-doc-file protocol - here a stand-in
-// that frames the simulator and answers it, as LSH CaseWorX beside a lesson does. Opened with no platform at
-// all, the download is still the way through and the file is named NO-CASE-ID_... as LSH CaseWorX names a file
+// "File it" hands the document to that platform in TVC CaseWorX' own cms-doc-file protocol - here a stand-in
+// that frames the simulator and answers it, as TVC CaseWorX beside a lesson does. Opened with no platform at
+// all, the download is still the way through and the file is named NO-CASE-ID_... as TVC CaseWorX names a file
 // uploaded before its case has an ID.
 // Usage: node .github/scripts/records-docs.cjs   (from the repository root; needs `npm i playwright`)
 const { chromium } = require('playwright');
@@ -23,12 +23,12 @@ const server = http.createServer((req, res) => {
     // a stand-in for the platform the trainee came from: it frames the simulator and files what it is sent
     if (u.pathname === '/__host') {
         res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
-        return res.end(`<!doctype html><title>host</title><body><iframe id="f" src="/simulators/records.html?from=cms&case=LSH-2026-MVA-000041" style="width:1200px;height:800px"></iframe>
+        return res.end(`<!doctype html><title>host</title><body><iframe id="f" src="/simulators/records.html?from=cms&case=TVC-2026-MVA-000041" style="width:1200px;height:800px"></iframe>
         <script>window.__filed = [];
-        addEventListener('message', (e) => { const d = e.data; if (!d || d.lsh !== 'cms-doc-file') return;
+        addEventListener('message', (e) => { const d = e.data; if (!d || d.tvc !== 'cms-doc-file') return;
             window.__filed.push({ name: d.name, category: d.category, mime: d.mime, bytes: d.bytes ? d.bytes.byteLength : 0, summary: d.summary,
                 head: new TextDecoder().decode(new Uint8Array(d.bytes).slice(0, 8)) });
-            e.source.postMessage({ lsh: 'cms-doc-filed', id: d.id, ok: true, name: d.name, category: d.category, problems: [] }, '*'); });
+            e.source.postMessage({ tvc: 'cms-doc-filed', id: d.id, ok: true, name: d.name, category: d.category, problems: [] }, '*'); });
         </script></body>`);
     }
     let f = path.join(ROOT, decodeURIComponent(u.pathname)); if (f.endsWith('/')) f += 'index.html';
@@ -55,7 +55,7 @@ const check = (name, cond, detail) => (cond ? oks : fails).push(name + (cond ? '
     // where it thinks it is, and the name it would give a file
     const dest = await sim.evaluate(() => MRDocs.dest());
     check('destination read from ?from=cms', dest.key === 'cms', JSON.stringify(dest));
-    check('Case ID read from ?case=', dest.caseId === 'LSH-2026-MVA-000041', dest.caseId);
+    check('Case ID read from ?case=', dest.caseId === 'TVC-2026-MVA-000041', dest.caseId);
 
     // sign the authorization, then request records + bill from the radiology centre (it charges a fee)
     await sim.evaluate(() => { MR.tab('auth'); MR.sendAuth(); MR.advance(2); });
@@ -89,7 +89,7 @@ const check = (name, cond, detail) => (cond ? oks : fails).push(name + (cond ? '
     }, drive.no);
     check('the records request was produced', /Download PDF/.test(delivered.html), delivered.html.slice(0, 400));
     check('the itemized bill shows its line count and total', /itemized line/.test(delivered.html) && /\$3,950\.00/.test(delivered.html), 'no itemized total in the review');
-    check('the file name follows the convention', /LSH-2026-MVA-000041_Doe-John_(Medical-Records|Bills)_\d{4}-\d{2}-\d{2}\.pdf/.test(delivered.html), 'name not in the review block');
+    check('the file name follows the convention', /TVC-2026-MVA-000041_Doe-John_(Medical-Records|Bills)_\d{4}-\d{2}-\d{2}\.pdf/.test(delivered.html), 'name not in the review block');
 
     // the document itself, on paper
     const paper = await sim.evaluate((no) => { MR.showDoc(no, 'bill'); return document.getElementById('mr-review').innerHTML; }, delivered.no);
@@ -109,7 +109,7 @@ const check = (name, cond, detail) => (cond ? oks : fails).push(name + (cond ? '
     }, delivered.no);
     check('a real PDF is produced', pdf.head === '%PDF-' && pdf.size > 2000, JSON.stringify(pdf));
     check('the bill files under Bills', pdf.category === 'Bills', pdf.category);
-    check('the PDF is named the firm\'s way', /^LSH-2026-MVA-000041_Doe-John_Bills_\d{4}-\d{2}-\d{2}\.pdf$/.test(pdf.name), pdf.name);
+    check('the PDF is named the firm\'s way', /^TVC-2026-MVA-000041_Doe-John_Bills_\d{4}-\d{2}-\d{2}\.pdf$/.test(pdf.name), pdf.name);
 
     // "File it" reaches the platform that framed the simulator
     await sim.evaluate((no) => MR.sendDoc(no, 'bill'), delivered.no);
@@ -121,11 +121,11 @@ const check = (name, cond, detail) => (cond ? oks : fails).push(name + (cond ? '
         check('it arrived with its category and name', filed[0].category === 'Bills' && /_Doe-John_Bills_/.test(filed[0].name), JSON.stringify(filed[0]));
     }
     const after = await sim.evaluate((no) => { MR.openReq(no); MR.review(no); return document.getElementById('mr-review').innerHTML; }, delivered.no);
-    check('the simulator records that it was filed', /Filed in LSH CaseWorX as/.test(after), 'no confirmation shown');
+    check('the simulator records that it was filed', /Filed in TVC CaseWorX as/.test(after), 'no confirmation shown');
 
     // the Case File tab lists every document produced
     const fileTab = await sim.evaluate(() => { MR.tab('file'); return document.getElementById('mr-pane').innerHTML; });
-    check('the Case File tab names the destination', /belong to the case file in LSH CaseWorX/.test(fileTab), 'destination card missing');
+    check('the Case File tab names the destination', /belong to the case file in TVC CaseWorX/.test(fileTab), 'destination card missing');
     check('the Case File tab lists the documents produced', /Documents Produced/.test(fileTab) && /Filed/.test(fileTab), 'production table missing');
 
     // scoring still works, untouched

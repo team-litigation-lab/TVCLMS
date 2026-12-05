@@ -1,4 +1,4 @@
-import { requireSession, verifyMasterCredentials, MASTER_USERNAME } from '../_utils.js';
+import { requireSession, verifyMasterCredentials, MASTER_USERNAME, courseUrl } from '../_utils.js';
 import { SSO_PROGRAMS, SSO_TOOLS } from './launch.js';
 import { controlRoomPage } from '../_control-room.js';
 
@@ -74,18 +74,24 @@ export async function onRequestPost({ request, env }) {
         ? ['NOT SET', 'bad', 'The Portal has no MASTER_ADMIN_PASSWORD.']
         : verifyMasterCredentials(env, MASTER_USERNAME, password) ? ['OK', 'ok', 'Accepts the admin password.'] : ['INCORRECT', 'bad', 'This is not the Portal\'s MASTER_ADMIN_PASSWORD, so the other results below compare against the wrong password.'] });
     // the five programs
-    const jobs = Object.entries(SSO_PROGRAMS).map(async ([key, url]) => {
+    const jobs = Object.entries(SSO_PROGRAMS).map(async ([key, at]) => {
+        const url = courseUrl(env, at);
+        if (!url) return { name: NAMES[key] || key, url: '', v: ['NOT SET UP', 'warn', 'COURSE_DOMAIN isn\'t set on the Portal.'] };
         const r = await ask(url + 'api/auth/admin', { passphrase: password });
         return { name: NAMES[key] || key, url, v: verdict(r, x => x.status === 200 && x.body && x.body.token, [501]) };
     });
     // the CMS (no username = the Master Account)
     jobs.push((async () => {
-        const url = SSO_TOOLS.cms, r = await ask(url + 'api/login', { portalMode: 'Admin', password });
+        const url = courseUrl(env, SSO_TOOLS.cms);
+        if (!url) return { name: 'CMS', url: '', v: ['NOT SET UP', 'warn', 'COURSE_DOMAIN isn\'t set on the Portal.'] };
+        const r = await ask(url + 'api/login', { portalMode: 'Admin', password });
         return { name: 'CMS', url, v: verdict(r, x => x.status === 200 && x.body && x.body.success, [503]) };
     })());
     // the Knowledge Base (it asks the Portal, so this also tests that link)
     jobs.push((async () => {
-        const url = SSO_TOOLS.kb, r = await ask(url + 'api/session', { action: 'admin-login', username: MASTER_USERNAME, password });
+        const url = courseUrl(env, SSO_TOOLS.kb);
+        if (!url) return { name: 'Virtual Circle Atlas', url: '', v: ['NOT SET UP', 'warn', 'COURSE_DOMAIN isn\'t set on the Portal.'] };
+        const r = await ask(url + 'api/session', { action: 'admin-login', username: MASTER_USERNAME, password });
         return { name: 'Virtual Circle Atlas', url, v: verdict(r, x => x.status === 200 && x.body && x.body.success, []) };
     })());
     rows.push(...await Promise.all(jobs));

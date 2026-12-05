@@ -5,7 +5,7 @@ import { verifyTicket, TOOL_AUDIENCES, traineeAccount } from './verify-ticket.js
 // opens (the Google Calendar Simulator, Medical Records Requests, …) doesn't ask them to log in again. A simulator page's ?ticket= is
 // handled by functions/_middleware.js before the page is sent; this endpoint is the same step for a page that asks for it.
 //
-// The courses sign the same ticket the Portal's /api/launch does (their /api/auth/tool-ticket, js/lsh-tool-links.js, with the
+// The courses sign the same ticket the Portal's /api/launch does (their /api/auth/tool-ticket, js/tvc-tool-links.js, with the
 // shared PORTAL_SSO_SECRET): {first, last, b, exp}, good for 5 minutes.
 //   - a trainee's ticket: their Portal account (below);
 //   - single sign-on for trainers too: an administrator's ticket { r: 'a', n } from a course they opened from the main Hub
@@ -19,7 +19,7 @@ import { verifyTicket, TOOL_AUDIENCES, traineeAccount } from './verify-ticket.js
 // simulator page opened with ?ticket= (it signs the trainee in before the page is sent, then drops the ticket from the address).
 export async function ticketSession(env, ticket) {
     const db = env.DB;
-    // 🔐 with the @legalsupporthelp.com Google rule on, a course's ticket doesn't sign anyone in to the Portal (it carries no
+    // 🔐 with the @example.com Google rule on, a course's ticket doesn't sign anyone in to the Portal (it carries no
     // Google account): they sign in on the Portal with Google, once, and keep that session
     if (googleRequired(env)) return { status: 403, code: 'GOOGLE_REQUIRED', error: googleNeededMessage(env) };
     // (a ticket made for a training program, p its topic key, is that program's alone: it never signs anyone in here)

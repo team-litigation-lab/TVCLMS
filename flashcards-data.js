@@ -72,5 +72,5 @@
     // the card of the day on the Virtual Circle Academy Index: one card, from the next deck in turn each day
     // (Rules, Trivia, Terminologies, Process, FAQs, then Rules again), the same card that deck shows in today's digest
     const one = (d = day()) => today(d)[d % DECKS.length];
-    window.LSH_FLASHCARDS = { DECKS, day, today, one };
+    window.TVC_FLASHCARDS = { DECKS, day, today, one };
 })();

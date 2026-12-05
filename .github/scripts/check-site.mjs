@@ -51,7 +51,7 @@ function checkHtml(file) {
         if (/\bsrc\s*=/.test(attrs) || !m[2].trim()) continue;
         const type = (attrs.match(/\btype\s*=\s*["']?([^"'\s>]+)/i) || [])[1];
         if (type && !/javascript|module/i.test(type)) continue;
-        const tmp = path.join(os.tmpdir(), `lsh-check-${process.pid}-${n}.${type === 'module' ? 'mjs' : 'js'}`);
+        const tmp = path.join(os.tmpdir(), `tvc-check-${process.pid}-${n}.${type === 'module' ? 'mjs' : 'js'}`);
         fs.writeFileSync(tmp, m[2]);
         syntax(tmp, `${rel(file)} (inline <script> at line ${lineOf(m.index)})`);
         fs.unlinkSync(tmp);

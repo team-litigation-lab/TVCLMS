@@ -20,7 +20,7 @@ export async function onRequestPost({ request, env }) {
     if (portalMode !== 'Trainee' && portalMode !== 'Admin') {
         return json({ success: false, error: 'Invalid portal selection.' }, 400);
     }
-    // 🔐 a @legalsupporthelp.com Google account first (the rule is on with GOOGLE_CLIENT_ID, _utils.js), before any password is
+    // 🔐 a @example.com Google account first (the rule is on with GOOGLE_CLIENT_ID, _utils.js), before any password is
     // looked at: someone on a personal Google account / Chrome profile is told to switch, whatever the username and password
     let gEmail = '';
     if (googleRequired(env)) {

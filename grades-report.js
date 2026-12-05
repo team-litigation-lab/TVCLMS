@@ -89,7 +89,7 @@
         state.people.forEach(p => lines.push([p.name, p.batch].concat(progs.flatMap(x => { const c = p.programs[x.id]; return c ? [c.value, c.done + '/' + c.total] : ['', '']; }),
             [p.sims ? p.sims.avg : '', p.work ? p.work.avg : '', p.overall]).map(q).join(',')));
         const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([lines.join('\n')], { type: 'text/csv' }));
-        a.download = 'lsh-grades-report-' + new Date().toISOString().slice(0, 10) + '.csv'; document.body.appendChild(a); a.click(); a.remove();
+        a.download = 'tvc-grades-report-' + new Date().toISOString().slice(0, 10) + '.csv'; document.body.appendChild(a); a.click(); a.remove();
     }
     async function load(force) {
         const box = document.getElementById('gr-report'); if (!box) return;

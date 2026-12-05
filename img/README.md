@@ -1,6 +1,6 @@
 # Branding
 
-This copy of the portal carries no Virtual Circle logo and no Virtual Circle seal or stamp. The top bars, sign-in cards, hero cards
+The Virtual Circle VA Bootcamp's pages carry no seals or stamps. The top bars, sign-in cards, hero cards
 and the dashboard sidebar show text only. Theme: blue, gold, light purple and light yellow (see `theme.css`).
 
 ## Track emblems (`img/tracks/`)

@@ -44,7 +44,7 @@ program's scorecards. This file is the contract that makes that work. **A new pr
 
 ## The Worker code (copy into `worker.js`)
 
-`kv` below is the program's own KV view (its `kvOf(env)`, which adds its prefix; EA / PA uses `env.LSH_KV` directly).
+`kv` below is the program's own KV view (its `kvOf(env)`, which adds its prefix; EA / PA uses `env.TVC_KV` directly).
 
 **a. After `listAll`** (every roster, Batch Sheet, ranking and scorecard is built from `listAll`):
 

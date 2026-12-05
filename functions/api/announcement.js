@@ -6,7 +6,7 @@ import { json, requireSession, logActivity } from '../_utils.js';
 // correct env.TRAINING_DB, so an admin's announcement was actually being
 // saved — it just never displayed, since GET could never see it.
 
-const DEFAULT_TEXT = 'Welcome to Virtual Circle Nexus.';
+const DEFAULT_TEXT = 'Welcome to The Virtual Circle VA Bootcamp.';
 
 // GET is deliberately public (no requireSession) — the ticker shows in the
 // top bar on the login screen too, before anyone has a session.

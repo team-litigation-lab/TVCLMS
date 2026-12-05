@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>System Management — Virtual Circle Nexus</title>
+<title>System Management — The Virtual Circle VA Bootcamp</title>
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -45,7 +45,7 @@
         .cr-page .cr-spec { display: none; }   /* five cards to a row: the foot keeps just its button (the spec label had no room) */
         .cr-page .cr-foot { justify-content: flex-end; }
         .cr-page .cr-note { flex: none; margin: 10px 0 0; font-size: 12.5px; }
-        .cr-page .lsh-footer { flex: none; padding-top: 6px; padding-bottom: 6px; font-size: 12px; }
+        .cr-page .tvc-footer { flex: none; padding-top: 6px; padding-bottom: 6px; font-size: 12px; }
         /* the Releases & Feedback card is one card of five in the row here, so it stacks like the others (not the wide two-column layout) */
         .cr-page .cr-card.wide { display: flex; }
         .cr-page .cr-card.wide > .cr-rows { display: flex; }
@@ -80,14 +80,14 @@
     // Admins only (the server sends everyone else to admin sign-in too: functions/_middleware.js).
     (function () {
         try {
-            const raw = sessionStorage.getItem('LSH_SESSION_V1') || localStorage.getItem('LSH_SESSION_V1');
+            const raw = sessionStorage.getItem('TVC_SESSION_V1') || localStorage.getItem('TVC_SESSION_V1');
             const s = raw && raw !== 'null' ? JSON.parse(raw) : null;
             if (!s || s.userType !== 'Admin') window.location.replace('/admin-login.html');
         } catch (e) { window.location.replace('/admin-login.html'); }
     })();
 </script>
 <div class="sim-top">
-    <a class="sim-brand" href="/programs.html"><span>Virtual Circle Nexus<small>System Management</small></span></a>
+    <a class="sim-brand" href="/programs.html"><span>The Virtual Circle VA Bootcamp<small>System Management</small></span></a>
     <div class="sim-nav">
         <script>document.write(PortalNav.adminHtml('sys', { back: '/programs.html' }));</script>
     </div>
@@ -97,7 +97,7 @@
         <div class="cr-hero-text">
             <div class="eyebrow">Admin · Master Control</div>
             <h1>⚙ System Management</h1>
-            <p>Every control for Virtual Circle Nexus, one card per job: who gets in, how the platform is running, and what changes and why.</p>
+            <p>Every control for The Virtual Circle VA Bootcamp, one card per job: who gets in, how the platform is running, and what changes and why.</p>
         </div>
     </section>
 
@@ -139,8 +139,8 @@
                     <div class="cr-head"><span class="cr-icon">🛰</span><h3>GitHub, Cloudflare &amp; Version Control</h3></div>
                     <p class="cr-desc">The code behind every Virtual Circle platform, its automatic checks and the history of every change, and the live sites on Cloudflare.</p>
                     <ul class="cr-rows">
-                        <li><a class="cr-row" href="https://github.com/team-litigation-lab/Training-Portal/actions" target="_blank" rel="noopener"><span class="ic">✅</span><span class="lb">Portal checks (Actions)</span><span class="go">↗</span></a></li>
-                        <li><a class="cr-row" href="https://github.com/team-litigation-lab/Training-Portal/commits/main" target="_blank" rel="noopener"><span class="ic">🕘</span><span class="lb">Version history<small>Every change to the Portal</small></span><span class="go">↗</span></a></li>
+                        <li><a class="cr-row" href="https://github.com/team-litigation-lab/TVCLMS/actions" target="_blank" rel="noopener"><span class="ic">✅</span><span class="lb">Portal checks (Actions)</span><span class="go">↗</span></a></li>
+                        <li><a class="cr-row" href="https://github.com/team-litigation-lab/TVCLMS/commits/main" target="_blank" rel="noopener"><span class="ic">🕘</span><span class="lb">Version history<small>Every change to the Portal</small></span><span class="go">↗</span></a></li>
                         <li><a class="cr-row" href="https://dash.cloudflare.com/" target="_blank" rel="noopener"><span class="ic">☁</span><span class="lb">Cloudflare dashboard</span><span class="go">↗</span></a></li>
                     </ul>
                     <div class="cr-foot"><span class="cr-spec">GitHub · Cloudflare</span><a class="cr-go" href="https://github.com/team-litigation-lab" target="_blank" rel="noopener">GitHub <span class="arr">↗</span></a></div>

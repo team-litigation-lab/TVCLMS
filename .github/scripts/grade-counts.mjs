@@ -27,7 +27,7 @@ INSERT INTO activities VALUES (1,'Activity','Published',NULL), (2,'Activity','Cl
 INSERT INTO submissions VALUES (1,1,'ann','Graded',90,NULL), (2,2,'ann','Graded',80,NULL), (3,3,'ann','Graded',3,3), (4,99,'ann','Graded',70,NULL);`);
 const stmt = (q) => { let a = []; const o = { bind: (...x) => { a = x; return o; }, run: async () => sql.prepare(q).run(...a), first: async () => sql.prepare(q).get(...a) || null, all: async () => ({ results: sql.prepare(q).all(...a) }) }; return o; };
 const env = { DB: { prepare: stmt }, TRAINING_DB: { prepare: stmt }, SESSION_SECRET: 'test-secret' };
-const get = async (mod, who, type) => (await mod.onRequestGet({ request: new Request('https://p/api', { headers: { cookie: 'lsh_session=' + await u.createSessionToken({ username: who, userType: type, fullName: who, batchId: 'B1' }, env.SESSION_SECRET) } }), env })).json();
+const get = async (mod, who, type) => (await mod.onRequestGet({ request: new Request('https://p/api', { headers: { cookie: 'tvc_session=' + await u.createSessionToken({ username: who, userType: type, fullName: who, batchId: 'B1' }, env.SESSION_SECRET) } }), env })).json();
 const p = JSON.stringify(await get(progress, 'boss', 'Admin'));
 // Ann submitted all three visible activities (and one archived, id 99): 3 of 3, 100%
 if (!/"completed":3,"total":3,"pct":100/.test(p)) fail(`progress should be 3 of 3 (100%), Draft and Unpublished left out: ${p.slice(0, 400)}`);

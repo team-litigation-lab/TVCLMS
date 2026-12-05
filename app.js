@@ -2,7 +2,7 @@
 // Virtual Circle TRAINING ACTIVITIES PORTAL — CORE SCRIPT
 // =========================================================
 
-const SESSION_KEY = 'LSH_SESSION_V1';
+const SESSION_KEY = 'TVC_SESSION_V1';
 // Every request that runs a Function counts toward the Cloudflare account's monthly requests (shared by
 // every Virtual Circle site), so open pages ask sparingly. The heartbeat keeps the session alive: the server allows
 // HEARTBEAT_GRACE_SECONDS (150) between beats, and one is sent when the tab comes back into view.
@@ -19,7 +19,7 @@ let __currentAnswerActivity = null;
 let __activityStartTime = null;
 let __currentDetailActivity = null;
 // Fallback base64 seal if local favicon file fails to load
-const AGENCY_LOGO = "";   // no seal in this copy
+const AGENCY_LOGO = "";   // no seal on this platform
 
 function getSession() {
     try {
@@ -302,12 +302,12 @@ function openAdminDashboard() {
 // only page these elements exist on now.
 function applyLockPermissionUI() {
     const session = getSession();
-    // 'LSHADMIN123' mirrors MASTER_USERNAME in functions/_utils.js — the
+    // 'TVCADMIN123' mirrors MASTER_USERNAME in functions/_utils.js — the
     // client can't import from a Pages Function module, so this is
     // duplicated here for the UI-only check. The actual security boundary
     // is enforced server-side in functions/api/site-state.js; if
     // MASTER_USERNAME ever changes there, update this to match.
-    const isMasterAccount = !!(session && session.username === 'LSHADMIN123');
+    const isMasterAccount = !!(session && session.username === 'TVCADMIN123');
     const lockBtn = document.getElementById('lock-page-btn');
     const note = document.getElementById('lock-master-only-note');
     if (lockBtn) lockBtn.classList.toggle('hidden', !isMasterAccount);
@@ -494,11 +494,11 @@ function renderRegistrations() {
 }
 
 // A Batch ID as it's shown: the batch only. Batch IDs given out before October 2026 carry a trainee number
-// ("B30092026-LSHTRAINEE-004"); that's left off and the date is shortened, as the CMS shows it ("B300926").
+// ("B30092026-TVCTRAINEE-004"); that's left off and the date is shortened, as the CMS shows it ("B300926").
 // The stored value isn't changed: the programs know each trainee by it. New Batch IDs are B + MMDDYY ("B100526").
 function batchLabel(id) {
     const v = String(id || '').trim();
-    const m = /^B(\d{2})(\d{2})(\d{2})?(\d{2})(?:-?LSH[A-Z]*-?\d+)?$/i.exec(v.replace(/\s+/g, ''));
+    const m = /^B(\d{2})(\d{2})(\d{2})?(\d{2})(?:-?TVC[A-Z]*-?\d+)?$/i.exec(v.replace(/\s+/g, ''));
     return m ? 'B' + m[1] + m[2] + m[4] : v;
 }
 window.batchLabel = batchLabel;
@@ -518,9 +518,9 @@ function renderUsersList() {
     const container = document.getElementById('users-list');
     if (!container) return;
 
-    // The Master Account (LSHADMIN123) signs in with its own secret and can't be edited, suspended or revoked,
+    // The Master Account (TVCADMIN123) signs in with its own secret and can't be edited, suspended or revoked,
     // so it isn't listed here even when a users row exists for it.
-    const visible = __usersCache.filter(u => (u.status === 'Approved' || u.status === 'Suspended') && u.username !== 'LSHADMIN123');
+    const visible = __usersCache.filter(u => (u.status === 'Approved' || u.status === 'Suspended') && u.username !== 'TVCADMIN123');
     if (visible.length === 0) {
         container.innerHTML = `<p class="pa-empty">No accounts yet.</p>`;
         return;
@@ -937,13 +937,13 @@ function formatLogTimestamp(ts) {
 // event in each header ({ label, cls, test(row) }); `searching` opens every section, since each one holds a match.
 function logPlace(row, ev) {
     const u = (__usersCache || []).find(x => x.username === row.actor_username);
-    const trainer = u ? u.userType === 'Admin' : (row.actor_username === 'LSHADMIN123' || row.actor_batch === 'MASTER-ADMIN');
+    const trainer = u ? u.userType === 'Admin' : (row.actor_username === 'TVCADMIN123' || row.actor_batch === 'MASTER-ADMIN');
     const batch = u ? u.batchId : row.actor_batch;
     const c = trainer ? null : batch ? batchCohort(batch) : null;
     const group = trainer ? { key: 'trainers', sort: '9' }
         : (u || (c && /^B\d{6}$/.test(c.key))) ? (c || { key: 'No Batch', sort: '0' })
         : { key: 'gone', sort: '' };
-    const name = u ? u.fullName : (row.actor_username === 'LSHADMIN123' ? 'Master Account' : '');
+    const name = u ? u.fullName : (row.actor_username === 'TVCADMIN123' ? 'Master Account' : '');
     return { row, ev, group, name };
 }
 function logSectionsHtml(prefix, placed, searching, counts) {
@@ -1034,7 +1034,7 @@ async function loadAnnouncement() {
     try {
         const res = await fetch('/api/announcement', { credentials: 'include' });
         const data = await res.json();
-        const text = (data && data.text) || 'Welcome to Virtual Circle Nexus.';
+        const text = (data && data.text) || 'Welcome to The Virtual Circle VA Bootcamp.';
         const tickerText = document.getElementById('ticker-text');
         if (tickerText) tickerText.textContent = text;
         const preview = document.getElementById('announce-current-preview');
@@ -2584,7 +2584,7 @@ async function downloadSubmissionReport(submissionId) {
     doc.setTextColor(255, 255, 255);
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(16);
-    doc.text('Virtual Circle Nexus', marginX, 30);
+    doc.text('The Virtual Circle VA Bootcamp', marginX, 30);
     doc.setFont('helvetica', 'normal');
     doc.setFontSize(10);
     doc.text('Activity Report', marginX, 48);
@@ -2662,7 +2662,7 @@ async function downloadSubmissionReport(submissionId) {
         doc.setFont('helvetica', 'normal');
         doc.setFontSize(8);
         doc.setTextColor(148, 163, 184);
-        doc.text(`Generated ${new Date().toLocaleString()} \u2014 Virtual Circle Nexus`, marginX, pageHeight - 30);
+        doc.text(`Generated ${new Date().toLocaleString()} \u2014 The Virtual Circle VA Bootcamp`, marginX, pageHeight - 30);
         doc.text(`Page ${p} of ${pageCount}`, pageWidth - marginX - 60, pageHeight - 30);
     }
 
@@ -3022,9 +3022,9 @@ function showToast(message, type = 'info', duration = 3500, options = {}) {
 // 6. DYNAMIC BRAND MARK INJECTION
 function renderAgencyLogo() {
     document.querySelectorAll('#agency-seal, #agency-seal-admin, #auth-seal').forEach(el => { el.innerHTML = ''; el.style.display = 'none'; });
-    return;   // no logo or seal in this copy
-    // the standard Virtual Circle logo (/lsh-logo-dark.png, the one logo every Virtual Circle page uses: white outline and wordmark for dark backgrounds), on the sidebar's navy: no white box
-    const imgTag = `<img src="/lsh-logo-dark.svg" onerror="this.src='${AGENCY_LOGO}'" alt="The Virtual Circle" style="width:100%;height:100%;object-fit:contain;">`;
+    return;   // no logo or seal on this platform
+    // the standard Virtual Circle logo (/tvc-logo-dark.png, the one logo every Virtual Circle page uses: white outline and wordmark for dark backgrounds), on the sidebar's navy: no white box
+    const imgTag = `<img src="/tvc-logo-dark.svg" onerror="this.src='${AGENCY_LOGO}'" alt="The Virtual Circle" style="width:100%;height:100%;object-fit:contain;">`;
     document.querySelectorAll('#agency-seal, #agency-seal-admin, #auth-seal').forEach(el => {
         el.innerHTML = imgTag;
     });
@@ -3131,7 +3131,7 @@ function renderProgramAccess() {
     const match = u => !q || [u.fullName, u.username, u.batchId, batchLabel(u.batchId)].some(v => String(v || '').toLowerCase().includes(q));
     const byName = (a, b) => String(a.fullName).localeCompare(String(b.fullName));
     const topics = __paTopics.filter(t => !PA_HIDDEN.includes(t.key));
-    const active = (__usersCache || []).filter(u => (u.status === 'Approved' || u.status === 'Suspended') && u.username !== 'LSHADMIN123');
+    const active = (__usersCache || []).filter(u => (u.status === 'Approved' || u.status === 'Suspended') && u.username !== 'TVCADMIN123');
     const trainers = active.filter(u => u.userType === 'Admin' && match(u)).sort(byName);
     const groups = new Map();
     active.filter(u => u.userType === 'Trainee' && match(u)).forEach(u => {
@@ -3252,7 +3252,7 @@ window.openAccessRequests = openAccessRequests;
 function canEditUser(u) {
     const me = getSession();
     // Any trainer edits any account, a trainee's or another trainer's; nobody edits the Master Account here.
-    return !!me && u.username !== 'LSHADMIN123';
+    return !!me && u.username !== 'TVCADMIN123';
 }
 function openEditUser(id) {
     const u = (__usersCache || []).find(x => x.id === id);

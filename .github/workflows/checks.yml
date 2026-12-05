@@ -36,9 +36,9 @@ jobs:
         run: node --no-warnings .github/scripts/set-password.mjs
       - name: Trainer names (a trainee sees a trainer by name, never by username)
         run: node --no-warnings .github/scripts/trainer-names.mjs
-      - name: Front door (signed-in trainees and admins go straight to LSH Academy Index; only a signed-out browser sees a sign-in box)
+      - name: Front door (signed-in trainees and admins go straight to TVC Academy Index; only a signed-out browser sees a sign-in box)
         run: node --no-warnings .github/scripts/front-door.mjs
-      - name: Only @legalsupporthelp.com Google accounts (with GOOGLE_CLIENT_ID, a personal account is refused before the password and told to switch Chrome profile; every page and API needs it)
+      - name: Only @example.com Google accounts (with GOOGLE_CLIENT_ID, a personal account is refused before the password and told to switch Chrome profile; every page and API needs it)
         run: node --no-warnings .github/scripts/google-only.mjs
       - name: Master Control (a trainer's own admin account opens it; only the site lock is the master account's)
         run: node --no-warnings .github/scripts/master-control.mjs
@@ -66,9 +66,9 @@ jobs:
         run: node --no-warnings .github/scripts/gcal-schedule.mjs
       - name: AI gateway (one shared budget for every call flow; per-flow share, per-minute and per-person limits)
         run: node --no-warnings .github/scripts/ai-gateway.mjs
-      - name: The Call Sim opens LSH CommX's practice phone (signed in, on the link's line, graded when it asks)
+      - name: The Call Sim opens TVC CommX's practice phone (signed in, on the link's line, graded when it asks)
         run: node --no-warnings .github/scripts/calls-route.mjs
-      - name: LSH CommX opens from the Portal (signed in; admins to its trainer sign-in; linked on the Portal)
+      - name: TVC CommX opens from the Portal (signed in; admins to its trainer sign-in; linked on the Portal)
         run: node --no-warnings .github/scripts/ringchannel.mjs
       - name: A sign-in ticket names the one program or tool it is for, and the tools' check refuses a program's ticket
         run: node --no-warnings .github/scripts/sso-audience.mjs

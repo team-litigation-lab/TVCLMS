@@ -59,7 +59,7 @@ const server = http.createServer((req, res) => {
     const browser = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
     const open = async (url) => {
         const page = await browser.newPage({ viewport: { width: 1360, height: 1000 } });
-        await page.addInitScript(() => { try { localStorage.setItem('LSH_SIM_WHO', JSON.stringify({ name: 'Ci Trainee', batch: 'B1', skipped: false })); } catch (e) { /* none */ } });
+        await page.addInitScript(() => { try { localStorage.setItem('TVC_SIM_WHO', JSON.stringify({ name: 'Ci Trainee', batch: 'B1', skipped: false })); } catch (e) { /* none */ } });
         page.on('pageerror', e => fail(`${url}: page error: ${e.message}`)); page.on('dialog', x => x.dismiss());
         await page.goto(base + url, { waitUntil: 'load' }); await page.waitForTimeout(1000);
         return page;
@@ -90,7 +90,7 @@ const server = http.createServer((req, res) => {
     await page.click('[data-a="rv-save"]'); await page.waitForTimeout(700);
     const rv = rec.reviews && rec.reviews['g:cm|' + sub.at];
     if (!rv || rv.score !== 77 || !/buffers/.test(rv.comment) || !rv.tasks || rv.tasks.r0 !== 'Needs the case number.') fail('the feedback was not saved: ' + JSON.stringify(rv));
-    if (await page.evaluate(() => Object.keys(localStorage).some(k => k.indexOf('lsh_gcal') === 0))) fail('review mode wrote to the trainer’s own practice calendar');
+    if (await page.evaluate(() => Object.keys(localStorage).some(k => k.indexOf('tvc_gcal') === 0))) fail('review mode wrote to the trainer’s own practice calendar');
     await page.close();
     // 3. the trainee sees the feedback
     role = 'trainee';
@@ -120,7 +120,7 @@ const server = http.createServer((req, res) => {
     //    submitted with its review, and the trainer's score
     role = 'trainee';
     page = await open('/simulators/calsim.html');
-    await page.evaluate(() => localStorage.setItem('lsh_gcal:ci trainee', JSON.stringify({ v: 1, reqs: [], result: { score: 90, right: 4, results: [{}, {}, {}, {}, {}], at: '2026-10-06T13:00:00.000Z' } })));
+    await page.evaluate(() => localStorage.setItem('tvc_gcal:ci trainee', JSON.stringify({ v: 1, reqs: [], result: { score: 90, right: 4, results: [{}, {}, {}, {}, {}], at: '2026-10-06T13:00:00.000Z' } })));
     await page.reload({ waitUntil: 'load' }); await page.waitForTimeout(800);
     const rev = await page.$$eval('#cs-root .cs-review', els => els.map(e => e.innerText.replace(/\s+/g, ' ').trim()));
     // (the cards: Standard Training's two calendars, the mock calls' and the blank Calendaring Activity, then Litigation Week and Executive Week)

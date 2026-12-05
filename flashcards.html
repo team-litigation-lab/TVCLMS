@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Flash Cards — Virtual Circle Nexus</title>
+<title>Flash Cards — The Virtual Circle VA Bootcamp</title>
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -56,7 +56,7 @@
 </head>
 <body class="portal-bg-dark">
 <div class="sim-top">
-    <a class="sim-brand" href="/programs.html"><span>Virtual Circle Nexus<small>Flash Cards</small></span></a>
+    <a class="sim-brand" href="/programs.html"><span>The Virtual Circle VA Bootcamp<small>Flash Cards</small></span></a>
     <div class="sim-nav" id="fc-nav"></div>
 </div>
 <div class="sim-wrap fc-wrap">
@@ -74,7 +74,7 @@
 (function () {
     // Who is signed in: the same admin / trainee bar as the other Portal pages
     try {
-        const raw = sessionStorage.getItem('LSH_SESSION_V1') || localStorage.getItem('LSH_SESSION_V1');
+        const raw = sessionStorage.getItem('TVC_SESSION_V1') || localStorage.getItem('TVC_SESSION_V1');
         const s = raw && raw !== 'null' ? JSON.parse(raw) : null;
         const nav = document.getElementById('fc-nav');
         if (s && s.userType === 'Admin') nav.innerHTML = PortalNav.adminHtml('', { back: '/programs.html' });
@@ -82,12 +82,12 @@
         else nav.innerHTML = '<a class="pn-pill" href="/programs.html">← Virtual Circle Academy Index</a>';
     } catch (e) { /* the page works without the bar */ }
 
-    const { DECKS } = window.LSH_FLASHCARDS;   // the decks live in /flashcards-data.js (shared with the Virtual Circle Academy Index card)
+    const { DECKS } = window.TVC_FLASHCARDS;   // the decks live in /flashcards-data.js (shared with the Virtual Circle Academy Index card)
 
-    const DAY = window.LSH_FLASHCARDS.day();   // today, in the viewer's own time zone
+    const DAY = window.TVC_FLASHCARDS.day();   // today, in the viewer's own time zone
     const store = { get(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* not saved */ } } };
     const esc = (t) => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-    const got = store.get('LSH_FC_GOT') || {};
+    const got = store.get('TVC_FC_GOT') || {};
     let deck = '', extra = 0;
 
     document.getElementById('fc-date').textContent = new Date().toLocaleDateString([], { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }) + ' · five cards a day: Rules, Trivia, Terminologies, Process and FAQs. Click a card (or press Enter) to flip it.';
@@ -116,7 +116,7 @@
         const t = ev.target.closest('[data-deck]'); if (t) { deck = t.dataset.deck; extra = 0; history.replaceState(null, '', deck ? '#' + deck : location.pathname); paint(); return; }
         if (ev.target.closest('#fc-today')) { deck = ''; extra = 0; history.replaceState(null, '', location.pathname); paint(); return; }
         if (ev.target.closest('#fc-more')) { extra++; paint(); return; }
-        if (ev.target.closest('#fc-got')) { document.querySelectorAll('.fc-card').forEach(x => { got[x.dataset.key] = DAY; x.classList.add('got'); }); store.set('LSH_FC_GOT', got); }
+        if (ev.target.closest('#fc-got')) { document.querySelectorAll('.fc-card').forEach(x => { got[x.dataset.key] = DAY; x.classList.add('got'); }); store.set('TVC_FC_GOT', got); }
     });
     const h = location.hash.slice(1); if (DECKS.some(d => d.id === h)) deck = h;
     try { paint(); } catch (e) { console.error('flashcards', e); document.getElementById('fc-grid').innerHTML = '<p style="grid-column:1/-1;color:#fff;text-align:center">The cards couldn’t be shown. Reload the page; if it stays empty, tell your trainer.</p>'; }

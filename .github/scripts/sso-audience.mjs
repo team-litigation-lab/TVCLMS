@@ -4,7 +4,7 @@
 //   - /api/launch puts p = the program's topic key (or the tool's id) in every ticket it makes, a trainee's and an admin's,
 //     and the trainee's full name (middle initial, suffix) as `full`; the first and last name stay as they were.
 //   - /api/sso-check's system ticket names the program it is sent to.
-//   - /api/verify-ticket (the CMS, the KB, LSH CommX) and the Portal's own ticket sign-in refuse a ticket made for a
+//   - /api/verify-ticket (the CMS, the KB, TVC CommX) and the Portal's own ticket sign-in refuse a ticket made for a
 //     program (code 'audience'), and still take a tool's ticket and an old ticket with no p.
 // Run: node --no-warnings .github/scripts/sso-audience.mjs   (from the repository root)
 import { DatabaseSync } from 'node:sqlite';
@@ -40,11 +40,11 @@ INSERT INTO users VALUES ('1','maria','Maria','L','Santos','Jr','m@x','Approved'
 INSERT INTO heartbeats VALUES ('maria','Maria L. Santos','B111926','Trainee',NULL,datetime('now')), ('coach','Coach Ana','B1','Admin',NULL,datetime('now'));
 INSERT INTO trainee_topic_access VALUES ('maria','LIEN NEGOTIATION','Approved');`);
 const stmt = (q) => { let a = []; const o = { bind: (...x) => { a = x; return o; }, run: async () => sql.prepare(q).run(...a), first: async () => sql.prepare(q).get(...a) || null, all: async () => ({ results: sql.prepare(q).all(...a) }) }; return o; };
-const env = { DB: { prepare: stmt }, TRAINING_DB: { prepare: stmt }, SESSION_SECRET: 'test-secret', PORTAL_SSO_SECRET: 'sso-secret' };
+const env = { DB: { prepare: stmt }, TRAINING_DB: { prepare: stmt }, SESSION_SECRET: 'test-secret', PORTAL_SSO_SECRET: 'sso-secret', COURSE_DOMAIN: 'courses.example' };
 const trainee = await u.createSessionToken({ username: 'maria', userType: 'Trainee', fullName: 'Maria L. Santos', batchId: 'B111926' }, env.SESSION_SECRET);
 const admin = await u.createSessionToken({ username: 'coach', userType: 'Admin', fullName: 'Coach Ana', batchId: 'B1' }, env.SESSION_SECRET);
 const go = async (token, q) => {
-    const r = await launch.onRequestGet({ request: new Request('https://cm-training-activity.pages.dev/api/launch?' + q, { headers: { cookie: `lsh_session=${token}` } }), env });
+    const r = await launch.onRequestGet({ request: new Request('https://portal.example/api/launch?' + q, { headers: { cookie: `tvc_session=${token}` } }), env });
     const at = r.headers.get('Location') || '';
     const ticket = at ? new URL(at).searchParams.get('ticket') : '';
     return { status: r.status, ticket, body: ticket ? JSON.parse(Buffer.from(ticket.split('.')[0], 'base64url').toString('utf8')) : null };
@@ -109,10 +109,10 @@ for (const extra of [{}, { p: 'tool' }, { p: 'portal' }]) {
 const sent = [];
 const realFetch = globalThis.fetch;
 globalThis.fetch = async (url, init) => { sent.push({ url: String(url), body: JSON.parse(Buffer.from(JSON.parse(init.body).ticket.split('.')[0], 'base64url').toString('utf8')) }); return new Response(JSON.stringify({ admin: true, token: 'x' }), { status: 200 }); };
-await sc.onRequestGet({ request: new Request('https://x/api/sso-check', { headers: { cookie: `lsh_session=${admin}` } }), env });
+await sc.onRequestGet({ request: new Request('https://x/api/sso-check', { headers: { cookie: `tvc_session=${admin}` } }), env });
 globalThis.fetch = realFetch;
 for (const [key, url] of Object.entries(launch.SSO_PROGRAMS)) {
-    const s = sent.find((x) => x.url === url + 'api/auth/portal');
+    const s = sent.find((x) => x.url === url.replace('COURSE_DOMAIN', 'courses.example') + 'api/auth/portal');
     if (!s || s.body.r !== 's' || s.body.p !== key) fail(`the Sign-in check's ticket for ${key} should name it: ${JSON.stringify(s)}`);
 }
 

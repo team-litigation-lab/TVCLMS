@@ -114,7 +114,7 @@ function unb64url(str) {
 }
 async function driveSealKey(env) {
     if (!env.SESSION_SECRET) throw new Error('SESSION_SECRET is not configured, so Google tokens can\'t be stored safely.');
-    const raw = await crypto.subtle.digest('SHA-256', enc.encode('lsh-portal-drive-token|' + env.SESSION_SECRET));
+    const raw = await crypto.subtle.digest('SHA-256', enc.encode('tvc-portal-drive-token|' + env.SESSION_SECRET));
     return crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['encrypt', 'decrypt']);
 }
 async function seal(env, text) {
@@ -441,8 +441,8 @@ export async function onRequestPost({ request, env }) {
             try { bytes = unb64url(b.b64); } catch (e) { return json({ error: 'The document didn\'t arrive. Try again.' }, 400); }
             if (!bytes.length || bytes.length > DRIVE_MAX_BYTES) return json({ error: 'The document is empty or larger than 4 MB.' }, 400);
             if (!(await folderLives(env, who, rec, rec.folders[folder]))) await driveBuild(env, who, rec);
-            const boundary = 'lsh' + crypto.randomUUID().replace(/-/g, '');
-            const meta = JSON.stringify({ name, parents: [rec.folders[folder]], description: 'Filed from Virtual Circle Nexus.' });
+            const boundary = 'tvc' + crypto.randomUUID().replace(/-/g, '');
+            const meta = JSON.stringify({ name, parents: [rec.folders[folder]], description: 'Filed from The Virtual Circle VA Bootcamp.' });
             const head = enc.encode(`--${boundary}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${meta}\r\n--${boundary}\r\nContent-Type: ${String(b.mime || 'application/pdf').replace(/[^\w.+/-]/g, '').slice(0, 100) || 'application/pdf'}\r\n\r\n`);
             const tail = enc.encode(`\r\n--${boundary}--`);
             const raw = new Uint8Array(head.length + bytes.length + tail.length);

@@ -102,17 +102,16 @@ export function getCookie(request, name) {
 // Browsers that do not know the attribute ignore it and keep SameSite=None.
 const SESSION_ATTRS = 'HttpOnly; Secure; SameSite=None; Partitioned; Path=/';
 export function sessionCookie(token, maxAgeSeconds) {
-    return `lsh_session=${token}; ${SESSION_ATTRS}; Max-Age=${maxAgeSeconds}`;
+    return `tvc_session=${token}; ${SESSION_ATTRS}; Max-Age=${maxAgeSeconds}`;
 }
 export function clearSessionCookie() {
-    return `lsh_session=; ${SESSION_ATTRS}; Max-Age=0`;
+    return `tvc_session=; ${SESSION_ATTRS}; Max-Age=0`;
 }
 
 // The origins allowed to make a state-changing call with the session cookie. Every page that
 // does so — including a simulator running inside a course's frame — is served from this site,
 // so its fetch carries this site's origin; a course or the CMS talks to us with a signed
-// ticket, never with this cookie. Previews (<hash>.cm-training-activity.pages.dev) count.
-const SAME_SITE_ORIGIN = /^https:\/\/([a-z0-9-]+\.)?cm-training-activity\.pages\.dev$/;
+// ticket, never with this cookie. So the only origin allowed is this site's own (whatever address it is served from).
 const SAFE_METHODS = new Set(['GET', 'HEAD', 'OPTIONS']);
 // A browser always sends Origin on a cross-site POST, so an unknown origin is refused. A call
 // with no Origin at all is not a browser (the attendance Google Apps Script, uptime checks,
@@ -122,7 +121,7 @@ export function originAllowed(request) {
     if (SAFE_METHODS.has(request.method)) return true;
     const origin = request.headers.get('Origin');
     if (!origin) return true;
-    return SAME_SITE_ORIGIN.test(origin);
+    try { return origin === new URL(request.url).origin; } catch (e) { return false; }
 }
 
 /**
@@ -181,15 +180,21 @@ export async function upsertSessionHeartbeat(db, { username, fullName, batchId, 
     ).bind(username, fullName || username, batchId || null, userType || null, currentCase).run();
 }
 
-/* 🔐 ONLY @legalsupporthelp.com GOOGLE ACCOUNTS. With GOOGLE_CLIENT_ID set (Pages → Settings → Variables and Secrets: the
+/* 🔐 ONLY @example.com GOOGLE ACCOUNTS. With GOOGLE_CLIENT_ID set (Pages → Settings → Variables and Secrets: the
    Client ID of a Google OAuth "Web application" client whose Authorized JavaScript origins list this site), signing in on
    the Portal takes a Google sign-in as well as the username and password, and only an account of GOOGLE_ALLOWED_DOMAIN
-   (legalsupporthelp.com when unset) gets through: the Google account a person's Chrome profile is signed in to is what the
-   page offers, so someone on a personal profile is told to switch to their @legalsupporthelp.com one. The verified address
+   (example.com when unset) gets through: the Google account a person's Chrome profile is signed in to is what the
+   page offers, so someone on a personal profile is told to switch to their @example.com one. The verified address
    rides in the session (gEmail), and every Portal page and API (requireSession, functions/_middleware.js, /api/me) refuses a
    session without one, so every program and tool, which open only from the Portal's /api/launch, are behind it too.
    Without GOOGLE_CLIENT_ID nothing changes (the sign-in is as before): set it once the Google client exists. */
-export const googleDomain = (env) => String((env && env.GOOGLE_ALLOWED_DOMAIN) || 'legalsupporthelp.com').trim().toLowerCase().replace(/^@/, '');
+// Where the training programs and shared tools live: COURSE_DOMAIN (Settings → Variables), e.g. "your-subdomain.workers.dev".
+// Each address below is written as https://<name>.COURSE_DOMAIN/; with COURSE_DOMAIN unset none of them opens ('').
+export const courseUrl = (env, url) => {
+    const d = String((env && env.COURSE_DOMAIN) || '').trim().replace(/^https?:\/\//i, '').replace(/^\.+|\/+$/g, '');
+    return url && d && /^[a-z0-9.-]+$/i.test(d) ? String(url).replace('COURSE_DOMAIN', d) : '';
+};
+export const googleDomain = (env) => String((env && env.GOOGLE_ALLOWED_DOMAIN) || 'example.com').trim().toLowerCase().replace(/^@/, '');
 export const googleRequired = (env) => !!String((env && env.GOOGLE_CLIENT_ID) || '').trim();
 export const emailInDomain = (env, email) => { const e = String(email || '').trim().toLowerCase(); return /^[^\s@]+@[^\s@]+$/.test(e) && e.endsWith('@' + googleDomain(env)); };
 // a session is good for this rule: the rule is off, or the session carries a verified address of the domain
@@ -227,12 +232,12 @@ export async function requireSession(request, env, { adminOnly = false } = {}) {
     if (!originAllowed(request)) {
         return { ok: false, response: json({ success: false, error: 'Request blocked: wrong origin.', code: 'BAD_ORIGIN' }, 403) };
     }
-    const token = getCookie(request, 'lsh_session');
+    const token = getCookie(request, 'tvc_session');
     const payload = await verifySessionToken(token, env.SESSION_SECRET);
     if (!payload) {
         return { ok: false, response: json({ success: false, error: 'Not authenticated.', code: 'NOT_AUTHENTICATED' }, 401) };
     }
-    // 🔐 only a session signed in with a @legalsupporthelp.com Google account (when the rule is on: GOOGLE_CLIENT_ID)
+    // 🔐 only a session signed in with a @example.com Google account (when the rule is on: GOOGLE_CLIENT_ID)
     if (!sessionGoogleOk(env, payload)) {
         return { ok: false, response: json({ success: false, error: googleNeededMessage(env), code: 'GOOGLE_REQUIRED' }, 401) };
     }
@@ -278,7 +283,7 @@ export async function getSiteState(db) {
 /* =====================================================================
    MASTER ACCOUNT
    ===================================================================== */
-export const MASTER_USERNAME = 'LSHADMIN123';
+export const MASTER_USERNAME = 'TVCADMIN123';
 
 /** True if this session belongs to the one, un-revokable Master Account. */
 export function isMaster(session) {
@@ -416,18 +421,18 @@ export async function loginFailed(db, request, username) {
    ===================================================================== */
 // A new account's Batch ID: B + MMDDYY of the batch's start date (an Admin's: the day the account was made), e.g.
 // B100526 for 5 October 2026. It's the batch's, shared by everyone in it: there's no trainee number any more (Batch
-// IDs given out before as B<DDMMYYYY>-LSH<TYPE>-<NNN> keep it in storage, since the programs know those trainees by
+// IDs given out before as B<DDMMYYYY>-TVC<TYPE>-<NNN> keep it in storage, since the programs know those trainees by
 // it; the pages show them without it, app.js batchLabel). db is no longer needed (the batch_id_counter table that
 // numbered them isn't used), kept for the callers.
 // What's typed or stored for a Batch ID, in its one form: B + the date the batch started as MMDDYY. Any
 // capitals, spaces or dashes, the B left off, a four-digit year, or the older long forms B09102026 and
-// B09102026-LSHTRAINEE-001 all read as that one form, and a Batch ID given out before as B + DDMMYY reads
+// B09102026-TVCTRAINEE-001 all read as that one form, and a Batch ID given out before as B + DDMMYY reads
 // the same as before. '' when it isn't a real date. The same rule on every Virtual Circle platform (canonicalBatch in
 // the CMS's functions/_utils.js, and in each course's index.html and worker.js).
 const batchRealDay = (mm, dd, yy) => { const d = new Date(Date.UTC(2000 + yy, mm - 1, dd)); return mm >= 1 && mm <= 12 && dd >= 1 && d.getUTCMonth() === mm - 1; };
 export function canonicalBatch(raw) {
     const v = String(raw || '').toUpperCase().replace(/[\s\-]/g, '');
-    const m = /^B?(\d{2})(\d{2})(\d{4}|\d{2})(?:LSH[A-Z]*\d+)?$/.exec(v);
+    const m = /^B?(\d{2})(\d{2})(\d{4}|\d{2})(?:TVC[A-Z]*\d+)?$/.exec(v);
     if (!m) return '';
     const yy = m[3].slice(-2);
     if (!batchRealDay(+m[1], +m[2], +yy) && !batchRealDay(+m[2], +m[1], +yy)) return '';

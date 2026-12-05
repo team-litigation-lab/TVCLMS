@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Calendaring Sims — Virtual Circle Nexus</title>
+<title>Calendaring Sims — The Virtual Circle VA Bootcamp</title>
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -122,7 +122,7 @@ async function gsList(only) {
     // 🤖 The automated calendar review, per track (a trainee's own): the last Check my calendar in the simulator (kept in this
     // browser by gcal.js, one calendar per name and track), what they submitted (their account's gsubs, with the check it had)
     // and the trainer's score on it.
-    const lastCheck = (track) => { try { const s = JSON.parse(localStorage.getItem('lsh_gcal' + (track === 'standard' ? '' : '.' + track) + ':' + String(me.name || '').trim().toLowerCase()) || 'null');
+    const lastCheck = (track) => { try { const s = JSON.parse(localStorage.getItem('tvc_gcal' + (track === 'standard' ? '' : '.' + track) + ':' + String(me.name || '').trim().toLowerCase()) || 'null');
         return s && s.result && typeof s.result.score === 'number' ? s.result : null; } catch (e) { return null; } };
     // 📤 Submit for evaluation (functions/api/gcal-reviews.js): each track's latest evaluation, its state and, once the trainer has sent the final report, their score
     let evals = [];

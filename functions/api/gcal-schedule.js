@@ -8,14 +8,14 @@ import { json, requireSession } from '../_utils.js';
 //   GET    → { success, rows | null, updatedAt, updatedBy }   (null: the schedule as it came). Signed in.
 //   PUT    { rows }  → Admins: the new weekly schedule for everyone.
 //   DELETE → Admins: back to the schedule as it came.
-//   🎨 Color coding (per simulator): { colors: { cal: { attorney|lsh|holidays: <color> }, type: { <appointment type>: <color> } } }, a color being one of Google's
+//   🎨 Color coding (per simulator): { colors: { cal: { attorney|tvc|holidays: <color> }, type: { <appointment type>: <color> } } }, a color being one of Google's
 //   event color names. GET also returns `colors` ({} when none). PUT { colors } (Admins) saves them for everyone; PUT { colors: {} } clears them; a PUT with
 //   rows and colors saves both. The schedule's rows keep their own color (a row's color wins over its type's, which wins over the default).
 // A row: { id, wd (0–6, 1 = Monday), start, end ('HH:MM'), type, title, location, notes, color }.
 const TYPES = ['Blocked Time', 'Phone Call', 'Client Meeting', 'Internal Meeting', 'Other'];
 const COLORS = ['', 'tomato', 'flamingo', 'tangerine', 'banana', 'sage', 'basil', 'peacock', 'blueberry', 'lavender', 'grape', 'graphite'];
 const MAX_ROWS = 150;
-const CAL_IDS = ['attorney', 'lsh', 'holidays'];
+const CAL_IDS = ['attorney', 'tvc', 'holidays'];
 
 async function ensureTable(db) {
     await db.prepare(`CREATE TABLE IF NOT EXISTS gcal_schedule (

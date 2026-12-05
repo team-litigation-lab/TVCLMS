@@ -54,8 +54,8 @@ const server = http.createServer(async (req, res) => {
         page.on('pageerror', e => fail(`page error: ${e.message}`));
         page.on('dialog', d => d.accept('https://example.com'));
         await page.addInitScript((a) => {
-            localStorage.setItem('LSH_SIM_WHO', JSON.stringify({ name: a.name, batch: 'B100526', program: 'FT' }));
-            if (a.admin) sessionStorage.setItem('LSH_SESSION_V1', JSON.stringify({ username: 'trainer', fullName: 'CI Trainer', userType: 'Admin' }));
+            localStorage.setItem('TVC_SIM_WHO', JSON.stringify({ name: a.name, batch: 'B100526', program: 'FT' }));
+            if (a.admin) sessionStorage.setItem('TVC_SESSION_V1', JSON.stringify({ username: 'trainer', fullName: 'CI Trainer', userType: 'Admin' }));
         }, { name: opts.name || 'CI Trainee', admin: !!opts.admin });
         await page.goto(base + '/simulators/gcal.html?program=FT', { waitUntil: 'load' });
         await page.waitForSelector('#gc-main .wk-col, #gc-main .ag', { timeout: 10000 });
@@ -120,7 +120,7 @@ const server = http.createServer(async (req, res) => {
         // mistakes on the first booking
         const first = st.events[0], R0 = GCAL_REQUESTS.find(r => r.id === reqs[0].id);
         const bad = JSON.parse(JSON.stringify(st)), b0 = bad.events[0];
-        b0.cal = 'lsh'; b0.title = 'Consult ' + R0.name; b0.tz = 'Asia/Manila'; b0.notifs = [{ m: 'popup', v: 1, u: 'days' }, { m: 'email', v: 30, u: 'minutes' }]; /* a popup a day before and an email 30 minutes before aren't an email a day before */ b0.desc = 'Name: ' + R0.name; b0.meet = 'abc-defg-hij';
+        b0.cal = 'tvc'; b0.title = 'Consult ' + R0.name; b0.tz = 'Asia/Manila'; b0.notifs = [{ m: 'popup', v: 1, u: 'days' }, { m: 'email', v: 30, u: 'minutes' }]; /* a popup a day before and an email 30 minutes before aren't an email a day before */ b0.desc = 'Name: ' + R0.name; b0.meet = 'abc-defg-hij';
         b0.date = GCAL.addDays(GCAL.weekStart(first.date, true), 16); b0.start = '12:15'; b0.end = '13:15';   // a Wednesday two weeks on: out of the caller's days
         const r1 = GCAL.checkPlan(bad, reqs, today).results[0];
         out.bad = { pts: r1.pts, missed: r1.items.filter(i => !i.ok).map(i => i.t) };
@@ -169,10 +169,10 @@ const server = http.createServer(async (req, res) => {
         fail(`a move made a deletion, a cancellation for every week, and an unasked change: ${JSON.stringify(grading.odd).slice(0, 400)}`);
 
     /* ---------- 3. the page ---------- */
-    const S = () => page.evaluate(() => JSON.parse(localStorage.getItem('lsh_gcal:ci trainee')));
+    const S = () => page.evaluate(() => JSON.parse(localStorage.getItem('tvc_gcal:ci trainee')));
     let st = await S();
     const mon = await page.evaluate(() => GCAL.weekStart(GCAL.simToday(), true));
-    await page.evaluate((d) => { const s = JSON.parse(localStorage.getItem('lsh_gcal:ci trainee')); s.anchor = d; s.view = 'week'; s.panel = 'requests'; localStorage.setItem('lsh_gcal:ci trainee', JSON.stringify(s)); }, mon);
+    await page.evaluate((d) => { const s = JSON.parse(localStorage.getItem('tvc_gcal:ci trainee')); s.anchor = d; s.view = 'week'; s.panel = 'requests'; localStorage.setItem('tvc_gcal:ci trainee', JSON.stringify(s)); }, mon);
     await page.reload({ waitUntil: 'load' }); await page.waitForSelector('#gc-main .wk-col'); await page.waitForTimeout(300);
     await shot(page, 'gcal-1-week');
     const grid = await page.evaluate(() => [...document.querySelectorAll('#gc-main .ev b')].map(b => b.textContent));
@@ -198,7 +198,7 @@ const server = http.createServer(async (req, res) => {
     await page.click('.gc-pop button:has-text("Save")'); await page.waitForTimeout(300);
     st = await S();
     const quick = st.events.find(e => e.title === 'Practice: quick event');
-    if (!quick || quick.date !== wed || quick.start !== '13:00' || quick.end !== '13:30' || quick.cal !== 'lsh') fail(`a click on Wednesday 1:00 PM should make a 30-minute event on your LSH Calendar: ${JSON.stringify(quick)}`);
+    if (!quick || quick.date !== wed || quick.start !== '13:00' || quick.end !== '13:30' || quick.cal !== 'tvc') fail(`a click on Wednesday 1:00 PM should make a 30-minute event on your Virtual Circle Calendar: ${JSON.stringify(quick)}`);
     // the event page: an Urgent-style booking with Meet, location, description, an email reminder a day before, on the Attorney's Calendar
     await page.click('.gc-create'); await page.waitForSelector('#ed-title');
     await page.fill('#ed-title', 'Document Review Follow-Up – Marcus Lee');
@@ -331,7 +331,7 @@ const server = http.createServer(async (req, res) => {
 
     /* ---------- 4. an Admin edits the weekly schedule ---------- */
     page = await open({ admin: true, name: 'CI Trainer' });
-    await page.evaluate((d) => { const k = 'lsh_gcal:ci trainer'; const s = JSON.parse(localStorage.getItem(k)); s.anchor = d; s.view = 'week'; localStorage.setItem(k, JSON.stringify(s)); }, mon);
+    await page.evaluate((d) => { const k = 'tvc_gcal:ci trainer'; const s = JSON.parse(localStorage.getItem(k)); s.anchor = d; s.view = 'week'; localStorage.setItem(k, JSON.stringify(s)); }, mon);
     await page.reload({ waitUntil: 'load' }); await page.waitForSelector('#gc-main .wk-col');
     await page.click('[data-a="settings"]'); await page.click('[data-a="admin-edit"]'); await page.waitForSelector('.adm');
     await page.click(`#gc-main .ev[data-iid="s:mon-anderson@${mon}"]`); await page.click('.gc-pop [data-a="d-edit"]'); await page.waitForSelector('#ed-title');
@@ -356,7 +356,7 @@ const server = http.createServer(async (req, res) => {
     if (bg.ev !== 'rgb(213, 0, 0)' || bg.cal !== 'rgb(142, 36, 170)') fail('the existing schedule and the calendar should show the trainer\'s colors: ' + JSON.stringify(bg));
     // a trainee now sees it
     const tp = await open();
-    await tp.evaluate((d) => { const s = JSON.parse(localStorage.getItem('lsh_gcal:ci trainee')); s.anchor = d; s.view = 'week'; localStorage.setItem('lsh_gcal:ci trainee', JSON.stringify(s)); }, mon);
+    await tp.evaluate((d) => { const s = JSON.parse(localStorage.getItem('tvc_gcal:ci trainee')); s.anchor = d; s.view = 'week'; localStorage.setItem('tvc_gcal:ci trainee', JSON.stringify(s)); }, mon);
     await tp.reload({ waitUntil: 'load' }); await tp.waitForSelector('#gc-main .wk-col'); await tp.waitForTimeout(500);
     if (!(await tp.locator('#gc-main .ev:has-text("Gerald Anderson (room 2)")').count())) fail('a trainee should see the Admin\'s change to the weekly schedule');
     const refused = await tp.evaluate(async () => (await fetch('/api/gcal-schedule', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ rows: [] }) })).status);
@@ -378,7 +378,7 @@ const server = http.createServer(async (req, res) => {
     await tp.click('.gc-dlg [data-ok]'); await tp.waitForTimeout(400);
     const mine = await tp.evaluate(() => {
         const bx = document.querySelector('#gc-side .cals .box');
-        const st = JSON.parse(localStorage.getItem(Object.keys(localStorage).find(k => k.startsWith('lsh_gcal')) || '') || 'null');
+        const st = JSON.parse(localStorage.getItem(Object.keys(localStorage).find(k => k.startsWith('tvc_gcal')) || '') || 'null');
         return { cal: bx && getComputedStyle(bx).borderTopColor, saved: st && st.cc && st.cc.cal && st.cc.cal.attorney };
     });
     if (mine.cal !== 'rgb(246, 191, 38)') fail(`a trainee's own color should show on their calendar: ${mine.cal}`);
@@ -401,7 +401,7 @@ const server = http.createServer(async (req, res) => {
         const ctx = await browser.newContext({ viewport: { width: 1440, height: 1000 } });
         const tp = await ctx.newPage();
         tp.on('pageerror', e => fail(`${track}: page error: ${e.message}`));
-        await tp.addInitScript(() => localStorage.setItem('LSH_SIM_WHO', JSON.stringify({ name: 'CI Trainee', batch: 'B100526', program: 'FT' })));
+        await tp.addInitScript(() => localStorage.setItem('TVC_SIM_WHO', JSON.stringify({ name: 'CI Trainee', batch: 'B100526', program: 'FT' })));
         await tp.goto(base + '/simulators/gcal.html?program=FT&track=' + track, { waitUntil: 'load' });
         await tp.waitForSelector('#gc-main .wk-col, #gc-main .ag', { timeout: 10000 }); await tp.waitForTimeout(400);
         const r = await tp.evaluate(() => {
@@ -431,7 +431,7 @@ const server = http.createServer(async (req, res) => {
             if (!tgt.some(e => e.origDate === mvq.orig && !e.readOnly)) probs.push('the appointment a caller asks to move should stay editable');
             if (tgt.some(e => e.origDate !== mvq.orig && !e.readOnly) || insts.some(e => e.seed && e.row !== mvq.row && !reqs.some(q => q.row === e.row) && !e.readOnly)) probs.push('the rest of the attorney\'s week should be locked for a trainee');
             const good = GCAL.checkPlan(st, reqs, today);
-            const wrong = JSON.parse(JSON.stringify(st)); wrong.events[0].cal = 'lsh';           // on the wrong calendar
+            const wrong = JSON.parse(JSON.stringify(st)); wrong.events[0].cal = 'tvc';           // on the wrong calendar
             const noRem = JSON.parse(JSON.stringify(st)); noRem.events[1].notifs = [];            // no email reminder
             return { probs, rows: GCAL_ATTORNEY.length, wrongCal: GCAL.checkPlan(wrong, reqs, today).score, noRem: GCAL.checkPlan(noRem, reqs, today).score, good: good.score, missed: good.results.flatMap(x => x.items.filter(i => !i.ok).map(i => x.head + ': ' + i.t)),
                 text: document.body.innerText, title: document.title };
@@ -494,28 +494,28 @@ const server = http.createServer(async (req, res) => {
         const bp = await ctx.newPage(), asked = [];
         bp.on('pageerror', e => fail(`activity: page error: ${e.message}`));
         bp.on('request', r => { if (/\/api\/gcal-schedule/.test(r.url())) asked.push(r.url()); });
-        await bp.addInitScript(() => localStorage.setItem('LSH_SIM_WHO', JSON.stringify({ name: 'CI Trainee', batch: 'B100526', program: 'FT' })));
+        await bp.addInitScript(() => localStorage.setItem('TVC_SIM_WHO', JSON.stringify({ name: 'CI Trainee', batch: 'B100526', program: 'FT' })));
         await bp.goto(base + '/simulators/gcal.html?program=FT&track=activity', { waitUntil: 'load' });
         await bp.waitForSelector('#gc-main .wk-col, #gc-main .ag', { timeout: 10000 }); await bp.waitForTimeout(400);
         await shot(bp, 'gcal-activity');
         const b = await bp.evaluate(() => ({ track: GCAL_TRACK, rows: GCAL_ATTORNEY.length, reqs: GCAL_REQUESTS.length, events: document.querySelectorAll('#gc-main .ev').length,
             card: (document.getElementById('hero-rules') || {}).textContent || '', check: document.querySelectorAll('[data-a="check"]').length,
             submit: document.querySelectorAll('[data-a="submit-eval"]').length, requests: document.querySelectorAll('[data-a="panel"][data-p="requests"]').length,
-            key: Object.keys(localStorage).filter(k => /^lsh_gcal/.test(k)) }));
+            key: Object.keys(localStorage).filter(k => /^tvc_gcal/.test(k)) }));
         if (b.track !== 'activity' || b.rows || b.reqs) fail(`activity: the blank calendar should have no week and no callers: ${JSON.stringify(b)}`);
         if (b.events) fail(`activity: the calendar should open empty (${b.events} events on it)`);
-        if (!/The activity’s instructions/.test(b.card) || !/Green – Client Meetings/.test(b.card) || !/Pink – Personal Events/.test(b.card) || !/team-litigation@legalsupporthelp\.com/.test(b.card)) fail(`activity: the blue card should hold the activity's instructions, colors and guests: ${b.card.slice(0, 200)}`);
+        if (!/The activity’s instructions/.test(b.card) || !/Green – Client Meetings/.test(b.card) || !/Pink – Personal Events/.test(b.card) || !/training-team@example\.com/.test(b.card)) fail(`activity: the blue card should hold the activity's instructions, colors and guests: ${b.card.slice(0, 200)}`);
         if (!b.check || !b.submit || b.requests) fail(`activity: Check my calendar and Submit for evaluation, and no callers' requests, on the blank calendar: ${JSON.stringify({ check: b.check, submit: b.submit, requests: b.requests })}`);
-        if (!b.key.includes('lsh_gcal.activity:ci trainee') || b.key.includes('lsh_gcal:ci trainee')) fail(`activity: its calendar should be kept apart from Standard Training's: ${b.key}`);
+        if (!b.key.includes('tvc_gcal.activity:ci trainee') || b.key.includes('tvc_gcal:ci trainee')) fail(`activity: its calendar should be kept apart from Standard Training's: ${b.key}`);
         if (asked.length) fail(`activity: the blank calendar shouldn't load a weekly schedule: ${asked}`);
         // the calendar's time zone is the trainee's to set (⚙ Settings → Time zone): an event keeps its moment, shown on the new clock
-        await bp.evaluate(() => { const k = 'lsh_gcal.activity:ci trainee', st = JSON.parse(localStorage.getItem(k));
+        await bp.evaluate(() => { const k = 'tvc_gcal.activity:ci trainee', st = JSON.parse(localStorage.getItem(k));
             st.events = [{ id: 'z1', title: 'Client Meeting', date: '2026-11-03', start: '13:00', end: '14:00', allDay: false, tz: 'America/New_York', repeat: 'none', cal: 'attorney', color: 'basil', location: '', meet: '', desc: '', guests: [], notifs: [] }];
             st.anchor = '2026-11-03'; localStorage.setItem(k, JSON.stringify(st)); });
         await bp.reload({ waitUntil: 'load' }); await bp.waitForSelector('#gc-main .wk-col'); await bp.waitForTimeout(400);
         await bp.click('[data-a="settings"]'); await bp.waitForTimeout(200);
         await bp.selectOption('select[data-set="tz"]', 'America/Los_Angeles'); await bp.waitForTimeout(400);
-        const z = await bp.evaluate(() => ({ ev: JSON.parse(localStorage.getItem('lsh_gcal.activity:ci trainee')).events[0], set: JSON.parse(localStorage.getItem('lsh_gcal.activity:ci trainee')).set.tz,
+        const z = await bp.evaluate(() => ({ ev: JSON.parse(localStorage.getItem('tvc_gcal.activity:ci trainee')).events[0], set: JSON.parse(localStorage.getItem('tvc_gcal.activity:ci trainee')).set.tz,
             card: (document.querySelector('.act-zone') || {}).textContent, gut: (document.querySelector('#gc-main .wk-gut .tz') || {}).textContent }));
         if (z.set !== 'America/Los_Angeles' || z.ev.start !== '10:00' || z.ev.end !== '11:00' || z.ev.date !== '2026-11-03' || !/Pacific/.test(z.card) || !/GMT-0[78]/.test(z.gut)) fail(`activity: the calendar's time zone should be editable (1 PM Eastern shows as 10 AM Pacific): ${JSON.stringify(z)}`);
         // 📝 the activity's own scoring (gcal-activity.js): a calendar built from its answer key, on the trainee's batch dates
@@ -535,23 +535,23 @@ const server = http.createServer(async (req, res) => {
             if (mess) { const f = (n) => evs[K.findIndex(k => k.n === n)];
                 f('1').color = 'tomato';                                    // 1: Red, not Green (a client meeting)
                 f('1').title = 'Client Meeting';                            // 1: no client's name in the title
-                f('2').guests.pop();                                        // 2: Lei Lee Abut not invited
-                f('4').cal = 'lsh';                                         // 4: on the LSH Calendar, not the Attorney's
+                f('2').guests.pop();                                        // 2: Training Team not invited
+                f('4').cal = 'tvc';                                         // 4: on the Virtual Circle Calendar, not the Attorney's
                 f('5').notifs = [{ m: 'popup', v: 1, u: 'days' }];          // 5: a notification, not an email
                 f('6.2').location = 'Washington County Court';              // 6.2: no departure → destination
                 { const x = f('6.3'); x.start = x.start.replace(/:00$/, ':15'); x.end = x.end.replace(/:00$/, ':15'); }   // 6.3: not right after the court appearance
                 f('8.3').desc = 'Confirm flight details, check in luggage, bring travel documents';   // 8.3: the notes miss business cards and attire
                 f('8.4').desc = ''; f('8.4').notifs = [];                   // 8.4: no notes, no notification
                 f('9').tz = 'America/New_York';                             // 9: a CST item in Eastern (the same moment, the wrong zone)
-                f('9').guests = [{ email: 'martin@legalsupporthelp.com' }]; // 9: a guest on an item that has none
+                f('9').guests = [{ email: 'daniel.reyes@example.com' }]; // 9: a guest on an item that has none
                 evs.splice(K.findIndex(k => k.n === '10'), 1);              // 10: not on the calendar
             }
-            const k = 'lsh_gcal.activity:ci trainee', st = JSON.parse(localStorage.getItem(k)); st.set.tz = NYZ; st.events = evs; st.anchor = st.today = at; st.mini = at.slice(0, 7); st.result = null;
+            const k = 'tvc_gcal.activity:ci trainee', st = JSON.parse(localStorage.getItem(k)); st.set.tz = NYZ; st.events = evs; st.anchor = st.today = at; st.mini = at.slice(0, 7); st.result = null;
             localStorage.setItem(k, JSON.stringify(st)); return at;
         }, mess);
         const checked = async () => { await bp.reload({ waitUntil: 'load' }); await bp.waitForSelector('#gc-main .wk-col'); await bp.waitForTimeout(400);
             await bp.click('[data-a="check"]'); await bp.waitForTimeout(800);
-            return bp.evaluate(() => JSON.parse(localStorage.getItem('lsh_gcal.activity:ci trainee')).result); };
+            return bp.evaluate(() => JSON.parse(localStorage.getItem('tvc_gcal.activity:ci trainee')).result); };
         await build(false);
         let rr = await checked();
         const bad = (r) => (r.results || []).filter(x => !x.perfect).map(x => x.head + ': ' + x.items.filter(i => !i.ok).map(i => i.t).join(' | ')).join('; ');
@@ -561,7 +561,7 @@ const server = http.createServer(async (req, res) => {
         await build(true);
         rr = await checked();
         const miss = (n, re) => { const x = rr.results.find(y => y.id === n); return x && x.items.some(i => !i.ok && re.test(i.t)); };
-        for (const [n, re] of [['1', /^Color: changed to its category: Green/], ['1', /^Title: with the client’s name/], ['2', /^Guests: .*Missing: team-litigation/], ['4', /^On the Attorney’s Calendar: .*LSH Calendar/],
+        for (const [n, re] of [['1', /^Color: changed to its category: Green/], ['1', /^Title: with the client’s name/], ['2', /^Guests: .*Missing: training-team/], ['4', /^On the Attorney’s Calendar: .*Virtual Circle Calendar/],
                 ['5', /^Notification: the item’s reminder: Email 1 day before/], ['6.2', /^Location: departure → destination/], ['8.3', /^Notes: complete: missing “business cards”, “attire”/], ['8.2', /^Notes: complete: missing/],
                 ['8.4', /^Notes: this entry has no notes/], ['8.4', /^Notification: set/], ['9', /^Time zone: CST is Central Time - Chicago/], ['9', /^Guests: this item has no guests/], ['10', /^Title: not on the calendar/],
                 ['buffers', /^6\.3 Travel Block: return travel: it should start when 6\.1 Court Appearance ends/]])

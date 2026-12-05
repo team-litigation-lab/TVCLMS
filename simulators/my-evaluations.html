@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>My Evaluations — Virtual Circle Nexus</title>
+<title>My Evaluations — The Virtual Circle VA Bootcamp</title>
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -54,14 +54,14 @@ const TRACKS = [
 ];
 const trackOf = (id) => TRACKS.find(t => t.id === id) || TRACKS[0];
 const esc = EvalReport.esc, when = EvalReport.when, $ = (s) => document.querySelector(s);
-const SEEN = 'lsh_gcal_seen';   // the same list the simulator keeps: a report read in either place is no longer new
+const SEEN = 'tvc_gcal_seen';   // the same list the simulator keeps: a report read in either place is no longer new
 const seenFinal = (id) => { try { return JSON.parse(localStorage.getItem(SEEN) || '[]').includes(id); } catch (e) { return true; } };
 const markSeen = (id) => { try { const a = JSON.parse(localStorage.getItem(SEEN) || '[]'); if (!a.includes(id)) { a.push(id); localStorage.setItem(SEEN, JSON.stringify(a.slice(-200))); } } catch (e) { /* storage blocked */ } };
 const M = { list: null, drafts: {}, open: null, err: '', signedOut: false, timer: null };
 async function get(q) {
     const res = await Sim.fetchRetry(API + q, { credentials: 'include', cache: 'no-store' });
     const d = await res.json().catch(() => ({}));
-    if (res.status === 401) { const e = new Error('Sign in to Virtual Circle Nexus to see your evaluations.'); e.signedOut = true; throw e; }
+    if (res.status === 401) { const e = new Error('Sign in to The Virtual Circle VA Bootcamp to see your evaluations.'); e.signedOut = true; throw e; }
     if (!res.ok || d.success === false) throw new Error(d.error || ('Request failed (' + res.status + ')'));
     return d;
 }

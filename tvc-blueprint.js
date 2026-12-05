@@ -11,10 +11,10 @@
    deployed platform each time, and its cover and footers carry the platform's version, so a new
    deploy always gives an up-to-date PDF.
 
-   Each platform sets window.LSH_BLUEPRINT (its blueprint-content.js) before or after this file:
+   Each platform sets window.TVC_BLUEPRINT (its blueprint-content.js) before or after this file:
      product   the platform's name on the cover, e.g. "Virtual Circle CaseWorX"
      site      the footer line, e.g. "Virtual Circle CaseWorX"
-     file      the PDF file name's start, e.g. "LSH_CMS" → LSH_CMS_Blueprint_Trainee.pdf
+     file      the PDF file name's start, e.g. "TVC_CMS" → TVC_CMS_Blueprint_Trainee.pdf
      logo      an image for the navy cover band (the white-lettered Virtual Circle logo, or with brand: the Virtual Circle mark)
      brand     optional: the name shown as real text under the logo, e.g. "The Virtual Circle" (sharp at any
                size; a name drawn into the logo image blurs when it's scaled down)
@@ -31,16 +31,16 @@
                   Orientation); the tab calls open() instead of showing a deck
    Numbering: the cover is the Cover (★); the slides are 1 to n, the same on the buttons, the counter, the
    slide's kicker and footer, and the PDF's footers.
-   API: LSHBlueprint.open('admin'|'trainer'|'trainee'), .close(), .go(n, absolute), .deck(which), .pdf(), .doc(which), .zoom(src)
+   API: TVCBlueprint.open('admin'|'trainer'|'trainee'), .close(), .go(n, absolute), .deck(which), .pdf(), .doc(which), .zoom(src)
         .doc(which) gives the deck's PDF as a jsPDF document instead of saving it, for a platform that
         publishes its blueprint (the courses' /blueprint.pdf).
    ========================================================= */
 (function () {
     'use strict';
-    if (window.LSHBlueprint) return;
+    if (window.TVCBlueprint) return;
     const $id = (id) => document.getElementById(id);
     const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-    const cfg = () => window.LSH_BLUEPRINT || {};
+    const cfg = () => window.TVC_BLUEPRINT || {};
     const role = () => { try { return (cfg().role && cfg().role()) || null; } catch (e) { return null; } };
     const NAMES = { trainee: 'Trainee blueprint', trainer: 'Trainer blueprint', admin: 'Admin blueprint' };
     const FILES = { trainee: 'Trainee', trainer: 'Trainer', admin: 'Admin' };
@@ -145,21 +145,21 @@
             <div class="lbp-top">
                 <div><h2 id="lbp-title">Blueprint</h2><div class="lbp-sub" id="lbp-sub"></div></div>
                 <div style="display:flex;gap:10px;align-items:center">
-                    <button id="lbp-pdf-btn" type="button" onclick="LSHBlueprint.pdf()">⬇ Download PDF</button>
-                    <button id="lbp-close" type="button" onclick="LSHBlueprint.close()">✕ Close</button>
+                    <button id="lbp-pdf-btn" type="button" onclick="TVCBlueprint.pdf()">⬇ Download PDF</button>
+                    <button id="lbp-close" type="button" onclick="TVCBlueprint.close()">✕ Close</button>
                 </div>
             </div>
             <div id="lbp-tabs"></div>
             <div id="lbp-body">
                 <div id="lbp-stage"><div id="lbp-slide"></div></div>
                 <div id="lbp-nav">
-                    <button id="lbp-prev" type="button" onclick="LSHBlueprint.go(-1)" aria-label="Previous slide">◀</button>
+                    <button id="lbp-prev" type="button" onclick="TVCBlueprint.go(-1)" aria-label="Previous slide">◀</button>
                     <div id="lbp-toc"></div>
                     <span id="lbp-count"></span>
-                    <button id="lbp-next" type="button" onclick="LSHBlueprint.go(1)" aria-label="Next slide">▶</button>
+                    <button id="lbp-next" type="button" onclick="TVCBlueprint.go(1)" aria-label="Next slide">▶</button>
                 </div>
             </div>
-            <div id="lbp-zoom" role="dialog" aria-label="Screenshot, full size" onclick="LSHBlueprint.zoom()"><img alt=""><span>✕ Close · Esc</span></div>
+            <div id="lbp-zoom" role="dialog" aria-label="Screenshot, full size" onclick="TVCBlueprint.zoom()"><img alt=""><span>✕ Close · Esc</span></div>
         </div>`);
         if (window.ResizeObserver) new ResizeObserver(() => fit()).observe($id('lbp-stage'));
         window.addEventListener('resize', fit);
@@ -169,7 +169,7 @@
     function mount() {
         const c = cfg();
         if (typeof c.mount === 'function' && !$id('lbp-open-btn')) {
-            try { c.mount(`<button id="lbp-open-btn" type="button" onclick="LSHBlueprint.open()">🧭 Blueprint</button>`); } catch (e) { /* the page isn't ready for it yet */ }
+            try { c.mount(`<button id="lbp-open-btn" type="button" onclick="TVCBlueprint.open()">🧭 Blueprint</button>`); } catch (e) { /* the page isn't ready for it yet */ }
         }
         const b = $id('lbp-open-btn'); if (b) b.style.display = role() ? '' : 'none';
     }
@@ -199,7 +199,7 @@
             ? `<div class="lbp-main lbp-has-shot">
                 <div class="lbp-col">${points}${tip ? `<div class="lbp-side">${tip}</div>` : ''}</div>
                 <div class="lbp-col lbp-col-shot">
-                    <figure class="lbp-shot" title="Click to see it full size" onclick="LSHBlueprint.zoom(this.querySelector('img').getAttribute('src'))"><img src="${esc(s.shot)}" alt="${esc(s.shotAlt || 'A screenshot: ' + s.title)}"><span class="lbp-shot-hint">🔍 Click to enlarge</span><span class="lbp-shot-btn">🖼 See the screen</span></figure>
+                    <figure class="lbp-shot" title="Click to see it full size" onclick="TVCBlueprint.zoom(this.querySelector('img').getAttribute('src'))"><img src="${esc(s.shot)}" alt="${esc(s.shotAlt || 'A screenshot: ' + s.title)}"><span class="lbp-shot-hint">🔍 Click to enlarge</span><span class="lbp-shot-btn">🖼 See the screen</span></figure>
                     ${where ? `<div class="lbp-side">${where}</div>` : ''}
                 </div>
             </div>`
@@ -259,12 +259,12 @@
         API.zoom();
         $id('lbp-prev').disabled = at === 0; $id('lbp-next').disabled = at === total - 1;
         $id('lbp-toc').innerHTML = ['Cover'].concat(d.slides.map(s => s.title)).map((t, k) =>
-            `<button type="button" class="${k === at ? 'on' : ''}" title="${esc(t)}" onclick="LSHBlueprint.go(${k}, true)">${k === 0 ? '★' : k}</button>`).join('');
+            `<button type="button" class="${k === at ? 'on' : ''}" title="${esc(t)}" onclick="TVCBlueprint.go(${k}, true)">${k === 0 ? '★' : k}</button>`).join('');
         $id('lbp-title').textContent = (cfg().product || 'Platform') + ' Blueprint';
         $id('lbp-sub').textContent = d.name + (version ? ' · ' + version : '');
         const tabs = allowed();
         $id('lbp-tabs').style.display = tabs.length > 1 ? '' : 'none';
-        $id('lbp-tabs').innerHTML = tabs.map(k => `<button type="button" data-deck="${k}" class="${k === cur ? 'on' : ''}" onclick="LSHBlueprint.deck('${k}')">${esc(k === 'trainee' && !deckOf('trainee') ? (cfg().traineeTab.label || NAMES.trainee) : NAMES[k])}</button>`).join('');
+        $id('lbp-tabs').innerHTML = tabs.map(k => `<button type="button" data-deck="${k}" class="${k === cur ? 'on' : ''}" onclick="TVCBlueprint.deck('${k}')">${esc(k === 'trainee' && !deckOf('trainee') ? (cfg().traineeTab.label || NAMES.trainee) : NAMES[k])}</button>`).join('');
         fit();
     }
 
@@ -308,7 +308,7 @@
         decks: () => ({ trainee: deckOf('trainee'), trainer: deckOf('trainer'), admin: deckOf('admin') }),
         refresh: mount
     };
-    window.LSHBlueprint = API;
+    window.TVCBlueprint = API;
 
     document.addEventListener('keydown', (e) => {
         if (!API.isOpen()) return;

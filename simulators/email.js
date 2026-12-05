@@ -1,4 +1,4 @@
-/* Virtual Circle Nexus — Email Workspace (universal Gmail-style simulator).
+/* The Virtual Circle VA Bootcamp — Email Workspace (universal Gmail-style simulator).
    Packs: built-in (EMAIL_PACKS) or generated for any program. Each email leaves the
    Inbox through one decision; every email gets a label (folders + nested sub-labels).
    Grades: filing, security (phishing), triage decisions and reply writing. */
@@ -54,7 +54,7 @@ let W = { phase:'pick' };
 const esc = Sim.esc;
 // Trainees don't sign in on the portal: key saved progress by the admin account or the "Who's practicing?" name.
 function wsMe(){ const s = Sim.session(), w = Sim.who(); return s.userType==='Admin' ? (s.fullName||s.username||'') : (w.name||''); }
-function wsKey(){ const s = Sim.session(); return `lsh_email_ws:${(s.userType==='Admin' ? s.username : Sim.who().name) || 'me'}`; }
+function wsKey(){ const s = Sim.session(); return `tvc_email_ws:${(s.userType==='Admin' ? s.username : Sim.who().name) || 'me'}`; }
 // ?program=CM or EA (or the program saved with the trainee's name) puts that inbox first.
 const WS_START = (()=>{ const p = String(new URLSearchParams(location.search).get('program') || Sim.who().program || '').toUpperCase(); return p.startsWith('CM') ? 'cm' : p.startsWith('EA') ? 'ea' : ''; })();
 /* A course step opens the inbox it needs instead of the chooser: ?inbox=cm (or ea), or ?inbox=1 for the

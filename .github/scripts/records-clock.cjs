@@ -105,10 +105,10 @@ const RUN_COLLECTION = () => {
     page.on('pageerror', e => errors.push(e.message));
     page.on('dialog', d => d.accept());
     const open = async () => {
-        await page.goto(base + '/simulators/records.html?from=cm&case=LSH-2026-MVA-000041', { waitUntil: 'load' });
+        await page.goto(base + '/simulators/records.html?from=cm&case=TVC-2026-MVA-000041', { waitUntil: 'load' });
         await page.waitForFunction(() => window.MR && typeof MRDocs !== 'undefined' && document.querySelector('.mr-table, .mr-brief'), null, { timeout: 20000 });
         // a handle on the simulator's own state, for assertions the DOM can't make
-        await page.evaluate(() => { window.__S = () => JSON.parse(localStorage.getItem('LSH_RECORDS_V1')); });
+        await page.evaluate(() => { window.__S = () => JSON.parse(localStorage.getItem('TVC_RECORDS_V1')); });
     };
     await open();
 
@@ -186,7 +186,7 @@ const RUN_COLLECTION = () => {
     const rules = await page.evaluate(() => {
         localStorage.clear(); location.reload();
     }).then(() => page.waitForTimeout(1500)).then(() => page.evaluate(() => {
-        window.__S = () => JSON.parse(localStorage.getItem('LSH_RECORDS_V1'));
+        window.__S = () => JSON.parse(localStorage.getItem('TVC_RECORDS_V1'));
         const out = {};
         const held = (pid) => MR_PROVIDERS.find(p => p.id === pid).dos;
         const send = (pid, types, from, to) => {
@@ -245,7 +245,7 @@ const RUN_COLLECTION = () => {
     const slow = await page.evaluate(() => {
         localStorage.clear(); location.reload();
     }).then(() => page.waitForTimeout(1500)).then(() => page.evaluate(() => {
-        window.__S = () => JSON.parse(localStorage.getItem('LSH_RECORDS_V1'));
+        window.__S = () => JSON.parse(localStorage.getItem('TVC_RECORDS_V1'));
         MR.sameDay(false);
         MR.tab('auth'); MR.sendAuth();
         const S0 = window.__S();
@@ -267,13 +267,13 @@ const RUN_COLLECTION = () => {
     // ---- 5. the clock keeps up: a collection left behind catches up to today ----
     const caught = await page.evaluate(() => {
         // a collection saved 9 business days ago, with a request in the post, as a trainee would leave it
-        const S = JSON.parse(localStorage.getItem('LSH_RECORDS_V1'));
+        const S = JSON.parse(localStorage.getItem('TVC_RECORDS_V1'));
         let back = S.today, n = 0;
         while (n < 9) { back = LR.add(back, -1); if (!LR.closed(back)) n++; }
         S.today = back; S.startedOn = back; S.sameDay = false;
         S.requests.forEach(r => { r.submitted = back; r.nextFollowUp = back; r.events.forEach(e => { e.date = back; }); r.queue.forEach((q, i) => { q.date = LR.add(back, i + 1); }); });
         S.log.forEach(l => { l.date = back; });
-        localStorage.setItem('LSH_RECORDS_V1', JSON.stringify(S));
+        localStorage.setItem('TVC_RECORDS_V1', JSON.stringify(S));
         return { left: back };
     });
     await open();
@@ -302,7 +302,7 @@ const RUN_COLLECTION = () => {
         mri: MR_PROVIDERS.find(p => p.id === 'rad').dos[0],
         wrongDob: MR_WRONG_DOB,
         // the collection's own clock still runs on today, pinned or not
-        today: JSON.parse(localStorage.getItem('LSH_RECORDS_V1')).today, system: MR_SCENARIO.system,
+        today: JSON.parse(localStorage.getItem('TVC_RECORDS_V1')).today, system: MR_SCENARIO.system,
         said: document.getElementById('mr-pane').innerText.includes('pinned to the dates')
     }));
     check('?anchor=authored pins the case file', pin.pinned === true && pin.shift === 0, JSON.stringify(pin));

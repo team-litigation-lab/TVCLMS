@@ -1,14 +1,15 @@
 // 🔄 Refresh everyone's Portal and programs, on a program's own site. Every Virtual Circle program loads this from the Portal
-// (<script src="https://cm-training-activity.pages.dev/lsh-refresh.js" defer>). It asks the Portal every 30 seconds when an
+// (<script src="https://<the Portal's address>/tvc-refresh.js" defer>). It asks the Portal every 30 seconds when an
 // admin last pressed the button (functions/api/refresh-signal.js); when that changes, the page reloads the latest version of itself,
 // with nobody signed out. A copy opened from an old deployment's own address (<id>.<project>.pages.dev) moves to the live site.
 // Someone in the middle of something is not cut off: while the microphone is live (a call), something is being typed, or the page
-// asks to wait (window.lshRefreshHold = () => true), a small bar offers "Reload now" and the page reloads by itself once they're free.
+// asks to wait (window.tvcRefreshHold = () => true), a small bar offers "Reload now" and the page reloads by itself once they're free.
 // Inside a frame it does nothing: the page around it reloads it.
 (function () {
-    if (window.__lshRefresh) return; window.__lshRefresh = true;
+    if (window.__tvcRefresh) return; window.__tvcRefresh = true;
     try { if (window.top !== window.self) return; } catch (e) { return; }
-    const SIGNAL = 'https://cm-training-activity.pages.dev/api/refresh-signal';
+    // the Portal this script was loaded from
+    let SIGNAL; try { SIGNAL = new URL('/api/refresh-signal', document.currentScript.src).href; } catch (e) { return; }
 
     // streams the page opened from the microphone or camera: a call is on while one of them is live
     const streams = [];
@@ -17,7 +18,7 @@
         if (gum) md.getUserMedia = function () { return gum.apply(null, arguments).then((s) => { streams.push(s); return s; }); };
     } catch (e) { /* no microphone access to watch */ }
     function busy() {
-        try { if (typeof window.lshRefreshHold === 'function' && window.lshRefreshHold()) return true; } catch (e) { /* ignore a broken hold */ }
+        try { if (typeof window.tvcRefreshHold === 'function' && window.tvcRefreshHold()) return true; } catch (e) { /* ignore a broken hold */ }
         if (streams.some((s) => s.getTracks().some((t) => t.readyState === 'live'))) return true;
         const a = document.activeElement;
         return !!a && (a.isContentEditable || (/^(TEXTAREA|INPUT)$/.test(a.tagName) && !/^(button|submit|checkbox|radio|range|file|reset)$/i.test(a.type || '') && !!a.value));

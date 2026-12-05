@@ -56,7 +56,7 @@ async function folder(token, name, parent) {
 }
 
 async function upload(token, name, mime, content, parent) {
-    const boundary = 'lsh' + crypto.randomUUID().replace(/-/g, '');
+    const boundary = 'tvc' + crypto.randomUUID().replace(/-/g, '');
     const body = `--${boundary}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify({ name, parents: [parent] })}\r\n` +
         `--${boundary}\r\nContent-Type: ${mime}\r\n\r\n${content}\r\n--${boundary}--`;
     return call(token, `${UPLOAD}?uploadType=multipart&fields=id,webViewLink&supportsAllDrives=true`, {

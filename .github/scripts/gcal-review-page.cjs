@@ -84,7 +84,7 @@ const server = http.createServer((req, res) => {
         page.on('pageerror', e => fail('page error: ' + e.message));
         await page.goto(base + '/simulators/gcal-review.html', { waitUntil: 'load' }); await page.waitForTimeout(1200);
         const t = await page.evaluate(() => (document.getElementById('app') || {}).innerText || '');
-        const kept = await page.evaluate(() => sessionStorage.getItem('LSH_SESSION_V1'));
+        const kept = await page.evaluate(() => sessionStorage.getItem('TVC_SESSION_V1'));
         await page.close(); return { t, kept };
     };
     who = ADMIN;

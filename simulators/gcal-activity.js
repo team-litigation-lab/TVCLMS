@@ -37,9 +37,9 @@ const GcalActivity = (function () {
         task: { name: 'Yellow', what: 'Internal Tasks', colors: ['banana'] }, wellness: { name: 'Orange', what: 'Personal Wellness', colors: ['tangerine'] },
         personal: { name: 'Pink', what: 'Personal Events', colors: ['flamingo'] }
     };
-    const PEOPLE = { 'Martin Anthony': 'martin@legalsupporthelp.com', 'Michelle Velarde': 'michelle.velarde@legalsupporthelp.com',
-        'John Michael Dela Cruz': 'john.delacruz@legalsupporthelp.com', 'Lei Lee Abut': 'team-litigation@legalsupporthelp.com' };
-    const MA = 'Martin Anthony', MV = 'Michelle Velarde', TEAM = [MA, MV, 'John Michael Dela Cruz', 'Lei Lee Abut'];
+    const PEOPLE = { 'Daniel Reyes': 'daniel.reyes@example.com', 'Grace Lim': 'grace.lim@example.com',
+        'Paolo Santos': 'paolo.santos@example.com', 'Training Team': 'training-team@example.com' };
+    const MA = 'Daniel Reyes', MV = 'Grace Lim', TEAM = [MA, MV, 'Paolo Santos', 'Training Team'];
     // The answer key, in the activity's own dates (July 2026). title: word groups the title holds (any phrase of each); name: the
     // client's name it must also hold; not: words that name the other leg; dir: a flight's from/to; loc: the location holds one of
     // these (meet: Google Meet counts); link: a link in the location or the notes; rem: the item's reminder (type, minutes);
@@ -210,7 +210,7 @@ const GcalActivity = (function () {
         // the color, changed to its category's
         const ok = (k.alt || []).concat(k.cat).some(c => CATS[c].colors.includes(x.color));
         add('Color: changed to its category', ok, `${catText(k.cat)}${k.alt ? `; ${k.alt.map(catText).join(' or ')} also accepted` : ''}. Yours: ${colorName(x.color)}.`);
-        add('On the Attorney’s Calendar', x.cal === 'attorney', `move it to the Attorney’s Calendar (instruction 3). Yours: ${x.cal === 'lsh' ? 'the Virtual Circle Calendar' : x.cal || 'none'}.`);
+        add('On the Attorney’s Calendar', x.cal === 'attorney', `move it to the Attorney’s Calendar (instruction 3). Yours: ${x.cal === 'tvc' ? 'the Virtual Circle Calendar' : x.cal || 'none'}.`);
         return out;
     }
     // the checks an entry has (for one that isn't on the calendar: each one missed)

@@ -6,7 +6,7 @@
    beside "Very truly yours". This draws those floating pieces from the same .docx, at the
    positions the file gives them, on top of what docx-preview rendered.
 
-     LSHDraftingLetterhead.draw(zipData, host)   host: the element docx-preview rendered into
+     TVCDraftingLetterhead.draw(zipData, host)   host: the element docx-preview rendered into
    Nothing here edits the file; it only reads it.
    ============================================================ */
 (function () {
@@ -373,5 +373,5 @@ function clearFooters(host) {
 let retabTimer = null;
 function retabSoon() { clearTimeout(retabTimer); retabTimer = setTimeout(retab, 120); }
 
-window.LSHDraftingLetterhead = { draw, retab: retabSoon };
+window.TVCDraftingLetterhead = { draw, retab: retabSoon };
 }());

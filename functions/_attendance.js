@@ -1,6 +1,6 @@
 // Shared by functions/api/attendance.js (the admin page) and functions/api/attendance-feed.js (the Google Sheet).
 //
-// The courses keep attendance in the shared KV namespace the course Workers use (LSH_KV, read here as
+// The courses keep attendance in the shared KV namespace the course Workers use (TVC_KV, read here as
 // COURSE_KV), under each course's key prefix:
 //   <prefix>attendance:<batch key>:<YYYY-MM-DD> = { v, batch, date, day, training,
 //       rows: { <trainee id>: { name, training, timeIn, timeOut, status, note, at, by } }, updatedAt }

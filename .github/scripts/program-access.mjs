@@ -36,11 +36,11 @@ INSERT INTO trainee_topic_access VALUES ('ann','STANDARD TRAINING','Approved',da
  ('ann','PROPERTY DAMAGE','Pending',datetime('now'),NULL,NULL),
  ('gone','CM TRAINING','Pending',datetime('now'),NULL,NULL);`);
 const stmt = (q) => { let a = []; const o = { bind: (...x) => { a = x; return o; }, run: async () => sql.prepare(q).run(...a), first: async () => sql.prepare(q).get(...a) || null, all: async () => ({ results: sql.prepare(q).all(...a) }) }; return o; };
-const env = { DB: { prepare: stmt }, TRAINING_DB: { prepare: stmt }, SESSION_SECRET: 'test-secret', PORTAL_SSO_SECRET: 'sso-secret' };
+const env = { DB: { prepare: stmt }, TRAINING_DB: { prepare: stmt }, SESSION_SECRET: 'test-secret', PORTAL_SSO_SECRET: 'sso-secret', COURSE_DOMAIN: 'courses.example' };
 
 const failures = [];
 const check = (ok, m) => { console.log((ok ? 'PASS ' : 'FAIL ') + m); if (!ok) failures.push(m); };
-const cookieFor = async (username, userType, batchId = 'B1') => 'lsh_session=' + await u.createSessionToken({ username, userType, fullName: username, batchId }, env.SESSION_SECRET);
+const cookieFor = async (username, userType, batchId = 'B1') => 'tvc_session=' + await u.createSessionToken({ username, userType, fullName: username, batchId }, env.SESSION_SECRET);
 const post = async (cookie, body) => { const r = await topics.onRequestPost({ request: new Request('https://p/api/topics', { method: 'POST', headers: { cookie, 'Content-Type': 'application/json' }, body: JSON.stringify(body) }), env }); return { status: r.status, body: await r.json().catch(() => ({})) }; };
 const st = (who, key) => (sql.prepare(`SELECT status FROM trainee_topic_access WHERE trainee_username = ? AND topic_key = ?`).get(who, key) || {}).status;
 const admin = await cookieFor('matt', 'Admin');
