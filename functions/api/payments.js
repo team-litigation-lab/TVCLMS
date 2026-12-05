@@ -17,7 +17,8 @@ import { ensurePaywallTables, cleanPaymentUrl } from '../_paywall.js';
 //   SUBMIT {item, method: GCash|Bank transfer|Wise|PayPal, reference, payerName}   a subscriber
 //   VERIFY {id} | REJECT {id, note} | REFUND {id, note}          Master
 //   RECORD {username, item, currency, amount, method, reference, note}   Master (an offline payment, Verified)
-//   SET_PRICE {item, php, usd}  (amounts in pesos / dollars; '' clears)  Master
+//   SET_PRICE {item, php, usd, phpWas, usdWas}  (pesos / dollars; '' clears; *Was = the original price, shown struck
+//             through next to a discounted one; left out = unchanged)  Master
 //   SET_SETTINGS {gcash: {name, number, qr}, bank: {bank, name, number, qr}, wise: {name, email, link, qr},
 //                 paypal: {name, email, link, qr}, payeeName, paymentsNote}     Master
 export const DEFAULT_PAYEE = 'TVC Learning Suite';
@@ -41,9 +42,11 @@ export async function ensureTables(db) {
     for (const q of [
         `CREATE TABLE IF NOT EXISTS payments (id INTEGER PRIMARY KEY AUTOINCREMENT, username TEXT NOT NULL, item TEXT NOT NULL, item_label TEXT, currency TEXT NOT NULL, amount INTEGER NOT NULL, method TEXT, reference TEXT, payer_name TEXT, status TEXT NOT NULL DEFAULT 'Submitted', note TEXT, submitted_at TEXT DEFAULT (datetime('now')), decided_at TEXT, decided_by TEXT)`,
         `CREATE INDEX IF NOT EXISTS payments_ref ON payments (reference)`,
-        `CREATE TABLE IF NOT EXISTS prices (item TEXT PRIMARY KEY, php INTEGER, usd INTEGER, updated_by TEXT, updated_at TEXT)`,
+        `CREATE TABLE IF NOT EXISTS prices (item TEXT PRIMARY KEY, php INTEGER, usd INTEGER, php_was INTEGER, usd_was INTEGER, updated_by TEXT, updated_at TEXT)`,
         `CREATE TABLE IF NOT EXISTS payment_settings (key TEXT PRIMARY KEY, value TEXT, updated_by TEXT, updated_at TEXT)`
     ]) await db.prepare(q).run();
+    // (a prices table from before the original-price columns)
+    for (const c of ['php_was', 'usd_was']) { try { await db.prepare(`ALTER TABLE prices ADD COLUMN ${c} INTEGER`).run(); } catch (e) { /* already there */ } }
     tablesOk = true;
 }
 
@@ -108,8 +111,10 @@ async function settingsOf(db, full) {
     return { methods, payeeName, paymentsNote: m.payments_note || '' };
 }
 export async function pricesOf(db) {
-    const { results } = await db.prepare(`SELECT item, php, usd FROM prices`).all();
-    return Object.fromEntries((results || []).map((r) => [r.item, { php: r.php, usd: r.usd }]));
+    const { results } = await db.prepare(`SELECT * FROM prices`).all();
+    // an original price shows only when it is above the price (a discount)
+    const was = (now, before) => before && now && before > now ? before : null;
+    return Object.fromEntries((results || []).map((r) => [r.item, { php: r.php, usd: r.usd, phpWas: was(r.php, r.php_was), usdWas: was(r.usd, r.usd_was) }]));
 }
 
 function summarize(rows) {
@@ -227,13 +232,16 @@ export async function onRequestPost({ request, env }) {
         if (action === 'SET_PRICE') {
             if (!(await itemInfo(db, body.item))) return json({ success: false, error: 'Unknown item.' }, 404);
             const php = toMinor(body.php), usd = toMinor(body.usd);
-            if (php === null || usd === null) return json({ success: false, error: 'A price is a number, like 1500 or 29.99.' }, 400);
+            const old = (await db.prepare(`SELECT php_was, usd_was FROM prices WHERE item = ?`).bind(body.item).first()) || {};
+            const phpWas = body.phpWas === undefined ? (old.php_was || '') : toMinor(body.phpWas), usdWas = body.usdWas === undefined ? (old.usd_was || '') : toMinor(body.usdWas);
+            if (php === null || usd === null || phpWas === null || usdWas === null) return json({ success: false, error: 'A price is a number, like 1500 or 29.99.' }, 400);
             if (php === '' && usd === '') await db.prepare(`DELETE FROM prices WHERE item = ?`).bind(body.item).run();
-            else await db.prepare(`INSERT INTO prices (item, php, usd, updated_by, updated_at) VALUES (?, ?, ?, ?, datetime('now'))
-                ON CONFLICT(item) DO UPDATE SET php = excluded.php, usd = excluded.usd, updated_by = excluded.updated_by, updated_at = excluded.updated_at`)
-                .bind(body.item, php || null, usd || null, me.username).run();
-            await log('PRICE_SET', { item: body.item, php, usd });
-            return json({ success: true, php: php || null, usd: usd || null });
+            else await db.prepare(`INSERT INTO prices (item, php, usd, php_was, usd_was, updated_by, updated_at) VALUES (?, ?, ?, ?, ?, ?, datetime('now'))
+                ON CONFLICT(item) DO UPDATE SET php = excluded.php, usd = excluded.usd, php_was = excluded.php_was, usd_was = excluded.usd_was, updated_by = excluded.updated_by, updated_at = excluded.updated_at`)
+                .bind(body.item, php || null, usd || null, phpWas || null, usdWas || null, me.username).run();
+            await log('PRICE_SET', { item: body.item, php, usd, phpWas, usdWas });
+            const p = (await pricesOf(db))[body.item] || { php: null, usd: null, phpWas: null, usdWas: null };
+            return json({ success: true, ...p });
         }
 
         if (action === 'SET_SETTINGS') {

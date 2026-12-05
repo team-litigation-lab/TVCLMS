@@ -614,6 +614,7 @@
     .tp-btn { display: inline-flex; align-items: center; gap: 6px; padding: 13px 22px; border-radius: 999px; border: 0; font: inherit; font-size: 15px; font-weight: 800; text-decoration: none; cursor: pointer; line-height: 1.1; }
     .tp-btn.gold { background: var(--tvc-grad-gold, #f5b915); color: var(--tvc-ink, #0f1b4d); box-shadow: var(--sh-gold); }
     .tp-btn.blue { background: var(--tvc-grad-blue, #2545d3); color: #fff; box-shadow: var(--sh-blue); }
+    .tp-btn s { font-weight: 600; opacity: .65; text-decoration-thickness: 2px; }   /* a discounted price: the original, struck through */
     .tp-btn.ghost { background: #fff; color: var(--tvc-ink, #0f1b4d); box-shadow: inset 0 0 0 1.5px var(--tvc-ink, #0f1b4d); }
     .tp-btn.off { background: var(--tvc-lilac-50, #f6f3ff); color: var(--tvc-muted, #434d74); box-shadow: inset 0 0 0 1px var(--tvc-line, #e2dcf7); cursor: default; }
     .tp-btn:focus-visible { outline: none; box-shadow: var(--ring); }
@@ -1217,7 +1218,7 @@
         if (st === 'approved') return `<div class="tp-suite on"><b>♛ Full Suite member</b><span>Every training and lesson is unlocked for you.</span></div>`;
         if (coPrice('suite')) return `<div class="tp-suite"><b>♛ Full Suite</b><span>Unlock every Suite and lesson with one payment.</span>
             <div class="tp-suite-act">${coPending('suite') ? '<span class="tp-btn off sm">Payment being confirmed</span>'
-                : `<button type="button" class="tp-btn gold sm" onclick="VCCheckout.open('suite', 'Full Suite: everything', afterCheckout)">Unlock everything · ${escapeHtml(VCCheckout.label('suite'))}</button>`}</div></div>`;
+                : `<button type="button" class="tp-btn gold sm" onclick="VCCheckout.open('suite', 'Full Suite: everything', afterCheckout)">Unlock everything · ${VCCheckout.labelHtml('suite')}</button>`}</div></div>`;
         return `<div class="tp-suite"><b>♛ Full Suite</b><span>Unlock every training and lesson with one payment.</span>
             <div class="tp-suite-act">${st === 'pending' ? '<span class="tp-btn off sm">Payment being confirmed</span>'
                 : `${url ? `<a class="tp-btn gold sm" href="${escapeHtml(url)}" target="_blank" rel="noopener">Pay in full &rarr;</a>` : '<span class="tp-btn off sm">Contact us</span>'}<button type="button" class="tp-btn ghost sm" onclick="requestSuiteUnlock()">I've paid</button>`}</div></div>`;
@@ -1282,7 +1283,7 @@
                 else if (s.st.startsWith('suspended')) actions.push(`<span class="tp-btn off">Suspended: talk to your trainer</span>`);
                 else if (coPrice('topic:' + t.key)) {
                     actions.push(coPending('topic:' + t.key) ? `<span class="tp-btn off">Payment being confirmed</span>`
-                        : `<button type="button" class="tp-btn gold" onclick="VCCheckout.open('topic:${k}', '${name}', afterCheckout)">Unlock the whole Suite · ${escapeHtml(VCCheckout.label('topic:' + t.key))}</button>`);
+                        : `<button type="button" class="tp-btn gold" onclick="VCCheckout.open('topic:${k}', '${name}', afterCheckout)">Unlock the whole Suite · ${VCCheckout.labelHtml('topic:' + t.key)}</button>`);
                 } else {
                     actions.push(pay ? `<a class="tp-btn gold" href="${escapeHtml(pay)}" target="_blank" rel="noopener">Pay for the whole training &rarr;</a>` : `<span class="tp-btn off">Contact us to subscribe</span>`);
                     actions.push(`<button type="button" class="tp-btn ghost" onclick="requestTopicAccess('${k}')">I've paid for the training</button>`);

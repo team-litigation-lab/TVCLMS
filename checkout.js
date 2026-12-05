@@ -20,6 +20,10 @@
     const priceOf = (item) => (data && data.prices && data.prices[item]) || null;
     const pendingFor = (item) => !!(data && (data.mine || []).some((p) => p.item === item && p.status === 'Submitted'));
     const label = (item) => { const p = priceOf(item); return p ? [money(p.php, 'PHP'), money(p.usd, 'USD')].filter(Boolean).join(' · ') : ''; };
+    // the same, as HTML: a discounted price shows its original struck through (<s>₱499</s> ₱299)
+    const was = (now, before, cur) => before && before > now ? `<s class="co-was">${money(before, cur)}</s> ` : '';
+    const off = (now, before) => before && now && before > now ? `<span class="co-off">${Math.round((1 - now / before) * 100)}% off</span>` : '';
+    const labelHtml = (item) => { const p = priceOf(item); return p ? [p.php ? was(p.php, p.phpWas, 'PHP') + money(p.php, 'PHP') : '', p.usd ? was(p.usd, p.usdWas, 'USD') + money(p.usd, 'USD') : ''].filter(Boolean).join(' · ') : ''; };
 
     const CSS = `
     #vc-co{position:fixed;inset:0;z-index:2147483000;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(15,27,77,.55);backdrop-filter:blur(6px)}
@@ -37,7 +41,10 @@
     .co-lock{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;color:#127a52;margin:0 0 10px}
     .co-cur button{border:1.5px solid var(--tvc-line,#e4e2f0);background:#fff;border-radius:14px;padding:12px;font:inherit;cursor:pointer;text-align:left;color:inherit}
     .co-cur button b{display:block;font:800 22px var(--font-display,'Outfit',sans-serif)}
+    .co-cur button b s,.co-was{font-weight:600;opacity:.6;text-decoration-thickness:2px}.co-cur button b s{font-size:15px;margin-right:4px}
+    .co-off,.co-cur button .co-off{display:inline-block;margin-left:6px;padding:2px 7px;border-radius:999px;background:#127a52;color:#fff;font:800 10px var(--font-body,'Plus Jakarta Sans',system-ui,sans-serif);vertical-align:middle}
     .co-cur button span{font-size:12px;font-weight:700;color:var(--tvc-muted,#5b6178)}
+    .co-cur button .co-off{color:#fff;font-size:10px;font-weight:800}
     .co-cur button[aria-pressed="true"]{border-color:var(--tvc-blue,#2545d3);box-shadow:0 0 0 3px rgba(37,69,211,.15);background:#f5f7ff}
     .co-cur button:disabled{opacity:.4;cursor:not-allowed}
     .co-step{display:flex;gap:12px;margin:0 0 14px}
@@ -80,8 +87,8 @@
     }
     function curButtons(p, cur) {
         return `<div class="co-cur" role="group" aria-label="Currency">
-              <button type="button" data-cur="PHP" aria-pressed="${cur === 'PHP'}"${p.php && ways('PHP').length ? '' : ' disabled'}><b>${money(p.php, 'PHP') || '—'}</b><span>Pesos · ${data.settings.online ? 'GCash, Maya or card' : 'GCash or bank'}</span></button>
-              <button type="button" data-cur="USD" aria-pressed="${cur === 'USD'}"${p.usd && ways('USD').length ? '' : ' disabled'}><b>${money(p.usd, 'USD') || '—'}</b><span>Dollars · Wise or PayPal</span></button>
+              <button type="button" data-cur="PHP" aria-pressed="${cur === 'PHP'}"${p.php && ways('PHP').length ? '' : ' disabled'}><b>${p.php ? was(p.php, p.phpWas, 'PHP') : ''}${money(p.php, 'PHP') || '—'}${off(p.php, p.phpWas)}</b><span>Pesos · ${data.settings.online ? 'GCash, Maya or card' : 'GCash or bank'}</span></button>
+              <button type="button" data-cur="USD" aria-pressed="${cur === 'USD'}"${p.usd && ways('USD').length ? '' : ' disabled'}><b>${p.usd ? was(p.usd, p.usdWas, 'USD') : ''}${money(p.usd, 'USD') || '—'}${off(p.usd, p.usdWas)}</b><span>Dollars · Wise or PayPal</span></button>
             </div>
             <div class="co-ways" role="group" aria-label="Pay with">${ways(cur).map((k) => `<button type="button" data-way="${k}" aria-pressed="${k === current.way}">${WAY_NAME[k]}</button>`).join('')}</div>`;
     }
@@ -167,5 +174,5 @@
         current = { item, title, onDone, cur, way: ways(cur)[0] };
         render(); sheet.classList.add('open');
     }
-    window.VCCheckout = { load, priceOf, pendingFor, label, money, open, close };
+    window.VCCheckout = { load, priceOf, pendingFor, label, labelHtml, money, open, close };
 })();
