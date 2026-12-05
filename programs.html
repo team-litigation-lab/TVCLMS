@@ -7,7 +7,7 @@
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
 <script src="https://cdn.tailwindcss.com"></script>
 <link rel="stylesheet" href="styles.css">
 <style>
@@ -17,7 +17,7 @@
     }
     * { box-sizing: border-box; }
     body {
-        margin: 0; font-family: 'IBM Plex Sans', Arial, Helvetica, sans-serif; color: var(--navy);
+        margin: 0; font-family: 'Plus Jakarta Sans', Arial, Helvetica, sans-serif; color: var(--navy);
         /* The scales-of-justice backdrop itself now comes from theme.css
            (body.portal-bg), which every portal screen shares; the photo and
            the iOS-Safari fallback live there. What stays here is this page's
@@ -506,6 +506,143 @@
 <script src="/flashcards-data.js"></script>
 <script src="/online-now.js"></script>
 <link rel="stylesheet" href="/theme.css">
+<style>
+    /* ===== 2026 redesign: Virtual Circle Academy Index =====
+       After theme.css on purpose, so it can re-lay the page's own card rules.
+       The four tools are light tiles with a round icon; each pillar of tracks
+       is a left-aligned heading with a rule; each track is a white card with
+       its emblem in a ring (the brand's circle), its name in the pillar's
+       colour and a coloured edge down its left side. */
+    .idx-ticker-bar { background: var(--tvc-ink); }
+    .idx-ticker-bar .top-clock { color: #dfe4ff; font-size: 12.5px; }
+    .idx-top { border-bottom: 0; }
+    .idx-wrap { padding-top: 18px; }
+
+    /* the four tools */
+    .sim-banner-row { gap: 14px; margin-bottom: 18px; }
+    .sim-banner-row .sim-banner {
+        --ac: var(--tvc-blue); --ac-soft: var(--tvc-sky);
+        background: #fff !important; color: var(--tvc-ink); outline: 0; border: 1px solid var(--tvc-line);
+        border-radius: var(--r-lg); padding: 12px 14px; gap: 14px; box-shadow: var(--sh-1), inset 0 -2px 0 var(--ac);
+    }
+    .sim-banner-row .sim-banner:nth-child(2) { --ac: var(--tvc-gold); --ac-soft: var(--tvc-gold-soft); }
+    .sim-banner-row .sim-banner:nth-child(3) { --ac: var(--tvc-lilac); --ac-soft: var(--tvc-lilac-soft); }
+    .sim-banner-row .sim-banner:nth-child(4) { --ac: var(--tvc-navy); --ac-soft: #e3e6f5; }
+    .sim-banner-row .sim-banner:hover, .sim-banner-row .sim-banner:focus-visible { outline: 0; box-shadow: var(--sh-2), inset 0 -2px 0 var(--ac); }
+    .sim-banner-row .sim-banner-ic { width: 44px; height: 44px; border-radius: var(--r-md); font-size: 20px; background: var(--ac-soft); border: 1px solid var(--tvc-line); box-shadow: none; }
+    .sim-banner-tx { text-align: left; }
+    .sim-banner-row .sim-banner-tx b {
+        font-family: var(--font-display); font-size: 19px; font-weight: 700; letter-spacing: -.02em; text-transform: none; line-height: 1.15;
+        background: none; color: var(--tvc-navy); -webkit-text-fill-color: currentColor; filter: none;
+    }
+    .sim-banner-tx .tm { color: var(--tvc-gold-deep); -webkit-text-fill-color: var(--tvc-gold-deep); font-size: .6em; top: -.7em; }
+    .sim-banner-row .sim-banner-go { font-size: 13.5px; padding: 8px 16px; }
+
+    .topic-group-head span { color: var(--tvc-muted); font-size: 13px; }
+    .tg-pi { --tg: var(--tvc-blue); }
+    .tg-cross { --tg: var(--tvc-purple); }
+    .tg-beyond { --tg: var(--tvc-gold-deep); }
+
+    /* the track cards */
+    .tg-pi .topic-card.tk { --tk: #2545d3 !important; --tk-ink: #2545d3 !important; }
+    .tg-cross .topic-card.tk { --tk: #5b3fc4 !important; --tk-ink: #5b3fc4 !important; }
+    .tg-beyond .topic-card.tk { --tk: #d99a00 !important; --tk-ink: #7a5300 !important; }
+    #idx-topics .topic-card {
+        border: 1px solid var(--tvc-line) !important; border-radius: var(--r-lg) !important;
+        background: #fff !important;
+        box-shadow: var(--sh-1), inset 3px 0 0 var(--tk, var(--tvc-blue)) !important;
+        padding-left: 18px !important;
+    }
+    #idx-topics .topic-card:hover { box-shadow: var(--sh-2), inset 3px 0 0 var(--tk, var(--tvc-blue)) !important; }
+    #idx-topics .topic-card.soon { background: #fffefa !important; box-shadow: inset 3px 0 0 color-mix(in srgb, var(--tk, var(--tvc-blue)) 35%, #fff), 0 1px 2px rgba(15, 27, 77, .05) !important; }
+    #idx-topics .topic-card.tk .tk-big {
+        border-radius: var(--r-md) !important; border: 1px solid color-mix(in srgb, var(--tk) 30%, #fff) !important;
+        background: color-mix(in srgb, var(--tk) 6%, #fff) !important; box-shadow: none !important;
+    }
+    #idx-topics .topic-card h3, #idx-topics .topic-card.tk h3 { border-bottom: 0 !important; font-family: var(--font-display) !important; font-weight: 700 !important; letter-spacing: -.02em; }
+    .topic-card.tk .tk-name { background: none !important; color: var(--tk-ink) !important; -webkit-text-fill-color: currentColor !important; }
+    #idx-topics .topic-status { font-weight: 800; }
+    .topic-status.locked { background: var(--tvc-lilac-50); color: var(--tvc-muted); }
+    .topic-action-btn.primary { background: var(--tvc-navy); color: #fff !important; border-radius: var(--r-sm); }
+    /* Room for what comes next: a select and one detail panel can sit in a single viewport (.idx-wrap is a flex column). */
+    .idx-wrap select { font: inherit; font-size: 16px; font-weight: 600; color: var(--tvc-ink); background: #fff; border: 1px solid var(--tvc-line-strong); border-radius: var(--r-md); padding: 12px 14px; }
+    .tool-card .dd-open .dd-t { font-family: var(--font-display); color: var(--tvc-navy); }
+    .tool-card .dd-open .dd-c { background: var(--tvc-grad-gold); color: var(--tvc-ink); }
+    .topic-slides { background: var(--tvc-lilac-soft); color: var(--tvc-ink); box-shadow: inset 0 0 0 1.5px var(--tvc-lilac); }
+
+    /* Daily Digest pop-up and the slides player in the new palette */
+    #dd-pop .dd-box { border-radius: var(--r-xl); border: 0; box-shadow: 0 40px 80px -30px rgba(15, 27, 77, .7); background: #fff; }
+    #dd-pop .dd-head { background: var(--tvc-grad-hero); border-bottom: 0; }
+    #dd-pop .dd-head::after { left: 0; right: 0; height: 4px; bottom: -4px; background: var(--tvc-grad-rule); }
+    #dd-pop h2 { font-family: var(--font-display); text-transform: none; letter-spacing: 0; font-size: 26px; background: none; color: #fff; -webkit-text-fill-color: currentColor; }
+    #dd-pop .dd-q { font-family: var(--font-display); font-size: 22px; color: var(--tvc-navy); }
+    #dd-pop .dd-a { border-left-color: var(--tvc-gold); background: var(--tvc-butter); border-color: #f3dc8a; color: var(--tvc-ink); font-size: 16.5px; }
+    #dd-pop .dd-deck { background: var(--tvc-lilac-soft); color: var(--tvc-purple); border-color: var(--tvc-line-strong); }
+    #vc-slides-pop .vs-box { border: 0; border-radius: var(--r-xl); background: var(--tvc-ink); }
+    #vc-slides-pop .vs-head { background: var(--tvc-grad-chrome); }
+    /* 💳 The Training Picker (renderPicker): dropdowns on the left, the chosen training in one panel; one screen, no scrolling. */
+    #idx-topics.tp { display: grid; grid-template-columns: minmax(280px, 380px) minmax(0, 1fr); gap: 20px; align-items: stretch; margin-top: 14px; }
+    .tp-pick, .tp-detail { background: #fff; border: 1px solid var(--tvc-line, #e2dcf7); border-radius: var(--r-lg, 16px); box-shadow: var(--sh-1); }
+    .tp-pick { padding: 22px 22px 20px; display: flex; flex-direction: column; gap: 14px; min-height: 0; overflow: auto; border-top: 3px solid var(--tvc-gold, #f5b915); }
+    .tp-eyebrow { font-family: var(--font-mono, monospace); font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--tvc-purple, #5b3fc4); }
+    .tp-h { margin: -6px 0 2px; font-family: var(--font-display, inherit); font-size: var(--fs-xl, 26px); font-weight: 700; letter-spacing: -.02em; color: var(--tvc-ink, #0f1b4d); }
+    .tp-field { display: flex; flex-direction: column; gap: 6px; }
+    .tp-field > span { font-size: var(--fs-sm, 14.5px); font-weight: 800; color: var(--tvc-navy, #182a7a); }
+    .tp-select { width: 100%; font: inherit; font-size: 15.5px; font-weight: 600; color: var(--tvc-ink, #0f1b4d); padding: 12px 40px 12px 14px; border-radius: var(--r-md, 12px);
+        border: 1.5px solid var(--tvc-line-strong, #c9bff0); background: var(--tvc-cream, #fffcf0) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23182a7a' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 14px center;
+        appearance: none; -webkit-appearance: none; cursor: pointer; }
+    .tp-select:focus-visible { outline: none; box-shadow: var(--ring); border-color: var(--tvc-blue, #2545d3); }
+    .tp-select:not([value=""]):has(option:checked:not([value=""])) { border-color: var(--tvc-blue, #2545d3); background-color: #fff; }
+    .tp-digest { margin-top: auto; display: flex !important; align-items: center; justify-content: space-between; gap: 10px; width: 100%; padding: 14px 16px !important; border-radius: var(--r-md, 12px) !important;
+        border: 1px solid var(--tvc-line, #e2dcf7) !important; background: var(--tvc-grad-lilac, #f6f3ff) !important; cursor: pointer; font: inherit; color: var(--tvc-ink, #0f1b4d) !important; }
+    .tp-digest .dd-t { font-weight: 800; font-size: var(--fs-sm, 14.5px); }
+    .tp-digest .dd-c { font-weight: 800; font-size: 13px; padding: 6px 12px; border-radius: 999px; background: var(--tvc-ink, #0f1b4d); color: var(--tvc-gold-text, #ffd24d); }
+    .tp-detail { position: relative; padding: 0; min-height: 0; overflow: auto; display: flex; flex-direction: column; }
+    .tp-head { display: flex; align-items: center; gap: 18px; padding: 26px 30px; background: var(--tvc-grad-hero, #0f1b4d); border-radius: var(--r-lg, 16px) var(--r-lg, 16px) 0 0; border-bottom: 2px solid var(--tvc-gold, #f5b915); }
+    .tp-head > div { flex: 1; min-width: 0; }
+    .tp-head .tp-eyebrow { color: var(--tvc-gold-text, #ffd24d); }
+    .tp-emblem { flex: none; width: 64px; height: 64px; border-radius: 16px; display: grid; place-items: center; background: #fff; box-shadow: inset 0 0 0 3px var(--tk, var(--tvc-lilac, #b8a5ff)); }
+    .tp-emblem img { width: 40px; height: 40px; }
+    .tp-title { margin: 4px 0 0; font-family: var(--font-display, inherit); font-size: clamp(24px, 2.4vw, 34px); font-weight: 700; letter-spacing: -.025em; line-height: 1.1; color: #fff; }
+    .tp-chip { flex: none; padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
+    .tp-chip.open { background: var(--tvc-ok-soft, #dcfce7); color: var(--tvc-ok, #15803d); }
+    .tp-chip.locked { background: var(--tvc-gold, #f5b915); color: var(--tvc-ink, #0f1b4d); }
+    .tp-chip.wait { background: var(--tvc-lilac-soft, #ece6ff); color: var(--tvc-purple, #5b3fc4); }
+    .tp-chip.stop { background: var(--tvc-bad-soft, #fee4e2); color: var(--tvc-bad, #b42318); }
+    .tp-note { margin: 22px 30px 0; font-size: var(--fs-base, 16.5px); font-weight: 600; line-height: 1.55; color: var(--tvc-muted, #434d74); max-width: 60ch; }
+    .tp-actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 18px 30px 0; }
+    .tp-btn { display: inline-flex; align-items: center; gap: 6px; padding: 13px 22px; border-radius: 999px; border: 0; font: inherit; font-size: 15px; font-weight: 800; text-decoration: none; cursor: pointer; line-height: 1.1; }
+    .tp-btn.gold { background: var(--tvc-grad-gold, #f5b915); color: var(--tvc-ink, #0f1b4d); box-shadow: var(--sh-gold); }
+    .tp-btn.blue { background: var(--tvc-grad-blue, #2545d3); color: #fff; box-shadow: var(--sh-blue); }
+    .tp-btn.ghost { background: #fff; color: var(--tvc-ink, #0f1b4d); box-shadow: inset 0 0 0 1.5px var(--tvc-ink, #0f1b4d); }
+    .tp-btn.off { background: var(--tvc-lilac-50, #f6f3ff); color: var(--tvc-muted, #434d74); box-shadow: inset 0 0 0 1px var(--tvc-line, #e2dcf7); cursor: default; }
+    .tp-btn:focus-visible { outline: none; box-shadow: var(--ring); }
+    .tp-lessons { margin: 24px 30px 0; padding-top: 18px; border-top: 1px solid var(--tvc-line, #e2dcf7); }
+    .tp-sub { font-size: 13px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--tvc-navy, #182a7a); margin-bottom: 10px; }
+    .tp-lessons ol { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 8px 18px; counter-reset: l; }
+    .tp-lessons li { counter-increment: l; display: flex; gap: 10px; align-items: baseline; font-size: 15px; font-weight: 600; color: var(--tvc-text, #16214f); }
+    .tp-lessons li::before { content: counter(l, decimal-leading-zero); font-family: var(--font-mono, monospace); font-size: 12px; font-weight: 600; color: var(--tvc-gold-deep, #b98100); }
+    .tp-lessons li.lk { color: var(--tvc-muted, #434d74); }
+    .tp-lessons li.more::before { content: ''; }
+    .tp-admin { margin: auto 30px 0; padding: 18px 0 24px; }
+    .tp-admin label { display: block; font-size: 14px; font-weight: 800; color: var(--tvc-navy, #182a7a); margin: 20px 0 8px; }
+    .tp-admin label small { font-weight: 600; color: var(--tvc-muted, #434d74); }
+    .tp-admin > div { display: flex; gap: 10px; }
+    .tp-admin input { flex: 1; min-width: 0; font: inherit; font-size: 15px; padding: 11px 14px; border-radius: var(--r-md, 12px); border: 1.5px solid var(--tvc-line-strong, #c9bff0); background: var(--tvc-cream, #fffcf0); }
+    .tp-admin input:focus-visible { outline: none; box-shadow: var(--ring); }
+    .tp-empty { margin: 40px; font-weight: 700; color: var(--tvc-muted, #434d74); }
+    .tp-detail > :last-child:not(.tp-admin) { margin-bottom: 26px; }
+    @media (min-width: 1001px) and (min-height: 700px) { #idx-topics.tp { flex: 1 1 auto; min-height: 0; } }
+    @media (max-width: 1000px) {
+        #idx-topics.tp { grid-template-columns: 1fr; }
+        .tp-head { padding: 20px; gap: 14px; flex-wrap: wrap; }
+        .tp-note, .tp-actions, .tp-lessons { margin-left: 20px; margin-right: 20px; }
+        .tp-admin { margin: 0 20px; }
+        .tp-emblem { width: 52px; height: 52px; }
+    }
+</style>
+<link rel="stylesheet" href="/lessons.css">
+<script src="/lessons.js" defer></script>
 </head>
 <body>
 <script>
@@ -1003,10 +1140,125 @@
                 </div>
             `;
         };
-        grid.className = 'topic-groups';
-        grid.innerHTML = groupedTopicsHtml(cardFor);
-        fitTrackTitles();
+        window.__pickSession = session;
+        renderPicker(session, grid);
     }
+    // 💳 The Training Picker: every training and playbook in a dropdown (one per group), and the chosen one in a single panel beside
+    // it, so the whole Academy Index is one screen. A training is unlocked for a subscriber once an admin approves it (after they paid
+    // through its payment link, topics.payment_url); free ones are open. Its lessons are written out on lesson cards (lessons.js), and
+    // the server keeps a locked training's lessons closed too (functions/_paywall.js).
+    const FREE_TRACKS = PINNED_PROGRAMS;
+    let __pick = null;
+    try { __pick = localStorage.getItem('tvc_pick') || null; } catch (e) { /* no storage: start on the first training */ }
+    function pickerState(session, t) {
+        const isAdmin = session.userType === 'Admin', isPublic = session.userType === 'Public';
+        const row = isAdmin || isPublic ? null : __accessCache.find(a => a.topic_key === t.key);
+        const st = row ? String(row.status).toLowerCase() : '';
+        const free = FREE_TRACKS.includes(t.key);
+        const unlocked = isAdmin || st === 'approved' || st === 'passed' || (free && !isPublic);
+        const label = isPublic ? 'Sign in to subscribe' : isAdmin ? 'Admin: everything open' : st === 'passed' ? 'Completed'
+            : st === 'approved' ? 'Unlocked' : free ? 'Free' : st === 'pending' ? 'Unlock pending' : st.startsWith('suspended') ? 'Suspended' : 'Locked';
+        const tone = unlocked ? 'open' : st === 'pending' ? 'wait' : st.startsWith('suspended') ? 'stop' : 'locked';
+        return { isAdmin, isPublic, st, free, unlocked, label, tone };
+    }
+    function renderPicker(session, grid) {
+        const all = orderedTopics().filter(t => !HIDDEN_TRACKS.includes(t.key) && !PORTAL_TOOLS[t.key]);
+        const used = new Set();
+        const groups = TOPIC_GROUPS.map(g => ({ title: g.title, items: g.keys.map(k => all.find(t => t.key === k)).filter(Boolean) }));
+        groups.forEach(g => g.items.forEach(t => used.add(t.key)));
+        const rest = all.filter(t => !used.has(t.key));
+        if (rest.length) groups.push({ title: 'More Training & Resources', items: rest });
+        const live = groups.filter(g => g.items.length);
+        const keys = live.flatMap(g => g.items.map(t => t.key));
+        if (!keys.includes(__pick)) __pick = keys[0] || null;
+        const optText = (t) => { const s = pickerState(session, t); const n = (TRACK_DECKS[t.key] || []).length;
+            return `${t.name}${n ? ` · ${n} lesson${n > 1 ? 's' : ''}` : ''}${s.isPublic || s.isAdmin ? '' : s.unlocked ? ' · Unlocked' : s.st === 'pending' ? ' · Pending' : ' · Locked'}`; };
+        grid.className = 'tp';
+        grid.innerHTML = `
+            <aside class="tp-pick" aria-label="Choose a training">
+                <div class="tp-eyebrow">Training &amp; playbooks</div>
+                <h2 class="tp-h">Choose what to learn</h2>
+                ${live.map((g, i) => `<label class="tp-field"><span>${escapeHtml(g.title)}</span>
+                    <select class="tp-select" data-group="${i}" onchange="pickTraining(this.value)">
+                        <option value="">Select a ${escapeHtml(g.title.replace(/ Playbooks$/, '').toLowerCase())} training…</option>
+                        ${g.items.map(t => `<option value="${escapeHtml(t.key)}"${t.key === __pick ? ' selected' : ''}>${escapeHtml(optText(t))}</option>`).join('')}
+                    </select></label>`).join('')}
+                <button type="button" class="tp-digest dd-open" onclick="openDailyDigest()" aria-haspopup="dialog" title="Today's flash card: one a day, a few minutes of the legal industry">
+                    <span class="dd-t">Your Daily Digest</span><span class="dd-c">Open</span></button>
+            </aside>
+            <section class="tp-detail" id="tp-detail" aria-live="polite"></section>`;
+        renderPickDetail(session);
+    }
+    function renderPickDetail(session) {
+        const box = document.getElementById('tp-detail'); if (!box) return;
+        const t = __topicsCache.find(x => x.key === __pick);
+        if (!t) { box.innerHTML = '<p class="tp-empty">Choose a training on the left.</p>'; return; }
+        const s = pickerState(session, t);
+        const group = (TOPIC_GROUPS.find(g => g.keys.includes(t.key)) || {}).title || 'Training';
+        const look = TRACK_LOOK[t.key];
+        const decks = TRACK_DECKS[t.key] || [];
+        const built = SSO_PROGRAMS.includes(t.key);
+        const k = escapeJs(t.key), name = escapeJs(t.name);
+        const pay = String(t.payment_url || '');
+        const actions = [];
+        if (s.isPublic) {
+            actions.push(`<a class="tp-btn gold" href="/trainee-login.html?next=%2Fprograms.html">Sign in to subscribe &rarr;</a>`, `<a class="tp-btn ghost" href="/registration.html">New here? Register</a>`);
+        } else {
+            if (decks.length) actions.push(s.unlocked
+                ? `<button type="button" class="tp-btn gold" onclick="VCLessons.open('${k}', '${name}')">Read the lessons &rarr;</button>`
+                : `<span class="tp-btn off" aria-disabled="true">Lessons locked</span>`);
+            if (built && s.unlocked && (s.isAdmin || s.st === 'approved' || s.st === 'passed')) actions.push(`<a class="tp-btn blue" href="${programHref(t.key)}" target="_blank" rel="noopener">Enter program &rarr;</a>`);
+            if (built && s.free && !s.isAdmin && s.st !== 'approved' && s.st !== 'passed' && s.st !== 'pending') actions.push(`<button type="button" class="tp-btn blue" onclick="requestTopicAccess('${k}')">Join the program (free)</button>`);
+            if (!s.unlocked && !s.free) {
+                if (s.st === 'pending') actions.push(`<span class="tp-btn off">Payment being confirmed</span>`);
+                else if (s.st.startsWith('suspended')) actions.push(`<span class="tp-btn off">Suspended: talk to your trainer</span>`);
+                else {
+                    actions.push(pay ? `<a class="tp-btn gold" href="${escapeHtml(pay)}" target="_blank" rel="noopener">Pay to unlock &rarr;</a>` : `<span class="tp-btn off">Contact us to subscribe</span>`);
+                    actions.push(`<button type="button" class="tp-btn ghost" onclick="requestTopicAccess('${k}')">I've paid: unlock it</button>`);
+                }
+            }
+            if (!decks.length && !built) actions.push(`<span class="tp-btn off">Coming soon</span>`);
+        }
+        const note = s.isPublic ? 'Sign in to see what is unlocked for you.'
+            : s.isAdmin ? 'You see every training open. Subscribers see it locked until you approve their unlock request in Access Requests.'
+            : s.unlocked ? (s.free ? 'Free for every subscriber.' : 'Unlocked for you.')
+            : s.st === 'pending' ? 'Thanks! Your unlock request is with an admin, who checks the payment and opens it for you.'
+            : s.st === 'denied' ? 'Your last unlock request was not approved. Pay through the link, then ask again.'
+            : pay ? 'Pay through the secure link, then press “I’ve paid” and an admin unlocks it for you.' : 'This training is by subscription. Contact your trainer to subscribe.';
+        box.innerHTML = `
+            <div class="tp-head" style="${look ? `--tk:${escapeHtml(look[1])}` : ''}">
+                <span class="tp-emblem" aria-hidden="true">${look ? emblem(look[0]) : ''}</span>
+                <div><div class="tp-eyebrow">${escapeHtml(group)}</div><h2 class="tp-title">${escapeHtml(t.name)}</h2></div>
+                <span class="tp-chip ${s.tone}">${escapeHtml(s.label)}</span>
+            </div>
+            <p class="tp-note">${escapeHtml(note)}</p>
+            <div class="tp-actions">${actions.join('')}</div>
+            ${decks.length ? `<div class="tp-lessons"><div class="tp-sub">${decks.length} lesson${decks.length > 1 ? 's' : ''}${s.unlocked ? '' : ' · unlock to read'}</div>
+                <ol>${decks.slice(0, 8).map(d => `<li class="${s.unlocked ? '' : 'lk'}">${escapeHtml(d.title)}</li>`).join('')}${decks.length > 8 ? `<li class="more">+ ${decks.length - 8} more</li>` : ''}</ol></div>` : ''}
+            ${s.isAdmin ? `<form class="tp-admin" onsubmit="return savePaymentLink(event, '${k}')">
+                <label for="tp-pay">Payment link for this training <small>(Stripe Payment Link, PayPal, …)</small></label>
+                <div><input id="tp-pay" type="url" inputmode="url" placeholder="https://…" value="${escapeHtml(pay)}" maxlength="500"><button type="submit" class="tp-btn blue">Save</button></div>
+            </form>` : ''}`;
+    }
+    function pickTraining(key) {
+        if (!key) return;
+        __pick = key;
+        try { localStorage.setItem('tvc_pick', key); } catch (e) { /* remembered for this visit only */ }
+        document.querySelectorAll('.tp-select').forEach(s => { if (s.value !== key) s.value = ''; });
+        renderPickDetail(__liveSession || window.__pickSession || { userType: 'Public' });
+    }
+    async function savePaymentLink(ev, key) {
+        ev.preventDefault();
+        const input = document.getElementById('tp-pay');
+        try {
+            const r = await postJson('/api/topics', { action: 'SET_PAYMENT_LINK', topicKey: key, paymentUrl: input.value });
+            const t = __topicsCache.find(x => x.key === key); if (t) t.payment_url = r.paymentUrl || '';
+            showToast(r.paymentUrl ? 'Payment link saved.' : 'Payment link removed.', 'success');
+        } catch (e) { showToast(e.message, 'error'); }
+        return false;
+    }
+    window.pickTraining = pickTraining; window.savePaymentLink = savePaymentLink;
+
     // One size for every track name; a name too long for its card on one line steps down (half a pixel at a time, to 9px at
     // the least) until it fits, and only that name.
     function fitTrackTitles() {

@@ -249,7 +249,7 @@ const ac = cc.automatedCheck; ck(ac.results.length === 2 && ac.results[0].met.jo
 __setSession(trainee()); r = await call('POST', { action: 'submit', track: 'standard', calendar: { week: { from: 'x', to: 'x', events: [] }, appointments: [], automatedCheck: 'oops' } });
 __setSession(bo); hc = (await call('GET', null, '?id=' + r.j.id)).j.review;
 ck(r.st === 200 && hc.calendar.week === undefined && hc.calendar.automatedCheck === undefined && hc.calendar.appointments.length === 0, 'a week with no real date is left out (the page says the view is missing) and a check that is no object too: the submission still opens');
-const good = { week: { from: '2026-10-05', to: '2026-10-25', today: '2026-10-06', events: [{ t: 'Consultation – Maria', d: '2026-10-07', s: '09:00', e: '10:00', c: '#039be5', mine: true, cal: 'TVC Calendar', meet: false }] }, appointments: [], automatedCheck: { score: 80, results: [] } };
+const good = { week: { from: '2026-10-05', to: '2026-10-25', today: '2026-10-06', events: [{ t: 'Consultation – Maria', d: '2026-10-07', s: '09:00', e: '10:00', c: '#039be5', mine: true, cal: 'Virtual Circle Calendar', meet: false }] }, appointments: [], automatedCheck: { score: 80, results: [] } };
 __setSession(trainee()); r = await call('POST', { action: 'submit', track: 'standard', calendar: good }); __setSession(bo); hc = (await call('GET', null, '?id=' + r.j.id)).j.review;
 ck(JSON.stringify(hc.calendar.week) === JSON.stringify(good.week), 'a week as the simulator sends it is stored as it came');
 

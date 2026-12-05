@@ -9,7 +9,7 @@ CREATE TABLE IF NOT EXISTS site_state (id INTEGER PRIMARY KEY, locked INTEGER DE
 CREATE TABLE IF NOT EXISTS site_settings (key TEXT PRIMARY KEY, value TEXT, updated_by TEXT, updated_at TEXT);
 CREATE TABLE IF NOT EXISTS activity_log (id INTEGER PRIMARY KEY AUTOINCREMENT, actor_username TEXT, actor_batch TEXT, action TEXT, details TEXT, timestamp TEXT DEFAULT (datetime('now')), created_at TEXT DEFAULT (datetime('now')));
 CREATE TABLE IF NOT EXISTS deleted_users (id INTEGER PRIMARY KEY AUTOINCREMENT, username TEXT NOT NULL, user_type TEXT, batch_id TEXT, email TEXT, full_name TEXT, deleted_by TEXT, deleted_at TEXT NOT NULL);
-CREATE TABLE IF NOT EXISTS topics (key TEXT PRIMARY KEY, name TEXT, sort_order INTEGER DEFAULT 0);
+CREATE TABLE IF NOT EXISTS topics (key TEXT PRIMARY KEY, name TEXT, sort_order INTEGER DEFAULT 0, payment_url TEXT);
 CREATE TABLE IF NOT EXISTS trainee_topic_access (trainee_username TEXT, topic_key TEXT, status TEXT, requested_at TEXT, decided_at TEXT, decided_by TEXT, PRIMARY KEY (trainee_username, topic_key));
 CREATE TABLE IF NOT EXISTS activities (id INTEGER PRIMARY KEY AUTOINCREMENT, title TEXT, day_label TEXT, type TEXT, file_url TEXT, questions TEXT, instructions TEXT, deadline TEXT, open_deadline INTEGER DEFAULT 0, status TEXT DEFAULT 'Draft', created_by TEXT, created_at TEXT DEFAULT (datetime('now')), published_at TEXT, closed_at TEXT);
 CREATE TABLE IF NOT EXISTS activities_archive (id INTEGER PRIMARY KEY AUTOINCREMENT, original_id INTEGER, title TEXT, day_label TEXT, type TEXT, file_url TEXT, questions TEXT, instructions TEXT, deadline TEXT, open_deadline INTEGER, status TEXT, created_by TEXT, created_at TEXT, published_at TEXT, closed_at TEXT, archived_by TEXT, archived_at TEXT DEFAULT (datetime('now')));

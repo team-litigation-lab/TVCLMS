@@ -154,20 +154,20 @@ window.addEventListener('resize', () => PortalNav.closeMenus());
 window.addEventListener('scroll', () => PortalNav.closeMenus(), true);
 (function () {
     const st = document.createElement('style');
-    st.textContent = `.pn-back{display:inline-flex;align-items:center;gap:4px;padding:6px 12px !important;border-radius:999px;border:1px solid rgba(255,255,255,.28);color:#fff !important;cursor:pointer;text-decoration:none;white-space:nowrap;}
-        .pn-back:hover{background:rgba(255,255,255,.1);}
-        .pn-pill{display:inline-flex;align-items:center;padding:5px 14px !important;border:2px solid #fff;border-radius:999px;background:transparent;color:#c4b5fd !important;font-family:inherit;font-size:12.5px !important;font-weight:800 !important;line-height:1.2;text-decoration:none;white-space:nowrap;cursor:pointer;}
-        .pn-pill:hover{background:rgba(255,255,255,.1);}
-        .pn-pill.on{background:#7c3aed;border-color:#7c3aed;color:#0b1f5e !important;}
+    st.textContent = `.pn-back{display:inline-flex;align-items:center;gap:6px;padding:7px 15px !important;border-radius:10px;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.06);color:#fff !important;font-weight:700;cursor:pointer;text-decoration:none;white-space:nowrap;}
+        .pn-back:hover{background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.6);}
+        .pn-pill{display:inline-flex;align-items:center;padding:7px 15px !important;border:1px solid rgba(255,255,255,.28);border-radius:10px;background:rgba(255,255,255,.06);color:#fff !important;font-family:inherit;font-size:14px !important;font-weight:700 !important;line-height:1.2;text-decoration:none;white-space:nowrap;cursor:pointer;}
+        .pn-pill:hover{background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.6);}
+        .pn-pill.on{background:#f5b915;border-color:#f5b915;color:#0f1b4d !important;}
         .pn-sys{display:inline-flex;}
-        .pn-menu{display:none;position:fixed;z-index:9500;min-width:250px;max-height:70vh;overflow-y:auto;padding:6px;background:#fff;border-radius:12px;box-shadow:0 18px 40px -12px rgba(11, 31, 94,.55);white-space:normal;}
+        .pn-menu{display:none;position:fixed;z-index:9500;min-width:260px;max-height:70vh;overflow-y:auto;padding:8px;background:#fff;border:1px solid #e2dcf7;border-radius:14px;box-shadow:0 26px 50px -22px rgba(15,27,77,.5);white-space:normal;}
         .pn-menu.open{display:block;}
-        .pn-menu a{display:flex !important;align-items:center;gap:6px;padding:8px 12px !important;border-radius:8px;color:#1e3a8a !important;font-size:13px !important;font-weight:600 !important;text-decoration:none;white-space:nowrap;}
-        .pn-menu a:hover{background:#f1f5f9;}
-        .pn-reg-badge{display:none;margin-left:5px;background:#7c3aed;color:#fff;border-radius:999px;padding:1px 7px;font-size:11px;}
+        .pn-menu a{display:flex !important;align-items:center;gap:8px;padding:10px 12px !important;border-radius:10px;color:#0f1b4d !important;font-size:14px !important;font-weight:600 !important;text-decoration:none;white-space:nowrap;}
+        .pn-menu a:hover{background:#ece6ff;}
+        .pn-reg-badge{display:none;margin-left:6px;background:#f5b915;color:#0f1b4d;border-radius:999px;padding:1px 8px;font-size:11.5px;font-weight:800;}
         .pn-reg-badge.has{display:inline-block;}
-        .pn-trainee-view{background:#f5f3ff;border-bottom:1px solid #ddd6fe;color:#5b21b6;font-size:13px;font-weight:600;text-align:center;padding:8px 16px;}
-        .pn-trainee-view button{margin-left:8px;border:0;background:none;color:#1e3a8a;font:inherit;font-weight:800;text-decoration:underline;cursor:pointer;}`;
+        .pn-trainee-view{background:#fff6cf;border-bottom:1px solid #f3dc8a;color:#0f1b4d;font-size:14px;font-weight:600;text-align:center;padding:10px 16px;}
+        .pn-trainee-view button{margin-left:8px;border:0;background:none;color:#2545d3;font:inherit;font-weight:800;text-decoration:underline;cursor:pointer;}`;
     document.head.appendChild(st);
 })();
 // Safety net: every portal page gets a Back button, even one built without the shared
@@ -181,8 +181,8 @@ window.addEventListener('scroll', () => PortalNav.closeMenus(), true);
         const path = location.pathname.replace(/\/$/, '/index.html').replace(/^(\/[^.]*[^/.])$/, '$1.html');
         if (path === '/index.html' || PortalNav.embedded() || document.querySelector('.pn-back, .back-link')) return;
         const st = document.createElement('style');
-        st.textContent = `.pn-back.pn-float{position:fixed;left:16px;bottom:16px;z-index:9000;background:#1e3a8a;color:#fff !important;border-color:#1e3a8a;box-shadow:0 8px 22px -8px rgba(11, 31, 94,.55);font:700 13px/1 'IBM Plex Sans',Arial,sans-serif;}
-            .pn-back.pn-float:hover{background:#1e40af;}
+        st.textContent = `.pn-back.pn-float{position:fixed;left:16px;bottom:16px;z-index:9000;background:#182a7a;color:#fff !important;border-color:#182a7a;box-shadow:0 8px 20px -10px rgba(15,27,77,.55);font:700 14px/1 'Plus Jakarta Sans',Arial,sans-serif;}
+            .pn-back.pn-float:hover{background:#1c37b4;}
             @media print{.pn-back.pn-float{display:none;}}`;
         document.head.appendChild(st);
         const a = document.createElement('a');

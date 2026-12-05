@@ -1,7 +1,7 @@
 /* The Virtual Circle VA Bootcamp — shared simulator styles */
 :root{--navy:#1e3a8a;--navy-deep:#0b1f5e;--navy-mid:#1e40af;--orange:#7c3aed;--orange-soft:#a78bfa;--slate:#334155;--paper:#fefce8;--line:#e5e7eb;--ok:#166534;--bad:#991b1b;}
 *{box-sizing:border-box;}
-body{margin:0;font-family:'IBM Plex Sans',Arial,Helvetica,sans-serif;background:var(--paper);color:var(--navy);height:auto;overflow:visible;}
+body{margin:0;font-family:'Plus Jakarta Sans',Arial,Helvetica,sans-serif;background:var(--paper);color:var(--navy);height:auto;overflow:visible;}
 a{color:inherit;}
 .sim-top{--brand-panel:196px;--brand-panel-sm:158px;width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 28px;background:var(--navy-deep);border-bottom:2px solid var(--orange);position:sticky;top:0;z-index:30;}
 .sim-brand{display:flex;align-items:center;gap:70px;color:#fff;font-weight:800;font-size:14px;text-decoration:none;}

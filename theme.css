@@ -1,599 +1,630 @@
 /* ============================================================================
-   The Virtual Circle VA Bootcamp — gradient / futuristic accent layer.
+   The Virtual Circle VA Bootcamp — DESIGN SYSTEM (2026 redesign)
 
    Loaded LAST on every page, after that page's own stylesheet and its inline
    <style>, so these rules win on source order without needing !important or
-   inflated selectors. That is the whole trick: match the class the page
-   already uses, say it later.
+   inflated selectors: match the class the page already uses, say it later.
+   This file is the one place for the shared look:
 
-   Deliberately an accent layer, not a repaint. It only touches the surfaces a
-   gradient actually reads on — dark bars and heroes, primary buttons, cards,
-   chips and pills — and never body text, form fields or page backgrounds, so
-   contrast is unchanged everywhere it matters and Virtual Circle Academy Index's
-   photo backdrop still shows through as it did.
+     1. tokens ............ colour roles, type, radius, shadow, spacing
+     2. base .............. page background, type, focus, selection
+     3. chrome ............ top bars, nav pills, the footer
+     4. heroes ............ the big blue panel at the top of a page
+     5. actions ........... buttons, links that act like buttons
+     6. surfaces .......... cards, panels, tiles, tables, modals, forms
+     7. chips ............. status pills, badges, eyebrows
+     8. phones / print / reduced motion
+
+   Brand palette: BLUE (the base: bars, heroes, primary actions), GOLD (the
+   accent: the one action that matters on a screen, active states, rules),
+   LIGHT PURPLE (soft fills, outlines, secondary accents) and LIGHT YELLOW
+   (the page itself). Text is deep navy ink on light surfaces and white on
+   blue; every text pairing below clears WCAG AA (most clear AAA).
+
+   Type: Outfit (display: headings, numbers, labels on bars) and Plus Jakarta
+   Sans (body and UI), both from Google Fonts; IBM Plex Mono only for
+   genuinely code-like data (Batch IDs, case numbers). Google-look simulator
+   screens (.gm Gmail, .gc Google Calendar, .meet) keep Roboto inside them.
    ========================================================================= */
 
+/* ---------------------------------------------------------------- 1. tokens */
 :root {
-    /* The navy ramp the brand already implies, pushed one step further into
-       blue so a gradient has somewhere to travel. */
-    --g-navy: linear-gradient(135deg, #0b1f5e 0%, #1e40af 58%, #2563eb 100%);
-    --g-navy-soft: linear-gradient(135deg, #1e3a8a 0%, #2347b8 60%, #2563eb 100%);
-    /* Virtual Circle gold (the Academy Index's tool-banner gold, light at the top to deep gold at the foot): every accent button
-       (Open, the primary buttons, the active nav pill) is gold with dark text, so it keeps its contrast wherever the gradient lands.
-       (It was orange into amber.) */
-    --g-accent: linear-gradient(180deg, #fde7b0 0%, #f5c451 50%, #e0a43a 100%);
-    /* The one genuinely "futuristic" note — a cyan edge light, used only as a
-       hairline or a glow, never as a fill behind text. */
-    --g-edge: linear-gradient(90deg, transparent 0%, #7c3aed 22%, #f5c451 62%, transparent 100%);
-    --glow-accent: 0 8px 26px -12px rgba(167, 139, 250, .55);
-    --glow-navy: 0 10px 30px -14px rgba(37, 99, 235, .6);
-    --glow-cyan: 0 0 0 1px rgba(245, 196, 81, .35), 0 8px 26px -14px rgba(245, 196, 81, .45);
+    /* blue */
+    --tvc-ink: #0f1b4d;          /* darkest navy: body text on light surfaces (16.9:1 on white) */
+    --tvc-navy: #182a7a;         /* headings, dark chrome */
+    --tvc-blue: #2545d3;         /* primary actions, links (white on it 7.3:1) */
+    --tvc-blue-hover: #1c37b4;
+    --tvc-blue-bright: #4a6bff;
+    --tvc-sky: #e8edff;          /* blue tint fill */
+    /* gold */
+    --tvc-gold: #f5b915;         /* accent fill (ink on it 9.3:1) */
+    --tvc-gold-hover: #ffc93a;
+    --tvc-gold-deep: #b98100;    /* gold as a rule or border on light surfaces */
+    --tvc-gold-text: #ffd24d;    /* gold as text on blue (10:1 on the ink) */
+    --tvc-gold-soft: #fff0bf;
+    /* light purple */
+    --tvc-lilac: #b8a5ff;        /* outlines, rings, accents on blue (7.7:1 on the ink) */
+    --tvc-lilac-soft: #ece6ff;   /* soft fill */
+    --tvc-lilac-50: #f6f3ff;
+    --tvc-purple: #5b3fc4;       /* purple as text on light surfaces (7.1:1 on white) */
+    /* light yellow */
+    --tvc-butter: #fff6cf;
+    --tvc-cream: #fffcf0;        /* page background */
+    /* neutrals */
+    --tvc-text: #16214f;
+    --tvc-muted: #434d74;        /* secondary text (8.6:1 on white, 7.9:1 on cream) */
+    --tvc-line: #e2dcf7;         /* hairlines on light surfaces */
+    --tvc-line-strong: #c9bff0;
+    --tvc-white: #ffffff;
+    /* status */
+    --tvc-ok: #15803d; --tvc-ok-soft: #dcfce7;
+    --tvc-bad: #b42318; --tvc-bad-soft: #fee4e2;
+    --tvc-warn: #92400e; --tvc-warn-soft: #fef3c7;
 
-    /* ---- the see-through layer ----
-       The photo every portal screen shares. A page that wants a different one
-       (the landing page's office) re-points this one variable on its own body
-       and inherits everything else below. */
-    --portal-photo: url('/img/directory-bg-scales.webp');
-    /* The wash laid over the photo. Both backdrops are dark photographs — the
-       scales image has a median luminance of 31/255 — so the wash is what
-       keeps text that sits DIRECTLY on the page at its usual contrast. At .60
-       the darkest part of that photo still reads 5.3:1 against the navy ink,
-       which clears AA with room to spare; much thinner than this and bare
-       body copy starts to fail. */
-    --portal-wash: rgba(254, 252, 232, .60);
-    --portal-base: var(--paper, #fffdf0);
-    /* Panels are white, but see-through, so the backdrop reads through them
-       rather than being blocked by every card on the page. At .66-.78 over
-       the darkest spot of either photo the navy ink stays above 10:1. The
-       blur is what keeps a busy photo from competing with the text on top of
-       it; it degrades to plain translucency where it is unsupported. */
-    --surface-glass: rgba(255, 255, 255, .66);
-    --surface-glass-strong: rgba(255, 255, 255, .78);
-    --surface-glass-tint: rgba(245, 243, 255, .60);
-    --surface-blur: saturate(118%) blur(10px);
+    /* gradients */
+    --tvc-grad-chrome: linear-gradient(180deg, #0f1b4d 0%, #111f57 100%);
+    --tvc-grad-hero: linear-gradient(160deg, #0f1b4d 0%, #142469 58%, #1a2e84 100%);
+    --tvc-grad-gold: linear-gradient(180deg, #f7c02e 0%, #f0b20d 100%);
+    --tvc-grad-blue: linear-gradient(180deg, #2a4adb 0%, #2343cc 100%);
+    --tvc-grad-lilac: linear-gradient(135deg, #f6f3ff 0%, #ece6ff 100%);
+    --tvc-grad-rule: linear-gradient(90deg, rgba(245, 185, 21, .15) 0%, #f5b915 18%, #f5b915 82%, rgba(245, 185, 21, .15) 100%);
+
+    /* type */
+    --font-display: 'Outfit', 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+    --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, 'Courier New', monospace;
+    --fs-xs: 13px; --fs-sm: 14.5px; --fs-base: 16.5px; --fs-md: 18px; --fs-lg: 21px;
+    --fs-xl: 26px; --fs-2xl: 32px; --fs-3xl: clamp(32px, 3.6vw, 46px); --fs-4xl: clamp(40px, 5.6vw, 72px);
+
+    /* shape */
+    --r-sm: 10px; --r-md: 12px; --r-lg: 16px; --r-xl: 16px; --r-pill: 999px;
+    --sh-1: 0 1px 2px rgba(15, 27, 77, .05), 0 8px 24px -16px rgba(15, 27, 77, .22);
+    --sh-2: 0 2px 4px rgba(15, 27, 77, .06), 0 20px 44px -24px rgba(15, 27, 77, .38);
+    --sh-gold: 0 1px 2px rgba(15, 27, 77, .14);
+    --sh-blue: 0 1px 2px rgba(15, 27, 77, .16), 0 6px 14px -8px rgba(37, 69, 211, .45);
+    --ring: 0 0 0 3px #fff, 0 0 0 6px rgba(37, 69, 211, .55);
+    --ring-dark: 0 0 0 3px rgba(255, 210, 77, .85);
+    --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 24px; --sp-6: 32px; --sp-7: 48px; --sp-8: 72px;
+    --ease: cubic-bezier(.2, .7, .2, 1);
+
+    /* The names every page stylesheet already uses, pointed at the new palette.
+       (theme.css loads after them, so these win.) --orange is the historical
+       name of the accent; it is purple-as-text now, which reads on white. */
+    --navy: var(--tvc-navy);
+    --navy-deep: var(--tvc-ink);
+    --navy-mid: var(--tvc-blue);
+    --orange: var(--tvc-purple);
+    --orange-soft: var(--tvc-lilac);
+    --orange-lift: #cdbfff;
+    --slate: var(--tvc-muted);
+    --slate-on-paper: var(--tvc-muted);
+    --paper: var(--tvc-cream);
+    --paper-warm: var(--tvc-butter);
+    --gold: var(--tvc-gold);
+    --success: var(--tvc-ok);
+    --classified-red: var(--tvc-bad);
+    --line: var(--tvc-line);
+    --auth-accent: var(--tvc-gold);
+    --auth-accent-hover: var(--tvc-gold-hover);
+    --cr-navy: var(--tvc-navy);
+    --cr-gold: var(--tvc-gold-deep);
+    --cr-frame: linear-gradient(160deg, #c9bbff 0%, #e4ddff 45%, #ffe08a 100%);
+    /* legacy accent-layer names some pages still read */
+    --g-navy: var(--tvc-grad-hero);
+    --g-navy-soft: var(--tvc-grad-blue);
+    --g-accent: var(--tvc-grad-gold);
+    --g-edge: var(--tvc-grad-rule);
+    --portal-photo: none;
+    --portal-wash: transparent;
+    --portal-base: var(--tvc-cream);
+    --surface-glass: #fff;
+    --surface-glass-strong: #fff;
+    --surface-glass-tint: var(--tvc-lilac-50);
+    --surface-blur: none;
+    --eco-navy: var(--tvc-navy);
+    --eco-orange: var(--tvc-blue);
+    --eco-radius-card: var(--r-lg);
+    --eco-radius-pill: var(--r-pill);
+    --eco-line: var(--tvc-line);
+    --eco-ring: var(--ring);
+    --eco-ease: var(--ease);
 }
 
-/* ---------- dark chrome: top bars, panels, heroes ---------- */
-/* Each gets the navy ramp plus a lit hairline along its bottom edge, which is
-   what reads as "futuristic" at a glance without touching any text colour. */
-/* The bars carry the standard logo — navy down its left side, navy wordmark — so the
-   navy ramp alone swallowed half of it. A frosted panel sits behind the logo and fades
-   out before the page's title begins: it dissolves from behind the logo onward, so it has
-   no edge of its own, and is spent before any text starts. Built from the glass tokens
-   the rest of this layer uses, so it reads as part of the same chrome.
-   --brand-panel: how far the panel runs, set per bar to clear that bar's own logo. */
+/* ------------------------------------------------------------------ 2. base */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
+/* The page: light yellow, with a lilac glow top-right and a gold one bottom-left
+   (fixed, so they stay put while the page scrolls). No photographs: text sits
+   on a calm, known colour everywhere. A page that set its own photo through
+   --portal-photo is covered too: that variable is `none` now. */
+body {
+    font-family: var(--font-body);
+    color: var(--tvc-text);
+    background:
+        radial-gradient(900px 520px at 100% -8%, rgba(184, 165, 255, .16), transparent 62%),
+        radial-gradient(760px 460px at -8% 108%, rgba(245, 185, 21, .07), transparent 60%),
+        linear-gradient(180deg, #fffdf5 0%, var(--tvc-cream) 40%, #fff8dd 100%);
+    background-attachment: fixed;
+    background-color: var(--tvc-cream);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+}
+/* The dark screens (Progress, Flashcards) carry white body text, so theirs is deep blue. */
+body.portal-bg-dark {
+    color: #fff;
+    background:
+        radial-gradient(900px 520px at 100% -8%, rgba(91, 63, 196, .22), transparent 62%),
+        radial-gradient(760px 460px at -8% 108%, rgba(245, 185, 21, .05), transparent 60%),
+        linear-gradient(170deg, #0f1b4d 0%, #142670 55%, #1b2f8f 100%);
+    background-attachment: fixed;
+    background-color: var(--tvc-ink);
+}
+@media (max-width: 860px) { body, body.portal-bg-dark { background-attachment: scroll; } }
+
+:where(button, input, select, textarea) { font-family: inherit; }
+/* Headings everywhere take the display face, bold. :where() keeps this at zero
+   specificity so any heading a page styles for itself still wins; the
+   Google-look simulator screens are left out entirely. */
+:where(h1, h2, h3, h4):not(:where(.gm, .gc, .meet, .gd, .doc-page, .docx-page) *) {
+    font-family: var(--font-display);
+    letter-spacing: -.02em;
+}
+::selection { background: rgba(245, 185, 21, .45); color: var(--tvc-ink); }
+:where(a, button, [role="button"], input, select, textarea, summary):focus-visible { outline: 3px solid var(--tvc-blue); outline-offset: 2px; }
+
+/* ---------------------------------------------------------------- 3. chrome */
+/* Every top bar: deep blue, with the brand's gold-to-lilac rule along its foot. */
+.idx-top,
+.sim-top,
+.top-bar-modern,
+#classification-bar,
+.idx-ticker-bar {
+    background: var(--tvc-grad-chrome);
+    color: #fff;
+}
 .idx-top,
 .sim-top {
-    background-image: var(--g-navy);
     position: relative;
-}
-.idx-top::before,
-.sim-top::before {
-    content: ""; position: absolute; left: 0; top: 0; bottom: 0;
-    width: var(--brand-panel, 200px);
-    /* A cool slate-blue, half-transparent at its strongest so the navy ramp reads through
-       it, thinning to nothing by the right-hand edge. The fade is in the colour itself,
-       not a mask over a backdrop-filter: a filter does not follow its element's mask in
-       every browser, so that version faded the tint but left the blurred area ending on a
-       hard vertical line. Over a flat ramp a blur has nothing to blur anyway. */
-    background: linear-gradient(to right,
-        rgba(210, 223, 239, .50) 0,
-        rgba(210, 223, 239, .50) 26%,
-        rgba(210, 223, 239, .41) 44%,
-        rgba(210, 223, 239, .26) 60%,
-        rgba(210, 223, 239, .13) 76%,
-        rgba(210, 223, 239, .045) 88%,
-        rgba(210, 223, 239, 0) 100%);
-    pointer-events: none;
-}
-/* Everything in the bar rides above the panel. */
-.idx-top > *,
-.sim-top > * { position: relative; z-index: 1; }
-.auth-visual {
-    background-image: var(--g-navy);
-    position: relative;
-}
-@media (max-width: 760px) {
-    /* The bar wraps to two or three rows here and the pills land on the rows below, so
-       the panel is held to the brand's own row and shrinks with the smaller logo. */
-    .idx-top::before,
-    .sim-top::before {
-        width: var(--brand-panel-sm, 160px);
-        bottom: auto; height: 72px;
-    }
+    min-height: 72px; padding-top: 12px; padding-bottom: 12px; align-items: center;
+    border-bottom: 0;
+    box-shadow: 0 14px 30px -22px rgba(15, 27, 77, .9);
 }
 .idx-top::after,
-.sim-top::after {
-    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px;
-    background: var(--g-edge); opacity: .85; pointer-events: none;
-}
-/* core.html's bar is the light one; it gets the hairline, not the ramp. */
-.top-bar-modern { position: relative; }
+.sim-top::after,
 .top-bar-modern::after {
-    content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px;
-    background: var(--g-edge); opacity: .55; pointer-events: none;
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px;
+    background: var(--tvc-grad-rule); pointer-events: none;
 }
+.top-bar-modern { position: relative; }
+.idx-top > *,
+.sim-top > * { position: relative; z-index: 1; }
+.idx-top::before, .sim-top::before { display: none !important; }
+.idx-ticker-bar, #classification-bar { border-bottom: 1px solid rgba(255, 255, 255, .10); }
 
-.idx-head,
+/* The page's name in the bar: big, bold, white, with the last word in gold. */
+.sim-brand { font-family: var(--font-display); font-size: 17px; font-weight: 800; letter-spacing: 0; color: #fff; }
+.sim-brand small { font-family: var(--font-body); font-size: 12px; font-weight: 700; letter-spacing: .12em; color: var(--tvc-gold-text); margin-top: 2px; }
+.sim-brand img { height: 42px; }
+.sim-title,
+.idx-title {
+    font-family: var(--font-display) !important;
+    font-weight: 700; letter-spacing: -.02em; text-transform: none;
+    color: #fff; -webkit-text-fill-color: currentColor;
+    background: none; filter: none; text-shadow: none;
+}
+.sim-title { font-size: clamp(20px, 2.1vw, 28px); }
+.idx-title span, .sim-title span { color: var(--tvc-gold-text); -webkit-text-fill-color: currentColor; }
+
+/* The announcement strip (Academy Index, the dashboard): a gold ANNOUNCEMENT tag and
+   the message in white on a quiet band, no glow. */
+.top-ticker-mini .tag { background: var(--tvc-gold); color: var(--tvc-ink); box-shadow: none; font-size: 11.5px; padding: 5px 12px; }
+.top-ticker-mini .tag::before { background: var(--tvc-ink); }
+.top-ticker-mini .ticker-viewport { background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .18); box-shadow: none; }
+.top-ticker-mini .ticker-track, .top-ticker-mini #ticker-text { color: #fff; text-shadow: none; font-size: 14.5px; font-weight: 700; }
+.top-clock { color: #dfe4ff; }
+
+/* Nav pills on a dark bar: white words in a light outline; the current page in gold.
+   (portal-nav.js injects the same values, so the two cannot disagree.) */
+.pn-pill,
+.pn-back,
+.sim-nav > a:not(.pn-pill):not(.pn-back),
+.sim-nav > .who {
+    display: inline-flex; align-items: center; gap: 6px;
+    min-height: 38px; padding: 7px 15px !important;
+    border-radius: var(--r-sm);
+    border: 1px solid rgba(255, 255, 255, .28);
+    background: rgba(255, 255, 255, .06);
+    color: #fff !important;
+    font-family: var(--font-body); font-size: 14px !important; font-weight: 700 !important; line-height: 1.2;
+    letter-spacing: 0; text-transform: none; text-decoration: none; white-space: nowrap; cursor: pointer;
+    transition: background-color .18s var(--ease), border-color .18s var(--ease), box-shadow .2s var(--ease), transform .12s var(--ease), color .18s var(--ease);
+}
+.pn-pill:hover,
+.pn-back:hover,
+.sim-nav > a:not(.pn-pill):not(.pn-back):hover {
+    background: rgba(255, 255, 255, .10); border-color: rgba(255, 255, 255, .6);
+}
+.pn-pill.on,
+.sim-nav > a.on:not(.pn-pill):not(.pn-back) {
+    background: var(--tvc-grad-gold); border-color: var(--tvc-gold); color: var(--tvc-ink) !important;
+    box-shadow: var(--sh-gold);
+}
+.pn-back { border-color: rgba(255, 255, 255, .55); }
+.pn-pill:active, .pn-back:active, .sim-nav > a:active { transform: scale(.97); }
+.pn-pill:focus-visible, .pn-back:focus-visible, .sim-nav > a:focus-visible, .sim-brand:focus-visible { outline: none; box-shadow: var(--ring-dark); }
+.sim-nav > span.who { cursor: default; background: rgba(255, 255, 255, .10); border-color: rgba(255, 255, 255, .18); }
+.sim-nav { gap: 8px; }
+.pn-reg-badge { background: var(--tvc-gold) !important; color: var(--tvc-ink) !important; font-weight: 800; }
+.pn-reg-badge.has { box-shadow: 0 0 0 2px rgba(15, 27, 77, .35); }
+/* The Back button floating on pages without a bar of their own. */
+.pn-back.pn-float {
+    background: var(--tvc-navy) !important; border-color: transparent !important; color: #fff !important;
+    box-shadow: var(--sh-blue) !important; font-family: var(--font-body) !important; font-size: 14px !important;
+}
+/* The drop-down under 🧭 Blueprint. */
+.pn-menu { border: 1px solid var(--tvc-line); border-radius: var(--r-md) !important; background: #fff; box-shadow: var(--sh-2) !important; }
+.pn-menu a { color: var(--tvc-ink) !important; font-size: 14px !important; }
+.pn-menu a:hover { background: var(--tvc-lilac-soft) !important; }
+.pn-trainee-view { background: var(--tvc-butter) !important; border-bottom: 1px solid #f3dc8a !important; color: var(--tvc-ink) !important; font-size: 14px !important; }
+.pn-trainee-view button { color: var(--tvc-blue) !important; }
+
+/* The standard footer (portal-nav.js adds it to every page). */
+.tvc-footer {
+    position: relative; z-index: 2; flex-shrink: 0;
+    width: 100%; box-sizing: border-box;
+    display: flex; align-items: center; justify-content: center;
+    padding: 18px 20px;
+    background: var(--tvc-ink); border-top: 0;
+    color: #e8ebfa; text-align: center;
+    font: 600 15px/1.4 var(--font-body); letter-spacing: .01em;
+}
+.tvc-footer::before {
+    content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: var(--tvc-grad-rule);
+}
+@media (max-width: 560px) { .tvc-footer { font-size: 13.5px; padding: 14px 14px; } }
+
+/* ---------------------------------------------------------------- 4. heroes */
+/* The big panel at the top of a page: a blue sweep into purple, with the brand's
+   circles drawn in light behind the words. */
 .sim-hero,
-.sim-banner {
-    background-image: var(--g-navy);
-    box-shadow: var(--glow-navy);
+.idx-head,
+.dash-hero {
+    position: relative; overflow: hidden; isolation: isolate;
+    background: var(--tvc-grad-hero);
+    color: #fff;
+    border: 0;
+    border-radius: var(--r-xl);
+    box-shadow: var(--sh-2);
 }
-/* A faint cyan bloom in the corner of the big panel, under the content.
-   .sim-hero only: the Directory's .idx-head already spends BOTH pseudo-elements
-   on its orange ring decoration, and reusing ::after there did not add a bloom,
-   it rewrote that ring — the page's width/height survived while this rule's
-   inset/border-radius took over, leaving a 200px rounded box stranded in the
-   hero's top-left corner. Its rings are the same idea anyway. */
-.sim-hero::after {
-    content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit;
-    background: radial-gradient(60% 90% at 88% 6%, rgba(245, 196, 81, .16), transparent 70%);
+.sim-hero { padding: clamp(26px, 3vw, 40px) clamp(22px, 3vw, 44px); margin-bottom: 28px; }
+.sim-hero::after,
+.dash-hero::after {
+    content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; border-radius: inherit;
+    background:
+        radial-gradient(circle at 96% 10%, transparent 0 120px, rgba(245, 185, 21, .30) 120.5px 121.5px, transparent 122px),
+        radial-gradient(circle at 96% 10%, transparent 0 180px, rgba(255, 255, 255, .09) 180.5px 181.5px, transparent 182px),
+        radial-gradient(circle at 96% 10%, transparent 0 240px, rgba(184, 165, 255, .12) 240.5px 241.5px, transparent 242px);
 }
-.sim-hero > * { position: relative; z-index: 1; }
+.sim-hero > *, .dash-hero > * { position: relative; }
+.sim-hero h1 {
+    font-family: var(--font-display); font-size: var(--fs-3xl); font-weight: 700; line-height: 1.08; letter-spacing: -.025em;
+    color: #fff; margin: 0 0 12px;
+}
+.sim-hero h1 span, .sim-hero h1 em { color: var(--tvc-gold-text); font-style: normal; }
+.sim-hero p { color: #e4e9ff; font-size: var(--fs-md); line-height: 1.6; font-weight: 500; max-width: 980px; }
+.sim-hero p b, .sim-hero p strong { color: #fff; }
+.sim-hero .eyebrow,
+.idx-head .eyebrow,
+.dash-hero-copy .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: var(--font-body); font-size: 12.5px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--tvc-gold-text); background: transparent; border: 1px solid rgba(245, 185, 21, .55);
+    border-radius: var(--r-pill); padding: 5px 12px; margin-bottom: 16px;
+}
+.dash-hero-copy h2 { font-family: var(--font-display); font-size: 28px; font-weight: 800; color: #fff; }
+.dash-hero-copy p { color: #e4e9ff; font-size: 15px; }
+.dash-hero-stat .num { font-family: var(--font-display); color: var(--tvc-gold-text); font-size: 30px; }
+.dash-hero-stat .lbl { color: #d6dcff; font-size: 11.5px; }
+.sim-banner { background: var(--tvc-grad-hero); border: 0; box-shadow: var(--sh-1); }
 
-/* ---------- primary actions ---------- */
-/* Navy-bodied buttons. Their label is orange or white on navy either way, so
-   the ramp cannot cost contrast. */
-.btn-navy,
-.auth-submit,
-.sim-btn.primary,
-.topic-action-btn.primary,
-.cs-wrap .btn-navy {
-    background-image: var(--g-navy-soft);
-    box-shadow: var(--glow-navy);
-    transition: box-shadow .2s ease, transform .12s ease, filter .2s ease;
-}
-/* The ramp lightens these buttons to #2563eb at one end, where --orange
-   measures 3.55:1 — so an orange label on a navy body takes the soft orange,
-   which reads 5.91:1 at that same end and unchanged elsewhere. */
-.auth-submit,
-.sim-btn.primary,
-.topic-action-btn.primary { color: #f5c451; }   /* gold words on navy (the accents are gold) */
-.btn-navy:hover,
-.auth-submit:hover,
-.sim-btn.primary:hover,
-.topic-action-btn.primary:hover {
-    background-image: var(--g-navy-soft);
-    box-shadow: var(--glow-cyan);
-    filter: brightness(1.12);
-}
-/* Orange-bodied buttons keep their dark label; amber is lighter than orange,
-   so the far end of the ramp is the higher-contrast end. */
+/* --------------------------------------------------------------- 5. actions */
+/* GOLD = the main action on a screen. Ink words on gold: 9.3:1. */
 .btn-primary,
 .sim-btn.orange,
 .sim-banner-go,
 .topic-action-btn.request,
-.cs-wrap .btn-primary {
-    background-image: var(--g-accent);
-    /* The dark label the comment above promises, which this rule never actually
-       set: styles.css gives .btn-primary `color: var(--orange)` for the navy body
-       it declares there, and this rule then repaints the body orange — leaving
-       orange text on an orange button, unreadable everywhere .btn-primary is used
-       (Program Access's "Mark Passed" and "Grant access" among them). Same ink as
-       .sim-btn.orange, which had it right. */
-    color: #0f172a;
-    box-shadow: var(--glow-accent);
-    transition: box-shadow .2s ease, transform .12s ease, filter .2s ease;
+.cs-wrap .btn-primary,
+.cr-go.gold {
+    background: var(--tvc-grad-gold); color: var(--tvc-ink) !important;
+    border: 0; font-weight: 800;
+    box-shadow: var(--sh-gold);
+    transition: box-shadow .2s var(--ease), transform .12s var(--ease), filter .2s var(--ease);
 }
 .btn-primary:hover,
 .sim-btn.orange:hover,
-.topic-action-btn.request:hover { filter: brightness(1.06); box-shadow: 0 10px 30px -10px rgba(167, 139, 250, .7); }
-
-/* ---------- cards ---------- */
-/* Off-white rather than flat white, with a lit top edge that only appears on
-   hover — the card itself stays calm while a list of them is being read.
-   See-through, too: the `background` shorthand (not background-image) is what
-   makes that work, because it resets the flat white background-COLOUR each of
-   these cards declares for itself — an alpha gradient layered over that colour
-   would have changed nothing. So the page's photo backdrop now carries on
-   underneath the card instead of stopping at its edge. */
-.sim-card,
-.topic-card {
-    background: linear-gradient(170deg,
-        rgba(255, 255, 255, .74) 0%, rgba(251, 252, 255, .68) 55%, rgba(244, 247, 253, .64) 100%);
-    backdrop-filter: var(--surface-blur);
-    -webkit-backdrop-filter: var(--surface-blur);
-    position: relative;
-    transition: box-shadow .22s ease, transform .16s ease;
+.topic-action-btn.request:hover,
+.cr-go.gold:hover { background: var(--tvc-grad-gold); filter: brightness(1.06) saturate(1.05); color: var(--tvc-ink) !important; }
+/* BLUE = every other confirming action. White words on blue: 7.3:1. */
+.btn-navy,
+.auth-submit,
+.sim-btn.primary,
+.topic-action-btn.primary,
+.cs-wrap .btn-navy,
+.cr-go:not(.gold),
+.hc-go {
+    background: var(--tvc-grad-blue); color: #fff !important;
+    border: 0; font-weight: 800;
+    box-shadow: var(--sh-blue);
+    transition: box-shadow .2s var(--ease), transform .12s var(--ease), filter .2s var(--ease);
 }
-/* The queue card is the amber one; it keeps its own hue, just thinner. */
-.queue-card {
-    background: linear-gradient(170deg, rgba(245, 243, 255, .80) 0%, rgba(255, 237, 213, .70) 100%);
-    backdrop-filter: var(--surface-blur);
-    -webkit-backdrop-filter: var(--surface-blur);
-    position: relative;
-    transition: box-shadow .22s ease, transform .16s ease;
+.btn-navy:hover,
+.auth-submit:hover,
+.sim-btn.primary:hover,
+.topic-action-btn.primary:hover,
+.cr-go:not(.gold):hover,
+.hc-go:hover { background: var(--tvc-grad-blue); filter: brightness(1.12); color: #fff !important; }
+.cr-go .arr, .hc-go .arr { color: var(--tvc-gold-text) !important; }
+.cr-go.gold .arr { color: var(--tvc-ink) !important; }
+/* Quiet actions: white with a blue outline. */
+.sim-btn.ghost,
+.btn-ghost {
+    background: #fff; color: var(--tvc-blue) !important;
+    border: 2px solid #c9d3ff; font-weight: 800;
 }
-.sim-card::before,
-.topic-card::before {
-    content: ""; position: absolute; left: 14px; right: 14px; top: 0; height: 2px;
-    border-radius: 0 0 2px 2px; background: var(--g-edge);
-    opacity: 0; transition: opacity .22s ease;
-}
-.sim-card:hover::before,
-.topic-card:hover::before { opacity: 1; }
-.sim-card:hover,
-.topic-card:hover { box-shadow: 0 16px 36px -22px rgba(30, 58, 138, .5); transform: translateY(-2px); }
-/* A card for something not built yet should not light up like a live one. */
-.sim-card.soon:hover::before { opacity: .35; }
-
-/* ---------- pills, chips, eyebrows ---------- */
-.pn-pill.on { background-image: var(--g-accent); border-color: transparent; box-shadow: var(--glow-accent); }
-.pn-pill:hover { box-shadow: var(--glow-cyan); }
-.sim-chip.live { background-image: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%); }
-.sim-chip.next { background-image: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%); }
-.sim-chip.input { background-image: linear-gradient(135deg, #f5f3ff 0%, #ede9fe 100%); }
-.sim-chip.plan { background-image: linear-gradient(135deg, #fffdf0 0%, #eef2f7 100%); }
-.sim-hero .eyebrow,
-.visual-copy .badge,
-.idx-head .eyebrow {
-    background-image: linear-gradient(135deg, rgba(167, 139, 250, .22) 0%, rgba(245, 196, 81, .16) 100%);
-}
-
-/* ---------- the landing page's main screen ---------- */
-/* index.html's first screen — the hero and the three feature cards under it —
-   was the one dark surface this layer never reached: a flat --navy-deep,
-   #0b1f5e. The ramp starts on that exact colour and travels down, so the nav
-   sitting flush above it still meets the same tone across the full width and
-   there is no seam to see; what changes is the lower half, where the rings and
-   the case-file cards already are.
-   The tilt is slight on purpose. A 135deg sweep would put mid-tone in the
-   top-right corner, against a nav that stays flat, and the seam would show;
-   near-vertical keeps the top edge uniform and spends the travel where it
-   reads. Contrast was the other reason to go gently: the lead paragraph is
-   white at 62%, and holding the copy over the deep end keeps it above 7:1.
-   It crests rather than climbs. Running the ramp straight up to its lightest
-   value left the screen ending brighter than the "Meet the training team"
-   band directly beneath it (--navy-mid), so the first screen looked cut off
-   instead of finished. It now lifts through the hero, where the rings and the
-   case-file cards are, then settles onto #1e40af — the band's own colour — so
-   the screen hands off to it without a step, exactly as its top hands off to
-   the nav.
-   .main-screen, .hero and .stats-strip each paint their own --navy-deep, which
-   would cover the ramp, so they go transparent and the one gradient on
-   .first-screen shows through all three continuously. */
-/* See-through, like every other surface: the ramp is the same five colours,
-   each one now carrying alpha, with the page's photo behind it. The two ends
-   stay fully opaque on purpose — the top meets the flat navy nav and the
-   bottom meets the "Meet the training team" band, and both joins are
-   seamless only if the screen ends on exactly their colour. The travel in
-   between, where the rings and the case-file cards are, is where the office
-   comes through. The cream wash on the body would flatten the photo to about
-   six levels of tone under this much navy, so the screen paints the photo
-   itself, unwashed, and the navy ramp is its wash.
-   Contrast was measured on the hero's lead paragraph, which is the faintest
-   text here (white at 62%): it holds 5.2:1 over the brightest part of the
-   photo at the mid-ramp, against 4.5 for AA. */
-.first-screen {
-    position: relative;
-    background:
-        linear-gradient(170deg,
-            rgba(11, 31, 94, 1) 0%,
-            rgba(10, 24, 54, .92) 32%,
-            rgba(16, 39, 90, .90) 56%,
-            rgba(26, 58, 120, .90) 78%,
-            rgba(30, 64, 175, 1) 100%),
-        var(--portal-photo) center center / cover no-repeat fixed,
-        #0b1f5e;
-}
-@media (max-width: 860px) {
-    .first-screen { background-attachment: scroll, scroll, scroll; }
-}
-.first-screen .main-screen,
-.first-screen .hero,
-.first-screen .stats-strip { background-color: transparent; background-image: none; }
-
-/* The futuristic note, same as the simulators' hero gets: a cyan bloom, placed
-   behind the orange rings on the right so the two lights cross, plus a warmer
-   one in the bottom corner to carry the brand's orange down the screen.
-   Everything the page puts in the hero is already z-index 1, so this sits
-   under all of it and never behind a word of copy. */
-.first-screen::before {
-    content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 0;
-    background:
-        radial-gradient(46% 54% at 76% 38%, rgba(245, 196, 81, .17), transparent 68%),
-        radial-gradient(40% 44% at 97% 95%, rgba(167, 139, 250, .11), transparent 72%),
-        url('/img/hero-tech-bg.svg') center / cover no-repeat;
-}
-/* No lit hairline along the bottom here, unlike the dark top bars. The band
-   below already brings its own top border and a 3px orange underline, and a
-   third line stacked above those read as clutter rather than an edge light —
-   the ramp settling onto the band's colour is what the join wants. */
-
-/* ---------- the backdrop, and the surfaces you see it through ---------- */
-/* THE STANDARD PAGE. This is the portal's default now, not something a page
-   opts into: theme.css is the last stylesheet on every page, so a new page
-   that loads it is already see-through, and nobody has to remember a class.
-   One background shorthand, no pseudo-element and no extra stacking context,
-   so nothing on the page needs a z-index to stay on top of it.
-   background-attachment:fixed holds the image still while the page scrolls.
-
-   Three knobs, each set on the page's own body:
-     --portal-photo   the image (the landing page points this at the office)
-     --portal-wash    how much of it shows through
-     --portal-base    the colour under both, for the moment before it loads
-   A page whose copy is white adds class="portal-bg-dark" for the navy wash.
-   (A page that ever needs a flat surface sets --portal-photo: none on its body.)
-   `body.portal-bg` stays valid so older pages keep working; it does nothing
-   a plain body does not already do. */
-body {
-    background:
-        linear-gradient(var(--portal-wash), var(--portal-wash)),
-        var(--portal-photo) center center / cover no-repeat fixed,
-        var(--portal-base);
-}
-/* The dark screens (Progress, System) carry white body text, so theirs is a
-   navy wash rather than a cream one: the photo still shows through it, and
-   white copy keeps better than 10:1 even over the photo's brightest areas. */
-body.portal-bg-dark {
-    --portal-wash: rgba(11, 31, 94, .82);
-    --portal-base: var(--navy, #1e3a8a);
-}
-/* A fixed backdrop is the thing that misbehaves on iOS Safari — the image
-   jumps or renders at the wrong scale mid-scroll — and the photo is wasted at
-   phone width anyway, so phones scroll it instead. */
-@media (max-width: 860px) {
-    body { background-attachment: scroll, scroll; }
-}
-
-/* The panels of the portal shell (core.html) and of the shared card set in
-   styles.css. Each of these declares a flat white or near-white of its own,
-   so again it is the `background` shorthand doing the work, not an overlay. */
-.pdf-card,
-.dash-card,
-.stat-card-v2 {
-    background: var(--surface-glass);
-    backdrop-filter: var(--surface-blur);
-    -webkit-backdrop-filter: var(--surface-blur);
-}
-.admin-tile,
-.mc-body {
-    background: var(--surface-glass-tint);
-    backdrop-filter: var(--surface-blur);
-    -webkit-backdrop-filter: var(--surface-blur);
-}
-/* The tab strip reads as chrome above .mc-body, so it stays a shade denser
-   than the pane it belongs to, and the active tab denser still — a tab has to
-   look like the surface it opens onto. */
-.mc-tabs { background: rgba(226, 232, 240, .66); backdrop-filter: var(--surface-blur); -webkit-backdrop-filter: var(--surface-blur); }
-.mc-tab.active { background: var(--surface-glass-strong); }
-/* Muted text that sits straight on the backdrop rather than on a panel —
-   the simulators' notes and their inactive tab labels. --slate measures
-   1.60:1 over the darkest part of the photo under the page wash, so on a
-   backdrop page it steps to the darkest slate that still reads as muted
-   next to the navy headings (4.91:1 bare, 7.96:1 where it falls on glass).
-   `:not(.on)` keeps the active tab's navy, which would otherwise lose on
-   specificity to this rule. */
-.sim-muted,
-.lx-tabs button:not(.on),
-.dk-tabs button:not(.on) { color: #1e293b; }
-
-/* The last panels that were still painting a flat sheet over the backdrop.
-   Each keeps its own hue — the Mission/Vision card its white, the error strip
-   its pink, the attendance note its amber — and gives up only its opacity, so
-   the page reads as one surface rather than a backdrop with holes punched in
-   it. The error strip stays the densest of the three: it is the one surface
-   whose whole job is to be read in a hurry. */
-.vm-body { background: var(--surface-glass); backdrop-filter: var(--surface-blur); -webkit-backdrop-filter: var(--surface-blur); }
-.sim-error { background: rgba(254, 242, 242, .78); backdrop-filter: var(--surface-blur); -webkit-backdrop-filter: var(--surface-blur); }
-.at-note { background: rgba(245, 243, 255, .66); backdrop-filter: var(--surface-blur); -webkit-backdrop-filter: var(--surface-blur); }
-
-/* The sign-in pages: the navy rings panel IS the page there, so the photo goes
-   behind its gradient rather than behind the body. The navy is thinned (.78 at the
-   top left, where the headline sits, to .56 at the far corner) so the photo shows,
-   while the white headline and small print keep their contrast. */
-.auth-visual {
-    background:
-        linear-gradient(135deg, rgba(11, 31, 94, .78) 0%, rgba(30, 64, 175, .64) 58%, rgba(37, 99, 235, .56) 100%),
-        var(--portal-photo) center center / cover no-repeat,
-        var(--navy-deep, #0b1f5e);
-}
-
-/* ---------- honour a reduced-motion preference ---------- */
-/* The lift and the hairline fade are decoration; someone who has asked for
-   less movement should get the colour without any of it. */
-@media (prefers-reduced-motion: reduce) {
-    .sim-card, .topic-card, .btn-navy, .btn-primary, .auth-submit,
-    .sim-btn.primary, .sim-btn.orange, .topic-action-btn.primary, .topic-action-btn.request {
-        transition: none;
-    }
-    .sim-card:hover, .topic-card:hover { transform: none; }
-}
-
-/* Printed pages drop the gradients: they cost ink and render as flat grey. */
-@media print {
-    .idx-top, .sim-top, .auth-visual, .idx-head, .sim-hero, .sim-banner,
-    .sim-card, .topic-card, .queue-card, .first-screen { background-image: none; box-shadow: none; }
-    /* A photo backdrop behind a printed page costs ink and muddies every
-       line on top of it, and a backdrop-filter prints as a grey slab. */
-    body { background: #fff; }
-    .pdf-card, .dash-card, .stat-card-v2, .admin-tile, .mc-body, .mc-tabs,
-    .sim-card, .topic-card, .queue-card {
-        backdrop-filter: none; -webkit-backdrop-filter: none; background: #fff;
-    }
-    .idx-top::after, .sim-top::after, .top-bar-modern::after,
-    .sim-hero::after, .sim-card::before, .topic-card::before,
-    .first-screen::before { display: none; }
-}
-
-/* ============================================================================
-   ECOSYSTEM LAYER — one design language across Virtual Circle Academy Index, Virtual Circle Elev8,
-   Virtual Circle Atlas, Virtual Circle CommX, Virtual Circle CaseWorX and every portal page.
-
-   Visual only. Nothing here sets a font family, weight or size, and nothing
-   changes a link, a route or a word of copy: it standardises the surfaces
-   (radii, borders, shadows), the geometry of every pill, badge and button,
-   their hover / press / focus states, and the navigation chrome, so moving
-   between apps feels like moving within one product. Mobile gets breathing
-   room: wider gutters, roomier cards, and rows that wrap cleanly instead of
-   squeezing.
-   ========================================================================= */
-:root {
-    --eco-navy: #1e3a8a;
-    --eco-orange: #7c3aed;
-    --eco-radius-card: 18px;
-    --eco-radius-pill: 999px;
-    --eco-line: rgba(30, 58, 138, .12);
-    --eco-line-accent: rgba(167, 139, 250, .30);
-    --eco-shadow-1: 0 1px 2px rgba(30, 58, 138, .06), 0 10px 24px -16px rgba(30, 58, 138, .32);
-    --eco-shadow-2: 0 2px 6px rgba(30, 58, 138, .08), 0 20px 40px -22px rgba(30, 58, 138, .50);
-    --eco-ring: 0 0 0 3px rgba(167, 139, 250, .40);
-    --eco-ease: cubic-bezier(.2, .7, .2, 1);
-}
-html { -webkit-tap-highlight-color: transparent; }
-
-/* ---------- top bars: one chrome for every app ---------- */
-/* The Academy Index bar and the shared app bar (Sims, Blueprint, Digest,
-   Progress, Referrals) already share the navy ramp and the orange underline;
-   they now share the same soft drop shadow, so the page reads as sitting
-   beneath one continuous header wherever you are. */
-.idx-top,
-.sim-top { box-shadow: 0 12px 28px -20px rgba(11, 31, 94, .75); }
-
-/* Every item in a top bar is a pill now. The Academy Index bar was all pills
-   while the app bars used bare text links, which is the seam you felt when
-   crossing from one to the other. Plain links become quiet ghost pills (the
-   same geometry as .pn-pill, no outline until hovered) so the hierarchy holds:
-   the outlined pills still lead, the ghost ones follow. */
-.sim-nav { gap: 8px; }
-.sim-nav > a:not(.pn-pill):not(.pn-back),
-.sim-nav > .who {
-    display: inline-flex; align-items: center; gap: 6px;
-    padding: 5px 12px; border-radius: var(--eco-radius-pill);
-    border: 1px solid transparent;
-    transition: background-color .18s var(--eco-ease), border-color .18s var(--eco-ease), color .18s var(--eco-ease), transform .12s var(--eco-ease);
-}
-.sim-nav > a:not(.pn-pill):not(.pn-back):hover {
-    background: rgba(255, 255, 255, .09); border-color: rgba(255, 255, 255, .22);
-}
-.sim-nav > a.on:not(.pn-pill):not(.pn-back) {
-    background: rgba(167, 139, 250, .14); border-color: rgba(167, 139, 250, .65);
-}
-/* The signed-in name: a chip, not a link. */
-.sim-nav > span.who { background: rgba(255, 255, 255, .06); border-color: rgba(255, 255, 255, .12); }
-
-/* Shared pill behaviour for every nav pill and Back button, on every bar. */
-.pn-pill,
-.pn-back {
-    gap: 6px;
-    transition: background-color .18s var(--eco-ease), border-color .18s var(--eco-ease), box-shadow .2s var(--eco-ease), transform .12s var(--eco-ease);
-}
-.pn-pill:hover,
-.pn-back:hover,
-.sim-nav > a:not(.pn-pill):not(.pn-back):hover { transform: translateY(-1px); }
-.pn-pill:active,
-.pn-back:active,
-.sim-nav > a:active { transform: translateY(0) scale(.97); }
-.pn-pill:focus-visible,
-.pn-back:focus-visible,
-.sim-nav > a:focus-visible,
-.sim-brand:focus-visible {
-    outline: none; box-shadow: var(--eco-ring);
-}
-/* The drop-down under 🧭 Blueprint: a frosted card with the same edge light. */
-.pn-menu {
-    border: 1px solid var(--eco-line);
-    background: rgba(255, 255, 255, .96);
-    backdrop-filter: var(--surface-blur); -webkit-backdrop-filter: var(--surface-blur);
-}
-.pn-menu a { transition: background-color .15s var(--eco-ease), padding-left .15s var(--eco-ease); }
-.pn-menu a:hover { background: #f5f3ff; }
-.pn-reg-badge.has { box-shadow: 0 0 0 2px rgba(11, 31, 94, .35); }
-
-/* ---------- section dividers & eyebrows ---------- */
-/* The pillar dividers on the Academy Index (Personal Injury Playbooks,
-   Cross-Practice Playbooks, Beyond-Legal Skills) and the eyebrow pills on every
-   hero share one look: navy pill, thin orange edge, soft lift. */
-.topic-group-head h2 { box-shadow: 0 8px 18px -12px rgba(11, 31, 94, .65), inset 0 1px 0 rgba(255, 255, 255, .08); }
-.sim-hero .eyebrow,
-.idx-head .eyebrow { border-radius: var(--eco-radius-pill); }
-
-/* ---------- cards: one surface family ---------- */
-/* Same radius, hairline and shadow everywhere; the Academy Index's own track
-   frames (set by id on that page) are left exactly as they are. */
-.sim-card {
-    border-radius: var(--eco-radius-card);
-    border: 1px solid var(--eco-line);
-    box-shadow: var(--eco-shadow-1);
-}
-.sim-card:hover { box-shadow: var(--eco-shadow-2); }
-.sim-card.soon,
-.sim-card.locked { box-shadow: none; }
-.sim-card.soon:hover,
-.sim-card.locked:hover { transform: none; box-shadow: var(--eco-shadow-1); }
-.hub-card .icon { border: 1px solid var(--eco-line-accent); }
-.queue-card { border-radius: var(--eco-radius-card); box-shadow: var(--eco-shadow-1); }
-.queue-table { border: 1px solid #ddd6fe; }
-.sim-hero { border: 1px solid rgba(255, 255, 255, .06); }
-.sim-banner { border: 1px solid rgba(196, 181, 253, .18); }
-
-/* ---------- badges & status pills ---------- */
-/* One geometry for every status: full pill, centred contents, a hairline in
-   its own ink so pale fills still read as a shape over glass. */
-.topic-status,
-.sim-chip,
-.topic-free,
-.sim-score {
-    display: inline-flex; align-items: center; justify-content: center; gap: 5px;
-    border-radius: var(--eco-radius-pill);
-    box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 22%, transparent);
-    white-space: nowrap;
-}
-
-/* ---------- buttons & CTAs ---------- */
-/* Every action button is a full pill with centred icon + label, a gentle lift
-   on hover, a press on tap and the same orange focus ring. */
+.sim-btn.ghost:hover, .btn-ghost:hover { border-color: var(--tvc-blue); background: var(--tvc-sky); }
 .sim-btn,
 .topic-action-btn,
 .queue-btn,
 .sim-banner-go,
+.cr-go,
+.hc-go,
 #dd-pop .dd-show {
-    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-    border-radius: var(--eco-radius-pill);
-    transition: background-color .18s var(--eco-ease), border-color .18s var(--eco-ease), box-shadow .2s var(--eco-ease), transform .12s var(--eco-ease), filter .2s var(--eco-ease);
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    border-radius: var(--r-md);
+    font-family: var(--font-body); letter-spacing: .01em;
 }
-.queue-btn { padding-left: 14px; padding-right: 14px; }
+.sim-btn { min-height: 42px; padding: 10px 22px; font-size: 14.5px; }
+.cr-go, .hc-go { min-height: 42px; padding: 10px 20px; font-size: 14.5px; }
 .sim-btn:not([disabled]):hover,
 .topic-action-btn:not(.disabled):hover,
 .queue-btn:hover,
-#dd-pop .dd-show:hover { transform: translateY(-1px); }
+.cr-go:hover, .hc-go:hover,
+.btn-primary:hover, .btn-navy:hover { transform: translateY(-1px); }
 .sim-btn:not([disabled]):active,
 .topic-action-btn:not(.disabled):active,
-.queue-btn:active,
-.sim-banner:active,
-#dd-pop .dd-show:active,
-.btn-navy:active,
-.btn-primary:active { transform: translateY(0) scale(.97); }
-.sim-btn.ghost:hover { box-shadow: var(--eco-shadow-1); }
-.sim-btn:focus-visible,
-.topic-action-btn:focus-visible,
-.queue-btn:focus-visible,
-.sim-banner:focus-visible,
-.btn-navy:focus-visible,
-.btn-primary:focus-visible,
-#dd-pop .dd-show:focus-visible { outline: none; box-shadow: var(--eco-ring); }
-.topic-action-btn.disabled { box-shadow: inset 0 0 0 1px rgba(51, 65, 85, .14); }
+.queue-btn:active, .cr-go:active, .hc-go:active,
+.btn-navy:active, .btn-primary:active { transform: translateY(0) scale(.97); }
+.sim-btn:focus-visible, .topic-action-btn:focus-visible, .queue-btn:focus-visible, .cr-go:focus-visible, .hc-go:focus-visible,
+.btn-navy:focus-visible, .btn-primary:focus-visible, .auth-submit:focus-visible { outline: none; box-shadow: var(--ring); }
+.sim-btn[disabled] { opacity: .5; cursor: not-allowed; }
 
-/* ---------- search fields ---------- */
-input[type="search"] {
-    border-radius: var(--eco-radius-pill);
-    transition: border-color .18s var(--eco-ease), box-shadow .18s var(--eco-ease);
+/* -------------------------------------------------------------- 6. surfaces */
+/* Cards: solid white, a soft lilac hairline, generous corners, a lift on hover. */
+.sim-card,
+.topic-card,
+.dash-card,
+.stat-card-v2,
+.pdf-card {
+    background: #fff;
+    border: 1px solid var(--tvc-line);
+    border-radius: var(--r-lg);
+    box-shadow: var(--sh-1);
+    backdrop-filter: none; -webkit-backdrop-filter: none;
 }
-input[type="search"]:focus { outline: none; border-color: var(--eco-orange); box-shadow: var(--eco-ring); }
+.sim-card { padding: 22px 24px; position: relative; transition: box-shadow .22s var(--ease), transform .16s var(--ease); }
+.sim-card:hover { box-shadow: var(--sh-2); }
+.sim-card.soon:hover, .sim-card.locked:hover { transform: none; box-shadow: var(--sh-1); }
+.sim-card h2, .sim-card h3 { color: var(--tvc-navy); }
+.sim-card p { color: var(--tvc-muted); }
+.dash-card { padding: 24px; }
+.dash-card-head h3 { font-family: var(--font-display); font-size: 19px; font-weight: 800; color: var(--tvc-navy); }
+.stat-card-v2 .val { font-family: var(--font-display); font-size: 26px; font-weight: 800; color: var(--tvc-navy); }
+.stat-card-v2 .lbl { font-size: 12px; color: var(--tvc-muted); }
+.stat-icon-badge.navy { background: var(--tvc-grad-blue); }
+.stat-icon-badge.orange { background: linear-gradient(135deg, #5b3fc4, #b8a5ff); }
+.admin-tile,
+.mc-body { background: var(--tvc-lilac-50); backdrop-filter: none; -webkit-backdrop-filter: none; }
+.admin-tile { border: 1px solid var(--tvc-line); border-radius: var(--r-md); }
+.admin-stat { font-family: var(--font-display); color: var(--tvc-navy); }
+.mc-tabs { background: var(--tvc-lilac-soft); backdrop-filter: none; -webkit-backdrop-filter: none; }
+.mc-tab { font-family: var(--font-body); font-weight: 800; }
+.mc-tab.active { background: #fff; color: var(--tvc-blue); border-bottom-color: var(--tvc-gold); }
+.queue-card { background: var(--tvc-grad-lilac); border: 1px solid var(--tvc-line-strong); border-radius: var(--r-lg); box-shadow: var(--sh-1); backdrop-filter: none; }
+.queue-card h3 { color: var(--tvc-purple); font-family: var(--font-display); font-size: 15px; }
+.queue-table { border: 1px solid var(--tvc-line); }
 
-/* ---------- mobile: calm, roomy, nothing squeezed ---------- */
+/* Panels and feature cards (System Management, the Elev8 hub): white, a hairline
+   border, a 2px accent rule along the top in the card's own colour, quiet icon tiles. */
+.cr-card,
+.cr-panel,
+.hub-grid .hub-card {
+    border: 1px solid var(--tvc-line) !important;
+    border-radius: var(--r-lg) !important;
+    background: #fff !important;
+    box-shadow: var(--sh-1) !important;
+}
+.hub-grid .hub-card.locked { background: #fbfaff !important; }
+.cr-card:hover, .hub-grid .hub-card:not(.locked):hover { box-shadow: var(--sh-2) !important; transform: translateY(-2px); }
+.cr-card::before, .hub-grid .hub-card::before { height: 2px !important; left: 20px !important; right: 20px !important; background: var(--ac, var(--tvc-gold)) !important; }
+.cr-tag, .hc-tag { font-family: var(--font-body) !important; font-size: 11.5px !important; font-weight: 700; letter-spacing: .12em !important; color: var(--tvc-muted) !important; }
+.cr-tag b, .hc-tag b { display: none; }
+.cr-tag i, .hc-tag i { color: var(--tvc-muted) !important; }
+.cr-icon, .hc-icon {
+    width: 48px !important; height: 48px !important; border-radius: var(--r-md) !important; font-size: 22px !important;
+    background: var(--tvc-lilac-50) !important; border: 1px solid var(--tvc-line) !important; box-shadow: none !important;
+}
+.cr-head h3, .hc-head h3 { font-family: var(--font-display); font-size: 21px; font-weight: 700; letter-spacing: -.02em; color: var(--tvc-navy); }
+.hc-head h3 sup { color: var(--tvc-gold-deep); }
+.cr-desc, .hub-card .hc-desc { font-size: 15px; color: var(--tvc-muted); line-height: 1.55; }
+.cr-row { font-size: 14.5px; color: var(--tvc-navy); }
+.cr-row .lb small { font-size: 12.5px; color: var(--tvc-muted); }
+.cr-row:hover { background: var(--tvc-lilac-50); }
+.cr-row .go { color: var(--tvc-gold-deep); }
+.cr-rows { border-color: var(--tvc-line); background: #fff; }
+.cr-spec, .hc-spec { background: var(--tvc-lilac-50) !important; border-color: var(--tvc-line) !important; color: var(--tvc-navy) !important; font-size: 12px !important; }
+.cr-foot, .hc-foot { border-top-color: var(--tvc-line) !important; }
+.hc-live, .cr-state.live { background: var(--tvc-ok-soft) !important; border-color: #bbf7d0 !important; }
+.hc-live i, .cr-state.live i { animation: none !important; }
+.hc-go.lock { background: var(--tvc-lilac-50) !important; color: var(--tvc-muted) !important; border: 1px dashed var(--tvc-line-strong) !important; box-shadow: none !important; }
+
+/* Section headings (Academy Index pillars, System Management groups): left-aligned,
+   small capitals in navy, a gold ring before the name and a hairline running out. */
+.topic-group-head,
+.cr-group .topic-group-head { justify-content: flex-start !important; gap: 14px; }
+.topic-group-head::before,
+.cr-group .topic-group-head::before { display: none !important; }
+.topic-group-head::after,
+.cr-group .topic-group-head::after { height: 1px !important; background: linear-gradient(90deg, var(--tvc-line-strong), transparent) !important; box-shadow: none !important; }
+.topic-group-head h2,
+.cr-group .topic-group-head h2 {
+    background: none !important; border: 0 !important; box-shadow: none !important; padding: 0 !important;
+    font-family: var(--font-body) !important; font-weight: 800 !important; font-size: 14px !important; letter-spacing: .14em !important;
+    color: var(--tvc-navy) !important;
+}
+.topic-group-head h2::before,
+.cr-group .topic-group-head h2::before { width: 10px !important; height: 10px !important; border-radius: 50%; border: 2px solid var(--tg, var(--tvc-gold)); background: transparent !important; box-sizing: border-box; }
+
+/* Tables: a lilac header band, roomy rows, a soft hover. */
+.sim-table, .cr-table, .treat-table, .mc-table, .queue-table { font-size: 14px; }
+.sim-table th, .cr-table th, .treat-table th, .mc-table th, .queue-table th {
+    background: var(--tvc-lilac-soft); color: var(--tvc-navy);
+    font-family: var(--font-body); font-size: 11.5px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase;
+    border-bottom: 2px solid var(--tvc-line-strong);
+}
+.sim-table td, .cr-table td, .treat-table td, .mc-table td { border-bottom-color: #efeafc; color: var(--tvc-text); }
+.treat-table tbody tr:hover, .mc-table tbody tr:hover { background: var(--tvc-lilac-50); }
+
+/* Forms: big, clear fields with a blue focus ring. */
+:where(input[type="text"], input[type="email"], input[type="password"], input[type="tel"], input[type="url"],
+       input[type="number"], input[type="date"], input[type="search"], select, textarea):not(:where(.gm, .gc, .meet) *) {
+    border-radius: var(--r-sm);
+}
+input[type="search"] { border-radius: var(--r-pill); }
+:where(input, select, textarea):not(:where(.gm, .gc, .meet) *):focus {
+    outline: none; border-color: var(--tvc-blue) !important; box-shadow: 0 0 0 4px rgba(37, 69, 211, .18) !important;
+}
+
+/* Modals. */
+.modal-overlay { background: rgba(15, 27, 77, .62) !important; backdrop-filter: blur(3px); }
+.modal-box { border-radius: var(--r-lg) !important; border: 1px solid var(--tvc-line); box-shadow: 0 40px 80px -30px rgba(15, 27, 77, .6) !important; }
+.modal-box h2 { font-family: var(--font-display) !important; font-size: 24px !important; color: var(--tvc-navy); }
+
+/* Notes and states. */
+.sim-muted { color: var(--tvc-muted); }
+.sim-loading { background: var(--tvc-lilac-50); color: var(--tvc-muted); border: 1px dashed var(--tvc-line-strong); font-size: 15px; }
+.sim-error { background: var(--tvc-bad-soft); color: var(--tvc-bad); border-color: #fecdca; font-size: 15px; font-weight: 600; }
+.sim-kicker { font-family: var(--font-body); font-size: 12.5px; font-weight: 800; letter-spacing: .14em; color: var(--tvc-purple); }
+.at-note { background: var(--tvc-butter); }
+
+/* ---------- the dashboard (core.html): a light rail on the left, the work on the right ---------- */
+#classification-bar { font-family: var(--font-body); letter-spacing: 0; font-size: 12.5px; height: auto; min-height: 56px; padding: 8px 20px; border-bottom: 0; }
+#classification-bar .pn-pill { font-size: 13.5px !important; min-height: 36px; padding: 6px 14px !important; }
+#classification-bar .top-clock, #classification-bar select { font-family: var(--font-body); font-size: 12.5px !important; color: #dfe4ff !important; }
+#classification-bar select option { color: var(--tvc-ink); }
+.top-user-avatar { background: var(--tvc-gold) !important; color: var(--tvc-ink) !important; font-family: var(--font-display); font-weight: 800; border: 0 !important; }
+.top-user-name { font-family: var(--font-body); font-size: 14px; }
+.top-user-role { color: var(--tvc-gold-text); font-family: var(--font-body); font-weight: 700; }
+#capture-area { background-image: none; }
+#capture-area::before { display: none; }
+#sidebar,
+aside.custom-sidebar-panel {
+    background: #fff !important; color: var(--tvc-text) !important;
+    border-right: 1px solid var(--tvc-line) !important;
+    box-shadow: 8px 0 30px -24px rgba(15, 27, 77, .45);
+}
+#sidebar-header, #sidebar-header-admin { border-bottom-color: var(--tvc-line) !important; }
+#sidebar-header-admin .mono, #sidebar-header .mono {
+    font-family: var(--font-display) !important; font-size: 15px !important; letter-spacing: .14em !important; color: var(--tvc-purple) !important;
+}
+#agency-seal:empty, #agency-seal-admin:empty { display: none !important; }
+.admin-nav-group {
+    font-family: var(--font-body); font-size: 12px; font-weight: 800; letter-spacing: .12em; color: var(--tvc-purple);
+    margin: 22px 0 8px 6px;
+}
+.admin-nav-group::after { background: linear-gradient(90deg, var(--tvc-line-strong), transparent); height: 2px; }
+.side-nav-btn {
+    font-family: var(--font-body); font-size: 15px; font-weight: 700; text-transform: none; letter-spacing: 0;
+    color: var(--tvc-text); padding: 11px 14px; border-radius: var(--r-md);
+}
+.side-nav-btn > span:first-child { font-size: 0; width: 6px; height: 6px; border-radius: 50%; background: var(--tvc-line-strong); flex: none; margin: 0 4px 0 2px; }
+.side-nav-btn:hover { background: var(--tvc-lilac-soft); color: var(--tvc-ink); }
+.side-nav-btn.active { background: var(--tvc-navy); color: #fff; box-shadow: none; }
+.side-nav-btn.active > span:first-child { background: var(--tvc-gold); }
+.admin-nav-badge:not(:empty) { background: var(--tvc-gold); color: var(--tvc-ink); }
+.session-user-tag { font-family: var(--font-body); font-size: 13px; color: var(--tvc-muted); }
+.session-user-tag b { color: var(--tvc-ink); font-size: 13px; }
+.mc-header { background: var(--tvc-grad-chrome); border-bottom: 0; box-shadow: inset 0 -4px 0 var(--tvc-gold); }
+.mc-header h2 { font-family: var(--font-display); font-size: 22px; }
+.mc-header .sub { color: var(--tvc-gold-text); }
+.mc-section-title { font-family: var(--font-display); color: var(--tvc-navy); font-size: 15px; }
+#master-control-page .mc-pane-bar {
+    background: var(--tvc-grad-hero) !important; border: 0 !important; border-radius: var(--r-xl) !important;
+    box-shadow: var(--sh-2) !important; padding: 18px 22px !important; position: relative; overflow: hidden;
+}
+#master-control-page .mc-pane-bar h3 { font-family: var(--font-display); font-size: 24px; font-weight: 800; }
+#master-control-page .mc-section-title {
+    background: none !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; border-radius: 0 !important;
+    color: var(--tvc-navy) !important; font-size: 16px !important; letter-spacing: .08em; gap: 10px;
+}
+#master-control-page .mc-section-title::before { content: ""; width: 12px; height: 12px; border-radius: 50%; border: 3px solid var(--tvc-gold); box-sizing: border-box; flex: none; }
+#master-control-page .admin-tile,
+#master-control-page .mc-table-wrap,
+#master-control-page .pa-batch,
+#master-control-page #ov-directory { border-width: 1px !important; border-color: var(--tvc-line) !important; border-style: solid !important; background: #fff !important; border-radius: var(--r-lg) !important; box-shadow: var(--sh-1); }
+#master-control-page .ov-kpi, .ov-kpi { border-radius: var(--r-md); border-color: var(--tvc-line); border-left-color: var(--tvc-blue); }
+.ov-kpi.warn { border-left-color: var(--tvc-gold); }
+.ov-dir tr.ov-grp td { background: var(--tvc-lilac-soft) !important; color: var(--tvc-navy) !important; }
+.ov-dir tr.ov-grp td small { color: var(--tvc-muted) !important; }
+#master-control-page .ov-open, .ov-open { background: var(--tvc-grad-blue) !important; color: #fff !important; box-shadow: none !important; border-radius: var(--r-pill) !important; }
+.ov-info, .mc-howto, .mc-home { border-color: #c9d3ff; color: var(--tvc-blue); }
+#master-control-page .mc-pane-bar .mc-howto, #master-control-page .mc-pane-bar .mc-home { background: rgba(255, 255, 255, .1); color: #fff; border-color: rgba(255, 255, 255, .5); }
+.portal-toggle-btn { border-radius: var(--r-pill); text-transform: none; font-size: 13.5px; letter-spacing: 0; }
+/* Referrals / Monitoring item cards and batches in the new frame */
+body.cr-page .rf-item.sim-card { border: 1px solid var(--tvc-line) !important; background: #fff !important; }
+body.cr-page .pg-batch { border: 1px solid rgba(184, 165, 255, .35) !important; background: rgba(255, 255, 255, .06) !important; border-radius: var(--r-lg); }
+
+/* ----------------------------------------------------------------- 7. chips */
+.topic-status,
+.sim-chip,
+.topic-free,
+.sim-score,
+.cr-state,
+.mc-pill {
+    display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    border-radius: var(--r-pill);
+    font-family: var(--font-body); font-weight: 800;
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 24%, transparent);
+    white-space: nowrap;
+}
+.sim-chip { font-size: 11.5px; padding: 5px 11px; }
+.sim-chip.live { background: var(--tvc-ok-soft); color: var(--tvc-ok); }
+.sim-chip.next { background: var(--tvc-sky); color: var(--tvc-blue); }
+.sim-chip.input { background: var(--tvc-lilac-soft); color: var(--tvc-purple); }
+.sim-chip.plan { background: var(--tvc-butter); color: #6b4e00; }
+.sim-score.good { background: var(--tvc-ok-soft); color: var(--tvc-ok); }
+.sim-score.mid { background: var(--tvc-warn-soft); color: var(--tvc-warn); }
+.sim-score.low { background: var(--tvc-bad-soft); color: var(--tvc-bad); }
+
+/* ------------------------------------------- 8. phones, print, reduced motion */
+/* The safety net that keeps every page usable on a phone. Wrapped in :where()
+   (no specificity) so any page rule still wins. */
 @media (max-width: 760px) {
-    /* Even 16px gutters on every app. */
+    :where(body) { overflow-wrap: break-word; }
+    :where(img, video, iframe, embed, object) { max-width: 100%; }
+    :where(img, video) { height: auto; }
+    :where(pre) { white-space: pre-wrap; }
+    :where(input, select, textarea) { max-width: 100%; }
+
     .sim-wrap { padding-left: 16px; padding-right: 16px; }
-    /* The nav row scrolls sideways as one swipeable strip of pills; a little
-       room under it keeps the focus ring and the scrollbar off the pills. */
+    .sim-top, .idx-top { min-height: 0; }
     .sim-nav { gap: 8px; padding-bottom: 4px; scroll-snap-type: x proximity; scrollbar-width: thin; }
     .sim-nav > * { scroll-snap-align: start; flex-shrink: 0; }
-    /* Tool banners and hub cards: a bit more air between them. */
+    .pn-pill, .pn-back, .sim-nav > a:not(.pn-pill):not(.pn-back) { min-height: 38px; font-size: 13.5px !important; padding: 6px 14px !important; }
+    .sim-hero { border-radius: var(--r-lg); padding: 24px 20px; }
+    .sim-hero h1 { font-size: 30px; }
+    .sim-hero p { font-size: 16px; }
+    .sim-hero::after { background: radial-gradient(circle at 100% 0%, transparent 0 70px, rgba(255, 210, 77, .5) 71px 73px, transparent 74px), radial-gradient(circle at 100% 0%, transparent 0 112px, rgba(184, 165, 255, .4) 113px 115px, transparent 116px); }
     .hub-grid { gap: 14px; }
-    /* Metadata and the action share one row and wrap cleanly when they must,
-       with the button staying right-aligned. */
     .hub-card .row { flex-wrap: wrap; row-gap: 8px; }
     .hub-card .row .sim-btn { margin-left: auto; }
     .queue-row { flex-wrap: wrap; row-gap: 8px; }
@@ -604,122 +635,44 @@ input[type="search"]:focus { outline: none; border-color: var(--eco-orange); box
     .sim-banner-row { gap: 12px; margin-bottom: 14px; }
 }
 @media (max-width: 560px) {
-    /* One card per row at full width, with real padding and gaps — on a
-       phone the Academy Index had inherited the short-screen squeeze meant
-       for laptops. */
-    .topic-grid,
-    .topic-grid.cols-3 { gap: 14px; }
+    .topic-grid, .topic-grid.cols-3 { gap: 14px; }
     .topic-group { margin-bottom: 22px; }
-    .topic-group-head { margin-bottom: 12px; }
+    .topic-group-head { margin-bottom: 12px; gap: 8px; }
     .topic-card { padding: 14px 16px; gap: 12px 10px; }
-    /* A long action label wraps inside its pill instead of being cut off. */
     .topic-card .topic-action-btn { white-space: normal; text-align: center; }
-    /* A pillar name stays on one line on a phone: smaller capitals, tighter tracking and padding, and shorter rules
-       either side, so the longest (CROSS-PRACTICE PLAYBOOKS, PERSONAL INJURY PLAYBOOKS) fits a 360px screen. */
-    .topic-group-head { gap: 8px; }
+    /* A pillar name stays on one line on a 360px phone. */
     .topic-group-head::before, .topic-group-head::after { min-width: 8px; }
-    .topic-group-head h2 { white-space: nowrap; text-align: center; font-size: 12.5px; letter-spacing: .06em; padding: 4px 12px; gap: 6px; max-width: 100%; }
-    /* Comfortable tap targets. */
-    .sim-btn, .topic-action-btn, .queue-btn, .pn-pill, .pn-back { min-height: 34px; }
+    .topic-group-head h2 { white-space: nowrap; text-align: center; font-size: 12.5px; letter-spacing: .06em; padding: 5px 12px; gap: 6px; max-width: 100%; }
+    .sim-btn, .topic-action-btn, .queue-btn, .pn-pill, .pn-back { min-height: 38px; }
 }
-
-@media (prefers-reduced-motion: reduce) {
-    .pn-pill, .pn-back, .sim-nav > a, .sim-btn, .topic-action-btn, .queue-btn,
-    .sim-banner-go, #dd-pop .dd-show, .pn-menu a { transition: none; }
-    .pn-pill:hover, .pn-back:hover, .sim-nav > a:hover, .sim-btn:hover,
-    .topic-action-btn:hover, .queue-btn:hover, #dd-pop .dd-show:hover { transform: none; }
-}
-@media print {
-    .idx-top, .sim-top, .sim-card, .queue-card { box-shadow: none; }
-}
-
-/* ---------- phones ---------- */
-/* The safety net that keeps every page usable on a phone. Each page already has
-   its own narrow-screen rules; these only catch what those miss, so every rule
-   is wrapped in :where() (no specificity) and any page rule still wins.
-     - text is never inflated by the phone's own font boost when it turns sideways;
-     - pictures, video and embedded frames shrink to the screen instead of
-       pushing the page wider than it;
-     - a long unbroken word (an email address, a link, a case number) breaks
-       rather than running off the edge;
-     - wide tables scroll sideways inside their own box (portal-nav.js puts each
-       one that has no scrolling box of its own into a .pn-scroll one). */
-html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
-@media (max-width: 760px) {
-    :where(body) { overflow-wrap: break-word; }
-    :where(img, video, iframe, embed, object) { max-width: 100%; }
-    :where(img, video) { height: auto; }
-    :where(pre) { white-space: pre-wrap; }
-    :where(input, select, textarea) { max-width: 100%; }
-}
+/* Wide tables scroll sideways inside their own box (portal-nav.js wraps them). */
 .pn-scroll { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
-@media print { .pn-scroll { overflow: visible; } }
 
-/* ---------- the standard footer (portal-nav.js adds it to every page) ---------- */
-/* One copyright line, the same on every page: a solid navy bar with the orange
-   line along its top, the text large and light enough to read at a glance.
-   flex-shrink:0 so a page laid out as one full-height column (Virtual Circle Academy
-   Index, the dashboard) keeps it whole at the foot of the screen. */
-.tvc-footer {
-    position: relative; z-index: 2; flex-shrink: 0;
-    width: 100%; box-sizing: border-box;
-    display: flex; align-items: center; justify-content: center;
-    padding: 13px 20px;
-    background: #0b1f5e; border-top: 3px solid #7c3aed;
-    color: #f1f5f9; text-align: center;
-    font: 600 14.5px/1.4 'IBM Plex Sans', Arial, Helvetica, sans-serif; letter-spacing: .02em;
-}
-/* the sign-in pages: the panel is the whole screen, so the footer sits on its foot */
+/* The sign-in pages: the footer sits on the foot of the full-screen panel. */
 body.auth-uni .tvc-footer { position: fixed; left: 0; right: 0; bottom: 0; z-index: 3; }
-body.auth-uni .auth-form-side { padding-bottom: 92px; }
-body.auth-uni { background: #0b1f5e; }
+body.auth-uni .auth-form-side { padding-bottom: 96px; }
 body.auth-uni .auth-visual { justify-content: flex-start; padding-bottom: 96px; }
 body.auth-uni .visual-copy { margin: auto 0; }
-/* a long form (Registration) and any phone: the page scrolls, so the footer ends the page instead of covering the form */
 body.auth-uni[data-role="register"] .tvc-footer { position: relative; }
 body.auth-uni[data-role="register"] .auth-form-side { padding-bottom: 48px; }
 @media (max-width: 860px) {
     body.auth-uni .tvc-footer { position: relative; }
     body.auth-uni .auth-form-side { padding-bottom: 40px; }
 }
-@media (max-width: 560px) { .tvc-footer { font-size: 13px; padding: 11px 14px; } }
-@media print { .tvc-footer { background: none; color: #334155; border-top: 1px solid #cbd5e1; } }
 
-/* ---------- the logo in the hero card, and one slim top bar ---------- */
-/* The standard Virtual Circle logo leads each page's hero card (portal-nav.js puts it there), at one size everywhere, straight on
-   the hero with no plate behind it. It sits at
-   the hero's left edge, centred top to bottom, and the hero's own content moves over by the logo's width: nothing
-   inside the hero is rearranged, and the hero is at least as tall as the logo. */
-.tvc-hero-logo { display: block; height: 100px; width: auto; }
-.sim-hero.has-tvc-logo { position: relative; padding-left: 222px !important; min-height: 132px; }
-.sim-hero.has-tvc-logo > .tvc-hero-logo { position: absolute; left: 28px; top: 50%; transform: translateY(-50%); z-index: 1; }
-.or-head.has-tvc-logo { align-items: center; }
-.or-head.has-tvc-logo > .tvc-hero-logo { margin-right: 12px; }
-/* tablets: a step smaller; phones: the logo sits above the hero's text instead of beside it */
-@media (max-width: 1000px) {
-    .tvc-hero-logo { height: 80px; }
-    .sim-hero.has-tvc-logo { padding-left: 184px !important; min-height: 112px; }
-    .sim-hero.has-tvc-logo > .tvc-hero-logo { left: 22px; }
+@media (prefers-reduced-motion: reduce) {
+    .pn-pill, .pn-back, .sim-nav > a, .sim-btn, .topic-action-btn, .queue-btn, .cr-go, .hc-go,
+    .sim-card, .topic-card, .btn-navy, .btn-primary, .auth-submit { transition: none !important; }
+    .pn-pill:hover, .pn-back:hover, .sim-nav > a:hover, .sim-btn:hover, .topic-action-btn:hover,
+    .queue-btn:hover, .cr-go:hover, .hc-go:hover, .sim-card:hover, .topic-card:hover,
+    .btn-primary:hover, .btn-navy:hover { transform: none !important; }
 }
-/* a narrow hero (a simulator's side panel): the logo above the hero's text, centred, a step smaller */
-.sim-hero.has-tvc-logo.tvc-logo-stack { padding-left: 18px !important; min-height: 0; }
-.sim-hero.has-tvc-logo.tvc-logo-stack > .tvc-hero-logo { position: static; transform: none; height: 64px; margin: 0 auto 12px; align-self: center; flex: none; }
-@media (max-width: 560px) {
-    /* a phone: no logo in the hero card (the trainer: "no need for this"), so the hero's text has the card's full width */
-    .sim-hero.has-tvc-logo > .tvc-hero-logo, .or-head.has-tvc-logo > .tvc-hero-logo { display: none !important; }
-    .sim-hero.has-tvc-logo { padding-left: 20px !important; min-height: 0; }
+@media print {
+    body, body.portal-bg-dark { background: #fff !important; color: #000; }
+    .idx-top, .sim-top, .sim-hero, .idx-head, .dash-hero, .sim-banner { background: #fff !important; color: #000 !important; box-shadow: none !important; }
+    .sim-hero h1, .sim-hero p { color: #000 !important; }
+    .sim-hero::after, .dash-hero::after, .idx-top::after, .sim-top::after, .top-bar-modern::after, .tvc-footer::before { display: none; }
+    .sim-card, .topic-card, .dash-card, .cr-card, .cr-panel, .queue-card { box-shadow: none !important; }
+    .pn-scroll { overflow: visible; }
+    .tvc-footer { background: none; color: #334155; border-top: 1px solid #cbd5e1; }
 }
-
-/* One compact top bar on every page. Where the hero carries the logo the bar drops it (and the slate panel that
-   was there to light it); Virtual Circle Academy Index, with no hero, keeps a smaller logo in the same slim bar. */
-.sim-top, .idx-top { padding-top: 8px; padding-bottom: 8px; min-height: 60px; align-items: center; }
-body.tvc-logo-in-hero .sim-top .sim-brand img { display: none; }
-body.tvc-logo-in-hero .sim-top .sim-brand { gap: 0; }
-/* The one Virtual Circle logo is the one made for dark backgrounds (white outline and wordmark), so the light slate panel the
-   bars used to light the old logo goes everywhere, the landing page's nav included. */
-.sim-top::before, .idx-top::before, nav::before { display: none !important; }
-.sim-top .sim-brand img { height: 42px; }
-.idx-top .idx-logo { height: 42px; }
-.idx-top { --brand-panel: 150px; --brand-panel-sm: 130px; }
-.sim-top { --brand-panel: 150px; --brand-panel-sm: 130px; }
-@media (max-width: 760px) { .idx-top::before, .sim-top::before { height: 58px; } }

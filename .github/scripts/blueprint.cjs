@@ -138,7 +138,7 @@ function inspect(buf) {
     if (!await hidden(page, '#orPdf')) fail('⬇ Download PDF is still there on the Trainees track');
     pdf = await pdfVia(page, () => page.evaluate(() => TVCBlueprint.pdf('trainee')));
     if (pdf.name !== 'VA_Bootcamp_Blueprint_Trainee.pdf' || !pdf.pdf || pdf.pages !== st.slides + 1) fail(`an Admin on the Trainees track downloaded ${pdf.name}, ${pdf.pages} pages for ${st.slides} slides`);
-    if (!/One portal for all of your TVC training/.test(pdf.text) || !/deploy 7a1c9e0b/.test(pdf.text)) fail('the trainee PDF is missing its first slide or the deploy stamp');
+    if (!/One portal for all of your Virtual Circle training/.test(pdf.text) || !/deploy 7a1c9e0b/.test(pdf.text)) fail('the trainee PDF is missing its first slide or the deploy stamp');
     if (/Master Control|Access queue/.test(pdf.text)) fail('the trainee PDF has admin slides');
     numbered(pdf, st.slides, 'trainee (an Admin\'s)');
     (await walk(page, 'trainer')).forEach(fail);

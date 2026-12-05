@@ -14,7 +14,7 @@
     * { box-sizing: border-box; }
 
     body {
-        font-family: 'IBM Plex Sans', Arial, Helvetica, sans-serif;
+        font-family: 'Plus Jakarta Sans', Arial, Helvetica, sans-serif;
         background-color: var(--paper);
         color: var(--navy);
         height: 100vh;
@@ -27,7 +27,7 @@
         background-attachment: fixed;
     }
 
-    .serif { font-family: 'IBM Plex Sans', Arial, Helvetica, sans-serif; font-weight: 700; }
+    .serif { font-family: 'Plus Jakarta Sans', Arial, Helvetica, sans-serif; font-weight: 700; }
     .mono { font-family: 'IBM Plex Mono', 'Courier New', monospace; }
 
     /* ===== CLASSIFICATION BANNER ===== */
@@ -272,7 +272,7 @@
     #classification-bar select { color: #c4b5fd; }
 
     .add-btn {
-        background: var(--orange) !important;
+        background: var(--tvc-gold, #f5b915) !important;
         color: #000 !important;
         font-family: 'IBM Plex Mono', 'Courier New', monospace;
         font-weight: 900 !important;
@@ -409,14 +409,14 @@
         border-radius: 14px; font-size: 12px; font-weight: 700; color: white;
         box-shadow: 0 12px 32px rgba(30, 58, 138, 0.18); border-left: 4px solid rgba(255,255,255,0.4);
         opacity: 0; transform: translateX(24px) scale(0.97); transition: opacity .32s cubic-bezier(.2,.9,.3,1.2), transform .32s cubic-bezier(.2,.9,.3,1.2);
-        pointer-events: auto; font-family: 'IBM Plex Sans', Arial, sans-serif;
+        pointer-events: auto; font-family: 'Plus Jakarta Sans', Arial, sans-serif;
     }
     .toast.show { opacity: 1; transform: translateX(0) scale(1); }
     .toast.success { background: var(--success); }
     .toast.error { background: var(--classified-red); }
     .toast.info { background: var(--navy); }
     .toast.alert { background: #7c2d12; }
-    .toast.ping { background: var(--orange); color: var(--navy-deep); border-left: 4px solid var(--navy-deep); min-width: 260px; }
+    .toast.ping { background: var(--tvc-gold, #f5b915); color: var(--navy-deep); border-left: 4px solid var(--navy-deep); min-width: 260px; }
 
     /* ===== PING RECIPIENT SEARCH DROPDOWN ===== */
 

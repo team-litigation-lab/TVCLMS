@@ -7,7 +7,7 @@
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
 <!--
   Platform Blueprint for The Virtual Circle VA Bootcamp (the master portal).
   The deck itself is drawn by /tvc-blueprint.js, the Blueprint engine every Virtual Circle platform shares:
@@ -30,7 +30,7 @@
         --slate: #334155; --paper: #fefce8; --line: rgba(30, 58, 138,.1);
     }
     * { box-sizing: border-box; }
-    body { margin: 0; font-family: 'IBM Plex Sans', Arial, Helvetica, sans-serif; background: var(--paper); color: var(--navy); -webkit-font-smoothing: antialiased; }
+    body { margin: 0; font-family: 'Plus Jakarta Sans', Arial, Helvetica, sans-serif; background: var(--paper); color: var(--navy); -webkit-font-smoothing: antialiased; }
     a { color: inherit; }
 
     .or-wrap { max-width: 1240px; margin: 0 auto; padding: 22px 16px 40px; }
@@ -49,7 +49,7 @@
     .btn:hover { border-color: var(--orange); }
     /* .btn sets display, which beats the browser's own [hidden] rule — without this a hidden button still shows. */
     .btn[hidden] { display: none !important; }
-    .btn.pri { background: var(--orange); border-color: var(--orange); color: #111827; }
+    .btn.pri { background: var(--tvc-gold, #f5b915); border-color: var(--tvc-gold, #f5b915); color: #0f1b4d; }
     /* This line sits straight on the page's photo backdrop with no card
        under it, and --slate measures 3.49:1 over the darkest part of that
        photo — under AA for 12.5px. The navy ink reads 5.31:1 there, so the
@@ -58,7 +58,7 @@
 
     /* The front door for the deck. The deck itself is the engine's, full screen over this page:
        the navy cover band, the numbered contents and the slides, exactly as on every program. */
-    .bp-open { background: linear-gradient(135deg, #1f2440 0%, #2b3158 60%, #353c68 100%); border-radius: 20px; padding: 44px 28px; text-align: center; color: #fff; box-shadow: 0 18px 40px -22px rgba(20,24,48,.65); }
+    .bp-open { background: var(--tvc-grad-hero, #0f1b4d); border-radius: 16px; padding: 44px 28px; text-align: center; color: #fff; box-shadow: 0 18px 40px -22px rgba(20,24,48,.65); }
     .bp-open h2 { font-size: clamp(21px, 2.4vw, 27px); margin: 0 0 8px; font-weight: 800; }
     .bp-open p { margin: 0 auto 20px; max-width: 64ch; font-size: 14.5px; line-height: 1.6; color: #c9cde3; }
     .bp-open .btn.pri { font-size: 15px; padding: 12px 22px; }
@@ -66,7 +66,7 @@
     .bp-contents li { break-inside: avoid; display: flex; align-items: center; gap: 12px; font-size: 14.5px; color: #e8ebf5; margin-bottom: 11px; }
     /* White on the orange fill is 2.80:1; the dark navy every other orange
        control on the portal uses for its label is 6.66:1. */
-    .bp-contents li span { flex: 0 0 auto; width: 26px; height: 23px; border-radius: 6px; background: var(--orange); color: #0b1f5e; font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+    .bp-contents li span { flex: 0 0 auto; width: 26px; height: 23px; border-radius: 6px; background: var(--tvc-gold, #f5b915); color: #0b1f5e; font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
     @media (max-width: 640px) { .bp-contents { columns: 1; } }
 </style>
 <link rel="stylesheet" href="/simulators/sim.css">

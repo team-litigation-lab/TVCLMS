@@ -1,7 +1,7 @@
 // The front door: the main page (/) is the Main Portal for everyone; a browser that is already signed in (trainee or admin) goes from
-// the Portal's sign-in pages straight to TVC Academy Index, and only a signed-out one sees a sign-in box. Also /api/me (who is signed in on this browser).
+// the Portal's sign-in pages straight to Virtual Circle Academy Index, and only a signed-out one sees a sign-in box. Also /api/me (who is signed in on this browser).
 // Checks: the main page is never redirected; a valid cookie is redirected from /trainee-login.html and (an admin's only) /admin-login.html; a signed-out
-// visitor on TVC Academy Index goes to the sign-in and back after it (even with no live heartbeat, and the heartbeat
+// visitor on Virtual Circle Academy Index goes to the sign-in and back after it (even with no live heartbeat, and the heartbeat
 // is restarted); no cookie, a revoked account, a locked site and ?stay=1 all get the page; a tampered cookie gets the page.
 // A simulator page opened with a course's ticket (?ticket=) signs the trainee in first, and a named trainer's their own admin account
 // (a bad, expired or revoked ticket, a nameless admin's or the system's, doesn't).
@@ -17,7 +17,10 @@ const put = (name, text) => { const p = path.join(tmp, name); fs.writeFileSync(p
 const utilsUrl = put('_utils.mjs', fs.readFileSync('functions/_utils.js', 'utf8'));
 const vtUrl = put('verify-ticket.mjs', fs.readFileSync('functions/api/verify-ticket.js', 'utf8').replace("'../_utils.js'", `'${utilsUrl}'`));
 const tlUrl = put('ticket-login.mjs', fs.readFileSync('functions/api/ticket-login.js', 'utf8').replace("'../_utils.js'", `'${utilsUrl}'`).replace("'./verify-ticket.js'", `'${vtUrl}'`));
-const mw = await import(put('_middleware.mjs', fs.readFileSync('functions/_middleware.js', 'utf8').replace("'./_utils.js'", `'${utilsUrl}'`).replace("'./api/ticket-login.js'", `'${tlUrl}'`)));
+const dtUrl = put('_deck-tracks.mjs', fs.readFileSync('functions/_deck-tracks.js', 'utf8'));
+const pwUrl = put('_paywall.mjs', fs.readFileSync('functions/_paywall.js', 'utf8').replace("'./_deck-tracks.js'", `'${dtUrl}'`));
+const pw = await import(pwUrl);
+const mw = await import(put('_middleware.mjs', fs.readFileSync('functions/_middleware.js', 'utf8').replace("'./_paywall.js'", `'${pwUrl}'`).replace("'./_utils.js'", `'${utilsUrl}'`).replace("'./api/ticket-login.js'", `'${tlUrl}'`)));
 const me = await import(put('me.mjs', fs.readFileSync('functions/api/me.js', 'utf8').replace("'../_utils.js'", `'${utilsUrl}'`)));
 const u = await import(utilsUrl);
 
@@ -26,10 +29,11 @@ sql.exec(`CREATE TABLE users (id TEXT, username TEXT, first_name TEXT, mi TEXT, 
 CREATE TABLE heartbeats (username TEXT PRIMARY KEY, full_name TEXT, batch_id TEXT, user_type TEXT, current_case TEXT, last_seen TEXT);
 CREATE TABLE site_state (id INTEGER PRIMARY KEY, locked INTEGER, locked_by_batch TEXT, paused INTEGER);
 CREATE TABLE activity_log (actor_username TEXT, actor_batch TEXT, action TEXT, details TEXT);
+CREATE TABLE trainee_topic_access (trainee_username TEXT, topic_key TEXT, status TEXT, requested_at TEXT, decided_at TEXT, decided_by TEXT, PRIMARY KEY (trainee_username, topic_key));
 INSERT INTO site_state VALUES (1, 0, NULL, 0);
 INSERT INTO users VALUES ('1','ann','Ann',NULL,'Lee',NULL,'Approved','Trainee','B1'), ('2','boss','Bo',NULL,'Trainer',NULL,'Approved','Admin','A1'), ('3','gone','Gil',NULL,'Out',NULL,'Revoked','Trainee','B1');`);
 const stmt = (q) => { let a = []; const o = { bind: (...x) => { a = x; return o; }, run: async () => sql.prepare(q).run(...a), first: async () => sql.prepare(q).get(...a) || null, all: async () => ({ results: sql.prepare(q).all(...a) }) }; return o; };
-const env = { DB: { prepare: stmt }, SESSION_SECRET: 'test-secret', PORTAL_SSO_SECRET: 'sso-secret' };
+const env = { DB: { prepare: stmt }, TRAINING_DB: { prepare: stmt }, SESSION_SECRET: 'test-secret', PORTAL_SSO_SECRET: 'sso-secret' };
 
 const failures = [];
 const check = (ok, m) => { console.log((ok ? 'PASS ' : 'FAIL ') + m); if (!ok) failures.push(m); };
@@ -67,20 +71,32 @@ for (const alt of ['/%61ttendance-sync.gs', '/attendance-sync%2egs', '//attendan
 check(!/^\/attendance-sync\.gs\s/m.test(fs.readFileSync('_redirects', 'utf8')), '_redirects must not send /attendance-sync.gs to the home page (the middleware gates it)');
 check(fs.existsSync('attendance-sync.gs') && /function\s/.test(fs.readFileSync('attendance-sync.gs', 'utf8')), 'attendance-sync.gs is a script');
 tr = await hit('/simulators/drafting/hipaa/INTAKE%20-%20HIPAA%202.0%20for%20training%20purposes.pdf', ann); check(tr.passed, 'a trainee gets the HIPAA they work from');
+// 💳 a training's lessons open only once it is unlocked for the subscriber (_paywall.js); the lesson list, free lessons and admins always
+check(pw.lessonTrack('case-management-training-day-1') === 'CM TRAINING' && pw.FREE_TRACKS.includes(pw.lessonTrack('mychart')), 'every lesson knows its track');
+tr = await hit('/decks/data/case-management-training-day-1.json', ann); check(tr.status === 403 && !tr.passed, 'a locked training\'s lesson is not served to a subscriber');
+tr = await hit('/decks/pptx/case-management-training-day-1.pptx', ann); check(tr.status === 403 && !tr.passed, 'nor its PowerPoint');
+tr = await hit('/decks/data/index.json', ann); check(tr.passed, 'the lesson list is served (it names the lessons, not their content)');
+tr = await hit('/decks/data/mychart.json', ann); check(tr.passed, 'a free training\'s lesson is served');
+tr = await hit('/decks/data/case-management-training-day-1.json', boss); check(tr.passed, 'an admin reads every lesson');
+sql.exec(`INSERT INTO trainee_topic_access VALUES ('ann', 'CM TRAINING', 'Pending', datetime('now'), NULL, NULL)`);
+tr = await hit('/decks/data/case-management-training-day-1.json', ann); check(tr.status === 403, 'a request waiting for approval does not unlock it');
+sql.exec(`UPDATE trainee_topic_access SET status = 'Approved' WHERE trainee_username = 'ann'`);
+tr = await hit('/decks/data/case-management-training-day-1.json', ann); check(tr.passed, 'once an admin approves it (paid), its lessons are served');
+tr = await hit('/decks/data/ea-pa-training-day-1.json', ann); check(tr.status === 403, 'another training stays locked');
 let rr = await hit('/trainee-login.html', ann);
-check(rr.status === 302 && rr.loc === '/programs.html', 'a signed-in trainee on the sign-in page goes to TVC Academy Index');
+check(rr.status === 302 && rr.loc === '/programs.html', 'a signed-in trainee on the sign-in page goes to Virtual Circle Academy Index');
 let r = await hit('/admin-login.html', ann); check(r.passed && r.status === 200, 'a signed-in trainee gets the admin sign-in (to sign in as an admin)');
 r = await hit('/admin-login', ann); check(r.passed, 'the same at /admin-login (no .html)');
-r = await hit('/admin-login.html', boss); check(r.status === 302 && r.loc === '/programs.html', 'a signed-in admin on the admin sign-in goes to TVC Academy Index');
+r = await hit('/admin-login.html', boss); check(r.status === 302 && r.loc === '/programs.html', 'a signed-in admin on the admin sign-in goes to Virtual Circle Academy Index');
 check(!!sql.prepare(`SELECT 1 FROM heartbeats WHERE username = 'ann'`).get(), 'the heartbeat is restarted (the cookie was valid, the heartbeat had lapsed)');
 r = await hit('/trainee-login.html', ''); check(r.passed && r.status === 200, 'signed out: the sign-in page shows');
 r = await hit('/trainee-login.html', 'tvc_session=abc.def'); check(r.passed, 'a tampered cookie gets the sign-in page');
 r = await hit('/trainee-login.html', ann, '?stay=1'); check(r.passed, '?stay=1 shows the sign-in page (used right after logging out)');
 r = await hit('/trainee-login.html', await cookieFor('gone', 'Trainee')); check(r.passed, 'a revoked account gets the sign-in page');
-r = await hit('/programs.html', ann); check(r.passed, 'TVC Academy Index itself is not redirected for a signed-in trainee');
-r = await hit('/programs.html', ''); check(r.status === 302 && r.loc === '/trainee-login.html?next=%2Fprograms.html', `a signed-out visitor on TVC Academy Index goes to the sign-in: ${r.status} ${r.loc}`);
+r = await hit('/programs.html', ann); check(r.passed, 'Virtual Circle Academy Index itself is not redirected for a signed-in trainee');
+r = await hit('/programs.html', ''); check(r.status === 302 && r.loc === '/trainee-login.html?next=%2Fprograms.html', `a signed-out visitor on Virtual Circle Academy Index goes to the sign-in: ${r.status} ${r.loc}`);
 r = await hit('/programs', ''); check(r.status === 302 && /trainee-login/.test(r.loc || ''), 'the same at /programs (no .html)');
-r = await hit('/programs.html', boss); check(r.passed, 'an admin opens TVC Academy Index');
+r = await hit('/programs.html', boss); check(r.passed, 'an admin opens Virtual Circle Academy Index');
 sql.exec(`UPDATE site_state SET locked = 1`);
 r = await hit('/trainee-login.html', ann); check(r.passed, 'a locked site shows the sign-in page');
 sql.exec(`UPDATE site_state SET locked = 0`);
@@ -133,13 +149,13 @@ r = await withTicket(await ticketFor({ r: 's', exp: soon() }));
 check(/^\/trainee-login\.html\?next=/.test(r.loc), 'the Portal\'s system ticket signs no one in');
 r = await withTicket(await ticketFor({ first: 'Ann', last: 'Lee', b: 'B1', u: '1', exp: soon() }), boss);
 check(!/tvc_session=/.test(r.cookie), 'a signed-in admin keeps their own session');
-// the sign-in brings a trainee back to the simulator they were sent from, never to TVC Academy Index
+// the sign-in brings a trainee back to the simulator they were sent from, never to Virtual Circle Academy Index
 r = await hit('/simulators/email.html', '', '?program=CM&inbox=1');
 check(r.status === 302 && r.loc === '/trainee-login.html?next=' + encodeURIComponent('/simulators/email.html?program=CM&inbox=1'), 'a signed-out simulator visit goes to the sign-in with the page to return to');
 r = await hit('/trainee-login.html', ann, '?next=' + encodeURIComponent('/simulators/email.html?program=CM'));
 check(r.status === 302 && r.loc === '/simulators/email.html?program=CM', 'a signed-in trainee on the sign-in page goes back to that page');
 r = await hit('/trainee-login.html', ann, '?next=' + encodeURIComponent('//evil.example/x'));
-check(r.status === 302 && r.loc === '/programs.html', 'a next address on another site is ignored (TVC Academy Index instead)');
+check(r.status === 302 && r.loc === '/programs.html', 'a next address on another site is ignored (Virtual Circle Academy Index instead)');
 // ... in every spelling a browser turns into another site: a tab or line break (browsers drop them), a backslash, //, a scheme
 for (const bad of ['/\t/evil.example/x', '/\n/evil.example', '/\r\n/evil.example', '/\\evil.example', '/\t\\evil.example', '\\\\evil.example', '///evil.example',
     '//evil.example', 'https://evil.example/', 'javascript:alert(1)', ' /\t/evil.example', '/\u0000/evil.example',
@@ -169,7 +185,7 @@ m = await getMe(await cookieFor('gone', 'Trainee')); check(m.status === 401 && m
 
 // Every link and Back target that points at the main page must carry ?stay=1.
 // Without it the redirect checked above sends a signed-in person who presses
-// "Home" or "Back" straight back to TVC Academy Index they just left, so
+// "Home" or "Back" straight back to Virtual Circle Academy Index they just left, so
 // the button looks broken. Static check, because that is how it went wrong.
 const LANDING = /(?:href=["']|["'`]|encodeURIComponent\(['"])(\/index(?:\.html)?)(["'`#?])/g;
 // href="/" is the landing page too, and reads as innocent, so it gets its own pattern

@@ -3,14 +3,15 @@
    slide pixels and stay big and bold at any window size. */
 :root {
     --blue-deep: #0b1f5e;
-    --blue: #1e3a8a;
+    --blue: #1e40af;
     --blue-mid: #1e40af;
     --blue-bright: #2563eb;
     --gold: #f5c451;
     --gold-deep: #e0a43a;
     --gold-soft: #fde7b0;
     --purple: #7c3aed;
-    --purple-light: #c4b5fd;
+    --purple-light: #a78bfa;
+    --purple-soft: #ddd6fe;
     --purple-pale: #ede9fe;
     --yellow-light: #fef9c3;
     --yellow-pale: #fffdf0;
@@ -61,59 +62,74 @@ body.embed .dk-bar { padding: 8px 12px; }
 .dk-notes h2 { margin: 0 0 6px; font-size: 14px; text-transform: uppercase; letter-spacing: .08em; color: var(--purple); }
 .dk-notes div { font-size: 18px; line-height: 1.55; font-weight: 600; white-space: pre-wrap; }
 
-/* ---------- a slide ---------- */
+/* ---------- a slide ----------
+   Same design as the PowerPoint copies (build-pptx.js): modern and restrained, deep blue dominant.
+   Light-yellow content pages with big bold navy serif titles, small blue square bullets, a small logo mark
+   top right and a quiet footer; kickers are small caps labels led by a short gold rule; callouts are
+   deep-blue panels with a gold hairline; cards are lavender tints. Cover and section dividers are deep blue
+   with thin hairline rings (one gold). */
 .sl {
     position: absolute; inset: 0; overflow: hidden;
-    background: linear-gradient(135deg, var(--blue-deep) 0%, var(--blue) 55%, var(--blue-mid) 100%);
+    background: var(--yellow-pale); color: var(--ink);
     display: flex; flex-direction: column;
-    padding: 70px 110px 80px 110px;
+    padding: 56px 110px 110px 115px;
+    font-family: 'Calibri', 'IBM Plex Sans', Arial, sans-serif;
 }
-.sl::before {   /* light purple glow, top right */
-    content: ""; position: absolute; right: -260px; top: -260px; width: 760px; height: 760px; border-radius: 50%;
-    background: radial-gradient(circle, rgba(196,181,253,.35), rgba(196,181,253,0) 70%);
+.sl::after {   /* quiet footer: the brand name, bottom left */
+    content: "THE VIRTUAL CIRCLE"; position: absolute; left: 115px; bottom: 38px;
+    font-weight: 800; font-size: 21px; letter-spacing: .3em; color: var(--blue-mid);
 }
-.sl::after {   /* gold base rule */
-    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 14px;
-    background: linear-gradient(90deg, var(--gold), var(--gold-deep) 60%, var(--purple-light));
-}
-.sl-mark { position: absolute; right: 56px; top: 44px; width: 104px; height: 104px; border-radius: 50%; border: 4px solid var(--gold); object-fit: cover; box-shadow: 0 0 40px rgba(245,196,81,.35); }
-.sl-num { position: absolute; right: 64px; bottom: 34px; font-weight: 800; font-size: 26px; color: var(--purple-light); }
-.sl-head { position: relative; padding-right: 180px; }
+.sl-mark { position: absolute; right: 115px; top: 56px; width: 92px; height: 92px; border-radius: 50%; object-fit: cover; }
+.sl-num { position: absolute; right: 115px; bottom: 34px; font-weight: 800; font-size: 24px; color: var(--ink); }
+.sl-head { position: relative; padding-right: 160px; }
 .sl-kicker {
-    display: inline-block; font-weight: 800; font-size: 32px; letter-spacing: .12em; text-transform: uppercase;
-    color: var(--ink); background: var(--gold); padding: 6px 22px; border-radius: 10px; margin-bottom: 18px;
+    display: inline-flex; align-items: center; gap: 22px; font-weight: 800; font-size: 27px; letter-spacing: .2em; text-transform: uppercase;
+    color: var(--blue-mid); margin-bottom: 20px;
 }
-.sl-title { margin: 0; font-family: 'Montserrat', 'IBM Plex Sans', sans-serif; font-weight: 900; font-size: 84px; line-height: 1.05; color: var(--yellow-light); }
-.sl-rule { height: 12px; width: 360px; border-radius: 99px; margin: 26px 0 34px; background: linear-gradient(90deg, var(--gold), var(--purple-light)); }
-.sl-body { position: relative; flex: 1; display: flex; flex-direction: column; gap: 22px; min-height: 0; }
-.sl-body.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 40px; align-content: start; }
-.sl-p { margin: 0; font-size: 46px; line-height: 1.32; font-weight: 700; color: #fff; }
-.sl-h { margin: 6px 0 0; font-size: 46px; font-weight: 800; color: var(--gold); }
+.sl-kicker::before { content: ""; width: 72px; height: 6px; background: var(--gold); }
+.sl-title { margin: 0; font-family: 'Cambria', 'Merriweather', Georgia, serif; font-weight: 900; font-size: 76px; line-height: 1.12; color: var(--blue-deep); }
+.sl-head .sl-h { margin-top: 16px; color: var(--blue-mid); }
+.sl-rule { height: 40px; }   /* space only: no line under the title */
+.sl-body { position: relative; flex: 1; display: flex; flex-direction: column; gap: 24px; min-height: 0; }
+.sl-body.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 34px; align-content: start; }
+.sl-p { margin: 0; font-size: 46px; line-height: 1.3; font-weight: 700; color: var(--ink); }
+.sl-h { margin: 6px 0 0; font-size: 48px; font-weight: 800; color: var(--blue-mid); }
 .sl-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 18px; }
-.sl-list li { position: relative; padding-left: 62px; font-size: 44px; line-height: 1.28; font-weight: 700; color: #fff; }
-.sl-list li::before { content: ""; position: absolute; left: 6px; top: 14px; width: 30px; height: 30px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 7px rgba(196,181,253,.45); }
+.sl-list li { position: relative; padding-left: 56px; font-size: 44px; line-height: 1.28; font-weight: 700; color: var(--ink); }
+.sl-list li::before { content: ""; position: absolute; left: 4px; top: .42em; width: 20px; height: 20px; background: var(--blue-bright); }
 .sl-callout {
-    margin: 0; padding: 26px 34px; border-radius: 22px; font-size: 42px; line-height: 1.3; font-weight: 800;
-    color: var(--ink); background: var(--purple-pale); border-left: 18px solid var(--gold);
+    margin: 0; padding: 28px 44px; font-size: 42px; line-height: 1.3; font-weight: 800;
+    color: var(--yellow-light); background: var(--blue-deep); border: 2px solid var(--gold);
 }
-.sl-card {
-    padding: 26px 32px; border-radius: 22px; background: rgba(11,31,94,.72); border: 3px solid rgba(196,181,253,.55);
-    font-size: 40px; line-height: 1.3; font-weight: 700; color: #fff;
-}
-.sl-card b { display: block; color: var(--gold); font-weight: 800; margin-bottom: 6px; }
+.sl-card { padding: 26px 32px; background: var(--purple-pale); font-size: 40px; line-height: 1.3; font-weight: 700; color: var(--ink); }
+.sl-card b { display: block; color: var(--blue-mid); font-weight: 800; margin-bottom: 8px; }
 /* text that would overflow is shrunk by deck.js (data-fit) */
 
-/* title slide */
-.sl.cover { justify-content: center; padding-left: 150px; background: radial-gradient(ellipse at 78% 50%, #2347b8 0%, var(--blue) 40%, var(--blue-deep) 100%); }
-.sl.cover .sl-logo { position: absolute; right: 140px; top: 50%; transform: translateY(-50%); width: 560px; height: 560px; border-radius: 50%; object-fit: cover; border: 8px solid var(--gold); box-shadow: 0 0 90px rgba(245,196,81,.45), 0 0 0 24px rgba(196,181,253,.25); }
-.sl.cover .sl-head { max-width: 1050px; padding-right: 0; }
-.sl.cover .sl-title { font-size: 118px; }
-.sl.cover .sl-sub { margin-top: 30px; font-size: 46px; font-weight: 700; color: var(--purple-light); max-width: 1050px; }
-.sl.cover .sl-brand { margin-top: 54px; font-size: 34px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
+/* title slide: deep blue, the logo inside thin hairline rings (one gold) */
+.sl.cover, .sl.section { color: #fff; background: linear-gradient(110deg, var(--blue-deep) 0%, #132f8a 100%); }
+.sl.cover { justify-content: center; }
+.sl.cover::before, .sl.section::before {
+    content: ""; position: absolute; top: 50%; transform: translateY(-50%); border-radius: 50%;
+    border: 3px solid var(--gold);
+    outline: 2px solid rgba(167,139,250,.45); outline-offset: 88px;
+}
+.sl.cover::before { right: 159px; width: 684px; height: 684px; }
+.sl.cover::after, .sl.section::after { color: var(--purple-light); left: 115px; }
+.sl.cover .sl-logo { position: absolute; right: 216px; top: 50%; transform: translateY(-50%); width: 570px; height: 570px; border-radius: 50%; object-fit: cover; }
+.sl.cover .sl-head { max-width: 900px; padding-right: 0; }
+.sl.cover .sl-kicker, .sl.section .sl-kicker { color: var(--purple-soft); }
+.sl.cover .sl-title { font-size: 100px; color: #fff; }
+.sl.cover .sl-sub { margin-top: 30px; font-size: 40px; font-weight: 700; color: var(--purple-soft); max-width: 900px; }
+.sl.cover .sl-brand { display: none; }   /* the footer carries the brand name */
 
-/* section divider */
-.sl.section { justify-content: center; align-items: flex-start; background: linear-gradient(120deg, var(--purple) 0%, var(--blue) 55%, var(--blue-deep) 100%); }
-.sl.section .sl-title { font-size: 110px; }
+/* section divider: deep blue, quiet hairline rings off the right edge */
+.sl.section { justify-content: center; align-items: flex-start; }
+.sl.section::before { right: -441px; width: 883px; height: 883px; }
+.sl.section .sl-mark { display: none; }
+.sl.section .sl-num { display: none; }   /* dividers are unnumbered, as in the PowerPoint copies */
+.sl.section .sl-head { padding-right: 560px; }
+.sl.section .sl-title { font-size: 96px; color: #fff; }
+.sl.section .sl-head .sl-h { color: var(--purple-soft); font-size: 42px; }
 
 .dk-empty { position: absolute; inset: 0; display: grid; place-items: center; font-size: 40px; font-weight: 800; color: var(--yellow-light); text-align: center; padding: 80px; }
 

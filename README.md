@@ -295,29 +295,16 @@ puts any table wider than the screen into a sideways-scrolling `.pn-scroll`
 box, including tables drawn after the page loads. A new page gets all of this
 by loading `theme.css` and `portal-nav.js`.
 
-**The backdrop.** The page sits on a photo behind a wash — the scales image by
-default, the office on the landing page. Three variables on the page's own
-`body` change it, and nothing else should:
+**The backdrop.** No photographs: every page sits on the design system's own
+background (theme.css): light yellow with a lilac glow top-right and a gold glow
+bottom-left. A page whose body copy is white adds `class="portal-bg-dark"` to its
+`<body>` for the deep-blue version instead (Progress and Flashcards do).
 
-| | |
-|---|---|
-| `--portal-photo` | the image, e.g. `url('/img/landing-bg-office.webp')` |
-| `--portal-wash` | how much of it shows through (lower alpha = more photo) |
-| `--portal-base` | the flat colour under both, before the image loads |
-
-A page whose body copy is white adds `class="portal-bg-dark"` to its `<body>`
-for the navy wash instead of the cream one (Progress and System Management do).
-A page that genuinely must be flat sets `--portal-photo: none` on its body. Both are the
-exception; `class="portal-bg"` is the old opt-in name and still harmless.
-
-**The panels.** Cards are translucent so the backdrop carries on underneath —
-`.sim-card`, `.topic-card`, `.pdf-card`, `.dash-card`, `.stat-card-v2`,
-`.admin-tile`, the Master Control pane. Use one of those classes and the page
-is right automatically. A new panel of your own gets
-`background: var(--surface-glass)` and `backdrop-filter: var(--surface-blur)`.
-Declare `background` (the shorthand), never `background-image`: these classes
-each carry a flat white of their own, and an alpha gradient layered over an
-opaque colour changes nothing.
+**The panels.** Cards are solid white with a lilac hairline, 20px corners and a
+soft shadow — `.sim-card`, `.topic-card`, `.pdf-card`, `.dash-card`,
+`.stat-card-v2`, `.admin-tile`, the Master Control pane. Use one of those classes
+and the page is right automatically; a new panel of your own uses the tokens at
+the top of theme.css (`--tvc-*` colours, `--r-*` radii, `--sh-*` shadows).
 
 **The colours, which exist because of the backdrop.** Text has to clear WCAG AA
 (4.5:1, or 3:1 at 24px/18.7px bold) against the photo, not against a white card

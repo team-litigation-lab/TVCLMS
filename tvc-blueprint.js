@@ -49,7 +49,7 @@
     let cur = 'trainee', at = 0, version = '';
 
     const CSS = `
-    #lbp-page{position:fixed;inset:0;z-index:100000;display:none;flex-direction:column;background:linear-gradient(rgba(233,238,245,.72),rgba(233,238,245,.72)),var(--portal-photo,url('/img/directory-bg-scales.webp')) center center / cover no-repeat fixed,#e9eef5;font-family:'IBM Plex Sans',Inter,'Segoe UI',system-ui,-apple-system,Arial,sans-serif;color:#1e293b}
+    #lbp-page{position:fixed;inset:0;z-index:100000;display:none;flex-direction:column;background:radial-gradient(900px 520px at 100% -8%,rgba(184,165,255,.34),transparent 62%),radial-gradient(760px 460px at -8% 108%,rgba(245,185,21,.16),transparent 60%),#fffcf0;font-family:'Plus Jakarta Sans',Inter,'Segoe UI',system-ui,-apple-system,Arial,sans-serif;color:#1e293b}
     #lbp-page.open{display:flex}
     #lbp-page *{box-sizing:border-box}
     .lbp-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-shrink:0;background:#1e3a8a;color:#fff;padding:14px 24px;border-bottom:4px solid #7c3aed}

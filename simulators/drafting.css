@@ -118,7 +118,7 @@ textarea.dr-f { display: block; width: 100%; min-height: 72px; resize: vertical;
    name, the ribbon tabs (File · Home · Insert · Review · View), the Home groups, the grey canvas with
    the page on it, and the status bar with pages, words and zoom. */
 .wd { border: 1px solid #c8c6c4; border-radius: 10px; overflow: hidden; background: #f3f2f1; min-width: 0;
-    font-family: 'Segoe UI', 'IBM Plex Sans', system-ui, sans-serif; color: #201f1e; }
+    font-family: 'Segoe UI', 'Plus Jakarta Sans', system-ui, sans-serif; color: #201f1e; }
 .wd-title { background: #185abd; color: #fff; display: flex; align-items: center; gap: 10px; padding: 7px 12px; font-size: 12.5px; min-width: 0; }
 .wd-title .wd-logo { width: 20px; height: 20px; border-radius: 3px; background: #fff; color: #185abd; font-weight: 900;
     display: inline-flex; align-items: center; justify-content: center; font-size: 13px; flex: none; }

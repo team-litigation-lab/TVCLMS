@@ -31,8 +31,25 @@ async function ftFollow(env, topicKey, traineeUsername, close, reason, by) {
     } catch (e) { return { error: e.message }; }
 }
 
+// 💳 Each training's payment link (topics.payment_url): the Pay button a subscriber sees while it is locked. Added to an
+// existing database the first time it is needed.
+let paymentColumnOk = false;
+async function ensurePaymentColumn(db) {
+    if (paymentColumnOk) return;
+    try { await db.prepare(`SELECT payment_url FROM topics LIMIT 1`).first(); }
+    catch (e) { try { await db.prepare(`ALTER TABLE topics ADD COLUMN payment_url TEXT`).run(); } catch (e2) { /* added meanwhile */ } }
+    paymentColumnOk = true;
+}
+// Only a plain https address (a Stripe Payment Link, PayPal, ...); '' clears it.
+function cleanPaymentUrl(v) {
+    const t = String(v == null ? '' : v).trim();
+    if (!t) return '';
+    try { const u = new URL(t); return u.protocol === 'https:' && t.length <= 500 ? u.href : null; } catch (e) { return null; }
+}
+
 export async function onRequestGet({ request, env, waitUntil }) {
     const db = env.TRAINING_DB;
+    await ensurePaymentColumn(db);
     // Never cache this — topic list and access status change as admins
     // approve requests and seed data changes, and a stale cached response
     // here is exactly the kind of bug that's hard to tell apart from a
@@ -48,7 +65,7 @@ export async function onRequestGet({ request, env, waitUntil }) {
         if (state.locked) return json({ success: false, error: 'This page has been locked by an administrator.', code: 'SITE_LOCKED' }, 423, noCache);
         try {
             const { results: topics } = await db.prepare(
-                `SELECT key, name, sort_order FROM topics ORDER BY sort_order ASC, name ASC`
+                `SELECT key, name, sort_order, payment_url FROM topics ORDER BY sort_order ASC, name ASC`
             ).all();
             return json({ success: true, public: true, topics: topics || [], access: [], programs: LAUNCHABLE }, 200, noCache);
         } catch (err) {
@@ -58,7 +75,7 @@ export async function onRequestGet({ request, env, waitUntil }) {
 
     try {
         const { results: topics } = await db.prepare(
-            `SELECT key, name, sort_order FROM topics ORDER BY sort_order ASC, name ASC`
+            `SELECT key, name, sort_order, payment_url FROM topics ORDER BY sort_order ASC, name ASC`
         ).all();
 
         if (auth.session.userType === 'Admin') {
@@ -91,6 +108,17 @@ export async function onRequestPost({ request, env }) {
     const { action, topicKey } = body;
 
     try {
+        if (action === 'SET_PAYMENT_LINK') {
+            if (auth.session.userType !== 'Admin') return json({ success: false, error: 'Only admins can set a payment link.' }, 403);
+            if (!topicKey || !(await topicExists(db, topicKey))) return json({ success: false, error: 'Unknown training.' }, 404);
+            const url = cleanPaymentUrl(body.paymentUrl);
+            if (url === null) return json({ success: false, error: 'The payment link must be a full https:// address.' }, 400);
+            await ensurePaymentColumn(db);
+            await db.prepare(`UPDATE topics SET payment_url = ? WHERE key = ?`).bind(url || null, topicKey).run();
+            await logActivity(db, auth.session.username, auth.session.batchId, 'TOPIC_PAYMENT_LINK_SET', { topicKey, paymentUrl: url });
+            return json({ success: true, paymentUrl: url });
+        }
+
         if (action === 'REQUEST_ACCESS') {
             if (auth.session.userType !== 'Trainee') return json({ success: false, error: 'Only trainees can request topic access.' }, 403);
             if (!topicKey) return json({ success: false, error: 'topicKey is required.' }, 400);

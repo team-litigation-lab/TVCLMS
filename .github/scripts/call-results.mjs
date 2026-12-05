@@ -1,5 +1,5 @@
 // Graded calls from the Call Simulator count in the trainee's course (functions/api/call-results.js), on an in-memory
-// SQLite database and a stand-in for the courses' shared KV. The Call Simulator is TVC Ring Channel's (via=ringchannel);
+// SQLite database and a stand-in for the courses' shared KV. The Call Simulator is Virtual Circle Ring Channel's (via=ringchannel);
 // the CMS's older panel sends them the same way (via=cms). Run: node --no-warnings .github/scripts/call-results.mjs
 import { DatabaseSync } from 'node:sqlite';
 import { onRequestPost, onRequestGet, courseTraineeId } from '../../functions/api/call-results.js';

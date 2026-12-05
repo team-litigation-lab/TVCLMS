@@ -1,3 +1,4 @@
+import { trackUnlocked, lessonSlug, lessonTrack } from './_paywall.js';
 import { requireSession, getCookie, verifySessionToken, getSiteState, upsertSessionHeartbeat, sessionGoogleOk, renewedSessionCookie } from './_utils.js';
 import { ticketSession } from './api/ticket-login.js';
 
@@ -102,6 +103,18 @@ async function gate(context) {
         let who = null;
         try { who = await signedInPerson(request, env); } catch (e) { /* any trouble: show the page as usual */ }
         if (!who) return new Response(null, { status: 302, headers: { Location: '/trainee-login.html?next=' + encodeURIComponent(path), 'Cache-Control': 'no-store' } });
+        // 💳 a lesson of a training that isn't unlocked for this subscriber yet (_paywall.js): not served
+        const slug = lessonSlug(path);
+        if (slug && !(await trackUnlocked(env, who, lessonTrack(slug)).catch(() => false))) {
+            return new Response(JSON.stringify({ success: false, code: 'LOCKED', error: 'This training is locked. Subscribe to it on the Academy Index to unlock its lessons.' }),
+                { status: 403, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
+        }
+        if (slug) {   // (a subscriber's own lesson: never kept in a shared cache)
+            const res = await next();
+            const out = new Response(res.body, res);
+            out.headers.set('Cache-Control', 'private, no-store');
+            return out;
+        }
     }
     if (ADMIN_PAGES.some((re) => re.test(path))) {
         const admin = await requireSession(request, env, { adminOnly: true });

@@ -141,8 +141,8 @@ function applySessionUI() {
         document.body.classList.add('admin-merged');
         const adminFooter = document.getElementById('session-footer-admin');
         if (adminFooter) adminFooter.innerHTML = `
-            <div class="session-user-tag text-center text-xs text-slate-400 mb-2 font-mono">Signed in as: <b class="text-white">${session.fullName || session.username}</b></div>
-            <button class="w-full border border-red-800 text-red-400 py-2 rounded text-xs font-bold uppercase" onclick="logoutSession()">Log Out</button>
+            <div class="session-user-tag text-center mb-2">Signed in as: <b>${session.fullName || session.username}</b></div>
+            <button class="w-full border-2 border-red-200 text-red-700 bg-white hover:bg-red-50 py-2.5 rounded-full text-sm font-bold" onclick="logoutSession()">Log Out</button>
         `;
         // Check & Release Grades is the admin's first screen: Batch Statistics was merged into it,
         // so the batch numbers, the Trainee Progress Tracker, the submissions and the standings are
@@ -153,8 +153,8 @@ function applySessionUI() {
         if (adminSidebar) adminSidebar.classList.add('hidden');
         const traineeFooter = document.getElementById('session-footer-trainee');
         if (traineeFooter) traineeFooter.innerHTML = `
-            <div class="session-user-tag text-center text-xs text-slate-400 mb-2 font-mono">Signed in as: <b class="text-white">${session.fullName || session.username}</b></div>
-            <button class="w-full border border-red-800 text-red-400 py-2 rounded text-xs font-bold uppercase" onclick="logoutSession()">Log Out</button>
+            <div class="session-user-tag text-center mb-2">Signed in as: <b>${session.fullName || session.username}</b></div>
+            <button class="w-full border-2 border-red-200 text-red-700 bg-white hover:bg-red-50 py-2.5 rounded-full text-sm font-bold" onclick="logoutSession()">Log Out</button>
         `;
         if (typeof switchView === 'function' && document.getElementById('view-trainee-landing')) switchView('trainee-landing');
     }
@@ -2687,7 +2687,7 @@ function showPerfectScoreBanner() {
     banner.style.cssText = `
         position: fixed; top: 90px; left: 50%; transform: translateX(-50%) scale(0.85);
         background: linear-gradient(135deg, #7c3aed, #dc2626);
-        color: #fff; font-family: 'IBM Plex Sans', Arial, sans-serif;
+        color: #fff; font-family: 'Plus Jakarta Sans', Arial, sans-serif;
         font-size: 22px; font-weight: 900; letter-spacing: 0.03em;
         padding: 14px 32px; border-radius: 12px; box-shadow: 0 12px 32px rgba(0,0,0,0.35);
         z-index: 9998; opacity: 0; transition: opacity 0.4s ease, transform 0.4s ease;
