@@ -1,21 +1,22 @@
-# THIS IS THE BLUE / GOLD / LIGHT PURPLE / LIGHT YELLOW COPY OF THE TRAINING PORTAL.
-# It deliberately does NOT point at the original portal's databases: the IDs below are placeholders.
-# Create its own D1 databases and KV namespace and paste their IDs here (see SETUP-CLONE.md) before deploying.
-name = "training-portal-blue"
+# TVCLMS: the Virtual Circle (blue / gold / light purple / light yellow) copy of the Training Portal.
+# Its own databases and KV namespace below, separate from the original portal's: it never reads or writes the
+# original's accounts, activities or course progress.
+# name must match the Cloudflare Pages project's name, or the Pages build fails.
+name = "tvclms"
 compatibility_date = "2025-06-01"
 pages_build_output_dir = "./" 
 
 # 1. OLD D1 DATABASE: Accounts, Logins, Registrations, Heartbeats
 [[d1_databases]]
 binding = "DB" 
-database_name = "training-portal-blue-logins"
-database_id = "REPLACE-WITH-NEW-LOGINS-DB-ID"
+database_name = "tvclms-logins"
+database_id = "d28462cb-3d3b-4f98-998c-fa32dd4278d6"
 
 # 2. NEW D1 DATABASE: Activities, Decks, Lectures, Submissions, Grades, Activity Logs
 [[d1_databases]]
 binding = "TRAINING_DB"
-database_name = "training-portal-blue-activities"
-database_id = "REPLACE-WITH-NEW-ACTIVITIES-DB-ID"
+database_name = "tvclms-activities"
+database_id = "1f7ebde9-80e9-4795-8011-18dcccfc34f3"
 
 # 3. COURSE DATA: the KV namespace the course Workers use for trainees and progress
 #    (EA/PA: "trainee:*", CM course: "cm:trainee:*"; every prefix in functions/_programs.js).
@@ -24,4 +25,4 @@ database_id = "REPLACE-WITH-NEW-ACTIVITIES-DB-ID"
 #    attendance (_attendance.js) and graded simulator / call results (api/sim-results.js, api/call-results.js).
 [[kv_namespaces]]
 binding = "COURSE_KV"
-id = "REPLACE-WITH-NEW-COURSE-KV-ID"
+id = "089de68560e34feb865c4467d2cb0ece"

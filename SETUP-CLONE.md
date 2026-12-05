@@ -18,19 +18,28 @@ report), with two changes:
 
    The simulators' copies of Google screens (Mail, Calendar, Drive) keep their Google colors on purpose.
 
-## It does not share data with the original portal
+## Its own data, separate from the original portal
 
-`wrangler.toml` no longer holds the original portal's D1 database and KV IDs. It has placeholders, so this
-copy cannot read or write the live portal's accounts, activities or course progress. Before deploying:
+`wrangler.toml` points at this copy's own Cloudflare resources (created for TVCLMS), never the original portal's:
 
-1. Cloudflare → Storage & Databases → **D1**: create `training-portal-blue-logins` and
-   `training-portal-blue-activities`. **KV**: create a namespace for `COURSE_KV`.
-2. Paste their IDs into `wrangler.toml` in place of the `REPLACE-WITH-…` values.
-3. Workers & Pages → **Create → Pages → Connect to Git** → this repository. Build command: none. Output
-   directory: `/`. Add the same bindings (`DB`, `TRAINING_DB`, `COURSE_KV`) under Settings → Bindings.
-4. Settings → Variables and Secrets: add the secrets the original uses (see `README.md`, e.g.
-   `GOOGLE_CLIENT_ID`, `MASTER_ADMIN_PASSWORD`, session secrets). Use **new** values, not the live portal's.
-5. Seed topics if wanted: `wrangler d1 execute training-portal-blue-activities --file topics_seed.sql --remote`.
+| Binding | Resource | ID |
+|---|---|---|
+| `DB` | D1 `tvclms-logins` | `d28462cb-3d3b-4f98-998c-fa32dd4278d6` |
+| `TRAINING_DB` | D1 `tvclms-activities` | `1f7ebde9-80e9-4795-8011-18dcccfc34f3` |
+| `COURSE_KV` | KV `tvclms-course-kv` | `089de68560e34feb865c4467d2cb0ece` |
+
+Both databases already have the core tables (`schema.sql`) and the training tracks (`topics_seed.sql`). Every other
+table is created by the Pages Functions the first time it is needed. To set up a fresh database again:
+`wrangler d1 execute <name> --file schema.sql --remote`, then the same with `topics_seed.sql`.
+
+Deploying:
+
+1. Workers & Pages → **Create → Pages → Connect to Git** → `team-litigation-lab/TVCLMS`, branch `main`.
+   Project name **`tvclms`** (it must match `name` in `wrangler.toml`; if you pick another name, change it there too).
+   Framework preset: None. Build command: *(empty)*. Build output directory: `/`.
+2. The bindings come from `wrangler.toml`, so nothing to add under Settings → Bindings.
+3. Settings → Variables and Secrets: add the secrets the original uses (see `README.md`, e.g. `GOOGLE_CLIENT_ID`,
+   `MASTER_ADMIN_PASSWORD`, session secrets). Use **new** values, not the live portal's.
 
 The pages' text still says "Legal Support Help" / "LSH Nexus" / "LSH Academy Index". Only the logo and
 seals were removed. Renaming the text is a separate change.
