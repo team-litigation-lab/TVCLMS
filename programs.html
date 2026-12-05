@@ -1182,7 +1182,7 @@
         return { isAdmin, isPublic, st, free, unlocked, suite, label, tone };
     }
     // 💳 single-lesson and Full Suite unlocks (/api/unlocks): fetched once per visit for a signed-in subscriber
-    let __ul = null, __ulLoading = false;
+    let __ul = null, __ulLoading = false, __certs = {};
     const suiteStatus = () => String((__ul && __ul.suite && __ul.suite.status) || '').toLowerCase();
     const lessonStatus = (slug) => String((__ul && __ul.lessons && __ul.lessons[slug]) || '').toLowerCase();
     async function loadUnlocks(session) {
@@ -1190,7 +1190,10 @@
         __ulLoading = true;
         try {
             const [r] = await Promise.all([fetch('/api/unlocks', { credentials: 'include', cache: 'no-store' }).then(x => x.json()),
-                window.VCCheckout && session.userType === 'Trainee' ? VCCheckout.load(true) : null]);
+                window.VCCheckout && session.userType === 'Trainee' ? VCCheckout.load(true) : null,
+                // 🎓 the trainee's certificates, one per completed Suite (functions/api/certificates.js)
+                session.userType === 'Trainee' ? fetch('/api/certificates', { credentials: 'include', cache: 'no-store' }).then(x => x.json())
+                    .then(c => { __certs = {}; ((c && c.certificates) || []).forEach(x => { __certs[x.suiteKey] = x.code; }); }).catch(() => {}) : null]);
             if (r && r.success) { __ul = r; const g = document.getElementById('idx-topics'); if (g && g.classList.contains('tp')) renderPicker(session, g); }
         } catch (e) { /* unlocks unknown: trainings show as before */ }
         __ulLoading = false;
@@ -1264,6 +1267,8 @@
         if (s.isPublic) {
             actions.push(`<a class="tp-btn gold" href="/trainee-login.html?next=%2Fprograms.html">Sign in to subscribe &rarr;</a>`, `<a class="tp-btn ghost" href="/registration.html">New here? Register</a>`);
         } else {
+            const cert = __certs[t.key];
+            if (cert) actions.push(`<a class="tp-btn gold" href="/certificate.html?code=${encodeURIComponent(cert)}" target="_blank" rel="noopener">🎓 View my certificate</a>`);
             const mine = s.unlocked ? [] : decks.filter(d => lessonStatus(d.slug) === 'approved').map(d => d.slug);
             window.__myLessons = mine;
             if (decks.length) actions.push(s.unlocked
