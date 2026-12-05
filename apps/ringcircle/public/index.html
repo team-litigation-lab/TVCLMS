@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RING CIRCLE</title>
+<meta name="description" content="A training phone for Receptionist and Intake mock calls with AI callers: the trainee answers, takes the note, and the AI grades the call.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="favicon.png" type="image/png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="theme-color" content="#0f1b4d">
+<meta name="application-name" content="RING CIRCLE">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css?v=2026.12.05-2">
+</head>
+<body>
+<header class="top" id="top">
+  <!-- RING CIRCLE: the mark (inline SVG) and the wordmark, drawn in css/app.css (.brand) -->
+  <a class="brand" href="#/" aria-label="Virtual Circle RING CIRCLE"><svg class="rc-mark" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="rcg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f1b4d"/><stop offset="1" stop-color="#2545d3"/></linearGradient></defs><rect width="48" height="48" rx="14" fill="url(#rcg)"/><circle cx="24" cy="24" r="12.5" fill="none" stroke="#f5b915" stroke-width="4" stroke-linecap="round" stroke-dasharray="62 16.5" transform="rotate(-4 24 24)"/><circle cx="24" cy="24" r="5" fill="#b8a5ff"/><circle cx="35" cy="13" r="3.2" fill="#fff6d6"/></svg><span class="brand-word">RING <em>CIRCLE</em></span><small>Training VOIP</small></a>
+  <nav class="nav" id="nav"></nav>
+  <div class="who" id="who"></div>
+</header>
+<div id="netbar" class="netbar hidden">Reconnecting to the phone system…</div>
+<div id="oncall" class="oncall-bar hidden"></div>
+<main id="app"><div class="empty">Loading…</div></main>
+<!-- the site footer; the build stamp is bumped with each release -->
+<footer class="site-foot"><b>© 2026 The Virtual Circle VA Bootcamp</b> · Virtual Circle RING CIRCLE · Training VOIP · Calls and grades save to your account once you sign in · <span class="mono">build 2026.12.05-2</span></footer>
+<div id="toast" aria-live="polite"></div>
+<script src="js/api.js?v=2026.11.27-3"></script>
+<script src="js/sounds.js?v=2026.12.05-2"></script>
+<script src="js/phone.js?v=2026.12.05-2"></script>
+<script src="js/ai-call.js?v=2026.12.05-2"></script>
+<script src="js/app.js?v=2026.12.05-2"></script>
+<script src="js/trainee.js?v=2026.12.05-2"></script>
+<script src="js/console.js?v=2026.12.05-2"></script>
+<script src="js/review.js?v=2026.12.05-2"></script>
+<!-- 💬 Automated Messaging: the texting simulator, a tab of 🗂 Call Logs & Scenario Picker -->
+<script src="js/messaging.js?v=2026.12.05-2"></script>
+<!-- the screens the top bar opens: 🗂 Call Logs & Scenario Picker, and 🛡 Admin -->
+<script src="js/screens.js?v=2026.12.05-2"></script>
+<!-- 🧭 the Blueprint's slides. There is no 🧭 button here: the Main Portal's 🧭 Blueprint page is where
+     the blueprints live, and it opens this deck through #/blueprint (trainers only).
+     blueprint-content.js is this site's slides; blueprint.js draws them. -->
+<script src="js/blueprint-content.js?v=2026.12.05-2"></script>
+<script src="js/blueprint.js?v=2026.12.05-2"></script>
+<script>
+App.boot();
+</script>
+</body>
+</html>

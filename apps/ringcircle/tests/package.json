@@ -1,0 +1,11 @@
+{
+  "name": "tvc-ringcircle-tests",
+  "private": true,
+  "description": "Browser tests: AI calls (a stand-in Gemini), the messaging simulator, the Portal sign-in and the Blueprint, through a local wrangler dev server.",
+  "scripts": { "test": "bash run.sh" },
+  "devDependencies": {
+    "playwright": "^1.56.0",
+    "ws": "^8.18.0",
+    "jspdf": "4.2.1"
+  }
+}

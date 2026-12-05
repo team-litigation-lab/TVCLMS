@@ -1,0 +1,18 @@
+{
+  "name": "tvc-ringcircle",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Virtual Circle RING CIRCLE: a training phone for Receptionist and Intake mock calls with AI callers (Cloudflare Worker + Durable Objects + Gemini Live), part of The Virtual Circle VA Bootcamp.",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "check": "wrangler deploy --dry-run --outdir .wrangler/dry-run",
+    "test": "cd tests && npm install && bash run.sh"
+  },
+  "devDependencies": {
+    "wrangler": "^4.144.0"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.12.0"
+  }
+}

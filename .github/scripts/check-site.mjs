@@ -10,7 +10,8 @@ import os from 'os';
 import { execFileSync } from 'child_process';
 
 const ROOT = path.resolve(process.argv[2] || '.');
-const SKIP = /(^|\/)(node_modules|\.git|\.wrangler|dist|\.github)(\/|$)/;
+// apps/ and programs/ are their own sites (their own Workers, their own asset roots): each is checked by its own tests.
+const SKIP = /(^|\/)(node_modules|\.git|\.wrangler|dist|\.github)(\/|$)|^(apps|programs)(\/|$)/;
 // Paths served by code (Pages Functions / the Worker), not by files.
 const DYNAMIC = /^\/?(api|functions)\//;
 const problems = [];

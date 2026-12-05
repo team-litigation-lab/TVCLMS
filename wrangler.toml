@@ -40,3 +40,19 @@ database_id = "1f7ebde9-80e9-4795-8011-18dcccfc34f3"
 [[kv_namespaces]]
 binding = "COURSE_KV"
 id = "089de68560e34feb865c4467d2cb0ece"
+
+# PR previews (Cloudflare Workers Builds runs `wrangler preview` for every non-main branch): their own empty copies,
+# so a preview link can never read or change real trainees, payments or certificates.
+[[previews.kv_namespaces]]
+binding = "COURSE_KV"
+id = "aee2db3c2e3944e4b4691af848b8261c"   # tvclms-course-kv-preview
+
+[[previews.d1_databases]]
+binding = "DB"
+database_name = "tvclms-logins-preview"
+database_id = "607c2eb6-f184-44f2-ae45-b72594cb3a13"
+
+[[previews.d1_databases]]
+binding = "TRAINING_DB"
+database_name = "tvclms-activities-preview"
+database_id = "78742a5e-b68c-4c44-bbec-95b29a722744"
