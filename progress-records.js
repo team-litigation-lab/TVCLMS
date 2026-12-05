@@ -1,8 +1,8 @@
 // Admin → Trainee Progress & Feedback (/progress.html).
 // One tab per training program; each tab loads only that program
-// (/api/program-progress?program=<id>) and lists its trainees batch by batch.
-// A batch can be archived (hidden, its records kept in a snapshot) and
-// reopened or restored from the "Archived batches" list.
+// (/api/program-progress?program=<id>) and lists its trainees in one table (the course is self-paced: no batches,
+// so nothing here shows, filters or groups by one). Groups archived before (hidden, their records kept in a snapshot)
+// can still be opened or restored from the "Archived" list.
 const PROGRAM_ORDER = ['ft', 'eapa', 'cm', 'pd', 'md', 'ln', 'cs'];   // keep in step with PROGRAM_ORDER (and the label fallback) in attendance.html
 const P = { data: null, cache: {}, snaps: {}, tab: 'people', program: (() => { try { return localStorage.getItem('pg-program') || 'ft'; } catch (e) { return 'ft'; } })(),
     status: 'active', batch: '', q: '', sort: 'recent', open: {}, closed: {}, archOpen: false,
@@ -90,11 +90,11 @@ function rows() {
     const q = P.q.trim().toLowerCase();
     const list = people().filter(p => {
         const en = p.enrollments; if (!en.length) return false;
-        if (en.every(t => t.status === 'Archived')) return false;          // shown under Archived batches
+        if (en.every(t => t.status === 'Archived')) return false;          // shown under Archived
         if (!en.some(t => t.program === P.program && inBatch(P.batch, t.batch))) return false;
         if (P.status === 'active' && !en.some(t => t.status === 'Approved')) return false;
         if (P.status !== 'active' && P.status !== 'all' && !en.some(t => t.status === P.status)) return false;
-        return !q || (p.name + ' ' + p.batches.join(' ')).toLowerCase().includes(q);
+        return !q || p.name.toLowerCase().includes(q);
     });
     const by = {
         recent: (a, b) => String(b.lastActive || '').localeCompare(String(a.lastActive || '')),
@@ -111,7 +111,7 @@ function cards() {
     const all = P.data.trainees || [], week = Date.now() - 7 * 864e5, tfb = P.data.traineeFeedback || [];
     return (P.data.programs || []).filter(p => p.id === P.program).map(p => {
         const ts = all.filter(t => t.program === p.id), act = ts.filter(t => t.status === 'Approved');
-        const nBatches = new Set(act.map(t => t.batch || '')).size, nArch = archivedList().length;
+        const nArch = archivedList().length;
         const done = act.length ? Math.round(act.reduce((a, t) => a + t.daysDone / t.daysTotal, 0) / act.length * 100) : null;
         const recent = act.filter(t => t.lastActive && new Date(t.lastActive).getTime() > week).length;
         const pending = ts.filter(t => t.status === 'Pending').length;
@@ -119,7 +119,7 @@ function cards() {
         const sentFb = act.reduce((a, t) => a + ((t.feedback || {}).sent || 0), 0);
         const theirs = tfb.filter(f => f.program === p.id), st = starAvg(theirs);
         return `<div class="sim-card pg-card"><div class="k">${esc(TRACK_NAMES[p.id] || p.label)} · ${p.days} ${esc(p.unit || 'days')}</div><div class="v">${act.length}</div>
-            <div class="s">${act.length === 1 ? 'approved trainee' : 'approved trainees'} in ${nBatches} batch${nBatches === 1 ? '' : 'es'} · ${recent} active this week${pending ? ` · <b>${pending} pending approval</b>` : ''}${nArch ? ` · ${nArch} archived batch${nArch === 1 ? '' : 'es'}` : ''}</div>
+            <div class="s">${act.length === 1 ? 'approved trainee' : 'approved trainees'} · ${recent} active this week${pending ? ` · <b>${pending} pending approval</b>` : ''}${nArch ? ` · ${nArch} archived group${nArch === 1 ? '' : 's'}` : ''}</div>
             <div class="s" style="margin-top:6px;">Avg completion ${done == null ? '—' : done + '%'} · Knowledge Checks ${avg(act.map(t => t.kcAvg)) == null ? '—' : avg(act.map(t => t.kcAvg)) + '%'}</div>
             <div class="s" style="margin-top:6px;">Trainer feedback: ${sentFb} sent${drafts ? ` · <b>${drafts} draft${drafts === 1 ? '' : 's'} to review</b>` : ''} · From trainees: ${theirs.length}${st != null ? ` (avg ${(st / 20).toFixed(1)}★)` : ''}</div>
             ${p.url ? `<div class="s" style="margin-top:6px;"><a href="${esc(p.url)}" target="_blank" rel="noopener">Open course admin ↗</a></div>` : ''}</div>`;
@@ -158,9 +158,8 @@ function renderPeoplePane() {
     document.getElementById('pane').innerHTML = `
         <div class="pg-filters">
             <select onchange="P.status=this.value;render()" aria-label="Status">${[['active', 'Approved'], ['Pending', 'Pending approval'], ['all', 'All statuses']].map(([k, l]) => `<option value="${k}" ${P.status === k ? 'selected' : ''}>${l}</option>`).join('')}</select>
-            <select onchange="P.batch=this.value;render()" aria-label="Batch">${batchOptions(P.batch)}</select>
             <select onchange="P.sort=this.value;render()" aria-label="Sort">${[['recent', 'Last active'], ['behind', 'Furthest behind'], ['progress', 'Most progress'], ['kc', 'Knowledge Check avg'], ['drafts', 'Feedback drafts to review'], ['name', 'Name']].map(([k, l]) => `<option value="${k}" ${P.sort === k ? 'selected' : ''}>Sort: ${l}</option>`).join('')}</select>
-            <input type="search" placeholder="Search Batch or Trainee Name" value="${esc(P.q)}" oninput="P.q=this.value;renderTable()">
+            <input type="search" placeholder="Search Trainee Name" value="${esc(P.q)}" oninput="P.q=this.value;renderTable()">
             <button onclick="exportCsv()">⬇ CSV</button>
             <button onclick="load(true)">↻ Refresh</button>
         </div>
@@ -172,8 +171,9 @@ function renderPeoplePane() {
 
 // Preview deployments share the live course data, so archiving is off there (the API refuses too).
 const PREVIEW = /\.pages\.dev$/.test(location.hostname) && location.hostname.split('.').length > 3;
-const batchOf = (p) => (p.enrollments.find(t => t.status !== 'Archived') || p.enrollments[0]).batch || '';
-const batchName = (b) => b ? `Batch ${b}` : 'No batch set';
+// Self-paced: every trainee is in the one list, so the grouping key is the same for all ('') and is never shown.
+const batchOf = () => '';
+const batchName = (b) => b ? 'Archived group' : 'All trainees';
 function traineeRows(list) {
     return list.map(p => { const open = !!P.open[p.key];
         return `<tr class="row" onclick="toggle(${esc(JSON.stringify(p.key))})" aria-expanded="${open}"><td class="nm"><b>${esc(p.name)}</b></td>
@@ -193,17 +193,15 @@ function renderTable() {
     const list = rows(), groups = {};
     list.forEach(p => { (groups[batchOf(p)] = groups[batchOf(p)] || []).push(p); });
     const keys = Object.keys(groups).sort((a, b) => (a === '') - (b === '') || b.localeCompare(a, undefined, { numeric: true }));
-    // The latest batch is featured (open); older ones are folded until clicked.
+    // One section: every trainee (the course is self-paced).
     el.innerHTML = keys.length ? keys.map((b, i) => {
         const ps = groups[b], closed = P.closed[b] !== undefined ? !!P.closed[b] : (i > 0 && !P.q);
         const done = Math.round(ps.reduce((a, p) => a + p.done, 0) / ps.length * 100);
         const last = ps.map(p => p.lastActive).filter(Boolean).sort().pop();
         return `<section class="pg-batch${i === 0 ? ' latest' : ''}">
             <div class="pg-batch-hd" onclick="P.closed[${esc(JSON.stringify(b))}]=${!closed};renderTable()" aria-expanded="${!closed}">
-                <span class="pg-caret">${closed ? '▸' : '▾'}</span><b class="pg-batch-pill">${esc(batchName(b))}</b>${i === 0 ? '<span class="pg-latest">Latest batch</span>' : ''}
+                <span class="pg-caret">${closed ? '▸' : '▾'}</span><b class="pg-batch-pill">${esc(batchName(b))}</b>
                 <span class="pg-muted">${ps.length} trainee${ps.length === 1 ? '' : 's'} · avg completion ${done}% · last active ${esc(ago(last))}</span>
-                <a class="pg-att" href="/attendance.html" onclick="event.stopPropagation()" title="This batch's attendance logs"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg>Attendance logs →</a>
-                ${b && !PREVIEW ? `<button class="pg-arch-btn" onclick="event.stopPropagation();archiveBatch(${esc(JSON.stringify(b))})">📦 Archive batch</button>` : ''}
             </div>
             ${closed ? '' : `<div class="sim-card" style="padding:0;"><div class="sim-table-wrap"><table class="sim-table pg-table">${TABLE_HEAD}<tbody>${traineeRows(ps)}</tbody></table></div></div>`}
         </section>`; }).join('') : `<div class="sim-card pg-muted">No trainees match these filters.</div>`;
@@ -212,7 +210,7 @@ function renderTable() {
     fitDetails();
 }
 
-// ---------- archived batches ----------
+// ---------- archived groups (from before the course was self-paced) ----------
 function archivedList() {
     const d = P.data || {}, byBatch = {};
     (d.archivedBatches || []).forEach(a => { byBatch[a.batch] = { batch: a.batch, count: a.count, archivedAt: a.archivedAt, snapshot: true, driveUrl: a.driveUrl }; });
@@ -227,10 +225,10 @@ function renderArchived() {
     const list = archivedList();
     if (!list.length) { el.innerHTML = ''; return; }
     el.innerHTML = `<details class="sim-card pg-archived" ${P.archOpen ? 'open' : ''} ontoggle="P.archOpen=this.open">
-        <summary>📦 Archived batches <span class="n">${list.length}</span> <span class="pg-muted">— hidden from the lists above; their records are kept</span></summary>
+        <summary>📦 Archived <span class="n">${list.length}</span> <span class="pg-muted">— hidden from the lists above; their records are kept</span></summary>
         ${list.map(a => { const key = P.program + '|' + a.batch, snap = P.snaps[key];
             return `<div class="pg-arch-row">
-                <div><b>${esc(batchName(a.batch))}</b> <span class="pg-muted">${a.count} trainee${a.count === 1 ? '' : 's'}${a.archivedAt ? ` · archived ${esc(date(a.archivedAt))}` : ' · archived in the course'}</span></div>
+                <div><b>Archived group</b> <span class="pg-muted">${a.count} trainee${a.count === 1 ? '' : 's'}${a.archivedAt ? ` · archived ${esc(date(a.archivedAt))}` : ' · archived in the course'}</span></div>
                 <div class="pg-arch-acts">
                     ${a.snapshot ? `<button onclick="openSnapshot(${esc(JSON.stringify(a.batch))})">${snap && snap.show ? 'Hide' : 'Open'}</button>` : ''}
                     ${a.driveUrl ? `<a class="pg-drive" href="${esc(a.driveUrl)}" target="_blank" rel="noopener"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 7.5A2 2 0 0 1 5 5.5h4l2 2h8a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Google Drive ↗</a>`
@@ -305,7 +303,7 @@ function dayFeedback(t) {
 }
 function tfbCard(f, withName) {
     const r = AREAS.filter(([k]) => f.ratings && f.ratings[k]);
-    return `<div class="pg-tfb"><div class="hd">${withName ? `<b>${esc(f.name)}</b>${f.batch ? `<span class="pg-muted">${esc(f.batch)}</span>` : ''}` : ''}
+    return `<div class="pg-tfb"><div class="hd">${withName ? `<b>${esc(f.name)}</b>` : ''}
             <span class="pg-prog ${esc(f.program)}">${esc(progLabel(f.program))}</span><span class="pg-muted">${f.dayId ? 'Day ' + f.dayId : 'Program overall'} · ${esc(date(f.at))}</span>
             <span class="pg-st ${f.status === 'new' ? 'Pending' : 'Approved'}">${esc(f.status)}</span></div>
         ${r.length ? `<div class="stars">${r.map(([k, l]) => `<span>${esc(l)} <b>${stars(f.ratings[k])}</b></span>`).join('')}</div>` : ''}
@@ -317,7 +315,7 @@ function detail(p) {
         return `<h5><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Calendaring Sims</h5>` + c.weeks.map(w => `<div class="pg-muted"><b>${esc(w.label)}</b> · 🤖 ${w.auto ?? '—'}${w.auto != null ? '%' : ''} · ${w.score != null ? '👤 ' + w.score + '/100' : 'to review'} · ${esc(date(w.at))}${w.comment ? '<br>' + esc(w.comment) : ''}</div>`).join(''); };
     const enr = p.enrollments.map(t => `<div class="pg-enr">
         <h4><span class="pg-prog ${esc(t.program)}">${esc(progLabel(t.program))}</span><span class="pg-st ${esc(t.status)}">${esc(t.status)}</span>
-            <span class="pg-muted">${t.batch ? esc(t.batch) + ' · ' : ''}registered ${esc(date(t.registeredAt))} · last active ${esc(ago(t.lastActive))}</span></h4>
+            <span class="pg-muted">registered ${esc(date(t.registeredAt))} · last active ${esc(ago(t.lastActive))}</span></h4>
         <div class="pg-days">${Object.entries(t.days).map(([d, x]) => { const f = ((t.feedback || {}).days || {})[d];
             return `<div class="pg-day ${x.done ? 'done' : ''}"><b>Day ${d}</b>${x.done ? '✓ done' : 'not yet'}${x.score != null ? ` · KC ${x.score}%` : ''}${x.task != null ? `<br><span class="pg-muted">Task ${x.task}%</span>` : ''}${f ? `<br>${f.status === 'sent' ? rating(f.rating) : '<span class="pg-muted">feedback draft</span>'}` : ''}</div>`; }).join('')}</div>
         <span class="pg-muted">Knowledge Checks ${t.kcAvg ?? '—'}${t.kcAvg != null ? '%' : ''} · Practice ${t.practiceAvg ?? '—'}${t.practiceAvg != null ? '%' : ''} (${t.practiceDone} done, ${t.practiceRuns} run${t.practiceRuns === 1 ? '' : 's'}) · Roleplay ${t.roleplayAvg ?? '—'}${t.roleplayAvg != null ? `% (${t.roleplayRuns}×)` : ''}</span>
@@ -339,8 +337,7 @@ function fbRows() {
         x.program === P.program &&
         (!f.day || (f.day === 'overall' ? !x.dayId : String(x.dayId) === f.day)) &&
         (!f.status || x.status === f.status) &&
-        inBatch(f.batch, x.batch) &&
-        (!q || [x.name, x.batch, x.good, x.improve, x.facilitator].join(' ').toLowerCase().includes(q)));
+        (!q || [x.name, x.good, x.improve, x.facilitator].join(' ').toLowerCase().includes(q)));
 }
 function renderFeedbackPane() {
     const d = P.data, f = P.fb, items = fbRows();
@@ -351,7 +348,6 @@ function renderFeedbackPane() {
     document.getElementById('pane').innerHTML = `
         <div class="pg-filters">
             <select onchange="P.fb.day=this.value;render()" aria-label="Day"><option value="">All days</option><option value="overall" ${f.day === 'overall' ? 'selected' : ''}>Program overall</option>${Array.from({ length: maxDays }, (_, i) => `<option value="${i + 1}" ${f.day === String(i + 1) ? 'selected' : ''}>Day ${i + 1}</option>`).join('')}</select>
-            <select onchange="P.fb.batch=this.value;render()" aria-label="Batch">${batchOptions(f.batch)}</select>
             <select onchange="P.fb.status=this.value;render()" aria-label="Status"><option value="">All statuses</option>${statuses.map(s => `<option ${f.status === s ? 'selected' : ''}>${esc(s)}</option>`).join('')}</select>
             <input type="search" placeholder="Search names and comments…" value="${esc(f.q)}" oninput="P.fb.q=this.value;renderFeedbackList()">
             <button onclick="exportFeedbackCsv()">⬇ CSV</button>
@@ -366,9 +362,8 @@ function renderFeedbackList() {
     const el = document.getElementById('fblist'); if (!el) return;
     const items = fbRows();
     if (!items.length) { el.innerHTML = '<div class="sim-card pg-muted">No feedback matches these filters.</div>'; return; }
-    // One section per batch (newest first), each with its response count and average stars, so batches are never mixed.
-    const groups = {};
-    items.forEach(x => { (groups[x.batch || ''] = groups[x.batch || ''] || []).push(x); });
+    // One section with the response count and average stars (self-paced: no batches).
+    const groups = { '': items };
     el.innerHTML = Object.keys(groups).sort((a, b) => String(b).localeCompare(String(a), undefined, { numeric: true })).map(b => {
         const g = groups[b], st = starAvg(g);
         return `<section class="pg-batch"><div class="pg-batch-hd"><b><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 7.5A2 2 0 0 1 5 5.5h4l2 2h8a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>${esc(batchName(b))}</b>
@@ -378,8 +373,7 @@ function renderFeedbackList() {
 }
 
 // ---------- scores by module ----------
-// Every score this platform holds for a trainee, in one place, segregated per
-// batch and per module. A "module" is one training day of the program — the
+// Every score this platform holds for a trainee, in one place, per module. A "module" is one training day of the program — the
 // unit the courses themselves score (dayProgress[<day>] in each course's KV,
 // which /api/program-progress returns as days[<n>] = {done, score, task}).
 // The columns past the modules are the scores that aren't day-shaped: the
@@ -416,13 +410,12 @@ function renderScoresPane() {
     document.getElementById('pane').innerHTML = `
         <div class="pg-filters">
             <select onchange="P.status=this.value;render()" aria-label="Status">${[['active', 'Approved'], ['Pending', 'Pending approval'], ['all', 'All statuses']].map(([k, l]) => `<option value="${k}" ${P.status === k ? 'selected' : ''}>${l}</option>`).join('')}</select>
-            <select onchange="P.batch=this.value;render()" aria-label="Batch">${batchOptions(P.batch)}</select>
-            <input type="search" placeholder="Search Batch or Trainee Name" value="${esc(P.q)}" oninput="P.q=this.value;renderScoresTable()">
-            <button onclick="exportScoresCsv()">⬇ CSV (per batch, per module)</button>
+            <input type="search" placeholder="Search Trainee Name" value="${esc(P.q)}" oninput="P.q=this.value;renderScoresTable()">
+            <button onclick="exportScoresCsv()">⬇ CSV (per module)</button>
             <button onclick="load(true)">↻ Refresh</button>
         </div>
         <div id="mxtbl"></div>
-        <p class="pg-muted" style="margin-top:10px;">One module is one training day of ${esc(progLabel(P.program))}. A cell shows that module's Knowledge Check; a random task score for the same module sits under it. <b>Batch average</b> is the batch's average for that module, counting only the trainees who have a score for it. The last columns are the scores that don't belong to a single module: simulators and the portal's graded activities.</p>`;
+        <p class="pg-muted" style="margin-top:10px;">One module is one training day of ${esc(progLabel(P.program))}. A cell shows that module's Knowledge Check; a random task score for the same module sits under it. <b>Average</b> is everyone's average for that module, counting only the trainees who have a score for it. The last columns are the scores that don't belong to a single module: simulators and the portal's graded activities.</p>`;
     renderScoresTable();
 }
 const mxCell = (m) => m.score == null && m.task == null
@@ -439,8 +432,8 @@ function renderScoresTable() {
         const batchAvg = Array.from({ length: n }, (_, k) => avg(rs.map(r => r.mods[k].score)));
         return `<section class="pg-batch${i === 0 ? ' latest' : ''}">
             <div class="pg-batch-hd" onclick="P.closed[${esc(JSON.stringify('mx:' + b))}]=${!closed};renderScoresTable()" aria-expanded="${!closed}">
-                <span class="pg-caret">${closed ? '▸' : '▾'}</span><b class="pg-batch-pill">${esc(batchName(b))}</b>${i === 0 ? '<span class="pg-latest">Latest batch</span>' : ''}
-                <span class="pg-muted">${rs.length} trainee${rs.length === 1 ? '' : 's'} · batch average ${avg(batchAvg) == null ? '—' : avg(batchAvg) + '%'} across ${batchAvg.filter(v => v != null).length} of ${n} modules</span>
+                <span class="pg-caret">${closed ? '▸' : '▾'}</span><b class="pg-batch-pill">${esc(batchName(b))}</b>
+                <span class="pg-muted">${rs.length} trainee${rs.length === 1 ? '' : 's'} · average ${avg(batchAvg) == null ? '—' : avg(batchAvg) + '%'} across ${batchAvg.filter(v => v != null).length} of ${n} modules</span>
             </div>
             ${closed ? '' : `<div class="sim-card" style="padding:0;"><div class="sim-table-wrap"><table class="sim-table pg-table">${head}<tbody>
                 ${rs.map(r => `<tr><td class="nm"><b>${esc(r.person.name)}</b></td>
@@ -448,7 +441,7 @@ function renderScoresTable() {
                     <td>${r.modsScored}/${r.total}</td><td>${score(r.modAvg)}</td>
                     <td>${r.person.sim ? `${score(r.person.sim.avg)} <span class="pg-muted">${r.person.sim.runs}×</span>` : '<span class="pg-muted">—</span>'}</td>
                     <td>${r.person.work ? `${score(r.person.work.avgScore)} <span class="pg-muted">${r.person.work.submitted}×</span>` : '<span class="pg-muted">—</span>'}</td></tr>`).join('')}
-                <tr class="row"><td class="nm"><b>Batch average</b></td>${batchAvg.map(v => `<td>${score(v)}</td>`).join('')}
+                <tr class="row"><td class="nm"><b>Average</b></td>${batchAvg.map(v => `<td>${score(v)}</td>`).join('')}
                     <td class="pg-muted">—</td><td>${score(avg(batchAvg))}</td>
                     <td>${score(avg(rs.map(r => r.person.sim && r.person.sim.avg)))}</td>
                     <td>${score(avg(rs.map(r => r.person.work && r.person.work.avgScore)))}</td></tr>
@@ -467,28 +460,28 @@ function download(name, lines) {
 // Sheets execute =, +, -, @ and a leading tab/CR on open.
 const csvq = (v) => { const s = String(v == null ? '' : v); return `"${(/^[=+\-@\t\r]/.test(s) ? `'${s}` : s).replace(/"/g, '""')}"`; };
 function exportCsv() {
-    const head = ['Name', 'Program', 'Batch', 'Status', 'Days done', 'Days total', 'Knowledge Check avg', 'Practice avg', 'Practice done', 'Random task avg', 'Roleplay avg',
+    const head = ['Name', 'Program', 'Status', 'Days done', 'Days total', 'Knowledge Check avg', 'Practice avg', 'Practice done', 'Random task avg', 'Roleplay avg',
         'Trainer feedback sent', 'Trainer feedback drafts', 'Latest trainer rating', 'Feedback they sent', 'Their avg stars', 'Sim runs', 'Sim avg', 'Portal activities', 'Portal avg', 'Last active', 'Registered'];
     const lines = [head.map(csvq).join(',')];
     rows().forEach(p => p.enrollments.filter(t => t.program === P.program).forEach(t => {
         const fb = t.feedback || {}, sent = p.sent.filter(f => f.program === t.program), st = starAvg(sent);
         const latest = Object.values(fb.days || {}).filter(f => f.status === 'sent').sort((a, b) => String(b.sentAt || '').localeCompare(String(a.sentAt || '')))[0];
-        lines.push([p.name, progLabel(t.program), t.batch, t.status, t.daysDone, t.daysTotal, t.kcAvg, t.practiceAvg, t.practiceDone, t.taskAvg, t.roleplayAvg,
+        lines.push([p.name, progLabel(t.program), t.status, t.daysDone, t.daysTotal, t.kcAvg, t.practiceAvg, t.practiceDone, t.taskAvg, t.roleplayAvg,
             fb.sent || 0, fb.drafts || 0, latest ? latest.rating : '', sent.length, st == null ? '' : (st / 20).toFixed(1),
             p.sim ? p.sim.runs : '', p.sim ? p.sim.avg : '', p.work ? p.work.submitted : '', p.work ? p.work.avgScore : '', t.lastActive, t.registeredAt].map(csvq).join(','));
     }));
     download(`trainee-progress-${P.program}`, lines);
 }
-// One line per trainee per module, so the sheet can be pivoted per batch and
+// One line per trainee per module, so the sheet can be pivoted per trainee and
 // per module; the non-module scores (simulators, portal activities) repeat on
 // each of that trainee's lines rather than getting a row of their own.
 function exportScoresCsv() {
-    const head = ['Program', 'Batch', 'Trainee', 'Status', 'Module', 'Knowledge Check %', 'Random task %', 'Module completed',
+    const head = ['Program', 'Trainee', 'Status', 'Module', 'Knowledge Check %', 'Random task %', 'Module completed',
         'Modules scored', 'Modules completed', 'Module average %', 'Sim avg %', 'Sim runs', 'Portal activity avg %', 'Portal activities submitted'];
     const lines = [head.map(csvq).join(',')];
     moduleRows().forEach(r => {
         const p = r.person;
-        r.mods.forEach(m => lines.push([progLabel(P.program), batchName(batchOf(p)), p.name, p.status, 'Module ' + m.day,
+        r.mods.forEach(m => lines.push([progLabel(P.program), p.name, p.status, 'Module ' + m.day,
             m.score == null ? '' : m.score, m.task == null ? '' : m.task, m.done ? 'Yes' : 'No',
             r.modsScored, r.modsDone, r.modAvg == null ? '' : r.modAvg,
             p.sim && p.sim.avg != null ? p.sim.avg : '', p.sim ? p.sim.runs : '',
@@ -497,9 +490,9 @@ function exportScoresCsv() {
     download(`scores-by-module-${P.program}`, lines);
 }
 function exportFeedbackCsv() {
-    const head = ['Date', 'Program', 'Name', 'Batch', 'Day', ...AREAS.map(a => a[1]), 'Worked well', 'Improve', 'For facilitator', 'Status'];
+    const head = ['Date', 'Program', 'Name', 'Day', ...AREAS.map(a => a[1]), 'Worked well', 'Improve', 'For facilitator', 'Status'];
     download('trainee-feedback', [head.map(csvq).join(',')].concat(fbRows().map(x =>
-        [x.at, progLabel(x.program), x.name, x.batch, x.dayId || 'Overall', ...AREAS.map(([k]) => (x.ratings || {})[k] || ''), x.good, x.improve, x.facilitator, x.status].map(csvq).join(','))));
+        [x.at, progLabel(x.program), x.name, x.dayId || 'Overall', ...AREAS.map(([k]) => (x.ratings || {})[k] || ''), x.good, x.improve, x.facilitator, x.status].map(csvq).join(','))));
 }
 
 async function load(force) {

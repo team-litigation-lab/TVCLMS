@@ -25,12 +25,12 @@ The landing page, sign-in, registration, claim and referral pages, and their sha
 
 ## Portal pages and shared scripts
 
-The signed-in portal: Virtual Circle Training Hub, dashboard, progress, attendance, orientation, simulators hub, and the shared runtime scripts.
+The signed-in portal: Virtual Circle Training Hub, dashboard, progress, attendance (hidden), orientation, simulators hub, and the shared runtime scripts.
 
 | File | Lines | What it is |
 |---|---|---|
 | `app.js` | 2919 | Core dashboard script: session/heartbeat, view switching, Master Control (users, registrations, logs, monitoring, program access), activities/lectures/submissions CRUD, grading, PDF reports, leaderboard/progress, toasts, celebration. |
-| `attendance.html` | 365 | The one place attendance is taken — admin attendance per program/batch/day: debounced autosave with retry, batch summaries, CSV export, Google Sheet sync setup helper. The courses' own Admin → 🕘 Attendance tabs were removed in favour of this page. |
+| `attendance.html` | 365 | Admin attendance per program/batch/day (hidden: the bootcamp is self-paced, so no page links to it any more; kept reachable by URL): debounced autosave with retry, batch summaries, CSV export, Google Sheet sync setup helper. The courses' own Admin → 🕘 Attendance tabs were removed in favour of this page. |
 | `core.html` | 1062 | Admin dashboard (CM Training workspace + Master Control): sidebars, views, modals, overlays (pause/alert/lock), deck/lecture viewer panes, hash deep links into Master Control tabs. |
 | `blueprint.html` | 328 | Platform Blueprint: the two tracks, with the deck itself drawn by `tvc-blueprint.js` (the shared Blueprint engine) — the former Platform Orientation. |
 | `orientation.html` | 15 | Stub pointing the old Orientation URL at /blueprint.html. |
@@ -54,7 +54,7 @@ Standalone data/deck modules and repo-level config.
 | `SIMULATORS.md` | 102 | Sim ownership/status table for parallel Claude chats, plus shared conventions (sim.js session handling, AI gateway, styles, navigation rules, smoke-test registration). |
 | `attendance-sync.gs` | 236 | Google Apps Script pasted into the attendance spreadsheet: two-way sync between the 'Platform Attendance' tab and /api/attendance-feed (15-minute pull, installable on-edit push of Training/Time In/Time Out/Status/Notes). |
 | `tvc-blueprint.js` | 519 | Shared Virtual Circle Blueprint slide-deck engine (trainee/trainer/admin decks from window.TVC_BLUEPRINT), with keyboard nav, screenshot zoom, auto-fit scaling, and a jsPDF-based real-text PDF export. |
-| `progress-records.js` | 404 | Browser script for /progress.html: admin Trainee Progress & Feedback — per-program tabs, batch-grouped trainee table with detail rows, archived batches (open/restore/Save to Drive), trainee feedback pane, CSV exports, all against /api/program-progress. |
+| `progress-records.js` | 404 | Browser script for /progress.html: admin Trainee Progress & Feedback — per-program tabs, one name-sorted trainee table with detail rows, archived groups (open/restore/Save to Drive; no new archiving), trainee feedback pane, CSV exports, all against /api/program-progress. |
 | `topics_seed.sql` | 24 | Seed INSERT for the D1 `topics` table: 23 training/reference topic keys with display names and sort_order. |
 | `wrangler.toml` | 22 | Cloudflare Pages config: output dir = repo root, two D1 bindings (DB, TRAINING_DB) and the read-only COURSE_KV namespace for course progress. |
 
@@ -64,14 +64,13 @@ The Google Calendar look-alike, its data, the trainer review and the trainee eva
 
 | File | Lines | What it is |
 |---|---|---|
-| `simulators/cal-scorecard.js` | 75 | The CALENDAR MANAGEMENT MOCK CALL scorecard: the 7 weighted metrics, sheet and form HTML, read/validate and live weighted average; window.CalScorecard + CommonJS export for the server-side metric check. |
 | `simulators/eval-report.js` | 53 | Shared EvalReport module: renders a finalized calendar evaluation as HTML and as a jsPDF download, plus shared esc/when/css used by my-evaluations.html and the simulator's panel. |
 | `simulators/gcal-data.js` | 445 | Per-track data: the attorney's/executive's weekly schedule rows, Google colors, calendars, holidays, caller requests, rules, request types and GCAL_CFG for standard/cm/ea tracks. |
 | `simulators/gcal-review.html` | 450 | Trainee Evaluations (trainers): live list of submissions, the submitted calendar week view, automated check, AI review, trainer feedback with autosave, finalize/reopen, and per-track AI-review rules. |
-| `simulators/gcal.html` | 362 | The simulator page shell: Google-Calendar-look CSS, hero/intro, script includes (jsPDF, sim.js, eval-report.js, gcal-data.js, cal-scorecard.js, gcal.js). |
+| `simulators/gcal.html` | 362 | The simulator page shell: Google-Calendar-look CSS, hero/intro, script includes (jsPDF, sim.js, eval-report.js, gcal-data.js, gcal.js). |
 | `simulators/gcal.js` | 1591 | The Google Calendar Sim: calendar views, event CRUD/drag, the attorney's rules engine (slotProblems/solve/checkPlan/checkOpen), cloud drafts, submit-for-evaluation, trainer review/live-view modes, and the window.GCAL test API. |
 | `simulators/my-evaluations.html` | 131 | The trainee's My Evaluations page: drafts in progress per track, submitted calendars with status polling, and the final report view/PDF via EvalReport. |
-| `simulators/trainees-calendars.js` | 65 | The 👥 Your trainees' calendars table on gcal-review.html: everyone with a saved draft or scorecard per track, with View & score links and search; TraineesCalendars.load/repaint API plus the legacy window.csFind shim. |
+| `simulators/trainees-calendars.js` | 65 | The 👥 Your trainees' calendars table on gcal-review.html: everyone with a saved draft per track, with View links and a name search; TraineesCalendars.load/repaint API plus the legacy window.csFind shim. |
 
 ## Calendaring Sims hub and scheduler
 
@@ -128,12 +127,12 @@ Login/session plumbing, user management, site lock/pause/alert, logs and monitor
 |---|---|---|
 | `functions/_middleware.js` | 91 | Pages middleware: front-door redirect for signed-in people, server-side gating of admin pages and /simulators/*, call-sim redirect to CMS launch. |
 | `functions/_sim-guard.js` | 56 | Guard for simulator endpoints: requires a Portal session, site-lock check, same-origin check, per-IP rate limit; plus publicIdentity() for self-reported names. |
-| `functions/_utils.js` | 510 | Shared helpers: json(), HMAC session tokens/cookies, heartbeat liveness, requireSession, site state, Master Account credentials, password hashing/normalizing, login throttle, batch IDs, tombstones, activity log, Gemini AI review. |
+| `functions/_utils.js` | 510 | Shared helpers: json(), HMAC session tokens/cookies, heartbeat liveness, requireSession, site state, Master Account credentials, password hashing/normalizing, login throttle, internal batch values, tombstones, activity log, Gemini AI review. |
 | `functions/access-control.js` | 168 | Server-rendered admin-only Pause/Lock page (HTML inlined in the Function so non-admins never receive the markup). |
 | `functions/api/admin-password-check.js` | 87 | Admin-only GET/POST page that tests the typed admin password against every platform's admin sign-in. |
 | `functions/api/alert.js` | 73 | GET active alert (public); POST set / DELETE stop an alert (admin), logged to env.DB activity_log. |
 | `functions/api/announcement.js` | 60 | GET public announcement ticker text; POST/DELETE set or clear it (admin), stored in TRAINING_DB site_settings. |
-| `functions/api/create-user.js` | 111 | POST /api/create-user (admin): a trainer makes an account for someone — same checks as registration, creates a Pending users row for an administrator to approve. |
+| `functions/api/create-user.js` | 111 | POST /api/create-user (admin): a trainer makes an account for someone — same checks as registration (no batch asked), creates a Pending users row for an administrator to approve. |
 | `functions/api/heartbeat.js` | 62 | GET who's-online list (admin); POST session heartbeat upsert with lighter-than-requireSession checks. |
 | `functions/api/launch.js` | 176 | GET /api/launch: opens a program or tool for the signed-in person with a short-lived signed SSO ticket (trainee/admin/system variants), plus landing/?to= routing, callsQuery and messagesQuery (the CMS's 💬 Client Messaging). |
 | `functions/api/live.js` | 22 | GET /api/live: one-request aggregation of site-state, alert and pings for every open page's 20s poll. |
@@ -141,8 +140,8 @@ Login/session plumbing, user management, site lock/pause/alert, logs and monitor
 | `functions/api/logout.js` | 25 | POST /api/logout: logs the logout, deletes the heartbeat row, clears the cookie; deliberately skips requireSession. |
 | `functions/api/me.js` | 19 | GET /api/me: who is signed in on this browser, restarts the heartbeat; special-cases the Master Account. |
 | `functions/api/pings.js` | 68 | GET new pings for the signed-in user (poll with ?since); POST send a ping to all or named users (admin). |
-| `functions/api/register.js` | 79 | POST /api/register: public self-registration, creates a Pending users row after field/password/tombstone checks. |
-| `functions/api/revoke-user.js` | 85 | POST /api/revoke-user (admin): permanent revocation — backup, tombstone, delete row, and wipe their records on the Portal and in all six training programs (`_purge.js` findCourseRecords), so they leave every scorecard. |
+| `functions/api/register.js` | 79 | POST /api/register: public self-registration (no batch or start date asked; the sign-up date is stored as training_start_date), creates a Pending users row after field/password/tombstone checks. |
+| `functions/api/revoke-user.js` | 85 | POST /api/revoke-user (admin): permanent revocation — backup, tombstone, delete row, and wipe their records on the Portal and in all six training programs (`_purge.js` findCourseRecords), so they leave every program's records. |
 | `functions/_programs.js` | 20 | The one list of training programs in the course KV (topic, id, label, prefix): Revoke and Program Access reach every program on it. A new program: see `COURSE-PROGRAMS.md`. |
 | `functions/api/revoked-sweep.js` | 80 | POST /api/revoked-sweep (admin): Users → 🧹 Wipe revoked trainees from every program — the same wipe for accounts revoked before, backup first. |
 | `functions/api/server-logs.js` | 45 | GET /api/server-logs (admin): the accounts DB's activity_log newest-first, with per-logout session duration computed from login pairs. |
@@ -151,14 +150,14 @@ Login/session plumbing, user management, site lock/pause/alert, logs and monitor
 | `functions/api/sso-check.js` | 52 | Admin-only GET page that signs a test ticket and tries it on every program's /api/auth/portal. |
 | `functions/api/ticket-login.js` | 45 | POST /api/ticket-login: signs a trainee in to the Portal from a course's signed ticket, so a simulator a course opens doesn't ask them to log in again — the same step _middleware.js does for a page's own ?ticket=. |
 | `functions/api/update-access.js` | 42 | POST /api/update-access (admin): Suspend / Reactivate an approved account. |
-| `functions/api/update-status.js` | 40 | POST /api/update-status (admin): Approve / Reject a pending registration, assigning a Batch ID on approval; an Admin / Trainer registration is the Master Account's to decide. |
+| `functions/api/update-status.js` | 40 | POST /api/update-status (admin): Approve / Reject a pending registration, auto-filling the internal batch value (B+MMDDYY of the sign-up date) on approval; an Admin / Trainer registration is the Master Account's to decide. |
 | `functions/api/update-user.js` | 80 | POST /api/update-user (admin): edit batch/name/email/username/password; moves username-keyed data across TRAINING_DB tables and kills open sessions. |
 | `functions/api/users.js` | 32 | GET /api/users (admin): all accounts without passwords, with formatted names. |
 | `functions/api/verify-ticket.js` | 42 | POST /api/verify-ticket: verifies a Portal SSO ticket for sites that don't hold the shared secret (CMS, RING CIRCLE fallback). |
 
 ## API: simulators, progress and AI
 
-Sim results and reviews, program progress, attendance, the AI gateway and its budgets.
+Sim results and reviews, program progress, attendance (hidden), the AI gateway and its budgets.
 
 | File | Lines | What it is |
 |---|---|---|
@@ -176,7 +175,7 @@ Sim results and reviews, program progress, attendance, the AI gateway and its bu
 | `functions/api/attendance-feed.js` | 86 | Google Sheet sync endpoint (Bearer ATTENDANCE_FEED_KEY, constant-time): GET rows for the last N days incl. untagged check-ins; POST a sheet edit back onto the platform record. |
 | `functions/api/attendance.js` | 89 | Admin attendance page API: per-program day view (batches, check-ins, default training), batch history, and merge-writes via _attendance.saveRows; preview deployments can't write. |
 | `functions/api/call-results.js` | 113 | Server-to-server intake of graded Call Sim calls from RING CIRCLE (via=ringchannel) and the CMS's older panel, and graded Client Messaging conversations from the CMS (kind=message; MD conversations only) (X-Gateway-Key): writes simulator_results and the course's KV callsim record (courseTraineeId/addCall/courseSlot); admin GET lists the calls. |
-| `functions/api/calsim.js` | 128 | Calendaring Sims record store (D1 calsim_records): trainee saves, admin reviews, CALENDAR MANAGEMENT MOCK CALL scorecards and per-track exclusions; trainer-owned fields survive trainee saves. |
+| `functions/api/calsim.js` | 128 | Calendaring Sims record store (D1 calsim_records): trainee saves, admin reviews, per-track exclusions (a scorecard POST answers 410: trainer scorecards were removed); trainer-owned fields, old scorecards included, survive trainee saves. |
 | `functions/api/email-inbound.js` | 36 | Postmark inbound webhook (keyed URL, constant-time compare): stores the first reply onto the matching email_practice row. |
 | `functions/api/email-practice.js` | 123 | Email Replies delivery: sends a fixed scenario via Postmark with a tokenized Reply-To, per-address daily cap; GET polls a token's reply status, ?status=1 reports configuration. |
 | `functions/api/drive.js` | 460 | 📂 Backup Drive (the CM course's /api/drive): the firm's folder standard, gradeLayout, Google OAuth (drive.file) with tokens sealed under SESSION_SECRET in D1 `drive_backups`, build/verify/rebuild/put in the trainee's Drive, the automated score as a `Backup Drive Setup` simulator result, and the trainers' read-only reports. |
@@ -185,13 +184,13 @@ Sim results and reviews, program progress, attendance, the AI gateway and its bu
 | `functions/api/gcal-schedule.js` | 158 | The attorney's editable weekly schedule per track (gcal_schedule / gcal_schedule_tracks) plus the trainers' color coding (gcal_schedule_colors); GET signed-in, PUT/DELETE admin-only. |
 | `functions/api/leaderboard.js` | 66 | Ranks approved trainees by average graded score, ties broken by completed count. |
 | `functions/api/lectures.js` | 60 | Lectures CRUD: GET for any session, POST/DELETE admin-only. |
-| `functions/api/program-progress.js` | 401 | Admin cross-program progress: reads course KV trainee/feedback/tfeedback under a 950-op budget, merges D1 simulator/calsim/gcal-review/submission summaries; archive/restore/Save-to-Drive of batches with D1 snapshots. |
-| `functions/api/progress.js` | 112 | Portal activity progress: per-trainee completion %, pending checks and average score; admin gets everyone, a trainee gets self + batch average. |
+| `functions/api/program-progress.js` | 401 | Admin cross-program progress: reads course KV trainee/feedback/tfeedback under a 950-op budget, merges D1 simulator/calsim/gcal-review/submission summaries; restore/Save-to-Drive of groups archived before, with D1 snapshots. |
+| `functions/api/progress.js` | 112 | Portal activity progress: per-trainee completion %, pending checks and average score; admin gets everyone sorted by name, a trainee gets self + an average. |
 | `functions/api/referrals.js` | 197 | Public referral intake (honeypot, origin check, hourly per-IP limit, magic-byte CV validation, 1 MB D1 parts) plus admin list/download/status/delete. |
 | `functions/api/sim-ai.js` | 29 | AI endpoint for the Portal's own simulators: session (or guardPublicSim) then runAi with the shared budget. |
 | `functions/api/sim-results.js` | 86 | Sim results store (D1 simulator_results): POST saves a run, GET returns admin's latest 200 or the user's own 50. |
 | `functions/api/submissions.js` | 196 | Activity submissions: trainee SUBMIT with server-side objective grading (auto-finalize unless essay), waitUntil AI review, admin GRADE. |
-| `functions/api/topics.js` | 134 | Topic/program access control: public topic list when signed out (unless locked), trainee REQUEST_ACCESS, admin GRANT/APPROVE/DENY/MARK_PASSED with upserts and logging. |
+| `functions/api/topics.js` | 134 | Topic/program access control: public topic list when signed out (unless locked), trainee REQUEST_ACCESS, admin GRANT/APPROVE/DENY/MARK_PASSED (shown as Mark completed; stored status 'Passed' = Completed) with upserts and logging. |
 
 ## CI tests and workflows
 
@@ -199,17 +198,18 @@ The Checks suite (node + Playwright) and the Uptime monitor.
 
 | File | Lines | What it is |
 |---|---|---|
-| `.github/scripts/admin-approval.mjs` | 85 | functions/api/update-status.js + api/create-user.js: a trainer may set an Admin / Trainer account up but only the Master Account approves or rejects one; a trainer still approves a trainee, and the approval issues the Batch ID. |
+| `.github/scripts/admin-approval.mjs` | 85 | functions/api/update-status.js + api/create-user.js: a trainer may set an Admin / Trainer account up but only the Master Account approves or rejects one; a trainer still approves a trainee, and the approval fills in the internal batch value. |
 | `.github/scripts/ai-gateway.mjs` | 223 | functions/_ai-gateway.js + api/ai-gateway.js: one shared ledger across flows, minute/daily/per-user/module-share limits, key-pool failover and rest, relay fallback, AI_PREFER=gemini order, live-token cost, abort deadlines, review reserve, endpoint auth. |
-| `.github/scripts/batch.mjs` | 42 | Batch IDs: nextBatchId (functions/_utils.js) mints B+MMDDYY; app.js batchLabel/batchCohort show and group older IDs. |
+| `.github/scripts/batch.mjs` | 42 | Internal batch values: nextBatchId (functions/_utils.js) mints B+MMDDYY; app.js batchLabel/batchCohort read older IDs (no page shows a batch any more). |
 | `.github/scripts/blueprint.cjs` | 143 | Orientation decks and PDFs: trainee vs admin tracks, PDF page-per-slide with deploy stamp, consistent numbering across page counter, PDF footers/headers and the engine's own deck. |
 | `.github/scripts/call-results.mjs` | 92 | functions/api/call-results.js: the gateway secret, RING CIRCLE's and the CMS's graded calls land in simulator_results and each course's KV store by lesson/line, EA/PA alias, admin listing; Client Messaging conversations on their own line, MD's under md:. |
 | `.github/scripts/calls-route.mjs` | 66 | /simulators/call.html routes through /api/launch?tool=ringchannel&to=calls to RING CIRCLE's practice phone, with the link's line/program/graded call sanitized (callsQuery); signed-out and admin paths.; to=messages opens RING CIRCLE's Client Messaging with only its program, conversation and graded (messagesQuery). |
-| `.github/scripts/calsim.mjs` | 58 | functions/api/calsim.js: trainee save/read, admin-only reviews/scorecards/exclusions kept through trainee saves, scorecard metrics match simulators/cal-scorecard.js. |
+| `.github/scripts/calsim.mjs` | 51 | functions/api/calsim.js: trainee save/read, admin-only reviews/exclusions kept through trainee saves, a scorecard POST answers 410 and old scorecards are kept as stored. |
+| `.github/scripts/calsim-activity.mjs` | 59 | functions/api/calsim-scorecard.js: the Foundational Training's ?activity=1 read (automated check, finalized trainer score) behind the gateway secret; scorecard reads/saves answer 410. |
 | `.github/scripts/check-site.mjs` | 86 | Static checks: syntax of every JS file and inline <script>, local file references in HTML exist, JSON parses. |
 | `.github/scripts/front-door.mjs` | 126 | functions/_middleware.js + /api/me on node:sqlite: signed-in users redirected to /programs.html, signed-out/revoked/tampered/locked cases, heartbeat restart. |
 | `.github/scripts/gcal-review-page.cjs` | 381 | Trainer's Trainee Evaluations page resilience: new-tab restore via /api/me, failed/lagging/expired API never wipes open feedback, 401/403/423/offline messaging, rules per track, retry stuck AI, hostile calendar shapes, phone width. |
-| `.github/scripts/gcal-review.cjs` | 184 | Submit-to-trainer flow in the calendar look + calsim.html lists; trainer View & score with the CALENDAR MANAGEMENT MOCK CALL scorecard, exclusions, trainee sees feedback/scorecard. |
+| `.github/scripts/gcal-review.cjs` | 184 | Submit-to-trainer flow in the calendar look + calsim.html lists; trainer View with the automated check, exclusions, trainee sees the released feedback (no scorecard). |
 | `.github/scripts/drive-backup.mjs` | 125 | functions/api/drive.js on SQLite with Google stood in for: the CM structure and its grading, connect (tokens sealed), a wrong layout scored and not built, a right one built, the Backup Drive Setup result, check/rebuild, filed documents, trainers read-only, disconnect keeps the grade. |
 | `.github/scripts/drafting-drafts.mjs` | 99 | functions/api/drafting-drafts.js on SQLite: signed out nothing; saved and back; the list; DRAFT_NEWER; only their own (admins can open a trainee's); bad ids and oversized letters refused; Start over. |
 | `.github/scripts/gcal-reviews.mjs` | 280 | functions/api/gcal-reviews.js: submit/AI review lifecycle (hangs, retries, zombies, D1 faults, malformed AI JSON), trainer finalize/reopen, drafts with DRAFT_NEWER conflict, hostile-calendar sanitizing, program-progress reads latest evaluation at scale. |

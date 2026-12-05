@@ -19,7 +19,7 @@ async function topicExists(db, key) {
 }
 
 // 🚫 Every training program keeps its own trainee list (_ft-block.js): revoking or suspending a program here puts the
-// trainee on that program's block list, so they leave all its sheets and scorecards; granting or restoring it takes them
+// trainee on that program's block list, so they leave all its sheets and records; granting or restoring it takes them
 // off again. It never stops the decision itself: a course that can't be reached is said in the answer (ft.error).
 async function ftFollow(env, topicKey, traineeUsername, close, reason, by) {
     const prefix = PROGRAM_PREFIX[topicKey];
@@ -166,7 +166,7 @@ export async function onRequestPost({ request, env }) {
             const cur = row ? String(row.status) : '';
             let next;
             if (action === 'SUSPEND') {
-                if (cur !== 'Approved' && cur !== 'Passed') return json({ success: false, error: 'Only open access (Approved or Passed) can be suspended.' }, 409);
+                if (cur !== 'Approved' && cur !== 'Passed') return json({ success: false, error: 'Only open access (Approved or Completed) can be suspended.' }, 409);
                 next = cur === 'Passed' ? 'Suspended-Passed' : 'Suspended';
             } else {
                 if (cur !== 'Suspended' && cur !== 'Suspended-Passed') return json({ success: false, error: 'That access isn\'t suspended.' }, 409);
@@ -192,7 +192,7 @@ export async function onRequestPost({ request, env }) {
         }
 
         if (action === 'MARK_PASSED') {
-            if (auth.session.userType !== 'Admin') return json({ success: false, error: 'Only admins can mark a training as passed.' }, 403);
+            if (auth.session.userType !== 'Admin') return json({ success: false, error: 'Only admins can mark a training as completed.' }, 403);
             const { traineeUsername } = body;
             if (!topicKey || !traineeUsername) return json({ success: false, error: 'topicKey and traineeUsername are required.' }, 400);
             if (!(await topicExists(db, topicKey))) return json({ success: false, error: 'Unknown training.' }, 404);

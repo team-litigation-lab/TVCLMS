@@ -6,20 +6,19 @@
 // The data is /api/program-progress (admins only), one program per request (each request has its own KV read budget):
 // each trainee's average per program (Knowledge Checks, Practice, Surprise Tasks and Role-plays, as the course's graders
 // scored them) and their days or lessons done, plus the Portal's own simulator results and graded Portal activities.
-// One row per trainee (matched by name across programs), grouped by batch, newest batch first; a search box; a CSV download.
+// One row per trainee (matched by name across programs), in one table by name (self-paced: no batches); a search box; a CSV download.
 (function () {
     const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     const num = v => typeof v === 'number' && Number.isFinite(v);
     const avg = xs => { const v = xs.filter(num); return v.length ? Math.round(v.reduce((a, b) => a + b, 0) / v.length) : null; };
     const nameKey = s => String(s || '').split(' · ')[0].trim().toLowerCase().replace(/\s+/g, ' ');
     const SHORT = { ft: 'Foundational', eapa: 'EA / PA', cm: 'Case Mgmt', pd: 'PD Claims', md: 'Medsum', ln: 'Lien Neg.', cs: 'Closing' };
-    let state = null, loading = null, pickedBatch = null;
+    let state = null, loading = null;
 
     function score(t) {   // a trainee's grade in one program: the average of the graders' averages there
         const parts = { 'Knowledge Checks': t.kcAvg, 'Practice': t.practiceAvg, 'Surprise Tasks': t.taskAvg, 'Role-plays': t.roleplayAvg };
         return { value: avg(Object.values(parts)), parts };
     }
-    function cohort(b) { return typeof window.batchCohort === 'function' ? window.batchCohort(b) : { key: b || 'No Batch', sort: b || '0' }; }
 
     async function fetchAll() {
         const first = await (await fetch('/api/program-progress?program=ft', { credentials: 'include', cache: 'no-store' })).json();
@@ -57,10 +56,7 @@
     function render() {
         const box = document.getElementById('gr-report'); if (!box || !state) return;
         const q = ((document.getElementById('gr-search') || {}).value || '').trim().toLowerCase();
-        const rows = state.people.filter(p => !q || (p.name + ' ' + p.batch).toLowerCase().includes(q));
-        const groups = new Map();
-        rows.forEach(p => { const c = cohort(p.batch); if (!groups.has(c.key)) groups.set(c.key, { key: c.key, sort: c.sort, list: [] }); groups.get(c.key).list.push(p); });
-        const batches = [...groups.values()].sort((a, b) => String(b.sort).localeCompare(String(a.sort)));
+        const rows = state.people.filter(p => !q || p.name.toLowerCase().includes(q));
         const progs = state.programs;
         const head = `<tr><th>Trainee</th>${progs.map(p => `<th title="${esc(p.label)}">${esc(SHORT[p.id] || p.label)}</th>`).join('')}<th title="REALeX simulator runs saved to the Portal">Simulators</th><th title="Activities graded on the Portal">Portal work</th><th>Overall</th></tr>`;
         const line = p => `<tr><td class="gr-name">${esc(p.name)}</td>${progs.map(x => cell(p.programs[x.id])).join('')}
@@ -68,25 +64,18 @@
             <td>${p.work ? `<b class="gr-s ${tone(p.work.avg)}">${pct(p.work.avg)}</b><small>${p.work.graded}/${p.work.submitted} graded</small>` : '<span class="gr-na">—</span>'}</td>
             <td><b class="gr-s big ${tone(p.overall)}">${pct(p.overall)}</b></td></tr>`;
         const all = state.people, scored = all.map(p => p.overall).filter(num);
-        // 🎓 one batch at a time, picked from a dropdown (newest first); a search shows every matching batch instead
-        if (!batches.some(g => g.key === pickedBatch)) pickedBatch = batches.length ? batches[0].key : null;
-        const shown = q ? batches : batches.filter(g => g.key === pickedBatch);
-        const picker = !q && batches.length > 1 ? `<div class="bp-wrap gr-pick"><label class="bp-label" for="gr-batch"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m22 9.5-10-5-10 5 10 5z"/><path d="M6 11.5V16c3.5 2.4 8.5 2.4 12 0v-4.5M22 9.5v5"/></svg>Batch</label><select class="bp-select" id="gr-batch">${
-            batches.map(g => `<option value="${esc(g.key)}"${g.key === pickedBatch ? ' selected' : ''}>${esc(g.key)} — ${g.list.length} trainee${g.list.length === 1 ? '' : 's'}</option>`).join('')}</select><span class="bp-count">${batches.length} batches</span></div>` : '';
-        box.innerHTML = `<div class="gr-kpis"><div><b>${all.length}</b><span>Trainees</span></div><div><b>${groups.size}</b><span>Batches</span></div>
-                <div><b>${pct(avg(scored))}</b><span>Average overall</span></div><div><b>${all.filter(p => num(p.overall) && p.overall < 70).length}</b><span>Under 70%</span></div></div>
+        box.innerHTML = `<div class="gr-kpis"><div><b>${all.length}</b><span>Trainees</span></div>
+                <div><b>${pct(avg(scored))}</b><span>Average overall</span></div><div><b>${all.filter(p => num(p.overall) && p.overall < 70).length}</b><span>Could use more practice (under 70%)</span></div></div>
             ${state.notes.length ? `<p class="gr-note">${esc(state.notes.join(' '))}</p>` : ''}
-            ${picker}${shown.length ? shown.map(g => `<details class="gr-batch" open><summary><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m22 9.5-10-5-10 5 10 5z"/><path d="M6 11.5V16c3.5 2.4 8.5 2.4 12 0v-4.5M22 9.5v5"/></svg>${esc(g.key)} <span>${g.list.length}</span></summary>
-                <div class="gr-scroll"><table class="gr-table"><thead>${head}</thead><tbody>${g.list.sort((a, b) => a.name.localeCompare(b.name)).map(line).join('')}</tbody></table></div></details>`).join('')
+            ${rows.length ? `<div class="gr-scroll"><table class="gr-table"><thead>${head}</thead><tbody>${rows.slice().sort((a, b) => a.name.localeCompare(b.name)).map(line).join('')}</tbody></table></div>`
                 : '<p class="gr-note">No trainee matches.</p>'}
             <p class="gr-foot">Each program's score is the average of its graders' averages (Knowledge Checks, Practice, Surprise Tasks, Role-plays): hover a score to see them. Updated ${esc(state.at.toLocaleString())}.</p>`;
-        const pickEl = document.getElementById('gr-batch'); if (pickEl) pickEl.addEventListener('change', e => { pickedBatch = e.target.value; render(); });
     }
     function csv() {
         if (!state) return;
         const progs = state.programs, q = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
-        const lines = [['Trainee', 'Batch'].concat(progs.flatMap(p => [p.label + ' %', p.label + ' done']), ['Simulators %', 'Portal work %', 'Overall %']).map(q).join(',')];
-        state.people.forEach(p => lines.push([p.name, p.batch].concat(progs.flatMap(x => { const c = p.programs[x.id]; return c ? [c.value, c.done + '/' + c.total] : ['', '']; }),
+        const lines = [['Trainee'].concat(progs.flatMap(p => [p.label + ' %', p.label + ' done']), ['Simulators %', 'Portal work %', 'Overall %']).map(q).join(',')];
+        state.people.forEach(p => lines.push([p.name].concat(progs.flatMap(x => { const c = p.programs[x.id]; return c ? [c.value, c.done + '/' + c.total] : ['', '']; }),
             [p.sims ? p.sims.avg : '', p.work ? p.work.avg : '', p.overall]).map(q).join(',')));
         const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([lines.join('\n')], { type: 'text/csv' }));
         a.download = 'tvc-grades-report-' + new Date().toISOString().slice(0, 10) + '.csv'; document.body.appendChild(a); a.click(); a.remove();
@@ -108,7 +97,7 @@
             <div class="gr-hero"><div><div class="gr-eyebrow">Master Control · Grading &amp; Progress</div><h2><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 20.5h17"/><path d="M6.5 16.5v-5M11 16.5V7M15.5 16.5v-7M20 16.5V4"/></svg>Grades Report</h2>
                 <p>Every grader's scores, across every program, in one place. Grading and releasing happen inside each program.</p></div>
                 <div class="gr-actions"><button type="button" class="gr-btn" id="gr-refresh">↻ Refresh</button><button type="button" class="gr-btn gold" id="gr-csv">⬇ Download CSV</button></div></div>
-            <input type="search" id="gr-search" placeholder="Search by name or batch" aria-label="Search the report">
+            <input type="search" id="gr-search" placeholder="Search by name" aria-label="Search the report">
             <div id="gr-report"></div>`;
         view.appendChild(wrap);
         wrap.querySelector('#gr-refresh').addEventListener('click', () => load(true));

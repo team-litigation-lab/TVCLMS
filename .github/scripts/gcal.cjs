@@ -128,9 +128,8 @@ const server = http.createServer(async (req, res) => {
         const og = GCAL.checkOpen(st, today), ob = GCAL.checkOpen(bad, today);
         out.open = { score: og.score, n: og.results.length, changed: og.changed.length, missed: og.results.flatMap(r => r.items.filter(i => !i.ok).map(i => r.head + ': ' + i.t)),
             bad: ob.results.find(r => r.id.startsWith(b0.id)).items.filter(i => !i.ok).map(i => i.t) };
-        // one scorecard: the check on the CALENDAR MANAGEMENT MOCK CALL's 8 metrics (the Foundational Training's) (cal-scorecard.js fromCheck), the calendar's four scored, the call's three left to the trainer
-        out.metrics = { good: CalScorecard.fromCheck(og).map(x => x.score), bad: CalScorecard.fromCheck(ob).map(x => x.score), plan: CalScorecard.fromCheck(GCAL.checkPlan(st, reqs, today)).map(x => x.score),
-            same: CalScorecard.METRICS.length === 8 && CalScorecard.METRICS[7].name === 'Tools Utilization', one: CalScorecard.sheetHTML({ rows: CalScorecard.METRICS.map(() => ({ score: 3, feedback: 'x' })), average: 3, pct: 60 }, '', CalScorecard.fromCheck(og)) };
+        // the trainer-filled CALENDAR MANAGEMENT MOCK CALL scorecard was removed (cal-scorecard.js is gone): the check stands on its own
+        out.noSheet = typeof window.CalScorecard === 'undefined';
         // one half-point mistake (the color, or the reminder) is never free on Standard Training: the max matches what the checks add up to
         const noColor = JSON.parse(JSON.stringify(st)); noColor.events[0].color = '';
         const noRem = JSON.parse(JSON.stringify(st)); noRem.events[0].notifs = [];
@@ -154,10 +153,7 @@ const server = http.createServer(async (req, res) => {
     if (grading.bad.pts > 1.5) fail(`a booking with every mistake should score almost nothing (${grading.bad.pts})`);
     const om = grading.open.bad.join(' | ');
     if (grading.open.score !== 100 || grading.open.n !== 5 || grading.open.changed !== 0) fail(`Standard Training's check: the right bookings should score 100 (5 appointments; the attorney's week is locked, so no changes to it are listed): ${JSON.stringify(grading.open).slice(0, 500)}`);
-    { const M = grading.metrics, calls = [0, 4, 6, 7], cal = [1, 2, 3, 5];
-        if (!M.same || calls.concat([1]).some(i => M.good[i] !== null) || [2, 3, 5].some(i => M.good[i] !== 5) || cal.some(i => M.plan[i] !== 5)) fail(`the calendar check should score the scorecard's calendar metrics 5/5 on a right calendar, and leave the call's to the trainer: ${JSON.stringify(M.good)} ${JSON.stringify(M.plan)}`);
-        if (!(M.bad[5] < 5) || !(M.bad[2] < 5) || !(M.bad[3] < 5)) fail(`a booking with mistakes should cost the calendar entry, verification and slot metrics: ${JSON.stringify(M.bad)}`);
-        if (!/csc-one/.test(M.one) || !/🤖<span class="csc-lbl"> Calendar/.test(M.one) || !/👤<span class="csc-lbl"> Trainer/.test(M.one) || (M.one.match(/<tr>/g) || []).length < 9 || !/Passed|Failed/.test(M.one)) fail('the one sheet should show the calendar check and the trainer side by side on the 7 metrics'); }
+    if (!grading.noSheet) fail('the CALENDAR MANAGEMENT MOCK CALL scorecard (cal-scorecard.js) should be gone from the simulator');
     for (const [re, what] of [[/not the Attorney’s Calendar/, 'calendar'], [/title should start with the request type/, 'title'], [/time zone/, 'time zone'], [/is colored/, 'color'], [/description is missing/, 'description'], [/email notification 1 day before/, 'reminder']])
         if (!re.test(om)) fail(`Standard Training's check should flag the ${what}: ${om}`);
     // the color rule is pinned to its colors, and a half-point mistake is never free (the max is what the checks add up to)
@@ -272,7 +268,7 @@ const server = http.createServer(async (req, res) => {
     if (/attorney’s rules|attorney's rules|Check my calendar/i.test(railTxt)) fail('the bar under the calendar still has rules / check buttons: ' + railTxt);
     await page.click('#gc-scores [data-a="check"]'); await page.waitForSelector('.res-ring');
     await shot(page, 'gcal-5-checked');
-    if (process.env.SHOTS) { await (await page.$('#gc-scores')).screenshot({ path: path.join(process.env.SHOTS, 'gcal-5b-one-scorecard.png') }); await page.evaluate(() => { document.getElementById('gc-side').scrollTop = 0; }); }
+    if (process.env.SHOTS) { await (await page.$('#gc-scores')).screenshot({ path: path.join(process.env.SHOTS, 'gcal-5b-scores.png') }); await page.evaluate(() => { document.getElementById('gc-side').scrollTop = 0; }); }
     // the score is in 📊 Your scores, not in the side panel (which stays closed): a card in the calendar's left sidebar, under
     // Other calendars, not in the blue card. Nothing of the sidebar goes: Create, the month calendar and the calendars stay on top,
     // and Check my calendar does not scroll the sidebar away from them.

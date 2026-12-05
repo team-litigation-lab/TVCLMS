@@ -213,7 +213,7 @@ Return ONLY JSON (no overall score — it is worked out from the metrics):
  "verdict": "one sentence overall", "goals": [{"goal": "…", "met": true|false, "note": "what they did or missed, quoting briefly"}], "strengths": ["…"], "improve": ["concrete next step", "…"], "betterVersion": "a short model reply (under 140 words) that meets every goal"}`;
     try {
         const r = await Sim.ai({ system, messages: [{ role: 'user', text: prompt }], json: true, maxTokens: 1100 });
-        // The score is the scorecard's, never a number the AI invents: the same five metrics on every scenario.
+        // The score is worked out from the five metrics (email-scorecard.js), never a number the AI invents: the same five metrics on every scenario.
         const metrics = EmailScorecard.normalize(r.metrics);
         const total = EmailScorecard.average(metrics);
         E.debrief = Object.assign({ text, mode }, r, { metrics, total, score: total.pct });
@@ -229,11 +229,11 @@ function renderDebrief() {
     if (d.error) { $app().innerHTML = `<div class="sim-card"><div class="sim-error">${Sim.esc(d.error)}</div>${again}</div>`; return; }
     $app().innerHTML = `<div class="sim-card">
         <div class="deb-top"><div class="ring">${Math.round(d.score || 0)}</div><div><div class="sim-kicker">Email debrief · ${d.mode === 'inbox' ? 'replied from your inbox' : 'answered here'}</div><h2 style="margin:0 0 4px;font-size:21px;">${Sim.esc(m.title)}</h2><div class="sim-muted" style="font-size:14px;">${Sim.esc(d.verdict || '')}</div></div></div>
-        <div class="sim-kicker">Scorecard · ${d.total ? n1(d.total.average) : '0'} / 5</div>
+        <div class="sim-kicker">Your score · ${d.total ? n1(d.total.average) : '0'} / 5 · practice feedback on five metrics</div>
         ${EmailScorecard.html(d.metrics || [])}
         <div class="sim-kicker" style="margin-top:16px;">What a good reply to this one does</div>
         <ul class="goals">${(d.goals || []).map(g => `<li><span class="${g.met ? 'ok' : 'no'}">${g.met ? '✓' : '○'}</span><div>${Sim.esc(g.goal)}<small>${Sim.esc(g.note || '')}</small></div></li>`).join('')}</ul>
-        <div class="cols2"><div><h4>What worked</h4><ul>${(d.strengths || []).map(x => `<li>${Sim.esc(x)}</li>`).join('')}</ul></div><div><h4>Not yet — next time</h4><ul>${(d.improve || []).map(x => `<li>${Sim.esc(x)}</li>`).join('')}</ul></div></div>
+        <div class="cols2"><div><h4>Strengths</h4><ul>${(d.strengths || []).map(x => `<li>${Sim.esc(x)}</li>`).join('')}</ul></div><div><h4>Areas to improve</h4><ul>${(d.improve || []).map(x => `<li>${Sim.esc(x)}</li>`).join('')}</ul></div></div>
         ${d.betterVersion ? `<div class="better"><b>A stronger reply:</b>\n${Sim.esc(d.betterVersion)}</div>` : ''}
         <details style="margin-top:14px;"><summary style="cursor:pointer;font-weight:700;font-size:13px;">Your reply</summary><div class="reply" style="margin-top:10px;">${Sim.esc(d.text || '')}</div></details>
         ${again}</div>`;

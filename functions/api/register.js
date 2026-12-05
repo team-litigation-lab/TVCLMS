@@ -19,7 +19,7 @@ export async function onRequestPost({ request, env }) {
 
     const { 
         firstName, mi, lastName, suffix, email, 
-        userType, username, password, trainingStartDate 
+        userType, username, password
     } = body;
 
     if (!firstName || !lastName || !email || !userType || !username || !password) {
@@ -38,13 +38,11 @@ export async function onRequestPost({ request, env }) {
         }, 400);
     }
 
-    let normalizedTrainingStartDate = null;
-    if (userType === 'Trainee') {
-        if (!trainingStartDate || !/^\d{4}-\d{2}-\d{2}$/.test(trainingStartDate) || isNaN(new Date(trainingStartDate).getTime())) {
-            return json({ success: false, error: 'Please enter a valid start of training date.' }, 400);
-        }
-        normalizedTrainingStartDate = trainingStartDate;
-    }
+    // Self-paced: a trainee's training starts the day they sign up. The form no longer asks for an Onboarding /
+    // Orientation Day or a Batch ID; the sign-up date (UTC) is kept as the start of training, and approval makes the
+    // account's internal batch value from it (update-status.js → nextBatchId), so it is stable and never typed. A
+    // trainingStartDate still sent by an older page is ignored.
+    const normalizedTrainingStartDate = userType === 'Trainee' ? new Date().toISOString().slice(0, 10) : null;
 
     // The Master Account has no users row, so the uniqueness check below would let its name through.
     if (String(username).trim().toLowerCase() === MASTER_USERNAME.toLowerCase()) {

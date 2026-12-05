@@ -133,7 +133,7 @@ function reviewBox(r){
 // The automated review's panel (also used on the trainer's screen). `notes`: the trainer's comment on each task, if any.
 function reviewHTML(g, notes){
   notes = notes || {};
-  return `<div class="cs-result ${g.passed ? "ok" : "bad"}"><div class="cs-score"><b>${g.pct}%</b><span>${g.passed ? "✅ Meets the attorney’s rules" : "Not yet"} · ${C.PASS}% passes · ${g.done} of ${g.items.length} tasks perfect</span></div>
+  return `<div class="cs-result ${g.passed ? "ok" : "bad"}"><div class="cs-score"><b>${g.pct}%</b><span>${g.passed ? "✅ Meets the attorney’s rules" : "Some things to fix"} · ${g.done} of ${g.items.length} tasks perfect</span></div>
     ${g.items.map(i => `<div class="cs-item ${i.perfect ? "ok" : "bad"}"><div class="cs-item-hd">${i.perfect ? "✓" : "✗"} <b>${e(i.title)}</b> <span>${i.pts} / ${i.weight}</span></div>
       ${i.perfect ? "" : `<ul>${i.checks.filter(c => !c.ok).map(c => `<li><b>${e(c.label)}:</b> ${e(c.why)}</li>`).join("")}</ul>`}${notes[i.id] ? `<div class="cs-tnote">👤 ${e(notes[i.id])}</div>` : ""}</div>`).join("")}
     ${g.extras.filter(x => x.why.length).length ? `<div class="cs-item bad"><div class="cs-item-hd">⚠ <b>Other events with problems</b></div><ul>${g.extras.filter(x => x.why.length).map(x => `<li><b>${e(x.title)}</b> (${C.DAYS[x.day].slice(0, 3)} ${hh(x.start)}): ${e(x.why.join("; "))}</li>`).join("")}</ul></div>` : ""}</div>`;
@@ -176,7 +176,7 @@ function renderPage(){
     <p class="cs-hint">The automated review checks your calendar against the attorney’s rules (conflicts, travel time, business hours, each task’s days and times) and tells you what to fix. Your trainer then adds their own feedback to what you submit.</p>
     <div id="csResultBox">${resultHTML()}</div>
     ${historyHTML()}
-    <div class="card cs-more"><b>🔗 Also graded for your trainer</b><p>The Portal’s Calendaring Sim is another week of scheduling conflicts. It opens in its own tab with your name and batch, so its score is saved for your trainer too.</p>
+    <div class="card cs-more"><b>🔗 Also graded for your trainer</b><p>The Portal’s Calendaring Sim is another week of scheduling conflicts. It opens in its own tab with your name, so its score is saved for your trainer too.</p>
       <a class="btn btn-ghost btn-sm" href="${e(portalHref())}" target="_blank" rel="noopener">Open the Portal’s Calendaring Sim ↗</a></div></div>`;
 }
 function portalHref(){ return PORTAL + "calendar.html"; }
@@ -389,11 +389,10 @@ const unreviewed = x => subsOf(x).filter(z => !x.d.reviews[subKey(z)]).length;
 function renderAdminScores(){
   if(!A.rows && !A.loading) loadAdmin();
   if(!A.rows) return `<div class="card" style="padding:24px;">Loading the calendars…</div>`;
-  const groups = {}; A.rows.forEach(x => { (groups[x.batch] = groups[x.batch] || []).push(x); });
-  const keys = Object.keys(groups).sort((a, b) => (a === "") - (b === "") || b.localeCompare(a, undefined, {numeric:true}));
+  const groups = {"": A.rows}, keys = [""];   // (one list, by name: the course is self-paced, no batches)
   return `<div class="card cs-admin"><h3>📅 Calendar Scores${FILT ? ` · ${e(C.trackOf(FILT).title)} (${e(C.trackOf(FILT).where)})` : ""}</h3>
     <p class="cs-hint">Each trainee’s calendars, with scores per trainee. Open a submission to see exactly what they built, the automated review against the attorney’s rules, and add your own feedback: a score out of 100, an overall comment and a comment on each task. They see your feedback on their Calendar Scheduler page. Scores from the Portal’s Calendaring Sim are saved on the Portal under program FT; any result it posts back shows here too.</p>
-    ${A.rows.length ? keys.map(b => `<section class="fp-batch"><div class="fp-batch-hd" onclick="FTCalAdmin.batch(${e(JSON.stringify(b))})">${A.closed[b] ? "▸" : "▾"} <b>📁 ${e(b ? "Batch " + b : "No batch set")}</b> <span class="fp-muted">${groups[b].length} trainee${groups[b].length === 1 ? "" : "s"}</span></div>
+    ${A.rows.length ? keys.map(b => `<section class="fp-batch"><div class="fp-batch-hd" onclick="FTCalAdmin.batch(${e(JSON.stringify(b))})">${A.closed[b] ? "▸" : "▾"} <b>📁 Trainees</b> <span class="fp-muted">${groups[b].length} trainee${groups[b].length === 1 ? "" : "s"}</span></div>
       ${A.closed[b] ? "" : groups[b].map(x => { const n = subsOf(x).length, u = unreviewed(x); return `<div class="fp-arow"><div class="fp-arow-hd" onclick="FTCalAdmin.row('${e(x.id)}')">${A.open[x.id] ? "▾" : "▸"} <b>${e(x.name)}</b>
         ${n ? `<span class="cs-pill ok">📤 ${n} submitted</span>` : `<span class="cs-pill">Not submitted</span>`}${scoresOf(x)}${u ? `<span class="cs-pill warn">${u} to review</span>` : n ? `<span class="cs-pill ok">All reviewed</span>` : ""}</div>
         ${A.open[x.id] ? detailHTML(x) : ""}</div>`; }).join("")}</section>`).join("")

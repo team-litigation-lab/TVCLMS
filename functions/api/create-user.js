@@ -4,12 +4,12 @@ import { json, requireSession, hashPassword, isUsernameTombstoned, logActivity, 
 //
 // Lets a signed-in trainer make an account for someone instead of sending them to the
 // registration page. The team is four trainers who each need their own sign-in rather than
-// sharing the Master Account, and a trainer who is already onboarding a batch should not have
-// to walk each person through registering themselves.
+// sharing the Master Account, and a trainer should not have to walk each person through
+// registering themselves.
 //
-// The account is made exactly as a self-registration is: status 'Pending', no Batch ID. It
-// lands in Master Control -> Registrations and an administrator approves it there, which is
-// what issues the Batch ID (api/update-status.js). So nothing here grants access on its own:
+// The account is made exactly as a self-registration is: status 'Pending'. It lands in Master
+// Control -> Registrations and an administrator approves it there (api/update-status.js, which
+// also fills the internal batch value nobody sees). So nothing here grants access on its own:
 // a trainer sets the account up, an approval turns it on.
 //
 // Validation is deliberately the same as the two places that already write these fields —
@@ -67,14 +67,12 @@ export async function onRequestPost({ request, env }) {
         return json({ success: false, error: 'Password must be at least 8 characters long (up to 128). Any characters are fine.' }, 400);
     }
 
-    // A trainee's start of training is what dates their batch when the registration is approved.
+    // Self-paced: a trainee's training starts the day the account is made (as at registration). A trainingStartDate
+    // sent by an older page is still accepted when it is a real date; nothing requires it.
     let trainingStartDate = null;
     if (userType === 'Trainee') {
         const d = String(body.trainingStartDate || '').trim();
-        if (!/^\d{4}-\d{2}-\d{2}$/.test(d) || isNaN(new Date(d).getTime())) {
-            return json({ success: false, error: 'Please enter a valid start of training date.' }, 400);
-        }
-        trainingStartDate = d;
+        trainingStartDate = (/^\d{4}-\d{2}-\d{2}$/.test(d) && !isNaN(new Date(d).getTime())) ? d : new Date().toISOString().slice(0, 10);
     }
 
     // The Master Account has no users row, so the uniqueness check below would let its name through.

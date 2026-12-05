@@ -327,7 +327,7 @@ export async function onRequestGet({ request, env }) {
         try {
             await ensureArchiveTable(env.TRAINING_DB);
             const row = await env.TRAINING_DB.prepare(`SELECT snapshot, archived_at, archived_by FROM progress_archive WHERE program = ? AND batch = ?`).bind(only, batchKey(snapBatch)).first();
-            if (!row) return json({ success: false, error: 'No archive for that batch.' }, 404, noStore);
+            if (!row) return json({ success: false, error: 'No archive for that group.' }, 404, noStore);
             return json({ success: true, program: only, batch: batchKey(snapBatch), archivedAt: row.archived_at, archivedBy: row.archived_by, trainees: JSON.parse(row.snapshot) }, 200, noStore);
         } catch (err) { return json({ success: false, error: err.message }, 500, noStore); }
     }
@@ -401,7 +401,7 @@ export async function onRequestPost({ request, env }) {
         try {
             await ensureArchiveTable(db);
             const row = await db.prepare(`SELECT snapshot FROM progress_archive WHERE program = ? AND batch = ?`).bind(program.id, batch).first();
-            if (!row) return json({ success: false, error: 'No archive for that batch.' }, 404, noStore);
+            if (!row) return json({ success: false, error: 'No archive for that group.' }, 404, noStore);
             const url = await toDrive(JSON.parse(row.snapshot));
             await logActivity(db, auth.session.username, auth.session.batchId, 'PROGRESS_BATCH_SAVED_TO_DRIVE', { program: program.id, batch });
             return json({ success: true, driveUrl: url }, 200, noStore);
@@ -417,7 +417,7 @@ export async function onRequestPost({ request, env }) {
         const archiving = action === 'ARCHIVE_BATCH';
         const members = recs.filter(([, v]) => batchKey(v.batch) === batch && (archiving ? !v.archived : !!v.archived));
         if (archiving) {
-            if (!members.length) return json({ success: false, error: 'Nobody active in that batch.' }, 404, noStore);
+            if (!members.length) return json({ success: false, error: 'Nobody active in that group.' }, 404, noStore);
             const fbKeys = new Set(await ctx.keys(p + 'feedback:', 'trainer feedback'));
             const fbById = {};
             (await ctx.getAll(members.map(([, v]) => p + 'feedback:' + v.id).filter(k => fbKeys.has(k)), 'trainer feedback'))

@@ -1,5 +1,5 @@
 // 🟢 Who's online (admins, on the Virtual Circle Training Hub): a pill beside the announcement's ✏️ Edit that counts who is signed in
-// right now, and opens a panel listing them in two groups: Trainers, then Trainees by batch (newest batch first). The data is
+// right now, and opens a panel listing them in two groups: Trainers, then Trainees, each by name. The data is
 // GET /api/heartbeat (admins only), the same list as Master Control's Monitoring tab: a row whose page last checked in within
 // the server's grace window (HEARTBEAT_GRACE_SECONDS in functions/_utils.js, 150 s) counts as online. The count refreshes
 // every 30 seconds, and the open panel with it.
@@ -8,8 +8,6 @@
     const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     const secsAgo = v => { if (!v) return null; const d = new Date(String(v).replace(' ', 'T') + (/[zZ]|[+-]\d\d:?\d\d$/.test(String(v)) ? '' : 'Z')); return isNaN(d) ? null : Math.max(0, Math.round((Date.now() - d) / 1000)); };
     const agoText = s => s === null ? '' : s < 60 ? 'just now' : Math.floor(s / 60) + ' min ago';
-    const label = id => (typeof window.batchLabel === 'function' ? window.batchLabel(id) : String(id || '').trim());
-    const cohort = id => (typeof window.batchCohort === 'function' ? window.batchCohort(id) : { key: label(id) || 'No Batch', sort: label(id) || '0' });
     let rows = [], timer = null;
 
     const css = `
@@ -40,13 +38,10 @@
     const byName = (a, b) => String(a.full_name || a.username).localeCompare(String(b.full_name || b.username));
 
     function panelHtml() {
-        const on = rows.filter(live), trainers = on.filter(r => r.user_type === 'Admin').sort(byName), trainees = on.filter(r => r.user_type !== 'Admin');
-        const groups = new Map();
-        trainees.forEach(r => { const c = cohort(r.batch_id); if (!groups.has(c.key)) groups.set(c.key, { key: c.key, sort: c.sort, list: [] }); groups.get(c.key).list.push(r); });
-        const batches = [...groups.values()].sort((a, b) => String(b.sort).localeCompare(String(a.sort)));
+        const on = rows.filter(live), trainers = on.filter(r => r.user_type === 'Admin').sort(byName), trainees = on.filter(r => r.user_type !== 'Admin').sort(byName);
         return `<div class="on-head"><b><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.5" fill="currentColor" stroke="none"/></svg>Online now</b><a href="/core.html#monitoring">Monitoring →</a><button type="button" class="on-x" aria-label="Close">✕</button></div>
             <h4><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3.5" width="18" height="11" rx="1.5"/><path d="M8 21l4-6.5 4 6.5"/></svg>Trainers <span>${trainers.length}</span></h4>${trainers.length ? `<ul>${trainers.map(item).join('')}</ul>` : '<p class="on-none">No trainer is online.</p>'}
-            <h4><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m22 9.5-10-5-10 5 10 5z"/><path d="M6 11.5V16c3.5 2.4 8.5 2.4 12 0v-4.5M22 9.5v5"/></svg>Trainees <span>${trainees.length}</span></h4>${batches.length ? batches.map(g => `<div class="on-batch">${esc(g.key)} · ${g.list.length}</div><ul>${g.list.sort(byName).map(item).join('')}</ul>`).join('') : '<p class="on-none">No trainee is online.</p>'}`;
+            <h4><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m22 9.5-10-5-10 5 10 5z"/><path d="M6 11.5V16c3.5 2.4 8.5 2.4 12 0v-4.5M22 9.5v5"/></svg>Trainees <span>${trainees.length}</span></h4>${trainees.length ? `<ul>${trainees.map(item).join('')}</ul>` : '<p class="on-none">No trainee is online.</p>'}`;
     }
     function draw() {
         const btn = document.getElementById('on-btn'), pop = document.getElementById('on-pop'); if (!btn) return;

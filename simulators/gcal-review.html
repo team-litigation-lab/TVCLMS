@@ -162,7 +162,7 @@ function paintList() {
     else {
         const rows = R.list.filter(r => !R.track || r.track === R.track);
         html = rows.length ? rows.map(r => `<button type="button" class="rv-row ${r.id === R.open ? 'on' : ''} ${r._new ? 'new' : ''}" data-id="${esc(r.id)}"${r.id === R.open ? ' aria-current="true"' : ''}>
-            <span class="rv-blk"><b>${esc(r.name || r.username)}</b>${r.batch ? ` <span class="rv-sub">· ${esc(r.batch)}</span>` : ''}</span>
+            <span class="rv-blk"><b>${esc(r.name || r.username)}</b></span>
             <span class="rv-sub rv-blk">${esc(when(r.submittedAt))} · ${esc(TRACKS[r.track] || r.track)}${r.checkScore != null ? ' · check ' + esc(r.checkScore) + '%' : ''}</span>
             <span class="rv-blk" style="margin-top:4px">${chip(r)}</span></button>`).join('')
             : R.list.length ? `<p class="rv-none">No ${esc(TRACKS[R.track] || R.track)} submissions. <button type="button" class="btn btn-ghost" data-a="all-tracks">Show all tracks</button></p>`
@@ -289,7 +289,7 @@ function paintRow(prev) {
         return;
     }
     el.innerHTML = `<div class="rv-card">
-        <div class="rv-top"><div><h2 id="rv-title" tabindex="-1">${esc(r.name || r.username)}</h2><div class="rv-sub">${r.batch ? esc(r.batch) + ' · ' : ''}${esc(TRACKS[r.track] || r.track)} · submitted ${esc(when(r.submittedAt))}${r.checkScore != null ? ` · automated check <b>${esc(r.checkScore)}%</b>` : ''}</div></div><span id="rv-chip">${chip(r)}</span></div>
+        <div class="rv-top"><div><h2 id="rv-title" tabindex="-1">${esc(r.name || r.username)}</h2><div class="rv-sub">${esc(TRACKS[r.track] || r.track)} · submitted ${esc(when(r.submittedAt))}${r.checkScore != null ? ` · automated check <b>${esc(r.checkScore)}%</b>` : ''}</div></div><span id="rv-chip">${chip(r)}</span></div>
         <h3>📅 The trainee’s calendar</h3><div id="rv-wk">${part(weekHtml, r.calendar && r.calendar.week)}</div>
         ${part(checkHtml, r.calendar)}
         ${part(calHtml, r.calendar)}

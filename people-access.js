@@ -17,10 +17,10 @@
         const list = document.getElementById('users-list');
         if (!users || !pa || !list || document.getElementById('pa-accounts')) return;
         const sec = document.createElement('section'); sec.id = 'pa-accounts'; sec.className = 'pa-accounts';
-        sec.innerHTML = '<div class="mc-section-sub"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14a6.5 6.5 0 0 1 3.5 6"/></svg>Accounts: every login, trainers first, then by batch · Edit, Suspend, Restore or Revoke the whole account</div>';
+        sec.innerHTML = '<div class="mc-section-sub"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14a6.5 6.5 0 0 1 3.5 6"/></svg>Accounts: every login, trainees by name, trainers on their own · Edit, Suspend, Restore or Revoke the whole account</div>';
         const sweep = document.getElementById('users-revoked-sweep-btn');
         if (sweep && sweep.parentElement && sweep.parentElement !== users) sec.appendChild(sweep.parentElement);
-        // 🧹 both revoked-trainee clean-ups side by side: Program Access's "Clear revoked trainees from every program's scorecards" joins
+        // 🧹 both revoked-trainee clean-ups side by side: Program Access's "Clear revoked trainees from every program's records" joins
         // the Accounts' "Wipe revoked trainees from every program" here (its id is unchanged, so app.js's paFtSweep still finds it)
         const clear = document.getElementById('pa-ft-sweep-btn');
         if (clear && clear.parentElement && clear.parentElement.parentElement === pa) sec.appendChild(clear.parentElement);

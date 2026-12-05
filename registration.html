@@ -53,14 +53,6 @@
                         <option value="Admin">Admin / Trainer</option>
                     </select>
                 </div>
-                <!-- The Batch ID is the date of the trainee's Onboarding / Orientation Day (B + MMDDYY, nextBatchId in
-                     functions/_utils.js), so the date is asked for by that name, and the Batch ID it makes is shown as they pick it. -->
-                <div class="reg-batch-box" id="reg-training-date-wrap">
-                    <div class="field"><label for="reg-training-date">Onboarding / Orientation Day</label><input type="date" id="reg-training-date" autocomplete="off" oninput="regBatchPreview()" onchange="regBatchPreview()">
-                        <p class="field-hint">The day of your <b>Onboarding / Orientation</b> session, the very first day with your batch. Not the day you register, and not your first lesson.</p></div>
-                    <div class="field"><label for="reg-batchid">Your Batch ID</label><input type="text" id="reg-batchid" autocomplete="off" readonly placeholder="Pick your Onboarding / Orientation Day above" disabled>
-                        <p class="field-hint">Made from that date: <b>B</b> + month, day, year. Onboarding on November 24, 2026 is <b>B112426</b>. It is confirmed when your registration is approved.</p></div>
-                </div>
                 <div class="field"><label>Username</label><input type="text" id="reg-username" autocomplete="off" data-allow="alnum-underscore" placeholder="Choose a username"></div>
                 <div class="field">
                     <label>Password</label>
@@ -92,14 +84,5 @@
 <script src="/portal-nav.js"></script>
 <script src="app.js"></script>
 <script src="portal.js"></script>
-<script>
-    onRegUserTypeChange();   // show the Onboarding Day field for the default (Trainee)
-    // The Batch ID the picked Onboarding / Orientation Day makes: B + MMDDYY, the same as the server gives on approval.
-    function regBatchPreview() {
-        const v = (document.getElementById('reg-training-date') || {}).value || '', out = document.getElementById('reg-batchid');
-        const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v);
-        if (out) out.value = m ? 'B' + m[2] + m[3] + m[1].slice(-2) : '';
-    }
-</script>
 </body>
 </html>
