@@ -1,6 +1,6 @@
 # Training programs: what every program must do
 
-Every LSH training program (Foundational, EA / PA, Case Management, PD Claims, Medsum & Demand, Lien Negotiator, Closing Specialist, and
+Every Virtual Circle training program (Foundational, EA / PA, Case Management, PD Claims, Medsum & Demand, Lien Negotiator, Closing Specialist, and
 every program built after them) is its own Cloudflare Worker. Its records are kept in the **shared course KV**, which the
 Portal reads as `COURSE_KV`. When a trainer revokes a trainee on the Portal, the revocation has to reach every
 program's scorecards. This file is the contract that makes that work. **A new program follows all of it before it goes live.**
@@ -49,7 +49,7 @@ program's scorecards. This file is the contract that makes that work. **A new pr
 **a. After `listAll`** (every roster, Batch Sheet, ranking and scorecard is built from `listAll`):
 
 ```js
-/* ---------- 🚫 trainees whose access the LSH Training Portal closed ----------
+/* ---------- 🚫 trainees whose access the Virtual Circle Training Portal closed ----------
    access:blocked = {ids: {"<trainee id>": {why: "offboarded", name, batch, at, by: "portal", reason, portalUser}}}, written by the
    Portal (functions/_ft-block.js programBlock / programUnblock). A trainee on it leaves every list here (listAll drops every key of
    theirs), isn't signed in from a Portal ticket, and a session they already hold reads only their own record, shown not approved. */

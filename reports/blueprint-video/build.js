@@ -1,4 +1,4 @@
-// Builds the LSH Nexus blueprint video: node build.js
+// Builds the Virtual Circle Nexus blueprint video: node build.js
 // Renders each scene in scenes.js to a 1920x1080 PNG (Playwright), times it from its voice-over
 // (~150 words a minute plus a pause), and stitches LSH_Nexus_Blueprint.mp4 with ffmpeg.
 // Also writes the voice-over script (VOICEOVER_SCRIPT.md) and captions (LSH_Nexus_Blueprint.srt).
@@ -144,7 +144,7 @@ function html(s, i) {
     // Voice-over script and captions, on the same timings.
     const ts = (t, sep) => { const h = Math.floor(t / 3600), m = Math.floor(t % 3600 / 60), sec = Math.floor(t % 60), ms = Math.round((t % 1) * 1000);
         return sep === ',' ? `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(sec).padStart(2, '0')},${String(ms).padStart(3, '0')}` : `${m}:${String(sec).padStart(2, '0')}`; };
-    let t = 0, md = `# LSH Nexus Blueprint — voice-over script\n\nVideo: \`LSH_Nexus_Blueprint.mp4\` (1920×1080, silent track). Each slide is timed for the narration below at an easy pace (~150 words a minute). Read each block while its slide is on screen.\n\n`, srt = '';
+    let t = 0, md = `# Virtual Circle Nexus Blueprint — voice-over script\n\nVideo: \`LSH_Nexus_Blueprint.mp4\` (1920×1080, silent track). Each slide is timed for the narration below at an easy pace (~150 words a minute). Read each block while its slide is on screen.\n\n`, srt = '';
     const plain = x => x.replace(/&amp;/g, '&').replace(/<[^>]+>/g, '');
     scenes.forEach((s, i) => {
         md += `## ${ts(t)} – ${ts(t + s.dur)} · Slide ${i}: ${plain(s.title)}${s.section ? ` _(${s.section})_` : ''}\n\n${s.vo}\n\n`;

@@ -1,7 +1,7 @@
 import { json, requireSession, sameSecret, canonicalBatch } from '../_utils.js';
 
 // Graded calls from the Call Simulator, and graded text conversations from the CMS's 💬 Client Messaging (kind: 'message'),
-// so they count in the trainee's course. Every Call Simulator is LSH Ring Channel's
+// so they count in the trainee's course. Every Call Simulator is Virtual Circle Ring Channel's
 // (the training phone: the Portal's /api/launch?tool=ringchannel&to=calls opens it), and Ring Channel sends each graded
 // call here, server to server, with the shared secret of the AI gateway (?via=ringchannel). The CMS's older Call Simulator
 // panel sends them the same way (via=cms), so calls taken there still count.

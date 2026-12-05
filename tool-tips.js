@@ -1,14 +1,14 @@
-// 🧭 What each tool is for, on a hover: the LSH Academy Index's tool banners (LSH Atlas, LSH Elev8, LSH CommX, LSH CaseWorX)
+// 🧭 What each tool is for, on a hover: the Virtual Circle Academy Index's tool banners (Virtual Circle Atlas, Virtual Circle Elev8, Virtual Circle CommX, Virtual Circle CaseWorX)
 // show a small card in the banners' own elite design (navy, a gold rule, the tool's icon and name) with the overview that was
 // only in the banner's title. The banners clip what overflows them, so the card is one element on the page, placed under the
 // banner pointed at (or above it when there's no room below). A keyboard focus shows it too; the native title tooltip is
 // moved to data-tip so the two don't show at once.
 (function () {
     const MORE = {   // a line on what to open it for, after the overview
-        'LSH Atlas': 'Open it to look up an SOP or a how-to before you ask.',
-        'LSH Elev8': 'Open it to practice a task in a simulator and get a scored debrief.',
-        'LSH CommX': 'Open it for your mock calls: answer, take the note, get reviewed.',
-        'LSH CaseWorX': 'Open it to work a mock case file in the practice CMS.'
+        'Virtual Circle Atlas': 'Open it to look up an SOP or a how-to before you ask.',
+        'Virtual Circle Elev8': 'Open it to practice a task in a simulator and get a scored debrief.',
+        'Virtual Circle CommX': 'Open it for your mock calls: answer, take the note, get reviewed.',
+        'Virtual Circle CaseWorX': 'Open it to work a mock case file in the practice CMS.'
     };
     let tip = null, on = null;
     const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));

@@ -1,4 +1,4 @@
-/* LSH Nexus — Master Control: 🧭 Dashboard & Directory, and the ⓘ How to use pop-outs (core.html, admins only).
+/* Virtual Circle Nexus — Master Control: 🧭 Dashboard & Directory, and the ⓘ How to use pop-outs (core.html, admins only).
    - #ov-directory: every admin feature in one table, grouped by job (the same groups and order as the admin menu on the left),
      with what it is for, its live status (mirrored from the KPI strip and the menu badges that app.js / portal.js keep current),
      an Open button and a ⓘ pop-out with step-by-step instructions.
@@ -31,7 +31,7 @@
           steps: ['Open Log-in Approvals: trainers are listed first, then trainees by the batch they will join (oldest first).', 'Check the name, email and Onboarding / Orientation Day (it makes the Batch ID).', 'Press Approve (the Batch ID is issued) or Deny.', 'Need an account for someone? Use + Create account at the top right.'] },
         { g: 'people', id: 'program-access', hidden: true, icon: '🔑', name: 'Program Access & Accounts', go: { fn: 'openAccessRequests' }, stat: () => count('access-req-badge-side', 'waiting', true),
           what: 'Trainees asking to open a program or tool (Approve or Deny), and one program for one trainee: Grant, ⏸ Suspend, ▶ Restore, Revoke.',
-          steps: ['Waiting requests are listed under 🙋 Access Requests: each row names the trainee, batch and program; press Approve or Deny (their LSH Academy Index updates within seconds).',
+          steps: ['Waiting requests are listed under 🙋 Access Requests: each row names the trainee, batch and program; press Approve or Deny (their Virtual Circle Academy Index updates within seconds).',
                   'Search for the trainee by name, username or batch.', 'Grant opens a program; ⏸ Suspend pauses it (nothing removed); ▶ Restore gives back what they had; Revoke closes it (they can request again).', 'Suspending or revoking takes them off that program’s sheets and scorecards; granting brings them back.', 'For the whole account at once, use Users & Accounts instead.'] },
         { g: 'people', id: 'users', hidden: true, icon: '👥', name: 'Users & Accounts', go: { mc: 'users' }, stat: () => count('admin-stat-total-users', 'accounts'),
           what: 'Whole accounts: edit details, suspend, restore or revoke.',
@@ -59,12 +59,12 @@
         { g: 'content', id: 'admin-lectures', hidden: true, icon: '🎬', name: 'Manage Lectures', go: { view: 'admin-lectures' }, stat: () => '',
           what: 'Embed and manage recorded lectures.',
           steps: ['Open Manage Lectures.', 'Press Embed Recorded Lecture and paste the video link.', 'Give it a title; trainees see it under Recorded Lectures.'] },
-        { g: 'content', id: 'index', hidden: true, icon: '🎓', name: 'LSH Academy Index', go: { href: '/programs.html' }, stat: () => '',
+        { g: 'content', id: 'index', hidden: true, icon: '🎓', name: 'Virtual Circle Academy Index', go: { href: '/programs.html' }, stat: () => '',
           what: 'Every program and track, as trainees see it. Approve waiting requests at the top.',
-          steps: ['Open LSH Academy Index.', 'Enter Program opens a program as an admin.', '👁 Switch view shows it exactly as a trainee sees it.'] },
-        { g: 'content', id: 'atlas', icon: '📚', name: 'LSH Atlas', go: { href: '/api/launch?tool=kb' }, stat: () => '',
+          steps: ['Open Virtual Circle Academy Index.', 'Enter Program opens a program as an admin.', '👁 Switch view shows it exactly as a trainee sees it.'] },
+        { g: 'content', id: 'atlas', icon: '📚', name: 'Virtual Circle Atlas', go: { href: '/api/launch?tool=kb' }, stat: () => '',
           what: 'The knowledge base: review VA posts and manage articles.',
-          steps: ['Open LSH Atlas (you are signed in from here).', 'Review posts waiting for approval.', 'Edit or publish articles.'] },
+          steps: ['Open Virtual Circle Atlas (you are signed in from here).', 'Review posts waiting for approval.', 'Edit or publish articles.'] },
         // 🛰 Online & Activity, one row: Who's Online and Activity Logs (online-activity.js); their own rows stay, hidden, for each panel's bar and ⓘ How to use
         { g: 'monitor', id: 'online-activity', icon: '🛰', name: 'Online & Activity', go: { fn: 'openOnlineActivity' }, stat: () => count('admin-stat-online', 'online'),
           what: 'Who is signed in right now (and what they are viewing), and the audit trail of uploads, gradings and submissions: one place, two tabs.',
@@ -79,7 +79,7 @@
           what: 'Ticker announcement, full-screen alert, or an instant ping.',
           steps: ['Announcement: type it and press 📢 Broadcast (it scrolls in the top bar).', 'Alert: covers every screen until stopped or expired. Set text, color, duration, then ⚠ Set Alert.', 'Ping: pick users (or All) and send a toast with a loud tone.'] },
         { g: 'monitor', id: 'ai-usage', icon: '🤖', name: 'AI Usage', go: { href: '/api/ai-usage' }, stat: () => '',
-          what: 'Today’s use of the shared AI budget every LSH platform draws on, flow by flow (the same page as System Management → AI Usage Monitoring).',
+          what: 'Today’s use of the shared AI budget every Virtual Circle platform draws on, flow by flow (the same page as System Management → AI Usage Monitoring).',
           steps: ['Open AI Usage.', 'Read today’s requests and tokens for each call flow, then the last 7 days.'] },
         { g: 'people', id: 'password', hidden: true, icon: '🔐', name: 'Admin Password Check', go: { mc: 'access' }, stat: () => '',   // (now part of Site Lock & Admin Password)
           what: 'Does every platform accept the admin password?',

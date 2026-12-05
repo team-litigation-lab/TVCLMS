@@ -24,7 +24,7 @@
 
     // the admin's button
     window.refreshEveryone = async function () {
-        if (!window.confirm('Reload the LSH Portal and every LSH program for everyone who has one open now?\n\nOpen Portal pages reload the latest version within about 20 seconds, program pages within about 30. Nobody is signed out; anyone on a call or typing reloads once they finish.')) return;
+        if (!window.confirm('Reload the Virtual Circle Portal and every Virtual Circle program for everyone who has one open now?\n\nOpen Portal pages reload the latest version within about 20 seconds, program pages within about 30. Nobody is signed out; anyone on a call or typing reloads once they finish.')) return;
         const b = document.getElementById('refresh-all-btn'); if (b) b.disabled = true;
         try {
             const res = await fetch('/api/site-state', { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'REFRESH_ALL' }) });

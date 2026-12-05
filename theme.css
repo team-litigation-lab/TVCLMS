@@ -1,5 +1,5 @@
 /* ============================================================================
-   LSH Nexus — gradient / futuristic accent layer.
+   Virtual Circle Nexus — gradient / futuristic accent layer.
 
    Loaded LAST on every page, after that page's own stylesheet and its inline
    <style>, so these rules win on source order without needing !important or
@@ -9,7 +9,7 @@
    Deliberately an accent layer, not a repaint. It only touches the surfaces a
    gradient actually reads on — dark bars and heroes, primary buttons, cards,
    chips and pills — and never body text, form fields or page backgrounds, so
-   contrast is unchanged everywhere it matters and LSH Academy Index's
+   contrast is unchanged everywhere it matters and Virtual Circle Academy Index's
    photo backdrop still shows through as it did.
    ========================================================================= */
 
@@ -18,7 +18,7 @@
        blue so a gradient has somewhere to travel. */
     --g-navy: linear-gradient(135deg, #0b1f5e 0%, #1e40af 58%, #2563eb 100%);
     --g-navy-soft: linear-gradient(135deg, #1e3a8a 0%, #2347b8 60%, #2563eb 100%);
-    /* LSH gold (the Academy Index's tool-banner gold, light at the top to deep gold at the foot): every accent button
+    /* Virtual Circle gold (the Academy Index's tool-banner gold, light at the top to deep gold at the foot): every accent button
        (Open, the primary buttons, the active nav pill) is gold with dark text, so it keeps its contrast wherever the gradient lands.
        (It was orange into amber.) */
     --g-accent: linear-gradient(180deg, #fde7b0 0%, #f5c451 50%, #e0a43a 100%);
@@ -418,8 +418,8 @@ body.portal-bg-dark {
 }
 
 /* ============================================================================
-   ECOSYSTEM LAYER — one design language across LSH Academy Index, LSH Elev8,
-   LSH Atlas, LSH CommX, LSH CaseWorX and every portal page.
+   ECOSYSTEM LAYER — one design language across Virtual Circle Academy Index, Virtual Circle Elev8,
+   Virtual Circle Atlas, Virtual Circle CommX, Virtual Circle CaseWorX and every portal page.
 
    Visual only. Nothing here sets a font family, weight or size, and nothing
    changes a link, a route or a word of copy: it standardises the surfaces
@@ -658,7 +658,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 /* ---------- the standard footer (portal-nav.js adds it to every page) ---------- */
 /* One copyright line, the same on every page: a solid navy bar with the orange
    line along its top, the text large and light enough to read at a glance.
-   flex-shrink:0 so a page laid out as one full-height column (LSH Academy
+   flex-shrink:0 so a page laid out as one full-height column (Virtual Circle Academy
    Index, the dashboard) keeps it whole at the foot of the screen. */
 .lsh-footer {
     position: relative; z-index: 2; flex-shrink: 0;
@@ -686,7 +686,7 @@ body.auth-uni[data-role="register"] .auth-form-side { padding-bottom: 48px; }
 @media print { .lsh-footer { background: none; color: #334155; border-top: 1px solid #cbd5e1; } }
 
 /* ---------- the logo in the hero card, and one slim top bar ---------- */
-/* The standard LSH logo leads each page's hero card (portal-nav.js puts it there), at one size everywhere, straight on
+/* The standard Virtual Circle logo leads each page's hero card (portal-nav.js puts it there), at one size everywhere, straight on
    the hero with no plate behind it. It sits at
    the hero's left edge, centred top to bottom, and the hero's own content moves over by the logo's width: nothing
    inside the hero is rearranged, and the hero is at least as tall as the logo. */
@@ -711,11 +711,11 @@ body.auth-uni[data-role="register"] .auth-form-side { padding-bottom: 48px; }
 }
 
 /* One compact top bar on every page. Where the hero carries the logo the bar drops it (and the slate panel that
-   was there to light it); LSH Academy Index, with no hero, keeps a smaller logo in the same slim bar. */
+   was there to light it); Virtual Circle Academy Index, with no hero, keeps a smaller logo in the same slim bar. */
 .sim-top, .idx-top { padding-top: 8px; padding-bottom: 8px; min-height: 60px; align-items: center; }
 body.lsh-logo-in-hero .sim-top .sim-brand img { display: none; }
 body.lsh-logo-in-hero .sim-top .sim-brand { gap: 0; }
-/* The one LSH logo is the one made for dark backgrounds (white outline and wordmark), so the light slate panel the
+/* The one Virtual Circle logo is the one made for dark backgrounds (white outline and wordmark), so the light slate panel the
    bars used to light the old logo goes everywhere, the landing page's nav included. */
 .sim-top::before, .idx-top::before, nav::before { display: none !important; }
 .sim-top .sim-brand img { height: 42px; }

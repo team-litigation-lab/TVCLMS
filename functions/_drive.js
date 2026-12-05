@@ -9,7 +9,7 @@
 //   GDRIVE_SA_KEY          its private key, the "private_key" value from the JSON key file
 //   GDRIVE_ARCHIVE_FOLDER  id of the Shared Drive (or a folder in it) that holds the archives;
 //                          the service account must be a Content manager there
-// Layout: <root>/LSH Training Archives/<Program>/Batch <batch>/ with a CSV and a JSON per archive.
+// Layout: <root>/Virtual Circle Training Archives/<Program>/Batch <batch>/ with a CSV and a JSON per archive.
 
 const TOKEN_URL = 'https://oauth2.googleapis.com/token';
 const API = 'https://www.googleapis.com/drive/v3/files';
@@ -83,7 +83,7 @@ export function batchCsv(programLabel, batch, trainees) {
 // holds the batch and the people who left it. Returns the file's link.
 export async function saveUserRecordsToDrive(env, { programLabel, batch, name, username, records, revokedBy }) {
     const token = await accessToken(env);
-    const root = await folder(token, 'LSH Training Archives', env.GDRIVE_ARCHIVE_FOLDER);
+    const root = await folder(token, 'Virtual Circle Training Archives', env.GDRIVE_ARCHIVE_FOLDER);
     const prog = await folder(token, programLabel || 'All programs', root.id);
     const dir = await folder(token, `Batch ${batch || 'none'}`, prog.id);
     const stamp = new Date().toISOString().slice(0, 16).replace('T', ' ').replace(':', '');
@@ -118,7 +118,7 @@ export function userCsv(name, username, r) {
 // Saves one archived batch; returns the batch folder's link.
 export async function saveBatchToDrive(env, { programLabel, batch, trainees, archivedBy }) {
     const token = await accessToken(env);
-    const root = await folder(token, 'LSH Training Archives', env.GDRIVE_ARCHIVE_FOLDER);
+    const root = await folder(token, 'Virtual Circle Training Archives', env.GDRIVE_ARCHIVE_FOLDER);
     const prog = await folder(token, programLabel, root.id);
     const dir = await folder(token, `Batch ${batch}`, prog.id);
     const stamp = new Date().toISOString().slice(0, 16).replace('T', ' ').replace(':', '');

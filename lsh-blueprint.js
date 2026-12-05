@@ -1,5 +1,5 @@
 /* =========================================================
-   🧭 LSH BLUEPRINT — the same file on every LSH platform (change it in one, copy it to all)
+   🧭 Virtual Circle BLUEPRINT — the same file on every Virtual Circle platform (change it in one, copy it to all)
    A full-screen slide deck that explains a platform, in two versions (three where a platform has an Admin deck):
    - the Trainee blueprint, for trainees;
    - the Trainer blueprint, for admins only;
@@ -12,11 +12,11 @@
    deploy always gives an up-to-date PDF.
 
    Each platform sets window.LSH_BLUEPRINT (its blueprint-content.js) before or after this file:
-     product   the platform's name on the cover, e.g. "LSH CaseWorX"
-     site      the footer line, e.g. "LSH CaseWorX"
+     product   the platform's name on the cover, e.g. "Virtual Circle CaseWorX"
+     site      the footer line, e.g. "Virtual Circle CaseWorX"
      file      the PDF file name's start, e.g. "LSH_CMS" → LSH_CMS_Blueprint_Trainee.pdf
-     logo      an image for the navy cover band (the white-lettered LSH logo, or with brand: the LSH mark)
-     brand     optional: the name shown as real text under the logo, e.g. "Legal Support Help" (sharp at any
+     logo      an image for the navy cover band (the white-lettered Virtual Circle logo, or with brand: the Virtual Circle mark)
+     brand     optional: the name shown as real text under the logo, e.g. "The Virtual Circle" (sharp at any
                size; a name drawn into the logo image blurs when it's scaled down)
      trainee   { sub, slides } or null      trainer   { sub, slides } or null
      admin     { sub, slides } or null (optional), shown only when canAdmin() returns true
@@ -180,8 +180,8 @@
             return `<div class="lbp-cover">
                 <div class="lbp-cover-top">
                     ${c.logo && c.brand ? `<div class="lbp-brand" role="img" aria-label="${esc(c.brand)}"><img src="${esc(c.logo)}" alt=""><div class="lbp-brand-name">${esc(c.brand)}</div></div>`
-                      : c.logo ? `<img src="${esc(c.logo)}" alt="Legal Support Help" class="lbp-cover-logo">` : ''}
-                    <div><div class="lbp-kicker">${esc(d.name)}</div><h1>${esc(c.product || 'LSH Platform')}</h1></div>
+                      : c.logo ? `<img src="${esc(c.logo)}" alt="The Virtual Circle" class="lbp-cover-logo">` : ''}
+                    <div><div class="lbp-kicker">${esc(d.name)}</div><h1>${esc(c.product || 'Virtual Circle Platform')}</h1></div>
                 </div>
                 <div class="lbp-cover-body">
                     <p class="lbp-cover-sub">${esc(d.sub || '')}</p>
@@ -398,7 +398,7 @@
             } catch (e) { /* the cover works without it */ }
         } else if (logo) { try { const f = fitImage(doc, logo, 136, 85); doc.addImage(logo, imgType(logo), M, 32 + (85 - f.h) / 2, f.w, f.h); tx = M + f.w + 20; } catch (e) { /* the cover works without it */ } }
         font(11, 'bold', ORANGE); doc.text(clean(d.name).toUpperCase(), tx, 70, { charSpace: 1.2 });
-        font(26, 'bold', [255, 255, 255]); doc.text(clean(c.product || 'LSH Platform'), tx, 102);
+        font(26, 'bold', [255, 255, 255]); doc.text(clean(c.product || 'Virtual Circle Platform'), tx, 102);
         font(13, 'normal', INK); doc.text(doc.splitTextToSize(clean(d.sub || ''), W - 2 * M), M, 190);
         font(10, 'bold', MUTED); doc.text('CONTENTS', M, 228, { charSpace: 1 });
         const half = Math.ceil(d.slides.length / 2), colW = (W - 2 * M - 30) / 2;
@@ -476,7 +476,7 @@
             }
             footer(k + 1);
         });
-        doc.setProperties({ title: clean(`${c.site || 'LSH'} ${d.name}`), subject: clean(`How ${c.product || 'the platform'} works · ${stamp}`), creator: clean(c.site || 'LSH') });
+        doc.setProperties({ title: clean(`${c.site || 'TVC'} ${d.name}`), subject: clean(`How ${c.product || 'the platform'} works · ${stamp}`), creator: clean(c.site || 'TVC') });
         return doc;
     }
 
@@ -501,7 +501,7 @@
         try {
             if (btn) { btn.disabled = true; btn.textContent = '⏳ Making the PDF…'; }
             const doc = await makeDoc(key);
-            const name = `${cfg().file || 'LSH'}_Blueprint_${FILES[key] || 'Trainee'}.pdf`;
+            const name = `${cfg().file || 'TVC'}_Blueprint_${FILES[key] || 'Trainee'}.pdf`;
             doc.save(name);
             return { name, pages: doc.getNumberOfPages(), version };
         } catch (e) {

@@ -11,7 +11,7 @@ import { onRequestGet as pendingRegs } from './pending-registrations.js';
 //   pending    registrations waiting for approval, for the ⏳ approval popup (GET /api/pending-registrations;
 //              only with ?pending=1, which portal.js sends for a signed-in trainer; null for anyone else)
 // portal.js asks every 20 s (every 60 s in a background tab). Every request that runs a Function counts
-// toward the Cloudflare account's monthly requests (shared by every LSH site), and this used to be three
+// toward the Cloudflare account's monthly requests (shared by every Virtual Circle site), and this used to be three
 // requests every 3 s from every open page.
 export async function onRequestGet(context) {
     const qs = new URL(context.request.url).searchParams;

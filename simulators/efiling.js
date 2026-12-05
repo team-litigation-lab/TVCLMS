@@ -1,4 +1,4 @@
-/* LSH Nexus — Court E-Filing simulator.
+/* Virtual Circle Nexus — Court E-Filing simulator.
    Two kinds of e-filing, as US courts run them:
    - Federal (CM/ECF style): category → event → case → filer → the entry it refers to →
      main document and attachments → docket text → submit → Notice of Electronic Filing.

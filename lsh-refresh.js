@@ -1,4 +1,4 @@
-// 🔄 Refresh everyone's Portal and programs, on a program's own site. Every LSH program loads this from the Portal
+// 🔄 Refresh everyone's Portal and programs, on a program's own site. Every Virtual Circle program loads this from the Portal
 // (<script src="https://cm-training-activity.pages.dev/lsh-refresh.js" defer>). It asks the Portal every 30 seconds when an
 // admin last pressed the button (functions/api/refresh-signal.js); when that changes, the page reloads the latest version of itself,
 // with nobody signed out. A copy opened from an old deployment's own address (<id>.<project>.pages.dev) moves to the live site.

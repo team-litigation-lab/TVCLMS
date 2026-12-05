@@ -62,7 +62,7 @@
         rows.forEach(p => { const c = cohort(p.batch); if (!groups.has(c.key)) groups.set(c.key, { key: c.key, sort: c.sort, list: [] }); groups.get(c.key).list.push(p); });
         const batches = [...groups.values()].sort((a, b) => String(b.sort).localeCompare(String(a.sort)));
         const progs = state.programs;
-        const head = `<tr><th>Trainee</th>${progs.map(p => `<th title="${esc(p.label)}">${esc(SHORT[p.id] || p.label)}</th>`).join('')}<th title="LSH Elev8 simulator runs saved to the Portal">Simulators</th><th title="Activities graded on the Portal">Portal work</th><th>Overall</th></tr>`;
+        const head = `<tr><th>Trainee</th>${progs.map(p => `<th title="${esc(p.label)}">${esc(SHORT[p.id] || p.label)}</th>`).join('')}<th title="Virtual Circle Elev8 simulator runs saved to the Portal">Simulators</th><th title="Activities graded on the Portal">Portal work</th><th>Overall</th></tr>`;
         const line = p => `<tr><td class="gr-name">${esc(p.name)}</td>${progs.map(x => cell(p.programs[x.id])).join('')}
             <td>${p.sims ? `<b class="gr-s ${tone(p.sims.avg)}">${pct(p.sims.avg)}</b><small>${p.sims.runs} run${p.sims.runs === 1 ? '' : 's'}</small>` : '<span class="gr-na">—</span>'}</td>
             <td>${p.work ? `<b class="gr-s ${tone(p.work.avg)}">${pct(p.work.avg)}</b><small>${p.work.graded}/${p.work.submitted} graded</small>` : '<span class="gr-na">—</span>'}</td>

@@ -1,7 +1,7 @@
-/* LSH Nexus — shared navigation.
-   Every portal page shows the same links (Home, LSH Academy Index, Blueprint)
-   plus a Back button. LSH Elev8 and LSH Atlas aren't in the top bar:
-   they open from the Home page and LSH Academy Index. Portal pages open in the
+/* Virtual Circle Nexus — shared navigation.
+   Every portal page shows the same links (Home, Virtual Circle Academy Index, Blueprint)
+   plus a Back button. Virtual Circle Elev8 and Virtual Circle Atlas aren't in the top bar:
+   they open from the Home page and Virtual Circle Academy Index. Portal pages open in the
    same tab; only the training programs themselves (separate sites) open in a new tab.
    The Home / 🏠 Main Portal button is left out where the page's own Back button already
    goes to the landing page: two buttons for one destination is one too many.
@@ -10,22 +10,22 @@
    Referrals · Switch view · Logout. Everything else is on the System Management page (system.html).
    Every link to the landing page carries ?stay=1 (.github/scripts/front-door.mjs checks it). The landing
    page itself is never redirected now: functions/_middleware.js sends a signed-in person on to the
-   LSH Academy Index only from the two sign-in pages, and ?stay=1 is what keeps a sign-in page on
+   Virtual Circle Academy Index only from the two sign-in pages, and ?stay=1 is what keeps a sign-in page on
    screen (right after logging out). */
 const PortalNav = {
     LINKS: [
         ['home', '/index.html?stay=1', 'Home'],
-        ['directory', '/programs.html', 'LSH Academy Index'],
+        ['directory', '/programs.html', 'Virtual Circle Academy Index'],
         ['orient', '/blueprint.html', '🧭 Blueprint']
     ],
-    // Inside a course's frame, only the way back to the LSH Elev8 hub makes sense.
+    // Inside a course's frame, only the way back to the Virtual Circle Elev8 hub makes sense.
     EMBEDDED_LINKS: [
-        ['sims', '/simulators.html', '🛠 LSH Elev8']
+        ['sims', '/simulators.html', '🛠 Virtual Circle Elev8']
     ],
     embedded() { try { return window.self !== window.top; } catch (e) { return true; } },
     // Back to the previous portal page; a page opened fresh (new tab, bookmark) goes to its parent instead.
     // Except when that parent IS the main page: there "Back" means up to the Main Portal, and it goes
-    // straight there. Replaying history from LSH Academy Index took you to whichever portal page
+    // straight there. Replaying history from Virtual Circle Academy Index took you to whichever portal page
     // you happened to come from, which is not where the button says it goes.
     back(fallback) {
         const target = fallback || '/index.html?stay=1';
@@ -40,7 +40,7 @@ const PortalNav = {
         try { return /^\/(index(\.html)?)?$/.test(new URL(href, location.origin).pathname); } catch (e) { return false; }
     },
     // opts: { back: fallback URL or false, cls: extra class for each link, blueprint: false to leave 🧭 Blueprint out }
-    // The No Blueprint rule: the Blueprint lives on the Main Portal's own pages (LSH Academy Index's bar, the
+    // The No Blueprint rule: the Blueprint lives on the Main Portal's own pages (Virtual Circle Academy Index's bar, the
     // admin bar, blueprint.html); a simulator, a program or a tool never links to it.
     html(active, opts) {
         opts = opts || {};
@@ -57,7 +57,7 @@ const PortalNav = {
     // copy of the same destinations, so it went. Add a new admin destination as a row on its card in system.html.)
     // 🧭 Blueprint: the Platform Blueprint, then (for an admin) every program's and tool's own blueprint.
     // Those decks have no link of their own, so this menu is the only way in — and it lives on the
-    // LSH Academy Index alone, never on the landing page. /api/launch opens each one signed in.
+    // Virtual Circle Academy Index alone, never on the landing page. /api/launch opens each one signed in.
     BLUEPRINT_DECKS: [
         ['Legal VA Foundational Track', '/api/launch?program=STANDARD%20TRAINING&to=blueprint'],
         ['Executive/Personal Assistant Track', '/api/launch?program=EA%20%20PA%20TRAINING-OUTSOURCED%20MANP&to=blueprint'],
@@ -69,9 +69,9 @@ const PortalNav = {
         ['Health Subro Track', '/api/launch?program=HEALTH%20SUBRO&to=blueprint'],
         ['Lien Verification Track', '/api/launch?program=LIEN%20VERIFICATION&to=blueprint'],
         ['Immigration Law Track', '/api/launch?program=IMMIGRATION%20LAW&to=blueprint'],   // (no Blueprint of its own yet: opens the course)
-        ['🗂 LSH CaseWorX', '/api/launch?tool=cms&to=blueprint'],
-        ['☎️ LSH CommX', '/api/launch?tool=ringchannel&to=blueprint'],
-        ['📚 LSH Atlas', '/api/launch?tool=kb&to=blueprint']
+        ['🗂 Virtual Circle CaseWorX', '/api/launch?tool=cms&to=blueprint'],
+        ['☎️ Virtual Circle CommX', '/api/launch?tool=ringchannel&to=blueprint'],
+        ['📚 Virtual Circle Atlas', '/api/launch?tool=kb&to=blueprint']
     ],
     // The Blueprint pill as a drop-down: the Platform Blueprint first, the program and tool decks under it.
     blueprintMenuHtml(active, href) {
@@ -79,7 +79,7 @@ const PortalNav = {
             + PortalNav.BLUEPRINT_DECKS.map(([name, url]) => `<a href="${url}" target="_blank" rel="noopener">${name}</a>`).join('');
         return `<button type="button" class="pn-pill${active === 'orient' ? ' on' : ''}" aria-haspopup="true" aria-expanded="false" onclick="PortalNav.toggleMenu(this, event)" title="The Platform Blueprint, and every program's and tool's own blueprint">Blueprint ▾</button><div class="pn-menu">${items}</div>`;
     },
-    // 👁 Switch view: an admin sees LSH Academy Index as a trainee does (this tab only).
+    // 👁 Switch view: an admin sees Virtual Circle Academy Index as a trainee does (this tab only).
     traineeView() { try { return sessionStorage.getItem('LSH_VIEW_AS') === 'trainee'; } catch (e) { return false; } },
     switchView() {
         const tv = PortalNav.traineeView();
@@ -98,7 +98,7 @@ const PortalNav = {
         // it goes on those pages, and the smoke test wants the Back button on every page.
         const tv = PortalNav.traineeView();
         return back
-            + (PortalNav.isMain(backTo) ? '' : pill('home', '/index.html?stay=1', '🏠 Main Portal', 'The LSH Nexus landing page'))
+            + (PortalNav.isMain(backTo) ? '' : pill('home', '/index.html?stay=1', '🏠 Main Portal', 'The Virtual Circle Nexus landing page'))
             + (opts.blueprintMenu ? PortalNav.blueprintMenuHtml(active, '/blueprint.html?track=admin')
                 : pill('orient', '/blueprint.html?track=admin', 'Blueprint', 'The Platform Blueprint: how the portal works, for screen sharing'))
             + pill('sys', '/system.html', 'System Management <b class="pn-reg-badge" id="idx-reg-badge"></b>', 'Master Control: access, AI usage, feedback, referrals, GitHub and Cloudflare, the Blueprint')
@@ -106,10 +106,10 @@ const PortalNav = {
             + pill('monitor', '/progress.html', 'Trainee Monitoring', "Every trainee's progress and feedback in every program")
             + pill('attendance', '/attendance.html', 'Attendance', 'Take and review attendance: every program, batch by batch. The one place it is taken.')
             + pill('referrals', '/referrals.html', 'Referrals', 'People referred from “Got a referral?” on the home page')
-            + `<button type="button" class="pn-pill${tv ? ' on' : ''}" onclick="PortalNav.switchView()" title="${tv ? 'Back to the admin view' : 'See LSH Academy Index as a trainee does'}"${tv ? ' aria-pressed="true"' : ''}>Switch view</button>`
+            + `<button type="button" class="pn-pill${tv ? ' on' : ''}" onclick="PortalNav.switchView()" title="${tv ? 'Back to the admin view' : 'See Virtual Circle Academy Index as a trainee does'}"${tv ? ' aria-pressed="true"' : ''}>Switch view</button>`
             + `<button type="button" class="pn-pill" onclick="PortalNav.logout()">Logout</button>`;
     },
-    // The trainee top bar on LSH Academy Index: Blueprint · My Evaluations · Logout (signed out: Log In).
+    // The trainee top bar on Virtual Circle Academy Index: Blueprint · My Evaluations · Logout (signed out: Log In).
     traineeHtml(active, opts) {
         opts = opts || {};
         const pill = (id, href, label, title) => `<a class="pn-pill${active === id ? ' on' : ''}" href="${href}"${active === id ? ' aria-current="page"' : ''} title="${title}">${label}</a>`;
@@ -117,7 +117,7 @@ const PortalNav = {
         const back = backTo ? `<a class="pn-back" onclick="PortalNav.back('${backTo}')" title="Go back">← Back</a>` : '';
         // As in adminHtml: no Home pill beside a Back button that already goes there.
         return back
-            + (PortalNav.isMain(backTo) ? '' : pill('home', '/index.html?stay=1', 'Home', 'The LSH Nexus main page'))
+            + (PortalNav.isMain(backTo) ? '' : pill('home', '/index.html?stay=1', 'Home', 'The Virtual Circle Nexus main page'))
             + pill('orient', '/blueprint.html', 'Blueprint', 'The Platform Blueprint: how the portal works')
             + (opts.signedIn
                 ? pill('decks', '/decks/', 'Training Decks', 'Every training deck, in The Virtual Circle look')
@@ -237,14 +237,14 @@ window.addEventListener('scroll', () => PortalNav.closeMenus(), true);
         if (PortalNav.embedded() || document.querySelector('.lsh-footer')) return;
         const f = document.createElement('footer');
         f.className = 'lsh-footer'; f.setAttribute('role', 'contentinfo');
-        f.textContent = '\u00a9 ' + new Date().getFullYear() + ' Legal Support Help. All Rights Reserved.';
+        f.textContent = '\u00a9 ' + new Date().getFullYear() + ' The Virtual Circle. All Rights Reserved.';
         document.body.appendChild(f);
     }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', addFooter); else addFooter();
 })();
-// The standard LSH logo leads each page's hero card instead of sitting in the top bar (theme.css .lsh-hero-logo).
+// The standard Virtual Circle logo leads each page's hero card instead of sitting in the top bar (theme.css .lsh-hero-logo).
 // The first hero on the page gets it: a simulator's or a Portal page's .sim-hero, or the Blueprint's .or-head. A
-// page with no hero card (LSH Academy Index, the dashboard) keeps the logo in its top bar. body.lsh-logo-in-hero tells
+// page with no hero card (Virtual Circle Academy Index, the dashboard) keeps the logo in its top bar. body.lsh-logo-in-hero tells
 // theme.css to take the logo out of the bar. Run again when a page draws its hero after load.
 (function () {
     function heroLogo() { return;   // no logo in this copy
@@ -253,7 +253,7 @@ window.addEventListener('scroll', () => PortalNav.closeMenus(), true);
         const hero = document.querySelector('.sim-hero, .or-head');
         if (!hero || hero.querySelector(':scope > .lsh-hero-logo')) return;
         const img = document.createElement('img');
-        img.className = 'lsh-hero-logo'; img.src = '/lsh-logo-dark.svg'; img.alt = 'Legal Support Help'; img.width = 646; img.height = 397;   // the logo made for dark backgrounds: white outline and wordmark
+        img.className = 'lsh-hero-logo'; img.src = '/lsh-logo-dark.svg'; img.alt = 'The Virtual Circle'; img.width = 646; img.height = 397;   // the logo made for dark backgrounds: white outline and wordmark
         hero.insertBefore(img, hero.firstChild);
         hero.classList.add('has-lsh-logo');
         document.body.classList.add('lsh-logo-in-hero');

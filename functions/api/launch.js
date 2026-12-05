@@ -36,7 +36,7 @@ export const SSO_PROGRAMS = {
     'IMMIGRATION LAW': 'https://immigrationlawtraining.legalsupporthelp.workers.dev/'
 };
 // Shared tools that aren't programs: any signed-in, approved person opens them (no program access to request).
-// ringchannel is LSH Ring Channel (the lshringchannel repo), the VOIP phone for trainer-led mock calls and the home of the
+// ringchannel is Virtual Circle Ring Channel (the lshringchannel repo), the VOIP phone for trainer-led mock calls and the home of the
 // 📞 Call Simulator (to=calls). It has no sign-in of its own:
 // a trainee's ticket opens their phone, and an administrator's opens the console as a trainer (ADMIN_TICKET_TOOLS). It checks
 // tickets at its /api/auth/portal (with PORTAL_SSO_SECRET, or here at /api/verify-ticket), and each one works only once there.
@@ -53,7 +53,7 @@ const TICKET_TTL_MS = 5 * 60 * 1000;
 // Where inside a program or tool a link lands (?to=): a program's own Live Roleplay, the CMS Front Desk Drill, the CMS's
 // Ring Channel's 💬 Client Messaging (to=messages, messagesQuery) and its 💬 Automated Messaging (to=automessages,
 // autoMessagesQuery: the texting simulator, where the firm's automation texts a client and the trainee answers), or the
-// Call Simulator (to=calls: every platform's Call Simulator opens on LSH Ring Channel's 🎧 Practice, on the line the link
+// Call Simulator (to=calls: every platform's Call Simulator opens on Virtual Circle Ring Channel's 🎧 Practice, on the line the link
 // names, callsQuery), or Ring Channel's 🎧 Practice (to=aicall: an AI caller rings the trainee) or console (to=console: a
 // trainer sends AI callers).
 // Only these are allowed, and each only on its own tool, so a link can't send anyone anywhere else.
@@ -72,7 +72,7 @@ function landing(to, isTool, params, tool) {
     if (to === 'automessages') return { query: '&' + autoMessagesQuery(params), hash: '' };
     return { query: l.query || '', hash: l.hash || '' };
 }
-/* 💬 Client Messaging on LSH Ring Channel (to=messages): its conversations on the Training Library files, by program. What a link
+/* 💬 Client Messaging on Virtual Circle Ring Channel (to=messages): its conversations on the Training Library files, by program. What a link
    may say: ?program= reception | intake | cm | md | pd | ea (the tab it opens on), ?thread= a conversation's id (it starts
    it), ?mode=graded (graded). Anything else is dropped. */
 const MESSAGE_PROGRAMS = ['reception', 'intake', 'cm', 'md', 'pd', 'ea'];
@@ -85,7 +85,7 @@ export function messagesQuery(params) {
     if (String(params.get('mode') || '').toLowerCase() === 'graded') q.set('mode', 'graded');
     return q.toString();
 }
-/* 💬 Automated Messaging on LSH Ring Channel (to=automessages): the texting simulator, where the firm's
+/* 💬 Automated Messaging on Virtual Circle Ring Channel (to=automessages): the texting simulator, where the firm's
    automation texts a client, the client texts back, and the trainee answers the thread. It is Ring
    Channel's, as the Call Simulator is, and it reads the same things a Client Messaging link says, so one
    card can send a trainee to either: ?thread= a thread's id (it opens at once), ?program= the course it
@@ -104,7 +104,7 @@ export function autoMessagesQuery(params) {
 }
 
 /* The Call Simulator's line from a link (the Portal's /simulators/call.html and Simulators page, a course, a program).
-   Every Call Simulator is LSH Ring Channel's: the calls are taken on the training phone itself, graded on the line's
+   Every Call Simulator is Virtual Circle Ring Channel's: the calls are taken on the training phone itself, graded on the line's
    Mock Calls Metrics, and each graded call goes back to the Portal's /api/call-results, so it counts in the trainee's
    course exactly as before. What a link may say:
      ?track=   reception | calendar | intake (Ring Channel's lines), or an older ?flow= (calendaring → calendar)
@@ -146,7 +146,7 @@ export async function makeTicket(secret, who, now = Date.now()) {
     return payload + '.' + b64url(await crypto.subtle.sign('HMAC', key, enc.encode(payload)));
 }
 
-const page = (status, title, msg, href = '/programs.html', label = '&larr; Back to LSH Academy Index') => new Response(
+const page = (status, title, msg, href = '/programs.html', label = '&larr; Back to Virtual Circle Academy Index') => new Response(
     `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>${title}</title></head>` +
     `<body style="font-family:Arial,Helvetica,sans-serif;background:#0b1f5e;color:#fff;text-align:center;padding:60px 20px"><h1 style="font-size:20px">${title}</h1><p style="color:#cbd5e1">${msg}</p>` +
     `<p><a href="${href}" style="color:#7c3aed;font-weight:700">${label}</a></p></body></html>`,
@@ -178,11 +178,11 @@ async function launch({ request, env }) {
         // Say why, instead of silently sending people back to the login page (which looked like a loop).
         const info = await auth.response.json().catch(() => ({}));
         const why = {
-            NOT_AUTHENTICATED: ['Please log in', 'The Portal doesn\'t see you as logged in on this browser. Log in again, then open the program from LSH Academy Index.'],
-            SESSION_EXPIRED: ['Your Portal session timed out', 'The Portal stays signed in only while a Portal page is open and active. Log in again, then open the program from LSH Academy Index.'],
+            NOT_AUTHENTICATED: ['Please log in', 'The Portal doesn\'t see you as logged in on this browser. Log in again, then open the program from Virtual Circle Academy Index.'],
+            SESSION_EXPIRED: ['Your Portal session timed out', 'The Portal stays signed in only while a Portal page is open and active. Log in again, then open the program from Virtual Circle Academy Index.'],
             ACCESS_REVOKED: ['Your account isn\'t approved', 'Your account has been revoked or isn\'t approved yet. Please tell your trainer.'],
             SITE_LOCKED: ['The Portal is locked', 'An administrator has locked the Portal for now. Please try again later.']
-        }[info.code] || ['Please log in', 'The Portal couldn\'t confirm your session. Log in again, then open the program from LSH Academy Index.'];
+        }[info.code] || ['Please log in', 'The Portal couldn\'t confirm your session. Log in again, then open the program from Virtual Circle Academy Index.'];
         return page(401, why[0], why[1] + ` <span style="opacity:.6">(code: ${info.code || 'unknown'})</span>`, '/trainee-login.html', 'Go to Trainee Log In');
     }
     // Ignore any space or line break pasted around the secret (the programs do the same).
@@ -218,7 +218,7 @@ async function launch({ request, env }) {
         return page(403, 'Access suspended', 'An administrator has suspended your access to this program for now. Please talk to your trainer.');
     }
     if (!access || (access.status !== 'Approved' && access.status !== 'Passed')) {
-        return page(403, 'Access not approved', 'Request access to this program in LSH Academy Index first, and wait for an administrator to approve it.');
+        return page(403, 'Access not approved', 'Request access to this program in Virtual Circle Academy Index first, and wait for an administrator to approve it.');
     }
 
     const ticket = await makeTicket(secret, { first: user.first_name.trim(), last: user.last_name.trim(), batch: String(user.batch_id || '').trim(),

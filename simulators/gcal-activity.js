@@ -15,7 +15,7 @@
      • Notes: on every entry, and complete: every detail the item gives;
      • Color: changed from the calendar's default to its category's (Green client meetings, Blue internal meetings, Red court-related
        tasks, Purple external events, Yellow internal tasks, Orange personal wellness, Pink personal events);
-     • Attorney's Calendar: on the Attorney's Calendar, not the default LSH Calendar.
+     • Attorney's Calendar: on the Attorney's Calendar, not the default Virtual Circle Calendar.
    The whole calendar: the travel buffers (each travel block right against its appointment), no overlapping events, no duplicates.
    An entry not on the calendar misses every one of its checks. The score is the share of checks met (100% only when all are); 80% passes.
 
@@ -210,7 +210,7 @@ const GcalActivity = (function () {
         // the color, changed to its category's
         const ok = (k.alt || []).concat(k.cat).some(c => CATS[c].colors.includes(x.color));
         add('Color: changed to its category', ok, `${catText(k.cat)}${k.alt ? `; ${k.alt.map(catText).join(' or ')} also accepted` : ''}. Yours: ${colorName(x.color)}.`);
-        add('On the Attorney’s Calendar', x.cal === 'attorney', `move it to the Attorney’s Calendar (instruction 3). Yours: ${x.cal === 'lsh' ? 'the LSH Calendar' : x.cal || 'none'}.`);
+        add('On the Attorney’s Calendar', x.cal === 'attorney', `move it to the Attorney’s Calendar (instruction 3). Yours: ${x.cal === 'lsh' ? 'the Virtual Circle Calendar' : x.cal || 'none'}.`);
         return out;
     }
     // the checks an entry has (for one that isn't on the calendar: each one missed)

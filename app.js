@@ -1,10 +1,10 @@
 // =========================================================
-// LSH TRAINING ACTIVITIES PORTAL — CORE SCRIPT
+// Virtual Circle TRAINING ACTIVITIES PORTAL — CORE SCRIPT
 // =========================================================
 
 const SESSION_KEY = 'LSH_SESSION_V1';
 // Every request that runs a Function counts toward the Cloudflare account's monthly requests (shared by
-// every LSH site), so open pages ask sparingly. The heartbeat keeps the session alive: the server allows
+// every Virtual Circle site), so open pages ask sparingly. The heartbeat keeps the session alive: the server allows
 // HEARTBEAT_GRACE_SECONDS (150) between beats, and one is sent when the tab comes back into view.
 const HEARTBEAT_INTERVAL_MS = 30000;
 // Progress and the leaderboard: once a minute, only on a page that shows them and only while it's in view.
@@ -115,14 +115,14 @@ function applySessionUI() {
         if (gate) gate.classList.add('open');
         if (traineeSidebar) traineeSidebar.classList.add('hidden');
         if (adminSidebar) adminSidebar.classList.add('hidden');
-        if (title) title.innerText = 'LEGAL SUPPORT HELP TRAINING AND RESOURCE CENTER';
+        if (title) title.innerText = 'THE VIRTUAL CIRCLE TRAINING AND RESOURCE CENTER';
         stopLiveDataPolling();
         return;
     }
 
     if (gate) gate.classList.remove('open');
     startLiveDataPolling();
-    if (title) title.innerText = `LEGAL SUPPORT HELP TRAINING AND RESOURCE CENTER - ${session.userType.toUpperCase()} PORTAL`;
+    if (title) title.innerText = `THE VIRTUAL CIRCLE TRAINING AND RESOURCE CENTER - ${session.userType.toUpperCase()} PORTAL`;
 
     // New top bar (replaces the old classification-bar text) shows who's
     // signed in instead — initials avatar + name + role, matching the
@@ -168,7 +168,7 @@ function logoutSession() {
     // event (see functions/api/logout.js). Local state is cleared
     // immediately below regardless of whether this network call succeeds —
     // the user shouldn't be stuck "logged in" locally over a network blip.
-    // The page waits for the cookie to be cleared before it leaves (the front door sends a signed-in browser to LSH Academy Index,
+    // The page waits for the cookie to be cleared before it leaves (the front door sends a signed-in browser to Virtual Circle Academy Index,
     // so it must not meet the old cookie), and ?stay=1 asks it not to redirect this once.
     const loggedOut = Promise.race([
         fetch('/api/logout', { method: 'POST', credentials: 'include' }).catch(() => {}),
@@ -1034,7 +1034,7 @@ async function loadAnnouncement() {
     try {
         const res = await fetch('/api/announcement', { credentials: 'include' });
         const data = await res.json();
-        const text = (data && data.text) || 'Welcome to LSH Nexus.';
+        const text = (data && data.text) || 'Welcome to Virtual Circle Nexus.';
         const tickerText = document.getElementById('ticker-text');
         if (tickerText) tickerText.textContent = text;
         const preview = document.getElementById('announce-current-preview');
@@ -2584,7 +2584,7 @@ async function downloadSubmissionReport(submissionId) {
     doc.setTextColor(255, 255, 255);
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(16);
-    doc.text('LSH Nexus', marginX, 30);
+    doc.text('Virtual Circle Nexus', marginX, 30);
     doc.setFont('helvetica', 'normal');
     doc.setFontSize(10);
     doc.text('Activity Report', marginX, 48);
@@ -2662,7 +2662,7 @@ async function downloadSubmissionReport(submissionId) {
         doc.setFont('helvetica', 'normal');
         doc.setFontSize(8);
         doc.setTextColor(148, 163, 184);
-        doc.text(`Generated ${new Date().toLocaleString()} \u2014 LSH Nexus`, marginX, pageHeight - 30);
+        doc.text(`Generated ${new Date().toLocaleString()} \u2014 Virtual Circle Nexus`, marginX, pageHeight - 30);
         doc.text(`Page ${p} of ${pageCount}`, pageWidth - marginX - 60, pageHeight - 30);
     }
 
@@ -3023,8 +3023,8 @@ function showToast(message, type = 'info', duration = 3500, options = {}) {
 function renderAgencyLogo() {
     document.querySelectorAll('#agency-seal, #agency-seal-admin, #auth-seal').forEach(el => { el.innerHTML = ''; el.style.display = 'none'; });
     return;   // no logo or seal in this copy
-    // the standard LSH logo (/lsh-logo-dark.png, the one logo every LSH page uses: white outline and wordmark for dark backgrounds), on the sidebar's navy: no white box
-    const imgTag = `<img src="/lsh-logo-dark.svg" onerror="this.src='${AGENCY_LOGO}'" alt="Legal Support Help" style="width:100%;height:100%;object-fit:contain;">`;
+    // the standard Virtual Circle logo (/lsh-logo-dark.png, the one logo every Virtual Circle page uses: white outline and wordmark for dark backgrounds), on the sidebar's navy: no white box
+    const imgTag = `<img src="/lsh-logo-dark.svg" onerror="this.src='${AGENCY_LOGO}'" alt="The Virtual Circle" style="width:100%;height:100%;object-fit:contain;">`;
     document.querySelectorAll('#agency-seal, #agency-seal-admin, #auth-seal').forEach(el => {
         el.innerHTML = imgTag;
     });
@@ -3052,7 +3052,7 @@ function mcGo(tab) {
 
 // ===== Program Access: who can open which program (functions/api/topics.js) =====
 // 🙋 Access Requests first: every trainee's request to open a program, waiting for an admin, as a table with Approve / Deny
-// (the same queue LSH Academy Index shows an admin). Then each trainee's programs, with the four ways an admin changes
+// (the same queue Virtual Circle Academy Index shows an admin). Then each trainee's programs, with the four ways an admin changes
 // one: Grant (open it), Revoke (close it: the trainee can ask again), ⏸ Suspend (pause it: no opening it, no asking again)
 // and ▶ Restore (give back what they had, Completed included).
 let __paTopics = [], __paAccess = [];
@@ -3070,7 +3070,7 @@ async function loadProgramAccess() {
     }
 }
 const PA_HIDDEN = ['REVISED CM TRAINING', 'REVISED EA PA TRAINING', 'CALENDAR MANAGEMENT TRAINING'];   // keep in step with ARCHIVED_TOPICS in programs.html (same list; a different name because programs.html loads app.js into the same global scope)
-// the programs' names as LSH Academy Index shows them (PROGRAM_NAMES in programs.html)
+// the programs' names as Virtual Circle Academy Index shows them (PROGRAM_NAMES in programs.html)
 const PA_NAMES = { 'STANDARD TRAINING': 'Legal VA Foundational Track', 'CM TRAINING': 'Case Management Track', 'REVISED CM TRAINING': 'Revised Case Management Track', 'PROPERTY DAMAGE': 'Property Damage Claims Track', 'MEDSUM AND DEMAND': 'Medsum & Demand Track', 'LIEN NEGOTIATION': 'Lien Negotiator Track', 'SETTLEMENTS CLOSING': 'Closing Specialist Track', 'HEALTH SUBRO': 'Health Subro Track', 'LIEN VERIFICATION': 'Lien Verification Track', 'IMMIGRATION LAW': 'Immigration Law Track', 'EA  PA TRAINING-OUTSOURCED MANP': 'Executive/Personal Assistant Track' };
 const paName = (key) => PA_NAMES[key] || ((__paTopics.find(t => t.key === key) || {}).name) || key;
 const paIsSuspended = (st) => String(st || '').startsWith('Suspended');
@@ -3102,7 +3102,7 @@ function renderAccessRequests() {
     const pending = __paAccess.filter(a => a.status === 'Pending').sort((a, b) => String(a.requested_at || '').localeCompare(String(b.requested_at || '')));
     updateAccessRequestBadge(pending.length);
     const head = `<div class="mc-section-sub">🙋 Access Requests <span class="admin-nav-badge">${pending.length || ''}</span></div>`;
-    if (!pending.length) { box.innerHTML = head + '<p style="font-size:16px;font-weight:600;color:#334155;margin:0 0 16px;">No requests waiting. A trainee asks from LSH Academy Index\'s <b>Request Access</b>; it shows up here.</p>'; return; }
+    if (!pending.length) { box.innerHTML = head + '<p style="font-size:16px;font-weight:600;color:#334155;margin:0 0 16px;">No requests waiting. A trainee asks from Virtual Circle Academy Index\'s <b>Request Access</b>; it shows up here.</p>'; return; }
     box.innerHTML = head + `<div class="mc-table-wrap"><table class="mc-table">
         <thead><tr><th>Trainee</th><th>Username</th><th>Batch</th><th>Program / tool</th><th>Requested</th><th style="text-align:right;">Decision</th></tr></thead>
         <tbody>${pending.map(a => {
@@ -3229,7 +3229,7 @@ async function usersRevokedSweep() {
 window.usersRevokedSweep = usersRevokedSweep;
 async function paSet(username, topicKey, action) {
     const name = paName(topicKey);
-    if (action === 'DENY' && !confirm(`Revoke or deny ${username}'s access to ${name}?\n\nThey can request it again from LSH Academy Index.`)) return;
+    if (action === 'DENY' && !confirm(`Revoke or deny ${username}'s access to ${name}?\n\nThey can request it again from Virtual Circle Academy Index.`)) return;
     if (action === 'SUSPEND' && !confirm(`Suspend ${username}'s access to ${name}?\n\nThey can't open it (or ask for it again) until you restore it. Nothing of theirs is removed.`)) return;
     try {
         const r = await postJson('/api/topics', { action, topicKey, traineeUsername: username });

@@ -33,7 +33,7 @@
     function onCredential(resp) {
         const c = claims(resp && resp.credential), email = String(c.email || '').toLowerCase();
         if (!email.endsWith('@' + G.domain) || String(c.hd || '').toLowerCase() !== G.domain) {
-            G.reset(`You're signed in to Google as <b>${esc(email || 'another account')}</b>, which isn't a @${esc(G.domain)} account. LSH training opens only from your @${esc(G.domain)} account: switch to your <b>@${esc(G.domain)} Chrome profile</b> (or sign in to Google with your @${esc(G.domain)} account) and try again.`, email, true);
+            G.reset(`You're signed in to Google as <b>${esc(email || 'another account')}</b>, which isn't a @${esc(G.domain)} account. Virtual Circle training opens only from your @${esc(G.domain)} account: switch to your <b>@${esc(G.domain)} Chrome profile</b> (or sign in to Google with your @${esc(G.domain)} account) and try again.`, email, true);
             return;
         }
         G.credential = resp.credential; G.email = email;
@@ -63,7 +63,7 @@
         s.onerror = () => paint('bad', "⛔ Google sign-in couldn't load. Check the connection (or an ad blocker) and reload the page.");
         document.head.appendChild(s);
         // a session sent back here by the rule (an older sign-in, a course link): say why
-        if (/[?&]why=google\b/.test(location.search)) paint('', `For security, LSH training now opens only from your <b>@${esc(cfg.domain)}</b> Google account. Sign in with it below.`);
+        if (/[?&]why=google\b/.test(location.search)) paint('', `For security, Virtual Circle training now opens only from your <b>@${esc(cfg.domain)}</b> Google account. Sign in with it below.`);
     }
     G.ready = fetch('/api/auth-config', { credentials: 'same-origin', cache: 'no-store' }).then(r => r.json()).then(j => {
         if (!j || !j.google || !j.google.clientId) return;

@@ -1,14 +1,14 @@
-# LSH Nexus Blueprint — voice-over script
+# Virtual Circle Nexus Blueprint — voice-over script
 
 Video: `LSH_Nexus_Blueprint.mp4` (1920×1080, silent track). Each slide is timed for the narration below at an easy pace (~150 words a minute). Read each block while its slide is on screen.
 
-## 0:00 – 0:19 · Slide 0: LSH Nexus
+## 0:00 – 0:19 · Slide 0: Virtual Circle Nexus
 
-Welcome to LSH Nexus — the master training portal for Legal Support Help. In this walkthrough we'll look at the blueprint of the whole platform: what it does, how it fits together, and exactly what a trainee and a trainer each see and do.
+Welcome to Virtual Circle Nexus — the master training portal for The Virtual Circle. In this walkthrough we'll look at the blueprint of the whole platform: what it does, how it fits together, and exactly what a trainee and a trainer each see and do.
 
-## 0:19 – 0:58 · Slide 1: One portal for every LSH training program _(The Big Picture)_
+## 0:19 – 0:58 · Slide 1: One portal for every Virtual Circle training program _(The Big Picture)_
 
-LSH Nexus is one front door. Trainees and trainers sign in once, here, and from there every training program opens — Legal VA Foundational, Case Management, E A P A, Property Damage Claims, Medsum and Demand, and Lien Negotiator — each one a Track. Beside them sit the shared tools: LSH Sims for practice, LSH Atlas for the firm's SOPs, LSH Voice for mock calls, and LSH CaseWorX, the practice case management system. Everything is saved to the person's account, not their browser, so they can pick up on any computer.
+Virtual Circle Nexus is one front door. Trainees and trainers sign in once, here, and from there every training program opens — Legal VA Foundational, Case Management, E A P A, Property Damage Claims, Medsum and Demand, and Lien Negotiator — each one a Track. Beside them sit the shared tools: Virtual Circle Sims for practice, Virtual Circle Atlas for the firm's SOPs, Virtual Circle Voice for mock calls, and Virtual Circle CaseWorX, the practice case management system. Everything is saved to the person's account, not their browser, so they can pick up on any computer.
 
 ## 0:58 – 1:19 · Slide 2: Who sees what _(The Big Picture)_
 
@@ -24,7 +24,7 @@ A new trainee registers once on the portal. To sign in, they first use their at 
 
 ## 1:53 – 2:22 · Slide 5: Find your program and open it _(Trainee View)_
 
-After logging in, the trainee lands on LSH Academy Index. Every program is listed here. A program they can't open yet shows Request Access — one press, and it shows Awaiting Admin Approval until a trainer approves it. Approved programs show Enter Program, which opens in a new tab already signed in — no second password. Completed programs stay open, and that's where the certificate is downloaded.
+After logging in, the trainee lands on Virtual Circle Academy Index. Every program is listed here. A program they can't open yet shows Request Access — one press, and it shows Awaiting Admin Approval until a trainer approves it. Approved programs show Enter Program, which opens in a new tab already signed in — no second password. Completed programs stay open, and that's where the certificate is downloaded.
 
 ## 2:22 – 2:52 · Slide 6: Lessons, practice and feedback _(Trainee View)_
 
@@ -32,7 +32,7 @@ Inside a program, lessons open one day at a time as the trainer releases them. E
 
 ## 2:52 – 3:22 · Slide 7: Practice real work, safely _(Trainee View)_
 
-LSH Sims let trainees practice real legal-support work with fictional cases. Mock phone calls on LSH Voice, with AI callers or graded calls. Calendaring in a Google Calendar style workspace, submitted to the trainer for review. An email workspace and scored email replies. And legal paperwork: docketing, medical records requests, court e-filing and drafting. Trainees are always signed in, so every run is saved under their name and batch.
+Virtual Circle Sims let trainees practice real legal-support work with fictional cases. Mock phone calls on Virtual Circle Voice, with AI callers or graded calls. Calendaring in a Google Calendar style workspace, submitted to the trainer for review. An email workspace and scored email replies. And legal paperwork: docketing, medical records requests, court e-filing and drafting. Trainees are always signed in, so every run is saved under their name and batch.
 
 ## 3:22 – 3:56 · Slide 8: Docket, Records and E-Filing _(Trainee View)_
 
@@ -40,15 +40,15 @@ Three simulators train the paperwork side of case management. The Docket System 
 
 ## 3:56 – 4:29 · Slide 9: Flash Cards, CaseWorX and My Evaluations _(Trainee View)_
 
-Daily practice keeps skills sharp. Flash Cards is a Daily Digest: one card a day from each deck — rules, trivia, terminologies, process and F A Qs — and everyone in the batch gets the same card, so it's something to talk about. LSH CaseWorX is the practice case management system, with mock case files and a scored Front Desk Drill. And My Evaluations shows a trainee's calendars in progress, what they've submitted, and their trainer's reports.
+Daily practice keeps skills sharp. Flash Cards is a Daily Digest: one card a day from each deck — rules, trivia, terminologies, process and F A Qs — and everyone in the batch gets the same card, so it's something to talk about. Virtual Circle CaseWorX is the practice case management system, with mock case files and a scored Front Desk Drill. And My Evaluations shows a trainee's calendars in progress, what they've submitted, and their trainer's reports.
 
 ## 4:29 – 4:55 · Slide 10: Look it up before you ask _(Trainee View)_
 
-The LSH Atlas is where L S H team members find the firm's standard operating procedures and share what they know. It opens signed in from the Academy Index. Trainees can browse the Library, the Glossary and official SOPs, mark team tips as helpful, comment, and contribute their own — every post is reviewed by an admin before it's published.
+The Virtual Circle Atlas is where L S H team members find the firm's standard operating procedures and share what they know. It opens signed in from the Academy Index. Trainees can browse the Library, the Glossary and official SOPs, mark team tips as helpful, comment, and contribute their own — every post is reviewed by an admin before it's published.
 
 ## 4:55 – 5:27 · Slide 11: First steps for every trainee _(Trainee View)_
 
-So, for a trainee, the path is simple. Bookmark LSH Nexus. Register and wait for approval. Request your program in the Academy Index. Enter it and start the first open lesson. Then try a Sim and explore LSH Atlas. If anything goes wrong, message the trainer with your name, Batch ID and a screenshot. And anyone can refer a candidate to L S H using the Got a referral button on the main page.
+So, for a trainee, the path is simple. Bookmark Virtual Circle Nexus. Register and wait for approval. Request your program in the Academy Index. Enter it and start the first open lesson. Then try a Sim and explore Virtual Circle Atlas. If anything goes wrong, message the trainer with your name, Batch ID and a screenshot. And anyone can refer a candidate to L S H using the Got a referral button on the main page.
 
 ## 5:27 – 5:31 · Slide 12: Part 2 · The Trainer View _(Trainer View)_
 
@@ -56,7 +56,7 @@ Part two: the trainer view.
 
 ## 5:31 – 5:54 · Slide 13: One admin sign-in opens everything _(Trainer View)_
 
-A trainer registers as Admin or Trainer, and only the Master Account can approve that. From then on, one sign-in opens everything: every program's admin, LSH Sims, LSH Atlas and LSH Voice. Every main page carries the same admin bar — Blueprint, System Management, Trainee Monitoring, Attendance, Referrals, Switch view and Logout.
+A trainer registers as Admin or Trainer, and only the Master Account can approve that. From then on, one sign-in opens everything: every program's admin, Virtual Circle Sims, Virtual Circle Atlas and Virtual Circle Voice. Every main page carries the same admin bar — Blueprint, System Management, Trainee Monitoring, Attendance, Referrals, Switch view and Logout.
 
 ## 5:54 – 6:19 · Slide 14: New registrations can’t be missed _(Trainer View)_
 
@@ -88,7 +88,7 @@ Each program has its own admin area for running the day. Trainers open lessons f
 
 ## 9:03 – 9:30 · Slide 21: Everything trainees share comes to you _(Trainer View)_
 
-Everything trainees share comes to the trainer for review. LSH Atlas posts and comments are approved, or sent back with a note. Trainee Evaluations show each trainee's calendar work, reviewed and returned on their My Evaluations. Sim scores flow automatically into Trainee Monitoring and the course scorecard. And referrals arrive with the candidate's details and CV, tracked through statuses from New to Hired.
+Everything trainees share comes to the trainer for review. Virtual Circle Atlas posts and comments are approved, or sent back with a note. Trainee Evaluations show each trainee's calendar work, reviewed and returned on their My Evaluations. Sim scores flow automatically into Trainee Monitoring and the course scorecard. And referrals arrive with the candidate's details and CV, tracked through statuses from New to Hired.
 
 ## 9:30 – 9:58 · Slide 22: Revoking reaches every program — safely _(Trainer View)_
 
@@ -96,15 +96,15 @@ When someone leaves, Revoke removes their account and their work from every prog
 
 ## 9:58 – 10:26 · Slide 23: The trainer’s daily routine _(Trainer View)_
 
-Here's the trainer's daily routine. Approve registrations and program requests. Take attendance and open today's lessons. Send an announcement if the batch needs one. Grade and release activities, review Trainee Evaluations, and write feedback. Check Trainee Monitoring for anyone falling behind. And review new LSH Atlas posts and referrals. Approvals always come first, so nobody is locked out of the day you're about to open.
+Here's the trainer's daily routine. Approve registrations and program requests. Take attendance and open today's lessons. Send an announcement if the batch needs one. Grade and release activities, review Trainee Evaluations, and write feedback. Check Trainee Monitoring for anyone falling behind. And review new Virtual Circle Atlas posts and referrals. Approvals always come first, so nobody is locked out of the day you're about to open.
 
 ## 10:26 – 10:48 · Slide 24: Built to be safe by default _(Under the Hood)_
 
 Under the hood, the platform is built to be safe by default. Only Workspace Google accounts can sign in, checked twice. Programs open with short-lived signed tickets that work for one program, once. Revoking or suspending reaches every program's scorecards. And no passwords or access codes are ever shown on screen.
 
-## 10:48 – 11:01 · Slide 25: LSH Nexus
+## 10:48 – 11:01 · Slide 25: Virtual Circle Nexus
 
-That's the LSH Nexus blueprint: one portal, every program, every trainee. For the slide-by-slide version, open the Blueprint from the header on any page. Thanks for watching.
+That's the Virtual Circle Nexus blueprint: one portal, every program, every trainee. For the slide-by-slide version, open the Blueprint from the header on any page. Thanks for watching.
 
 ---
 Total running time: 11:01

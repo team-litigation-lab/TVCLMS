@@ -1,4 +1,4 @@
-// Shared helpers for LSH Case Management System Cloudflare Pages Functions.
+// Shared helpers for Virtual Circle Case Management System Cloudflare Pages Functions.
 
 export function json(data, status = 200, extraHeaders = {}) {
     return new Response(JSON.stringify(data), {
@@ -194,7 +194,7 @@ export const googleRequired = (env) => !!String((env && env.GOOGLE_CLIENT_ID) ||
 export const emailInDomain = (env, email) => { const e = String(email || '').trim().toLowerCase(); return /^[^\s@]+@[^\s@]+$/.test(e) && e.endsWith('@' + googleDomain(env)); };
 // a session is good for this rule: the rule is off, or the session carries a verified address of the domain
 export const sessionGoogleOk = (env, session) => !googleRequired(env) || (!!session && emailInDomain(env, session.gEmail));
-export const googleWrongAccountMessage = (env, email) => `${email ? `You're signed in to Google as ${email}, which isn't` : "That isn't"} a @${googleDomain(env)} account. LSH training opens only from your @${googleDomain(env)} account: switch to your @${googleDomain(env)} Chrome profile (or sign in to Google with your @${googleDomain(env)} account) and try again.`;
+export const googleWrongAccountMessage = (env, email) => `${email ? `You're signed in to Google as ${email}, which isn't` : "That isn't"} a @${googleDomain(env)} account. Virtual Circle training opens only from your @${googleDomain(env)} account: switch to your @${googleDomain(env)} Chrome profile (or sign in to Google with your @${googleDomain(env)} account) and try again.`;
 export const googleNeededMessage = (env) => `Sign in with your @${googleDomain(env)} Google account to continue. If this Chrome profile is a personal one, switch to your @${googleDomain(env)} profile first.`;
 // The Google ID token the sign-in page got (Google Identity Services), checked with Google: issued for this site's client,
 // not expired, its address verified and of the domain (its hd, the Workspace domain, too). { ok, email } or { ok: false, code, error }.
@@ -307,7 +307,7 @@ export function verifyMasterCredentials(env, username, password) {
 }
 
 /**
- * The admin password is compared as a person types it, on every LSH platform: without spaces or line breaks around it, quotes
+ * The admin password is compared as a person types it, on every Virtual Circle platform: without spaces or line breaks around it, quotes
  * pasted around the whole password, invisible characters (zero-width spaces, soft hyphens) or curly quotes and long dashes. A
  * secret pasted into Cloudflare with any of these works from a saved (autofilled) password but could never be typed.
  */
@@ -422,7 +422,7 @@ export async function loginFailed(db, request, username) {
 // What's typed or stored for a Batch ID, in its one form: B + the date the batch started as MMDDYY. Any
 // capitals, spaces or dashes, the B left off, a four-digit year, or the older long forms B09102026 and
 // B09102026-LSHTRAINEE-001 all read as that one form, and a Batch ID given out before as B + DDMMYY reads
-// the same as before. '' when it isn't a real date. The same rule on every LSH platform (canonicalBatch in
+// the same as before. '' when it isn't a real date. The same rule on every Virtual Circle platform (canonicalBatch in
 // the CMS's functions/_utils.js, and in each course's index.html and worker.js).
 const batchRealDay = (mm, dd, yy) => { const d = new Date(Date.UTC(2000 + yy, mm - 1, dd)); return mm >= 1 && mm <= 12 && dd >= 1 && d.getUTCMonth() === mm - 1; };
 export function canonicalBatch(raw) {

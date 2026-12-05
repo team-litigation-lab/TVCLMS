@@ -44,5 +44,6 @@ Deploying:
 3. Settings → Variables and Secrets: add the secrets the original uses (see `README.md`, e.g. `GOOGLE_CLIENT_ID`,
    `MASTER_ADMIN_PASSWORD`, session secrets). Use **new** values, not the live portal's.
 
-The pages' text still says "Legal Support Help" / "LSH Nexus" / "LSH Academy Index". Only the logo and
-seals were removed. Renaming the text is a separate change.
+The pages' text says "The Virtual Circle" (e.g. "Virtual Circle Nexus", "Virtual Circle Academy Index") in place of
+the old company name, and the sample case numbers start with `TVC-`. Internal code names (cookie, storage and CSS names
+such as `lsh_session`) were left as they are, because renaming them changes nothing on screen and could break sign-in.

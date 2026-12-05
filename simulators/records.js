@@ -1,4 +1,4 @@
-/* LSH Nexus — Medical Records Requests simulator.
+/* Virtual Circle Nexus — Medical Records Requests simulator.
    A records request center: check the HIPAA authorization, request records and itemized bills
    from providers, move the simulated calendar forward, and handle what comes back: rejections,
    invoices, silence, partial records. Review what arrives, flag problems, log it to the case
@@ -7,7 +7,7 @@
    What a provider produces is a document, not a summary: when a request is produced, the records
    and the itemized bill are built as real files (records-docs.js) the trainee reads, downloads as
    a PDF named the firm's way, and files into the case file on the platform they came from — the
-   LSH CaseWorX, the Case Management course or the Medical Summary & Demand course. Logging to the
+   Virtual Circle CaseWorX, the Case Management course or the Medical Summary & Demand course. Logging to the
    case file is what the objectives score; producing and filing the document is the work it stands
    for, so the two sit side by side on each delivery.
 
@@ -325,7 +325,7 @@ function renderAuth() {
             <p><b>Patient:</b> ${E(SC.client.name)} &nbsp; <b>DOB:</b> ${LR.short(SC.client.dob)}</p>
             <p><b>Information to be disclosed:</b> All medical records, imaging, and itemized billing relating to injuries from the motor vehicle collision of ${LR.short(SC.client.dol)}, including spinal trauma and facial lacerations.</p>
             <p><b>Who may disclose:</b> Any physician, hospital, clinic, imaging center, ambulance service or other health care provider.</p>
-            <p><b>Disclose to:</b> LSH Partner Firm, attorneys for the patient.</p>
+            <p><b>Disclose to:</b> Virtual Circle Partner Firm, attorneys for the patient.</p>
             <p><b>Purpose:</b> At the request of the individual, for a personal injury claim.</p>
             <p><b>Expires:</b> Upon final resolution of the claim.</p>
             <p><b>Right to revoke:</b> I may revoke this authorization in writing at any time, except to the extent action has already been taken.</p>
@@ -370,7 +370,7 @@ function renderFile() {
 }
 /* Where these documents belong: the platform the trainee is requesting from, the Case ID on that
    case, and the one naming convention every file goes in under. Nothing is guessed — a Case ID the
-   launcher didn't pass is typed here, and until it is, files are named NO-CASE-ID_… as LSH CaseWorX
+   launcher didn't pass is typed here, and until it is, files are named NO-CASE-ID_… as Virtual Circle CaseWorX
    itself names a file uploaded before the case has its ID. */
 function destCard() {
     const id = String(DEST.caseId || '').trim(), real = /\d/.test(id) && /^[A-Za-z0-9-]+$/.test(id);
@@ -378,15 +378,15 @@ function destCard() {
         <p style="margin:4px 0">You opened this platform from ${E(DEST.name)}, so every record and bill you collect is filed there, on ${E(DEST.files)}, named the firm's way:
             <br><code>&lt;Case ID&gt;_&lt;Last-First&gt;_&lt;Type&gt;_&lt;YYYY-MM-DD&gt;.pdf</code> — the Type is the category it is filed under (Medical Records, Bills).</p>
         <label>Case ID on that case
-            <input id="mrd-case" value="${E(id)}" placeholder="e.g. LSH-2026-MVA-000041" onchange="MR.caseId(this.value)">
+            <input id="mrd-case" value="${E(id)}" placeholder="e.g. TVC-2026-MVA-000041" onchange="MR.caseId(this.value)">
             ${real ? `<span class="mrd-eg ok">Files named <code>${E(MRDocs.fileName({ caseId: id, patient: SC.client, kind: 'records' }))}</code></span>`
                 : '<span class="mrd-eg warn">Without it, files are named <code>NO-CASE-ID_…</code> — open your case and copy its Case ID in</span>'}</label>
         <p style="margin:8px 0 0">${DEST.key === 'portal'
-            ? 'Opened on its own, from the Portal rather than from a case, so there is no case to file into: <b>⬇ Download PDF</b> each document and add it on your own case file. Open this platform from LSH CaseWorX or from your course and <b>📤 File it</b> files them for you.'
+            ? 'Opened on its own, from the Portal rather than from a case, so there is no case to file into: <b>⬇ Download PDF</b> each document and add it on your own case file. Open this platform from Virtual Circle CaseWorX or from your course and <b>📤 File it</b> files them for you.'
             : DEST.wired
                 ? `<b>📤 File it</b> puts the document straight into the case you have open in ${E(DEST.name)} — keep it open beside this platform. Otherwise <b>⬇ Download PDF</b> and add it on ${E(DEST.files)} yourself.
                    <br><a href="${E(DEST.fromUrl)}" target="_blank" rel="noopener">Open ${E(DEST.name)} ↗</a>`
-                : `<b>⬇ Download PDF</b> each document and add it on ${E(DEST.files)}. <b>📤 File it</b> works when you open this platform from LSH CaseWorX itself, with your case open in it.
+                : `<b>⬇ Download PDF</b> each document and add it on ${E(DEST.files)}. <b>📤 File it</b> works when you open this platform from Virtual Circle CaseWorX itself, with your case open in it.
                    <br><a href="${E(DEST.fromUrl)}" target="_blank" rel="noopener">Open ${E(DEST.name)} ↗</a>`}</p>
     </div></div>`;
 }

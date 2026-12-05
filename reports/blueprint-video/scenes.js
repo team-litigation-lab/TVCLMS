@@ -1,38 +1,38 @@
-// LSH Nexus blueprint video — the scenes.
+// Virtual Circle Nexus blueprint video — the scenes.
 // Each scene: { id, section, kicker, title, points[], mock (HTML for the right-hand screen), vo (voice-over) }.
 // build.js renders each to a 1920x1080 frame, times it from its voice-over, and stitches the MP4.
 
 const win = (url, body) => `<div class="win"><div class="bar"><i></i><i></i><i></i><span>${url}</span></div><div class="page">${body}</div></div>`;
-const adminBar = `<div class="abar"><b>LSH Nexus</b><span>Blueprint</span><span>System Management ▾</span><span>Trainee Monitoring</span><span>Attendance</span><span>Referrals</span><span>Switch view</span><span>Logout</span></div>`;
-const tBar = `<div class="tbar"><b>LSH Nexus</b><span>LSH Academy Index</span><span>LSH Sims</span><span>LSH Atlas</span><span>Log Out</span></div>`;
+const adminBar = `<div class="abar"><b>Virtual Circle Nexus</b><span>Blueprint</span><span>System Management ▾</span><span>Trainee Monitoring</span><span>Attendance</span><span>Referrals</span><span>Switch view</span><span>Logout</span></div>`;
+const tBar = `<div class="tbar"><b>Virtual Circle Nexus</b><span>Virtual Circle Academy Index</span><span>Virtual Circle Sims</span><span>Virtual Circle Atlas</span><span>Log Out</span></div>`;
 
 module.exports = [
 { id: 'title', type: 'title', section: '',
-  title: 'LSH Nexus', sub: 'Platform Blueprint — features &amp; functions',
+  title: 'Virtual Circle Nexus', sub: 'Platform Blueprint — features &amp; functions',
   tags: ['Trainee view', 'Trainer view'],
-  vo: `Welcome to LSH Nexus — the master training portal for Legal Support Help. In this walkthrough we'll look at the blueprint of the whole platform: what it does, how it fits together, and exactly what a trainee and a trainer each see and do.` },
+  vo: `Welcome to Virtual Circle Nexus — the master training portal for The Virtual Circle. In this walkthrough we'll look at the blueprint of the whole platform: what it does, how it fits together, and exactly what a trainee and a trainer each see and do.` },
 
 { id: 'overview', section: 'The Big Picture', kicker: 'One front door',
-  title: 'One portal for every LSH training program',
-  points: ['A single sign-in opens every program, tool and resource', 'Training programs each run as their own app, launched from the portal', 'Shared tools beside the programs: 🛠 LSH Sims, 📚 LSH Atlas, ☎ LSH Voice, 🗂 LSH CaseWorX', 'Progress is saved to the account — any computer, any time'],
+  title: 'One portal for every Virtual Circle training program',
+  points: ['A single sign-in opens every program, tool and resource', 'Training programs each run as their own app, launched from the portal', 'Shared tools beside the programs: 🛠 Virtual Circle Sims, 📚 Virtual Circle Atlas, ☎ Virtual Circle Voice, 🗂 Virtual Circle CaseWorX', 'Progress is saved to the account — any computer, any time'],
   mock: `<div class="arch">
-    <div class="node hub">🏠 LSH Nexus<small>Master Portal · sign-in · LSH Academy Index</small></div>
+    <div class="node hub">🏠 Virtual Circle Nexus<small>Master Portal · sign-in · Virtual Circle Academy Index</small></div>
     <div class="row">
       <div class="node">🎓 Legal VA Foundational</div><div class="node">🗂 Case Management</div><div class="node">🧾 EA / PA</div>
       <div class="node">⚕️ Property Damage Claims</div><div class="node">📄 Medsum &amp; Demand</div><div class="node">💼 Lien Negotiator</div>
     </div>
-    <div class="row"><div class="node alt">🛠 LSH Sims</div><div class="node alt">📖 LSH Atlas</div><div class="node alt">☎ LSH Voice</div><div class="node alt">🗂 LSH CaseWorX</div></div>
+    <div class="row"><div class="node alt">🛠 Virtual Circle Sims</div><div class="node alt">📖 Virtual Circle Atlas</div><div class="node alt">☎ Virtual Circle Voice</div><div class="node alt">🗂 Virtual Circle CaseWorX</div></div>
   </div>`,
-  vo: `LSH Nexus is one front door. Trainees and trainers sign in once, here, and from there every training program opens — Legal VA Foundational, Case Management, E A P A, Property Damage Claims, Medsum and Demand, and Lien Negotiator — each one a Track. Beside them sit the shared tools: LSH Sims for practice, LSH Atlas for the firm's SOPs, LSH Voice for mock calls, and LSH CaseWorX, the practice case management system. Everything is saved to the person's account, not their browser, so they can pick up on any computer.` },
+  vo: `Virtual Circle Nexus is one front door. Trainees and trainers sign in once, here, and from there every training program opens — Legal VA Foundational, Case Management, E A P A, Property Damage Claims, Medsum and Demand, and Lien Negotiator — each one a Track. Beside them sit the shared tools: Virtual Circle Sims for practice, Virtual Circle Atlas for the firm's SOPs, Virtual Circle Voice for mock calls, and Virtual Circle CaseWorX, the practice case management system. Everything is saved to the person's account, not their browser, so they can pick up on any computer.` },
 
 { id: 'twoviews', type: 'split', section: 'The Big Picture', kicker: 'Two views, one platform',
   title: 'Who sees what',
-  left: { h: '👩‍🎓 Trainee view', items: ['Register &amp; log in once', 'LSH Academy Index', 'Lessons, practice, feedback', 'LSH Sims &amp; scores', 'LSH Atlas', 'Certificate'] },
+  left: { h: '👩‍🎓 Trainee view', items: ['Register &amp; log in once', 'Virtual Circle Academy Index', 'Lessons, practice, feedback', 'Virtual Circle Sims &amp; scores', 'Virtual Circle Atlas', 'Certificate'] },
   right: { h: '🧑‍🏫 Trainer view', items: ['Approvals &amp; Batch IDs', 'Program Access', 'Master Control', 'Trainee Monitoring', 'Attendance', 'Grading &amp; reviews'] },
   vo: `The platform has two views. The trainee view is about learning: logging in, finding a program, working through lessons, practicing on simulators and earning a certificate. The trainer view is about running training: approving people, controlling access, monitoring progress, taking attendance and grading work. Let's start with the trainee.` },
 
 // ---------------- TRAINEE VIEW ----------------
-{ id: 't-section', type: 'section', section: 'Trainee View', title: 'Part 1 · The Trainee View', sub: 'Learning on LSH Nexus, step by step',
+{ id: 't-section', type: 'section', section: 'Trainee View', title: 'Part 1 · The Trainee View', sub: 'Learning on Virtual Circle Nexus, step by step',
   vo: `Part one: the trainee view.` },
 
 { id: 't-register', section: 'Trainee View', kicker: 'Step 1 · Getting in',
@@ -44,12 +44,12 @@ module.exports = [
     <label>Username</label><div class="inp">maria.santos</div>
     <label>Password</label><div class="inp">••••••••••</div>
     <div class="cta">Log In →</div>
-    <div class="note">New to LSH? <u>Register</u> — an admin approves you and assigns your Batch ID.</div></div>`),
+    <div class="note">New to The Virtual Circle? <u>Register</u> — an admin approves you and assigns your Batch ID.</div></div>`),
   vo: `A new trainee registers once on the portal. To sign in, they first use their at legalsupporthelp dot com Google account, then their username and password. A personal Gmail is refused, with a clear message telling them to switch Chrome profiles. Once a trainer approves the registration, the trainee receives a Batch ID — a B followed by the training start date — shared by everyone in that batch.` },
 
-{ id: 't-directory', section: 'Trainee View', kicker: 'Step 2 · The LSH Academy Index',
+{ id: 't-directory', section: 'Trainee View', kicker: 'Step 2 · The Virtual Circle Academy Index',
   title: 'Find your program and open it',
-  points: ['Every LSH program listed, with tools beside it', '<b>Request Access</b> → “Awaiting Admin Approval”', '<b>Enter Program</b> opens in a new tab, already signed in', '<b>Completed</b> programs stay open; certificates download here'],
+  points: ['Every Virtual Circle program listed, with tools beside it', '<b>Request Access</b> → “Awaiting Admin Approval”', '<b>Enter Program</b> opens in a new tab, already signed in', '<b>Completed</b> programs stay open; certificates download here'],
   mock: win('lsh-nexus / programs', `${tBar}<div class="cards">
     <div class="card"><h4>🎓 Legal VA Foundational</h4><p>Core VA training</p><div class="b ok">Enter Program</div></div>
     <div class="card"><h4>🗂 Case Management</h4><p>John Doe v. Apex</p><div class="b wait">Awaiting Admin Approval</div></div>
@@ -57,7 +57,7 @@ module.exports = [
     <div class="card"><h4>🧾 EA / PA</h4><p>Executive assistant</p><div class="b done">✓ Completed · Certificate</div></div>
     <div class="card dim"><h4>🤝 Settlements / Closing</h4><p>Coming soon</p><div class="b soon">Coming Soon</div></div>
     <div class="card"><h4>🃏 Flash Cards</h4><p>Daily Digest</p><div class="b ok">Rules · Trivia · Terms · Process · FAQs</div></div></div>`),
-  vo: `After logging in, the trainee lands on LSH Academy Index. Every program is listed here. A program they can't open yet shows Request Access — one press, and it shows Awaiting Admin Approval until a trainer approves it. Approved programs show Enter Program, which opens in a new tab already signed in — no second password. Completed programs stay open, and that's where the certificate is downloaded.` },
+  vo: `After logging in, the trainee lands on Virtual Circle Academy Index. Every program is listed here. A program they can't open yet shows Request Access — one press, and it shows Awaiting Admin Approval until a trainer approves it. Approved programs show Enter Program, which opens in a new tab already signed in — no second password. Completed programs stay open, and that's where the certificate is downloaded.` },
 
 { id: 't-program', section: 'Trainee View', kicker: 'Step 3 · Inside a program',
   title: 'Lessons, practice and feedback',
@@ -68,16 +68,16 @@ module.exports = [
     <div class="chips"><span>🧪 Knowledge Check · 92%</span><span>🎯 Trainer Feedback</span><span>💬 Rate this lesson</span></div></div></div>`),
   vo: `Inside a program, lessons open one day at a time as the trainer releases them. Each lesson has slides, videos and files. Practice comes as activities, Knowledge Checks and Practice Labs, and the work saves as they go. The trainer's feedback appears right here — strengths, areas to build, and what to focus on next. Trainees can rate lessons, even anonymously, and the certificate unlocks when the program is complete.` },
 
-{ id: 't-sims', section: 'Trainee View', kicker: 'Step 4 · LSH Sims',
+{ id: 't-sims', section: 'Trainee View', kicker: 'Step 4 · Virtual Circle Sims',
   title: 'Practice real work, safely',
-  points: ['☎ Call Sim on LSH Voice — AI callers &amp; graded calls', '📆 Calendaring — book the attorney’s week, submit for review', '✉️ Email Workspace &amp; Email Replies', '⚖️ Docket · 🗂 Records · 🏛 E-Filing · ✍️ Drafting'],
+  points: ['☎ Call Sim on Virtual Circle Voice — AI callers &amp; graded calls', '📆 Calendaring — book the attorney’s week, submit for review', '✉️ Email Workspace &amp; Email Replies', '⚖️ Docket · 🗂 Records · 🏛 E-Filing · ✍️ Drafting'],
   mock: win('lsh-nexus / simulators', `${tBar}<div class="who">Practicing as <b>Maria Santos</b> · B100526</div><div class="grid4">
-    <div class="sim">📞<b>Call Sim</b><small>LSH Voice</small></div><div class="sim">📆<b>Google Calendar</b><small>Calendaring</small></div>
+    <div class="sim">📞<b>Call Sim</b><small>Virtual Circle Voice</small></div><div class="sim">📆<b>Google Calendar</b><small>Calendaring</small></div>
     <div class="sim">✉️<b>Email Workspace</b><small>Triage inbox</small></div><div class="sim">↩️<b>Email Replies</b><small>Scored replies</small></div>
     <div class="sim">⚖️<b>Docket System</b><small>Court deadlines</small></div><div class="sim">🗂<b>Records Requests</b><small>HIPAA &amp; fees</small></div>
     <div class="sim">🏛<b>Court E-Filing</b><small>Federal &amp; state</small></div><div class="sim">✍️<b>Drafting</b><small>LOR &amp; letters</small></div></div>
     <div class="res">My recent results: Docket 88 · Records 94 · Calendar ✓ Submitted</div>`),
-  vo: `LSH Sims let trainees practice real legal-support work with fictional cases. Mock phone calls on LSH Voice, with AI callers or graded calls. Calendaring in a Google Calendar style workspace, submitted to the trainer for review. An email workspace and scored email replies. And legal paperwork: docketing, medical records requests, court e-filing and drafting. Trainees are always signed in, so every run is saved under their name and batch.` },
+  vo: `Virtual Circle Sims let trainees practice real legal-support work with fictional cases. Mock phone calls on Virtual Circle Voice, with AI callers or graded calls. Calendaring in a Google Calendar style workspace, submitted to the trainer for review. An email workspace and scored email replies. And legal paperwork: docketing, medical records requests, court e-filing and drafting. Trainees are always signed in, so every run is saved under their name and batch.` },
 
 { id: 't-legal', type: 'three', section: 'Trainee View', kicker: 'Deep dive · Legal-work simulators',
   title: 'Docket, Records and E-Filing',
@@ -89,29 +89,29 @@ module.exports = [
 
 { id: 't-daily', section: 'Trainee View', kicker: 'Step 5 · Daily practice',
   title: 'Flash Cards, CaseWorX and My Evaluations',
-  points: ['🃏 Flash Cards Daily Digest: Rules, Trivia, Terminologies, Process, FAQs', 'Same card for the whole batch each day — something to talk about', '🗂 LSH CaseWorX: mock case files and the scored Front Desk Drill', '📋 My Evaluations: calendars in progress, submitted, and trainer reports'],
+  points: ['🃏 Flash Cards Daily Digest: Rules, Trivia, Terminologies, Process, FAQs', 'Same card for the whole batch each day — something to talk about', '🗂 Virtual Circle CaseWorX: mock case files and the scored Front Desk Drill', '📋 My Evaluations: calendars in progress, submitted, and trainer reports'],
   mock: win('lsh-nexus / flashcards', `<div class="tbar"><b>🃏 Flash Cards · Daily Digest</b><span>Rules</span><span>Trivia</span><span>Terminologies</span><span>Process</span><span>FAQs</span></div>
     <div class="fcg"><div class="fc"><small>RULES</small><b>FRCP 6(d): service by mail adds how many days?</b><i>Tap to flip</i></div>
     <div class="fc on"><small>TERMINOLOGIES</small><b>Lien</b><p>A legal claim on settlement money for a debt, such as medical bills.</p><i>✓ Got it</i></div>
     <div class="fc"><small>PROCESS</small><b>First step after a new intake call?</b><i>Tap to flip</i></div></div>
-    <div class="res">🗂 LSH CaseWorX · Front Desk Drill — score 46 / 50 · 📋 My Evaluations: Week 2 calendar ✓ Reviewed</div>`),
-  vo: `Daily practice keeps skills sharp. Flash Cards is a Daily Digest: one card a day from each deck — rules, trivia, terminologies, process and F A Qs — and everyone in the batch gets the same card, so it's something to talk about. LSH CaseWorX is the practice case management system, with mock case files and a scored Front Desk Drill. And My Evaluations shows a trainee's calendars in progress, what they've submitted, and their trainer's reports.` },
+    <div class="res">🗂 Virtual Circle CaseWorX · Front Desk Drill — score 46 / 50 · 📋 My Evaluations: Week 2 calendar ✓ Reviewed</div>`),
+  vo: `Daily practice keeps skills sharp. Flash Cards is a Daily Digest: one card a day from each deck — rules, trivia, terminologies, process and F A Qs — and everyone in the batch gets the same card, so it's something to talk about. Virtual Circle CaseWorX is the practice case management system, with mock case files and a scored Front Desk Drill. And My Evaluations shows a trainee's calendars in progress, what they've submitted, and their trainer's reports.` },
 
-{ id: 't-kb', section: 'Trainee View', kicker: 'Step 5 · LSH Atlas',
+{ id: 't-kb', section: 'Trainee View', kicker: 'Step 5 · Virtual Circle Atlas',
   title: 'Look it up before you ask',
   points: ['The firm’s SOPs, Library and Glossary — team only', 'Opens signed in from the Academy Index, no access code', 'Tips, how-tos and templates from the team: 👍 Helpful, comments', 'Contribute your own — reviewed by an admin before publishing'],
-  mock: win('knowledge-base', `<div class="tbar"><b>📖 LSH Atlas</b><span>Featured</span><span>Library</span><span>Glossary</span><span>SOPs</span></div>
+  mock: win('knowledge-base', `<div class="tbar"><b>📖 Virtual Circle Atlas</b><span>Featured</span><span>Library</span><span>Glossary</span><span>SOPs</span></div>
     <div class="search">🔍 How do I calendar an RFA served by mail?</div>
     <div class="kb"><div class="art"><b>SOP · Calendaring discovery deadlines</b><small>Official · ⬇ original file</small></div>
     <div class="art"><b>Tip · Mail service adds 3 days (federal)</b><small>From the team · 👍 24 Helpful</small></div>
     <div class="art"><b>Template · Records request cover letter</b><small>From the team · 💬 6 comments</small></div></div>`),
-  vo: `The LSH Atlas is where L S H team members find the firm's standard operating procedures and share what they know. It opens signed in from the Academy Index. Trainees can browse the Library, the Glossary and official SOPs, mark team tips as helpful, comment, and contribute their own — every post is reviewed by an admin before it's published.` },
+  vo: `The Virtual Circle Atlas is where L S H team members find the firm's standard operating procedures and share what they know. It opens signed in from the Academy Index. Trainees can browse the Library, the Glossary and official SOPs, mark team tips as helpful, comment, and contribute their own — every post is reviewed by an admin before it's published.` },
 
 { id: 't-steps', type: 'steps', section: 'Trainee View', kicker: 'Trainee checklist',
   title: 'First steps for every trainee',
-  steps: ['Bookmark LSH Nexus', 'Register — wait for approval &amp; Batch ID', 'Request your program in the Academy Index', 'Enter Program &amp; start the first open lesson', 'Try a Sim, explore LSH Atlas'],
+  steps: ['Bookmark Virtual Circle Nexus', 'Register — wait for approval &amp; Batch ID', 'Request your program in the Academy Index', 'Enter Program &amp; start the first open lesson', 'Try a Sim, explore Virtual Circle Atlas'],
   foot: 'Stuck? Message your trainer with your name, Batch ID and a screenshot. Got someone great? Use “Got a referral?” on the main page.',
-  vo: `So, for a trainee, the path is simple. Bookmark LSH Nexus. Register and wait for approval. Request your program in the Academy Index. Enter it and start the first open lesson. Then try a Sim and explore LSH Atlas. If anything goes wrong, message the trainer with your name, Batch ID and a screenshot. And anyone can refer a candidate to L S H using the Got a referral button on the main page.` },
+  vo: `So, for a trainee, the path is simple. Bookmark Virtual Circle Nexus. Register and wait for approval. Request your program in the Academy Index. Enter it and start the first open lesson. Then try a Sim and explore Virtual Circle Atlas. If anything goes wrong, message the trainer with your name, Batch ID and a screenshot. And anyone can refer a candidate to L S H using the Got a referral button on the main page.` },
 
 // ---------------- TRAINER VIEW ----------------
 { id: 'a-section', type: 'section', section: 'Trainer View', title: 'Part 2 · The Trainer View', sub: 'Running training from the admin side',
@@ -119,13 +119,13 @@ module.exports = [
 
 { id: 'a-signin', section: 'Trainer View', kicker: 'Admin sign-in',
   title: 'One admin sign-in opens everything',
-  points: ['Register as Admin / Trainer — the Master Account approves it', 'Sign in at Admin Login: every program’s admin, LSH Sims, LSH Atlas, LSH Voice', 'The same admin bar on every main page', 'Site-wide Lock belongs to the Master Account only'],
+  points: ['Register as Admin / Trainer — the Master Account approves it', 'Sign in at Admin Login: every program’s admin, Virtual Circle Sims, Virtual Circle Atlas, Virtual Circle Voice', 'The same admin bar on every main page', 'Site-wide Lock belongs to the Master Account only'],
   mock: win('lsh-nexus / programs (admin)', `${adminBar}<div class="cards">
     <div class="card"><h4>🎓 Legal VA Foundational</h4><p>Batch B100526 · 18 trainees</p><div class="b ok">Enter Program</div></div>
     <div class="card"><h4>🗂 Case Management</h4><p>Batch B092226 · 12 trainees</p><div class="b ok">Enter Program</div></div>
     <div class="card"><h4>⚕️ PD Claims</h4><p>Batch B101226 · 9 trainees</p><div class="b ok">Enter Program</div></div></div>
     <div class="pend"><b>🙋 Pending Topic Requests (3)</b><div>Maria Santos → Case Management <span class="ap">Approve</span><span class="dn">Deny</span></div><div>J. Rivera → PD Claims <span class="ap">Approve</span><span class="dn">Deny</span></div></div>`),
-  vo: `A trainer registers as Admin or Trainer, and only the Master Account can approve that. From then on, one sign-in opens everything: every program's admin, LSH Sims, LSH Atlas and LSH Voice. Every main page carries the same admin bar — Blueprint, System Management, Trainee Monitoring, Attendance, Referrals, Switch view and Logout.` },
+  vo: `A trainer registers as Admin or Trainer, and only the Master Account can approve that. From then on, one sign-in opens everything: every program's admin, Virtual Circle Sims, Virtual Circle Atlas and Virtual Circle Voice. Every main page carries the same admin bar — Blueprint, System Management, Trainee Monitoring, Attendance, Referrals, Switch view and Logout.` },
 
 { id: 'a-approvals', section: 'Trainer View', kicker: 'Approvals',
   title: 'New registrations can’t be missed',
@@ -152,7 +152,7 @@ module.exports = [
   mock: win('lsh-nexus / system management', `${adminBar}<div class="tiles">
     <div class="tile">🛡<b>Master Control</b></div><div class="tile">📝<b>Registrations</b><small>2 waiting</small></div><div class="tile">👥<b>Users</b></div>
     <div class="tile">🔑<b>Program Access</b><small>3 requests</small></div><div class="tile">📣<b>Broadcast &amp; Ping</b></div><div class="tile">🟢<b>Online now</b><small>14</small></div>
-    <div class="tile">🛠<b>LSH Sims</b></div><div class="tile">📖<b>LSH Atlas</b></div><div class="tile">☎<b>LSH Voice</b></div>
+    <div class="tile">🛠<b>Virtual Circle Sims</b></div><div class="tile">📖<b>Virtual Circle Atlas</b></div><div class="tile">☎<b>Virtual Circle Voice</b></div>
     <div class="tile">🔐<b>Checks</b></div><div class="tile">🤖<b>AI Usage</b></div><div class="tile">🧾<b>Logs</b></div></div>`),
   vo: `System Management gathers everything else in one menu. Master Control holds users, registrations and program access, who's online right now, and the activity logs. Broadcast and Ping sends announcements to a batch. Trainers can pause the workspace, and the Master Account can lock the whole site. There are also sign-in checks across every program, and a view of today's shared AI usage.` },
 
@@ -200,23 +200,23 @@ module.exports = [
 { id: 'a-reviews', type: 'grid', section: 'Trainer View', kicker: 'Reviews',
   title: 'Everything trainees share comes to you',
   cells: [
-    { h: '📖 LSH Atlas review', t: 'Approve posts, comments and profiles — or send back with a note. Feature, archive, edit.' },
+    { h: '📖 Virtual Circle Atlas review', t: 'Approve posts, comments and profiles — or send back with a note. Feature, archive, edit.' },
     { h: '📆 Trainee Evaluations', t: 'Calendar work per trainee — last saved, scorecard, submitted, review status — returned on their My Evaluations.' },
     { h: '🛠 Sim Scores', t: 'Every run saved under the trainee’s name and batch, in Monitoring and the course Scorecard.' },
     { h: '🤝 Referrals', t: 'Referred candidates with CVs. Set a status — New, Contacted, Interviewing, Hired — keep notes, export CSV.' } ],
-  vo: `Everything trainees share comes to the trainer for review. LSH Atlas posts and comments are approved, or sent back with a note. Trainee Evaluations show each trainee's calendar work, reviewed and returned on their My Evaluations. Sim scores flow automatically into Trainee Monitoring and the course scorecard. And referrals arrive with the candidate's details and CV, tracked through statuses from New to Hired.` },
+  vo: `Everything trainees share comes to the trainer for review. Virtual Circle Atlas posts and comments are approved, or sent back with a note. Trainee Evaluations show each trainee's calendar work, reviewed and returned on their My Evaluations. Sim scores flow automatically into Trainee Monitoring and the course scorecard. And referrals arrive with the candidate's details and CV, tracked through statuses from New to Hired.` },
 
 { id: 'a-revoke', section: 'Trainer View', kicker: 'Off-boarding',
   title: 'Revoking reaches every program — safely',
   points: ['Users → Revoke removes the account and its work everywhere', 'A backup is filed first — JSON + CSV to the batch’s Drive folder', 'No Drive? The record downloads before anything is deleted', 'The audit log and username tombstone are kept'],
-  mock: `<div class="flow"><div class="fs">🗑 Revoke</div><div class="ar2">↓</div><div class="fs">📦 Collect every record</div><div class="ar2">↓</div><div class="fs">☁️ File to Drive<small>LSH Training Archives / program / Batch</small></div><div class="ar2">↓</div><div class="fs red">Delete from all programs</div></div>`,
+  mock: `<div class="flow"><div class="fs">🗑 Revoke</div><div class="ar2">↓</div><div class="fs">📦 Collect every record</div><div class="ar2">↓</div><div class="fs">☁️ File to Drive<small>Virtual Circle Training Archives / program / Batch</small></div><div class="ar2">↓</div><div class="fs red">Delete from all programs</div></div>`,
   vo: `When someone leaves, Revoke removes their account and their work from every program, so batch averages only count the people still training. But the backup always comes first: the whole record is filed as JSON and CSV into the batch's folder on the shared Drive — or downloaded to the trainer's computer — and only then deleted. The audit log is always kept.` },
 
 { id: 'a-checklist', type: 'steps', section: 'Trainer View', kicker: 'Trainer checklist',
   title: 'The trainer’s daily routine',
   steps: ['Approve registrations &amp; program requests', 'Take attendance, open today’s lessons', 'Broadcast &amp; Ping if the batch needs it', 'Grade &amp; release, Trainee Evaluations, feedback', 'Check Monitoring for anyone falling behind', 'Review KB posts and new referrals'],
   foot: 'Keep this order: approvals first, so nobody is locked out of the day you are about to open.',
-  vo: `Here's the trainer's daily routine. Approve registrations and program requests. Take attendance and open today's lessons. Send an announcement if the batch needs one. Grade and release activities, review Trainee Evaluations, and write feedback. Check Trainee Monitoring for anyone falling behind. And review new LSH Atlas posts and referrals. Approvals always come first, so nobody is locked out of the day you're about to open.` },
+  vo: `Here's the trainer's daily routine. Approve registrations and program requests. Take attendance and open today's lessons. Send an announcement if the batch needs one. Grade and release activities, review Trainee Evaluations, and write feedback. Check Trainee Monitoring for anyone falling behind. And review new Virtual Circle Atlas posts and referrals. Approvals always come first, so nobody is locked out of the day you're about to open.` },
 
 { id: 'security', type: 'grid', section: 'Under the Hood', kicker: 'Security &amp; architecture',
   title: 'Built to be safe by default',
@@ -228,7 +228,7 @@ module.exports = [
   vo: `Under the hood, the platform is built to be safe by default. Only Workspace Google accounts can sign in, checked twice. Programs open with short-lived signed tickets that work for one program, once. Revoking or suspending reaches every program's scorecards. And no passwords or access codes are ever shown on screen.` },
 
 { id: 'close', type: 'title', section: '',
-  title: 'LSH Nexus', sub: 'One portal. Every program. Every trainee.',
+  title: 'Virtual Circle Nexus', sub: 'One portal. Every program. Every trainee.',
   tags: ['Blueprint at /blueprint.html'],
-  vo: `That's the LSH Nexus blueprint: one portal, every program, every trainee. For the slide-by-slide version, open the Blueprint from the header on any page. Thanks for watching.` }
+  vo: `That's the Virtual Circle Nexus blueprint: one portal, every program, every trainee. For the slide-by-slide version, open the Blueprint from the header on any page. Thanks for watching.` }
 ];

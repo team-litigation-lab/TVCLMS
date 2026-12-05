@@ -1,4 +1,4 @@
-/* LSH Nexus — Docket System simulator.
+/* Virtual Circle Nexus — Docket System simulator.
    Court records (a federal-style docket report per case), the firm's deadline calendar,
    a rules-based deadline calculator, and docketing assignments: an inbox of court notices
    and mail to docket and calendar, checked against the key. Saved in this browser. */
@@ -283,7 +283,7 @@ window.DK = {
     icsAll() {
         const dt = (d, t) => d.replace(/-/g, '') + (t ? 'T' + t.replace(':', '') + '00' : '');
         const ev = S.deadlines.map(d => { const c = caseOf(d.caseId) || {}; return ['BEGIN:VEVENT', `UID:${d.id}@lsh-docket`, d.time ? `DTSTART:${dt(d.due, d.time)}` : `DTSTART;VALUE=DATE:${dt(d.due)}`, `SUMMARY:${(d.label + ' — ' + (c.caseNumber || '')).replace(/[,;]/g, ' ')}`, `DESCRIPTION:Responsible: ${d.responsible || 'unassigned'}`, ...d.reminders.map(n => `BEGIN:VALARM\nTRIGGER:-P${n}D\nACTION:DISPLAY\nDESCRIPTION:Reminder\nEND:VALARM`), 'END:VEVENT'].join('\n'); });
-        const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//LSH Training//Docket//EN', ...ev, 'END:VCALENDAR'].join('\n')], { type: 'text/calendar' })); a.download = 'lsh-firm-deadlines.ics'; a.click();
+        const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Virtual Circle Training//Docket//EN', ...ev, 'END:VCALENDAR'].join('\n')], { type: 'text/calendar' })); a.download = 'lsh-firm-deadlines.ics'; a.click();
     }
 };
 

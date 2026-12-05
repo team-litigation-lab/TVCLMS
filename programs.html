@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LSH Academy Index — LSH Nexus</title>
+<title>Virtual Circle Academy Index — Virtual Circle Nexus</title>
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -39,7 +39,7 @@
     /* Announcement ticker — the same broadcast an admin sets in Master Control
        (Broadcast & Ping → /api/announcement). It used to show only on the admin
        screen (core.html's classification bar), so trainees never saw it; the
-       LSH Academy Index is the first page they land on, so it belongs here.
+       Virtual Circle Academy Index is the first page they land on, so it belongs here.
        The ids are the ones app.js already fills (loadAnnouncement/refreshClock),
        and app.js is loaded further down this page. */
     .idx-ticker-bar {
@@ -201,7 +201,7 @@
        bevelled (a highlight along its top, a shade along its foot). (It was the Legal VA Foundational Track's alone.) */
     .topic-card.tk .tk-name { filter: drop-shadow(0 -1px 0 rgba(255,255,255,.95)) drop-shadow(0 1.5px 0 rgba(30, 58, 138,.28)) drop-shadow(0 3px 3px rgba(30, 58, 138,.22)); }
     .topic-card.tk h3, .topic-card.tk.soon h3 { box-shadow: inset 0 2px 0 rgba(255,255,255,.95), inset 0 -3px 6px rgba(30, 58, 138,.12), 0 4px 10px -4px rgba(30, 58, 138,.35) !important; }
-    /* 🎨 One colour per set of playbooks, so the Index reads calm (each track had its own): Personal Injury in LSH navy-blue,
+    /* 🎨 One colour per set of playbooks, so the Index reads calm (each track had its own): Personal Injury in Virtual Circle navy-blue,
        Cross-Practice in deep teal, Beyond-Legal Skills in bronze. The name's ink (--tk-ink) follows from it. */
     .tg-pi .topic-card.tk { --tk: #2563eb !important; }
     .tg-cross .topic-card.tk { --tk: #0f5f66 !important; }
@@ -218,7 +218,7 @@
        subtle line under it between the title and the status / action row. */
     #idx-topics .topic-card h3 { border: 0 !important; border-bottom: 1px solid rgba(30, 58, 138,.16) !important; border-radius: 0 !important;
         background: none !important; box-shadow: none !important; padding: 2px 4px clamp(6px, .9vh, 10px) !important; }
-    /* the line under the name, clearer: 2px LSH navy (it was gold, and a faint 1px grey before that) */
+    /* the line under the name, clearer: 2px Virtual Circle navy (it was gold, and a faint 1px grey before that) */
     #idx-topics .topic-card h3 { border-bottom: 2px solid #1e3a8a !important; }
     /* 🎨 The emblem, big, on the card's left the full height of the card (in a soft tile of the set's colour); the name beside it,
        left-aligned; Available / Coming Soon moved aside to the right, beside Enter Program (Free Upskill just before them). */
@@ -265,7 +265,7 @@
     .topic-status.pending { background: #fffbeb; color: #b45309; }
     .topic-status.locked { background: #f1f5f9; color: #334155; }
     .topic-status.denied { background: #fef2f2; color: #b91c1c; }
-    /* ✨ The card's outline, as on the LSH course cards: a thick rounded frame, navy along the top fading to gold at the bottom.
+    /* ✨ The card's outline, as on the Virtual Circle course cards: a thick rounded frame, navy along the top fading to gold at the bottom.
        Nothing inside the card changes. A Coming Soon card's frame is the same, softer. */
     #idx-topics .topic-card { border: 4px solid transparent; border-radius: 18px;
         background: linear-gradient(#fff, #fff) padding-box, linear-gradient(180deg, #1e3a8a 0%, #2c3360 30%, #a8692f 78%, #c9a227 100%) border-box;
@@ -374,12 +374,12 @@
     .sim-banner-tx { flex: 1; min-width: 0; text-align: center; } .sim-banner-tx b { display: block; font-size: 16px; text-transform: uppercase; letter-spacing: .06em; } .sim-banner-tx span { font-size: 13px; color: #c7d2fe; }
     .sim-banner-go { background: linear-gradient(180deg, #fde7b0 0%, #f5c451 50%, #e0a43a 100%); color: #1e3a8a; font-weight: 800; font-size: 12px; border-radius: 999px; padding: 8px 16px; white-space: nowrap; }
 
-    /* The top bar: the LSH logo, the page's name, and the pill bar (trainees, visitors, or the admin bar). */
+    /* The top bar: the Virtual Circle logo, the page's name, and the pill bar (trainees, visitors, or the admin bar). */
     .idx-top { --brand-panel: 200px; --brand-panel-sm: 162px; position: relative; z-index: 5; gap: 20px; padding: 8px 28px; background: var(--navy); border-bottom: 2px solid #e0a43a; }   /* a gold rule under the bar */
     .idx-brand { flex-shrink: 0; margin-right: 72px; }
     body .idx-top .idx-logo { height: 84px; width: auto; aspect-ratio: 646 / 397; display: block; }   /* the vector logo (sharp at any size), a size bigger */
     .idx-title { flex: 0 1 auto; margin: 0 auto 0 0; font-size: clamp(16px, 2vw, 28px); font-weight: 900; letter-spacing: .08em; text-transform: uppercase; color: #fff; white-space: nowrap; }
-    .idx-title span { background: linear-gradient(180deg, #fff3cf 0%, #f5c451 50%, #e0a43a 100%); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }   /* "Index" in LSH gold */
+    .idx-title span { background: linear-gradient(180deg, #fff3cf 0%, #f5c451 50%, #e0a43a 100%); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }   /* "Index" in Virtual Circle gold */
     .idx-user { gap: 6px; }
     .idx-user .pn-pill { font-size: 11.5px !important; padding: 5px 10px !important; }
     .idx-user .pn-back { font-size: 12px; font-weight: 700; padding: 5px 10px !important; }
@@ -524,13 +524,13 @@
 </script>
 
 <!-- Announcement ticker: the admin broadcast, now visible to trainees here on the
-     LSH Academy Index (it used to appear only on the admin screen). Filled by
+     Virtual Circle Academy Index (it used to appear only on the admin screen). Filled by
      app.js: loadAnnouncement() → #ticker-text, refreshClock() → #live-clock. -->
 <div class="idx-ticker-bar no-print">
     <div class="top-ticker-mini" id="announcement-ticker">
         <span class="tag" id="announcement-tag">Announcement:</span>
         <div class="ticker-viewport">
-            <div class="ticker-track" id="ticker-track"><span id="ticker-text">Welcome to LSH Nexus.</span></div>
+            <div class="ticker-track" id="ticker-track"><span id="ticker-text">Welcome to Virtual Circle Nexus.</span></div>
         </div>
     </div>
     <div class="top-clock">
@@ -545,7 +545,7 @@
 </div>
 
 <div class="idx-top">
-    <h1 class="idx-title" id="idx-heading">LSH Academy <span>Index</span></h1>
+    <h1 class="idx-title" id="idx-heading">Virtual Circle Academy <span>Index</span></h1>
     <div class="idx-user" id="idx-user">
         <script>document.write(PortalNav.traineeHtml('', { back: '/index.html?stay=1' }));</script>
         <a class="pn-pill" href="/admin-login.html" title="Admin monitoring (sign-in required)">Admin</a>
@@ -556,22 +556,22 @@
     <div class="sim-banner-row">
     <a class="sim-banner" href="/kb.html">
         <span class="sim-banner-ic">📚</span>
-        <span class="sim-banner-tx" title="Official SOPs and resources, plus tips, guides and lessons shared by LSH VAs. Search it, and share what you know."><b>LSH Atlas<sup class="tm" aria-label="trademark">™</sup></b></span>
+        <span class="sim-banner-tx" title="Official SOPs and resources, plus tips, guides and lessons shared by Virtual Circle VAs. Search it, and share what you know."><b>Virtual Circle Atlas<sup class="tm" aria-label="trademark">™</sup></b></span>
         <span class="sim-banner-go">Open →</span>
     </a>
     <a class="sim-banner" href="/simulators.html">
         <span class="sim-banner-ic">🛠</span>
-        <span class="sim-banner-tx" title="Calls, live mock calls, calendaring, email, docketing, medical records requests and court e-filing: live and shared by every program. Chat is on the way."><b>LSH Elev8<sup class="tm" aria-label="trademark">™</sup></b></span>
+        <span class="sim-banner-tx" title="Calls, live mock calls, calendaring, email, docketing, medical records requests and court e-filing: live and shared by every program. Chat is on the way."><b>Virtual Circle Elev8<sup class="tm" aria-label="trademark">™</sup></b></span>
         <span class="sim-banner-go">Open →</span>
     </a>
     <a class="sim-banner" id="ring-banner" href="/api/launch?tool=ringchannel" target="_blank" rel="noopener">
         <span class="sim-banner-ic">☎</span>
-        <span class="sim-banner-tx" title="Mock calls on your training phone, with your trainer or a 🤖 AI caller: it rings, you answer, take the note, and the call is recorded and reviewed. Reception, Calendar and Intake. Use a headset. You are signed in from the Portal."><b>LSH CommX<sup class="tm" aria-label="trademark">™</sup></b></span>
+        <span class="sim-banner-tx" title="Mock calls on your training phone, with your trainer or a 🤖 AI caller: it rings, you answer, take the note, and the call is recorded and reviewed. Reception, Calendar and Intake. Use a headset. You are signed in from the Portal."><b>Virtual Circle CommX<sup class="tm" aria-label="trademark">™</sup></b></span>
         <span class="sim-banner-go">Open →</span>
     </a>
     <a class="sim-banner" id="cms-banner" href="/api/launch?tool=cms" target="_blank" rel="noopener">
         <span class="sim-banner-ic">🗂</span>
-        <span class="sim-banner-tx" title="LSH CaseWorX, the practice CMS every program uses: mock case files, the scored Front Desk Drill and your own practice cases. You are signed in from the Portal; your work is saved for your trainer."><b>LSH CaseWorX<sup class="tm" aria-label="trademark">™</sup></b></span>
+        <span class="sim-banner-tx" title="Virtual Circle CaseWorX, the practice CMS every program uses: mock case files, the scored Front Desk Drill and your own practice cases. You are signed in from the Portal; your work is saved for your trainer."><b>Virtual Circle CaseWorX<sup class="tm" aria-label="trademark">™</sup></b></span>
         <span class="sim-banner-go">Open →</span>
     </a>
     </div>
@@ -652,7 +652,7 @@
         'FLASH CARDS': 'Flash Cards'
     };
 
-    // 🎨 Each track's identity on the LSH Academy Index: [emblem, colour]. The colours are dark enough to read as text
+    // 🎨 Each track's identity on the Virtual Circle Academy Index: [emblem, colour]. The colours are dark enough to read as text
     // on the white card (the name is drawn in its track's colour, with a light shimmer passing over it).
     const TRACK_LOOK = {
         'STANDARD TRAINING': ['🧭', '#1d4ed8'], 'LIEN NEGOTIATION': ['🤝', '#b45309'], 'MEDSUM AND DEMAND': ['🩺', '#be123c'],
@@ -832,7 +832,7 @@
                     tag.addEventListener('click', go); tag.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } }); }
                 if (tk && window.OnlineNow) OnlineNow.mount(tk); }
             if (asTrainee) document.querySelector('.idx-top').insertAdjacentHTML('afterend',
-                `<div class="pn-trainee-view">👁 Trainee view: LSH Academy Index as trainees see it.<button type="button" onclick="PortalNav.switchView()">Back to the admin view</button></div>`);
+                `<div class="pn-trainee-view">👁 Trainee view: Virtual Circle Academy Index as trainees see it.<button type="button" onclick="PortalNav.switchView()">Back to the admin view</button></div>`);
         }
 
         if (session.userType === 'Trainee') {
@@ -843,9 +843,9 @@
         // The hero bar is gone; the page's name lives in the top bar, so the admin view renames that.
         const headingEl = document.querySelector('.idx-title');
         const subheadEl = document.getElementById('idx-subhead');
-        if ((session.userType !== 'Admin' || asTrainee) && subheadEl) subheadEl.textContent = 'Every LSH training program in one place. Trainees log in once here, then open each program from this page: no separate sign-in inside it.';
+        if ((session.userType !== 'Admin' || asTrainee) && subheadEl) subheadEl.textContent = 'Every Virtual Circle training program in one place. Trainees log in once here, then open each program from this page: no separate sign-in inside it.';
         if (session.userType === 'Admin' && !asTrainee) {
-            if (headingEl) headingEl.innerHTML = 'LSH Academy <span>Index</span> — Admin View';
+            if (headingEl) headingEl.innerHTML = 'Virtual Circle Academy <span>Index</span> — Admin View';
             if (subheadEl) subheadEl.style.display = 'none';
         }
 
@@ -915,7 +915,7 @@
     }
 
     // Archived — old/superseded modules kept in the database (and in any
-    // trainee's history) but hidden from the active LSH Academy Index. Purely
+    // trainee's history) but hidden from the active Virtual Circle Academy Index. Purely
     // a display-level exclusion; nothing is deleted.
     const ARCHIVED_TOPICS = ['REVISED CM TRAINING', 'REVISED EA PA TRAINING', 'CALENDAR MANAGEMENT TRAINING'];   // keep in step with PA_HIDDEN in app.js (same list; app.js loads into this page's global scope, so the names must differ)
     // Reference cards that aren't on the index either (they were the whole "More Training &

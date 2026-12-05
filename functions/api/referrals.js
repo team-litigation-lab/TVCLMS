@@ -1,6 +1,6 @@
 import { json, requireSession, getSiteState } from '../_utils.js';
 
-// "Got a referral?" on the portal home page: someone refers a person to LSH
+// "Got a referral?" on the portal home page: someone refers a person to The Virtual Circle
 // with that person's contact details and CV. Tables are created on first use.
 //   POST   multipart/form-data → save a referral (public: no sign-in on the portal).
 //          Guarded like the simulators: site Lock, same-origin only, and a per-IP
@@ -58,7 +58,7 @@ async function guardPublic(request, env) {
     const origin = request.headers.get('Origin');
     let originHost = null;
     try { originHost = origin ? new URL(origin).host : null; } catch (e) { originHost = null; }
-    if (originHost !== new URL(request.url).host) return json({ success: false, error: 'Referrals can only be sent from LSH Nexus.' }, 403);
+    if (originHost !== new URL(request.url).host) return json({ success: false, error: 'Referrals can only be sent from Virtual Circle Nexus.' }, 403);
 
     const limit = Math.max(1, Number(env.REFERRAL_RATE_LIMIT) || 5);
     const ip = request.headers.get('CF-Connecting-IP') || request.headers.get('X-Forwarded-For') || 'unknown';

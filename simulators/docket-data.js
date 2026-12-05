@@ -1,4 +1,4 @@
-/* Docket System data: the court records (practice cases, including the five from the LSH
+/* Docket System data: the court records (practice cases, including the five from the Virtual Circle
    docket registry prototype) and the docketing assignments (an inbox of notices to docket). */
 const DK_ATTORNEYS = ['A. Rivera (Lead Attorney)', 'M. Chen (Associate)', 'J. Patel (Paralegal)', 'Docketing Dept.'];
 
@@ -16,7 +16,7 @@ const DK_CASES = [
     { id: 'harlow', caseNumber: '2:26-cv-00318-PI', court: 'U.S. District Court — District of Metro State (Training)', caption: 'Dana Harlow v. Tri-County Transit Authority',
       type: 'Civil — Personal Injury', nature: '350 Motor Vehicle', cause: '28:1332 Diversity — Personal Injury', jury: 'Plaintiff', judge: 'Hon. P. Ibarra', magistrate: 'Magistrate Judge L. Soto',
       filed: '2026-02-20', status: 'Active', ourClient: 'Dana Harlow (Plaintiff)', method: 'frcp',
-      parties: [ { role: 'Plaintiff', name: 'Dana Harlow', counsel: 'A. Rivera, LSH Partner Firm — LEAD ATTORNEY, ATTORNEY TO BE NOTICED' },
+      parties: [ { role: 'Plaintiff', name: 'Dana Harlow', counsel: 'A. Rivera, Virtual Circle Partner Firm — LEAD ATTORNEY, ATTORNEY TO BE NOTICED' },
                  { role: 'Defendant', name: 'Tri-County Transit Authority', counsel: 'Morgan Lee, Lee & Hart LLP — LEAD ATTORNEY, ATTORNEY TO BE NOTICED' } ],
       entries: [
         { seq: 1, date: '2026-02-20', type: 'Complaint', filedBy: 'Plaintiff', desc: 'COMPLAINT against Tri-County Transit Authority (Filing fee $405, receipt number AMSDC-4471902), filed by Dana Harlow. (Attachments: # 1 Civil Cover Sheet, # 2 Summons)' },
@@ -25,14 +25,14 @@ const DK_CASES = [
     { id: 'doe', caseNumber: 'CV-2026-004417', court: 'Metro County Superior Court (Training)', caption: 'John Doe v. Apex Delivery Services, Inc. & Robert W. Smith',
       type: 'Civil — Personal Injury (Motor Vehicle)', nature: 'Unlimited Civil — Auto Tort', cause: 'Negligence; vicarious liability', jury: 'Plaintiff', judge: 'Hon. M. Castillo', magistrate: '',
       filed: '2026-05-04', status: 'Active', ourClient: 'John Doe (Plaintiff)', method: 'state',
-      parties: [ { role: 'Plaintiff', name: 'John Doe', counsel: 'LSH Partner Firm — attorney of record' },
+      parties: [ { role: 'Plaintiff', name: 'John Doe', counsel: 'Virtual Circle Partner Firm — attorney of record' },
                  { role: 'Defendant', name: 'Apex Delivery Services, Inc.', counsel: 'Defense counsel for Aggressive Casualty (insurer)' },
                  { role: 'Defendant', name: 'Robert W. Smith', counsel: 'Defense counsel for Aggressive Casualty (insurer)' } ],
       entries: [
         { seq: 1, date: '2026-05-04', type: 'Complaint', filedBy: 'Plaintiff', desc: 'COMPLAINT for Damages (Motor Vehicle — Personal Injury) filed by John Doe. Summons issued. (SUPERSEDED by the First Amended Complaint)' },
         { seq: 2, date: '2026-05-26', type: 'Answer', filedBy: 'Defendants', desc: 'ANSWER and Affirmative Defenses filed by Apex Delivery Services, Inc. and Robert W. Smith. No seatbelt defense pleaded.' }
       ] },
-    // The five cases from the LSH docket registry prototype (practice records).
+    // The five cases from the Virtual Circle docket registry prototype (practice records).
     { id: 'c1', caseNumber: '2:26-cv-01452-PI', court: 'U.S. District Court — District of Metro State (Training)', caption: 'Renfield Holdings LLC v. Marsh & Doyle Logistics, Inc.', type: 'Civil — Contract', nature: '190 Contract: Other', cause: '28:1332 Diversity — Breach of Contract', jury: 'Plaintiff', judge: 'Hon. P. Ibarra', filed: '2026-02-03', status: 'Active', method: 'frcp',
       parties: [ { role: 'Plaintiff', name: 'Renfield Holdings LLC', counsel: 'Plaintiff counsel' }, { role: 'Defendant', name: 'Marsh & Doyle Logistics, Inc.', counsel: 'Defense counsel' } ],
       entries: [
@@ -116,7 +116,7 @@ const DK_ASSIGNMENTS = [
     { id: 'doe', caseId: 'doe', program: 'CM', title: 'CM case: John Doe v. Apex Delivery Services',
       intro: 'The John Doe file from the Case Management course is in litigation and heading to arbitration. Docket what came in, and calendar every deadline with a responsible attorney and reminders. This court uses the training state rules from the course: add the service days (mail +3, e-service +3) to the period, then roll a weekend or holiday forward.',
       items: [
-        { id: 'd1', kind: 'Email', received: '2026-02-16', from: 'Intake — LSH', subject: 'New matter opened: John Doe (MVA 02/14/2026) — calendar the SOL',
+        { id: 'd1', kind: 'Email', received: '2026-02-16', from: 'Intake — The Virtual Circle', subject: 'New matter opened: John Doe (MVA 02/14/2026) — calendar the SOL',
           body: 'New matter: John Doe v. Apex Delivery Services & Robert W. Smith. Motor vehicle collision on Saturday, February 14, 2026. Personal injury. Retainer signed 02/15/2026.\n\nPer the Master Case Summary, the statute of limitations is two years from the date of the collision. Calendar it today, with long-range reminders.',
           docket: null, notDocketWhy: 'An internal intake email is not a court filing, so it never goes on the court docket; the deadline goes on the firm calendar.',
           deadlines: [ { key: 'sol', label: 'Statute of limitations — file suit by', rule: 'sol', trigger: '2026-02-14' } ] },

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Attendance — LSH Nexus</title>
+<title>Attendance — Virtual Circle Nexus</title>
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -73,7 +73,7 @@
     })();
 </script>
 <div class="sim-top">
-    <a class="sim-brand" href="/programs.html"><span>LSH Nexus<small>Attendance</small></span></a>
+    <a class="sim-brand" href="/programs.html"><span>Virtual Circle Nexus<small>Attendance</small></span></a>
     <div class="sim-nav">
         <script>document.write(PortalNav.adminHtml('attendance', { back: '/programs.html' }));</script>
     </div>
@@ -114,7 +114,7 @@ function shiftDay(iso, n) { const d = new Date(iso + 'T12:00:00Z'); do d.setUTCD
 const longDate = iso => new Date(iso + 'T12:00:00Z').toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 const mdy = iso => { const [y, m, d] = String(iso || '').split('-'); return y && m && d ? `${m}/${d}/${y}` : String(iso || ''); };
 const time12 = v => { const m = /^(\d{1,2}):(\d{2})/.exec(String(v || '')); if (!m) return ''; const h = +m[1]; return `${h % 12 || 12}:${m[2]} ${h < 12 ? 'AM' : 'PM'}`; };
-// The programs' shown names (as on LSH Academy Index's cards). The server's own labels stay as they were:
+// The programs' shown names (as on Virtual Circle Academy Index's cards). The server's own labels stay as they were:
 // they name the Attendance sheet's program column and the Drive archive folders.
 const TRACK_NAMES = { ft: 'Legal VA Foundational Track', eapa: 'Executive/Personal Assistant Track', cm: 'Case Management Track', pd: 'Property Damage Claims Track', md: 'Medsum & Demand Track', ln: 'Lien Negotiator Track', cs: 'Closing Specialist Track' };
 const progLabel = id => TRACK_NAMES[id] || ((A.data && A.data.programs || []).find(p => p.id === id) || {}).label || id;

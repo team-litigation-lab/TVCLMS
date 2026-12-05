@@ -1,7 +1,7 @@
 import { requireSession, getCookie, verifySessionToken, getSiteState, upsertSessionHeartbeat, sessionGoogleOk, renewedSessionCookie } from './_utils.js';
 import { ticketSession } from './api/ticket-login.js';
 
-// The Simulators are for signed-in LSH people only (the Knowledge Base is its own site, opened through /api/launch?tool=kb). A Portal session is checked BEFORE
+// The Simulators are for signed-in Virtual Circle people only (the Knowledge Base is its own site, opened through /api/launch?tool=kb). A Portal session is checked BEFORE
 // any of their pages or files are sent, so a visitor without one gets a redirect to the Portal sign-in and nothing else.
 // (Their APIs check the session themselves: functions/_sim-guard.js.)
 // The admin pages: only a signed-in Admin gets them. Everyone else (a trainee, a visitor) is sent to the admin sign-in and receives none of the page.
@@ -11,17 +11,17 @@ const ADMIN_PAGES = [/^\/(core|attendance|progress|referrals|system)(\.html)?\/?
     // The attendance Google Sheet's Apps Script (attendance.html's 📋 Copy the sheet script): for the trainers who set the sheet up.
     // It holds no secret (the feed key is typed into the sheet), but it is trainer material and stays off the public site.
     /^\/attendance-sync\.gs$/i];
-// LSH Academy Index is for signed-in people: a visitor who opens it (or presses "Access LSH Academy Index" on the main
+// Virtual Circle Academy Index is for signed-in people: a visitor who opens it (or presses "Access Virtual Circle Academy Index" on the main
 // page) is sent to the trainee sign-in, and comes back here once signed in. The main page itself stays public.
 const MEMBER_PAGES = [/^\/programs(\.html)?\/?$/i, /^\/flashcards(\.html)?\/?$/i, /^\/decks(\/|$)/i];   // + the Virtual Circle training decks (/decks/, their slides in /decks/data/)   // 🃏 Flash Cards (Daily Digest) too
 const PROTECTED = [/^\/simulators(\.html)?\/?$/i, /^\/simulators\//i];
-// The Call Simulator is LSH Ring Channel's (the training phone itself): a link to the Portal's opens it there, through the
+// The Call Simulator is Virtual Circle Ring Channel's (the training phone itself): a link to the Portal's opens it there, through the
 // Portal's sign-in (/api/launch?tool=ringchannel&to=calls), on the line the link names and with a graded call ringing at
 // once when it asks for one (api/launch.js callsQuery).
 const CALL_SIMULATOR = /^\/simulators\/call(\.html)?\/?$/i;
 
 // The main page (/) is the Main Portal for everyone, signed in or not: it is the site's landing page and is never redirected.
-// Only the sign-in pages send a signed-in person on to LSH Academy Index, so nobody sees a sign-in box while already signed
+// Only the sign-in pages send a signed-in person on to Virtual Circle Academy Index, so nobody sees a sign-in box while already signed
 // in. This looks at the signed cookie, not the heartbeat (a person coming back from a program, with the Portal tab closed, has a
 // valid cookie and a stale heartbeat), and restarts the heartbeat so the Portal treats them as signed in again. A locked site and
 // a revoked account get the sign-in page.
@@ -89,7 +89,7 @@ async function gate(context) {
             // A trainee who wants to sign in as an admin must see the admin sign-in, so only an admin is sent on from it.
             const person = await signedInPerson(request, env);
             const adminDoor = /^\/admin-login(\.html)?\/?$/i.test(path);
-            // back to the page that sent them here (a simulator a course opened), else LSH Academy Index
+            // back to the page that sent them here (a simulator a course opened), else Virtual Circle Academy Index
             // (only a path on this site: the browser drops tabs and line breaks from an address, so '/<TAB>/evil' would be
             // '//evil', another site; the address is resolved here as the browser will and must stay on this origin)
             const nxt = new URL(request.url).searchParams.get('next') || '';
@@ -144,6 +144,6 @@ async function gate(context) {
         try { const renewed = await renewedSessionCookie(env, auth.session); if (renewed) out.headers.append('Set-Cookie', renewed); } catch (e) { /* keep the page */ }
         return out;
     }
-    // the sign-in brings them back to this simulator, not to LSH Academy Index
+    // the sign-in brings them back to this simulator, not to Virtual Circle Academy Index
     return new Response(null, { status: 302, headers: { Location: '/trainee-login.html?next=' + encodeURIComponent(url.pathname + url.search), 'Cache-Control': 'no-store' } });
 }

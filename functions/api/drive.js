@@ -43,7 +43,7 @@ import { toCourseFor } from './sim-results.js';
      reportAll { traineeIds? } (trainers) every trainee with a drive record
      checkFor { traineeId }  (trainers) refresh a trainee's folder check, read-only
    ============================================================ */
-const DRIVE_ROOT = 'LSH Case Backups';
+const DRIVE_ROOT = 'Virtual Circle Case Backups';
 const DRIVE_SCOPES = 'openid email https://www.googleapis.com/auth/drive.file';
 const FOLDER_MIME = 'application/vnd.google-apps.folder';
 const DRIVE_API = 'https://www.googleapis.com/drive/v3';
@@ -442,7 +442,7 @@ export async function onRequestPost({ request, env }) {
             if (!bytes.length || bytes.length > DRIVE_MAX_BYTES) return json({ error: 'The document is empty or larger than 4 MB.' }, 400);
             if (!(await folderLives(env, who, rec, rec.folders[folder]))) await driveBuild(env, who, rec);
             const boundary = 'lsh' + crypto.randomUUID().replace(/-/g, '');
-            const meta = JSON.stringify({ name, parents: [rec.folders[folder]], description: 'Filed from LSH Nexus.' });
+            const meta = JSON.stringify({ name, parents: [rec.folders[folder]], description: 'Filed from Virtual Circle Nexus.' });
             const head = enc.encode(`--${boundary}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${meta}\r\n--${boundary}\r\nContent-Type: ${String(b.mime || 'application/pdf').replace(/[^\w.+/-]/g, '').slice(0, 100) || 'application/pdf'}\r\n\r\n`);
             const tail = enc.encode(`\r\n--${boundary}--`);
             const raw = new Uint8Array(head.length + bytes.length + tail.length);

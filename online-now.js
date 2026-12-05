@@ -1,4 +1,4 @@
-// 🟢 Who's online (admins, on the LSH Academy Index): a pill beside the announcement's ✏️ Edit that counts who is signed in
+// 🟢 Who's online (admins, on the Virtual Circle Academy Index): a pill beside the announcement's ✏️ Edit that counts who is signed in
 // right now, and opens a panel listing them in two groups: Trainers, then Trainees by batch (newest batch first). The data is
 // GET /api/heartbeat (admins only), the same list as Master Control's Monitoring tab: a row whose page last checked in within
 // the server's grace window (HEARTBEAT_GRACE_SECONDS in functions/_utils.js, 150 s) counts as online. The count refreshes

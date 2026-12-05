@@ -160,7 +160,7 @@ CHECK EVERY ENTRY, one by one, in this order: ${ACTIVITY_ENTRIES}; then the whol
 - the correct guests, by name and directory email address, no one missing and no one extra (an item with no guests has none);
 - the notifications: the reminder type and time the item gives, and a notification on every entry;
 - the notes: present on every entry, and complete (every detail the item gives);
-- the Attorney's Calendar: the entry moved off the default LSH Calendar;
+- the Attorney's Calendar: the entry moved off the default Virtual Circle Calendar;
 - the color: changed from the default to its category's color.
 Then the whole calendar: the travel buffers (each travel block right against its appointment: 6.2 before and 6.3 after the court appearance, 8.2 before the flight, 8.4 before the dinner, 8.6 before the flight home), and no overlaps or duplicates.
 The automated check went through every one of those fields against the answer key (calendar.automatedCheck.results: one row per entry, "met" and "missed" with the exact fix and what the trainee entered; calendar.activity.answerKey says what each entry should hold). Its findings are authoritative for dates, times, time zones, locations, guests, reminders, colors, overlaps and duplicates: never contradict them and never invent errors it did not find. Add what it cannot judge: whether descriptions and reminder notes are appropriate and complete for the attorney (instruction 5), title wording, whether travel reminders give the attorney practical notice (instruction 6), and anything that looks careless.
