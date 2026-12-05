@@ -76,8 +76,7 @@
     function render() {
         const { item, title, cur, way } = current, p = priceOf(item) || {}, s = (data && data.settings) || {}, m = (s.methods || {})[way] || {};
         const amount = cur === 'USD' ? p.usd : p.php;
-        const rows = [m.bank ? ['Bank', esc(m.bank)] : null, m.name ? ['Account name', esc(m.name)] : null, m.number ? [way === 'gcash' ? 'GCash number' : 'Account number', esc(m.number)] : null,
-            m.email ? ['Email', esc(m.email)] : null, ['Amount', money(amount, cur)]].filter(Boolean);
+        const rows = [m.bank ? ['Bank', esc(m.bank)] : null, ['Pay to', esc(m.name || s.payeeName || 'TVC Learning Suite')], m.number ? [way === 'gcash' ? 'GCash number' : 'Account number', esc(m.number)] : null, ['Amount', money(amount, cur)]].filter(Boolean);
         const link = m.link ? payLink(way, m, amount) : '';
         const how = m.qr ? `Scan the QR with your ${way === 'gcash' ? 'GCash' : way === 'bank' ? 'banking or GCash' : WAY_NAME[way]} app and send exactly <b>${money(amount, cur)}</b>.`
             : link ? `Pay exactly <b>${money(amount, cur)}</b> through the secure ${WAY_NAME[way]} link.` : `Send exactly <b>${money(amount, cur)}</b>.`;
@@ -92,7 +91,7 @@
             <div class="co-step"><span class="co-n">1</span><p>${how}</p></div>
             <div class="co-gcash">${m.qr ? `<img src="${esc(m.qr)}" alt="${WAY_NAME[way]} QR code">` : ''}<dl>${rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl></div>
             ${link ? `<p style="margin:-4px 0 14px 38px"><a class="co-link" href="${esc(link)}" target="_blank" rel="noopener">Pay ${money(amount, cur)} with ${WAY_NAME[way]} &rarr;</a></p>` : ''}
-            <span class="co-lock">🔒 Account details are masked for your security</span>
+            <span class="co-lock">🔒 Payments go to ${esc(s.payeeName || 'TVC Learning Suite')}. Account details are masked for your security</span>
             <div class="co-step"><span class="co-n">2</span><p>Type the <b>${way === 'gcash' ? '13-digit reference number' : 'reference / transaction ID'}</b> from your receipt.</p></div>
             <label class="co-field"><span>${refLabel}</span><input id="co-ref" ${way === 'gcash' ? 'inputmode="numeric" placeholder="e.g. 1009 876 543 210" maxlength="20"' : 'placeholder="from your receipt" maxlength="40"'} autocomplete="off"></label>
             <label class="co-field"><span>Name on the payment <small style="font-weight:600;color:#5b6178">(optional)</small></span><input id="co-name" autocomplete="name" maxlength="80"></label>

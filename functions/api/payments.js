@@ -4,7 +4,8 @@ import { ensurePaywallTables, cleanPaymentUrl } from '../_paywall.js';
 // 💰 /api/payments: the platform's payments and financials. Payment is per Suite (never per lesson / day): a subscriber pays
 // for one Suite or the Full Suite straight to the Master Account: GCash or bank transfer (QR) in pesos, Wise or PayPal in
 // dollars, then submits the reference / transaction ID here. The Master Account checks it and presses Verify: the Suite
-// unlocks at once and the payment counts in the financials. Account numbers and names reach subscribers masked only.
+// unlocks at once and the payment counts in the financials. Subscribers never see the account holder's name or email: every
+// account is shown as paid to the payee name (default 'TVC Learning Suite'), with its number masked.
 //
 // Items: 'suite' (the Full Suite: everything) and 'topic:<KEY>' (one Suite of lessons and its program).
 // Amounts are whole centavos / cents. A payment is Submitted → Verified (unlocked) | Rejected; a Verified one can be Refunded
@@ -18,7 +19,8 @@ import { ensurePaywallTables, cleanPaymentUrl } from '../_paywall.js';
 //   RECORD {username, item, currency, amount, method, reference, note}   Master (an offline payment, Verified)
 //   SET_PRICE {item, php, usd}  (amounts in pesos / dollars; '' clears)  Master
 //   SET_SETTINGS {gcash: {name, number, qr}, bank: {bank, name, number, qr}, wise: {name, email, link, qr},
-//                 paypal: {name, email, link, qr}, paymentsNote}                Master
+//                 paypal: {name, email, link, qr}, payeeName, paymentsNote}     Master
+export const DEFAULT_PAYEE = 'TVC Learning Suite';
 const CURRENCIES = ['PHP', 'USD'];
 const METHODS = ['GCash', 'Bank transfer', 'Wise', 'PayPal', 'Cash', 'Other'];
 // the ways a subscriber pays at checkout: the currency each takes and the fields it keeps
@@ -83,37 +85,27 @@ function cleanReference(method, v) {
     const c = t.replace(/\s+/g, '');
     return /^[A-Za-z0-9#-]{6,40}$/.test(c) ? c.toUpperCase() : null;
 }
-// what a subscriber sees of an account: GCash's own style, e.g. "0917 ••• •567" and "L***** F."
+// what a subscriber sees of an account number: GCash's own style, e.g. "0917 ••• •567"
 export function maskNumber(v) {
     const d = String(v || '').replace(/\s+/g, '');
     if (!d) return '';
     if (d.length <= 4) return '•'.repeat(d.length);
     return d.slice(0, Math.min(4, d.length - 4)) + ' ••• •' + d.slice(-3);
 }
-export function maskName(v) {
-    const parts = String(v || '').trim().split(/\s+/).filter(Boolean);
-    if (!parts.length) return '';
-    return parts.map((w, i) => i === parts.length - 1 && parts.length > 1 ? w[0].toUpperCase() + '.' : w[0].toUpperCase() + '*'.repeat(Math.max(2, Math.min(6, w.length - 1)))).join(' ');
-}
-export function maskEmail(v) {
-    const m = /^([^@\s]+)@([^@\s]+)$/.exec(String(v || '').trim());
-    if (!m) return '';
-    return m[1][0] + '***@' + m[2].replace(/^[^.]+/, (h) => h[0] + '***');
-}
 
 async function settingsOf(db, full) {
     const { results } = await db.prepare(`SELECT key, value FROM payment_settings`).all();
     const m = Object.fromEntries((results || []).map((r) => [r.key, r.value || '']));
-    const methods = {};
+    const methods = {}, payeeName = m.payee_name || DEFAULT_PAYEE;
     for (const [k, def] of Object.entries(PAY)) {
         const v = Object.fromEntries(def.fields.map((f) => [f, m[k + '_' + f] || '']));
         const ready = !!(v.qr || v.link || v.number);
         if (full) { methods[k] = { ...v, method: def.method, currency: def.currency, ready }; continue; }
-        if (!ready) continue;   // a subscriber sees only the ways set up, and only masked
+        if (!ready) continue;   // a subscriber sees only the ways set up: paid to the payee name, number masked, no email
         methods[k] = { method: def.method, currency: def.currency, qr: v.qr, link: v.link, bank: v.bank,
-            name: maskName(v.name), number: maskNumber(v.number), email: maskEmail(v.email) };
+            name: payeeName, number: maskNumber(v.number) };
     }
-    return { methods, paymentsNote: m.payments_note || '' };
+    return { methods, payeeName, paymentsNote: m.payments_note || '' };
 }
 async function pricesOf(db) {
     const { results } = await db.prepare(`SELECT item, php, usd FROM prices`).all();
@@ -263,6 +255,7 @@ export async function onRequestPost({ request, env }) {
                     rows.push([k + '_' + f, val]);
                 }
             }
+            if (body.payeeName !== undefined) rows.push(['payee_name', String(body.payeeName || '').trim().replace(/\s+/g, ' ').slice(0, 80)]);
             if (body.paymentsNote !== undefined) rows.push(['payments_note', String(body.paymentsNote || '').trim().slice(0, 300)]);
             for (const [key, val] of rows) await db.prepare(`INSERT INTO payment_settings (key, value, updated_by, updated_at) VALUES (?, ?, ?, datetime('now'))
                 ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_by = excluded.updated_by, updated_at = excluded.updated_at`).bind(key, val, me.username).run();

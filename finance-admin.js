@@ -150,10 +150,11 @@
 
     const WAYS = [['gcash', 'GCash', '₱ pesos', ['name', 'number', 'qr']], ['bank', 'Bank account', '₱ pesos', ['bank', 'name', 'number', 'qr']],
         ['wise', 'Wise', '$ dollars', ['name', 'email', 'link', 'qr']], ['paypal', 'PayPal', '$ dollars', ['name', 'email', 'link', 'qr']]];
-    const FIELD = { bank: ['Bank', 'BDO, BPI, UnionBank…'], name: ['Account name', ''], number: ['Account number', ''], email: ['Email', ''], link: ['Payment link', 'https://…'] };
+    const FIELD = { bank: ['Bank', 'BDO, BPI, UnionBank…'], name: ['Account name (private: never shown)', ''], number: ['Account number', ''], email: ['Email', ''], link: ['Payment link', 'https://…'] };
     function settings() {
         const m = data.settings.methods || {};
-        return `<p class="fi-note">The ways subscribers pay. They see account names, numbers and emails <b>masked</b> (e.g. 0917 ••• •567, L***** F.), so they pay by scanning your QR or through your link. Only you see the full details here.</p>
+        return `<p class="fi-note">The ways subscribers pay. They never see your account name or email: every account shows as paid to the <b>payee name</b> below, with the number masked (e.g. 0917 ••• •567). Only you see the full details here.</p>
+          <div class="fi-form"><label>Payee name (what subscribers see)<input id="fi-s-payee" value="${esc(data.settings.payeeName || '')}" maxlength="80" placeholder="TVC Learning Suite"></label></div>
           <div class="fi-ways">${WAYS.map(([k, title, cur, fields]) => { const v = m[k] || {}; return `<div class="fi-way"><div class="fi-way-h"><b>${title}</b><span>${cur}</span>${v.ready ? '<i>On</i>' : '<i class="off">Off</i>'}</div>
             ${fields.filter((f) => f !== 'qr').map((f) => `<label>${FIELD[f][0]}${k === 'gcash' && f === 'number' ? ' (09XX XXX XXXX)' : ''}<input data-w="${k}" data-f="${f}" value="${esc(v[f] || '')}" placeholder="${esc(FIELD[f][1])}"${f === 'number' ? ' inputmode="numeric"' : ''}></label>`).join('')}
             <div class="fi-qr">${v.qr ? `<img id="fi-qr-${k}" src="${esc(v.qr)}" alt="${title} QR">` : `<img id="fi-qr-${k}" alt="" style="display:none">`}
@@ -232,7 +233,7 @@
         catch (e) { say('fi-p-msg', e.message); }
     };
     window.fiSettings = async () => {
-        const body = { action: 'SET_SETTINGS', paymentsNote: document.getElementById('fi-s-note').value };
+        const body = { action: 'SET_SETTINGS', payeeName: document.getElementById('fi-s-payee').value, paymentsNote: document.getElementById('fi-s-note').value };
         WAYS.forEach(([k]) => { body[k] = {}; if (pendingQr[k] !== undefined) body[k].qr = pendingQr[k]; });
         document.querySelectorAll('#finance-panel input[data-w]').forEach((i) => { body[i.dataset.w][i.dataset.f] = i.value; });
         try { const r = await api(body); data.settings = r.settings; WAYS.forEach(([k]) => delete pendingQr[k]); render(); say('fi-s-msg', 'Payment details saved.', true); }
