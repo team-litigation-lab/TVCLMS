@@ -352,3 +352,93 @@
     .lp-niche.is-lit::after { opacity: 0; }
     .lp-niche:hover::after { opacity: 1; }
 }
+
+/* ==========================================================================
+   LIGHT BLUE SKIN: the landing page is light blue, not night navy.
+   The layout and motion above stay; this overrides colours only.
+   Gold as text becomes a deep amber (#8a5a00, 6.4:1 on the light blue).
+   ======================================================================== */
+:root {
+    --lp-sky-1: #eaf4ff; --lp-sky-2: #d6eaff; --lp-sky-3: #bfdcff;
+    --lp-amber: #8a5a00;
+    --lp-soft-text: #3d4a78;
+    --lp-glass: rgba(255, 255, 255, .7);
+    --lp-glass-line: rgba(37, 69, 211, .16);
+}
+.lp-dark { color: var(--tvc-ink); background: var(--lp-sky-1); }
+.lp-dark .lp-kicker { color: var(--tvc-purple); }
+.lp-dark .lp-h2, .lp-h1 { color: var(--tvc-navy); }
+.lp-dark .lp-lede { color: var(--lp-soft-text); }
+.lp-gold, .lp-dark .lp-gold { color: var(--lp-amber); }
+.lp-h1 .lp-gold { color: #b37400; }
+.lp-grad { background-image: linear-gradient(100deg, #5b3fc4 0%, #2545d3 30%, #c98a00 55%, #5b3fc4 80%, #2545d3 100%); }
+
+/* hero background: sky mesh, soft orbs, blue grid */
+.lp-mesh { background:
+    radial-gradient(60% 55% at 12% 8%, rgba(120, 170, 255, .45), transparent 70%),
+    radial-gradient(45% 50% at 88% 18%, rgba(184, 165, 255, .4), transparent 70%),
+    radial-gradient(50% 45% at 70% 92%, rgba(255, 210, 77, .28), transparent 70%),
+    linear-gradient(165deg, #f4f9ff 0%, #dcecff 50%, #cfe4ff 100%); }
+.lp-grid { background-image: linear-gradient(rgba(37, 69, 211, .07) 1px, transparent 1px), linear-gradient(90deg, rgba(37, 69, 211, .07) 1px, transparent 1px); }
+.lp-noise { opacity: .035; mix-blend-mode: multiply; }
+.lp-orb.o1 { background: radial-gradient(circle, rgba(96, 156, 255, .45), rgba(96, 156, 255, 0) 65%); }
+.lp-orb.o2 { background: radial-gradient(circle, rgba(184, 165, 255, .45), rgba(184, 165, 255, 0) 65%); }
+.lp-orb.o3 { background: radial-gradient(circle, rgba(255, 210, 77, .35), rgba(255, 210, 77, 0) 65%); }
+.lp-rings circle[stroke="#ffffff"] { stroke: #2545d3; }
+
+.lp-chip { color: var(--tvc-navy); }
+.lp-chip i { color: #c98a00; }
+.lp-sub { color: var(--lp-soft-text); }
+.lp-sub b { color: var(--tvc-ink); }
+.lp-ticker { color: var(--lp-soft-text); }
+.lp-ticker .lab { color: #4a5a99; }
+.lp-ticker .win { background: rgba(255, 255, 255, .75); border-color: rgba(37, 69, 211, .18); }
+.lp-ticker .word { color: var(--tvc-navy); }
+.lp-btn.glass { color: var(--tvc-navy); background: rgba(255, 255, 255, .7); border-color: rgba(37, 69, 211, .3); }
+.lp-btn.glass:hover { background: #fff; border-color: var(--tvc-blue); }
+.lp-link { color: var(--tvc-blue); }
+.lp-link:hover { color: var(--tvc-navy); }
+.lp-trust { color: var(--lp-soft-text); }
+.lp-trust .lp-ico, .lp-pass li .lp-ico { color: #0f9b73; }
+
+/* glowing cards: white faces, the running border stays */
+.lp-glow { background: rgba(37, 69, 211, .12); }
+.lp-glow > .lp-in { background: linear-gradient(160deg, #ffffff 0%, #f5f9ff 100%); }
+.lp-glow > .lp-in::after { background: linear-gradient(105deg, transparent 35%, rgba(150, 190, 255, .28) 48%, rgba(150, 190, 255, .05) 56%, transparent 64%); }
+.lp-pass { box-shadow: 0 40px 80px -40px rgba(37, 69, 211, .45), 0 0 70px -30px rgba(140, 110, 255, .5); }
+.lp-pass .lp-in, .lp-card.big .lp-in { background:
+    radial-gradient(120% 80% at 100% 0%, rgba(255, 210, 77, .22), transparent 55%),
+    radial-gradient(90% 70% at 0% 100%, rgba(184, 165, 255, .25), transparent 60%),
+    linear-gradient(160deg, #ffffff 0%, #eef5ff 100%); }
+.lp-pass h2, .lp-card h3, .lp-suite-strip h3 { color: var(--tvc-navy); }
+.lp-pass .eq, .lp-card.big h3 .eq, .lp-pass-mark .lp-ico, .lp-suite-strip .t .lp-ico, .lp-pass li.more, .lp-card .go { color: var(--lp-amber); }
+.lp-pass-mark { color: #4a5a99; }
+.lp-pass li { color: var(--tvc-text); }
+.lp-pass ul { border-top-color: rgba(37, 69, 211, .2); }
+.lp-pass .fine { color: #4a5a99; }
+.lp-float { background: rgba(255, 255, 255, .9); border-color: rgba(37, 69, 211, .16); box-shadow: 0 24px 50px -24px rgba(37, 69, 211, .45); }
+.lp-float b { color: var(--tvc-navy); }
+.lp-float small { color: var(--lp-soft-text); }
+
+.lp-marquees { border-top-color: rgba(37, 69, 211, .14); background: linear-gradient(180deg, rgba(255, 255, 255, .25), rgba(255, 255, 255, .6)); }
+.lp-tag { color: var(--tvc-navy); background: rgba(255, 255, 255, .8); border-color: rgba(37, 69, 211, .16); }
+.lp-tag .lp-ico { color: var(--tvc-purple); }
+.lp-tag.sl { color: #34407a; }
+.lp-tag.sl .lp-ico { color: #c98a00; }
+
+.lp-why { background: linear-gradient(180deg, var(--lp-sky-1) 0%, var(--lp-sky-2) 100%); }
+.lp-tools { background: radial-gradient(70% 60% at 50% 0%, rgba(120, 170, 255, .35), transparent 70%), linear-gradient(180deg, var(--lp-sky-2) 0%, var(--lp-sky-1) 100%); }
+.lp-final .lp-bg .lp-mesh { background:
+    radial-gradient(50% 70% at 50% 100%, rgba(255, 210, 77, .3), transparent 70%),
+    radial-gradient(60% 80% at 15% 0%, rgba(120, 170, 255, .45), transparent 70%),
+    radial-gradient(60% 80% at 85% 0%, rgba(184, 165, 255, .4), transparent 70%),
+    linear-gradient(180deg, #e3f0ff, #cfe4ff); }
+.lp-niches { background: linear-gradient(180deg, #f7fbff 0%, var(--lp-sky-1) 100%); }
+
+.lp-card p { color: var(--lp-soft-text); }
+.lp-card p b { color: var(--tvc-ink); }
+.lp-card .ic { color: var(--lp-ic, var(--lp-amber)); background: var(--lp-ic-bg, rgba(245, 185, 21, .16)); }
+.lp-card.c-lilac { --lp-ic: #5b3fc4; } .lp-card.c-new { --lp-ic: #0f8a66; } .lp-card.c-hot { --lp-ic: #c0264a; } .lp-card.c-blue { --lp-ic: #2545d3; }
+.lp-pays span { color: var(--tvc-navy); background: #fff; border-color: rgba(37, 69, 211, .2); }
+.lp-niche-dots span { color: #3b2c8f; }
+.lp-suite-strip p { color: var(--lp-soft-text); }

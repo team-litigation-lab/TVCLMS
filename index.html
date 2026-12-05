@@ -29,26 +29,26 @@
     .wrap { width: 100%; max-width: 1320px; margin: 0 auto; padding: 0 clamp(16px, 3vw, 40px); }
 
     /* ===== NAV ===== */
-    nav { position: sticky; top: 0; z-index: 50; background: rgba(6, 11, 40, .86); backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4); box-shadow: 0 14px 30px -24px rgba(0, 0, 0, .9); }
+    nav { position: sticky; top: 0; z-index: 50; background: rgba(240, 247, 255, .88); backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4); box-shadow: 0 14px 30px -24px rgba(37, 69, 211, .45); }
     nav::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--tvc-grad-rule); }
     .nav-inner { position: relative; z-index: 1; max-width: 1320px; margin: 0 auto; padding: 14px clamp(16px, 3vw, 40px) 16px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
-    .brand { display: flex; align-items: center; gap: 14px; color: #fff; text-decoration: none; min-width: 0; }
+    .brand { display: flex; align-items: center; gap: 14px; color: var(--tvc-navy); text-decoration: none; min-width: 0; }
     /* the circle in "The Virtual Circle": a gold ring around a lilac one */
     .brand-ring { flex: none; width: 42px; height: 42px; border-radius: 50%; border: 1.5px solid var(--tvc-gold);
         box-shadow: inset 0 0 0 6px var(--tvc-ink), inset 0 0 0 7.5px rgba(184, 165, 255, .7), 0 0 22px -4px rgba(245, 185, 21, .55); }
     .brand-title { display: inline-grid; line-height: 1; white-space: nowrap; }
-    .brand-title .bt-top { font-family: var(--font-body); font-size: 11.5px; font-weight: 700; letter-spacing: .3em; text-transform: uppercase; color: var(--tvc-gold-text); }
+    .brand-title .bt-top { font-family: var(--font-body); font-size: 11.5px; font-weight: 700; letter-spacing: .3em; text-transform: uppercase; color: #8a5a00; }
     .brand-title .bt-rule { display: none; }
-    .brand-title .bt-main { font-family: var(--font-display); font-size: 28px; font-weight: 700; letter-spacing: -.02em; color: #fff; margin-top: 4px; }
+    .brand-title .bt-main { font-family: var(--font-display); font-size: 28px; font-weight: 700; letter-spacing: -.02em; color: var(--tvc-navy); margin-top: 4px; }
     .brand-title .bt-main::first-letter { color: inherit; }
     .nav-pills { display: flex; align-items: center; gap: 8px; flex-wrap: nowrap; min-width: 0; overflow-x: auto; scrollbar-width: none; }
     .nav-pills::-webkit-scrollbar { display: none; }
     .nav-pills .pill {
-        flex: 0 0 auto; font: inherit; font-size: 15px; font-weight: 700; white-space: nowrap; color: #fff;
-        background: transparent; border: 1px solid rgba(255, 255, 255, .24); border-radius: var(--r-sm);
+        flex: 0 0 auto; font: inherit; font-size: 15px; font-weight: 700; white-space: nowrap; color: var(--tvc-navy);
+        background: rgba(255, 255, 255, .6); border: 1px solid rgba(37, 69, 211, .2); border-radius: var(--r-sm);
         padding: 9px 16px; text-decoration: none; cursor: pointer; transition: background .15s ease, border-color .15s ease, transform .12s ease;
     }
-    .nav-pills .pill:hover { background: rgba(255, 255, 255, .08); border-color: rgba(255, 255, 255, .6); }
+    .nav-pills .pill:hover { background: #fff; border-color: var(--tvc-blue); }
     .nav-pills .pill.pill-enrol { border-color: rgba(184, 165, 255, .7); background: rgba(184, 165, 255, .14); }
     .nav-pills .pill.pill-enrol:hover { background: rgba(184, 165, 255, .26); border-color: #d9ccff; }
     .nav-pills .pill.pill-auth { background: var(--tvc-gold); border-color: var(--tvc-gold); color: var(--tvc-ink); font-weight: 800; padding-inline: 22px; }
@@ -61,7 +61,7 @@
         .brand-ring { width: 38px; height: 38px; border-width: 3px; }
         .nav-pills .pill { font-size: 14px; padding: 8px 14px; }
         /* the row scrolls sideways; Log In stays pinned at its right end, always in reach */
-        .nav-pills .pill.pill-auth { position: sticky; right: 0; box-shadow: -12px 0 12px -4px #070d2e, var(--sh-gold); }
+        .nav-pills .pill.pill-auth { position: sticky; right: 0; box-shadow: -12px 0 12px -4px #eef5ff, var(--sh-gold); }
     }
 
     /* ===== SECTIONS ===== */
@@ -70,7 +70,7 @@
     .section { padding: clamp(56px, 7vw, 96px) 0; }
 
     /* ===== FAQ: the heading and a way in on the left, the questions on the right ===== */
-    #faq { background: linear-gradient(180deg, rgba(236, 230, 255, .55), rgba(255, 246, 207, .45)); border-top: 1px solid var(--tvc-line); }
+    #faq { background: linear-gradient(180deg, #eaf4ff, #d6eaff); border-top: 1px solid var(--tvc-line); }
     .faq-layout { display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: clamp(28px, 4vw, 64px); align-items: start; }
     @media (max-width: 980px) { .faq-layout { grid-template-columns: 1fr; } }
     .faq-side { position: sticky; top: calc(var(--nav-h, 96px) + 24px); }
@@ -292,7 +292,7 @@
                 <div class="lp-in">
                     <div class="lp-card-top"><span class="ic"><svg class="lp-ico" aria-hidden="true"><use href="#i-phone"/></svg></span><span class="lp-badge new">New</span></div>
                     <h3>AI practice calls with RING CIRCLE</h3>
-                    <p>Answer mock calls from an AI caller or your trainer. Every call is recorded and reviewed.</p>
+                    <p>An AI caller rings you for mock calls, any time you want to practise. Every call is graded and reviewed.</p>
                 </div>
             </article>
             <article class="lp-glow lp-card c-blue" data-reveal style="--rd:.08s">
@@ -386,7 +386,7 @@
             <p class="lp-lede">Four practice tools built for this bootcamp, so you train on the work itself, not just read about it.</p>
         </div>
         <div class="lp-tool-grid">
-            <article class="lp-glow lp-card lp-tool c-new" data-reveal><div class="lp-in"><div class="lp-card-top"><span class="ic"><svg class="lp-ico" aria-hidden="true"><use href="#i-phone"/></svg></span><span class="lp-badge new">New</span></div><h3>RING CIRCLE</h3><div class="kind">AI practice calls</div><p>Your practice calls ring here, with your trainer or an AI caller, and are recorded and reviewed.</p></div></article>
+            <article class="lp-glow lp-card lp-tool c-new" data-reveal><div class="lp-in"><div class="lp-card-top"><span class="ic"><svg class="lp-ico" aria-hidden="true"><use href="#i-phone"/></svg></span><span class="lp-badge new">New</span></div><h3>RING CIRCLE</h3><div class="kind">AI practice calls</div><p>AI callers ring you here for mock calls, any time, and every call is graded and reviewed.</p></div></article>
             <article class="lp-glow lp-card lp-tool" data-reveal style="--rd:.08s"><div class="lp-in"><div class="lp-card-top"><span class="ic"><svg class="lp-ico" aria-hidden="true"><use href="#i-folder"/></svg></span></div><h3>CASEVINE</h3><div class="kind">Training CMS</div><p>True-to-life case files every program uses, in a training case management system, plus your own practice cases.</p></div></article>
             <article class="lp-glow lp-card lp-tool c-lilac" data-reveal style="--rd:.16s"><div class="lp-in"><div class="lp-card-top"><span class="ic"><svg class="lp-ico" aria-hidden="true"><use href="#i-book"/></svg></span></div><h3>VAult</h3><div class="kind">Knowledge base</div><p>Official Virtual Circle SOPs and resources, plus tips, guides and lessons shared by Virtual Circle VAs.</p></div></article>
             <article class="lp-glow lp-card lp-tool c-blue" data-reveal style="--rd:.24s"><div class="lp-in"><div class="lp-card-top"><span class="ic"><svg class="lp-ico" aria-hidden="true"><use href="#i-tool"/></svg></span></div><h3>REALeX</h3><div class="kind">Simulator toolkit</div><p>Practice email, calendaring, docketing, records requests, e-filing and more, then get a scored debrief.</p></div></article>
@@ -447,7 +447,7 @@
         </div>
         <div class="faq-item">
             <button class="faq-question" onclick="this.parentElement.classList.toggle('open')">Where can I practice my mock calls? <span class="chev">&#9660;</span></button>
-            <div class="faq-answer"><p>In <b>RING CIRCLE</b>, from its banner on Virtual Circle Training Hub. Your calls ring there, with your trainer or an AI caller, and are recorded and reviewed. Use a headset.</p></div>
+            <div class="faq-answer"><p>In <b>RING CIRCLE</b>, from its banner on Virtual Circle Training Hub. An AI caller rings you there for mock calls, and every call is graded and reviewed. Use a headset.</p></div>
         </div>
         <div class="faq-item">
             <button class="faq-question" onclick="this.parentElement.classList.toggle('open')">Where can I find the mock case files and practice CMS? <span class="chev">&#9660;</span></button>
