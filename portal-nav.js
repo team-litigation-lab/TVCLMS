@@ -353,5 +353,3 @@ window.addEventListener('scroll', () => PortalNav.closeMenus(), true);
     window.addEventListener('load', heroLogo);
     PortalNav.heroLogo = heroLogo;
 })();
-// 🎄 The Christmas look (holiday.js), on every Portal page until 5 January 2027, when it takes itself off.
-(function () { if (Date.now() >= Date.parse('2027-01-04T16:00:00Z')) return; const s = document.createElement('script'); s.src = '/holiday.js'; s.defer = true; document.head.appendChild(s); })();
