@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>The Virtual Circle VA Bootcamp</title>
+<meta name="description" content="The first multi-niche Legal VA Full Suite Bootcamp: personal injury, medical records, property damage, liens, immigration, executive support and more. Enrol per Suite, or unlock the Full Suite.">
+<meta name="theme-color" content="#0a1442">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -11,8 +13,9 @@
 <script src="https://cdn.tailwindcss.com"></script>
 <style>
     /* The landing page. Colours, type and shared components come from theme.css's
-       design system (loaded last); this block only lays the page out:
-       the nav, the blue first screen, "How it works", the four tools, and the FAQ. */
+       design system; the hero, the promo cards, the niches, How it works and the
+       toolkit are laid out in landing.css (loaded after theme.css). This block
+       keeps the nav, the section basics and the FAQ. */
     * { box-sizing: border-box; }
     [hidden] { display: none !important; }
     html { scroll-behavior: smooth; }
@@ -26,13 +29,13 @@
     .wrap { width: 100%; max-width: 1320px; margin: 0 auto; padding: 0 clamp(16px, 3vw, 40px); }
 
     /* ===== NAV ===== */
-    nav { position: sticky; top: 0; z-index: 50; background: var(--tvc-grad-chrome); box-shadow: 0 14px 30px -24px rgba(15, 27, 77, .9); }
-    nav::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: var(--tvc-grad-rule); }
-    .nav-inner { position: relative; z-index: 1; max-width: 1320px; margin: 0 auto; padding: 14px clamp(16px, 3vw, 40px) 18px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    nav { position: sticky; top: 0; z-index: 50; background: rgba(6, 11, 40, .86); backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4); box-shadow: 0 14px 30px -24px rgba(0, 0, 0, .9); }
+    nav::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--tvc-grad-rule); }
+    .nav-inner { position: relative; z-index: 1; max-width: 1320px; margin: 0 auto; padding: 14px clamp(16px, 3vw, 40px) 16px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
     .brand { display: flex; align-items: center; gap: 14px; color: #fff; text-decoration: none; min-width: 0; }
     /* the circle in "The Virtual Circle": a gold ring around a lilac one */
     .brand-ring { flex: none; width: 42px; height: 42px; border-radius: 50%; border: 1.5px solid var(--tvc-gold);
-        box-shadow: inset 0 0 0 6px var(--tvc-ink), inset 0 0 0 7.5px rgba(184, 165, 255, .7); }
+        box-shadow: inset 0 0 0 6px var(--tvc-ink), inset 0 0 0 7.5px rgba(184, 165, 255, .7), 0 0 22px -4px rgba(245, 185, 21, .55); }
     .brand-title { display: inline-grid; line-height: 1; white-space: nowrap; }
     .brand-title .bt-top { font-family: var(--font-body); font-size: 11.5px; font-weight: 700; letter-spacing: .3em; text-transform: uppercase; color: var(--tvc-gold-text); }
     .brand-title .bt-rule { display: none; }
@@ -42,107 +45,29 @@
     .nav-pills::-webkit-scrollbar { display: none; }
     .nav-pills .pill {
         flex: 0 0 auto; font: inherit; font-size: 15px; font-weight: 700; white-space: nowrap; color: #fff;
-        background: transparent; border: 1px solid rgba(255, 255, 255, .28); border-radius: var(--r-sm);
+        background: transparent; border: 1px solid rgba(255, 255, 255, .24); border-radius: var(--r-sm);
         padding: 9px 16px; text-decoration: none; cursor: pointer; transition: background .15s ease, border-color .15s ease, transform .12s ease;
     }
     .nav-pills .pill:hover { background: rgba(255, 255, 255, .08); border-color: rgba(255, 255, 255, .6); }
+    .nav-pills .pill.pill-enrol { border-color: rgba(184, 165, 255, .7); background: rgba(184, 165, 255, .14); }
+    .nav-pills .pill.pill-enrol:hover { background: rgba(184, 165, 255, .26); border-color: #d9ccff; }
     .nav-pills .pill.pill-auth { background: var(--tvc-gold); border-color: var(--tvc-gold); color: var(--tvc-ink); font-weight: 800; padding-inline: 22px; }
     .nav-pills .pill.pill-auth:hover { filter: brightness(1.06); }
     .pill[hidden] { display: none !important; }
     @media (max-width: 860px) {
-        .nav-inner { flex-direction: column; align-items: flex-start; gap: 12px; padding-top: 12px; padding-bottom: 16px; }
+        .nav-inner { flex-direction: column; align-items: flex-start; gap: 12px; padding-top: 12px; padding-bottom: 14px; }
         .nav-pills { width: 100%; }
         .brand-title .bt-main { font-size: 24px; }
         .brand-ring { width: 38px; height: 38px; border-width: 3px; }
         .nav-pills .pill { font-size: 14px; padding: 8px 14px; }
         /* the row scrolls sideways; Log In stays pinned at its right end, always in reach */
-        .nav-pills .pill.pill-auth { position: sticky; right: 0; box-shadow: -12px 0 12px -4px #142670, var(--sh-gold); }
+        .nav-pills .pill.pill-auth { position: sticky; right: 0; box-shadow: -12px 0 12px -4px #070d2e, var(--sh-gold); }
     }
-
-    /* ===== FIRST SCREEN: the hero and its three promises ===== */
-    .first-screen { position: relative; overflow: hidden; isolation: isolate; color: #fff; background: var(--tvc-grad-hero); }
-    .first-screen::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-        background: radial-gradient(55% 70% at 85% 20%, rgba(74, 107, 255, .22), transparent 70%), linear-gradient(180deg, transparent 70%, rgba(0, 0, 0, .12)); }
-    .hero { position: relative; padding: clamp(48px, 7vw, 96px) 0 clamp(32px, 4vw, 56px); }
-    .hero-rings { position: absolute; z-index: -1; right: -120px; top: 50%; transform: translateY(-50%); width: 760px; height: 760px; pointer-events: none; opacity: .9; }
-    @media (max-width: 900px) { .hero-rings { right: -260px; top: 8%; transform: none; width: 520px; height: 520px; opacity: .45; } }
-    .hero-inner { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: 48px; align-items: center; }
-    @media (max-width: 980px) { .hero-inner { grid-template-columns: 1fr; } }
-    .hero .eyebrow { color: var(--tvc-gold-text); border: 1px solid rgba(245, 185, 21, .55); border-radius: var(--r-pill); padding: 6px 14px; font-size: 12px; }
-    .hero h1 { font-family: var(--font-display); font-size: var(--fs-4xl); font-weight: 700; line-height: 1.02; letter-spacing: -.04em; margin: 22px 0 18px; color: #fff; }
-    .hero h1 .hl { color: var(--tvc-gold-text); }
-    .hero p.tagline { font-family: var(--font-display); font-size: clamp(20px, 1.9vw, 26px); font-weight: 500; line-height: 1.3; letter-spacing: -.01em; color: #d4cbff; margin: 0 0 16px; }
-    .hero p.lead { font-size: clamp(16.5px, 1.3vw, 19px); line-height: 1.65; font-weight: 500; color: #e4e9ff; max-width: 640px; margin: 0 0 34px; }
-    .hero-ctas { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
-    .btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 10px; border: none; cursor: pointer; text-decoration: none;
-        font: inherit; font-size: 16.5px; font-weight: 800; padding: 15px 28px; border-radius: var(--r-md); }
-    .btn-ghost-light { display: inline-flex; align-items: center; gap: 8px; color: #fff; font-size: 16px; font-weight: 700; text-decoration: none;
-        padding: 14px 24px; border-radius: var(--r-md); border: 1px solid rgba(255, 255, 255, .4); transition: background .15s ease, border-color .15s ease; }
-    .btn-ghost-light:hover { background: rgba(255, 255, 255, .1); border-color: #fff; }
-
-    .reveal { opacity: 0; transform: translateY(16px); animation: revealUp .7s ease forwards; }
-    .reveal.d1 { animation-delay: .05s; } .reveal.d2 { animation-delay: .15s; } .reveal.d3 { animation-delay: .25s; } .reveal.d4 { animation-delay: .35s; }
-    @keyframes revealUp { to { opacity: 1; transform: translateY(0); } }
-
-    /* three sample lesson cards, floating: white on the blue, so they read at a glance */
-    .file-stack { position: relative; height: 380px; }
-    .file-card { position: absolute; width: min(340px, 86%); border-radius: var(--r-lg); background: #fff; color: var(--tvc-ink);
-        box-shadow: 0 24px 50px -28px rgba(0, 0, 0, .7); padding: 20px 24px 20px 26px; border-left: 3px solid var(--tk, var(--tvc-gold)); }
-    .file-card .tag { display: inline-block; font-size: 11.5px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; padding: 5px 11px; border-radius: var(--r-pill); margin-bottom: 10px; }
-    .file-card .tag.orange { background: var(--tvc-lilac-soft); color: var(--tvc-purple); }
-    .file-card .tag.green { background: var(--tvc-ok-soft); color: var(--tvc-ok); }
-    .file-card .tag.blue { background: var(--tvc-sky); color: var(--tvc-blue); }
-    .file-card .title { font-family: var(--font-display); font-weight: 700; font-size: 20px; letter-spacing: -.015em; margin-bottom: 6px; }
-    .file-card .meta { font-size: 14px; font-weight: 600; color: var(--tvc-muted); }
-    .file-card.c1 { --tk: var(--tvc-lilac); top: 0; left: 0; z-index: 3; }
-    .file-card.c2 { --tk: #22c55e; top: 126px; left: 14%; z-index: 2; }
-    .file-card.c3 { --tk: var(--tvc-gold); top: 252px; left: 28%; z-index: 1; }
-    @media (max-width: 980px) { .file-stack { height: 340px; max-width: 520px; } }
-    @media (max-width: 560px) { .file-stack { height: 330px; margin-bottom: 24px; } .btn-primary { font-size: 16px; padding: 14px 22px; } .file-card { width: 88%; padding: 16px 18px; } .file-card.c2 { top: 112px; } .file-card.c3 { top: 228px; } .file-card .title { font-size: 18px; } }
-
-    .stats-strip { position: relative; padding: 0 0 clamp(40px, 5vw, 64px); }
-    .stats-inner { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
-    @media (max-width: 860px) { .stats-inner { grid-template-columns: 1fr; gap: 12px; } }
-    .stat-card { display: flex; align-items: center; gap: 16px; padding: 18px 4px; border-radius: 0;
-        background: none; border: 0; border-top: 1px solid rgba(255, 255, 255, .16); }
-    .stat-ring { width: 30px; height: 30px; flex-shrink: 0; }
-    .stat-num { font-family: var(--font-display); font-size: 19px; font-weight: 500; letter-spacing: -.01em; line-height: 1.25; color: #fff; }
 
     /* ===== SECTIONS ===== */
     :root { --anchor-gap: 12px; }
     section[id] { scroll-margin-top: calc(var(--nav-h, 96px) + var(--anchor-gap)); }
     .section { padding: clamp(56px, 7vw, 96px) 0; }
-    .section-head { max-width: 760px; margin: 0 0 40px; }
-    .section-head h2 { font-family: var(--font-display); font-size: var(--fs-3xl); font-weight: 700; line-height: 1.1; letter-spacing: -.035em; color: var(--tvc-navy); margin: 12px 0 12px; }
-    .section-head h2 .hl { color: var(--tvc-blue); }
-    .section-head p { font-size: 18px; line-height: 1.6; color: var(--tvc-muted); margin: 0; }
-
-    /* How it works: three numbered steps */
-    .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; counter-reset: step; margin: 0 0 56px; padding: 0; list-style: none; }
-    @media (max-width: 860px) { .steps { grid-template-columns: 1fr; } }
-    .step { position: relative; background: #fff; border: 1px solid var(--tvc-line); border-radius: var(--r-lg); box-shadow: var(--sh-1); padding: 26px 24px 24px; }
-    .step::before { counter-increment: step; content: "0" counter(step); display: block; padding-bottom: 14px; margin-bottom: 16px; border-bottom: 1px solid var(--tvc-line);
-        font-family: var(--font-display); font-size: 15px; font-weight: 700; letter-spacing: .12em; color: var(--tvc-gold-deep); }
-    .step h3 { font-family: var(--font-display); font-size: 22px; font-weight: 700; letter-spacing: -.02em; color: var(--tvc-navy); margin: 0 0 8px; }
-    .step p { font-size: 16px; line-height: 1.6; color: var(--tvc-muted); margin: 0 0 14px; }
-    .step a { font-weight: 800; color: var(--tvc-blue); text-decoration: none; }
-    .step a:hover { text-decoration: underline; text-underline-offset: 3px; }
-
-    /* The four tools */
-    .tools { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
-    @media (max-width: 1100px) { .tools { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    @media (max-width: 600px) { .tools { grid-template-columns: 1fr; } }
-    .tool { position: relative; overflow: hidden; border-radius: var(--r-lg); padding: 26px 24px; color: var(--tvc-ink); border: 1px solid var(--tvc-line); box-shadow: var(--sh-1); background: #fff; }
-    .tool::before { content: ""; position: absolute; left: 24px; right: 24px; top: 0; height: 2px; background: var(--tk); }
-    .tool .ic { display: grid; place-items: center; width: 48px; height: 48px; border-radius: var(--r-md); color: var(--tk-ink); background: var(--tk-soft); margin-bottom: 18px; }
-    .tool .ic svg { width: 24px; height: 24px; }
-    .tool h3 { font-family: var(--font-display); font-size: 21px; font-weight: 700; letter-spacing: -.02em; line-height: 1.15; color: var(--tvc-navy); margin: 0 0 4px; }
-    .tool .kind { font-size: 13px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--tk-ink); margin: 0 0 10px; }
-    .tool p { font-size: 15.5px; line-height: 1.6; color: var(--tvc-muted); margin: 0; }
-    .tool.t1 { --tk: var(--tvc-blue); --tk-soft: var(--tvc-sky); --tk-ink: var(--tvc-blue); }
-    .tool.t2 { --tk: var(--tvc-gold); --tk-soft: #fff6dc; --tk-ink: #7a5300; }
-    .tool.t3 { --tk: var(--tvc-lilac); --tk-soft: var(--tvc-lilac-soft); --tk-ink: var(--tvc-purple); }
-    .tool.t4 { --tk: var(--tvc-navy); --tk-soft: #e3e6f5; --tk-ink: var(--tvc-navy); }
 
     /* ===== FAQ: the heading and a way in on the left, the questions on the right ===== */
     #faq { background: linear-gradient(180deg, rgba(236, 230, 255, .55), rgba(255, 246, 207, .45)); border-top: 1px solid var(--tvc-line); }
@@ -151,21 +76,24 @@
     .faq-side { position: sticky; top: calc(var(--nav-h, 96px) + 24px); }
     @media (max-width: 980px) { .faq-side { position: static; } }
     .band { margin: 0; }
-    .band h2 { font-family: var(--font-display); font-size: var(--fs-3xl); font-weight: 700; line-height: 1.08; letter-spacing: -.035em; color: var(--tvc-navy); margin: 12px 0 14px; }
+    .band h2 { font-family: var(--font-display); font-size: var(--fs-3xl); font-weight: 800; line-height: 1.05; letter-spacing: -.04em; color: var(--tvc-navy); margin: 12px 0 14px; }
     .faq-side p { font-size: 17px; line-height: 1.6; color: var(--tvc-muted); margin: 0 0 22px; }
     .band-home { display: inline-flex; align-items: center; gap: 6px; font-size: 15px; font-weight: 800; color: var(--tvc-blue); text-decoration: none;
         border: 1px solid #c9d3ff; background: #fff; border-radius: var(--r-sm); padding: 9px 16px; }
     .band-home:hover { border-color: var(--tvc-blue); background: var(--tvc-sky); }
-    .faq-cta { margin-top: 26px; padding: 22px; border-radius: var(--r-lg); background: var(--tvc-grad-hero); color: #fff; box-shadow: var(--sh-2); }
-    .faq-cta h3 { font-family: var(--font-display); font-size: 21px; font-weight: 700; letter-spacing: -.02em; margin: 0 0 6px; }
+    .btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 10px; border: none; cursor: pointer; text-decoration: none;
+        font: inherit; font-size: 16.5px; font-weight: 800; padding: 15px 28px; border-radius: var(--r-md); }
+    .faq-cta { position: relative; overflow: hidden; margin-top: 26px; padding: 24px 22px; border-radius: 18px; color: #fff; box-shadow: var(--sh-2);
+        background: radial-gradient(80% 90% at 100% 0%, rgba(245, 185, 21, .22), transparent 60%), linear-gradient(160deg, #13206a 0%, #0a1442 100%); }
+    .faq-cta h3 { font-family: var(--font-display); font-size: 22px; font-weight: 800; letter-spacing: -.02em; margin: 10px 0 6px; }
     .faq-cta p { color: #e4e9ff; font-size: 15.5px; margin: 0 0 16px; }
     .faq-cta .btn-primary { font-size: 15.5px; padding: 12px 22px; }
     #faq-list { display: flex; flex-direction: column; gap: 12px; }
-    .faq-item { background: #fff; border: 1px solid var(--tvc-line); border-radius: var(--r-md); box-shadow: 0 1px 2px rgba(15, 27, 77, .05); transition: box-shadow .2s ease, border-color .2s ease; }
+    .faq-item { background: #fff; border: 1px solid var(--tvc-line); border-radius: 14px; box-shadow: 0 1px 2px rgba(15, 27, 77, .05); transition: box-shadow .2s ease, border-color .2s ease; }
     .faq-item:hover { border-color: var(--tvc-line-strong); box-shadow: var(--sh-1); }
     .faq-item.open { border-color: var(--tvc-line-strong); box-shadow: inset 3px 0 0 var(--tvc-gold), var(--sh-1); }
     .faq-question { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px; text-align: left;
-        background: none; border: 0; cursor: pointer; font: inherit; font-family: var(--font-display); font-size: 19px; font-weight: 600; letter-spacing: -.01em; line-height: 1.35; color: var(--tvc-navy); padding: 18px 22px; border-radius: var(--r-md); }
+        background: none; border: 0; cursor: pointer; font: inherit; font-family: var(--font-display); font-size: 19px; font-weight: 600; letter-spacing: -.01em; line-height: 1.35; color: var(--tvc-navy); padding: 18px 22px; border-radius: 14px; }
     .faq-question .chev { flex-shrink: 0; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; font-size: 10px; color: var(--tvc-navy); background: #fff; border: 1px solid var(--tvc-line-strong); transition: transform .2s ease, background .2s ease; }
     .faq-item.open .faq-question { color: var(--tvc-ink); }
     .faq-item.open .faq-question .chev { transform: rotate(180deg); border-color: var(--tvc-gold); color: var(--tvc-gold-deep); }
@@ -175,107 +103,293 @@
     .faq-answer b { color: var(--tvc-ink); }
     @media (max-width: 560px) { .faq-question { font-size: 17px; padding: 16px 16px; } .faq-answer p { font-size: 15.5px; padding: 0 16px 18px; } }
 
-    @media (prefers-reduced-motion: reduce) { .reveal, .file-card { animation: none !important; opacity: 1 !important; transform: none !important; } html { scroll-behavior: auto; } }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .faq-answer, .faq-question .chev { transition: none; } }
 </style>
 <link rel="stylesheet" href="/theme.css">
+<link rel="stylesheet" href="/landing.css">
 </head>
 <body>
+
+<!-- The page's icons, drawn once and used by name (<use href="#i-…">). -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2.5l2.2 7.3 7.3 2.2-7.3 2.2L12 21.5l-2.2-7.3L2.5 12l7.3-2.2z"/></symbol>
+    <symbol id="i-crown" viewBox="0 0 24 24"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/><path d="M5 19h14"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 12.5l9 5 9-5"/><path d="M3 17l9 5 9-5"/></symbol>
+    <symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></symbol>
+    <symbol id="i-med" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 11v6M9 14h6"/></symbol>
+    <symbol id="i-house" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></symbol>
+    <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3v18M7 21h10M5 7h14M12 5V3"/><path d="M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M8 14h3v3H8z"/></symbol>
+    <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></symbol>
+    <symbol id="i-rocket" viewBox="0 0 24 24"><path d="M5 15c-1.5 1.5-2 5-2 5s3.5-.5 5-2"/><path d="M9 15l-3-3c2-6 7-9 14-9 0 7-3 12-9 14z"/><circle cx="15" cy="9" r="1.5"/></symbol>
+    <symbol id="i-wallet" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="2"/><path d="M3 10h18M16 15h2"/></symbol>
+    <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 11h18"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"/></symbol>
+    <symbol id="i-tool" viewBox="0 0 24 24"><path d="M4 18 13 9"/><path d="M14.5 4.5a4 4 0 0 0 5 5L17 12l-5-5z"/><path d="M4 20l2-2"/></symbol>
+    <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3c1 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-4 2-7 2 1 3 3 3 5 1-2 1-6 1-9z"/></symbol>
+</svg>
 
 <nav>
     <div class="nav-inner">
         <div class="brand"><span class="brand-ring" aria-hidden="true"></span><span class="brand-title"><span class="bt-top">The Virtual Circle</span><span class="bt-rule" aria-hidden="true"></span><span class="bt-main">VA Bootcamp</span></span></div>
         <div class="nav-pills">
             <!-- The pills that scroll this page come first, in the order the sections appear on it
-                 (how it works, faq), then the places that leave it, then the actions. -->
+                 (niches, how it works, faq), then the places that leave it, then the actions. -->
+            <a class="pill" href="#niches">The Suites</a>
             <a class="pill" href="#how">How it works</a>
             <a class="pill" href="#faq">FAQs</a>
             <button type="button" class="pill" onclick="openReferral()">Got a referral?</button>
             <a class="pill" href="/admin-login.html" title="Admin monitoring (sign-in required)">Admin</a>
+            <a class="pill pill-enrol" href="/programs.html">Enrol now</a>
             <a class="pill pill-auth" id="pill-login" href="/trainee-login.html">Log In</a>
             <button type="button" class="pill pill-auth" id="pill-logout" onclick="PortalNav.logout()" hidden>Log Out</button>
         </div>
     </div>
 </nav>
 
-<div class="first-screen" id="top">
-<div class="main-screen">
-<section class="hero">
-    <svg class="hero-rings" viewBox="0 0 640 640" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <circle cx="320" cy="320" r="300" stroke="#f5b915" stroke-opacity=".35" stroke-width="1"/>
-        <circle cx="320" cy="320" r="230" stroke="#ffffff" stroke-opacity=".10" stroke-width="1"/>
-        <circle cx="320" cy="320" r="160" stroke="#b8a5ff" stroke-opacity=".18" stroke-width="1"/>
-    </svg>
-    <div class="hero-inner wrap">
-        <div>
-            <div class="eyebrow reveal d1">Cross-Program Onboarding</div>
-            <h1 class="reveal d2">Welcome to your <span class="hl">Learning Hub</span></h1>
-            <p class="tagline reveal d2">Accelerate your growth into a high-impact legal virtual assistant.</p>
-            <p class="lead reveal d3">Master Key Practice areas with structured learning. Access guided modules and on-demand lectures with live progress tracking - guiding you from foundational basics to advanced specialization.</p>
-            <div class="hero-ctas reveal d4">
-                <a href="/programs.html" class="btn-primary">Access Virtual Circle Training Hub <span aria-hidden="true">&rarr;</span></a>
-                <a href="/registration.html" class="btn-ghost-light">New here? Register</a>
+<!-- ============================ HERO: the first multi-niche Legal VA Full Suite Bootcamp -->
+<header class="first-screen lp-dark lp-hero" id="top" data-loop>
+    <div class="lp-bg" aria-hidden="true">
+        <div class="lp-mesh"></div>
+        <div class="lp-orb o1"></div><div class="lp-orb o2"></div><div class="lp-orb o3"></div>
+        <div class="lp-grid"></div>
+        <svg class="lp-rings" viewBox="0 0 640 640" fill="none">
+            <circle cx="320" cy="320" r="300" stroke="#f5b915" stroke-opacity=".28" stroke-width="1"/>
+            <g class="spin"><circle cx="320" cy="320" r="250" stroke="#ffffff" stroke-opacity=".14" stroke-width="1" stroke-dasharray="2 10"/><circle cx="570" cy="320" r="4" fill="#ffd24d"/></g>
+            <g class="spin rev"><circle cx="320" cy="320" r="190" stroke="#b8a5ff" stroke-opacity=".22" stroke-width="1"/><circle cx="130" cy="320" r="3" fill="#b8a5ff"/></g>
+            <circle cx="320" cy="320" r="130" stroke="#ffffff" stroke-opacity=".06" stroke-width="1"/>
+        </svg>
+        <div class="lp-noise"></div>
+    </div>
+
+    <div class="lp-hero-main">
+        <div class="wrap lp-hero-grid">
+            <div>
+                <div class="lp-badges lp-rise d1">
+                    <span class="lp-badge first">First of its kind</span>
+                    <span class="lp-chip">Multi-niche <i>&bull;</i> Paid <i>&bull;</i> Premium</span>
+                </div>
+                <h1 class="lp-h1 lp-rise d2">The <span class="lp-first">first</span> <span class="lp-grad lp-nw">multi-niche</span> Legal VA <span class="lp-gold">Full&nbsp;Suite</span> Bootcamp.</h1>
+                <p class="lp-sub lp-rise d3">Not one niche. <b>Every niche, one bootcamp.</b> Train as a legal virtual assistant across personal injury, medical records, liens, immigration, executive support and more. Enrol per Suite, or unlock the <b>Full Suite</b> and get every niche in one pass.</p>
+                <div class="lp-ticker lp-rise d3">
+                    <span class="lab">Train in</span>
+                    <span class="win"><span class="word" id="lp-word" aria-live="off" data-words="Personal Injury / Case Management|Medical Records &amp; Medsum/Demand|Property Damage Claims|Lien Negotiation &amp; Verification|Immigration Law|Executive / Personal Assistant|Reception &amp; Intake|Calendaring|Legal Drafting &amp; Letters">Personal Injury / Case Management</span></span>
+                </div>
+                <div class="lp-ctas lp-rise d4">
+                    <a href="/programs.html" class="lp-btn gold">Enrol now <svg class="lp-ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+                    <a href="/programs.html" class="lp-btn glass">See the Suites</a>
+                    <a href="/trainee-login.html" class="lp-link">Already enrolled? Log in <svg class="lp-ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+                </div>
+                <ul class="lp-trust lp-rise d5">
+                    <li><svg class="lp-ico" aria-hidden="true"><use href="#i-check"/></svg>Pay per Suite: GCash, bank transfer, Wise or PayPal</li>
+                    <li><svg class="lp-ico" aria-hidden="true"><use href="#i-check"/></svg>Graded, certificate-ready</li>
+                    <li><svg class="lp-ico" aria-hidden="true"><use href="#i-check"/></svg>Free upskill programs included</li>
+                </ul>
+            </div>
+
+            <div class="lp-stack lp-rise d4">
+                <div class="lp-float f1">
+                    <span class="lp-badge new">New</span>
+                    <span class="ic"><svg class="lp-ico" aria-hidden="true"><use href="#i-phone"/></svg></span>
+                    <span><b>AI practice calls <span class="lp-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span></b><small>Take mock calls with an AI caller in RING CIRCLE</small></span>
+                </div>
+                <div class="lp-glow lp-pass">
+                    <div class="lp-in">
+                        <div class="lp-pass-top">
+                            <span class="lp-pass-mark"><svg class="lp-ico" aria-hidden="true"><use href="#i-crown"/></svg>All-access pass</span>
+                            <span class="lp-badge pop">Most popular</span>
+                        </div>
+                        <h2>Full Suite</h2>
+                        <p class="eq">= every niche, one pass.</p>
+                        <ul>
+                            <li><svg class="lp-ico" aria-hidden="true"><use href="#i-check"/></svg>Personal Injury / CM</li>
+                            <li><svg class="lp-ico" aria-hidden="true"><use href="#i-check"/></svg>Medsum &amp; Demand</li>
+                            <li><svg class="lp-ico" aria-hidden="true"><use href="#i-check"/></svg>Property Damage</li>
+                            <li><svg class="lp-ico" aria-hidden="true"><use href="#i-check"/></svg>Liens</li>
+                            <li><svg class="lp-ico" aria-hidden="true"><use href="#i-check"/></svg>Immigration Law</li>
+                            <li><svg class="lp-ico" aria-hidden="true"><use href="#i-check"/></svg>Executive / PA</li>
+                            <li class="more"><svg class="lp-ico" aria-hidden="true"><use href="#i-spark"/></svg>and every other Suite</li>
+                        </ul>
+                        <a href="/programs.html" class="lp-btn gold">Unlock the Full Suite <svg class="lp-ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+                        <p class="fine">Every Suite and lesson unlocked with one payment.</p>
+                    </div>
+                </div>
+                <div class="lp-float f2">
+                    <span class="lp-badge hot">Limited slots</span>
+                    <span class="ic"><svg class="lp-ico" aria-hidden="true"><use href="#i-flame"/></svg></span>
+                    <span><b>Batches fill up</b><small>Seats in each batch are limited. Enrol early.</small></span>
+                </div>
             </div>
         </div>
-        <div class="file-stack reveal d3">
-            <div class="file-card c1">
-                <span class="tag orange">Case Management</span>
-                <div class="title">Intake Protocols &amp; Triage</div>
-                <div class="meta">Auto-graded &middot; 12 questions</div>
-            </div>
-            <div class="file-card c2">
-                <span class="tag green">Family Law</span>
-                <div class="title">Custody Filing Basics</div>
-                <div class="meta">Score: 100 / 100</div>
-            </div>
-            <div class="file-card c3">
-                <span class="tag blue">Mass Tort</span>
-                <div class="title">Case Digest Walkthrough</div>
-                <div class="meta">18 min lecture</div>
+    </div>
+
+    <!-- the niches and the promises, scrolling past (landing.js repeats each row so it loops) -->
+    <div class="lp-marquees">
+        <div class="lp-marquee" aria-label="The niches covered">
+            <ul class="lp-track">
+                <li class="lp-tag hl"><svg class="lp-ico" aria-hidden="true"><use href="#i-crown"/></svg>Full Suite = every niche, one pass</li>
+                <li class="lp-tag"><svg class="lp-ico" aria-hidden="true"><use href="#i-briefcase"/></svg>Personal Injury / Case Management</li>
+                <li class="lp-tag"><svg class="lp-ico" aria-hidden="true"><use href="#i-med"/></svg>Medical Records &amp; Medsum/Demand</li>
+                <li class="lp-tag"><svg class="lp-ico" aria-hidden="true"><use href="#i-house"/></svg>Property Damage Claims</li>
+                <li class="lp-tag"><svg class="lp-ico" aria-hidden="true"><use href="#i-scale"/></svg>Lien Negotiation &amp; Verification</li>
+                <li class="lp-tag"><svg class="lp-ico" aria-hidden="true"><use href="#i-globe"/></svg>Immigration Law</li>
+                <li class="lp-tag"><svg class="lp-ico" aria-hidden="true"><use href="#i-user"/></svg>Executive / Personal Assistant</li>
+                <li class="lp-tag"><svg class="lp-ico" aria-hidden="true"><use href="#i-phone"/></svg>Reception &amp; Intake</li>
+                <li class="lp-tag"><svg class="lp-ico" aria-hidden="true"><use href="#i-cal"/></svg>Calendaring</li>
+                <li class="lp-tag"><svg class="lp-ico" aria-hidden="true"><use href="#i-pen"/></svg>Legal Drafting &amp; Letters</li>
+                <li class="lp-tag"><svg class="lp-ico" aria-hidden="true"><use href="#i-rocket"/></svg>Free upskill programs</li>
+            </ul>
+        </div>
+        <div class="lp-marquee rev" aria-label="What the bootcamp gives you">
+            <ul class="lp-track">
+                <li class="lp-tag sl"><svg class="lp-ico" aria-hidden="true"><use href="#i-spark"/></svg>First of its kind: a multi-niche Legal VA bootcamp</li>
+                <li class="lp-tag sl"><svg class="lp-ico" aria-hidden="true"><use href="#i-spark"/></svg>AI practice calls with RING CIRCLE</li>
+                <li class="lp-tag sl"><svg class="lp-ico" aria-hidden="true"><use href="#i-spark"/></svg>True-to-life case files in CASEVINE (training CMS)</li>
+                <li class="lp-tag sl"><svg class="lp-ico" aria-hidden="true"><use href="#i-spark"/></svg>VAult knowledge base</li>
+                <li class="lp-tag sl"><svg class="lp-ico" aria-hidden="true"><use href="#i-spark"/></svg>REALeX toolkit</li>
+                <li class="lp-tag sl"><svg class="lp-ico" aria-hidden="true"><use href="#i-spark"/></svg>Pay per Suite: GCash, bank transfer, Wise or PayPal</li>
+                <li class="lp-tag sl"><svg class="lp-ico" aria-hidden="true"><use href="#i-spark"/></svg>Graded, certificate-ready</li>
+            </ul>
+        </div>
+    </div>
+</header>
+
+<!-- ============================ WHY: the flashing promo cards -->
+<section class="lp-dark lp-why lp-sec" id="why" data-loop>
+    <div class="lp-bg" aria-hidden="true"><div class="lp-orb o1"></div><div class="lp-orb o3"></div><div class="lp-grid"></div><div class="lp-noise"></div></div>
+    <div class="wrap">
+        <div class="lp-head" data-reveal>
+            <span class="lp-kicker">Why it's the first of its kind</span>
+            <h2 class="lp-h2">Most courses teach one niche. <span class="lp-grad">We built the full suite.</span></h2>
+            <p class="lp-lede">One premium bootcamp, one sign-in, every legal VA niche, with the practice tools to prove you can do the work.</p>
+        </div>
+        <div class="lp-bento">
+            <article class="lp-glow lp-card big w4" data-reveal>
+                <div class="lp-in">
+                    <div class="lp-card-top"><span class="ic"><svg class="lp-ico" aria-hidden="true"><use href="#i-crown"/></svg></span><span class="lp-badge pop">Most popular</span></div>
+                    <h3>Full Suite <span class="eq">= every niche, one pass.</span></h3>
+                    <p>One payment unlocks <b>every Suite and every lesson</b>. Go from personal injury to immigration, from intake calls to demand letters, without enrolling again.</p>
+                    <div class="lp-niche-dots" aria-label="Some of the niches in the Full Suite">
+                        <span>PI / Case Management</span><span>Medsum &amp; Demand</span><span>Property Damage</span><span>Liens</span><span>Immigration</span><span>Executive / PA</span><span>Reception &amp; Intake</span><span>Calendaring</span><span>Drafting</span>
+                    </div>
+                    <a class="go" href="/programs.html">Unlock the Full Suite <svg class="lp-ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+                </div>
+            </article>
+            <article class="lp-glow lp-card c-lilac" data-reveal style="--rd:.08s">
+                <div class="lp-in">
+                    <div class="lp-card-top"><span class="ic"><svg class="lp-ico" aria-hidden="true"><use href="#i-layers"/></svg></span><span class="lp-badge first">First of its kind</span></div>
+                    <h3>Multi-niche, by design</h3>
+                    <p>The first Legal VA bootcamp built across many practice areas, so you are hireable in more than one.</p>
+                </div>
+            </article>
+            <article class="lp-glow lp-card c-new" data-reveal>
+                <div class="lp-in">
+                    <div class="lp-card-top"><span class="ic"><svg class="lp-ico" aria-hidden="true"><use href="#i-phone"/></svg></span><span class="lp-badge new">New</span></div>
+                    <h3>AI practice calls with RING CIRCLE</h3>
+                    <p>Answer mock calls from an AI caller or your trainer. Every call is recorded and reviewed.</p>
+                </div>
+            </article>
+            <article class="lp-glow lp-card c-blue" data-reveal style="--rd:.08s">
+                <div class="lp-in">
+                    <div class="lp-card-top"><span class="ic"><svg class="lp-ico" aria-hidden="true"><use href="#i-wallet"/></svg></span></div>
+                    <h3>Pay per Suite</h3>
+                    <p>Pick only the Suite you want, or go Full Suite. Pay your way:</p>
+                    <div class="lp-pays"><span>GCash</span><span>Bank transfer</span><span>Wise</span><span>PayPal</span></div>
+                </div>
+            </article>
+            <article class="lp-glow lp-card" data-reveal style="--rd:.16s">
+                <div class="lp-in">
+                    <div class="lp-card-top"><span class="ic"><svg class="lp-ico" aria-hidden="true"><use href="#i-award"/></svg></span></div>
+                    <h3>Graded, certificate-ready</h3>
+                    <p>Activities are auto-graded the moment you submit, or reviewed by a trainer, with feedback on every one.</p>
+                </div>
+            </article>
+            <article class="lp-glow lp-card c-hot w3" data-reveal>
+                <div class="lp-in">
+                    <div class="lp-card-top"><span class="ic"><svg class="lp-ico" aria-hidden="true"><use href="#i-flame"/></svg></span><span class="lp-badge hot">Limited slots</span></div>
+                    <h3>Batches are small. Seats go fast.</h3>
+                    <p>Training runs in batches, and each batch has limited seats. Pick your Suite and secure your place.</p>
+                    <a class="go" href="/programs.html">Enrol now <svg class="lp-ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+                </div>
+            </article>
+            <article class="lp-glow lp-card c-lilac w3" data-reveal style="--rd:.08s">
+                <div class="lp-in">
+                    <div class="lp-card-top"><span class="ic"><svg class="lp-ico" aria-hidden="true"><use href="#i-rocket"/></svg></span><span class="lp-badge free">Free</span></div>
+                    <h3>Free upskill programs</h3>
+                    <p>Free upskill programs sit beside the paid Suites on the Training Hub, open to every trainee.</p>
+                    <a class="go" href="/programs.html">See what's free <svg class="lp-ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+                </div>
+            </article>
+        </div>
+    </div>
+</section>
+
+<!-- ============================ THE SUITES: every niche -->
+<section class="lp-niches lp-sec" id="niches" data-loop>
+    <div class="wrap">
+        <div class="lp-head" data-reveal>
+            <span class="lp-kicker">The Suites</span>
+            <h2 class="lp-h2">Every niche. <span style="color:var(--tvc-blue)">One bootcamp.</span></h2>
+            <p class="lp-lede">Each niche is its own Suite: lessons, activities and recorded lectures, graded as you go. Enrol in one, or unlock them all with the Full Suite.</p>
+        </div>
+        <div class="lp-niche-grid">
+            <article class="lp-niche" data-reveal><div class="row"><span class="ic"><svg class="lp-ico" aria-hidden="true"><use href="#i-briefcase"/></svg></span><span class="num">01</span></div><h3>Personal Injury / Case Management</h3><p>Run PI case files from intake through treatment, demand and settlement.</p></article>
+            <article class="lp-niche n-rose" data-reveal style="--rd:.05s"><div class="row"><span class="ic"><svg class="lp-ico" aria-hidden="true"><use href="#i-med"/></svg></span><span class="num">02</span></div><h3>Medical Records &amp; Medsum/Demand</h3><p>Request records, summarise them and build the demand packet.</p></article>
+            <article class="lp-niche n-purple" data-reveal style="--rd:.1s"><div class="row"><span class="ic"><svg class="lp-ico" aria-hidden="true"><use href="#i-house"/></svg></span><span class="num">03</span></div><h3>Property Damage Claims</h3><p>Document, follow up and move property damage claims to resolution.</p></article>
+            <article class="lp-niche n-gold" data-reveal style="--rd:.15s"><div class="row"><span class="ic"><svg class="lp-ico" aria-hidden="true"><use href="#i-scale"/></svg></span><span class="num">04</span></div><h3>Lien Negotiation &amp; Verification</h3><p>Verify liens and negotiate them down before the case closes.</p></article>
+            <article class="lp-niche n-teal" data-reveal><div class="row"><span class="ic"><svg class="lp-ico" aria-hidden="true"><use href="#i-globe"/></svg></span><span class="num">05</span></div><h3>Immigration Law</h3><p>Forms, deadlines and client files for immigration matters.</p></article>
+            <article class="lp-niche n-gold" data-reveal style="--rd:.05s"><div class="row"><span class="ic"><svg class="lp-ico" aria-hidden="true"><use href="#i-user"/></svg></span><span class="num">06</span></div><h3>Executive / Personal Assistant</h3><p>Inbox, scheduling, travel and the details that keep an executive moving.</p></article>
+            <article class="lp-niche n-purple" data-reveal style="--rd:.1s"><div class="row"><span class="ic"><svg class="lp-ico" aria-hidden="true"><use href="#i-phone"/></svg></span><span class="num">07</span></div><h3>Reception &amp; Intake</h3><p>Answer, screen and log new callers, practised on mock calls in RING CIRCLE.</p></article>
+            <article class="lp-niche" data-reveal style="--rd:.15s"><div class="row"><span class="ic"><svg class="lp-ico" aria-hidden="true"><use href="#i-cal"/></svg></span><span class="num">08</span></div><h3>Calendaring</h3><p>Court dates, deadlines and docketing, kept without a miss.</p></article>
+            <article class="lp-niche n-rose" data-reveal><div class="row"><span class="ic"><svg class="lp-ico" aria-hidden="true"><use href="#i-pen"/></svg></span><span class="num">09</span></div><h3>Legal Drafting &amp; Letters</h3><p>Letters, requests and correspondence drafted to firm standard.</p></article>
+            <article class="lp-niche free" data-reveal style="--rd:.05s"><div class="row"><span class="ic"><svg class="lp-ico" aria-hidden="true"><use href="#i-rocket"/></svg></span><span class="lp-badge free">Free</span></div><h3>Free upskill programs</h3><p>Extra skills on the house, open to every trainee.</p></article>
+        </div>
+        <div class="lp-glow lp-suite-strip" data-reveal>
+            <div class="lp-in">
+                <div class="t"><svg class="lp-ico" aria-hidden="true"><use href="#i-crown"/></svg><div><h3>Full Suite = every niche above, one pass.</h3><p>Or enrol per Suite and add more whenever you are ready.</p></div></div>
+                <div class="acts"><a href="/programs.html" class="lp-btn gold">Enrol now <svg class="lp-ico" aria-hidden="true"><use href="#i-arrow"/></svg></a><a href="/programs.html" class="lp-btn glass">See the Suites</a></div>
             </div>
         </div>
     </div>
 </section>
 
-<div class="stats-strip">
-    <div class="stats-inner three wrap">
-        <div class="stat-card">
-            <svg class="stat-ring" viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="22" fill="none" stroke="#f5b915" stroke-width="2.5"/></svg>
-            <div><div class="stat-num">Unified SSO for all modules.</div></div>
-        </div>
-        <div class="stat-card">
-            <svg class="stat-ring" viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="22" fill="none" stroke="#b8a5ff" stroke-width="2.5"/></svg>
-            <div><div class="stat-num">Real-time scoring and feedback</div></div>
-        </div>
-        <div class="stat-card">
-            <svg class="stat-ring" viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="22" fill="none" stroke="#ffffff" stroke-width="2.5"/></svg>
-            <div><div class="stat-num">Realistic simulators</div></div>
-        </div>
-    </div>
-</div>
-</div>
-</div>
-
-<section class="section" id="how">
+<!-- ============================ HOW IT WORKS -->
+<section class="lp-how lp-sec" id="how">
     <div class="wrap">
-        <div class="section-head">
-            <div class="eyebrow">How it works</div>
-            <h2>Three steps to your <span class="hl">first lesson</span></h2>
-            <p>Everything runs in your web browser. Log in once and every program, simulator and resource opens without asking you to sign in again.</p>
+        <div class="lp-head" data-reveal>
+            <span class="lp-kicker">How it works</span>
+            <h2 class="lp-h2">From sign-up to <span style="color:var(--tvc-blue)">your first lesson</span></h2>
+            <p class="lp-lede">Everything runs in your web browser. Log in once and every Suite, simulator and resource opens without asking you to sign in again.</p>
         </div>
-        <ol class="steps">
-            <li class="step"><h3>Register</h3><p>New to The Virtual Circle? Create your trainee account: it takes a few minutes.</p><a href="/registration.html">Register here &rarr;</a></li>
-            <li class="step"><h3>Log in once</h3><p>Use the username and password you registered with. One log in covers all your training.</p><a href="/trainee-login.html">Log in &rarr;</a></li>
-            <li class="step"><h3>Open your program</h3><p>Virtual Circle Training Hub lists every program. Press <b>Enter Program</b> on yours to start its lessons.</p><a href="/programs.html">Go to Training Hub &rarr;</a></li>
+        <ol class="lp-steps">
+            <li class="lp-step" data-reveal><h3>Register</h3><p>New to The Virtual Circle? Create your trainee account: it takes a few minutes.</p><a href="/registration.html">Register here <svg class="lp-ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+            <li class="lp-step" data-reveal style="--rd:.08s"><h3>Pick your Suite</h3><p>Choose one niche, or unlock the Full Suite for every niche in one pass.</p><a href="/programs.html">See the Suites <svg class="lp-ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+            <li class="lp-step" data-reveal style="--rd:.16s"><h3>Pay your way</h3><p>GCash or bank transfer in pesos, Wise or PayPal in dollars. Once your payment is verified, the Suite opens.</p><a href="/programs.html">Enrol now <svg class="lp-ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+            <li class="lp-step" data-reveal style="--rd:.24s"><h3>Log in and train</h3><p>One log in covers all your training. Press <b>Enter Program</b> on your Suite to start its lessons.</p><a href="/trainee-login.html">Log in <svg class="lp-ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
         </ol>
-        <div class="section-head" style="margin-bottom:28px;">
-            <div class="eyebrow">Inside the Bootcamp</div>
-            <h2>Four tools, one sign-in</h2>
+    </div>
+</section>
+
+<!-- ============================ THE TOOLKIT: four tools, one sign-in -->
+<section class="lp-dark lp-tools lp-sec" id="tools" data-loop>
+    <div class="lp-bg" aria-hidden="true"><div class="lp-grid"></div><div class="lp-noise"></div></div>
+    <div class="wrap">
+        <div class="lp-head center" data-reveal>
+            <span class="lp-kicker">Inside the Bootcamp</span>
+            <h2 class="lp-h2">The pro toolkit. <span class="lp-grad">One sign-in.</span></h2>
+            <p class="lp-lede">Four practice tools built for this bootcamp, so you train on the work itself, not just read about it.</p>
         </div>
-        <div class="tools">
-            <div class="tool t1"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"/></svg></div><h3>VAult</h3><div class="kind">SOPs &amp; guides</div><p>Official Virtual Circle SOPs and resources, plus tips, guides and lessons shared by Virtual Circle VAs.</p></div>
-            <div class="tool t2"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18 13 9"/><path d="M14.5 4.5a4 4 0 0 0 5 5L17 12l-5-5z"/><path d="M4 20l2-2"/></svg></div><h3>REALeX</h3><div class="kind">Simulators</div><p>Practice email, calendaring, docketing, records requests, e-filing and more, then get a scored debrief.</p></div>
-            <div class="tool t3"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></div><h3>RING CIRCLE</h3><div class="kind">Mock calls</div><p>Your practice calls ring here, with your trainer or an AI caller, and are recorded and reviewed.</p></div>
-            <div class="tool t4"><div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 11h18"/></svg></div><h3>CASEVINE</h3><div class="kind">Case files &amp; CMS</div><p>The mock case files every program uses, and your own practice cases.</p></div>
+        <div class="lp-tool-grid">
+            <article class="lp-glow lp-card lp-tool c-new" data-reveal><div class="lp-in"><div class="lp-card-top"><span class="ic"><svg class="lp-ico" aria-hidden="true"><use href="#i-phone"/></svg></span><span class="lp-badge new">New</span></div><h3>RING CIRCLE</h3><div class="kind">AI practice calls</div><p>Your practice calls ring here, with your trainer or an AI caller, and are recorded and reviewed.</p></div></article>
+            <article class="lp-glow lp-card lp-tool" data-reveal style="--rd:.08s"><div class="lp-in"><div class="lp-card-top"><span class="ic"><svg class="lp-ico" aria-hidden="true"><use href="#i-folder"/></svg></span></div><h3>CASEVINE</h3><div class="kind">Training CMS</div><p>True-to-life case files every program uses, in a training case management system, plus your own practice cases.</p></div></article>
+            <article class="lp-glow lp-card lp-tool c-lilac" data-reveal style="--rd:.16s"><div class="lp-in"><div class="lp-card-top"><span class="ic"><svg class="lp-ico" aria-hidden="true"><use href="#i-book"/></svg></span></div><h3>VAult</h3><div class="kind">Knowledge base</div><p>Official Virtual Circle SOPs and resources, plus tips, guides and lessons shared by Virtual Circle VAs.</p></div></article>
+            <article class="lp-glow lp-card lp-tool c-blue" data-reveal style="--rd:.24s"><div class="lp-in"><div class="lp-card-top"><span class="ic"><svg class="lp-ico" aria-hidden="true"><use href="#i-tool"/></svg></span></div><h3>REALeX</h3><div class="kind">Simulator toolkit</div><p>Practice email, calendaring, docketing, records requests, e-filing and more, then get a scored debrief.</p></div></article>
         </div>
     </div>
 </section>
@@ -283,13 +397,21 @@
 <section class="section" id="faq">
     <div class="wrap faq-layout">
     <div class="faq-side">
-    <div class="band"><div class="eyebrow">FAQs</div><h2>Frequently Asked Questions</h2><p>Quick answers about logging in, your programs, grades and the practice tools.</p><a class="band-home" href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});history.replaceState(null,'',location.pathname+location.search);return false;" title="Back to the top of the page">&uarr; Back to top</a></div>
-    <div class="faq-cta"><h3>Ready to start?</h3><p>Log in once, then open every program from Virtual Circle Training Hub.</p><a href="/programs.html" class="btn-primary">Open Training Hub <span aria-hidden="true">&rarr;</span></a></div>
+    <div class="band"><div class="eyebrow">FAQs</div><h2>Frequently Asked Questions</h2><p>Quick answers about enrolling, paying, logging in, your Suites, grades and the practice tools.</p><a class="band-home" href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});history.replaceState(null,'',location.pathname+location.search);return false;" title="Back to the top of the page">&uarr; Back to top</a></div>
+    <div class="faq-cta"><span class="lp-badge hot">Limited slots</span><h3>Ready to enrol?</h3><p>Pick a Suite, or unlock the Full Suite and get every niche in one pass.</p><a href="/programs.html" class="btn-primary">Enrol now <span aria-hidden="true">&rarr;</span></a></div>
     </div>
     <div id="faq-list">
         <div class="faq-item">
             <button class="faq-question" onclick="this.parentElement.classList.toggle('open')">What is The Virtual Circle VA Bootcamp? <span class="chev">&#9660;</span></button>
-            <div class="faq-answer"><p>It's where Virtual Circle trainees across every program — Case Management, EA/PA, Business Law, Family Law, Mass Tort, and more — complete structured activities, watch recorded lectures, practice in REALeX, look things up in VAult and track their progress — and where admins manage batches, grading, and announcements.</p></div>
+            <div class="faq-answer"><p>The first multi-niche Legal VA Full Suite Bootcamp: a paid, premium training platform where trainees learn across niches — Personal Injury / Case Management, Medical Records &amp; Medsum/Demand, Property Damage, Liens, Immigration Law, Executive/Personal Assistant, Reception &amp; Intake, Calendaring, Legal Drafting and more. You complete structured activities, watch recorded lectures, practice in REALeX, RING CIRCLE and CASEVINE, look things up in VAult and track your progress — and admins manage batches, grading, and announcements.</p></div>
+        </div>
+        <div class="faq-item">
+            <button class="faq-question" onclick="this.parentElement.classList.toggle('open')">What is a Suite, and what is the Full Suite? <span class="chev">&#9660;</span></button>
+            <div class="faq-answer"><p>Each niche is a <b>Suite</b>: its lessons, activities and recorded lectures. You pay per Suite, and one payment opens every lesson in it. The <b>Full Suite</b> unlocks every Suite and lesson with one payment. Free upskill programs are open to every trainee.</p></div>
+        </div>
+        <div class="faq-item">
+            <button class="faq-question" onclick="this.parentElement.classList.toggle('open')">How do I pay? <span class="chev">&#9660;</span></button>
+            <div class="faq-answer"><p>Choose your Suite (or the Full Suite) on <b>Virtual Circle Training Hub</b> and pay with <b>GCash</b> or <b>bank transfer</b> in pesos, or <b>Wise</b> or <b>PayPal</b> in dollars. Once your payment is verified, the Suite unlocks for you.</p></div>
         </div>
         <div class="faq-item">
             <button class="faq-question" onclick="this.parentElement.classList.toggle('open')">What is REALeX? <span class="chev">&#9660;</span></button>
@@ -348,6 +470,21 @@
             <div class="faq-answer"><p>Yes, once. Press <b>Log In</b> at the top of this page (or <b>Register</b> first if you're new). After that, your programs, REALeX and VAult open without asking you to sign in again. If you can't get in, reach out to your batch administrator.</p></div>
         </div>
     </div>
+    </div>
+</section>
+
+<!-- ============================ FINAL CALL -->
+<section class="lp-dark lp-final lp-sec" id="enrol" data-loop>
+    <div class="lp-bg" aria-hidden="true"><div class="lp-mesh"></div><div class="lp-orb o2"></div><div class="lp-grid"></div><div class="lp-noise"></div></div>
+    <div class="wrap" data-reveal>
+        <div class="lp-badges"><span class="lp-badge first">First of its kind</span><span class="lp-badge hot">Limited slots</span></div>
+        <h2 class="lp-h2">Be among the first in the <span class="lp-grad">first <span class="lp-nw">multi-niche</span></span> Legal VA bootcamp.</h2>
+        <p class="lp-lede">Enrol per Suite, or unlock the Full Suite and train in every niche in one pass.</p>
+        <div class="lp-ctas">
+            <a href="/programs.html" class="lp-btn gold">Enrol now <svg class="lp-ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a href="/programs.html" class="lp-btn glass">See the Suites</a>
+            <a href="/trainee-login.html" class="lp-link">Log in <svg class="lp-ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
     </div>
 </section>
 
@@ -476,6 +613,7 @@
 </script>
 
 <script src="/portal-nav.js"></script>
+<script src="/landing.js" defer></script>
 <script>
 // Log In or Log Out in the header, from who is signed in on this browser (the cookie, via /api/me).
 // The 🧭 Blueprint menu is not here: the Platform Blueprint and the program and tool decks all open
