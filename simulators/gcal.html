@@ -55,21 +55,6 @@
     .gc-side .gc-scores .res-top { gap: 10px; margin: 2px 0 10px; }
     .gc-side .gc-scores .res-ring { width: 56px; height: 56px; font-size: 16px; border-width: 5px; }
     .gc-side .gc-scores .res-r { padding: 8px; font-size: 12px; }
-    /* the trainer's scorecard in the narrow card: the metric and its score on a line, the feedback under it */
-    .gc-side .gc-scores .csc, .gc-side .gc-scores .csc tbody { display: block; }
-    .gc-side .gc-scores .csc thead { display: none; }
-    .gc-side .gc-scores .csc tr { display: grid; grid-template-columns: minmax(0, 1fr) 44px; }
-    .gc-side .gc-scores .csc td.n { width: auto; }
-    .gc-side .gc-scores .csc td.fb { grid-column: 1 / -1; border-top: 0; }
-    .gc-side .gc-scores .csc td.fb:empty { display: none; }
-    /* the one sheet (the calendar check and the trainer on the same metrics): the metric, 🤖, 👤 and the score that counts on a line, the feedback under them */
-    .gc-side .gc-scores .csc-one thead { display: block; }
-    .gc-side .gc-scores .csc-one tr { grid-template-columns: minmax(0, 1fr) 30px 30px 34px; }
-    .gc-side .gc-scores .csc-one th { width: auto !important; padding: 4px 3px; font-size: 10.5px; text-align: center; }
-    .gc-side .gc-scores .csc-one th:first-child { text-align: left; padding-left: 6px; }
-    .gc-side .gc-scores .csc-one th:last-child, .gc-side .gc-scores .csc-one .csc-lbl { display: none; }
-    .gc-side .gc-scores .csc-one td { padding: 4px 3px; font-size: 12px; }
-    .gc-side .gc-scores .csc-one td:first-child { padding-left: 6px; }
     .gc-create { display: flex; align-items: center; gap: 10px; height: 56px; padding: 0 24px 0 14px; border-radius: 16px; background: #fff; font-weight: 500; font-size: 14px;
         box-shadow: 0 1px 3px rgba(60,64,67,.3), 0 4px 8px 3px rgba(60,64,67,.15); margin: 8px 0 18px; }
     .gc-create:hover { background: #f6fafe; box-shadow: 0 1px 3px rgba(60,64,67,.3), 0 4px 8px 3px rgba(60,64,67,.25); }
@@ -161,7 +146,7 @@
     .gc-rail .badge { position: absolute; top: -2px; right: -2px; background: #d93025; color: #fff; font-size: 10px; font-weight: 700; min-width: 16px; height: 16px; border-radius: 8px; display: flex; align-items: center; justify-content: center; padding: 0 3px; }
     .gc-panel { width: 340px; flex: none; border-left: 1px solid var(--line); display: flex; flex-direction: column; min-width: 0; background: #fff; }
     .gc-panel.off { display: none; }
-    /* 📊 the scores (gcal.js renderScores): the automated check, the trainer's scorecard, the feedback. Below the calendar; a
+    /* 📊 the scores (gcal.js renderScores): the automated check and the feedback. Below the calendar; a
        trainee's sit in the calendar's left sidebar, under Other calendars (.in-side, below) */
     .gc-scores { --line: #dadce0; --ink: #1f1f1f; --ink2: #444746; --mute: #70757a; --blue: #0b57d0; --hover: #f1f3f4;
         margin-top: 16px; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 16px 20px 20px; color: var(--ink); }
@@ -170,20 +155,6 @@
     .gc-scores .sc-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; align-items: start; }
     .gc-scores .sc-grid.one { grid-template-columns: minmax(0, 1fr); }
     .gc-scores .sc-grid.wide { grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); }
-    /* 📋 the trainer's scorecard (liveScoresHTML, #tv-card): wide, large, bold and easy to read and type in */
-    .gc-scores #tv-card { padding: 18px 20px; font-size: 15px; font-weight: 700; border: 2px solid #63a537; box-shadow: 0 2px 10px rgba(63,111,34,.15); }
-    .gc-scores #tv-card h5 { font-size: 20px; font-weight: 800; margin-bottom: 10px; }
-    .gc-scores #tv-card .csc { font-size: 17px; font-weight: 800; }
-    .gc-scores #tv-card .csc th { padding: 14px 16px; font-size: 17px; font-weight: 800; }
-    .gc-scores #tv-card .csc th:nth-child(1) { width: 30%; }
-    .gc-scores #tv-card .csc th:nth-child(2), .gc-scores #tv-card .csc td.n { width: 96px; }
-    .gc-scores #tv-card .csc td { padding: 14px 16px; }
-    .gc-scores #tv-card .csc-has-auto th:nth-child(3) { width: 104px; text-align: center; }   /* (🤖 the calendar check's column beside the trainer's score) */
-    .gc-scores #tv-card .csc td.fb, .gc-scores #tv-card .csc textarea { font-size: 16px; font-weight: 600; line-height: 1.5; }
-    .gc-scores #tv-card .csc textarea { min-height: 104px; padding: 10px 12px; }
-    .gc-scores #tv-card .csc textarea::placeholder { font-weight: 500; }
-    .gc-scores #tv-card .csc select { width: 72px; height: 42px; font-size: 18px; font-weight: 800; }
-    .gc-scores #tv-card .blue { height: 46px; font-size: 16px; font-weight: 700; }
     .gc-scores .lead { font-size: 13px; color: var(--ink2); line-height: 1.5; margin: 0 0 10px; }
     .gc-scores #gc-check { margin-top: 0 !important; padding-top: 0 !important; border-top: 0 !important; }
     .gc-scores button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
@@ -391,7 +362,6 @@
 <script src="/simulators/sim.js"></script>
 <script src="/simulators/eval-report.js"></script>
 <script src="/simulators/gcal-data.js"></script>
-<script src="/simulators/cal-scorecard.js"></script>
 <script src="/simulators/gcal-activity.js"></script>
 <script src="/simulators/gcal.js"></script>
 </body>

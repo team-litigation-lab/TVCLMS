@@ -144,8 +144,8 @@ function applySessionUI() {
             <div class="session-user-tag text-center mb-2">Signed in as: <b>${session.fullName || session.username}</b></div>
             <button class="w-full border-2 border-red-200 text-red-700 bg-white hover:bg-red-50 py-2.5 rounded-full text-sm font-bold" onclick="logoutSession()">Log Out</button>
         `;
-        // Check & Release Grades is the admin's first screen: Batch Statistics was merged into it,
-        // so the batch numbers, the Trainee Progress Tracker, the submissions and the standings are
+        // Check & Release Grades is the admin's first screen: the course statistics were merged into it,
+        // so the numbers, the Trainee Progress Tracker, the submissions and the standings are
         // all on the one screen now.
         if (typeof switchView === 'function' && document.getElementById('view-admin-grades')) switchView('admin-grades');
     } else {
@@ -187,7 +187,7 @@ function logoutSession() {
 let __liveDataAt = 0, __liveDataVisibilityHandler = null;
 function startLiveDataPolling() {
     stopLiveDataPolling(); // idempotent
-    const shown = () => ['trainee-progress-bar', 'batch-progress-pct-card', 'leaderboard-body', 'admin-leaderboard-body', 'admin-progress-tracker-body']
+    const shown = () => ['trainee-progress-bar', 'leaderboard-body', 'admin-leaderboard-body', 'admin-progress-tracker-body']
         .some(id => document.getElementById(id));
     const tick = () => {
         if (document.hidden || !shown() || Date.now() - __liveDataAt < LIVE_DATA_INTERVAL_MS - 1000) return;   // (a second start right after the first doesn't ask again)
@@ -433,15 +433,6 @@ function escapeHtml(str) {
         .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 }
 
-// The batch a waiting trainee will join: their Batch ID if one was already set, otherwise the one approval gives
-// them — B + MMDDYY of the training start date (nextBatchId in functions/_utils.js, read in UTC the same way).
-function regBatchId(u) {
-    if (u.batchId && u.batchId !== 'UNASSIGNED') return u.batchId;
-    const d = u.trainingStartDate ? new Date(u.trainingStartDate) : null;
-    if (!d || isNaN(d)) return '';
-    const p = (n) => String(n).padStart(2, '0');
-    return `B${p(d.getUTCMonth() + 1)}${p(d.getUTCDate())}${String(d.getUTCFullYear()).slice(-2)}`;
-}
 function renderRegistrations() {
     const container = document.getElementById('registrations-list');
     if (!container) return;
@@ -455,27 +446,19 @@ function renderRegistrations() {
         return;
     }
 
-    // Same layout as Users and Program Access: the trainers' registrations in a section of their own, then one
-    // retractable table per batch the trainees will join (newest first), each oldest registration first.
+    // Same layout as Users and Program Access: the trainers' registrations in a section of their own, then the
+    // trainees' in one retractable table, oldest registration first (the course is self-paced: no batches).
     // Every section starts open (each row is waiting on a decision); a section stays the way it was left.
     const when = (v) => { if (!v) return ''; const d = new Date(String(v).replace(' ', 'T') + (/[zZ]|[+-]\d\d:?\d\d$/.test(String(v)) ? '' : 'Z')); return isNaN(d) ? escapeHtml(v) : d.toLocaleString([], { month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' }); };
     const isOpen = (key) => __paOpen.has(key) ? __paOpen.get(key) : true;
     const trainers = pending.filter(u => u.userType === 'Admin');
-    const groups = new Map();
-    pending.filter(u => u.userType !== 'Admin').forEach(u => {
-        const id = regBatchId(u);
-        const c = id ? batchCohort(id) : { key: 'No Batch', sort: '0' };
-        if (!groups.has(c.key)) groups.set(c.key, { key: c.key, sort: c.sort, users: [] });
-        groups.get(c.key).users.push(u);
-    });
-    const batches = [...groups.values()].sort((a, b) => b.sort.localeCompare(a.sort));
+    const trainees = pending.filter(u => u.userType !== 'Admin');
     const row = (u, i) => `<tr>
         <td class="mc-sub">${i + 1}</td>
         <td class="pa-who"><div class="pa-name">${escapeHtml(u.fullName)}</div></td>
         <td>${escapeHtml(u.username)}</td>
         <td class="mc-sub">${escapeHtml(u.email || '')}</td>
         <td class="mc-sub">${when(u.created_at)}</td>
-        <td>${u.trainingStartDate ? escapeHtml(u.trainingStartDate) : (u.userType === 'Admin' ? '' : '<span class="pa-none">Not given</span>')}</td>
         <td class="mc-actions">
             <button class="btn-primary" onclick="approveRegistration(${u.id})">Approve</button>
             <button class="btn-ghost btn-danger-ghost" onclick="rejectRegistration(${u.id})">Reject</button></td>
@@ -484,16 +467,15 @@ function renderRegistrations() {
             <summary><span class="pa-caret" aria-hidden="true">▶</span><span class="pa-title">${escapeHtml(title)}</span>
                 <span class="pa-chip warn">${users.length} waiting</span>${note ? `<span class="pa-chip">${escapeHtml(note)}</span>` : ''}</summary>
             <div class="mc-table-wrap pa-table-wrap"><table class="mc-table pa-table">
-                <thead><tr><th>#</th><th style="width:22%;">Name</th><th>Username</th><th>Email</th><th>Registered</th><th>Onboarding day</th><th style="text-align:right;">Decision</th></tr></thead>
+                <thead><tr><th>#</th><th style="width:22%;">Name</th><th>Username</th><th>Email</th><th>Registered</th><th style="text-align:right;">Decision</th></tr></thead>
                 <tbody>${users.map(row).join('')}</tbody></table></div></details>`;
     container.innerHTML = `<div class="pa-toolbar"><button class="btn-ghost" onclick="paExpandAll(true, 'registrations-list')">Expand all</button><button class="btn-ghost" onclick="paExpandAll(false, 'registrations-list')">Collapse all</button></div>`
-        + (trainers.length ? section('reg:trainers', '🧑‍🏫 Trainer registrations', 'pa-trainers', trainers, 'no batch: trainers belong to none') : '')
-        + batches.map(g => g.key === 'No Batch'
-            ? section('reg:batch:none', '🎓 No Onboarding / Orientation Day', '', g.users, 'batch set from the approval date')
-            : section('reg:batch:' + g.key, '🎓 Batch ' + g.key, '', g.users, 'joins on approval')).join('');
+        + (trainers.length ? section('reg:trainers', '🧑‍🏫 Trainer registrations', 'pa-trainers', trainers, '') : '')
+        + (trainees.length ? section('reg:trainees', '🎓 Trainee registrations', '', trainees, 'self-paced: starts on approval') : '');
 }
 
-// A Batch ID as it's shown: the batch only. Batch IDs given out before October 2026 carry a trainee number
+// The batch value is internal plumbing now (the course is self-paced; no page shows it), but these two helpers
+// stay for the code that still reads it. A Batch ID as it was shown: the batch only. Batch IDs given out before October 2026 carry a trainee number
 // ("B30092026-TVCTRAINEE-004"); that's left off and the date is shortened, as the CMS shows it ("B300926").
 // The stored value isn't changed: the programs know each trainee by it. New Batch IDs are B + MMDDYY ("B100526").
 function batchLabel(id) {
@@ -527,20 +509,14 @@ function renderUsersList() {
     }
 
     const q = ((document.getElementById('users-search') || {}).value || '').trim().toLowerCase();
-    const match = u => !q || [u.fullName, u.username, u.email, u.batchId, batchLabel(u.batchId)].some(v => String(v || '').toLowerCase().includes(q));
+    const match = u => !q || [u.fullName, u.username, u.email].some(v => String(v || '').toLowerCase().includes(q));
     const byName = (a, b) => String(a.fullName).localeCompare(String(b.fullName));
 
     const admins = visible.filter(u => u.userType === 'Admin' && match(u)).sort(byName);
-    const groups = new Map();
-    visible.filter(u => u.userType === 'Trainee' && match(u)).forEach(u => {
-        const c = batchCohort(u.batchId);
-        if (!groups.has(c.key)) groups.set(c.key, { key: c.key, sort: c.sort, users: [] });
-        groups.get(c.key).users.push(u);
-    });
-    const batches = [...groups.values()].sort((a, b) => b.sort.localeCompare(a.sort));
+    const trainees = visible.filter(u => u.userType === 'Trainee' && match(u)).sort(byName);
 
-    // Same layout as Program Access: one retractable table per batch (newest first, the newest open), the trainers
-    // in a section of their own; which sections are open is kept across re-renders, and a search opens every match.
+    // Same layout as Program Access: the trainees in one retractable table by name (open), the trainers in a
+    // section of their own; which sections are open is kept across re-renders, and a search opens every match.
     const isOpen = (key, dflt) => q ? true : (__paOpen.has(key) ? __paOpen.get(key) : dflt);
     const chip = (n, label, cls) => n ? `<span class="pa-chip ${cls}">${n} ${label}</span>` : '';
     const section = (key, title, cls, users, isTrainer, dflt) => {
@@ -549,16 +525,16 @@ function renderUsersList() {
             <summary><span class="pa-caret" aria-hidden="true">▶</span><span class="pa-title">${escapeHtml(title)}</span>
                 <span class="pa-chip">${users.length} ${users.length === 1 ? 'login' : 'logins'}</span>${chip(users.length - sus, 'active', 'ok')}${chip(sus, 'suspended', 'bad')}</summary>
             <div class="mc-table-wrap pa-table-wrap"><table class="mc-table pa-table">
-                <thead><tr><th style="width:26%;">${isTrainer ? 'Trainer' : 'Trainee'}</th><th>Username</th><th>Email</th>${isTrainer ? '' : '<th>Batch ID</th>'}<th>Status</th><th style="text-align:right;">Actions</th></tr></thead>
+                <thead><tr><th style="width:26%;">${isTrainer ? 'Trainer' : 'Trainee'}</th><th>Username</th><th>Email</th><th>Status</th><th style="text-align:right;">Actions</th></tr></thead>
                 <tbody>${users.map(u => renderUserRow(u, isTrainer)).join('')}</tbody></table></div></details>`;
     };
 
-    const search = `<input type="text" id="users-search" placeholder="Search name, username, email or batch" value="${escapeHtml(q)}" oninput="renderUsersList(); const i=document.getElementById('users-search'); i.focus(); i.setSelectionRange(i.value.length,i.value.length);" style="width:100%;max-width:460px;padding:12px 14px;border:1.5px solid #94a3b8;border-radius:8px;margin-bottom:12px;font-size:16px;font-weight:600;color:#0f1b4d;">`;
+    const search = `<input type="text" id="users-search" placeholder="Search name, username or email" value="${escapeHtml(q)}" oninput="renderUsersList(); const i=document.getElementById('users-search'); i.focus(); i.setSelectionRange(i.value.length,i.value.length);" style="width:100%;max-width:460px;padding:12px 14px;border:1.5px solid #94a3b8;border-radius:8px;margin-bottom:12px;font-size:16px;font-weight:600;color:#0f1b4d;">`;
     const toolbar = `<div class="pa-toolbar"><button class="btn-ghost" onclick="paExpandAll(true, 'users-list')">Expand all</button><button class="btn-ghost" onclick="paExpandAll(false, 'users-list')">Collapse all</button></div>`;
     container.innerHTML = search
-        + ((!admins.length && !batches.length) ? '<p class="pa-empty">No accounts match.</p>' : toolbar
-            + batches.map((g, i) => section('users:batch:' + g.key, '🎓 ' + (g.key === 'No Batch' ? 'No Batch yet' : 'Batch ' + g.key), '', g.users.sort(byName), false, i === 0)).join('')
-            + (admins.length ? section('users:trainers', '🧑‍🏫 Trainers', 'pa-trainers', admins, true, false) : ''));   // trainers below the batches: rarely needed day to day
+        + ((!admins.length && !trainees.length) ? '<p class="pa-empty">No accounts match.</p>' : toolbar
+            + (trainees.length ? section('users:trainees', '🎓 Trainees', '', trainees, false, true) : '')
+            + (admins.length ? section('users:trainers', '🧑‍🏫 Trainers', 'pa-trainers', admins, true, false) : ''));   // trainers below the trainees: rarely needed day to day
 }
 
 // =========================================================
@@ -630,8 +606,8 @@ async function renderActivityLogs() {
 // aliasing, so fields are read as full_name/batch_id/user_type/
 // current_case, not fullName/batchId/userType.
 // =========================================================
-// Same layout as Users and Program Access: the trainers online in a section of their own, then one retractable
-// table per batch (newest first). Each row says what the person is viewing and when their page last checked in:
+// Same layout as Users and Program Access: the trainers online in a section of their own, then the trainees in
+// one retractable table by name. Each row says what the person is viewing and when their page last checked in:
 // a heartbeat older than the server's grace window (HEARTBEAT_GRACE_SECONDS in functions/_utils.js, 150 s) means the
 // tab was closed or went to sleep without logging out, so that row reads Away rather than Online.
 const MON_GRACE_SECONDS = 150;
@@ -674,20 +650,13 @@ function renderMonitoring(rows) {
     const ago = r => monSecondsAgo(r.last_seen);
     const live = r => { const s = ago(r); return s !== null && s <= MON_GRACE_SECONDS; };
     const trainers = rows.filter(r => r.user_type === 'Admin').sort(byName);
-    const groups = new Map();
-    rows.filter(r => r.user_type !== 'Admin').forEach(r => {
-        const c = batchCohort(r.batch_id);
-        if (!groups.has(c.key)) groups.set(c.key, { key: c.key, sort: c.sort, rows: [] });
-        groups.get(c.key).rows.push(r);
-    });
-    const batches = [...groups.values()].sort((a, b) => b.sort.localeCompare(a.sort));
+    const trainees = rows.filter(r => r.user_type !== 'Admin').sort(byName);
 
     const row = (r, isTrainer) => {
         const s = ago(r), on = live(r);
         return `<tr>
             <td class="pa-who"><div class="pa-name">${escapeHtml(r.full_name || r.username)}</div></td>
             <td>${escapeHtml(r.username)}</td>
-            ${isTrainer ? '' : `<td>${r.batch_id ? escapeHtml(batchLabel(r.batch_id)) : '<span class="pa-none">No Batch yet</span>'}</td>`}
             <td>${r.current_case ? `<span class="pa-prog">${escapeHtml(r.current_case)}</span>` : '<span class="pa-none">Nothing recorded</span>'}</td>
             <td><span class="mc-pill ${on ? 'approved' : 'pending'}">${on ? '● Online' : 'Away'}</span></td>
             <td class="mc-sub" title="${escapeHtml(r.last_seen || '')} UTC">${monAgoText(s)}</td>
@@ -699,25 +668,22 @@ function renderMonitoring(rows) {
             <summary><span class="pa-caret" aria-hidden="true">▶</span><span class="pa-title">${escapeHtml(title)}</span>
                 ${on ? `<span class="pa-chip ok">${on} online</span>` : ''}${away ? `<span class="pa-chip warn">${away} away</span>` : ''}</summary>
             <div class="mc-table-wrap pa-table-wrap"><table class="mc-table pa-table">
-                <thead><tr><th style="width:24%;">${isTrainer ? 'Trainer' : 'Trainee'}</th><th>Username</th>${isTrainer ? '' : '<th>Batch ID</th>'}<th>Currently viewing</th><th>Status</th><th>Last seen</th></tr></thead>
+                <thead><tr><th style="width:24%;">${isTrainer ? 'Trainer' : 'Trainee'}</th><th>Username</th><th>Currently viewing</th><th>Status</th><th>Last seen</th></tr></thead>
                 <tbody>${list.map(r => row(r, isTrainer)).join('')}</tbody></table></div></details>`;
     };
     container.innerHTML = toolbar
         + (trainers.length ? section('mon:trainers', '🧑‍🏫 Trainers', 'pa-trainers', trainers, true) : '')
-        + batches.map(g => section('mon:batch:' + g.key, '🎓 ' + (g.key === 'No Batch' ? 'No Batch yet' : 'Batch ' + g.key), '', g.rows.sort(byName), false)).join('');
+        + (trainees.length ? section('mon:trainees', '🎓 Trainees', '', trainees, false) : '');
 }
 
-// One row of the Users tab's tables. An Admin / Trainer belongs to no batch (update-status.js gives them none), so
-// their table has no Batch ID column; a trainee still waiting on a batch reads "No Batch yet".
+// One row of the Users tab's tables (trainees and trainers alike: name, username, email, status, actions).
 function renderUserRow(u, isTrainer) {
     const isSuspended = u.status === 'Suspended';
     const safeName = escapeHtml(escapeJs(u.fullName));   // JS-escape first: escapeHtml turns ' into &#39;, which the attribute decodes back, so escaping after would be a no-op (O'Brien broke the onclick)
-    const hasBatch = u.batchId && u.batchId !== 'UNASSIGNED';
     return `<tr>
         <td class="pa-who"><div class="pa-name">${escapeHtml(u.fullName)}</div></td>
         <td>${escapeHtml(u.username)}</td>
         <td class="mc-sub">${escapeHtml(u.email || '')}</td>
-        ${isTrainer ? '' : `<td>${hasBatch ? escapeHtml(batchLabel(u.batchId)) : '<span class="pa-none">No Batch yet</span>'}</td>`}
         <td><span class="mc-pill ${isSuspended ? 'denied' : 'approved'}">${escapeHtml(u.status === 'Approved' ? 'Active' : u.status)}</span></td>
         <td class="mc-actions">
             ${canEditUser(u) ? `<button class="btn-primary" onclick="openEditUser(${u.id})">Edit</button>` : ''}
@@ -749,7 +715,7 @@ async function postJson(endpoint, payload) {
 async function approveRegistration(id) {
     try {
         const data = await postJson('/api/update-status', { userId: id, newStatus: 'Approved' });
-        showToast(data.batchId ? `Approved. Batch ID ${data.batchId} assigned.` : 'Registration approved.', 'success');
+        showToast('Registration approved.', 'success');
         loadUsersData();
     } catch (e) {
         showToast(e.message, 'error');
@@ -791,11 +757,11 @@ async function reactivateUser(id) {
 // Revoking takes their whole record with it: submitted activities and grades,
 // simulator results, calendaring work and evaluations, and the course's own
 // progress and trainer feedback. The backup comes first and the deleting second —
-// with Google Drive configured the Function files it in the person's batch folder
+// with Google Drive configured the Function files it in the trainees' records folder on Drive
 // itself; without it, it hands the record back here, this downloads it, and only
 // then does the second call do the deleting. Scores are not kept behind.
 async function revokeUser(id, name) {
-    if (!confirm(`Permanently revoke ${name}'s account?\n\nEverything of theirs goes with it \u2014 grades, submitted activities, simulator results, drafts, their activity log, and their records in every training program, so they leave every scorecard \u2014 after a copy is filed to their batch's folder. This cannot be undone.`)) return;
+    if (!confirm(`Permanently revoke ${name}'s account?\n\nEverything of theirs goes with it \u2014 grades, submitted activities, simulator results, drafts, their activity log, and their records in every training program, so they leave every program's records \u2014 after a copy is filed to their records folder. This cannot be undone.`)) return;
     try {
         const first = await revokeStep({ userId: id });
         if (first.needsBackup) {
@@ -808,7 +774,7 @@ async function revokeUser(id, name) {
             a.download = file;
             document.body.appendChild(a); a.click(); a.remove();
             setTimeout(() => URL.revokeObjectURL(a.href), 4000);
-            if (!confirm(`Their records were downloaded as "${file}".\n\nKeep that file in ${first.batch ? 'Batch ' + first.batch + "'s" : 'their batch'} folder \u2014 it is the only copy once this goes ahead.\n\nDelete everything now?`)) {
+            if (!confirm(`Their records were downloaded as "${file}".\n\nKeep that file safe (the trainees' records folder) \u2014 it is the only copy once this goes ahead.\n\nDelete everything now?`)) {
                 showToast('Nothing was deleted.', 'error');
                 return;
             }
@@ -873,7 +839,7 @@ function revokeSummary(r) {
         ? ` Course records in ${r.courseIncomplete.join(', ')} were not all read, so check them.`
         : '';
     return `Account revoked. ${n} record${n === 1 ? '' : 's'}, ${g.courseKeys || 0} course entr${(g.courseKeys || 0) === 1 ? 'y' : 'ies'} and ${logs} log entr${logs === 1 ? 'y' : 'ies'} removed.`
-        + (r.backup ? ' Their file is in the batch folder.' : '') + left;
+        + (r.backup ? ' Their file is in the records folder on Drive.' : '') + left;
 }
 
 // 4. MODALS (ACTIVITIES, LECTURES, SUBMISSIONS)
@@ -930,9 +896,10 @@ function formatLogTimestamp(ts) {
 }
 
 // Server Logs and Activity Logs, as the other Master Control tabs show people: the trainers' events in a section
-// of their own, then one retractable table per batch (newest batch first), then any account that's gone (revoked,
-// or never approved). Each section lists its events newest first. Whether someone is a trainer or a trainee, and
-// their name, come from the users list; for an account that's no longer there, the batch the log row recorded is used.
+// of their own, then the trainees' in one retractable table, then any account that's gone (revoked, or never
+// approved). Each section lists its events newest first. Whether someone is a trainer or a trainee, and their name,
+// come from the users list; for an account that's no longer there, the (internal) batch value the log row recorded
+// tells a trainee's row apart.
 // logPlace() works out where one row goes; logSectionsHtml() draws the sections. `counts` puts a chip per kind of
 // event in each header ({ label, cls, test(row) }); `searching` opens every section, since each one holds a match.
 function logPlace(row, ev) {
@@ -941,7 +908,7 @@ function logPlace(row, ev) {
     const batch = u ? u.batchId : row.actor_batch;
     const c = trainer ? null : batch ? batchCohort(batch) : null;
     const group = trainer ? { key: 'trainers', sort: '9' }
-        : (u || (c && /^B\d{6}$/.test(c.key))) ? (c || { key: 'No Batch', sort: '0' })
+        : (u || (c && /^B\d{6}$/.test(c.key))) ? { key: 'trainees', sort: '1' }
         : { key: 'gone', sort: '' };
     const name = u ? u.fullName : (row.actor_username === 'MASTERLEI' ? 'Master Account' : '');
     return { row, ev, group, name };
@@ -949,10 +916,9 @@ function logPlace(row, ev) {
 function logSectionsHtml(prefix, placed, searching, counts) {
     const groups = new Map();
     placed.forEach(x => { if (!groups.has(x.group.key)) groups.set(x.group.key, { ...x.group, items: [] }); groups.get(x.group.key).items.push(x); });
-    const trainers = groups.get('trainers'), gone = groups.get('gone');
-    const batches = [...groups.values()].filter(g => g.key !== 'trainers' && g.key !== 'gone').sort((a, b) => b.sort.localeCompare(a.sort));
+    const trainers = groups.get('trainers'), trainees = groups.get('trainees'), gone = groups.get('gone');
 
-    // the trainers' section and the newest batch start open, the rest closed; a section stays the way it was left
+    // the trainers' and the trainees' sections start open, the rest closed; a section stays the way it was left
     const isOpen = (key, dflt) => searching ? true : (__paOpen.has(key) ? __paOpen.get(key) : dflt);
     const row = (x) => `<tr>
         <td class="mc-sub" style="white-space:nowrap;">${formatLogTimestamp(x.row.timestamp)}</td>
@@ -970,7 +936,7 @@ function logSectionsHtml(prefix, placed, searching, counts) {
                 <tbody>${g.items.map(row).join('')}</tbody></table></div></details>`;
     };
     return (trainers ? section(prefix + 'trainers', '🧑‍🏫 Trainers', 'pa-trainers', trainers, true) : '')
-        + batches.map((g, i) => section(prefix + 'batch:' + g.key, '🎓 ' + (g.key === 'No Batch' ? 'No Batch yet' : 'Batch ' + g.key), '', g, i === 0)).join('')
+        + (trainees ? section(prefix + 'trainees', '🎓 Trainees', '', trainees, true) : '')
         + (gone ? section(prefix + 'gone', '🗂 Accounts no longer listed', 'sl-gone', gone, false) : '');
 }
 
@@ -987,7 +953,7 @@ function renderServerLogs(logs) {
 
     const q = ((document.getElementById('server-logs-search') || {}).value || '').trim().toLowerCase();
     const placed = __slLogs.map(row => logPlace(row, serverLogEvent(row)))
-        .filter(x => !q || [x.name, x.row.actor_username, x.row.actor_batch, x.ev.text, x.ev.extra, x.group.key].some(v => String(v || '').toLowerCase().includes(q)));
+        .filter(x => !q || [x.name, x.row.actor_username, x.ev.text, x.ev.extra].some(v => String(v || '').toLowerCase().includes(q)));
     if (!placed.length) { container.innerHTML = '<p class="pa-empty">No events match.</p>'; return; }
     container.innerHTML = logSectionsHtml('sl:', placed, !!q, [{ label: 'log-in', cls: 'ok', test: r => r.action === 'login' }]);
 }
@@ -1004,11 +970,12 @@ function serverLogEvent(row) {
         case 'logout': return E('🔒', 'Logged out', 'muted', row.sessionDurationSeconds != null ? 'Session length: ' + formatDuration(row.sessionDurationSeconds) : '');
         case 'register': return E('📝', 'Registered', 'info', d.userType === 'Admin' ? 'as Admin / Trainer' : d.userType ? 'as ' + d.userType : '');
         case 'create-user': return E('➕', 'Created an account', 'info', [target, d.userType === 'Admin' ? 'Admin / Trainer' : d.userType].filter(Boolean).join(' · '));
-        case 'update-status': return E(d.newStatus === 'Approved' ? '✅' : '✖️', d.newStatus === 'Approved' ? 'Approved a registration' : 'Rejected a registration', d.newStatus === 'Approved' ? 'ok' : 'bad', [target, d.batchId ? 'Batch ' + batchLabel(d.batchId) : ''].filter(Boolean).join(' · '));
+        case 'update-status': return E(d.newStatus === 'Approved' ? '✅' : '✖️', d.newStatus === 'Approved' ? 'Approved a registration' : 'Rejected a registration', d.newStatus === 'Approved' ? 'ok' : 'bad', target);
         case 'update-user': return E('✏️', 'Edited an account', 'info', [target, Array.isArray(d.changed) && d.changed.length ? 'changed ' + d.changed.join(', ') : ''].filter(Boolean).join(' · '));
         case 'update-access': return E(d.newStatus === 'Suspended' ? '⏸️' : '▶️', d.newStatus === 'Suspended' ? 'Suspended an account' : 'Restored an account', d.newStatus === 'Suspended' ? 'warn' : 'ok', target);
         case 'revoke-user': return E('⛔', 'Revoked an account', 'bad', target);
-        case 'PROGRAM_REVOKED_SWEEP': return E('🧹', 'Took revoked trainees off program scorecards', 'bad', Array.isArray(d.blocked) ? d.blocked.map(b => b.name + ' · ' + (PA_NAMES[b.program] || b.program)).join(', ') : '');
+        case 'TOPIC_MARKED_PASSED': return E('🎓', 'Marked a program completed', 'ok', [d.traineeUsername, d.topicKey ? (PA_NAMES[d.topicKey] || d.topicKey) : ''].filter(Boolean).join(' · '));
+        case 'PROGRAM_REVOKED_SWEEP': return E('🧹', 'Took revoked trainees off program records', 'bad', Array.isArray(d.blocked) ? d.blocked.map(b => b.name + ' · ' + (PA_NAMES[b.program] || b.program)).join(', ') : '');
         case 'REVOKED_SWEEP': return E('🧹', 'Wiped revoked trainees from every program', 'bad', Array.isArray(d.people) ? d.people.map(p => p.name).join(', ') : '');
         case 'set-first-password': return E('🔑', 'Set their first password', 'info');
         case 'forgot-password-reset': return E('🔑', 'Reset their password', 'info');
@@ -1926,7 +1893,7 @@ function formatDate(isoString) {
     return d.toLocaleDateString('en-US', { month: '2-digit', day: '2-digit', year: 'numeric' });
 }
 
-// ===== PROGRESS (Trainee Progress + Batch Progress, and Admin Tracker) =====
+// ===== PROGRESS (Trainee Progress, and Admin Tracker) =====
 async function loadProgressData() {
     const session = getSession();
     if (!session) return;
@@ -1955,14 +1922,9 @@ function renderTraineeProgress(trainee, batch) {
     setText('trainee-progress-detail', `${trainee.completed} of ${trainee.total} activities completed`);
     setText('trainee-progress-pct-card', trainee.pct + '%'); // stat card mirror, same value
 
-    setText('batch-progress-pct', batch.pct + '%');
-    setWidth('batch-progress-bar', batch.pct);
-    setText('batch-progress-detail', `Batch ${batchLabel(batch.batchId) || '\u2014'} \u00b7 ${batch.traineeCount} trainee${batch.traineeCount === 1 ? '' : 's'}`);
-    setText('batch-progress-pct-card', batch.pct + '%'); // stat card mirror, same value
-
-    const batchDisplay = document.getElementById('trainee-batch-display');
-    if (batchDisplay) batchDisplay.textContent = 'Batch ' + (batchLabel(batch.batchId) || '\u2014');
-    setText('trainee-batch-display-hero', batchLabel(batch.batchId) || '\u2014'); // hero banner mirror, same value
+    setText('trainee-completed-card', `${trainee.completed}/${trainee.total}`);
+    // (no batch progress: the course is self-paced, so a trainee's own progress is the one shown; the API's batch
+    // figures stay for compatibility and are not displayed)
 }
 
 function renderAdminProgress(data) {
@@ -1980,14 +1942,13 @@ function renderAdminProgress(data) {
     if (!body) return;
 
     if (!data.trainees.length) {
-        body.innerHTML = `<tr><td colspan="5" class="text-xs text-slate-400 p-4">No trainees yet.</td></tr>`;
+        body.innerHTML = `<tr><td colspan="4" class="text-xs text-slate-400 p-4">No trainees yet.</td></tr>`;
         return;
     }
 
     body.innerHTML = data.trainees.map(t => `
         <tr>
             <td class="font-bold">${escapeHtml(t.fullName)}</td>
-            <td>${escapeHtml(batchLabel(t.batchId))}</td>
             <td class="font-mono">${t.pct}% <span class="text-slate-400">(${t.completed}/${t.total})</span></td>
             <td class="font-mono ${t.pendingChecks > 0 ? 'text-red-600 font-bold' : ''}">${t.pendingChecks}</td>
             <td class="font-mono font-bold ${t.avgScore !== null ? 'text-emerald-700' : 'text-slate-400'}">${t.avgScore !== null ? t.avgScore + '%' : '\u2014'}</td>
@@ -2016,13 +1977,12 @@ function renderLeaderboard(rows, bodyId, updatedId) {
     if (!body) return;
 
     if (!rows || rows.length === 0) {
-        body.innerHTML = `<tr><td colspan="5" class="text-xs text-slate-400 p-4">No graded activity yet.</td></tr>`;
+        body.innerHTML = `<tr><td colspan="4" class="text-xs text-slate-400 p-4">No graded activity yet.</td></tr>`;
     } else {
         body.innerHTML = rows.map(r => `
             <tr>
                 <td class="font-mono font-bold ${r.rank <= 3 ? 'text-violet-600' : ''}">#${r.rank}</td>
                 <td class="font-bold">${escapeHtml(r.fullName)}</td>
-                <td>${escapeHtml(batchLabel(r.batchId))}</td>
                 <td class="font-mono">${r.activitiesCompleted}</td>
                 <td class="font-mono font-bold ${r.rating !== null ? 'text-emerald-700' : 'text-slate-400'}">${r.rating !== null ? r.rating + '%' : '\u2014'}</td>
             </tr>
@@ -2949,7 +2909,7 @@ function refreshGradeTools() {
 function exportGradesCsv() {
     const subs = __submissionsCache || [];
     if (!subs.length) { showToast('There is nothing to download yet.', 'error'); return; }
-    const lines = [['Record', 'Trainee', 'Username / Batch', 'Activity', 'Submitted', 'Answers', 'Auto score', 'Status', 'Score %', 'Feedback', 'Graded at'].map(csvCell).join(',')];
+    const lines = [['Record', 'Trainee', 'Username', 'Activity', 'Submitted', 'Answers', 'Auto score', 'Status', 'Score %', 'Feedback', 'Graded at'].map(csvCell).join(',')];
     subs.forEach(s => lines.push(['Submission', s.trainee_name, s.trainee_username, s.activity_title, s.submitted_at,
         Array.isArray(s.answers) ? s.answers.length : 0, s.auto_score == null ? '' : s.auto_score,
         s.status, s.score == null ? '' : s.score, s.feedback || '', s.graded_at || ''].map(csvCell).join(',')));
@@ -2957,7 +2917,7 @@ function exportGradesCsv() {
     // completion picture the deleted rows were feeding.
     document.querySelectorAll('#admin-progress-tracker-body tr').forEach(tr => {
         const c = [].slice.call(tr.children).map(td => td.textContent.trim());
-        if (c.length === 5) lines.push(['Progress', c[0], c[1], '', '', '', '', 'Completion ' + c[2], c[4].replace('%', ''), 'Pending checks ' + c[3], ''].map(csvCell).join(','));
+        if (c.length === 4) lines.push(['Progress', c[0], '', '', '', '', '', 'Completion ' + c[1], c[3].replace('%', ''), 'Pending checks ' + c[2], ''].map(csvCell).join(','));
     });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([lines.join('\n')], { type: 'text/csv' }));
@@ -3104,7 +3064,7 @@ function renderAccessRequests() {
     const head = `<div class="mc-section-sub">🙋 Access Requests <span class="admin-nav-badge">${pending.length || ''}</span></div>`;
     if (!pending.length) { box.innerHTML = head + '<p style="font-size:16px;font-weight:600;color:#334155;margin:0 0 16px;">No requests waiting. A trainee asks from Virtual Circle Training Hub\'s <b>Request Access</b>; it shows up here.</p>'; return; }
     box.innerHTML = head + `<div class="mc-table-wrap"><table class="mc-table">
-        <thead><tr><th>Trainee</th><th>Username</th><th>Batch</th><th>Program / tool</th><th>Requested</th><th style="text-align:right;">Decision</th></tr></thead>
+        <thead><tr><th>Trainee</th><th>Username</th><th>Program / tool</th><th>Requested</th><th style="text-align:right;">Decision</th></tr></thead>
         <tbody>${pending.map(a => {
             const u = users.find(x => x.username === a.trainee_username);
             const k = escapeHtml(a.topic_key), n = escapeHtml(a.trainee_username);
@@ -3112,11 +3072,11 @@ function renderAccessRequests() {
                 ? `<button class="btn-primary" onclick="paSet('${n}','${k}','APPROVE')">Approve</button><button class="btn-ghost btn-danger-ghost" onclick="paSet('${n}','${k}','DENY')">Deny</button>`
                 : `<span class="mc-sub" style="margin-right:6px;">No account any more</span><button class="btn-ghost" onclick="paSet('${n}','${k}','CLEAR')">Clear</button>`;
             return `<tr><td><b style="color:var(--navy);">${escapeHtml(u ? u.fullName : a.trainee_username)}</b>${u && u.status === 'Suspended' ? ' <span class="mc-pill suspended">account suspended</span>' : ''}</td>
-                <td>${n}</td><td class="mc-sub">${u ? escapeHtml(batchLabel(u.batchId)) : ''}</td><td>${escapeHtml(paName(a.topic_key))}</td>
+                <td>${n}</td><td>${escapeHtml(paName(a.topic_key))}</td>
                 <td class="mc-sub">${paWhen(a.requested_at)}</td><td class="mc-actions">${actions}</td></tr>`;
         }).join('')}</tbody></table></div>`;
 }
-// Each trainee's programs, as tables: one retractable section per batch (newest batch first), and the trainers
+// Each trainee's programs, as one retractable table by name (the course is self-paced: no batches), and the trainers
 // (Admin / Trainer accounts) in a section of their own: a trainer opens every program, so theirs is read-only.
 // Which sections are open is kept across re-renders (a Grant / Revoke reloads the list).
 const __paOpen = new Map();
@@ -3128,31 +3088,26 @@ function renderProgramAccess() {
     const box = document.getElementById('program-access-list');
     if (!box) return;
     const q = ((document.getElementById('pa-search') || {}).value || '').trim().toLowerCase();
-    const match = u => !q || [u.fullName, u.username, u.batchId, batchLabel(u.batchId)].some(v => String(v || '').toLowerCase().includes(q));
+    const match = u => !q || [u.fullName, u.username].some(v => String(v || '').toLowerCase().includes(q));
     const byName = (a, b) => String(a.fullName).localeCompare(String(b.fullName));
     const topics = __paTopics.filter(t => !PA_HIDDEN.includes(t.key));
     const active = (__usersCache || []).filter(u => (u.status === 'Approved' || u.status === 'Suspended') && u.username !== 'MASTERLEI');
     const trainers = active.filter(u => u.userType === 'Admin' && match(u)).sort(byName);
-    const groups = new Map();
-    active.filter(u => u.userType === 'Trainee' && match(u)).forEach(u => {
-        const c = batchCohort(u.batchId);
-        if (!groups.has(c.key)) groups.set(c.key, { key: c.key, sort: c.sort, users: [] });
-        groups.get(c.key).users.push(u);
-    });
-    const batches = [...groups.values()].sort((a, b) => b.sort.localeCompare(a.sort));
+    const trainees = active.filter(u => u.userType === 'Trainee' && match(u));
+    const batches = trainees.length ? [{ key: 'trainees', users: trainees }] : [];   // one section: every trainee, by name
     if (!trainers.length && !batches.length) { box.innerHTML = '<p class="pa-empty">No trainees or trainers match.</p>'; return; }
 
     const status = (u, key) => { const r = __paAccess.find(a => a.trainee_username === u.username && a.topic_key === key); return r ? r.status : ''; };
     const btn = (cls, label, u, key, action) => `<button class="${cls}" onclick="paSet('${escapeHtml(u.username)}','${escapeHtml(key)}','${action}')">${label}</button>`;
     const actionsFor = (u, key, st) => st === 'Approved' || st === 'Passed'
-        ? (st === 'Approved' ? btn('btn-primary', 'Mark Passed', u, key, 'MARK_PASSED') : '')
+        ? (st === 'Approved' ? btn('btn-primary', 'Mark completed', u, key, 'MARK_PASSED') : '')
           + btn('btn-ghost', '⏸ Suspend', u, key, 'SUSPEND') + btn('btn-ghost btn-danger-ghost', 'Revoke', u, key, 'DENY')
         : paIsSuspended(st)
         ? btn('btn-primary', '▶ Restore', u, key, 'RESTORE') + btn('btn-ghost btn-danger-ghost', 'Revoke', u, key, 'DENY')
         : st === 'Pending'
         ? btn('btn-primary', 'Approve', u, key, 'APPROVE') + btn('btn-ghost btn-danger-ghost', 'Deny', u, key, 'DENY')
         : btn('btn-primary', 'Grant', u, key, 'GRANT');
-    // a section opens the way it was left; with nothing recorded, the newest batch is open, the rest closed;
+    // a section opens the way it was left; with nothing recorded, the trainees' section is open;
     // while searching, every section with a match is open
     const isOpen = (key, dflt) => q ? true : (__paOpen.has(key) ? __paOpen.get(key) : dflt);
     const chip = (n, label, cls) => n ? `<span class="pa-chip ${cls}">${n} ${label}</span>` : '';
@@ -3170,8 +3125,8 @@ function renderProgramAccess() {
     const batchSection = (g, i) => {
         const rows = g.users.flatMap(u => topics.map(t => status(u, t.key)).filter(Boolean));
         const count = st => rows.filter(st).length;
-        const title = g.key === 'No Batch' ? 'No Batch yet' : 'Batch ' + g.key;
-        const key = 'batch:' + g.key;
+        const title = 'Trainees';
+        const key = 'trainees';
         return `<details class="pa-batch" data-key="${escapeHtml(key)}" ontoggle="paToggle(this)"${isOpen(key, i === 0) ? ' open' : ''}>
             <summary><span class="pa-caret" aria-hidden="true">▶</span><span class="pa-title">🎓 ${escapeHtml(title)}</span>
                 <span class="pa-chip">${g.users.length} ${g.users.length === 1 ? 'trainee' : 'trainees'}</span>
@@ -3189,16 +3144,16 @@ function renderProgramAccess() {
     box.innerHTML = `<div class="pa-toolbar"><button class="btn-ghost" onclick="paExpandAll(true)">Expand all</button><button class="btn-ghost" onclick="paExpandAll(false)">Collapse all</button></div>`
         + batches.map(batchSection).join('');   // no Trainers section here: trainers need no grants, and they are listed once, under 👥 Accounts (the Users list)
 }
-const PA_DONE = { APPROVE: 'Access approved.', DENY: 'Access revoked.', GRANT: 'Access granted.', MARK_PASSED: 'Marked as passed.', SUSPEND: 'Access suspended.', RESTORE: 'Access restored.', CLEAR: 'Request cleared.' };
+const PA_DONE = { APPROVE: 'Access approved.', DENY: 'Access revoked.', GRANT: 'Access granted.', MARK_PASSED: 'Marked as completed.', SUSPEND: 'Access suspended.', RESTORE: 'Access restored.', CLEAR: 'Request cleared.' };
 // 🧹 Standard Foundational Training: everyone revoked here before the course was told goes on its block list (topics.js FT_SWEEP)
 async function paFtSweep() {
-    if (!confirm('Take every revoked trainee off the training programs\' sheets and scorecards?\n\nThat is anyone whose account was revoked, or whose access to a program was revoked or suspended, who still has a record in that program. Nothing is deleted: granting or restoring the access here brings them back.')) return;
+    if (!confirm('Take every revoked trainee off the training programs\' sheets and records?\n\nThat is anyone whose account was revoked, or whose access to a program was revoked or suspended, who still has a record in that program. Nothing is deleted: granting or restoring the access here brings them back.')) return;
     const btn = document.getElementById('pa-ft-sweep-btn'); if (btn) btn.disabled = true;
     try {
         const r = await postJson('/api/topics', { action: 'FT_SWEEP' });
-        const list = (r.blocked || []).map(x => x.name + (x.batch ? ' (' + batchLabel(x.batch) + ')' : '') + ': Legal VA Foundational Suite')
-            .concat((r.programs || []).map(x => x.name + (x.batch ? ' (' + batchLabel(x.batch) + ')' : '') + ': ' + (PA_NAMES[x.program] || x.program)));
-        showToast(list.length ? `Taken off the program's sheets and scorecards: ${list.join('; ')}.` : 'Nobody to take off: every revoked trainee is already off every program\'s sheets.', 'success');
+        const list = (r.blocked || []).map(x => x.name + ': Legal VA Foundational Suite')
+            .concat((r.programs || []).map(x => x.name + ': ' + (PA_NAMES[x.program] || x.program)));
+        showToast(list.length ? `Taken off the program's sheets and records: ${list.join('; ')}.` : 'Nobody to take off: every revoked trainee is already off every program\'s sheets.', 'success');
     } catch (e) { showToast(e.message, 'error'); }
     if (btn) btn.disabled = false;
 }
@@ -3220,7 +3175,7 @@ async function usersRevokedSweep() {
         }
         const people = r.people || [];
         const msg = people.length
-            ? `Wiped from every program: ${people.map(p => p.name + (p.batch ? ' (' + batchLabel(p.batch) + ')' : '') + (p.programs.length ? ': ' + p.programs.join(', ') : '')).join('; ')}.`
+            ? `Wiped from every program: ${people.map(p => p.name + (p.programs.length ? ': ' + p.programs.join(', ') : '')).join('; ')}.`
             : 'Nobody left to wipe: no revoked trainee has records in any program.';
         showToast(msg + (r.more ? ' Some programs were not fully searched: press the button again.' : ''), r.failed && r.failed.length ? 'error' : 'success');
     } catch (e) { showToast(e.message, 'error'); }
@@ -3248,7 +3203,7 @@ function openAccessRequests() {
 window.openAccessRequests = openAccessRequests;
 
 
-// ===== Edit an account: Batch ID, name, email, username, new password (functions/api/update-user.js) =====
+// ===== Edit an account: name, email, username, new password (functions/api/update-user.js) =====
 function canEditUser(u) {
     const me = getSession();
     // Any trainer edits any account, a trainee's or another trainer's; nobody edits the Master Account here.
@@ -3265,7 +3220,6 @@ function openEditUser(id) {
         <div style="font-size:11px;color:#64748b;">${escapeHtml(u.userType)} account</div>
         ${f('first', 'First name', u.first_name || '')}${f('last', 'Last name', u.last_name || '')}${f('email', 'Email', u.email || '', 'email')}
         ${f('username', 'Username', u.username, 'text', 'Changing it moves their grades, submissions and program access to the new username, and signs them out.')}
-        ${f('batch', 'Batch ID', u.batchId === 'UNASSIGNED' ? '' : batchLabel(u.batchId), 'text', 'Changing the Batch ID changes who the programs think this trainee is: a program that already has them under the old Batch ID will start a new record under the new one.')}
         ${f('password', 'New password (leave blank to keep)', '', 'password', 'At least 8 characters, any of them. Signs them out.')}
         <div id="eu-error" style="color:#b91c1c;font-size:12px;font-weight:700;margin-top:10px;display:none;"></div>
         <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:16px;">
@@ -3283,12 +3237,9 @@ async function saveEditUser(id) {
     if (v('last') !== (u.last_name || '')) payload.lastName = v('last');
     if (v('email') !== (u.email || '')) payload.email = v('email');
     if (v('username') !== u.username) payload.username = v('username');
-    const oldBatch = u.batchId === 'UNASSIGNED' ? '' : u.batchId;
-    // (the box shows the batch without the old trainee number: left as it is, the stored Batch ID isn't touched)
-    if (v('batch').toUpperCase() !== String(oldBatch).toUpperCase() && v('batch').toUpperCase() !== batchLabel(oldBatch).toUpperCase()) payload.batchId = v('batch');
+    // (no batch box: the course is self-paced; update-user.js still accepts batchId from other callers)
     if (document.getElementById('eu-password').value) payload.password = document.getElementById('eu-password').value;
     if (Object.keys(payload).length === 1) { document.getElementById('edit-user-overlay').remove(); return; }
-    if (payload.batchId !== undefined && !confirm('Change this trainee\'s Batch ID?\n\nPrograms that already know them under the old Batch ID will treat them as a new trainee under the new one.')) return;
     const err = document.getElementById('eu-error'); err.style.display = 'none';
     try {
         await postJson('/api/update-user', payload);
@@ -3300,17 +3251,17 @@ async function saveEditUser(id) {
 
 // ===== Create an account as a trainer (functions/api/create-user.js) =====
 // The team is four trainers with their own sign-ins rather than one shared Master Account, and a
-// trainer onboarding a batch shouldn't have to walk each person through the registration page. What
-// this makes is a *pending* registration, exactly as signing up does: it appears below for an
-// administrator to approve, and the approval is what turns the login on — issuing the Batch ID with
-// it for a trainee, while a trainer is in no batch and is given none.
+// trainer shouldn't have to walk each person through the registration page. What this makes is a
+// *pending* registration, exactly as signing up does: it appears below for an administrator to
+// approve, and the approval is what turns the login on. No start date or batch is asked: the course
+// is self-paced, and create-user.js dates the training from the day the account is made.
 function openCreateUser() {
     const old = document.getElementById('create-user-overlay'); if (old) old.remove();
     const el = document.createElement('div');
     el.id = 'create-user-overlay'; el.className = 'modal-overlay open'; el.style.zIndex = '2500';   // above Master Control (1500)
     const f = (idn, label, type = 'text', hint = '') => `<label style="display:block;font-size:10.5px;font-weight:800;text-transform:uppercase;color:#64748b;margin:10px 0 4px;">${label}</label><input id="cu-${idn}" type="${type}" autocomplete="off" style="width:100%;padding:9px 10px;border:1px solid #e2e8f0;border-radius:6px;font-size:13px;">${hint ? `<div style="font-size:10.5px;color:#94a3b8;margin-top:3px;">${hint}</div>` : ''}`;
     el.innerHTML = `<div class="modal-box"><h3 style="margin:0 0 4px;font-size:16px;">Create an account</h3>
-        <div style="font-size:11px;color:#64748b;">It is created as a pending registration: an administrator approves it below, and that issues the Batch ID.</div>
+        <div style="font-size:11px;color:#64748b;">It is created as a pending registration: an administrator approves it below, and that turns the login on.</div>
         <label style="display:block;font-size:10.5px;font-weight:800;text-transform:uppercase;color:#64748b;margin:10px 0 4px;">Account type</label>
         <select id="cu-usertype" onchange="onCreateUserTypeChange()" style="width:100%;padding:9px 10px;border:1px solid #e2e8f0;border-radius:6px;font-size:13px;">
             <option value="Trainee" selected>Trainee</option>
@@ -3320,7 +3271,6 @@ function openCreateUser() {
         ${f('email', 'Email', 'email')}
         ${f('username', 'Username', 'text', '3 to 30 letters, numbers or underscores.')}
         ${f('password', 'Password', 'password', 'At least 8 characters, any of them. Pass it to them and have them change it.')}
-        <div id="cu-startwrap">${f('start', 'Onboarding / Orientation Day', 'date', 'Their Batch ID is made from it (B + MMDDYY) when the registration is approved.')}</div>
         <div id="cu-error" style="color:#b91c1c;font-size:12px;font-weight:700;margin-top:10px;display:none;"></div>
         <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:16px;">
             <button class="btn-ghost" style="padding:8px 14px;font-size:11px;border-radius:6px;" onclick="document.getElementById('create-user-overlay').remove()">Cancel</button>
@@ -3329,7 +3279,7 @@ function openCreateUser() {
     document.body.appendChild(el);
     onCreateUserTypeChange();
 }
-// Only a trainee has a start of training; an Admin / Trainer's batch is dated from when it was created.
+// (kept for the Account type select: there is no start-date box any more, so this has nothing left to show or hide)
 function onCreateUserTypeChange() {
     const sel = document.getElementById('cu-usertype'), wrap = document.getElementById('cu-startwrap');
     if (sel && wrap) wrap.style.display = sel.value === 'Trainee' ? '' : 'none';
@@ -3344,13 +3294,12 @@ async function submitCreateUser() {
         email: v('email').trim(), username: v('username').trim(),
         password: document.getElementById('cu-password').value
     };
-    if (userType === 'Trainee') payload.trainingStartDate = v('start').trim();
     const err = document.getElementById('cu-error'); err.style.display = 'none';
     try {
         const res = await postJson('/api/create-user', payload);
         document.getElementById('create-user-overlay').remove();
         const who = (res && res.user && res.user.fullName) || payload.username;
-        showToast(`${who} created — approve the registration to issue the Batch ID.`, 'success');
+        showToast(`${who} created — approve the registration to turn the login on.`, 'success');
         loadUsersData();
     } catch (e) { err.textContent = e.message; err.style.display = 'block'; }
 }

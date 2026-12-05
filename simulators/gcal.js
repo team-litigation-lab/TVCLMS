@@ -151,7 +151,7 @@ const BLANK = !!CFG.blank;
 const GT = GCAL_TRACK;                                    // standard | cm | ea
 const RVQ = new URLSearchParams(location.search).get('review') || '';
 // A trainer looking at a trainee's calendar as they last saved it (gcal.html?trainee=<username>, from the Calendaring Sims
-// page): read only like a review, with the automated check and the CALENDAR MANAGEMENT MOCK CALL scorecard (cal-scorecard.js).
+// page): read only like a review, with the automated check (the trainer-filled scorecards were removed).
 const TVQ = String(new URLSearchParams(location.search).get('trainee') || '').trim().slice(0, 80);
 const RV = RVQ.indexOf('|') > 0 ? { user: RVQ.slice(0, RVQ.indexOf('|')), at: RVQ.slice(RVQ.indexOf('|') + 1), sub: null, review: null, name: '', batch: '' }
     : TVQ ? { user: TVQ, live: true, sub: null, review: null, name: '', batch: '', savedAt: null, empty: false, cards: [] } : null;
@@ -308,7 +308,7 @@ function dealRequests(today) {
 /* ---------- Check my calendar ---------- */
 function gradeBookEvent(e, q, R, all, today) {
     const items = []; let pts = 0;
-    const add = (ok, t, w, m) => { items.push({ ok, t, m, w, got: ok ? w : 0 }); if (ok) pts += w; };   // m: its CALENDAR MANAGEMENT MOCK CALL metric (cal-scorecard.js)
+    const add = (ok, t, w, m) => { items.push({ ok, t, m, w, got: ok ? w : 0 }); if (ok) pts += w; };   // m: the call metric the item belongs to (kept on each item; no scorecard reads it any more)
     const T = GCAL_TYPES[R.type] || { max: 30 };
     add(e.cal === 'attorney', e.cal === 'attorney' ? WW('On the Attorney’s Calendar.') : WW(`It’s on the ${calOf(e.cal).name}, not the Attorney’s Calendar.`), 1, 5);
     const okTitle = alnum(e.title) === alnum(R.type + R.name);
@@ -355,7 +355,7 @@ function typeOf(title) {
 }
 function gradeOpenEvent(e, all, today) {
     const items = []; let pts = 0;
-    const add = (ok, t, w, m) => { items.push({ ok, t, m, w, got: ok ? w : 0 }); if (ok) pts += w; };   // m: its CALENDAR MANAGEMENT MOCK CALL metric (cal-scorecard.js)
+    const add = (ok, t, w, m) => { items.push({ ok, t, m, w, got: ok ? w : 0 }); if (ok) pts += w; };   // m: the call metric the item belongs to (kept on each item; no scorecard reads it any more)
     const type = typeOf(e.title), T = GCAL_TYPES[type] || { max: 30 };
     // the client's name: what's left of the title after the type (its letters and digits, whatever the punctuation)
     let name = '';
@@ -656,7 +656,7 @@ function render() {
     renderHead(); renderSide(); renderMain(); renderPanel(); renderRail();
 }
 // 📊 A trainee's scores sit in the calendar's left sidebar, under Other calendars, while the sidebar shows as a column;
-// with the sidebar hidden (☰) or a drawer (900px and narrower), and a trainer's scorecard or review form, below the calendar.
+// with the sidebar hidden (☰) or a drawer (900px and narrower), and a trainer's review form, below the calendar.
 // The sidebar is drawn again on every change (renderSide), so the section is kept here and put back each time.
 let SC = null;
 const WIDE = window.matchMedia ? matchMedia('(min-width: 1400px)') : null, DRAWER = window.matchMedia ? matchMedia('(max-width: 900px)') : null;
@@ -1247,7 +1247,7 @@ function mySubBox() {
 // A review of a submission (?review=): the automated check and the trainer's feedback form, below the calendar.
 function reviewScoresHTML() {
     const r = RV.sub.result, rv = RV.review || {}, col = r.score >= 85 ? '#188038' : r.score >= 70 ? '#e37400' : '#d93025';
-    return `<h2>📊 Review · ${esc(CFG.label)}</h2><p class="lead" style="margin:0 0 12px"><b>${esc(RV.name)}</b>${RV.batch ? ' · ' + esc(RV.batch) : ''} · Submitted ${esc(new Date(RV.sub.at).toLocaleString())}. The calendar is above, read only.</p>
+    return `<h2>📊 Review · ${esc(CFG.label)}</h2><p class="lead" style="margin:0 0 12px"><b>${esc(RV.name)}</b> · Submitted ${esc(new Date(RV.sub.at).toLocaleString())}. The calendar is above, read only.</p>
         <div class="sc-grid"><div><div class="res-top"><div class="res-ring" style="border-color:${col};color:${col}">${r.score}%</div><div class="lead" style="margin:0">Automated check: ${r.right} of ${r.results.length} requests fully right.${r.penalty ? ` −${r.penalty} for changing appointments no one asked about.` : ''}</div></div>
         ${resRows(r)}</div>
         <div><div class="res-r"><h5><span>👤 Your feedback</span><span>${rv.score != null ? 'given' : 'to review'}</span></h5>
@@ -1283,9 +1283,8 @@ async function reviewStart() {
     } catch (e) { $('#app').innerHTML = `<div class="sim-card" style="margin:20px"><p>${esc(e.message)}</p></div>`; }
 }
 /* ---------- 👁 a trainee's calendar, for their trainer (?trainee=<username>) ----------
-   Their calendar as they last saved it to their account (gcal_drafts), read only; the automated check run on it now; and the
-   trainer's CALENDAR MANAGEMENT MOCK CALL scorecard (each metric 0-5 with feedback, the weighted average), saved in the trainee's
-   /api/calsim record. The trainee sees the scorecard in their requests panel and on the Calendaring Sims page. */
+   Their calendar as they last saved it to their account (gcal_drafts), read only, and the automated check run on it now. (The
+   trainer-filled CALENDAR MANAGEMENT MOCK CALL scorecards were removed: trainers give feedback in Trainee Evaluations.) */
 async function liveStart(again) {
     if (!again) { S = fresh(); S.panel = 'result'; render(); }
     try {
@@ -1294,8 +1293,8 @@ async function liveStart(again) {
             recFetch(RV.user)]);
         if (!j.me || !j.me.admin) throw new Error('Viewing a trainee’s calendar is for trainers.');
         if (!dr || !dr.success) throw new Error((dr && dr.error) || 'Their calendar couldn’t be loaded.');
-        RV.name = (dr.person && dr.person.name) || (j.person && j.person.name) || RV.user; RV.batch = (dr.person && dr.person.batch) || (j.person && j.person.batch) || '';
-        RV.cards = ((j.data && j.data.scorecards) || {})[GT] || [];
+        RV.name = (dr.person && dr.person.name) || (j.person && j.person.name) || RV.user;
+        RV.batch = (dr.person && dr.person.batch) || (j.person && j.person.batch) || '';   // (internal: dates the Calendaring Activity's check; never shown)
         RV.skip = new Set(((j.data && j.data.excluded) || {})[GT] || []);
         RV.savedAt = dr.updatedAt || null;
         if (!BLANK) try {   // the weekly schedule as an Admin set it, before the check (the blank calendar has none)
@@ -1313,30 +1312,23 @@ async function liveStart(again) {
             body: JSON.stringify({ action: 'activity-check', user: RV.user, score: S.result.score, met: S.result.met, total: S.result.total, right: S.result.right, entries: S.result.entries, savedAt: RV.savedAt || '' }) }).catch(() => {});
         if (!again) { const first = RV.empty ? null : mineAll().find(e => e.date >= addDays(S.today, -7)) || mineAll()[0];   // (on the week of their first entry, not an empty one)
             S.anchor = first ? first.date : S.today; S.mini = S.anchor.slice(0, 7); }
-        closeAll(); render(); watchScorecards();
+        closeAll(); render();
         if (again) snack('Their calendar is up to date');
     } catch (e) { $('#app').innerHTML = `<div class="sim-card" style="margin:20px"><p>${esc(e.message)}</p></div>`; }
 }
 const cardWhen = (t) => t ? new Date(String(t).replace(' ', 'T') + (/[zZ]|[+-]\d\d:?\d\d$/.test(String(t)) ? '' : 'Z')).toLocaleString() : '';
-// 📋 Every saved scorecard in a dropdown, newest first: choosing one shows its scores (a trainer: in the sheet to fill in; a trainee: their trainer's sheet).
-function cardPickHTML(cards, pick, id) {
-    if (!cards || cards.length < 2) return '';
-    return `<label style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 8px;font-weight:600;color:#102a78">📋 Scorecards <select id="${id}" aria-label="Choose a saved scorecard" style="font:inherit;font-weight:500;padding:5px 8px;border:1px solid #cbd5e1;border-radius:6px;max-width:100%">
-        ${cards.map((x, i) => [x, i]).reverse().map(([x, i]) => `<option value="${i}" ${i === pick ? 'selected' : ''}>${i === cards.length - 1 ? 'Latest · ' : ''}${esc(cardWhen(x.at))}${x.by ? ' · ' + esc(x.by) : ''}${x.source === 'foundational' ? ' · Graders' : ''} · ${esc(x.average)}/5 (${esc(x.pct)}%)</option>`).join('')}</select></label>`;
-}
-/* 👥 A trainer, on the simulator itself: a dropdown of their trainees (everyone with a calendar saved here or a scorecard on this
-   track), the latest scorecard beside each name. Choosing one opens that trainee's calendar with the scorecard (?trainee=). */
+/* 👥 A trainer, on the simulator itself: a dropdown of their trainees (everyone with a calendar saved here on this track), by name.
+   Choosing one opens that trainee's calendar, read only, with the automated check (?trainee=). */
 const TRAINEES = { list: null, busy: false, err: '' };
 const isTrainer = () => Sim.isAdmin() || !!(MINE.me && MINE.me.admin) || !!(RV && RV.live && RV.name);   // (the Portal's session, or the server's answer)
 async function loadTrainees() {
     if (TRAINEES.list || TRAINEES.busy || !isTrainer()) return;
     TRAINEES.busy = true;
     try {
-        const [a, b] = await Promise.all([Sim.fetchRetry(EV_API + '?drafts=1', { credentials: 'include' }).then(r => r.json()), Sim.fetchRetry('/api/calsim?all=1', { credentials: 'include' }).then(r => r.json())]);
-        const people = {}, add = (u, name, batch) => (people[u] = people[u] || { username: u, name: name || u, batch: batch || '', card: null });
-        ((a && a.success && a.drafts) || []).filter(d => d.track === (GCAL_TRACK || 'standard')).forEach(d => add(d.username, d.name, d.batch));
-        ((b && b.success && b.rows) || []).forEach(r => { const list = ((r.data && r.data.scorecards) || {})[GT]; if (Array.isArray(list) && list.length) add(r.username, r.name, r.batch).card = list[list.length - 1]; });
-        TRAINEES.list = Object.values(people).sort((x, y) => String(x.batch).localeCompare(String(y.batch)) || x.name.localeCompare(y.name));
+        const a = await Sim.fetchRetry(EV_API + '?drafts=1', { credentials: 'include' }).then(r => r.json());
+        const people = {}, add = (u, name) => (people[u] = people[u] || { username: u, name: name || u });
+        ((a && a.success && a.drafts) || []).filter(d => d.track === (GCAL_TRACK || 'standard')).forEach(d => add(d.username, d.name));
+        TRAINEES.list = Object.values(people).sort((x, y) => x.name.localeCompare(y.name));
         TRAINEES.err = '';
     } catch (e) { TRAINEES.err = 'Your trainees couldn’t be loaded.'; }
     TRAINEES.busy = false; renderScores();
@@ -1344,29 +1336,24 @@ async function loadTrainees() {
 function traineePickHTML(cur) {
     if (!isTrainer() || BLANK && !RV) return '';
     if (!TRAINEES.list) { loadTrainees(); return `<p class="lead" style="margin:0 0 10px">👥 ${TRAINEES.err ? esc(TRAINEES.err) : 'Loading your trainees…'}</p>`; }
-    return `<label style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 12px;font-weight:600;color:#102a78">👥 Trainee <select id="tv-trainee" aria-label="Choose a trainee to score" style="font:inherit;font-weight:500;padding:6px 8px;border:1px solid #cbd5e1;border-radius:6px;max-width:100%">
-        <option value="">${RV ? '← Back to the simulator' : 'Choose a trainee to score…'}</option>
-        ${TRAINEES.list.map(p => `<option value="${esc(p.username)}" ${p.username === cur ? 'selected' : ''}>${esc(p.name)}${p.batch ? ' · ' + esc(p.batch) : ''}${p.card ? ` · 📋 ${esc(p.card.average)}/5 (${esc(p.card.pct)}%)` : ' · not scored'}</option>`).join('')}</select></label>`;
+    return `<label style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 12px;font-weight:600;color:#102a78">👥 Trainee <select id="tv-trainee" aria-label="Choose a trainee" style="font:inherit;font-weight:500;padding:6px 8px;border:1px solid #cbd5e1;border-radius:6px;max-width:100%">
+        <option value="">${RV ? '← Back to the simulator' : 'Choose a trainee to view…'}</option>
+        ${TRAINEES.list.map(p => `<option value="${esc(p.username)}" ${p.username === cur ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}</select></label>`;
 }
 function openTrainee(u) {
     const q = new URLSearchParams(); if (TRK) q.set('track', TRK); if (u) q.set('trainee', u);
     location.href = location.pathname + (String(q) ? '?' + q : '');
 }
-// A trainer's view of a trainee's calendar (?trainee=): their scorecard to fill in and the automated check, below the calendar.
+// A trainer's view of a trainee's calendar (?trainee=): the automated check, below the calendar.
 function liveScoresHTML() {
-    if (BLANK) return `<h2>📝 ${esc(RV.name)}${RV.batch ? ' · ' + esc(RV.batch) : ''} · ${esc(CFG.label)}</h2>${traineePickHTML(RV.user)}
+    if (BLANK) return `<h2>📝 ${esc(RV.name)} · ${esc(CFG.label)}</h2>${traineePickHTML(RV.user)}
         <p class="lead" style="margin:0 0 12px">${RV.empty ? 'Nothing saved to their account on the Calendaring Activity yet.' : `Their activity calendar as they last saved it${RV.savedAt ? ', ' + esc(new Date(String(RV.savedAt).replace(' ', 'T') + (/[zZ]|[+-]\d\d:?\d\d$/.test(RV.savedAt) ? '' : 'Z')).toLocaleString()) : ''}. It’s above, read only. `}
             <button class="txt" data-a="tv-refresh">🔄 Refresh</button></p>${RV.empty ? '' : enteredHTML()}${S.result && !RV.empty ? checkSection(S.result, false, 'Their calendar, checked (automated): every entry against the activity') : ''}`;
-    const C = window.CalScorecard, pick = RV.pick != null && RV.cards[RV.pick] ? RV.pick : RV.cards.length - 1, last = RV.cards[pick], when = cardWhen;
-    return `<h2>📊 Scores · ${esc(RV.name)}${RV.batch ? ' · ' + esc(RV.batch) : ''} · ${esc(CFG.label)}</h2>${traineePickHTML(RV.user)}
-        <p class="lead" style="margin:0 0 12px">${RV.empty ? 'Nothing saved to their account on this simulator yet.' : `Their calendar as they last saved it${RV.savedAt ? ', ' + esc(when(RV.savedAt)) : ''}. It’s above, read only.`}
+    const when = cardWhen;
+    return `<h2>📊 Check · ${esc(RV.name)} · ${esc(CFG.label)}</h2>${traineePickHTML(RV.user)}
+        <p class="lead" style="margin:0 0 12px">${RV.empty ? 'Nothing saved to their account on this simulator yet.' : `Their calendar as they last saved it${RV.savedAt ? ', ' + esc(when(RV.savedAt)) : ''}. It’s above, read only. Give your feedback in <a href="${esc(REVIEW_PAGE)}">📋 Trainee Evaluations</a> once they submit it.`}
             <button class="txt" data-a="tv-refresh">🔄 Refresh</button></p>${RV.empty ? '' : enteredHTML()}
-        <div class="sc-grid wide"><div class="res-r" id="tv-card"><h5><span>📋 Your scorecard</span><span>${last ? `${esc(last.average)}/5 · ${esc(last.pct)}%${C && C.verdict ? ' · ' + esc(C.verdict(Number(last.pct) || 0)) : ''}` : 'to score'}</span></h5>
-            ${last ? `${cardPickHTML(RV.cards, pick, 'tv-pick')}<p style="margin:0 0 6px;color:#70757a">${pick === RV.cards.length - 1 ? 'Last saved' : 'Saved'} ${esc(when(last.at))}${last.by ? ' by ' + esc(last.by) : ''}${last.source === 'foundational' ? ' in Graders' : ''}${RV.cards.length > 1 ? ` · ${RV.cards.length} scorecards` : ''}. Saving again adds a new one and keeps the earlier ones.</p>` : '<p style="margin:0 0 6px;color:#70757a">Score each metric 0 to 5 and add your feedback; the weighted average works itself out.</p>'}
-            ${C ? C.formHTML(last, autoRows(liveResult())) : '<p>The scorecard didn’t load. Refresh the page.</p>'}
-            <div style="margin-top:8px"><button class="blue" data-a="tv-save">💾 Save scorecard</button></div>
-</div>
-        <div>${S.result ? liveCheckHTML() : ''}</div></div>`;
+        <div>${S.result ? liveCheckHTML() : ''}</div>`;
 }
 /* 📋 Everything the trainee entered, for their trainer: every event of theirs on the calendar (not the attorney's standing schedule nor
    the holidays), in date order, with every field set or not, and 👁 Show to jump the calendar to it and open its card. */
@@ -1407,8 +1394,6 @@ function liveResult() {
     return Object.assign({}, r0, { results: kept, right: kept.filter(x => x.pts >= x.max - 0.01).length,
         score: r0.open ? (max ? Math.min(100, Math.round(got / max * 100)) : 0) : Math.max(0, Math.min(100, Math.round((max ? got / max * 100 : 100) - (r0.penalty || 0)))) });
 }
-// The automated check as the scorecard's metrics (cal-scorecard.js fromCheck): the calendar's four; the call's three and Tools Utilization left to the trainer.
-const autoRows = (r) => window.CalScorecard && window.CalScorecard.fromCheck && r && r.results && r.results.length ? window.CalScorecard.fromCheck(r) : null;
 function liveCheckHTML() {
     const r0 = S.result, skip = RV.skip || new Set(), gone = r0.results.filter(x => skip.has(x.id)), r = liveResult();
     return checkSection(r, true, 'Their calendar, checked (automated)')
@@ -1421,105 +1406,24 @@ async function skipItem(id, on) {
     catch (e) { RV.skip = was; renderScores(); snack(e.message); }
 }
 // 📊 The scores, in a section of their own (not in the side panel; a trainee's in the calendar's left sidebar, under Other
-// calendars, placeScores): the automated check (Check my calendar), the trainer's scorecard and what was submitted with its
-// feedback. A trainer looking at a trainee's calendar (?trainee=) gets the scorecard to fill in there, and a review
-// (?review=) the feedback form, both below the calendar.
+// calendars, placeScores): the automated check (Check my calendar) and what was submitted with its feedback. A trainer looking
+// at a trainee's calendar (?trainee=) gets the automated check there, and a review (?review=) the feedback form, both below the calendar.
 function renderScores() {
     const box = SC || $('#gc-scores'); if (!box || !S) return;
     if (RV && RV.sub) { box.innerHTML = reviewScoresHTML(); return; }
     if (RV && RV.live) { box.innerHTML = liveScoresHTML(); return; }
     if (RV) { box.innerHTML = ''; return; }   // (a review still loading)
-    const side = (BLANK ? myScorecardBox() : '') + mySubBox();
+    const side = mySubBox();
     const btn = `<div style="margin:2px 0 10px"><button class="blue" data-a="check">Check my calendar</button></div>`;
     const hint = `<p class="lead">Click <b>Check my calendar</b> to check ${OPEN ? 'your appointments' : 'what the callers asked for'} against the ${WW('attorney’s')} rules. Your score shows here.</p>`;
-    const check = BLANK ? (S.result ? checkSection(S.result) : '<div id="gc-check"></div>') : oneScorecardHTML(S.result, hint);
-    const pickT = isTrainer() && !BLANK ? `<div class="res-r" id="tv-choose"><h5><span>📋 Score a trainee · Calendar Management Mock Call</span><span></span></h5>${traineePickHTML('')}</div>` : '';
+    const check = S.result ? checkSection(S.result) : BLANK ? '<div id="gc-check"></div>' : `<div id="gc-check">${hint}</div>`;
+    const pickT = isTrainer() && !BLANK ? `<div class="res-r" id="tv-choose"><h5><span>👁 View a trainee’s calendar</span><span></span></h5>${traineePickHTML('')}</div>` : '';
     box.innerHTML = `${pickT}<h2>📊 Your scores</h2>${btn}<div class="sc-grid${side ? '' : ' one'}"><div>${check}</div>${side ? `<div>${side}</div>` : ''}</div>`;
 }
-async function saveScorecard() {
-    const C = window.CalScorecard; if (!C) return;
-    const got = C.read();
-    if (got.error) { snack(got.error); return; }
-    try {
-        const out = await recPost({ scorecard: { user: RV.user, track: GT, rows: got.rows, calendarAt: RV.savedAt || '' } });
-        RV.cards = out.scorecards || RV.cards.concat([out.scorecard]); RV.pick = null;
-        const tp = TRAINEES.list && TRAINEES.list.find(x => x.username === RV.user); if (tp) tp.card = RV.cards[RV.cards.length - 1];   // (the trainee dropdown shows the new one)
-        snack('Scorecard saved: ' + out.scorecard.average + '/5 (' + out.scorecard.pct + '%)'); renderScores();
-    } catch (e) { snack(e.message); }
-}
-// 📊 One CALENDAR MANAGEMENT MOCK CALL sheet for a trainee: the automated check of their calendar and their trainer's scorecard on
-// the same metrics (cal-scorecard.js sheetHTML with fromCheck; the Foundational Training's 8): 🤖 the calendar's four, 👤 the trainer's, the score that counts
-// (the trainer's where they gave one) and the average. Each appointment's own marks fold away under it.
-function oneScorecardHTML(r, hint) {
-    const C = window.CalScorecard, list = MINE.data && MINE.data.scorecards && Array.isArray(MINE.data.scorecards[GT]) ? MINE.data.scorecards[GT] : [];
-    const pick = MINE.pick != null && list[MINE.pick] ? MINE.pick : list.length - 1, card = list[pick] || null, auto = autoRows(r);
-    if (!C || (!auto && !card)) return r ? checkSection(r) : `<div id="gc-check">${hint}</div>`;
-    const c = C.combined(card, auto), col = c.pct >= 85 ? '#188038' : c.pct >= 70 ? '#e37400' : '#d93025';
-    const parts = [r && !r.results.length ? '🤖 Calendar check: no appointments to check yet' : r ? `🤖 Calendar check ${r.score}% · ${r.right} of ${r.results.length} ${OPEN ? 'appointments' : 'requests'} fully right` : '🤖 Calendar check: not run yet',
-        card ? `👤 Your trainer ${esc(card.average)}/5 (${esc(card.pct)}%)${card.by ? ' · ' + esc(card.by) : ''}${card.source === 'foundational' ? ' · in Graders' : ''} · ${esc(new Date(card.at).toLocaleDateString())}` : '👤 Your trainer hasn’t scored the mock call yet'];
-    return `<div id="gc-check" style="margin-top:14px;padding-top:12px;border-top:1px solid #dadce0"><div id="my-scorecard">
-        <div class="res-top"><div class="res-ring" style="border-color:${col};color:${col}" title="Calendar Management: the average of the metrics scored so far">${c.pct}%</div>
-            <div class="lead" style="margin:0"><b>Calendar Management Mock Call</b> · ${esc(c.average)}/5 · <b style="color:${c.pct >= (C.PASS_PCT || 60) ? '#188038' : '#d93025'}">${esc(C.verdict ? C.verdict(c.pct) : '')}</b><br>${parts.join('<br>')}</div></div>
-        ${list.length ? cardPickHTML(list, pick, 'my-pick') : ''}${C.sheetHTML(card, '', auto || C.METRICS.map(() => ({ score: null, feedback: '' })))}
-        ${r ? '' : hint}
-        ${r && r.results.length ? `<details style="margin-top:8px"><summary style="cursor:pointer;color:#1a73e8">Each ${OPEN ? 'appointment' : 'request'}, checked</summary>${resRows(r)}</details>` : ''}</div></div>`;
-}
-// A trainee's own: their trainer's latest scorecard on this simulator.
-function myScorecardBox() {
-    const list = MINE.data && MINE.data.scorecards && Array.isArray(MINE.data.scorecards[GT]) ? MINE.data.scorecards[GT] : [], pick = MINE.pick != null && list[MINE.pick] ? MINE.pick : list.length - 1, last = list[pick];
-    if (!last || !window.CalScorecard) return '';
-    return `<div class="rq" id="my-scorecard">${cardPickHTML(list, pick, 'my-pick')}${window.CalScorecard.sheetHTML(last, `👤 Your trainer’s scorecard · ${esc(last.average)}/5 (${esc(last.pct)}%)${last.by ? ' · ' + esc(last.by) : ''} · ${esc(new Date(last.at).toLocaleDateString())}`)}</div>`;
-}
 async function mineStart() {   // a signed-in trainee's submissions and the trainer's feedback (a guest has none)
-    try { const j = await recFetch(); MINE.me = j.me; MINE.data = Object.assign(blankRec(), j.data || {}); if (S) { renderPanel(); renderScores(); } watchScorecards(); } catch (e) { /* not signed in on the Portal */ }
+    try { const j = await recFetch(); MINE.me = j.me; MINE.data = Object.assign(blankRec(), j.data || {}); if (S) { renderPanel(); renderScores(); } } catch (e) { /* not signed in on the Portal */ }
 }
-/* 📋 Scorecards follow on their own: one a trainer fills in on the Foundational Training's 🧑‍🏫 Graders (it reaches the trainee's
-   record through /api/calsim-scorecard) or on another screen shows here without reloading the page. While the page is in view the
-   record is read again every 30 seconds, and at once when the tab comes back into view. A trainee's 📊 Your scores is drawn again
-   with it; a trainer's view of a trainee's calendar too, unless they are in the middle of filling in the sheet (then a note says
-   a new one came in, with 🔄 Refresh). */
-const SC_POLL = 30000;
-const cardsOf = (data) => (data && data.scorecards && Array.isArray(data.scorecards[GT]) ? data.scorecards[GT] : []);
-const cardsSig = (list) => JSON.stringify((list || []).map(c => [c.at, c.average, c.by]));
-// The trainer's sheet differs from the scorecard it opened with (a score picked or feedback typed).
-function scFormDirty() {
-    const C = window.CalScorecard; if (!C || !RV || !RV.live) return false;
-    const pick = RV.pick != null && RV.cards[RV.pick] ? RV.pick : RV.cards.length - 1, card = RV.cards[pick];
-    return C.METRICS.some((m, i) => {
-        const sel = document.querySelector(`select[data-csc="${i}"]`), fb = document.querySelector(`textarea[data-csf="${i}"]`), r = card && card.rows && card.rows[i];
-        const want = r && r.score != null ? String(r.score) : '';
-        return (sel && sel.value !== want) || (fb && String(fb.value || '').trim() !== String((r && r.feedback) || '').trim());
-    });
-}
-async function pollScorecards() {
-    if (document.hidden || SC_POLL_BUSY) return;
-    SC_POLL_BUSY = true;
-    try {
-        if (RV && RV.live && !BLANK) {
-            const j = await recFetch(RV.user), list = cardsOf(j.data);
-            if (cardsSig(list) === cardsSig(RV.cards)) return;
-            const newest = list[list.length - 1];
-            if (scFormDirty()) { RV.pendingCards = list; snack(`📋 A new scorecard was saved${newest && newest.source === 'foundational' ? ' in Graders' : ''}${newest && newest.by ? ' by ' + newest.by : ''}. Click 🔄 Refresh to see it.`); return; }
-            RV.cards = list; RV.pick = null; renderScores();
-            snack(`📋 Scorecard updated${newest && newest.source === 'foundational' ? ' from Graders' : ''}${newest ? ': ' + newest.average + '/5 (' + newest.pct + '%)' : ''}`);
-        } else if (!RV && MINE.me) {
-            const j = await recFetch(), was = cardsOf(MINE.data);
-            MINE.me = j.me; const data = Object.assign(blankRec(), j.data || {});
-            const changed = cardsSig(cardsOf(data)) !== cardsSig(was);
-            MINE.data = data;
-            if (changed) { MINE.pick = null; renderScores(); renderPanel(); const n = cardsOf(data)[cardsOf(data).length - 1];
-                if (n && !(MINE.me && MINE.me.admin)) snack(`📋 New scorecard from your trainer: ${n.average}/5 (${n.pct}%)`); }
-        }
-    } catch (e) { /* offline or signed out: the next look tries again */ }
-    finally { SC_POLL_BUSY = false; }
-}
-let SC_POLL_BUSY = false, SC_TIMER = null;
-function watchScorecards() {
-    if (SC_TIMER || BLANK) return;
-    SC_TIMER = setInterval(pollScorecards, SC_POLL);
-    document.addEventListener('visibilitychange', () => { if (!document.hidden) pollScorecards(); });
-    window.addEventListener('focus', pollScorecards);
-}
+
 
 /* ---------- 📤 Submit for evaluation (functions/api/gcal-reviews.js) ----------
    The appointments, the requests, the attorney's rules and the automated check go to the trainer. The AI review is written on the
@@ -1667,7 +1571,7 @@ function bind() {
             reset: () => dialog('Start over?', '<p style="margin:0;color:#444746">Your events and changes are cleared and a new set of requests comes in.</p>', () => { S = fresh(); save(); closeAll(); render(); }, 'Start over'),
             create: () => createAt(S.view === 'day' ? S.anchor : null),
             panel: () => { S.panel = a.dataset.p === S.panel ? '' : a.dataset.p; save(); renderPanel(); renderRail(); },
-            check: () => doCheck(), 'rv-save': () => saveReview(), 'tv-save': () => saveScorecard(), 'tv-refresh': () => liveStart(true), 'tv-show': () => showEntered(a.dataset.sid, a.dataset.d), 'tv-skip': () => skipItem(a.dataset.id, true), 'tv-unskip': () => skipItem(a.dataset.id, false), 'to-scores': () => { ev.preventDefault(); toScores(); },
+            check: () => doCheck(), 'rv-save': () => saveReview(), 'tv-refresh': () => liveStart(true), 'tv-show': () => showEntered(a.dataset.sid, a.dataset.d), 'tv-skip': () => skipItem(a.dataset.id, true), 'tv-unskip': () => skipItem(a.dataset.id, false), 'to-scores': () => { ev.preventDefault(); toScores(); },
             evals: () => { if (Sim.isAdmin()) { location.href = REVIEW_PAGE; return; } S.panel = S.panel === 'evals' ? '' : 'evals'; EV.open = null; save(); renderPanel(); renderRail(); if (S.panel === 'evals') loadEvals(); },
             'submit-eval': () => submitEval(),
             'cc-open': () => { closeAll(); (RV ? colorLegend : colorDialog)(); },
@@ -1711,12 +1615,10 @@ function bind() {
     };
     root.addEventListener('click', onClick);
     if (scores) scores.addEventListener('click', onClick);   // (the scores, wherever they sit: Save, Refresh)
-    // the dropdowns of the scores (wherever the scores sit): a saved scorecard, a trainee
+    // the trainee dropdown (wherever the scores sit)
     document.addEventListener('change', (ev) => {
         const t = ev.target;
-        if (t.id === 'tv-pick') { RV.pick = Number(t.value); renderScores(); }
-        else if (t.id === 'my-pick') { MINE.pick = Number(t.value); renderScores(); renderPanel(); }
-        else if (t.id === 'tv-trainee') openTrainee(t.value);
+        if (t.id === 'tv-trainee') openTrainee(t.value);
     });
     root.addEventListener('change', (ev) => {
         const t = ev.target;

@@ -3,7 +3,7 @@
 Every Virtual Circle training program (Foundational, EA / PA, Case Management, PD Claims, Medsum & Demand, Lien Negotiator, Closing Specialist, and
 every program built after them) is its own Cloudflare Worker. Its records are kept in the **shared course KV**, which the
 Portal reads as `COURSE_KV`. When a trainer revokes a trainee on the Portal, the revocation has to reach every
-program's scorecards. This file is the contract that makes that work. **A new program follows all of it before it goes live.**
+program's sheets and records. This file is the contract that makes that work. **A new program follows all of it before it goes live.**
 
 ## What the Portal does
 
@@ -11,12 +11,13 @@ program's scorecards. This file is the contract that makes that work. **A new pr
 |---|---|
 | **Users → Revoke** (the whole account) | Their records in every program are filed (Drive, or downloaded) and then **deleted**: `<prefix>trainee:<id>` and every `<prefix><kind>:<id>` (`functions/_purge.js` `findCourseRecords`). With no record left, they are on no sheet. |
 | **Program Access → Revoke / Suspend** (one program) | Their record id goes on that program's block list, `<prefix>access:blocked` (`functions/_ft-block.js` `programBlock`). |
-| **Program Access → Grant / Approve / Restore / Mark Passed** | The Portal's entry comes off that list again (`programUnblock`): they are back on every sheet. |
+| **Program Access → Grant / Approve / Restore / Mark completed** (API action `MARK_PASSED`, stored status `Passed`) | The Portal's entry comes off that list again (`programUnblock`): they are back on every sheet. |
 | 🧹 buttons (Users, Program Access) and the background sweep | The same, for anyone revoked before. |
 
 ## A new program: the checklist
 
-1. **Keys.** Keep the trainee at `<prefix>trainee:<id>`, where `<id>` is their name and batch slugged as `name--batch`
+1. **Keys.** Keep the trainee at `<prefix>trainee:<id>`, where `<id>` is their name and the Portal's internal batch value slugged as `name--batch`
+   (the bootcamp is self-paced: the Portal fills that value in on approval, B+MMDDYY of the sign-up date, and never shows it)
    (`candidateIds` in every course's `worker.js`). Keep everything else of theirs at `<prefix><kind>:<id>`, so the last
    `:`-part of a key is always the trainee id. A record kept per item (an upload per activity, a backup per save) is
    **sub-keyed**: `<prefix><kind>:<id>:<suffix>` (the id right after the kind, as CM's and PD's `actup:<id>:<activity>`), or

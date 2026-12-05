@@ -6,7 +6,7 @@
    The Home / Main Portal button is left out where the page's own Back button already
    goes to the landing page: two buttons for one destination is one too many.
    Signed-in admins get one admin bar on every main page instead (PortalNav.adminHtml):
-   Main Portal · Blueprint · System Management · Trainee Monitoring · Attendance ·
+   Main Portal · Blueprint · System Management · Trainee Monitoring ·
    More (Training Decks, Referrals, Switch view) · Logout. Everything else is on the System Management page (system.html).
    Every link to the landing page carries ?stay=1 (.github/scripts/front-door.mjs checks it). The landing
    page itself is never redirected now: functions/_middleware.js sends a signed-in person on to the
@@ -188,7 +188,7 @@ const PortalNav = {
                 : pill('orient', '/blueprint.html?track=admin', 'Blueprint', 'The Platform Blueprint: how the portal works, for screen sharing'))
             + pill('sys', '/system.html', 'System Management <b class="pn-reg-badge" id="idx-reg-badge"></b>', 'Master Control: access, AI usage, feedback, referrals, GitHub and Cloudflare, the Blueprint')
             + pill('monitor', '/progress.html', 'Trainee Monitoring', "Every trainee's progress and feedback in every program")
-            + pill('attendance', '/attendance.html', 'Attendance', 'Take and review attendance: every program, batch by batch. The one place it is taken.')
+            // (no Attendance pill: the bootcamp is self-paced, with no live batch sessions; /attendance.html stays, by URL)
             + more
             + (tv ? switchBtn('pn-pill on') : '')
             + `<button type="button" class="pn-pill" onclick="PortalNav.logout()">Logout</button>`;

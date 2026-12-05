@@ -29,18 +29,11 @@ function submitRegistration() {
         suffix: document.getElementById('reg-suffix').value,
         email: document.getElementById('reg-email').value,
         userType: document.getElementById('reg-usertype').value,
-        // batchId intentionally omitted — the server gives the batch's (B + MMDDYY of the start date) on approval
+        // No batch and no start date: the course is self-paced. The server dates the training from the sign-up day
+        // and fills the account's internal batch value itself on approval (register.js, update-status.js).
         username: document.getElementById('reg-username').value,
         password: password
     };
-
-    if (payload.userType === 'Trainee') {
-        payload.trainingStartDate = document.getElementById('reg-training-date').value;
-        if (!payload.trainingStartDate) {
-            if (msgDiv) { msgDiv.className = "auth-msg error"; msgDiv.innerText = "Please pick your Onboarding / Orientation Day: it makes your Batch ID."; }
-            return;
-        }
-    }
 
     if (!payload.username || !payload.password || !payload.email) {
         if (msgDiv) { msgDiv.className = "auth-msg error"; msgDiv.innerText = "Please fill out all required fields."; }
@@ -58,7 +51,7 @@ function submitRegistration() {
     .then(response => response.json())
     .then(data => {
         if (data.success) {
-            if (msgDiv) { msgDiv.className = "auth-msg success"; msgDiv.innerText = "Batch ID will be assigned upon the approval of registration."; }
+            if (msgDiv) { msgDiv.className = "auth-msg success"; msgDiv.innerText = "Registration submitted. You can sign in once an administrator approves it."; }
             showToast("Registration submitted successfully!", 'success');
             const loginPage = payload.userType === 'Admin' ? '/admin-login.html' : '/trainee-login.html';
             setTimeout(() => { window.location.href = loginPage; }, 2400);
@@ -299,9 +292,8 @@ function validateRegPassword(password) {
     return null;
 }
 
-// Admin registrations have no "Start of Training Date" concept (register.js
-// only requires/accepts trainingStartDate when userType === 'Trainee') —
-// hide the field to match.
+// The registration form no longer asks for a start date (the course is self-paced); this stays for any page
+// that still has a #reg-training-date-wrap, hidden for an Admin / Trainer.
 function onRegUserTypeChange() {
     const type = document.getElementById('reg-usertype').value;
     const wrap = document.getElementById('reg-training-date-wrap');
@@ -630,7 +622,7 @@ function applySiteStateUI(state) {
     }
 
     const lockedByEl = document.getElementById('lock-locked-by');
-    if (lockedByEl) lockedByEl.textContent = 'Locked By: Batch ID ' + (state.lockedBy || '—');
+    if (lockedByEl) lockedByEl.textContent = 'Locked by an administrator';
 
     const lockLabel = document.getElementById('lock-state-label');
     if (lockLabel) {
@@ -835,13 +827,13 @@ function filterPingUserList() {
 
     const candidates = (__usersCache || []).filter(u => u.status === 'Approved');
     const matches = candidates.filter(u => {
-        const hay = [u.fullName, u.username, u.batchId, batchLabel(u.batchId), u.userType].filter(Boolean).join(' ').toLowerCase();
+        const hay = [u.fullName, u.username, u.userType].filter(Boolean).join(' ').toLowerCase();
         return !q || hay.includes(q);
     }).slice(0, 30);
 
     list.innerHTML = matches.map(u => {
         const selected = __pingSelectedUsers.includes(u.username);
-        return `<div onclick="togglePingUser('${escapeHtml(u.username)}')" style="padding:8px 12px;cursor:pointer;font-size:12px;border-bottom:1px solid #f1f5f9;${selected ? 'background:#eff6ff;font-weight:700;' : ''}">${escapeHtml(u.fullName)} <span style="color:#94a3b8;">(${escapeHtml(u.username)} &middot; ${escapeHtml(u.batchId)})</span></div>`;
+        return `<div onclick="togglePingUser('${escapeHtml(u.username)}')" style="padding:8px 12px;cursor:pointer;font-size:12px;border-bottom:1px solid #f1f5f9;${selected ? 'background:#eff6ff;font-weight:700;' : ''}">${escapeHtml(u.fullName)} <span style="color:#94a3b8;">(${escapeHtml(u.username)})</span></div>`;
     }).join('') || '<div style="padding:10px;font-size:11px;color:#94a3b8;">No matching users.</div>';
     list.style.display = 'block';
 }
@@ -1015,10 +1007,9 @@ const ApprovalPopup = (() => {
 
     function row(u) {
         const when = u.createdAt ? new Date(String(u.createdAt).replace(' ', 'T') + (/[zZ]|[+-]\d\d:?\d\d$/.test(u.createdAt) ? '' : 'Z')).toLocaleString() : 'recently';
-        const start = u.trainingStartDate ? ` · Onboarding ${esc(u.trainingStartDate)}` : '';
         const tag = u.userType === 'Admin' ? '<span class="lap-tag">Admin / Trainer</span>' : '';
         return `<div class="lap-row" data-id="${esc(u.id)}" data-type="${esc(u.userType)}">
-  <div class="lap-who"><b>${esc(u.fullName || '(no name)')}${tag}</b><span>${esc(u.email)}</span><span>Registered ${esc(when)}${start}</span></div>
+  <div class="lap-who"><b>${esc(u.fullName || '(no name)')}${tag}</b><span>${esc(u.email)}</span><span>Registered ${esc(when)}</span></div>
   <div class="lap-btns"><button type="button" class="lap-no" data-act="Rejected">✕ Decline</button><button type="button" class="lap-ok" data-act="Approved">✓ Approve</button></div>
 </div>`;
     }
@@ -1084,7 +1075,7 @@ const ApprovalPopup = (() => {
             });
             const d = await res.json().catch(() => null);
             if (!res.ok || !d || !d.success) throw new Error((d && d.error) || 'Could not save that — try again.');
-            toast(act === 'Approved' ? `✓ ${name} approved${d.batchId ? ` · Batch ID ${d.batchId}` : ''}.` : `${name}'s registration declined.`, 'success');
+            toast(act === 'Approved' ? `✓ ${name} approved.` : `${name}'s registration declined.`, 'success');
         } catch (err) {
             delete r.dataset.saving;
             r.querySelectorAll('button').forEach(x => { x.disabled = false; });

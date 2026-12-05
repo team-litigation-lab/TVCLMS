@@ -152,28 +152,27 @@ function traineeHTML() {
 /* ---------- the trainer's page: every trainee's drive ---------- */
 function trainerHTML() {
     if (!reports) return `<div class="drv-cardw"><div class="drv-body"><p class="drv-p">Loading the trainees' Backup Drives…</p>${err ? `<div class="drv-bad">${esc(err)}</div>` : ''}</div></div>`;
-    const rows = Object.values(reports).filter((r) => !query || `${r.name} ${r.traineeId} ${r.batch} ${r.email}`.toLowerCase().includes(query.toLowerCase()))
-        .sort((a, b) => String(a.batch).localeCompare(String(b.batch)) || String(a.name || a.traineeId).localeCompare(String(b.name || b.traineeId)));
+    const rows = Object.values(reports).filter((r) => !query || `${r.name} ${r.traineeId} ${r.email}`.toLowerCase().includes(query.toLowerCase()))
+        .sort((a, b) => String(a.name || a.traineeId).localeCompare(String(b.name || b.traineeId)));
     const when = (t) => t ? new Date(t).toLocaleString() : '—';
     return `<div class="drv-cardw">
       <div class="drv-head"><div><div class="drv-eyebrow">Trainers · Automated scoring</div><h3>📂 Trainees' Backup Drives</h3></div>
-        <input class="drv-in drv-search" placeholder="Search name, batch, email" value="${esc(query)}" oninput="PortalDrive.search(this.value)" aria-label="Search trainees"></div>
+        <input class="drv-in drv-search" placeholder="Search name or email" value="${esc(query)}" oninput="PortalDrive.search(this.value)" aria-label="Search trainees"></div>
       <div class="drv-body">
         ${reportsConfigured ? '' : `<div class="drv-bad">The Backup Drive isn't switched on yet: set <b>GOOGLE_CLIENT_ID</b> and <b>GOOGLE_CLIENT_SECRET</b> on this Pages project (README → 📂 The trainee's Backup Drive).</div>`}
         <p class="drv-p">Every graded setup is scored against the firm's ${rows.length ? rows[0].standard : 16}-folder structure and saved as the <b>Backup Drive Setup</b> simulator result, so it shows with the trainee's other scores. <b>↻ Check now</b> asks Google, on the trainee's own access, whether their folders are still there; it changes nothing in their Drive.</p>
-        ${rows.length ? `<div class="drv-scroll"><table class="drv-table"><thead><tr><th>Trainee</th><th>Batch</th><th>Google</th><th>Score</th><th>Attempts</th><th>Built</th><th>Last check</th><th>Missing</th><th>Filed</th><th></th></tr></thead><tbody>
+        ${rows.length ? `<div class="drv-scroll"><table class="drv-table"><thead><tr><th>Trainee</th><th>Google</th><th>Score</th><th>Attempts</th><th>Built</th><th>Last check</th><th>Missing</th><th>Filed</th><th></th></tr></thead><tbody>
           ${rows.map((r) => `<tr>
             <td><b>${esc(r.name || r.traineeId)}</b>${r.name ? `<div class="drv-sub">${esc(r.traineeId)}</div>` : ''}</td>
-            <td>${esc(r.batch || '—')}</td>
             <td>${r.connected ? `✓ ${esc(r.email || 'connected')}` : '<span class="drv-sub">not connected</span>'}</td>
-            <td>${r.score == null ? '—' : `<b class="${r.passed ? 'drv-pass' : 'drv-fail'}">${r.score}%</b>`}${r.passed ? '' : r.attempts ? ' <span class="drv-sub">not passed</span>' : ''}</td>
+            <td>${r.score == null ? '—' : `<b class="${r.passed ? 'drv-pass' : 'drv-fail'}">${r.score}%</b>`}${r.passed ? '' : r.attempts ? ' <span class="drv-sub">some folders to fix</span>' : ''}</td>
             <td>${r.attempts || 0}</td>
             <td>${r.builtAt ? when(r.builtAt) : '—'}</td>
             <td>${when(r.checkedAt)}</td>
             <td>${(r.missing || []).length ? `<span class="drv-fail" title="${esc(r.missing.join('\n'))}">${r.missing.length}</span>` : r.builtAt ? '0' : '—'}</td>
             <td>${r.copies || 0}</td>
             <td>${r.builtAt && r.connected ? `<button type="button" class="drv-mini" onclick="PortalDrive.checkFor('${esc(r.traineeId)}')" ${busy ? 'disabled' : ''}>↻ Check now</button>` : ''}</td>
-          </tr>${!r.passed && (r.problems || []).length ? `<tr class="drv-probs"><td colspan="10"><details><summary>${r.problems.length} problem${r.problems.length === 1 ? '' : 's'} on the last attempt</summary><ul>${r.problems.map((p) => `<li>${esc(p)}</li>`).join('')}</ul></details></td></tr>` : ''}`).join('')}
+          </tr>${!r.passed && (r.problems || []).length ? `<tr class="drv-probs"><td colspan="9"><details><summary>${r.problems.length} problem${r.problems.length === 1 ? '' : 's'} on the last attempt</summary><ul>${r.problems.map((p) => `<li>${esc(p)}</li>`).join('')}</ul></details></td></tr>` : ''}`).join('')}
         </tbody></table></div>` : `<p class="drv-meta">No trainee has opened their Backup Drive yet.</p>`}
         ${err ? `<div class="drv-bad">${esc(err)}</div>` : ''}
       </div></div>`;

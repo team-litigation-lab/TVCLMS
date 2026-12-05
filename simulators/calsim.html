@@ -43,7 +43,6 @@
 <script src="/simulators/sim.js"></script>
 <script>Sim.module = 'calendaring';</script>
 <script src="/simulators/calsim-core.js"></script>
-<script src="/simulators/cal-scorecard.js"></script>
 <script>
 // Calendaring Sims: one page for the three Google Calendar Sims (simulators/gcal.html), one per program:
 //   🎓 Standard Training - Mock Calls (Foundational · Calendar Management): the original Google Calendar Sim, as it was built;
@@ -69,7 +68,7 @@ async function gsList(only) {
         <p style="margin:0 0 10px;font-size:13.5px"><a class="sim-btn orange" style="text-decoration:none" href="/simulators/gcal-review.html${only ? '?track=' + E(only) : ''}">🖥 Trainee evaluations →</a> <span style="color:#334155">New submissions (📤 Submit for evaluation) are there: the trainee’s calendar, the automated check, the AI review, your feedback and the final report.</span></p>
         <p style="margin:0 0 10px;color:#334155;font-size:13px">Earlier submissions: open one to see the calendar the trainee built, the automated check, and add your score and feedback. ${rows.length ? `${rows.length} submitted${todo ? `, ${todo} to review` : ', all reviewed'}.` : ''}</p>
         ${rows.length ? `<div style="display:grid;gap:6px">${rows.map(x => `<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;border:1px solid #e5e7eb;border-radius:10px;padding:8px 12px;font-size:13.5px">
-            <b style="min-width:150px">${E(x.r.name)}</b><span style="color:#334155">${E(x.r.batch || 'No batch')}</span><span>${E(NAMES[x.g.track] || x.g.track)}</span>
+            <b style="min-width:150px">${E(x.r.name)}</b><span>${E(NAMES[x.g.track] || x.g.track)}</span>
             <span style="color:#334155">${E(new Date(x.g.at).toLocaleString())}</span><span>🤖 ${E(x.g.result && x.g.result.score)}%</span>
             <span>${x.rv ? '👤 ' + E(x.rv.score) + '/100' : '<b style="color:#b45309">To review</b>'}</span>
             <a class="sim-btn orange" style="text-decoration:none;margin-left:auto" href="/simulators/gcal.html?${x.g.track === 'standard' ? '' : 'track=' + E(x.g.track) + '&'}review=${encodeURIComponent(x.r.username + '|' + x.g.at)}">${x.rv ? 'Open' : 'Review'} →</a></div>`).join('')}</div>` : '<div style="color:#334155">No one has submitted a Google Calendar Sim yet.</div>'}</div></div>`;
@@ -137,12 +136,8 @@ async function gsList(only) {
         if (a) lines.push(`🤖 Automated review: <b>${Sim.esc(a.score)}%</b>${Array.isArray(a.results) && a.right != null ? ` · ${Sim.esc(a.right)} of ${track === 'activity' ? a.entries : a.results.length} right` : ''}${a.at ? ` · ${Sim.esc(String(a.at).slice(0, 10))}` : ''}`);
         const ev = evalLine(track); if (ev) lines.push(ev);
         if (last) lines.push(`📤 Submitted${subs.length > 1 ? ` ${subs.length} times` : ''}${last.result && last.result.score != null ? ` · its review ${Sim.esc(last.result.score)}%` : ''}${fb && fb.score != null ? ` · 👤 trainer <b>${Sim.esc(fb.score)}/100</b>` : ''}`);
-        const cards = rec && rec.scorecards && Array.isArray(rec.scorecards[track]) ? rec.scorecards[track] : [], sc = cards[cards.length - 1];
-        // 📋 One CALENDAR MANAGEMENT MOCK CALL sheet: the trainer's scorecard and the last calendar check on the same metrics as the Foundational Training's (cal-scorecard.js)
-        const C = window.CalScorecard, auto = C && C.fromCheck && track !== 'activity' && a && Array.isArray(a.results) && a.results.length ? C.fromCheck(a) : null, one = C && (sc || auto) ? C.combined(sc || null, auto) : null;
-        const scLine = one ? `<details class="cs-scorecard" style="margin-top:4px"><summary style="cursor:pointer">📋 ${sc ? `Trainer’s scorecard: <b>${Sim.esc(sc.average)}/5 (${Sim.esc(sc.pct)}%)</b> · ${Sim.esc(String(sc.at).slice(0, 10))}` : 'Calendar Management Mock Call'}${auto ? ` · with the calendar check: <b>${Sim.esc(one.average)}/5 (${Sim.esc(one.pct)}%)</b>` : ''}</summary><div style="margin-top:6px">${C.sheetHTML(sc || null, '', auto)}</div></details>` : '';
         return `<div class="cs-review" style="font-size:13px;line-height:1.5;color:#334155;background:#fffdf0;border:1px solid #e5e7eb;border-radius:10px;padding:8px 10px">${lines.length ? lines.join('<br>')
-            : track === 'activity' ? '🤖 No automated review yet.' : '🤖 No automated review yet: open it, book what the callers ask, then click <b>Check my calendar</b> to review it against the rules.'}${scLine}</div>`;
+            : track === 'activity' ? '🤖 No automated review yet.' : '🤖 No automated review yet: open it, book what the callers ask, then click <b>Check my calendar</b> to review it against the rules.'}</div>`;
     };
     // One wide screen: the heading and a one-line intro across the top, the three cards next to each other on the row
     // below (wrapping on narrower screens), and for trainers one line at the foot with their links (Trainee Evaluations,
@@ -155,11 +150,11 @@ async function gsList(only) {
             <h3 style="margin:0;color:#102a78;font-size:19px">${t.icon} ${Sim.esc(t.title)}</h3><p style="margin:0;color:#475569;font-size:14px;flex:1">${Sim.esc(t.desc)}</p>
             <div id="cs-rv-${t.id}">${reviewHTML(t.id)}</div>
             <div><a class="sim-btn orange" style="text-decoration:none" href="${Sim.esc(go(t.id))}">📅 Open →</a></div></div>`).join('')}</div>
-        ${me.admin ? '<p style="margin:14px 0 0;color:#334155;font-size:13.5px">Your trainees’ calendars, to view and score, are under <a id="cs-evals" href="/simulators/gcal-review.html" title="Trainee Evaluations: what trainees submit for evaluation, with the AI review and your feedback, and your trainees’ calendars.">📋 Trainee Evaluations</a>.</p>' : ''}</div>`;
-    // 📋 A scorecard saved later (on the Foundational Training's 🧑‍🏫 Graders, or in the simulator) shows on its card without
-    // reloading: the record is read again every 30 seconds while the page is in view, and at once when the tab comes back.
+        ${me.admin ? '<p style="margin:14px 0 0;color:#334155;font-size:13.5px">Your trainees’ calendars, to view and give feedback on, are under <a id="cs-evals" href="/simulators/gcal-review.html" title="Trainee Evaluations: what trainees submit for evaluation, with the AI review and your feedback, and your trainees’ calendars.">📋 Trainee Evaluations</a>.</p>' : ''}</div>`;
+    // 🔄 The trainer's feedback saved later (a review on one of these calendars) shows on its card without reloading: the record
+    // is read again every 30 seconds while the page is in view, and at once when the tab comes back.
     if (!me.admin) {
-        const sig = (d) => JSON.stringify(((d && d.scorecards) || {}));
+        const sig = (d) => JSON.stringify(((d && d.reviews) || {}));
         let busy = false;
         const look = async () => {
             if (document.hidden || busy) return; busy = true;

@@ -150,7 +150,7 @@ function draw(){
   if(hadFocus){ const s = document.getElementById('gmShell'); if(s) s.focus({preventScroll:true}); }
 }
 function shellHtml(){
-  if(W.fail) return `<div class="gm-fail"><h3>❌ Exercise failed — the phishing attempt succeeded</h3><p>${esc(W.fail.reason)}</p>${(W.fail.redFlags||[]).length ? `<p><b>What gave it away:</b></p><ul>${W.fail.redFlags.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>` : ''}<button class="sim-btn orange" onclick="wsRestart()">Try again</button></div>`;
+  if(W.fail) return `<div class="gm-fail"><h3>⚠ Practice debrief: the phishing attempt got through</h3><p>${esc(W.fail.reason)}</p>${(W.fail.redFlags||[]).length ? `<p><b>What gave it away:</b></p><ul>${W.fail.redFlags.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>` : ''}<button class="sim-btn orange" onclick="wsRestart()">Try again</button></div>`;
   const total = W.emails.length, handled = W.emails.filter(e=>W.meta[e.id]).length, filed = W.emails.filter(e=>W.lab[e.id]).length;
   const unreadIn = W.emails.filter(e=>folderOf(e)==='inbox' && !W.read[e.id]).length;
   const counts = {}; W.emails.forEach(e=>{ const f = folderOf(e); counts[f] = (counts[f]||0)+1; });

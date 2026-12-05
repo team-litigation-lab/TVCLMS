@@ -1044,7 +1044,7 @@
             .sort((a, b) => String(a.requested_at || '').localeCompare(String(b.requested_at || '')));
         const badge = document.getElementById('idx-access-badge');
         if (badge) { badge.textContent = pending.length || ''; badge.classList.toggle('has', pending.length > 0); }
-        // (Marking a program as passed, suspending and restoring live in the admin screen: Program Access.)
+        // (Marking a program as completed, suspending and restoring live in the admin screen: Program Access.)
         if (!pending.length) { wrap.innerHTML = ''; return; }
         const users = await queueUsers();
         const when = v => { if (!v) return ''; const d = new Date(String(v).replace(' ', 'T') + (/[zZ]$/.test(String(v)) ? '' : 'Z')); return isNaN(d) ? escapeHtml(v) : d.toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }); };
@@ -1052,13 +1052,12 @@
             <div class="queue-card" id="access-requests">
                 <div class="queue-head"><h3><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="m16 11.5 2 2 4-4.5"/></svg>Access Requests waiting (${pending.length})</h3><a href="/core.html#access-requests">Open in Master Control &rarr;</a></div>
                 <div class="queue-wrap"><table class="queue-table">
-                    <thead><tr><th>Trainee</th><th>Batch</th><th>Program / tool</th><th>Requested</th><th style="text-align:right;">Decision</th></tr></thead>
+                    <thead><tr><th>Trainee</th><th>Program / tool</th><th>Requested</th><th style="text-align:right;">Decision</th></tr></thead>
                     <tbody>${pending.map(a => {
                         const u = users.find(x => x.username === a.trainee_username);
                         const k = escapeHtml(a.topic_key), n = escapeHtml(a.trainee_username);
                         return `<tr>
                             <td><b>${escapeHtml(u ? u.fullName : a.trainee_username)}</b><br><span class="sub">${n}</span></td>
-                            <td class="sub">${u && typeof batchLabel === 'function' ? escapeHtml(batchLabel(u.batchId)) : ''}</td>
                             <td>${escapeHtml(topicName(a.topic_key))}</td>
                             <td class="sub">${when(a.requested_at)}</td>
                             <td><span class="queue-actions">${u

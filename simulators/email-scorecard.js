@@ -1,4 +1,5 @@
-/* The firm's EMAIL REPLY scorecard: the five metrics every practice reply is graded on, whatever the scenario.
+/* The Email Replies score (shown to the trainee as "Your score": practice feedback, not a pass or fail): the five metrics every
+   practice reply is scored on, whatever the scenario. (The file keeps its name and window.EmailScorecard for the page and its check.)
    The per-scenario goals in /simulators/reply-packs/emails.json stay — they are the evidence the AI cites under each
    metric — but the score itself comes from these five, so a trainee's Email Replies scores are comparable across
    scenarios and programs. Each metric is 0 to 5 with a line of feedback; the weighted average is out of 5 and as a
@@ -57,10 +58,10 @@
         injectStyle();
         const r = normalize(rows), t = average(r);
         const band = (s) => s >= 4 ? 'hi' : s >= 3 ? 'mid' : 'lo';
-        return `<div class="esc-wrap"><table class="esc-t"><thead><tr><th>${esc(TITLE)} metric</th><th>/5</th><th>Feedback</th></tr></thead><tbody>
+        return `<div class="esc-wrap"><table class="esc-t"><thead><tr><th>Metric</th><th>/5</th><th>Feedback</th></tr></thead><tbody>
             ${r.map(x => `<tr><td class="m">${esc(x.name)}<small>${esc(x.about || (METRICS.find(m => m.key === x.key) || {}).about || '')}</small></td>
                 <td class="n ${band(x.score)}">${x.score}</td><td>${esc(x.feedback)}</td></tr>`).join('')}
-            <tr class="tot"><td>Weighted average</td><td class="n">${n1(t.average)}</td><td>${t.pct}%</td></tr>
+            <tr class="tot"><td>Your score (weighted average)</td><td class="n">${n1(t.average)}</td><td>${t.pct}%</td></tr>
         </tbody></table></div>`;
     }
     // The block of the AI prompt that asks for exactly these rows.

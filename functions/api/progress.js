@@ -93,7 +93,7 @@ export async function onRequestGet({ request, env }) {
                 totalActivities,
                 summary: { activeTrainees, totalSubmissions, avgBatchScore, pendingGrades },
                 trainees: traineeStats.sort((a, b) =>
-                    String(a.batchId).localeCompare(String(b.batchId)) || a.fullName.localeCompare(b.fullName)
+                    a.fullName.localeCompare(b.fullName)   // by name: the course is self-paced, no batches
                 )
             });
         }

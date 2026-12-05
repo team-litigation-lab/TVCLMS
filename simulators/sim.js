@@ -108,8 +108,8 @@ const Sim = {
         if (!Sim._synced && Sim.ready) { Sim._synced = 'waiting'; Sim.ready.then(() => { Sim._synced = true; Sim.retopbar(); }); }
         const s = Sim.session(), w = Sim.who(), admin = s.userType === 'Admin';
         const me = admin ? `<span class="who">${Sim.esc(s.fullName || s.username || '')}</span><a onclick="logoutSession()">Log Out</a>`
-            : s.userType === 'Trainee' ? `<span class="who" title="Your results are saved to your account">Practicing as ${Sim.esc(w.name)}${w.batch ? ' · ' + Sim.esc(typeof batchLabel === 'function' ? batchLabel(w.batch) : w.batch) : ''}</span>`
-            : w.name ? `<span class="who" title="The link that opened this page says who is practicing">Practicing as ${Sim.esc(w.name)}${w.batch ? ' · ' + Sim.esc(w.batch) : ''}</span>` : `<a class="who" href="/trainee-login.html">Sign in</a>`;
+            : s.userType === 'Trainee' ? `<span class="who" title="Your results are saved to your account">Practicing as ${Sim.esc(w.name)}</span>`
+            : w.name ? `<span class="who" title="The link that opened this page says who is practicing">Practicing as ${Sim.esc(w.name)}</span>` : `<a class="who" href="/trainee-login.html">Sign in</a>`;
         return `<div class="sim-top">
             <a class="sim-brand" href="/index.html?stay=1"><span class="sim-title">${PortalNav.icon('wrench')}REALeX</span></a>
             <div class="sim-nav">

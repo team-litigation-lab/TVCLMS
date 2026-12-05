@@ -65,7 +65,7 @@
             ['Client: “When will I get my check?”', 'Explain the steps: the release is signed, the settlement funds arrive and clear, then all liens and bills are confirmed and resolved, and only then is their share paid. Tell them which step their case is on now, what’s still pending, and when they’ll hear from the team next. Never promise an exact date unless the attorney has confirmed it.']
         ] }
     ];
-    // today, in the viewer's own time zone: the same card for everyone on the same day, so a batch can talk about it
+    // today, in the viewer's own time zone: the same card for everyone on the same day, so everyone can talk about it
     const day = () => Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 86400000);
     // today's digest: one card from each deck
     const today = (d = day()) => DECKS.map((deck, i) => ({ deck, i: (d + i * 3) % deck.cards.length }));

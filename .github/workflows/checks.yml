@@ -28,7 +28,7 @@ jobs:
           node-version: 22
       - name: JavaScript syntax, local files, JSON
         run: node .github/scripts/check-site.mjs
-      - name: Batch IDs (B + MMDDYY, no trainee number)
+      - name: Internal batch values (B + MMDDYY of the sign-up date, never shown)
         run: node .github/scripts/batch.mjs
       - name: Registering (any password of 8+ characters, the registration waits for approval, the same password signs in)
         run: node --no-warnings .github/scripts/registration.mjs
@@ -56,14 +56,14 @@ jobs:
         run: node --no-warnings .github/scripts/admin-approval.mjs
       - name: New-registration popup's list (trainers only, every pending registration; on /api/live only when asked)
         run: node --no-warnings .github/scripts/pending-registrations.mjs
-      - name: Revoking an account files their records to their batch folder first, then leaves nothing of their work (any trainer revokes another trainer, never themselves or the master account)
+      - name: Revoking an account files their records to their records folder first, then leaves nothing of their work (any trainer revokes another trainer, never themselves or the master account)
         run: node --no-warnings .github/scripts/revoke-purge.mjs
       - name: Sim SSO (a simulator framed beside a lesson keeps its session; another site cannot spend it)
         run: node --no-warnings .github/scripts/sso-frame.mjs
-      - name: Calendaring Sims' saved work (trainee saves, admin-only feedback)
+      - name: Calendaring Sims' saved work (trainee saves, admin-only feedback, trainer scorecards removed)
         run: node --no-warnings .github/scripts/calsim.mjs
-      - name: Calendar Management Mock Call scorecard shared with the Foundational Training
-        run: node --no-warnings .github/scripts/calsim-scorecard.mjs
+      - name: Calendaring Activity read shared with the Foundational Training (the old scorecard calls answer 410)
+        run: node --no-warnings .github/scripts/calsim-activity.mjs
       - name: Calendar evaluations (submit, AI review, the trainer's live review and final report; trainees see it only once final)
         run: node --no-warnings .github/scripts/gcal-reviews.mjs
       - name: Drafting letters saved to the trainee's account (saved and back, an older copy never over a newer one, only their own, Start over)
@@ -84,7 +84,7 @@ jobs:
         run: node --no-warnings .github/scripts/grade-counts.mjs
       - name: Usernames match in any capitals; a case-only duplicate is refused, never guessed
         run: node --no-warnings .github/scripts/username-case.mjs
-      - name: Trainee Monitoring keeps two trainees with one name in two batches apart
+      - name: Trainee Monitoring keeps two trainees with one name apart
         run: node --no-warnings .github/scripts/progress-identity.mjs
       - name: Attendance names every course's days as the course does (FT's 8 lessons, EA / PA's titles, CM's Case Flow days 11-15)
         run: node --no-warnings .github/scripts/attendance-days.mjs
@@ -94,7 +94,7 @@ jobs:
         run: node --no-warnings .github/scripts/sim-results.mjs
       - name: Backup Drive (the CM course's structure, graded automatically and scored; built in the trainee's own Google Drive; tokens sealed; trainers read only)
         run: node --no-warnings .github/scripts/drive-backup.mjs
-      - name: Email Replies is scored on the five fixed scorecard metrics
+      - name: Email Replies gives a practice score on five fixed metrics
         run: node --no-warnings .github/scripts/email-scorecard.mjs
       - name: Build the Pages Functions without deploying
         run: npx --yes wrangler@3.114.17 pages functions build --outdir "$RUNNER_TEMP/dist"

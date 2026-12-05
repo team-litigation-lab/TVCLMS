@@ -20,9 +20,10 @@ export async function onRequestPost({ request, env }) {
     if (!user) return json({ success: false, error: 'User not found.' }, 404);
     // Any trainer (adminOnly above) or the Master Account may approve or reject any pending registration,
     // a trainee's or another Admin / Trainer's.
-    // A Batch ID is a batch of trainees going through the course together, which is
-    // what it is for: attendance, progress, the batch's archive. A trainer belongs to
-    // no batch and is given none — approving an Admin / Trainer leaves it empty.
+    // The course is self-paced and no page shows a batch any more, but the batch_id value stays: the sibling
+    // programs' SSO ticket (b) and older records still key on it. It is filled here, never typed: B + MMDDYY of
+    // the trainee's start of training, which is their sign-up date (register.js), or today when none is stored.
+    // A trainer gets none — approving an Admin / Trainer leaves it empty.
     let batchId = user.batch_id;
     if (newStatus === 'Approved' && !batchId && user.user_type !== 'Admin') {
         batchId = await nextBatchId(db, user.user_type, user.training_start_date);

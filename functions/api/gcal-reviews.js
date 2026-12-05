@@ -348,7 +348,7 @@ export async function onRequestPost({ request, env, waitUntil }) {
         }
         await db.prepare(`UPDATE gcal_reviews SET status = ?, finalized_at = ?, finalized_by = ?, ${TOUCH} WHERE id = ?`)
             .bind(fin ? 'final' : 'submitted', fin ? nowIso() : null, fin ? clean(s.fullName || 'Trainer', 120) : null, nowIso(), id).run();
-        // 📝 every final evaluation goes to its course's Scorecard (simresults, each trainee's 🔎 Every grade there); the record stays here.
+        // 📝 every final evaluation goes to its course's records (simresults, each trainee's 🔎 Every grade there); the record stays here.
         // The trainer's score, else the automated check's. Standard Training gets the Calendaring Activity's and the mock-call calendar's
         // (the trainer's evaluation, apart from the course's own booking-rule checks); CM and EA / PA get theirs.
         let course = null;

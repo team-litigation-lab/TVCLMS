@@ -419,7 +419,10 @@ export async function loginFailed(db, request, username) {
 /* =====================================================================
    BATCH ID / CREDENTIAL HELPERS
    ===================================================================== */
-// A new account's Batch ID: B + MMDDYY of the batch's start date (an Admin's: the day the account was made), e.g.
+// The bootcamp is self-paced: no page shows, asks for or filters by a batch any more. batch_id is kept as internal
+// plumbing (the SSO ticket's b, the programs' records, the drive folders), filled on approval by nextBatchId from
+// the trainee's sign-up date (register.js stores it as training_start_date), so it is stable and nobody types it.
+// History: a new account's Batch ID: B + MMDDYY of the batch's start date (an Admin's: the day the account was made), e.g.
 // B100526 for 5 October 2026. It's the batch's, shared by everyone in it: there's no trainee number any more (Batch
 // IDs given out before as B<DDMMYYYY>-TVC<TYPE>-<NNN> keep it in storage, since the programs know those trainees by
 // it; the pages show them without it, app.js batchLabel). db is no longer needed (the batch_id_counter table that
