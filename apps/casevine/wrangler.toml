@@ -1,0 +1,24 @@
+# Virtual Circle CASEVINE (Cloudflare Pages + Pages Functions). See SETUP.md for everything to create first.
+name = "tvc-casevine"
+compatibility_date = "2024-03-20"
+pages_build_output_dir = "./"
+
+# Plain-text variables are set in the dashboard (Settings → Variables and Secrets), not here, so a deploy never
+# wipes them: PORTAL_URL, COURSE_DOMAIN, PORTAL_REFRESH_SCRIPT (optional). Secrets: see SETUP.md.
+
+[[d1_databases]]
+binding = "DB"
+database_name = "tvc-casevine-db"
+database_id = "SET-ME"
+
+[[r2_buckets]]
+binding = "DOCUMENTS"
+bucket_name = "tvc-casevine-documents"
+
+# Optional: Gemini calls refused for the trainee's region (functions/_ai.js, functions/_live.js) can be sent again from a
+# Durable Object pinned to the US ("GeminiRelay"), exported by another Worker you deploy yourself. Without the binding
+# the CMS simply calls Gemini directly. To use one, uncomment and set script_name to that Worker's name.
+# [[durable_objects.bindings]]
+# name = "GEMINI_RELAY"
+# class_name = "GeminiRelay"
+# script_name = "SET-ME"

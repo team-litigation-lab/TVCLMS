@@ -1,0 +1,226 @@
+# Runs on every pull request and every push to main. A failure shows as a red
+# "Checks" status on the PR/commit with a readable log, and GitHub emails the
+# person who pushed. Nothing here deploys.
+name: Checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: Syntax, files and build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: JavaScript syntax, local files, JSON
+        run: node .github/scripts/check-site.mjs
+      - name: Training Library cases and Front Desk Drill calls are consistent
+        run: node .github/scripts/check-data.mjs
+      - name: Gemini key pool, /api/call-ai and practice call results (Google answered by the test)
+        run: node .github/scripts/call-ai.mjs
+      - name: The Training Library's realistic photos on the server (/api/library-photos; storage and Gemini answered by the test)
+        run: node .github/scripts/library-photos.mjs
+      - name: An aging sign-in is renewed while in use, never cut off mid-work
+        run: node .github/scripts/session-renew.mjs
+      - name: Build the Pages Functions without deploying
+        run: npx --yes wrangler@3 pages functions build --outdir "$RUNNER_TEMP/dist"
+
+  smoke:
+    name: Smoke test in a browser
+    runs-on: ubuntu-24.04   # (Playwright 1.56 has no Chromium for ubuntu-latest, now 26.04)
+    # The suite takes about 13 minutes on a healthy runner. The cap is the one that
+    # stops a hung browser running all day, not a budget the suite should sit against:
+    # a slow dependency install used to eat the headroom and cancel the run partway
+    # through, losing the last steps.
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      # Both halves of the install are cached on the pinned versions below, so a
+      # normal run restores them in seconds. Change a version and the key changes
+      # with it, which installs afresh.
+      - name: Cache Playwright, Chromium and the PDF libraries
+        id: pw-cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            ${{ runner.temp }}/pw/node_modules
+            ~/.cache/ms-playwright
+          key: pw-${{ runner.os }}-playwright1.56.1-jspdf4.2.1-autotable5.0.8
+      - name: Install Playwright and Chromium
+        if: steps.pw-cache.outputs.cache-hit != 'true'
+        run: |
+          npm install --no-save --no-package-lock --prefix "$RUNNER_TEMP/pw" playwright@1.56.1 jspdf@4.2.1 jspdf-autotable@5.0.8
+          "$RUNNER_TEMP/pw/node_modules/.bin/playwright" install --with-deps chromium
+      # The browser is restored from the cache, but the system libraries it loads are
+      # the runner image's own and are not, so they are put back on a cache hit.
+      - name: Chromium's system libraries
+        if: steps.pw-cache.outputs.cache-hit == 'true'
+        run: |
+          "$RUNNER_TEMP/pw/node_modules/.bin/playwright" install-deps chromium
+      - name: Open every library case and play the whole drill
+        env:
+          NODE_PATH: ${{ runner.temp }}/pw/node_modules
+        run: node .github/scripts/smoke.cjs
+      - name: Firm Calendar (the real calendar API on SQLite, in a browser)
+        env:
+          NODE_PATH: ${{ runner.temp }}/pw/node_modules
+        run: node .github/scripts/calendar.cjs
+      - name: Firm Calendar edits, Sync picks and .ics import (the real calendar API on SQLite, in a browser)
+        env:
+          NODE_PATH: ${{ runner.temp }}/pw/node_modules
+        run: node .github/scripts/calendar-more.cjs
+      - name: Attorney's Calendar (the Calendaring activity's weekly schedule, the real calendar API on SQLite, in a browser)
+        env:
+          NODE_PATH: ${{ runner.temp }}/pw/node_modules
+        run: node .github/scripts/attorney-calendar.cjs
+      - name: Firm Calendar's Docketing check (the case's deadlines graded against the calendar, the real calendar API on SQLite, in a browser)
+        env:
+          NODE_PATH: ${{ runner.temp }}/pw/node_modules
+        run: node .github/scripts/docket-grader.cjs
+      - name: Time & Billing (the real time API on SQLite, in a browser)
+        env:
+          NODE_PATH: ${{ runner.temp }}/pw/node_modules
+        run: node .github/scripts/time.cjs
+      - name: Sign-in (Admin Portal password, registration)
+        env:
+          NODE_PATH: ${{ runner.temp }}/pw/node_modules
+        run: node .github/scripts/login.cjs
+      - name: Portal-only sign-in (tickets, no typed name, no username alone, admins use the password)
+        run: node .github/scripts/portal.cjs
+      - name: Session identity (a page reads and writes only as the account it believes it is)
+        env:
+          NODE_PATH: ${{ runner.temp }}/pw/node_modules
+        run: node .github/scripts/session-identity.cjs
+      - name: Training tools open signed in (the Portal's ticket, no CMS log-in page)
+        env:
+          NODE_PATH: ${{ runner.temp }}/pw/node_modules
+        run: node .github/scripts/tool-links.cjs
+      - name: Case editor sections (keyed saves, new tabs, reorder, drop, task accept)
+        env:
+          NODE_PATH: ${{ runner.temp }}/pw/node_modules
+        run: node .github/scripts/sections.cjs
+      - name: Training Library edits (trainers edit library cases for everyone)
+        env:
+          NODE_PATH: ${{ runner.temp }}/pw/node_modules
+        run: node .github/scripts/library-edit.cjs
+      - name: Training Library by program (trainees edit their program's parts; one case per trainee per file, never a draft)
+        env:
+          NODE_PATH: ${{ runner.temp }}/pw/node_modules
+        run: node .github/scripts/library-rbac.cjs
+      - name: Training Library PDF downloads (trainer copy, case files only, one case)
+        env:
+          NODE_PATH: ${{ runner.temp }}/pw/node_modules
+        run: node .github/scripts/library-pdf.cjs
+      - name: New Intake (graded; the five intake sheets create the case)
+        env:
+          NODE_PATH: ${{ runner.temp }}/pw/node_modules
+        run: node .github/scripts/new-matter.cjs
+      - name: Latest updates (cases by their latest Case Note; search the Case Notes)
+        env:
+          NODE_PATH: ${{ runner.temp }}/pw/node_modules
+        run: node .github/scripts/latest-updates.cjs
+      - name: Front Desk Drill live voice calls (token endpoint, call in a browser)
+        env:
+          NODE_PATH: ${{ runner.temp }}/pw/node_modules
+        run: node .github/scripts/livecall.cjs
+      - name: Call Simulator (answering a practice call by microphone)
+        env:
+          NODE_PATH: ${{ runner.temp }}/pw/node_modules
+        run: node .github/scripts/reception-mic.cjs
+      - name: Reception wrap-up and debrief (sounds-like search, authentication from the call, the 14-item scorecard)
+        env:
+          NODE_PATH: ${{ runner.temp }}/pw/node_modules
+        run: node .github/scripts/reception-wrapup.cjs
+      - name: Call Simulator lines (every program's calls, links, Practice and Graded, the debrief on the goals)
+        env:
+          NODE_PATH: ${{ runner.temp }}/pw/node_modules
+        run: node .github/scripts/call-lines.cjs
+      - name: Case header (Client's Name, the SSN beside Contact, the Client's ID card)
+        env:
+          NODE_PATH: ${{ runner.temp }}/pw/node_modules
+        run: node .github/scripts/client-id.cjs
+      - name: Security (uploads download, status changes, admin password tries, logout, a case can't run anything)
+        env:
+          NODE_PATH: ${{ runner.temp }}/pw/node_modules
+        run: node .github/scripts/security.cjs
+      - name: Data loss (refresh, shared computer, opening and deleting cases, late saves, library case files, drills, time edits)
+        env:
+          NODE_PATH: ${{ runner.temp }}/pw/node_modules
+        run: node .github/scripts/data-loss.cjs
+      - name: Known gaps (no Lock / Unlock, no Clear old data, Trainer Notes for trainees, saved Reception Simulator calls)
+        env:
+          NODE_PATH: ${{ runner.temp }}/pw/node_modules
+        run: node .github/scripts/known-gaps.cjs
+      - name: Case file fields (DOB in the header, Non-Economic Damages, Opposing Counsel, Upload Demand, the fields added for the case file)
+        env:
+          NODE_PATH: ${{ runner.temp }}/pw/node_modules
+        run: node .github/scripts/case-fields.cjs
+      - name: Case dates move together (edit the DOL or a date of service; the DOB stays; Undo; only what the user may edit)
+        env:
+          NODE_PATH: ${{ runner.temp }}/pw/node_modules
+        run: node .github/scripts/case-dates.cjs
+      - name: Contacts (a card for every provider, adjuster, opposing counsel, client and other contact in the case files)
+        env:
+          NODE_PATH: ${{ runner.temp }}/pw/node_modules
+        run: node .github/scripts/contacts.cjs
+      - name: The course and the CMS (the open case told to the course; a document filed only under a name in the firm's convention)
+        env:
+          NODE_PATH: ${{ runner.temp }}/pw/node_modules
+        run: node .github/scripts/course-bridge.cjs
+      - name: Doc Hub (file naming, links, and the Google Drive backup with Google answered by the test)
+        env:
+          NODE_PATH: ${{ runner.temp }}/pw/node_modules
+        run: node .github/scripts/docs-drive.cjs
+      - name: Document storage (Google Drive by default, R2 as the fallback)
+        env:
+          NODE_PATH: ${{ runner.temp }}/pw/node_modules
+        run: node .github/scripts/doc-store.cjs
+      - name: Case alerts, liens, treatment gaps and ADR (critical note, masked SSN with a logged look, conflict check)
+        env:
+          NODE_PATH: ${{ runner.temp }}/pw/node_modules
+        run: node .github/scripts/case-alerts.cjs
+      - name: "Case fact matrix (MC-53 / RPD-26-018842: the report's three units, the carriers on their own units, the practice brief)"
+        env:
+          NODE_PATH: ${{ runner.temp }}/pw/node_modules
+        run: node .github/scripts/case-fact-matrix.cjs
+      - name: Case Costs on the settlements, additional insurance, the property damage claim and photos
+        env:
+          NODE_PATH: ${{ runner.temp }}/pw/node_modules
+        run: node .github/scripts/case-costs.cjs
+      - name: Training Library photos (client IDs, crash scenes, vehicles; drawn, or realistic once an Admin makes them)
+        env:
+          NODE_PATH: ${{ runner.temp }}/pw/node_modules
+        run: node .github/scripts/library-photos.cjs
+      - name: Live view (an Admin watches a trainee's screen live, mirrored as it is)
+        env:
+          NODE_PATH: ${{ runner.temp }}/pw/node_modules
+        run: node .github/scripts/live-view.cjs
+      - name: New versions load by themselves (cms-update.js)
+        env:
+          NODE_PATH: ${{ runner.temp }}/pw/node_modules
+        run: node .github/scripts/cms-update.cjs
+      - name: Autosave (only when something interrupts the work)
+        env:
+          NODE_PATH: ${{ runner.temp }}/pw/node_modules
+        run: node .github/scripts/autosave.cjs
+      - name: CMS Blueprint (trainee and trainer decks, their PDFs)
+        env:
+          NODE_PATH: ${{ runner.temp }}/pw/node_modules
+        run: node .github/scripts/blueprint.cjs

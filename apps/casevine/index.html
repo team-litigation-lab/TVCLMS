@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CASEVINE™ · Virtual Circle Case Management</title>
+<meta name="description" content="Virtual Circle CASEVINE: the case management system and practice CRM of The Virtual Circle VA Bootcamp.">
+<meta name="theme-color" content="#0f1b4d">
+<link rel="icon" type="image/png" href="/favicon.png">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<link rel="stylesheet" href="styles.css">
+<!-- where the Training Portal and the course sites live (PORTAL_URL, COURSE_DOMAIN): no address is built in -->
+<script src="site-config.js"></script>
+</head>
+<body>
+
+    <div id="app-shell">
+    <aside id="sidebar" class="no-print custom-scrollbar">
+        <div id="sidebar-header">
+            <!-- CASEVINE's mark (inline SVG, no image file) beside its wordmark -->
+            <div id="sidebar-logo" role="img" aria-label="Virtual Circle CASEVINE">
+                <svg class="cv-mark" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="cvm-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f1b4d"/><stop offset="1" stop-color="#2545d3"/></linearGradient><linearGradient id="cvm-l" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#f5b915"/><stop offset="1" stop-color="#ffd86b"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#cvm-g)"/><path d="M43.5 22.5A13.5 13.5 0 1 0 43.5 41.5" fill="none" stroke="#fff" stroke-width="6.5" stroke-linecap="round"/><path d="M36 33.5c2.6-7.6 8.7-11.4 16.5-11.2-.7 7.9-6.6 13.3-16.5 11.2z" fill="url(#cvm-l)"/><path d="M36.8 33c4-2.6 7.6-5.4 11.2-8.6" fill="none" stroke="#0f1b4d" stroke-width="1.2" stroke-linecap="round" opacity=".45"/><circle cx="43.5" cy="22.5" r="0" fill="#b8a5ff"/></svg>
+            </div>
+            <div class="ssn-wrap">
+                <div id="sidebar-system-name"><span class="ssn-tx">CASEVINE</span><sup class="tm" aria-label="trademark">™</sup></div>
+                <div class="ssn-sub">by Virtual Circle</div>
+            </div>
+        </div>
+        <div class="p-6 flex-1 overflow-y-auto custom-scrollbar" id="sidebar-actions" style="flex:1;">
+            <!-- The sidebar, in this order (trainees see the first three groups only):
+                 1. #sb-program: the training program (training-library.js puts its select here)
+                 2. #sb-cases: My cases (trainees) / Case Library (Admins), from case-library.js; Admins also get
+                    Open Case Library and Latest Updates
+                 3. #sb-work: New Intake, the Call Simulator (front-desk-drill.js adds it after New Intake), the Attorney's Calendar
+                 Download Case Summary, Main Portal and My Dashboard are at the top right (#top-actions); the date and time
+                 are in the strip beside the announcement (#classification-bar .clock-widget); the billable timer is at the top of #sb-work (time-tracker.js).
+                 4. #sb-trainer (Admins only): Training Library, Intake Folder, Firm Calendar
+                 The open case's own actions (Close, Archive, Discard, Save, Update) are in the bar at the bottom of
+                 the case (#case-actions-bar), with ✕ at its top right. -->
+            <div id="sb-program" class="sb-group"></div>
+            <div id="sb-cases" class="sb-group">
+                <p id="repo-label" class="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-3 mono">Case Library</p>
+                <div id="repo-list" class="space-y-3 mb-2"></div>
+                <div id="repo-count-note" style="font-size:9.5px; color:#5b6178; margin-bottom:8px;"></div>
+                <button id="cl-open-btn" onclick="openCaseLibrary()" class="w-full border border-slate-700 text-slate-300 py-2 rounded-lg text-[10px] font-bold uppercase hover:border-orange-500 hover:text-orange-500 mb-2">🔍 Open Case Library</button>
+                <!-- Latest updates: cases by their latest update, with a search of the Case Notes (case-library.js); Admins only -->
+                <button id="cl-updates-btn" onclick="openCaseLibrary('updates')" class="w-full border border-slate-700 text-slate-300 py-2 rounded-lg text-[10px] font-bold uppercase hover:border-orange-500 hover:text-orange-500 mb-2">🕑 Latest Updates</button>
+            </div>
+            <div id="sb-work" class="sb-group">
+                <!-- New Intake: pick the case type, fill in its intake form; saving it grades it and creates the new case (intake-form.js).
+                     Styled like the Training Library and Front Desk cards (.side-card in styles.css). -->
+                <button id="nm-open-btn" onclick="openNewIntake()" class="side-card side-card-orange">📝 New Intake</button>
+                <!-- The Calendaring activity: the attorney's week, the same every week (firm-calendar.js, functions/_attorney_calendar.js) -->
+                <button id="ac-open-btn" onclick="openAttorneyCalendar()" class="side-card side-card-blue">🗓 Attorney's Calendar</button>
+            </div>
+            <div id="sb-trainer" class="sb-group">
+                <p class="sb-head">Trainer tools</p>
+                <!-- training-library.js and intake-folder.js add their buttons above the Firm Calendar's -->
+                <button id="fc-open-btn" onclick="openFirmCalendar()" class="w-full border border-orange-500 text-orange-400 py-2 rounded-lg text-[10px] font-bold uppercase hover:bg-slate-900 mb-2">📅 Firm Calendar</button>
+            </div>
+        </div>
+        <div id="session-footer" style="margin:16px;"></div>
+    </aside>
+
+    <main class="flex-1 flex flex-col overflow-hidden">
+        <!-- the strip over the case: announcements, and on the right Download Case Summary, 🏠 Main Portal (back to the Virtual Circle Training
+             Portal's Training Directory, as the course sites' portal-link.js), and My Dashboard (no
+             🧭 Blueprint: the blueprints live on the Main Portal). It sits over the main area only,
+             so the sidebar (and its logo) runs to the top of the page. -->
+        <div id="classification-bar" class="no-print">
+            <div class="announcement-ticker" id="announcement-ticker" hidden style="display:none" aria-hidden="true"><!-- no announcement in the CMS (it is set and shown from the Portal); the elements stay for app.js -->
+                <span class="announcement-tag" id="announcement-tag">ANNOUNCEMENT:</span>
+                <div class="ticker-viewport">
+                    <div class="ticker-track" id="ticker-track"><span id="ticker-text">Welcome to the Virtual Circle Training Interface.</span></div>
+                </div>
+            </div>
+            <!-- the date and time, in the bottom row beside the way out (outside #capture-area on purpose: the time zone picker
+                 isn't part of a case; a case's dropdowns are saved by position, counted from the top of the page) -->
+            <div class="clock-widget">
+                <span id="live-clock">--:--:--</span>
+                <select id="tz-select" onchange="refreshClock()" style="max-width:220px;">
+                    <option value="Asia/Manila">Manila (PHT)</option>
+                    <option value="UTC">UTC</option>
+                    <option value="America/New_York">New York (ET)</option>
+                    <option value="America/Chicago">Chicago (CT)</option>
+                    <option value="America/Denver">Denver (MT)</option>
+                    <option value="America/Los_Angeles">Los Angeles (PT)</option>
+                    <option value="Europe/London">London (GMT/BST)</option>
+                    <option value="Asia/Tokyo">Tokyo (JST)</option>
+                    <option value="Australia/Sydney">Sydney (AEST)</option>
+                </select>
+            </div>
+            <div id="top-actions" class="cls-actions">
+                <a id="portal-home-btn" data-portal-path="/programs.html" hidden class="cls-btn" title="Training Hub: every program and tool">🎓 <span class="lbl">Training Hub</span></a>
+                <button id="dash-open-btn" type="button" onclick="openTraineeDashboard()" class="cls-btn" title="My Dashboard">📊 <span class="lbl">My Dashboard</span></button>
+            </div>
+        </div>
+        <div class="flex-1 overflow-y-auto p-8 custom-scrollbar" id="capture-area">
+
+            <div class="pdf-card header-card shadow-lg border-2 border-orange-500">
+                <!-- ✕ closes the case (closeCase in app.js); the same as Close in the bar at the bottom of the case -->
+                <button id="case-close-x" type="button" class="case-close-x no-print" onclick="closeCase()" title="Close this case" aria-label="Close this case">✕</button>
+                <div class="flex justify-between items-start">
+                    <!-- The client's demographics, labels above the boxes. The name, Contact and Target Settlement are saved by
+                         their position on the page, so they keep this order (Target Settlement is the third: the SSN and DOB between
+                         aren't positional). The SSN and the DOB here are second views of the Profile tab's SSN and DOB (data-mirror:
+                         not saved themselves; client-id.js keeps each pair the same). The Profile tab's DOB and SSN boxes are hidden: they're
+                         the ones that are saved, so cases saved before keep their DOB and SSN; they're entered here. Row 1: Contact, SSN, DOB; row 2: Attorney, Case Manager,
+                         Target Settlement. -->
+                    <div class="hdr-client">
+                        <div class="hdr-f hdr-name"><label for="client-name-field">Client's Name</label><div id="client-name-field" contenteditable="true" data-ph="CLIENT NAME"></div></div>
+                        <div class="hdr-f"><label class="contact-label">Contact:</label><div id="client-phone-field" contenteditable="true" data-ph="(000) 000-0000" data-fmt="phone" class="text-xs font-bold text-slate-700"></div></div>
+                        <div class="hdr-f"><label class="contact-label" for="head-ssn-field">SSN:</label><div id="head-ssn-field" data-mirror contenteditable="true" data-ph="XXX-XX-XXXX" data-fmt="ssn" class="text-xs font-bold text-slate-700"></div></div>
+                        <div class="hdr-f"><label class="contact-label" for="head-dob-field">DOB:</label><div id="head-dob-field" data-mirror contenteditable="true" data-ph="MM/DD/YYYY" data-fmt="date" class="text-xs font-bold text-slate-700"></div></div>
+                        <div id="attorney-cm-container" class="hdr-people">
+                            <div class="hdr-f"><label class="contact-label" for="attorney-field">Attorney:</label><input type="text" id="attorney-field" placeholder="Attorney name" class="hdr-input"></div>
+                            <div class="hdr-f"><label class="contact-label" for="case-manager-field">Case Manager:</label><input type="text" id="case-manager-field" placeholder="Case manager name" class="hdr-input"></div>
+                            <div class="hdr-f"><label class="text-green-600">Target Settlement:</label><div contenteditable="true" data-ph="$ 0.00" data-fmt="currency" class="target-settlement-display"></div></div>
+                        </div>
+                    </div>
+                    <!-- The client's ID (client-id.js): a mock ID for a Training Library client; for any other client, a photo of
+                         their ID uploaded here. Saved by id (data-keyed): the hidden field holds the uploaded file's key. -->
+                    <!-- the Client's ID, and beside it the ⚠ Critical note (case-alerts.js; saved by id, data-keyed) as a red pill:
+                         it wraps onto more lines as it grows (500 characters at most), so a long note is never cut off -->
+                    <div class="hdr-idrow">
+                        <div id="kx-client-id" data-keyed class="hdr-id">
+                            <label>Client's ID</label>
+                            <div contenteditable="true" data-k="file" style="display:none" aria-hidden="true"></div>
+                            <div id="client-id-card" class="cid-card"></div>
+                            <!-- ⚠ Add critical note (case-alerts.js finds it by id and handles its click, so no handler is saved with the case): a plain link under the client's ID; the note itself shows beside the ID -->
+                            <button type="button" id="crit-add" class="crit-add no-print">⚠ Add critical note</button>
+                        </div>
+                        <div id="kx-critical" data-keyed class="crit-note crit-pill">
+                            <span class="crit-tag">⚠ Critical</span>
+                            <div contenteditable="true" data-k="note" class="crit-text" data-ph="What everyone must know before talking about this case (e.g. Spanish only · a minor: speak only to her mother · time-limited demand expires 11/01)"></div>
+                            <span class="crit-count no-print" aria-live="polite"></span>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <div class="flex items-center gap-3 mb-2 justify-end"><label class="mb-0">Case ID:</label><div id="case-id-field" contenteditable="false" class="text-xs font-bold text-slate-500 min-w-[160px] bg-slate-100 px-2 py-0.5 rounded mono">CV-----</div></div>
+                        <div class="flex items-center gap-2">
+                            <select id="phase-selector" onchange="updatePhaseDisplay(this.value)" class="bg-orange-50 text-orange-700 text-[10px] font-black uppercase px-2 py-1 rounded border border-orange-100 cursor-pointer">
+                                <!-- The firm's case statuses. Sub-statuses are indented under their stage; a name that repeats under two stages is saved with its stage (BI / UM or UIM / Litigation review). Older saved cases' statuses are mapped to these by normalizePhase() in app.js. -->
+                                <option value="Intake">Intake</option><option value="Treating">Treating</option><option value="Pending Demand">Pending Demand</option><option value="Demand Writing">&nbsp;&nbsp;&nbsp;&nbsp;Demand Writing</option><option value="BI Demanded">&nbsp;&nbsp;&nbsp;&nbsp;BI Demanded</option><option value="BI Settlement Negotiations">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Settlement Negotiations</option><option value="BI Settled">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Settled</option><option value="UM or UIM Demanded">&nbsp;&nbsp;&nbsp;&nbsp;UM or UIM Demanded</option><option value="UM or UIM Settlement Negotiations">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Settlement Negotiations</option><option value="UM or UIM Settled">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Settled</option><option value="Disbursement">Disbursement</option><option value="Closed">Closed</option><option value="Storage">Storage</option><option value="Pending Litigation/ Lit">Pending Litigation/ Lit</option><option value="Litigation Initiated">&nbsp;&nbsp;&nbsp;&nbsp;Litigation Initiated</option><option value="Service">&nbsp;&nbsp;&nbsp;&nbsp;Service</option><option value="Pending Response">&nbsp;&nbsp;&nbsp;&nbsp;Pending Response</option><option value="Litigation Discovery">&nbsp;&nbsp;&nbsp;&nbsp;Litigation Discovery</option><option value="Deposition">&nbsp;&nbsp;&nbsp;&nbsp;Deposition</option><option value="Mediation">&nbsp;&nbsp;&nbsp;&nbsp;Mediation</option><option value="Arbitration">&nbsp;&nbsp;&nbsp;&nbsp;Arbitration</option><option value="Trial Prep">&nbsp;&nbsp;&nbsp;&nbsp;Trial Prep</option><option value="Trial">&nbsp;&nbsp;&nbsp;&nbsp;Trial</option><option value="Litigation review">Litigation review</option><option value="Litigation review – Litigation Initiated">&nbsp;&nbsp;&nbsp;&nbsp;Litigation Initiated</option><option value="Litigation review – Service">&nbsp;&nbsp;&nbsp;&nbsp;Service</option><option value="Litigation review – Pending Response">&nbsp;&nbsp;&nbsp;&nbsp;Pending Response</option><option value="Litigation review – Litigation Discovery">&nbsp;&nbsp;&nbsp;&nbsp;Litigation Discovery</option><option value="Litigation review – Deposition">&nbsp;&nbsp;&nbsp;&nbsp;Deposition</option><option value="Pre-trial">&nbsp;&nbsp;&nbsp;&nbsp;Pre-trial</option><option value="Litigation review – Trial">&nbsp;&nbsp;&nbsp;&nbsp;Trial</option><option value="Litigation Settled">&nbsp;&nbsp;&nbsp;&nbsp;Litigation Settled</option><option value="Drop Review">Drop Review</option><option value="Pending Drop">&nbsp;&nbsp;&nbsp;&nbsp;Pending Drop</option><option value="Dropped">&nbsp;&nbsp;&nbsp;&nbsp;Dropped</option><option value="Dropped Lien">&nbsp;&nbsp;&nbsp;&nbsp;Dropped Lien</option><option value="Referral">&nbsp;&nbsp;&nbsp;&nbsp;Referral</option>
+                            </select>
+                            <div id="display-phase" class="text-orange-600 font-black text-3xl uppercase italic leading-none min-w-[280px] serif">INTAKE</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="tvc-integrated-bar">
+                    <div class="bar-data-container">
+                        <div class="bar-box">
+                            <label>DATE OF LOSS</label>
+                            <div id="date-of-loss-field" contenteditable="true" data-ph="MM/DD/YYYY" data-fmt="date"></div>
+                        </div>
+                        <div class="bar-box sol-box">
+                            <label>STATUTE (SOL)</label>
+                            <div id="sol-bar-field" contenteditable="true" class="sol-font-fix" data-ph="MM/DD/YYYY" data-fmt="date"></div>
+                        </div>
+                        <!-- data-keyed: saved by id, not by position (see keyed sections in app.js) -->
+                    </div>
+
+                    <div class="ml-auto flex items-center">
+                        <span class="text-[10px] font-black text-orange-500 italic uppercase mr-3">Type:</span>
+                        <div class="flex items-center bg-[#1f2937] rounded-lg border border-slate-700 p-1">
+                            <select id="main-case-type" onchange="handleOtherSystem(this.id, 'main-case-other', 'main-revert'); generateCaseId();" class="bg-transparent text-blue-400 font-black text-[11px] px-4 outline-none cursor-pointer uppercase">
+                                <option value="MVA">MVA</option>
+                                <option value="Slip and Fall">Slip and Fall</option>
+                                <option value="Dog Bite">Dog Bite</option>
+                                <option value="Premise Liability">Premise Liability</option>
+                                <option value="Others">Others</option>
+                            </select>
+                            <div id="main-case-other" contenteditable="true" data-ph="TYPE OTHER..." oninput="generateCaseId();" class="hidden text-white text-[11px] px-2 min-w-[120px] outline-none"></div>
+                            <button id="main-revert" onclick="revertOther('main-case-type', 'main-case-other', 'main-revert')" class="revert-btn">↺</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Case alerts (case-alerts.js), seen on every tab: the ⚖ conflict check (worked out from the case
+                     files, never saved itself; a decision is logged as a Case Note). The ⚠ Critical note is in the header, beside the Client's ID. -->
+                <div id="case-alerts">
+                    <div id="conflict-panel" class="no-print" hidden></div>
+                </div>
+
+                <!-- The tabs in the firm's order (two rows of 9: tab-break after Settlement). Only these buttons were reordered:
+                     the panes below stay where they are, so the case's positional fields don't move. -->
+                <div class="case-tabs no-print">
+                    <div onclick="showTab('profile')" id="tab-profile" class="tab-btn active-tab">Profile</div>
+                    <div onclick="showTab('parties')" id="tab-parties" class="tab-btn">Parties Involved</div>
+                    <div onclick="showTab('police')" id="tab-police" class="tab-btn">Police Report</div>
+                    <div onclick="showTab('matrix')" id="tab-matrix" class="tab-btn">Insurance</div>
+                    <div onclick="showTab('medical')" id="tab-medical" class="tab-btn">Treatment</div>
+                    <div onclick="showTab('wages')" id="tab-wages" class="tab-btn">Lost Wages / WC</div>
+                    <div onclick="showTab('finance')" id="tab-finance" class="tab-btn">Case Costs</div>
+                    <div onclick="showTab('demand')" id="tab-demand" class="tab-btn">Demand</div>
+                    <div onclick="showTab('settlement')" id="tab-settlement" class="tab-btn">Settlement (BI/UM)</div>
+                    <span class="tab-break" aria-hidden="true"></span>
+                    <div onclick="showTab('adr')" id="tab-adr" class="tab-btn" title="Alternative Dispute Resolution: mediation and arbitration">ADR</div>
+                    <div onclick="showTab('litigation')" id="tab-litigation" class="tab-btn">Litigation</div>
+                    <div onclick="showTab('docs')" id="tab-docs" class="tab-btn">Doc Hub</div>
+                    <div onclick="showTab('notes')" id="tab-notes" class="tab-btn">Notes</div>
+                    <div onclick="showTab('tasks')" id="tab-tasks" class="tab-btn">Tasks</div>
+                    <div onclick="showTab('calendar')" id="tab-calendar" class="tab-btn">📅 Calendar</div>
+                    <div onclick="showTab('time')" id="tab-time" class="tab-btn">⏱ Time</div>
+                    <div onclick="showTab('liens')" id="tab-liens" class="tab-btn">Liens</div>
+                    <div onclick="showTab('pd')" id="tab-pd" class="tab-btn">Property Damage</div>
+                </div>
+            </div>
+
+            <div id="pane-profile" class="tab-pane active">
+                <!-- The intake form this case was created from, with its grade (📝 New Intake, intake-form.js). Saved by id (data-keyed);
+                     shows only when the case has one. The form's answers are kept as JSON in the hidden field. -->
+                <div id="kx-intake" data-keyed class="no-print"><div contenteditable="true" data-k="data" style="display:none" aria-hidden="true"></div><div class="io-bar" style="display:contents"></div></div>
+                <div id="profile-grid" class="grid grid-cols-3 gap-8">
+                    <div class="space-y-6">
+                        <div class="pdf-card shadow-sm"><div class="section-head">Identity</div>
+                            <div class="grid grid-cols-2 gap-4 mb-4" style="display:none" aria-hidden="true"><div><label>DOB</label><div id="client-dob-field" contenteditable="true" data-ph="MM/DD/YYYY" data-fmt="date"></div></div><div><label>SSN</label><div id="client-ssn-field" contenteditable="true" data-ph="XXX-XX-XXXX" data-fmt="ssn"></div></div></div>
+                            <div class="mb-4"><label>Email Address</label><div id="client-email-field" contenteditable="true" data-ph="name@example.com" data-fmt="email"></div></div><div><label>Home Address</label><div id="client-address-field" contenteditable="true" data-ph="Street, City, State, ZIP"></div></div>
+                            <!-- Other pertinent info: the non-economic damages (saved by id, data-keyed) -->
+                            <div id="kx-noneconomic" data-keyed class="kx-noneco">
+                                <label>Other Pertinent Info · Non-Economic Damages</label>
+                                <div contenteditable="true" data-k="text" data-ph="e.g. Can't pick up her toddler; stopped coaching soccer; nightmares since the crash; needs help with groceries…" class="multiline-field text-sm text-slate-700 min-h-[90px]"></div>
+                            </div>
+                        </div>
+                        <div class="pdf-card border-l-4 border-orange-400 shadow-sm"><div class="section-head" style="background:#efeaff;color:#5b3fc4;">Emergency Contact</div>
+                            <div class="mb-4"><label>Full Name</label><div id="emergency-name-field" contenteditable="true" data-ph="Enter full name" data-fmt="name"></div></div>
+                            <div class="grid grid-cols-2 gap-4"><div><label>Phone</label><div id="emergency-phone-field" contenteditable="true" data-ph="(000) 000-0000" data-fmt="phone"></div></div><div><label>Relationship</label><div contenteditable="true" data-ph="e.g. Spouse"></div></div></div>
+                            <!-- Authorized Representative (was "Authorized to Access Case"): part of the Emergency Contact card (its own card stretched beside Employment
+                                 Details and left a gap). A keyed list (saved by id), so moving it changes nothing that is saved. -->
+                            <div class="kx-auth-part"><div class="flex justify-between items-center mb-2"><div class="section-head" style="margin-bottom:0;background:#ecfdf5;color:#047857;">Authorized Representative</div><button onclick="addAuthorized()" class="add-btn no-print">+ Add Representative</button></div>
+                            <div id="kx-authorized" data-keyed="rows" class="space-y-3"></div>
+                        </div>
+                    </div>
+                    </div>
+                    <div class="space-y-6">
+                        <div class="pdf-card shadow-sm"><div class="section-head">Employment Details</div>
+                            <div class="mb-4"><label>Status</label><select class="prof-input"><option>N/A</option><option>Employed</option><option>Self-Employed</option><option>Unemployed</option><option>Retired</option><option>Student</option></select></div>
+                            <div class="mb-4"><label>Employer Name</label><div contenteditable="true" data-ph="Enter employer" data-fmt="name"></div></div>
+                            <div class="mb-4"><label>Job Position / Title</label><div contenteditable="true" data-ph="Enter title"></div></div>
+                            <!-- More employment details: saved by id (data-keyed), not by position, so cases saved before load unchanged. -->
+                            <div id="kx-employment" data-keyed>
+                                <div class="mb-4"><label>Employer Address</label><div contenteditable="true" data-k="employer-address" data-ph="Street, City, State, ZIP"></div></div>
+                                <div class="grid grid-cols-2 gap-4 mb-4"><div><label>Pay Rate</label><div contenteditable="true" data-k="pay-rate" data-ph="e.g. $22.50 / hour"></div></div><div><label>Time Missed to Date</label><div contenteditable="true" data-k="time-missed" data-ph="e.g. 9 work days"></div></div></div>
+                                <div class="mb-4"><label>Previous Employer</label><div contenteditable="true" data-k="previous-employer" data-ph="Name, job and dates, if recent"></div></div>
+                                <div class="mb-4"><label>Physical Demands of the Job (Client)</label><div contenteditable="true" data-k="demands-client" data-ph="e.g. Lifts 50 lb, stands 8 hours, drives a forklift"></div></div>
+                                <div><label>Physical Demands of the Job (Driver)</label><div contenteditable="true" data-k="demands-driver" data-ph="When someone else drove the client's vehicle: their job's physical demands"></div></div>
+                            </div>
+                        </div>
+                        <!-- Primary Injury: saved by id (data-keyed), not by position, so cases saved before it existed load unchanged. -->
+                        <div id="kx-injury" data-keyed class="pdf-card shadow-sm"><div class="section-head">Primary Injury</div>
+                            <div class="mb-4"><label>Primary Injury</label><div contenteditable="true" data-k="primary" data-ph="e.g. Neck and low-back strain"></div></div>
+                            <div class="mb-4"><label>Body Part(s)</label><div contenteditable="true" data-k="parts" data-ph="e.g. Neck, lower back, left knee"></div></div>
+                            <div class="mb-4"><label>Injury Type</label><select class="prof-input" data-k="type"><option value="">—</option><option>Soft tissue (sprain / strain)</option><option>Fracture</option><option>Head injury / concussion</option><option>Spine / disc</option><option>Joint / ligament / tendon tear</option><option>Laceration / bite / scarring</option><option>Burn</option><option>Multiple injuries</option><option>Wrongful death</option><option>Other</option></select></div>
+                            <div class="mb-4"><label>Surgery</label><select class="prof-input" data-k="surgery"><option value="">—</option><option>No</option><option>Recommended</option><option>Scheduled</option><option>Completed</option></select></div>
+                            <div class="mb-4"><label>Prior Injury to Same Area</label><div contenteditable="true" data-k="prior" data-ph="Any earlier injury or treatment to the same body part"></div></div>
+                            <div class="mb-4"><label>Diagnosis / Details</label><div contenteditable="true" data-k="details" data-ph="Diagnosis, imaging, restrictions, future care..." style="min-height:90px"></div></div>
+                            <div class="mb-4"><label>Treatment Details</label><div contenteditable="true" data-k="treatment" data-ph="Who is treating, what kind, how often (e.g. Chiropractic 3x a week)" style="min-height:60px"></div></div>
+                            <div class="mb-4"><label>Prescribed Medications</label><div contenteditable="true" data-k="medications" data-ph="Medication, dose and who prescribed it"></div></div>
+                            <div class="grid grid-cols-2 gap-4"><div><label>Transported to Hospital?</label><select class="prof-input" data-k="hospital" onchange="toggleInjuryAmbulance()"><option value="">—</option><option>Yes</option><option>No</option></select></div>
+                                <div data-amb-wrap><label>By Ambulance?</label><select class="prof-input" data-k="ambulance"><option value="">—</option><option>Yes, by ambulance</option><option>No, other transport</option></select></div></div>
+                        </div>
+                    </div>
+                    <div class="space-y-6">
+                    <div class="pdf-card shadow-sm"><div class="section-head">Case Narrative</div>
+                        <!-- Location of Incident (saved by id: data-keyed), here with the facts of loss (it was in the Date of Loss bar) -->
+                        <div class="kx-location"><label for="kf-incident-location">Location of Incident</label><div id="kf-incident-location" data-keyed data-k="location" contenteditable="true" data-ph="Street / intersection, city, state"></div></div>
+                        <div id="case-narrative-field" contenteditable="true" data-ph="Enter facts of loss..." class="multiline-field min-h-[420px] text-sm italic leading-relaxed text-slate-600"></div>
+                        <!-- Did the client call their insurance? Saved by id (data-keyed). -->
+                        <div id="kx-ins-call" data-keyed style="margin-top:14px;padding-top:12px;border-top:1px dashed #e4e2f0;">
+                            <div class="mb-3"><label>Did the client call their insurance?</label><select class="prof-input" data-k="called"><option value="">—</option><option>Yes</option><option>No</option><option>Not yet asked</option></select></div>
+                            <label>Conversation details</label><div contenteditable="true" data-k="details" data-ph="Who they spoke to, the date, the claim # given, and what was said, in the client's words" class="multiline-field text-sm text-slate-700 min-h-[80px]"></div>
+                        </div>
+                    </div>
+                    <!-- Social Media & Communications: saved by id (data-keyed). -->
+                    <div id="kx-social" data-keyed class="pdf-card shadow-sm"><div class="section-head">Social Media &amp; Communications</div>
+                        <div class="mb-4"><label>Posts Since the Accident</label><div contenteditable="true" data-k="posts" data-ph="What the client has posted since the accident, where and when" class="multiline-field text-sm min-h-[60px]"></div></div>
+                        <div class="mb-4"><label>Advice Given</label><div contenteditable="true" data-k="advice" data-ph="e.g. Told not to post about the accident, injuries or activities; set accounts to private (date, by whom)" class="multiline-field text-sm min-h-[60px]"></div></div>
+                        <div><label>Additional Notes</label><div contenteditable="true" data-k="notes" data-ph="Anything else about the client's communications" class="multiline-field text-sm min-h-[60px]"></div></div>
+                    </div>
+                    </div>
+                </div>
+                <!-- Passenger Records: retired (passengers go in the Parties Involved tab). The container stays so older
+                     cases' passenger rows still load into place (saved fields are restored by position), and the block
+                     shows only when a case has some (styles.css). -->
+                <div id="legacy-passengers" class="mt-6">
+                    <div class="flex justify-between items-center mb-4"><label class="text-orange-600 font-black text-sm uppercase mb-0">Passenger Records</label></div>
+                    <div id="passenger-container" class="space-y-4"></div>
+                </div>
+            </div>
+
+            <div id="pane-police" class="tab-pane">
+                <!-- Report type: Incident Report for premises cases with no police report. Saved by id (data-keyed);
+                     the report's own fields stay in #police-body, saved as before (content.html.police). -->
+                <div class="pdf-card flex items-center gap-4 flex-wrap" style="padding:14px 20px;">
+                    <label class="mb-0">Report Type</label>
+                    <div id="kx-report-kind" data-keyed><select class="prof-input" data-k="kind" onchange="applyReportKind()" style="min-width:260px;"><option value="Police Report">Police Report</option><option value="Incident Report">Incident Report (premises: no police report)</option><option value="No Report">No report available</option></select></div>
+                </div>
+                <div id="police-body">
+                <div class="pdf-card border-l-8 border-blue-500">
+                    <div class="section-head" style="background:#0f1b4d;color:#60a5fa;">Police Report Details</div>
+                    <div class="grid grid-cols-3 gap-8 mb-8">
+                        <div><label>Responding Agency</label><div contenteditable="true" data-ph="e.g. State Highway Patrol"></div></div>
+                        <div><label>Report Number</label><div contenteditable="true" data-ph="Enter report #"></div></div>
+                        <div><label>Reporting Officer</label><div contenteditable="true" data-ph="Name & Badge #"></div></div>
+                    </div>
+                    <label>Officer's Narrative Summary</label>
+                    <div contenteditable="true" data-ph="Type police summary here..." class="multiline-field min-h-[420px] bg-slate-50 p-6 rounded text-sm italic leading-relaxed text-slate-700"></div>
+                </div>
+                </div>
+            </div>
+
+            <div id="pane-matrix" class="tab-pane">
+                <div class="space-y-8">
+                    <div class="grid grid-cols-2 gap-8">
+                        <div class="pdf-card border-l-4 border-blue-500 shadow-sm">
+                            <div class="section-head" style="background:#eff6ff;color:#1f3bc0;">Health Insurance</div>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div><label>Carrier</label><div contenteditable="true" data-ph="Enter carrier" data-fmt="name"></div></div>
+                                <div><label>Member ID</label><div contenteditable="true" data-ph="Enter member ID"></div></div>
+                                <div class="col-span-2"><label>Group Number</label><div contenteditable="true" data-ph="Enter group #"></div></div>
+                            </div>
+                        </div>
+                        <div class="pdf-card border-l-4 border-blue-900 shadow-sm">
+                            <div class="section-head" style="background:#eef2ff;color:#1f37b0;">Independent Subrogation Card</div>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div><label>Subro Agency</label><div contenteditable="true" data-ph="Enter agency" data-fmt="name"></div></div>
+                                <div><label>Lien Holder</label><div contenteditable="true" data-ph="Enter lien holder" data-fmt="name"></div></div>
+                                <div><label>Claim #</label><div contenteditable="true" data-ph="Enter claim #"></div></div>
+                                <div><label>Lien Amount</label><div contenteditable="true" data-ph="$ 0.00" data-fmt="currency" class="font-bold text-red-600"></div></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-between items-center"><label class="font-black text-red-600 text-sm uppercase mb-0">Bodily Injury (BI) Policies</label><button onclick="addBI()" class="add-btn no-print">+ Add BI Policy</button></div>
+                    <div id="bi-container" class="space-y-4"></div>
+
+                    <div class="flex justify-between items-center"><label class="font-black text-orange-600 text-sm uppercase mb-0">PIP / UM/UIM Coverage Stack</label><button onclick="addPIPUM()" class="add-btn no-print">+ Add Coverage</button></div>
+                    <div id="pip-um-container" class="space-y-4"></div>
+
+                    <!-- The property damage claim (the vehicle): its adjuster and the coverage. Saved by id (data-keyed, case-sections.js). -->
+                    <div id="kx-pd-claim" data-keyed class="pdf-card border-l-4 border-amber-500 shadow-sm">
+                        <div class="section-head" style="background:#fffbeb;color:#b45309;">Property Damage Claim: Adjuster &amp; Coverage</div>
+                        <div class="grid grid-cols-4 gap-5">
+                            <div><label>Claim With</label><select class="prof-input" data-k="against"><option>Not opened yet</option><option>At-fault party's carrier (property damage liability)</option><option>Client's own carrier (collision)</option><option>Client's own carrier (UMPD)</option></select></div>
+                            <div><label>PD Carrier</label><div contenteditable="true" data-k="carrier" data-ph="e.g. Keystone Mutual Insurance"></div></div>
+                            <div><label>PD Claim #</label><div contenteditable="true" data-k="claim" data-ph="Enter PD claim #"></div></div>
+                            <div><label>Liability</label><select class="prof-input" data-k="liability"><option>Pending</option><option>Accepted</option><option>Denied</option><option>Partial</option></select></div>
+                            <div><label>PD Adjuster</label><div contenteditable="true" data-k="adjuster" data-ph="Adjuster's name" data-fmt="name"></div></div>
+                            <div><label>Adjuster Phone</label><div contenteditable="true" data-k="phone" data-ph="(000) 000-0000" data-fmt="phone"></div></div>
+                            <div><label>Adjuster Email</label><div contenteditable="true" data-k="email" data-ph="name@example.com" data-fmt="email"></div></div>
+                            <div><label>Status</label><select class="prof-input" data-k="status"><option>Open</option><option>Estimate done</option><option>In repair</option><option>Repaired and paid</option><option>Total loss paid</option><option>Closed</option></select></div>
+                            <div><label>PD Liability Limit</label><div contenteditable="true" data-k="limit" data-ph="$ 0.00" data-fmt="currency"></div></div>
+                            <div><label>Deductible</label><div contenteditable="true" data-k="deductible" data-ph="$ 0.00" data-fmt="currency"></div></div>
+                            <div><label>Rental / Loss of Use</label><div contenteditable="true" data-k="rental" data-ph="e.g. $40/day up to 30 days"></div></div>
+                            <div><label>Repair or Total Loss</label><select class="prof-input" data-k="outcome"><option>Not inspected yet</option><option>Repairable</option><option>Total loss</option></select></div>
+                            <div><label>Repair Estimate / ACV</label><div contenteditable="true" data-k="estimate" data-ph="$ 0.00" data-fmt="currency"></div></div>
+                            <div class="col-span-3"><label>Body Shop</label><div contenteditable="true" data-k="shop" data-ph="Shop name, phone"></div></div>
+                        </div>
+                        <label style="margin-top:10px;">PD Notes</label>
+                        <div contenteditable="true" data-k="notes" data-ph="Inspection, estimate and supplements, rental extensions, the property damage release…" class="multiline-field text-sm italic text-slate-600 min-h-[48px]"></div>
+                    </div>
+
+                    <!-- Other policies that can pay (umbrella, a second at-fault party, commercial, homeowner's…): each settles on its own;
+                         its settlement is worked out on its card and added on the Settlement tab. Saved by id (case-sections.js). -->
+                    <div class="pdf-card border-l-8 border-emerald-600 shadow-sm">
+                        <div class="flex justify-between items-center mb-2"><div class="section-head" style="margin-bottom:0;background:#ecfdf5;color:#047857;">Additional Insurance (other policies that can pay)</div><button onclick="addInsurance()" class="add-btn no-print">+ Add Insurance</button></div>
+                        <div id="kx-insurance-extra" data-keyed="rows" class="space-y-4"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="pane-liens" class="tab-pane">
+                <div class="flex justify-between items-center mb-6">
+                    <div class="section-head" style="margin-bottom:0;">Outstanding Case Liens</div>
+                    <button onclick="addLien()" class="add-btn no-print">+ Add Lien Entry</button>
+                </div>
+                <!-- the liens' totals by status (case-sections.js), worked out from the rows below: not saved -->
+                <div id="lien-summary" class="no-print"></div>
+                <div id="lien-container" class="space-y-4"></div>
+            </div>
+
+            <div id="pane-medical" class="tab-pane">
+                <div class="pdf-card mb-6">
+                    <div class="flex justify-between items-center mb-6">
+                        <div class="section-head" style="margin-bottom:0;">Medical Chronology</div>
+                        <div class="flex items-center gap-2"><button onclick="sortChronology()" class="add-btn no-print" title="Order the entries by their first date of service">⇅ Sort by Date</button><button onclick="addChronology()" class="add-btn no-print">+ Add Chronology Entry</button></div>
+                    </div>
+                    <table class="treat-table w-full">
+                        <thead>
+                            <tr>
+                                <th width="210">Date of Service</th>
+                                <th width="190">Medical Facility</th>
+                                <th width="230" style="white-space:nowrap">Next Appointment Schedule</th>
+                                <th>Notes</th>
+                                <th width="30"></th>
+                            </tr>
+                        </thead>
+                        <tbody id="chrono-container"></tbody>
+                    </table>
+                    <!-- treatment gaps (case-sections.js), worked out from the dates above and the Provider Treatment Matrix: not saved -->
+                    <div id="chrono-gaps" class="no-print"></div>
+                </div>
+                <div class="pdf-card">
+                    <div class="flex justify-between items-center mb-6">
+                        <div class="section-head" style="margin-bottom:0;">Provider Treatment Matrix</div>
+                        <button onclick="addFacility()" class="add-btn no-print">+ Add Medical Facility</button>
+                    </div>
+                    <table class="treat-table w-full">
+                        <thead>
+                            <tr>
+                                <th width="160">Medical Facility</th>
+                                <th width="140">Specialty</th>
+                                <th width="130">Phone</th>
+                                <th width="150">Email</th>
+                                <th width="150">Dates of Treatment</th>
+                                <th width="130">Treatment Status</th>
+                                <th width="120">Invoiced Charges</th>
+                                <th width="30"></th>
+                            </tr>
+                        </thead>
+                        <tbody id="facility-container"></tbody>
+                    </table>
+                </div>
+                <div class="pdf-card bg-green-50 mt-4 border-l-8 border-green-600 flex justify-between items-center">
+                    <span class="font-black uppercase text-green-700 text-sm tracking-widest">Total Medical Specials (Auto-Calc)</span>
+                    <span id="med-total" class="text-4xl font-black text-green-800 mono">$ 0.00</span>
+                </div>
+                <div class="pdf-card mt-4">
+                    <div class="section-head">Other Treatment Notes</div>
+                    <div contenteditable="true" data-ph="Enter treatment notes, gaps in care, referrals, or other clinical observations..." class="multiline-field min-h-[160px] text-sm italic leading-relaxed text-slate-600"></div>
+                </div>
+            </div>
+
+            <div id="pane-pd" class="tab-pane">
+                <div class="pdf-card border-l-8 border-orange-500 mb-8">
+                    <div class="section-head">Client Vehicle</div>
+                    <div class="grid grid-cols-4 gap-6 mb-8">
+                        <div><label>Year</label><div contenteditable="true" data-ph="YYYY" data-fmt="year"></div></div>
+                        <div><label>Make</label><div contenteditable="true" data-ph="Enter make"></div></div>
+                        <div><label>Model</label><div contenteditable="true" data-ph="Enter model"></div></div>
+                        <div><label>License Plate No.</label><div contenteditable="true" data-ph="Enter plate number" data-fmt="upper" class="mono"></div></div>
+                    </div>
+                    <div class="bg-slate-50 p-6 rounded-lg">
+                        <div class="grid grid-cols-2 gap-8">
+                            <div><label>Registered Owner</label><div contenteditable="true" data-ph="Enter owner" data-fmt="name"></div></div>
+                            <div><label>Driver's Name</label><div contenteditable="true" data-ph="Enter driver" data-fmt="name"></div></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="pdf-card border-l-8 border-slate-400">
+                    <div class="section-head" style="background:#2e3557;">Third Party Vehicle</div>
+                    <div class="grid grid-cols-4 gap-6 mb-8">
+                        <div><label>Year</label><div contenteditable="true" data-ph="YYYY" data-fmt="year"></div></div>
+                        <div><label>Make</label><div contenteditable="true" data-ph="Enter make"></div></div>
+                        <div><label>Model</label><div contenteditable="true" data-ph="Enter model"></div></div>
+                        <div><label>License Plate No.</label><div contenteditable="true" data-ph="Enter plate number" data-fmt="upper" class="mono"></div></div>
+                    </div>
+                    <div class="bg-slate-50 p-6 rounded-lg">
+                        <div class="grid grid-cols-2 gap-8 mb-2">
+                            <div><label>Registered Owner</label><div id="tp-owner" contenteditable="true" data-ph="Enter owner" data-fmt="name"></div></div>
+                            <div><label>Driver's Name</label><div id="tp-driver" contenteditable="true" data-ph="Enter driver" data-fmt="name"></div></div>
+                        </div>
+
+                        <div id="tp-owner-extra" class="hidden grid grid-cols-2 gap-8 mb-6 mt-2 pt-4 border-t border-slate-200">
+                            <div>
+                                <label class="text-orange-600">Vehicle Owner's Contact Number <span class="normal-case font-normal text-slate-400">(owner differs from driver)</span></label>
+                                <div contenteditable="true" data-ph="(000) 000-0000" data-fmt="phone"></div>
+                            </div>
+                            <div>
+                                <label class="text-orange-600">Vehicle Owner's Policy Information</label>
+                                <div contenteditable="true" data-ph="Enter owner's insurance carrier & policy #"></div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-8 mt-6">
+                            <div><label>Driver Insured?</label><select id="tp-driver-insured" onchange="toggleDriverInsuredExtra()" class="prof-input"><option>Select</option><option>Yes</option><option>No</option></select></div>
+                            <div><label>Carrier / Policy Details</label><div contenteditable="true" data-ph="Enter carrier & policy"></div></div>
+                        </div>
+
+                        <div id="tp-driver-extra" class="hidden grid grid-cols-2 gap-8 mt-6 pt-4 border-t border-slate-200">
+                            <div>
+                                <label class="text-orange-600">Driver's Contact Number</label>
+                                <div contenteditable="true" data-ph="(000) 000-0000" data-fmt="phone"></div>
+                            </div>
+                            <div>
+                                <label class="text-orange-600">Driver's Insurance Company</label>
+                                <div contenteditable="true" data-ph="Enter insurance company" data-fmt="name"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Property damage photos (pd-photos.js): uploaded photos (kept in the case's file storage, their keys saved here by id),
+                     or a Training Library file's mock photos (the crash scene and each vehicle: drawn from the file, or realistic once an Admin has made them; marked SPECIMEN). Not a .pdf-card: the case summary
+                     walks those cards' fields, and this one's hidden field is the photos' list, not something to print. -->
+                <div id="kx-pd-photos" data-keyed class="pdp-card mt-8">
+                    <div class="flex justify-between items-center mb-2">
+                        <div class="section-head" style="margin-bottom:0;background:#fffbeb;color:#b45309;">Property Damage Photos</div>
+                        <label class="add-btn no-print pdp-add" title="Photos of the vehicles, the scene and the damage (JPG, PNG or WebP; each made smaller before it's sent)">⬆ Add Photos<input type="file" accept="image/jpeg,image/png,image/webp" multiple style="display:none" onchange="tvcPdPhotos.add(this)"></label>
+                    </div>
+                    <div contenteditable="true" data-k="photos" style="display:none" aria-hidden="true"></div>
+                    <div id="pd-photo-grid" class="pdp-grid"></div>
+                </div>
+            </div>
+
+            <div id="pane-litigation" class="tab-pane">
+                <div class="pdf-card border-l-8 border-orange-500 mb-6">
+                    <div class="grid grid-cols-4 gap-8">
+                        <div><label>Statute (SOL)</label><div id="sol-litigation-field" contenteditable="true" class="sol-font-fix" data-ph="MM/DD/YYYY" data-fmt="date"></div></div>
+                        <div><label>Complaint Filed</label><div id="complaint-filed-field" contenteditable="true" class="sol-font-fix" data-ph="MM/DD/YYYY" data-fmt="date"></div></div>
+                        <div><label>Discovery Cut-off</label><div id="discovery-cutoff-field" contenteditable="true" class="sol-font-fix" data-ph="MM/DD/YYYY" data-fmt="date"></div></div>
+                        <div><label>Trial Date</label><div id="trial-date-field" contenteditable="true" class="sol-font-fix text-orange-600" data-ph="MM/DD/YYYY" data-fmt="date"></div></div>
+                    </div>
+                </div>
+                <!-- Opposing counsel: the defense attorneys on the lawsuit (saved by id, data-keyed rows; 📇 Contacts lists the library files' counsel) -->
+                <div class="pdf-card shadow-lg border-l-4 border-red-700 mb-6">
+                    <div class="flex justify-between items-center mb-2">
+                        <div class="section-head" style="margin-bottom:0;background:#fef2f2;color:#b91c1c;">Opposing Counsel</div>
+                        <button onclick="addCounsel()" class="add-btn no-print">+ Add Opposing Counsel</button>
+                    </div>
+                    <div id="kx-counsel" data-keyed="rows" class="space-y-3"></div>
+                </div>
+                <div class="pdf-card shadow-lg">
+                    <div class="flex justify-between items-center mb-6">
+                        <div class="section-head" style="margin-bottom:0;">Discovery & Filing Tracker</div>
+                        <button onclick="addRow('lit-body')" class="add-btn no-print">+ Add Task</button>
+                    </div>
+                    <table class="treat-table w-full">
+                        <thead><tr><th width="200">Task Type</th><th width="200">Party Involved</th><th width="150">Due Date</th><th width="150">Status</th><th width="190" class="no-print">Document</th><th width="40"></th></tr></thead>
+                        <tbody id="lit-body"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- ADR (Alternative Dispute Resolution): mediations, arbitrations and settlement conferences, pre-suit or in a lawsuit.
+                 Saved by id (data-keyed rows, case-sections.js); the line above the list is worked out from them (not saved). -->
+            <div id="pane-adr" class="tab-pane">
+                <div class="pdf-card shadow-lg border-l-8 border-violet-600">
+                    <div class="flex justify-between items-center mb-2">
+                        <div class="section-head" style="margin-bottom:0;background:#f5f3ff;color:#6d28d9;">ADR: Mediation &amp; Arbitration</div>
+                        <button onclick="addAdr()" class="add-btn no-print">+ Add ADR</button>
+                    </div>
+                    <div id="adr-summary" class="no-print"></div>
+                    <div id="kx-adr" data-keyed="rows" class="space-y-4"></div>
+                </div>
+            </div>
+
+            <div id="pane-finance" class="tab-pane">
+                <div class="pdf-card border-l-8 border-orange-500">
+                    <div class="flex justify-between items-center mb-6">
+                        <div class="section-head" style="margin-bottom:0;">Case Costs</div>
+                        <button onclick="addRow('fin-body')" class="add-btn no-print">+ Add Entry</button>
+                    </div>
+                    <table class="treat-table w-full">
+                        <thead><tr><th width="150">Date</th><th width="200">Assigned To</th><th>Expense ID / Description</th><th width="150">Amount</th><th width="40"></th></tr></thead>
+                        <tbody id="fin-body"></tbody>
+                    </table>
+                </div>
+                <div class="pdf-card bg-blue-50 mt-4 flex justify-between items-center">
+                    <span class="font-black uppercase text-blue-700 text-xs">Total Case Costs</span>
+                    <span id="exp-total" class="text-2xl font-black text-blue-700 mono">$ 0.00</span>
+                </div>
+            </div>
+
+            <div id="pane-docs" class="tab-pane">
+                <div class="pdf-card border-l-8 border-orange-500">
+                    <div class="section-head">Documents</div>
+                    <div class="grid grid-cols-3 md:grid-cols-5 lg:grid-cols-9 gap-3 mb-4 no-print">
+                        <button onclick="addDocument('Intake Documents')" class="hub-btn">Intake</button>
+                        <button onclick="addDocument('Medical Records')" class="hub-btn">Medical</button>
+                        <button onclick="addDocument('Police Report')" class="hub-btn">Police</button>
+                        <button onclick="addDocument('Case Files')" class="hub-btn">Case Files</button>
+                        <button onclick="addDocument('Invoices')" class="hub-btn">Invoices</button>
+                        <button onclick="addDocument('Bills')" class="hub-btn">Bills</button>
+                        <button onclick="addDocument('Property Damage')" class="hub-btn">PD</button>
+                        <button onclick="addDocument('Litigation Documents')" class="hub-btn">Litigation</button>
+                        <button onclick="addDocument('Others')" class="hub-btn">Others</button>
+                    </div>
+                    <div id="doc-drop" class="doc-drop no-print" ondragover="docDragOver(event)" ondragleave="docDragLeave(event)" ondrop="docDrop(event)">
+                        <b>⬆ Drag &amp; drop files here</b> — each file becomes a document row under the category picked below (or drop a file on a row's Upload button).
+                        <div class="doc-drop-cats" id="doc-drop-cats"></div>
+                    </div>
+                    <table class="treat-table w-full">
+                        <thead><tr><th width="200">Category</th><th>Summary</th><th width="150" class="no-print">Attachment</th><th width="40"></th></tr></thead>
+                        <tbody id="doc-body"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="pane-notes" class="tab-pane">
+                <div class="pdf-card border-l-8 border-orange-500">
+                    <div class="flex justify-between items-center mb-6"><div class="section-head" style="margin-bottom:0;">Case Notes</div><button onclick="addRow('note-body')" class="add-btn no-print">+ Add Case Note</button></div>
+                    <table class="treat-table w-full">
+                        <thead><tr><th width="150">Date</th><th width="200">Staff Member</th><th>Note Content</th><th width="40"></th></tr></thead>
+                        <tbody id="note-body"></tbody>
+                    </table>
+                </div>
+            </div>
+            <div id="pane-tasks" class="tab-pane">
+                <div class="pdf-card border-l-8 border-orange-500">
+                    <div class="flex justify-between items-center mb-6"><div class="section-head" style="margin-bottom:0;">Action Item Log</div><button onclick="addRow('task-body')" class="add-btn no-print">+ Add Task</button></div>
+                    <table class="treat-table w-full">
+                        <thead><tr><th width="150">Date</th><th width="200">Staff Assigned</th><th>Task Description</th><th width="40"></th></tr></thead>
+                        <tbody id="task-body"></tbody>
+                    </table>
+                </div>
+            </div>
+            <!-- New case sections. They sit after every older section in the page on purpose, and each saves
+                 by id ([data-keyed], see keyed sections in app.js), so cases saved before they existed load unchanged. -->
+            <div id="pane-parties" class="tab-pane">
+                <div class="pdf-card border-l-8 border-orange-500">
+                    <div class="flex justify-between items-center mb-3 flex-wrap gap-2">
+                        <div class="section-head" style="margin-bottom:0;">Parties Involved</div>
+                        <div class="flex gap-2 flex-wrap no-print">
+                            <button onclick="addParty('Passenger')" class="add-btn">+ Passenger</button>
+                            <button onclick="addParty('At-Fault Party')" class="add-btn">+ At-Fault Party</button>
+                            <button onclick="addParty('Witness')" class="add-btn">+ Witness</button>
+                            <button onclick="addParty('Other')" class="add-btn">+ Other</button>
+                        </div>
+                    </div>
+                    <div id="parties-summary" class="kx-summary no-print"></div>
+                    <div id="kx-parties" data-keyed="rows" class="space-y-3"></div>
+                </div>
+            </div>
+            <div id="pane-wages" class="tab-pane">
+                <div class="pdf-card border-l-8 border-emerald-500">
+                    <div class="section-head" style="background:#ecfdf5;color:#047857;">Lost Wages</div>
+                    <div id="kx-wages" data-keyed oninput="calcWages()" onchange="calcWages()">
+                        <div class="grid grid-cols-3 gap-6 mb-6">
+                            <div><label>Employer</label><div contenteditable="true" data-k="employer" data-ph="Employer name" data-fmt="name"></div></div>
+                            <div><label>Position / Title</label><div contenteditable="true" data-k="position-title" data-ph="Job title"></div></div>
+                            <div><label>Employer Contact (HR / Payroll)</label><div contenteditable="true" data-k="employer-contact-hr-payroll" data-ph="Name, phone, email"></div></div>
+                            <div><label>Pay Type</label><select class="prof-input" data-k="pay-type" data-w="type"><option>N/A</option><option>Hourly</option><option>Salary (annual)</option><option>Self-Employed</option><option>Commission</option></select></div>
+                            <div><label>Rate of Pay</label><div contenteditable="true" data-k="rate-of-pay" data-w="rate" data-ph="$ 0.00" data-fmt="currency"></div></div>
+                            <div><label>Hours per Week</label><div contenteditable="true" data-k="hours-per-week" data-w="hours" data-ph="e.g. 40"></div></div>
+                            <div><label>Off Work From</label><div contenteditable="true" data-k="off-work-from" data-ph="MM/DD/YYYY" data-fmt="date"></div></div>
+                            <div><label>Returned to Work</label><div contenteditable="true" data-k="returned-to-work" data-ph="MM/DD/YYYY" data-fmt="date"></div></div>
+                            <div><label>Work Days Missed</label><div contenteditable="true" data-k="work-days-missed" data-w="days" data-ph="e.g. 12"></div></div>
+                            <div><label>Doctor's Off-Work Note</label><select class="prof-input" data-k="doctor-s-off-work-note"><option>Pending</option><option>Received</option><option>Not needed</option><option>Not available</option></select></div>
+                            <div><label>Wage Verification</label><select class="prof-input" data-k="wage-verification"><option>Not requested</option><option>Requested from employer</option><option>Received</option><option>Sent to adjuster</option></select></div>
+                            <div><label>Lost Wages Claimed</label><div contenteditable="true" data-k="lost-wages-claimed" data-ph="$ 0.00" data-fmt="currency" class="font-black text-emerald-700"></div></div>
+                        </div>
+                        <label>Notes</label><div contenteditable="true" data-k="notes" data-ph="PTO used, light duty offered, pay stubs or tax returns received…" class="multiline-field min-h-[100px] text-sm italic leading-relaxed text-slate-600"></div>
+                    </div>
+                    <div id="wages-estimate" class="kx-calc no-print"></div>
+                </div>
+                <!-- 🦺 Workers' Compensation: when the client was hurt on the job (or driving for work), WC pays medical and part of the
+                     wages, and the WC carrier holds a lien on the injury settlement. Saved by id (data-keyed), so it moves nothing. -->
+                <div class="pdf-card border-l-8 border-amber-500 kx-wc-card">
+                    <div class="section-head">Workers' Compensation</div>
+                    <div id="kx-wc" data-keyed>
+                        <div class="grid grid-cols-3 gap-6 mb-6">
+                            <div><label>Work-Related Injury?</label><select class="prof-input" data-k="wc-work-related"><option>Unknown — ask the client</option><option>No</option><option>Yes — on the job</option><option>Yes — driving for work</option></select></div>
+                            <div><label>WC Claim Status</label><select class="prof-input" data-k="wc-status"><option>No claim</option><option>Reported to employer</option><option>Claim filed</option><option>Accepted</option><option>Denied</option><option>Disputed / hearing set</option><option>Settled</option><option>Closed</option></select></div>
+                            <div><label>Reported to Employer On</label><div contenteditable="true" data-k="wc-reported-on" data-ph="MM/DD/YYYY" data-fmt="date"></div></div>
+                            <div><label>WC Carrier</label><div contenteditable="true" data-k="wc-carrier" data-ph="Carrier or third-party administrator"></div></div>
+                            <div><label>WC Claim #</label><div contenteditable="true" data-k="wc-claim-no" data-ph="Claim number"></div></div>
+                            <div><label>WC Adjuster</label><div contenteditable="true" data-k="wc-adjuster" data-ph="Name, phone, email"></div></div>
+                            <div><label>Weekly Benefit (TTD / TPD)</label><div contenteditable="true" data-k="wc-weekly-benefit" data-ph="$ 0.00" data-fmt="currency"></div></div>
+                            <div><label>Indemnity Paid to Date</label><div contenteditable="true" data-k="wc-indemnity-paid" data-ph="$ 0.00" data-fmt="currency"></div></div>
+                            <div><label>Medical Paid by WC</label><div contenteditable="true" data-k="wc-medical-paid" data-ph="$ 0.00" data-fmt="currency"></div></div>
+                            <div><label>WC Lien Amount</label><div contenteditable="true" data-k="wc-lien-amount" data-ph="$ 0.00" data-fmt="currency" class="font-black text-amber-700"></div></div>
+                            <div><label>MMI Date</label><div contenteditable="true" data-k="wc-mmi-date" data-ph="MM/DD/YYYY" data-fmt="date"></div></div>
+                            <div><label>Impairment Rating</label><div contenteditable="true" data-k="wc-impairment" data-ph="e.g. 8% whole person"></div></div>
+                            <div><label>WC Attorney</label><select class="prof-input" data-k="wc-attorney"><option>Not known</option><option>Our firm</option><option>Outside WC counsel</option><option>None (client unrepresented)</option></select></div>
+                            <div><label>Lien Notice Sent to WC Carrier</label><select class="prof-input" data-k="wc-lien-notice"><option>Not sent</option><option>Sent</option><option>Lien amount confirmed</option><option>Waived / reduced</option></select></div>
+                        </div>
+                        <label>Notes</label><div contenteditable="true" data-k="wc-notes" data-ph="Who is handling the WC claim, light duty offered, the carrier's lien letter, where the documents are saved…" class="multiline-field min-h-[100px]"></div>
+                    </div>
+                </div>
+            </div>
+            <div id="pane-demand" class="tab-pane">
+                <div class="pdf-card border-l-8 border-blue-600">
+                    <div class="flex justify-between items-center mb-3"><div class="section-head" style="margin-bottom:0;background:#eff6ff;color:#1f3bc0;">Demand Info</div><button onclick="addDemand()" class="add-btn no-print">+ Add Demand</button></div>
+                    <div id="kx-demand" data-keyed="rows" class="space-y-4"></div>
+                </div>
+            </div>
+            <div id="pane-settlement" class="tab-pane">
+                <div class="pdf-card border-l-8 border-green-600">
+                    <div class="section-head" style="background:#f0fdf4;color:#15803d;">BI Settlement (Bodily Injury: the at-fault party's carrier)</div>
+                    <div id="kx-settlement" data-keyed oninput="calcSettlement()" onchange="calcSettlement()">
+                        <div class="grid grid-cols-3 gap-6 mb-6">
+                            <div><label>Settlement Status</label><select class="prof-input" data-k="settlement-status"><option>Not settled</option><option>Negotiating</option><option>Offer received</option><option>Accepted</option><option>Release signed</option><option>Check received</option><option>Disbursed</option></select></div>
+                            <div><label>Settled With (Carrier / Party)</label><div contenteditable="true" data-k="settled-with-carrier-party" data-ph="e.g. State Farm (BI)"></div></div>
+                            <div><label>Date Settled</label><div contenteditable="true" data-k="date-settled" data-ph="MM/DD/YYYY" data-fmt="date"></div></div>
+                            <div><label>Gross Settlement</label><div contenteditable="true" data-k="gross-settlement" data-s="gross" data-ph="$ 0.00" data-fmt="currency" class="font-black text-green-700"></div></div>
+                            <div><label>Attorney Fee %</label><select class="prof-input" data-k="attorney-fee" data-s="pct"><option value="33.33">33⅓%</option><option value="40">40%</option><option value="25">25%</option><option value="35">35%</option><option value="0">Other / none</option></select></div>
+                            <div><label>Case Costs</label><div contenteditable="true" data-k="case-costs" data-s="costs" data-ph="$ 0.00" data-fmt="currency"></div></div>
+                            <div><label>Medical Liens / Payoffs</label><div contenteditable="true" data-k="medical-liens-payoffs" data-s="liens" data-ph="$ 0.00" data-fmt="currency"></div></div>
+                            <div><label>Release Signed</label><div contenteditable="true" data-k="release-signed" data-ph="MM/DD/YYYY" data-fmt="date"></div></div>
+                            <div><label>Check Received / Disbursed</label><div contenteditable="true" data-k="check-received-disbursed" data-ph="MM/DD/YYYY" data-fmt="date"></div></div>
+                        </div>
+                        <label>Offer &amp; Counter History</label><div contenteditable="true" data-k="offer-and-counter-history" data-ph="MM/DD — Offer $… (adjuster) · MM/DD — Counter $… (attorney)…" class="multiline-field min-h-[90px] text-sm leading-relaxed text-slate-600"></div>
+                        <label>Notes</label><div contenteditable="true" data-k="notes" data-ph="Conditions, Medicare/Medicaid clearance, structured payments…" class="multiline-field min-h-[70px] text-sm italic leading-relaxed text-slate-600"></div>
+                    </div>
+                    <div id="settlement-calc" class="kx-calc"></div>
+                </div>
+                <div class="pdf-card border-l-8 border-blue-600">
+                    <div class="section-head" style="background:#eff6ff;color:#1f3bc0;">UM / UIM Settlement (the client's own policy)</div>
+                    <div id="kx-settlement-um" data-keyed oninput="calcSettlement()" onchange="calcSettlement()">
+                        <div class="grid grid-cols-3 gap-6 mb-6">
+                            <div><label>Coverage</label><select class="prof-input" data-k="coverage"><option>UM (uninsured)</option><option>UIM (underinsured)</option></select></div>
+                            <div><label>Settlement Status</label><select class="prof-input" data-k="settlement-status"><option>Not settled</option><option>Negotiating</option><option>Offer received</option><option>Accepted</option><option>Release signed</option><option>Check received</option><option>Disbursed</option></select></div>
+                            <div><label>Settled With (Carrier / Party)</label><div contenteditable="true" data-k="settled-with-carrier-party" data-ph="e.g. GEICO (client's UM/UIM)"></div></div>
+                            <div><label>Date Settled</label><div contenteditable="true" data-k="date-settled" data-ph="MM/DD/YYYY" data-fmt="date"></div></div>
+                            <div><label>Gross Settlement</label><div contenteditable="true" data-k="gross-settlement" data-s="gross" data-ph="$ 0.00" data-fmt="currency" class="font-black text-blue-700"></div></div>
+                            <div><label>Attorney Fee %</label><select class="prof-input" data-k="attorney-fee" data-s="pct"><option value="33.33">33⅓%</option><option value="40">40%</option><option value="25">25%</option><option value="35">35%</option><option value="0">Other / none</option></select></div>
+                            <div><label>Case Costs</label><div contenteditable="true" data-k="case-costs" data-s="costs" data-ph="$ 0.00" data-fmt="currency"></div></div>
+                            <div><label>Medical Liens / Payoffs</label><div contenteditable="true" data-k="medical-liens-payoffs" data-s="liens" data-ph="$ 0.00" data-fmt="currency"></div></div>
+                            <div><label>Release Signed</label><div contenteditable="true" data-k="release-signed" data-ph="MM/DD/YYYY" data-fmt="date"></div></div>
+                            <div><label>Check Received / Disbursed</label><div contenteditable="true" data-k="check-received-disbursed" data-ph="MM/DD/YYYY" data-fmt="date"></div></div>
+                        </div>
+                        <label>Offer &amp; Counter History</label><div contenteditable="true" data-k="offer-and-counter-history" data-ph="MM/DD — Offer $… (adjuster) · MM/DD — Counter $… (attorney)…" class="multiline-field min-h-[90px] text-sm leading-relaxed text-slate-600"></div>
+                        <label>Notes</label><div contenteditable="true" data-k="notes" data-ph="Conditions, Medicare/Medicaid clearance, structured payments…" class="multiline-field min-h-[70px] text-sm italic leading-relaxed text-slate-600"></div>
+                    </div>
+                    <div id="settlement-calc-um" class="kx-calc"></div>
+                </div>
+                <!-- the Insurance tab's additional settlements (worked out there, never typed here) -->
+                <div id="settlement-extra"></div>
+                <div id="settlement-total" class="kx-calc" style="background:#0f1b4d;color:#fff;"></div>
+            </div>
+
+            <!-- Firm Calendar (firm-calendar.js fills it). Not part of the saved case: no .pdf-card,
+                 no select/contenteditable, and data-free-edit keeps it typeable on view-only library cases. -->
+            <div id="pane-calendar" class="tab-pane no-print" data-free-edit></div>
+            <!-- Time & billing (time-tracker.js fills it). Same rules as the Calendar tab. -->
+            <div id="pane-time" class="tab-pane no-print" data-free-edit></div>
+
+        </div>
+        <!-- The open case's actions, always at the bottom of the screen (app.js). Outside #capture-area, so it's
+             never part of a saved case or a case preview. Buttons only: nothing here is saved by position. -->
+        <div id="case-actions-bar" class="no-print" role="toolbar" aria-label="Case actions">
+            <!-- (no ✕ Close key here: the ✕ at the case's top right corner closes it) -->
+            <!-- the case's own keys on the left (its summary, archive, discard, save); the clock and the way out on the right (#classification-bar,
+                 shown in this bottom row by the layout: it stays first in the page, as the case's dropdowns are counted from the top) -->
+            <button id="download-summary-btn" type="button" onclick="requestDownload()" class="cab-btn cab-summary" title="Download Case Summary (PDF)">📄 <span class="lbl">Case Summary</span></button>
+            <button id="cab-archive" type="button" class="cab-btn cab-archive" onclick="archiveCaseAsDraft()" title="Save as a draft, with no Case ID yet">🗄 Archive</button>
+            <button id="cab-discard" type="button" class="cab-btn cab-discard" onclick="discardCase()">🗑 Discard Case</button>
+            <span id="autosave-indicator" class="cab-note" aria-live="polite"></span>
+            <!-- one key for both: 💾 Save Case for a new case or a draft (it gets its Case ID), ⟳ Update Case once a saved case
+                 is open (app.js saveOrUpdateCase; the label follows the case: paintSaveKey) -->
+            <button id="cab-save" type="button" class="cab-btn cab-save" onclick="saveOrUpdateCase()">💾 Save Case</button>
+        </div>
+    </main>
+    </div>
+
+    <!-- ===== AUTH GATE: LOGIN / REGISTER ===== -->
+    <div id="auth-gate" class="no-print">
+        <div class="auth-box">
+            <div class="auth-brand">
+                <div id="auth-seal" style="height:40px;box-sizing:border-box;overflow:hidden;flex-shrink:0;"></div>
+                <div>
+                    <h1>CASEVINE<sup class="tm">™</sup></h1>
+                    <span>Virtual Circle · Training Interface Access</span>
+                </div>
+            </div>
+
+            <!-- The three sign-in views are forms of their own (never submitted: their buttons and Enter do the work), so a
+                 name the browser fills in here stays here, not in the case search bar or the other boxes on the page. -->
+            <!-- LOGIN VIEW -->
+            <form id="auth-login-view" onsubmit="return false" novalidate>
+                <div class="portal-tabs">
+                    <div class="portal-tab active" id="portal-tab-trainee" onclick="switchPortalTab('Trainee')">Trainee Portal</div>
+                    <div class="portal-tab" id="portal-tab-admin" onclick="switchPortalTab('Admin')">Admin Portal</div>
+                </div>
+                <div id="auth-login-msg" class="auth-msg"></div>
+                <div class="auth-field login-username-field"><label>Username</label><input type="text" id="login-username" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Enter your username"></div>
+                <div class="auth-field login-trainer-field"><label>Your name</label><input type="text" id="login-trainer-name" autocomplete="name" maxlength="60" placeholder="First and last name"><p class="auth-hint">Trainers: your name and the admin password sign you in as yourself. No registration needed. Leave it blank for the Master Account.</p></div>
+                <div class="auth-field login-password-field"><label id="login-password-label" for="login-password">Admin password</label><input type="password" id="login-password" autocomplete="off" placeholder="Enter the admin password"></div>
+                <button type="button" class="auth-submit" onclick="attemptLogin()">Log In</button>
+                <div class="auth-switch auth-register-link">No account yet? <a onclick="showRegisterView()">Register here</a></div>
+            </form>
+
+            <!-- REGISTER VIEW -->
+            <form id="auth-register-view" class="hidden" onsubmit="return false" novalidate>
+                <p class="auth-guest-lead" id="auth-register-intro">New trainee? Register once so your trainer can follow your work. After your trainer approves it, open CASEVINE from the Virtual Circle Training Portal.</p>
+                <div id="auth-register-msg" class="auth-msg"></div>
+                <!-- Three fields only (functions/api/register.js): no email, start date or password. Trainees sign in with
+                     just their username (the Batch ID stays on the account); an Admin can change a trainee's Batch ID later (Registrations / Users tabs). -->
+                <div class="auth-field"><label for="reg-fullname">Full Name</label><input type="text" id="reg-fullname" autocomplete="off" maxlength="60" data-allow="name" placeholder="e.g., Juan P. Dela Cruz"></div>
+                <div class="auth-field"><label for="reg-batchid">Batch ID</label><input type="text" id="reg-batchid" autocomplete="off" maxlength="24" data-allow="batch" placeholder="e.g., B100526"><p class="auth-hint">B and the date your batch started (MMDDYY), e.g. B100526. Your trainer gives it to you. You only type it here: after that you sign in with your username.</p></div>
+                <div class="auth-field"><label for="reg-username">Username</label><input type="text" id="reg-username" autocomplete="off" maxlength="30" data-allow="alnum-underscore" placeholder="Choose a username"></div>
+                <!-- Not a field any more (only trainees register), but it stays: cases are saved with every <select> on the
+                     page by position (posSels in app.js), this one included, so removing it would shift every saved case. -->
+                <select id="reg-usertype" hidden aria-hidden="true" tabindex="-1"><option value="Trainee">Trainee</option></select>
+                <button type="button" class="auth-submit" onclick="submitRegistration()">Submit Registration</button>
+                <div class="auth-switch">Already have an account? <a onclick="showLoginView()">Back to log in</a></div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===== TRAINEE DASHBOARD (per-user automated review feed — full page) ===== -->
+    <div id="trainee-dashboard-page" class="no-print">
+        <div class="mc-header">
+            <div>
+                <h2 id="trainee-dash-title">My Dashboard</h2>
+                <div class="sub" id="trainee-dash-sub">Automated Case Review</div>
+            </div>
+            <div style="display:flex; gap:10px; align-items:center;">
+                <button id="trainer-roster-back-btn" class="portal-toggle-btn" style="display:none;" onclick="showTrainerRoster()">← Back to Roster</button>
+                <select id="trainee-dash-picker" style="display:none; padding:8px 10px; border-radius:6px; border:none; font-size:11px; font-weight:700;" onchange="loadTraineeDashboard(this.value)"></select>
+                <button class="portal-toggle-btn" onclick="closeTraineeDashboard()">⇄ Back to Case Workspace</button>
+            </div>
+        </div>
+        <div class="mc-body">
+            <div id="trainer-roster-container" style="display:none;">
+                <table class="roster-table">
+                    <thead>
+                        <tr>
+                            <th></th>
+                            <th>Trainee</th>
+                            <th>Cases</th>
+                            <th>Last Active</th>
+                            <th>Completeness Trend</th>
+                            <th>Writing Quality Trend</th>
+                        </tr>
+                    </thead>
+                    <tbody id="trainer-roster-body"></tbody>
+                </table>
+                <div id="trainer-roster-empty" style="display:none; font-size:12px; color:#9a9fb8; padding:20px 0;">No trainees registered yet.</div>
+            </div>
+            <div id="trainee-dash-empty" style="display:none; font-size:12px; color:#9a9fb8;">No case reviews yet — a review is generated automatically each time a case is saved.</div>
+            <div id="trainee-dash-list"></div>
+        </div>
+    </div>
+
+    <!-- ===== MASTER CONTROL (Admin Master Control — full page) ===== -->
+    <div id="master-control-page" class="no-print">
+        <div class="mc-header">
+            <div>
+                <h2>Master Control</h2>
+                <div class="sub" id="admin-dash-session">Administrator Session</div>
+            </div>
+            <div style="display:flex; gap:10px;">
+                <button class="portal-toggle-btn" onclick="exitMasterControl()">⇄ Back to Case Workspace</button>
+                <button class="portal-toggle-btn" style="background:rgba(185,28,28,0.35); border-color:#b91c1c;" onclick="logoutSession()">Log Out</button>
+            </div>
+        </div>
+        <div class="mc-tabs">
+            <button class="mc-tab" onclick="showAdminDashTab('registrations')">Registrations <span id="reg-pending-badge"></span></button>
+            <button class="mc-tab active" onclick="showAdminDashTab('monitoring')">Monitoring</button>
+        </div>
+        <div class="mc-body">
+
+            <!-- REGISTRATIONS (pending only) -->
+            <div class="mc-pane" id="admin-dash-registrations">
+                <p style="font-size:11px;color:#5b6178;margin-bottom:14px;">Pending registrations submitted from the login screen. Approve to move an account into the <b>Users</b> tab and issue its Batch ID.</p>
+                <div id="registrations-list"></div>
+            </div>
+
+            <!-- MONITORING (live sessions + Server Logs) -->
+            <div class="mc-pane active" id="admin-dash-monitoring">
+                <!-- 🟢 who is on, in the standard look: a header, tiles, filters and a card per person (app.js renderMonitoringOnline) -->
+                <div class="mon-hero">
+                    <div><h3>🟢 Trainees Online</h3>
+                    <p>Live view of who is signed in and working right now. Click a person to view their latest saved (or autosaved) case, read-only; 👁 Watch live follows a trainee's screen.</p></div>
+                </div>
+                <div class="mon-stats" id="monitoring-stats"></div>
+                <div class="mon-chips" id="monitoring-chips" role="group" aria-label="Show">
+                    <button type="button" class="on" data-mon="all">All</button><button type="button" data-mon="online">Online now</button><button type="button" data-mon="Trainee">Trainees</button><button type="button" data-mon="Admin">Admins</button>
+                    <input type="search" id="monitoring-search" placeholder="Search a name or @username" aria-label="Search people">
+                </div>
+                <div id="monitoring-online-list"></div>
+
+                <div class="mc-section-title">🗄 Server Logs</div>
+                <p style="font-size:11px;color:#5b6178;margin-bottom:14px;">Log-ins, log-outs, pauses, pings and revocations, with duration where applicable.</p>
+                <div class="admin-tile" style="cursor:pointer;" onclick="openServerLogs()" onkeydown="if(event.key==='Enter')openServerLogs()" tabindex="0" role="button">
+                    <h4>Server Logs</h4>
+                    <p style="font-size:12px;color:var(--navy);font-weight:700;margin:0;">Click to view the full activity record &rarr;</p>
+                </div>
+            </div>
+
+            <!-- (Overview, Users, Case Logs, Broadcast & Ping and Access Control were removed: sign-in, users,
+                 announcements and pausing are run from the Virtual Circle Training Portal) -->
+        </div>
+    </div>
+
+    <!-- ===== PAUSE OVERLAY (site frozen, nobody logged out) ===== -->
+    <div id="pause-overlay">
+        <div style="font-size:40px;">⏸</div>
+        <h2 class="serif" style="margin:14px 0 4px;">Activity Paused by Administrator</h2>
+        <p class="mono" style="font-size:11px; color:#d3d0e6; max-width:360px;">Your session and progress are safe. This screen will disappear automatically the moment an administrator resumes activity.</p>
+    </div>
+
+    <!-- ===== ALERT OVERLAY (full-screen, separate from ticker announcement) ===== -->
+    <div id="alert-overlay">
+        <div class="alert-box">
+            <span class="alert-tag">⚠ ALERT</span>
+            <img id="alert-overlay-image" class="alert-image" style="display:none;">
+            <div class="alert-text" id="alert-overlay-text"></div>
+            <button class="alert-dismiss" onclick="dismissAlertLocally()">Dismiss</button>
+        </div>
+    </div>
+
+    <!-- ===== INACTIVITY REMINDER / AUTO-ARCHIVE MODAL ===== -->
+    <div class="modal-overlay no-print" id="auto-archive-modal" style="z-index:2500;">
+        <div class="modal-box">
+            <h2 class="serif">⚠ Still There?</h2>
+            <div class="sub mono">Data Protection Safeguard</div>
+            <p style="font-size:12px; color:#4a5070; margin-bottom:14px; line-height:1.5;">
+                No activity has been detected on this case for 5 minutes. Let us know what you'd like to do — otherwise this case will be automatically archived to the Case Repository as a draft.
+            </p>
+            <p style="font-size:12px; color:#0f1b4d; font-weight:800; margin-bottom:16px;">
+                Auto-archiving in <span id="auto-archive-countdown" style="color:var(--classified-red); font-family:'Plus Jakarta Sans','Courier New',monospace; font-size:16px;">30</span> seconds if no response...
+            </p>
+            <div class="modal-btn-row" style="flex-direction:column;">
+                <button class="btn-primary" onclick="continueEditing()">Continue</button>
+                <button class="btn-ghost" onclick="archiveFromInactivityPrompt()">Archive Case (Save as Draft)</button>
+                <button class="btn-ghost" style="color:var(--classified-red);" onclick="startNewCaseFromInactivityPrompt()">Start a New Case</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== MONITOR CASE MODAL (Admin > Monitoring > click a trainee) ===== -->
+    <div class="modal-overlay no-print" id="monitor-case-modal" style="z-index:2950;">
+        <div class="modal-box wide" style="max-height:80vh; display:flex; flex-direction:column;">
+            <h2 class="serif" id="monitor-case-title">Latest Saved Case</h2>
+            <div class="sub mono">Read-only — last saved / autosaved version</div>
+            <div id="monitor-case-meta"></div>
+            <div id="monitor-case-body" style="overflow-y:auto; flex:1;"></div>
+            <div class="modal-btn-row">
+                <button class="btn-ghost" onclick="closeMonitorCase()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== SERVER LOGS MODAL (Admin > Monitoring > Server Logs) ===== -->
+    <div class="modal-overlay no-print" id="server-logs-modal" style="z-index:2960;">
+        <div class="modal-box wide" style="max-height:80vh; display:flex; flex-direction:column;">
+            <h2 class="serif">Server Logs</h2>
+            <div class="sub mono">Log-ins, log-outs, pauses, pings &amp; revocations</div>
+            <div id="server-logs-list" style="overflow-y:auto; flex:1;"></div>
+            <div class="modal-btn-row">
+                <button class="btn-ghost" onclick="closeServerLogs()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== CASE VERSIONS MODAL (Admin > Case Logs > See Previous Versions) ===== -->
+    <div class="modal-overlay no-print" id="case-versions-modal" style="z-index:2965;">
+        <div class="modal-box wide" style="max-height:80vh; display:flex; flex-direction:column;">
+            <h2 class="serif" id="case-versions-title">Previous Versions</h2>
+            <div class="sub mono">Read-only — snapshot at time of each save</div>
+            <div id="case-versions-list" style="overflow-y:auto; flex:1;"></div>
+            <div class="modal-btn-row">
+                <button class="btn-ghost" onclick="closeCaseVersions()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== CASE VERSION / FULL CASE VIEW MODAL (read-only) ===== -->
+    <div class="modal-overlay no-print" id="case-logs-view-modal" style="z-index:2970;">
+        <div class="modal-box wide" style="max-height:80vh; display:flex; flex-direction:column;">
+            <h2 class="serif" id="case-logs-view-title">View Case</h2>
+            <div class="sub mono" id="case-logs-view-sub">Read-only</div>
+            <div id="case-logs-view-meta"></div>
+            <div id="case-logs-view-body" style="overflow-y:auto; flex:1;"></div>
+            <div class="modal-btn-row">
+                <button class="btn-ghost" onclick="closeCaseLogsView()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== DOWNLOAD CONFIRMATION MODAL ===== -->
+    <div class="modal-overlay no-print" id="download-confirm-modal">
+        <div class="modal-box">
+            <h2 class="serif">Confirm Copy Production</h2>
+            <div class="sub mono">Detected from your logged-in account</div>
+            <div id="download-confirm-error" style="display:none;color:var(--classified-red);font-size:11px;font-weight:700;margin-bottom:8px;">Please complete both fields.</div>
+            <label>Full Name</label>
+            <div id="dl-fullname" class="mono" style="font-weight:800;padding:8px 0 4px;">&mdash;</div>
+            <label>Batch ID</label>
+            <div id="dl-batchid" class="mono" style="font-weight:800;padding:8px 0 4px;">&mdash;</div>
+            <p style="font-size:10px;color:#9a9fb8;margin:6px 0 0;">Date &amp; time this copy is produced (auto-generated): <b id="dl-date-preview" class="mono"></b></p>
+            <div class="modal-btn-row">
+                <button class="btn-ghost" onclick="closeDownloadConfirm()">Cancel</button>
+                <button class="btn-primary" onclick="confirmDownload()">Confirm & Download</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+  <script src="portal.js"></script>
+    <script src="mock-cases.js"></script>
+    <!-- the Training Library's mock photos: drawn from each file (case-photos.js), or realistic once an Admin has made one in the file itself (library-photos.js) -->
+    <script src="case-photos.js"></script>
+    <script src="library-photos.js"></script>
+    <script src="call-packs.js"></script>
+    <script src="training-library.js"></script>
+    <script src="library-pdf.js"></script>
+    <script src="live-call.js"></script>
+    <script src="call-voice.js"></script>
+    <script src="case-fit.js"></script>
+    <!-- phones: the sidebar becomes a drawer (☰), wide tables in windows scroll sideways (styles.css "PHONES") -->
+    <script src="phone-layout.js"></script>
+    <script src="client-id.js"></script>
+    <script src="front-desk-drill.js"></script>
+    <script src="case-library.js"></script>
+    <script src="intake-folder.js"></script>
+    <!-- 📇 Contacts: the small Search contacts bar under the case header's Search cases pops up a contact's card
+         (medical providers, adjusters, opposing counsel, clients, others in the case files) -->
+    <script src="connected-cases.js"></script>
+    <script src="contacts.js"></script>
+    <script src="case-sections.js"></script>
+    <script src="case-alerts.js"></script>
+    <script src="case-dates.js"></script>
+    <script src="pd-photos.js"></script>
+    <script src="practice-cleanup.js"></script>
+    <script src="intake-form.js"></script>
+    <script src="firm-calendar.js"></script>
+    <script src="docket-grader.js"></script>
+    <script src="time-tracker.js"></script>
+    <!-- ☁ Google Drive backup of the open case's files (the Doc Hub tab; /api/drive-backup) -->
+    <script src="drive-backup.js"></script>
+    <!-- 🧭 the Blueprint's decks and PDFs. No button in the CMS: the Main Portal's 🧭 Blueprint page
+         opens them with ?admin=1#/blueprint.
+         blueprint-content.js is CASEVINE's slides; tvc-blueprint.js is the same file on every Virtual Circle platform. -->
+    <script src="blueprint-content.js"></script>
+    <script src="tvc-blueprint.js"></script>
+    <script src="guest-access.js"></script>
+    <script src="module-back.js"></script>
+    <script src="monitor-cleanup.js"></script>
+    <!-- live view: Admins watch a trainee's screen as they work (Master Control → Monitoring → 👁 Watch live) -->
+    <script src="live-view.js"></script>
+    <!-- a new version of the site: open pages load it at a quiet moment -->
+    <script src="course-bridge.js"></script>
+    <script src="cms-update.js"></script>
+<script src="/js/show-password.js?v=1"></script>
+<script src="/js/tvc-footer.js"></script>
+    <!-- 🔄 Refresh everyone's Portal and programs: site-config.js loads the Portal's refresh script (PORTAL_URL + PORTAL_REFRESH_SCRIPT) when a Portal is set -->
+</body>
+</html>
