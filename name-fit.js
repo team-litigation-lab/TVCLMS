@@ -1,5 +1,5 @@
 // 📏 Every track's name on one line, the whole name shown: Virtual Circle Training Hub's cards are narrower in some sets (Beyond-Legal
-// Skills is five across), and a long name ("Executive/Personal Assistant Track") wrapped onto two lines that a short window,
+// Skills is five across), and a long name ("Executive/Personal Assistant Suite") wrapped onto two lines that a short window,
 // or a browser whose font sets a little taller, then cut off at the card's top. Now each name stays on one line, and a
 // name too long for its card has its type stepped down just enough to fit (never below 12px; every name in a set at one size), measured in the browser with
 // its own font, so it fits whatever that font is. Runs after the cards are drawn (they are redrawn, so it watches) and on

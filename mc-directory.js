@@ -14,11 +14,14 @@
         { id: 'system', title: '4 · System', note: 'site-wide switches' }
     ];
     // go: a Master Control panel (mc), a workspace view (view), a function name (fn) or a page (href)
+    // Each feature's emoji is drawn as the platform's line icon (PortalNav.icon); the emoji itself only where portal-nav.js isn't loaded.
+    const ICON_OF = {"📝": "file", "🎬": "video", "🎓": "grad", "📚": "book", "🛰": "satellite", "🟢": "dot", "🗂": "briefcase", "📢": "megaphone", "🤖": "bot", "🔐": "lock", "🧭": "compass", "🔒": "lock", "📋": "clipboard", "🕘": "clock", "📈": "trend", "📊": "chart", "🤝": "user-plus", "🔑": "key", "👥": "users"};
+    const ico = (e) => (typeof PortalNav !== 'undefined' && PortalNav.icon && ICON_OF[e]) ? PortalNav.icon(ICON_OF[e]) : e + ' ';
     const FEATURES = [
         // 👥 Log-in Approvals, Program Access & Requests and Users & Accounts are one job and one menu entry (people-access.js), so one row
         { g: 'people', id: 'people', icon: '👥', name: 'People & Access', go: { fn: 'openPeople' },
           stat: () => { const a = Number((document.getElementById('admin-stat-pending') || {}).textContent) || 0, b = Number((document.getElementById('access-req-badge-side') || {}).textContent) || 0;
-              return a + b ? `<b style="color:#6d28d9">${a + b} waiting</b>` : count('admin-stat-total-users', 'accounts'); },
+              return a + b ? `<b style="color:#5b3fc4">${a + b} waiting</b>` : count('admin-stat-total-users', 'accounts'); },
           what: 'The dashboard, log-in approvals, who can open which program (with access requests) and every account, and the site lock and admin password check: one place, four tabs.',
           steps: ['📝 Log-in Approvals: new sign-ups. Check the name, email and Onboarding Day, then Approve (the Batch ID is issued) or Deny. + Create account is at the top right.',
                   '🔑 Program Access & Accounts: 🙋 Access Requests are trainees waiting for a program or tool: Approve or Deny.',
@@ -62,9 +65,9 @@
         { g: 'content', id: 'index', hidden: true, icon: '🎓', name: 'Virtual Circle Training Hub', go: { href: '/programs.html' }, stat: () => '',
           what: 'Every program and track, as trainees see it. Approve waiting requests at the top.',
           steps: ['Open Virtual Circle Training Hub.', 'Enter Program opens a program as an admin.', '👁 Switch view shows it exactly as a trainee sees it.'] },
-        { g: 'content', id: 'atlas', icon: '📚', name: 'Virtual Circle Knowledge Vault', go: { href: '/api/launch?tool=kb' }, stat: () => '',
+        { g: 'content', id: 'atlas', icon: '📚', name: 'VAult', go: { href: '/api/launch?tool=kb' }, stat: () => '',
           what: 'The knowledge base: review VA posts and manage articles.',
-          steps: ['Open Virtual Circle Knowledge Vault (you are signed in from here).', 'Review posts waiting for approval.', 'Edit or publish articles.'] },
+          steps: ['Open VAult (you are signed in from here).', 'Review posts waiting for approval.', 'Edit or publish articles.'] },
         // 🛰 Online & Activity, one row: Who's Online and Activity Logs (online-activity.js); their own rows stay, hidden, for each panel's bar and ⓘ How to use
         { g: 'monitor', id: 'online-activity', icon: '🛰', name: 'Online & Activity', go: { fn: 'openOnlineActivity' }, stat: () => count('admin-stat-online', 'online'),
           what: 'Who is signed in right now (and what they are viewing), and the audit trail of uploads, gradings and submissions: one place, two tabs.',
@@ -122,7 +125,7 @@
             if (!rows.length) return '';
             const shut = !q && closed.has(g.id);   // a search shows every match, folded or not
             return `<tr class="ov-grp${shut ? ' shut' : ''}" data-grp="${g.id}" tabindex="0" role="button" aria-expanded="${!shut}"><td colspan="4"><span class="ov-caret" aria-hidden="true">▾</span>${esc(g.title)}<small>${esc(g.note)}</small></td></tr>` + rows.map(f => `<tr class="ov-row" data-g="${g.id}"${shut ? ' hidden' : ''}>
-                <td class="ov-feat">${f.icon} ${esc(f.name)}</td><td class="ov-what">${esc(f.what)}</td><td class="ov-stat" data-stat="${f.id}">${f.stat() || '<span style="color:#94a3b8">—</span>'}</td>
+                <td class="ov-feat">${ico(f.icon)}${esc(f.name)}</td><td class="ov-what">${esc(f.what)}</td><td class="ov-stat" data-stat="${f.id}">${f.stat() || '<span style="color:#94a3b8">—</span>'}</td>
                 <td class="ov-act"><button type="button" class="ov-open" data-open="${f.id}">Open →</button><button type="button" class="ov-info" data-guide="${f.id}" aria-expanded="false" aria-label="How to use ${esc(f.name)}">ⓘ</button></td></tr>`).join('');
         }).join('');
         box.innerHTML = body ? `<table class="ov-dir"><thead><tr><th style="width:22%">Feature</th><th>What it is for</th><th style="width:14%">Live status</th><th style="width:150px;text-align:right">Go</th></tr></thead><tbody>${body}</tbody></table>`
@@ -139,7 +142,7 @@
         closeGuide();
         const g = GROUPS.find(x => x.id === f.g);
         pop.setAttribute('aria-label', 'How to use ' + f.name);
-        pop.innerHTML = `<button type="button" class="x" data-guide-close aria-label="Close">×</button><h4>${f.icon} ${esc(f.name)}</h4>
+        pop.innerHTML = `<button type="button" class="x" data-guide-close aria-label="Close">×</button><h4>${ico(f.icon)}${esc(f.name)}</h4>
             <div class="where">${g ? `Menu: ${esc(g.title)} → ${esc(f.name)}` : 'Not in the menu'}</div><p>${esc(f.what)}</p>
             <ol>${f.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>
             ${f.id === currentPane() ? '' : `<button type="button" class="ov-open" data-open="${f.id}">Open ${esc(f.name)} →</button>`}`;
@@ -160,7 +163,7 @@
         targets.forEach(([el, id]) => {
             const f = byId(id); if (!el || !f || el.querySelector(':scope > .mc-pane-bar')) return;
             const bar = document.createElement('div'); bar.className = 'mc-pane-bar';
-            bar.innerHTML = `<h3>${f.icon} ${esc(f.name)}</h3><button type="button" class="mc-howto" data-guide="${f.id}" aria-expanded="false">ⓘ How to use</button>${id === 'overview' ? '' : '<button type="button" class="mc-home" data-open="overview">🧭 Dashboard</button>'}`;
+            bar.innerHTML = `<h3>${ico(f.icon)}${esc(f.name)}</h3><button type="button" class="mc-howto" data-guide="${f.id}" aria-expanded="false">ⓘ How to use</button>${id === 'overview' ? '' : '<button type="button" class="mc-home" data-open="overview"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2.2 4.8-4.8 2.2 2.2-4.8z"/></svg>Dashboard</button>'}`;
             el.insertBefore(bar, el.firstChild);
         });
     }

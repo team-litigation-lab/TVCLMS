@@ -41,9 +41,9 @@ function page(rows, note) {
 ${note ? `<p style="color:#b45309;font-weight:700;margin:10px 0 0">${esc(note)}</p>` : ''}</div>
 ${rows.length ? `<section class="cr-group"><div class="topic-group-head"><h2>Every platform</h2></div>
 ${rows.map(r => `<div class="cr-panel" style="box-shadow:inset 6px 0 0 ${COLOR[r.v[1]]};padding-left:22px;margin-bottom:12px">
-<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;font-weight:800;color:#1e3a8a"><span>${esc(r.name)}</span><span style="color:${COLOR[r.v[1]]}">${esc(r.v[0])}</span></div>
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;font-weight:800;color:#182a7a"><span>${esc(r.name)}</span><span style="color:${COLOR[r.v[1]]}">${esc(r.v[0])}</span></div>
 <div style="font-size:12.5px;color:#475569;margin-top:4px;overflow-wrap:anywhere">${esc(r.url)}<br>${esc(r.v[2])}</div></div>`).join('')}</section>` : ''}
-<p class="cr-note"><a href="/system.html" style="color:#6d28d9">&larr; Back to System Management</a></p>`,
+<p class="cr-note"><a href="/system.html" style="color:#5b3fc4">&larr; Back to System Management</a></p>`,
         '<script src="/show-password.js?v=1"></script>');
 }
 const html = (body) => new Response(body, { status: 200, headers: { 'Content-Type': 'text/html; charset=UTF-8', 'Cache-Control': 'no-store' } });
@@ -90,9 +90,9 @@ export async function onRequestPost({ request, env }) {
     // the Knowledge Base (it asks the Portal, so this also tests that link)
     jobs.push((async () => {
         const url = courseUrl(env, SSO_TOOLS.kb);
-        if (!url) return { name: 'Virtual Circle Knowledge Vault', url: '', v: ['NOT SET UP', 'warn', 'COURSE_DOMAIN isn\'t set on the Portal.'] };
+        if (!url) return { name: 'VAult', url: '', v: ['NOT SET UP', 'warn', 'COURSE_DOMAIN isn\'t set on the Portal.'] };
         const r = await ask(url + 'api/session', { action: 'admin-login', username: MASTER_USERNAME, password });
-        return { name: 'Virtual Circle Knowledge Vault', url, v: verdict(r, x => x.status === 200 && x.body && x.body.success, []) };
+        return { name: 'VAult', url, v: verdict(r, x => x.status === 200 && x.body && x.body.success, []) };
     })());
     rows.push(...await Promise.all(jobs));
     return out(rows, '');

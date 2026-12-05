@@ -71,7 +71,8 @@ export async function onRequestPost({ request, env }) {
 
     if (usernameChanged) {
         // everything keyed by username moves with it; a table that isn't there is skipped
-        const move = [['trainee_topic_access', 'trainee_username'], ['submissions', 'trainee_username'], ['simulator_results', 'username']];
+        const move = [['trainee_topic_access', 'trainee_username'], ['submissions', 'trainee_username'], ['simulator_results', 'username'],
+            ['trainee_lesson_access', 'trainee_username'], ['suite_access', 'trainee_username'], ['payments', 'username']];
         for (const [table, col] of move) {
             try { await env.TRAINING_DB.prepare(`UPDATE ${table} SET ${col} = ? WHERE ${col} = ?`).bind(set.username, user.username).run(); } catch (e) { /* table not in this database */ }
         }

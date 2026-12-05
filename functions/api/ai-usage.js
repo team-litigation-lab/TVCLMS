@@ -28,6 +28,6 @@ ${rows.map(r => `<tr><td class="nm">${esc(NAMES[r.module] || r.module)}</td><td>
 </tbody></table></div></div></section>
 <section class="cr-group"><div class="topic-group-head"><h2>Last 7 days</h2></div>
 <div class="cr-panel"><div class="cr-scroll"><table class="cr-table"><tbody>${u.week.map(w => `<tr><td class="nm">${esc(w.day)}</td><td>${(w.calls || 0).toLocaleString()} requests</td><td>${(w.tokens || 0).toLocaleString()} tokens</td></tr>`).join('') || '<tr><td>No calls yet.</td></tr>'}</tbody></table></div></div></section>
-<p class="cr-note"><a href="/system.html" style="color:#6d28d9">&larr; Back to System Management</a></p>`);
+<p class="cr-note"><a href="/system.html" style="color:#5b3fc4">&larr; Back to System Management</a></p>`);
     return new Response(html, { status: 200, headers: { 'Content-Type': 'text/html; charset=UTF-8', 'Cache-Control': 'no-store' } });
 }

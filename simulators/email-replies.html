@@ -22,7 +22,7 @@
     .row .sj { font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .row .sj span { color: var(--slate); }
     .row .tg { display: flex; gap: 6px; }
     .chip { font-size: 10.5px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; border-radius: 999px; padding: 3px 9px; background: #f1f5f9; color: var(--slate); white-space: nowrap; }
-    .chip.done { background: #f0fdf4; color: var(--ok); } .chip.wait { background: #f5f3ff; color: #5b21b6; }
+    .chip.done { background: #f0fdf4; color: var(--ok); } .chip.wait { background: var(--tvc-lilac-50, #f6f3ff); color: var(--tvc-purple, #5b3fc4); }
     @media (max-width: 760px) { .row { grid-template-columns: 36px minmax(0, 1fr); } .row .sj, .row .tg { grid-column: 2; } }
     .mail { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 18px; align-items: start; }
     @media (max-width: 960px) { .mail { grid-template-columns: 1fr; } }
@@ -31,7 +31,7 @@
     .hdr .meta { font-size: 13px; color: var(--slate); } .hdr .meta b { color: var(--navy); font-size: 14px; }
     .body { white-space: pre-wrap; font-size: 14.5px; line-height: 1.65; border-top: 1px solid #eef2f7; padding-top: 12px; }
     .att { display: inline-flex; gap: 6px; align-items: center; border: 1px solid #e2e8f0; border-radius: 10px; padding: 6px 10px; font-size: 12.5px; margin: 12px 8px 0 0; }
-    .facts { background: #f5f3ff; border: 1px solid #ddd6fe; border-radius: 14px; padding: 14px 16px; font-size: 13.5px; line-height: 1.6; margin-top: 12px; }
+    .facts { background: var(--tvc-lilac-50, #f6f3ff); border: 1px solid #ddd6fe; border-radius: 14px; padding: 14px 16px; font-size: 13.5px; line-height: 1.6; margin-top: 12px; }
     .compose label { display: block; font-size: 12px; font-weight: 800; color: var(--slate); text-transform: uppercase; letter-spacing: .05em; margin: 10px 0 4px; }
     .compose input, .compose textarea { width: 100%; box-sizing: border-box; font: inherit; font-size: 14px; border: 1px solid #cbd5e1; border-radius: 12px; padding: 10px 12px; }
     .compose textarea { min-height: 240px; resize: vertical; line-height: 1.55; }
@@ -51,7 +51,7 @@
     .casefile { margin-top: 12px; font-size: 13px; } .casefile summary { cursor: pointer; font-weight: 800; }
     .casefile pre { white-space: pre-wrap; font-family: inherit; font-size: 12.5px; line-height: 1.55; background: #fffdf0; border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px 14px; max-height: 360px; overflow: auto; }
 </style>
-<style>.sim-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.sim-tabs a{border:1px solid #e5e7eb;background:#fff;color:#1e3a8a;border-radius:999px;padding:7px 16px;font-weight:700;font-size:13.5px;text-decoration:none}.sim-tabs a.on{background:#1e3a8a;color:#fff;border-color:#1e3a8a}</style>
+<style>.sim-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.sim-tabs a{border:1px solid #e5e7eb;background:#fff;color:var(--tvc-navy, #182a7a);border-radius:999px;padding:7px 16px;font-weight:700;font-size:13.5px;text-decoration:none}.sim-tabs a.on{background:var(--tvc-navy, #182a7a);color:#fff;border-color:var(--tvc-navy, #182a7a)}</style>
 <link rel="stylesheet" href="/theme.css">
 </head>
 <body>
@@ -60,7 +60,7 @@
     <section class="sim-hero">
         <div class="eyebrow">Sim · Email replies</div>
         <h1>Email Replies</h1>
-        <p>One email at a time, answered like at work: a client, an adjuster, a lienholder, opposing counsel, your attorney. Reply here, or have it sent to your own inbox and reply from there. Every reply gets a scored debrief. (To triage and file a whole inbox, use <a href="/simulators/email.html" style="color:#c4b5fd;font-weight:700;">Email Workspace</a>.)</p>
+        <p>One email at a time, answered like at work: a client, an adjuster, a lienholder, opposing counsel, your attorney. Reply here, or have it sent to your own inbox and reply from there. Every reply gets a scored debrief. (To triage and file a whole inbox, use <a href="/simulators/email.html" style="color:#b8a5ff;font-weight:700;">Email Workspace</a>.)</p>
         <div class="sim-tabs"><a href="/simulators/email.html">✉️ Email Workspace</a><a href="/simulators/email-replies.html" class="on">✍️ Email Replies</a></div>
     </section>
     <div id="app"></div>

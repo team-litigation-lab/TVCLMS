@@ -93,7 +93,7 @@ const OTHER_PREFIXES = COURSE_PROGRAMS.map(p => p.prefix).filter(Boolean);
 export function keyOfTrainee(name, prefix, id) {
     if (!id || !name.startsWith(prefix)) return false;
     if (!prefix && OTHER_PREFIXES.some(op => name.startsWith(op))) return false;   // (EA / PA's '' prefix: never another program's key)
-    // (nor, under that '' prefix, a key of another app sharing the KV: Training Line's, the KB's, the Portal's own, ticket ledgers)
+    // (nor, under that '' prefix, a key of another app sharing the KV: RING CIRCLE's, the KB's, the Portal's own, ticket ledgers)
     if (!prefix && /^(rc|kb|tvc|portal|cms|ring|ringchannel|ticket|tickets|sso-used|session|sessions|sess|cache)[:]/i.test(name)) return false;
     const segs = name.slice(prefix.length).split(':');
     if (segs.length < 2 || segs[0] === 'access' || segs[0] === 'trainee-alias' || segs[0] === 'uid') return false;
@@ -228,6 +228,12 @@ export async function purgeUserRecords(env, user, collected, opts = {}) {
     await run(t, 'gcalDrafts', `DELETE FROM gcal_drafts WHERE username = ?`, user.username);
     await run(t, 'gcalReviews', `DELETE FROM gcal_reviews WHERE username = ?`, user.username);
     await run(t, 'topicAccess', `DELETE FROM trainee_topic_access WHERE trainee_username = ?`, user.username);
+    // 💳 their single-lesson and Full Suite unlocks (_paywall.js; tables made the first time they're used)
+    for (const [label, table] of [['lessonAccess', 'trainee_lesson_access'], ['suiteAccess', 'suite_access']]) {
+        if (!t) break;
+        try { const r = await t.prepare(`DELETE FROM ${table} WHERE trainee_username = ?`).bind(user.username).run(); if (r && r.meta && r.meta.changes) gone[label] = r.meta.changes; }
+        catch (e) { /* not made yet */ }
+    }
     await run(t, 'draftingDrafts', `DELETE FROM drafting_drafts WHERE username = ?`, user.username);
     // the practice emails sent in their name (collected above: their name, their batch), by token
     const tokens = (collected.emailPractice || []).map(r => r.token).filter(Boolean);
@@ -270,7 +276,8 @@ export async function purgeRevokedLeftovers(env) {
         [d, 'activity_log', 'actor_username'], [d, 'heartbeats', 'username'], [d, 'pings', 'target'],
         [t, 'activity_log', 'actor_username'], [t, 'submissions', 'trainee_username'], [t, 'simulator_results', 'username'],
         [t, 'calsim_records', 'username'], [t, 'gcal_drafts', 'username'], [t, 'gcal_reviews', 'username'],
-        [t, 'trainee_topic_access', 'trainee_username'], [t, 'drafting_drafts', 'username']
+        [t, 'trainee_topic_access', 'trainee_username'], [t, 'drafting_drafts', 'username'],
+        [t, 'trainee_lesson_access', 'trainee_username'], [t, 'suite_access', 'trainee_username']
     ];
     for (let i = 0; i < gone.length; i += 90) {
         const part = gone.slice(i, i + 90), marks = part.map(() => '?').join(', ');

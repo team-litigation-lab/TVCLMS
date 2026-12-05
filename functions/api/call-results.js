@@ -1,8 +1,8 @@
 import { json, requireSession, sameSecret, canonicalBatch } from '../_utils.js';
 
 // Graded calls from the Call Simulator, and graded text conversations from the CMS's 💬 Client Messaging (kind: 'message'),
-// so they count in the trainee's course. Every Call Simulator is Virtual Circle Training Line's
-// (the training phone: the Portal's /api/launch?tool=ringchannel&to=calls opens it), and Training Line sends each graded
+// so they count in the trainee's course. Every Call Simulator is RING CIRCLE's
+// (the training phone: the Portal's /api/launch?tool=ringchannel&to=calls opens it), and RING CIRCLE sends each graded
 // call here, server to server, with the shared secret of the AI gateway (?via=ringchannel). The CMS's older Call Simulator
 // panel sends them the same way (via=cms), so calls taken there still count.
 //
@@ -71,7 +71,7 @@ export async function onRequestPost({ request, env }) {
     try { body = await request.json(); } catch (e) { return json({ success: false, error: 'Invalid request body.' }, 400); }
     const c = (body && body.call) || {};
     const first = clip(body.first, 60), last = clip(body.last, 60), batch = clip(body.batch, 40);
-    const via = clip(body.via, 20).toLowerCase() === 'ringchannel' ? 'ringchannel' : 'cms';   // which Call Simulator it came from
+    const via = ['ringchannel', 'ringcircle'].includes(clip(body.via, 20).toLowerCase()) ? 'ringchannel' : 'cms';   // which Call Simulator it came from
     const kind = clip(body.kind, 10).toLowerCase() === 'message' ? 'message' : 'call';             // a call, or a Client Messaging conversation
     const call = { id: clip(c.id, 60), program: clip(c.program, 4).toUpperCase(), line: clip(c.line, 80), lesson: Number.isInteger(Number(c.lesson)) && Number(c.lesson) > 0 ? Number(c.lesson) : null,
         title: clip(c.title, 140), verdict: clip(c.verdict, 400), secs: Math.max(0, Math.min(3600, Math.round(Number(c.secs) || 0))), voice: clip(c.voice, 12),

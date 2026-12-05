@@ -32,7 +32,7 @@
     function showBar() {
         if (bar) return;
         bar = document.createElement('div'); bar.setAttribute('role', 'status');
-        bar.style.cssText = 'position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:2147483000;background:#1e3a8a;color:#fff;font:700 15px/1.4 system-ui,sans-serif;padding:10px 12px 10px 16px;border-radius:10px;box-shadow:0 6px 20px rgba(0,0,0,.35);display:flex;gap:12px;align-items:center;max-width:calc(100vw - 32px)';
+        bar.style.cssText = 'position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:2147483000;background:#182a7a;color:#fff;font:700 15px/1.4 system-ui,sans-serif;padding:10px 12px 10px 16px;border-radius:10px;box-shadow:0 6px 20px rgba(0,0,0,.35);display:flex;gap:12px;align-items:center;max-width:calc(100vw - 32px)';
         bar.innerHTML = '<span>\u{1F504} A newer version is ready. It loads when you finish.</span><button type="button" style="background:#c9a227;color:#fff;border:0;border-radius:6px;padding:7px 12px;font:inherit;cursor:pointer">Reload now</button>';
         bar.querySelector('button').onclick = reloadLatest;
         document.body.appendChild(bar);

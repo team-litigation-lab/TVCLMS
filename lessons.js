@@ -24,6 +24,7 @@
     async function getLesson(slug) {
         if (cache[slug]) return cache[slug];
         const r = await fetch('/decks/data/' + slug + '.json', { credentials: 'include', cache: 'no-store' });
+        if (r.status === 403) { const e = new Error('locked'); e.locked = true; throw e; }
         if (!r.ok) throw new Error('lesson ' + r.status);
         return (cache[slug] = await r.json());
     }
@@ -93,7 +94,8 @@
                 ${ppt ? `<a class="vl-btn ghost" href="/decks/pptx/${esc(slug)}.pptx" download>Download as PowerPoint</a>` : ''}</div>`;
             body.dataset.done = '1';
         } catch (e) {
-            body.innerHTML = '<p class="vl-wait">This lesson could not be loaded. Check your connection and sign-in, then try again.</p>';
+            body.innerHTML = e.locked ? '<p class="vl-wait">🔒 This lesson is locked. Unlock it from the Training Hub: pay for this lesson, its whole training, or the Full Suite.</p>'
+                : '<p class="vl-wait">This lesson could not be loaded. Check your connection and sign-in, then try again.</p>';
         }
     }
 
@@ -116,7 +118,8 @@
         document.body.appendChild(sheet);
     }
 
-    async function open(trackKey, trackTitle) {
+    // onlySlugs: the lessons to show when only some of a training's lessons are unlocked (each paid for on its own)
+    async function open(trackKey, trackTitle, onlySlugs) {
         lastFocus = document.activeElement;
         if (!sheet) build();
         sheet.querySelector('#vl-title').textContent = trackTitle || 'Lessons';
@@ -126,7 +129,7 @@
         sheet.querySelector('.vl-x').focus();
         try {
             await getIndex();
-            const list = lessonsFor(trackKey);
+            const list = lessonsFor(trackKey).filter((d) => !Array.isArray(onlySlugs) || onlySlugs.includes(d.slug));
             wrap.innerHTML = list.length ? list.map(cardHtml).join('') : '<p class="vl-wait">No lessons on this track yet.</p>';
             if (list.length === 1) toggle(wrap.querySelector('.vl-card'));
         } catch (e) {
@@ -139,5 +142,5 @@
         if (lastFocus && lastFocus.focus) lastFocus.focus();
     }
 
-    window.VCLessons = { open, close, load: getIndex, countFor };
+    window.VCLessons = { open, close, load: getIndex, countFor, lessonsFor: async (k) => { await getIndex(); return lessonsFor(k); } };
 })();

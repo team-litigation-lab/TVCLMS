@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="/styles.css">
 <link rel="stylesheet" href="/simulators/sim.css">
 <style>
-:root{--ink-soft:#64748b;--orange-deep:#6d28d9;--ink:#0f172a;}
+:root{--ink-soft:#64748b;--orange-deep:var(--tvc-purple, #5b3fc4);--ink:var(--tvc-ink, #0f1b4d);}
 .pk-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;} @media(max-width:1000px){.pk-grid{grid-template-columns:1fr;}}
 .pk{display:flex;flex-direction:column;gap:8px;} .pk h3{margin:0;font-size:17px;font-weight:800;} .pk p{margin:0;font-size:13.5px;color:#334155;line-height:1.55;flex:1;}
 .pk select{font:inherit;font-size:13.5px;border:1px solid #cbd5e1;border-radius:10px;padding:8px 10px;width:100%;}
@@ -125,7 +125,7 @@ body.gm-dragging .gm-row:hover{box-shadow:none;}
 .gm-dnd{display:flex;align-items:center;gap:6px;}
 
 /* ✉️ Gmail-faithful shell: full-height, wide, with the header icons, collapsible menu and side panel */
-.gm{border:none;border-radius:16px;box-shadow:0 1px 3px rgba(60,64,67,.2),0 6px 24px -8px rgba(15,23,42,.25);}
+.gm{border:none;border-radius:16px;box-shadow:0 1px 3px rgba(60,64,67,.2),0 6px 24px -8px rgba(15, 27, 77,.25);}
 .gm-top{gap:8px;padding:8px 16px 8px 8px;height:64px;box-sizing:border-box;}
 .gm-burger{width:48px;height:48px;} .gm-burger svg{width:24px;height:24px;}
 .gm-logo{min-width:182px;font-size:22px;}
@@ -163,7 +163,7 @@ body.gm-dragging .gm-row:hover{box-shadow:none;}
 @media(max-width:1100px){.gm-rail{display:none;} .gm-body{grid-template-columns:220px minmax(0,1fr);} .gm-body.mini{grid-template-columns:72px minmax(0,1fr);} .gm-main{margin-right:12px;} .gm-topr .gm-ib{display:none;}}
 @media(max-width:860px){.gm-body,.gm-body.mini{grid-template-columns:1fr;height:auto;} .gm-burger{display:none;} .gm-main{margin:0 8px 8px;}}
 </style>
-<style>.sim-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.sim-tabs a{border:1px solid #e5e7eb;background:#fff;color:#1e3a8a;border-radius:999px;padding:7px 16px;font-weight:700;font-size:13.5px;text-decoration:none}.sim-tabs a.on{background:#1e3a8a;color:#fff;border-color:#1e3a8a}</style>
+<style>.sim-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.sim-tabs a{border:1px solid #e5e7eb;background:#fff;color:var(--tvc-navy, #182a7a);border-radius:999px;padding:7px 16px;font-weight:700;font-size:13.5px;text-decoration:none}.sim-tabs a.on{background:var(--tvc-navy, #182a7a);color:#fff;border-color:var(--tvc-navy, #182a7a)}</style>
 <link rel="stylesheet" href="/theme.css">
 </head>
 <body>

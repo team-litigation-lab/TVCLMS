@@ -283,7 +283,7 @@ export async function getSiteState(db) {
 /* =====================================================================
    MASTER ACCOUNT
    ===================================================================== */
-export const MASTER_USERNAME = 'TVCADMIN123';
+export const MASTER_USERNAME = 'MASTERLEI';
 
 /** True if this session belongs to the one, un-revokable Master Account. */
 export function isMaster(session) {

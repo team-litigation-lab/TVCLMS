@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<meta name="description" content="VAult: the Virtual Circle VA Bootcamp's library of SOPs, training videos, guides and know-how.">
+<meta name="theme-color" content="#0f1b4d">
+<title>VAult</title>
+<link rel="icon" type="image/svg+xml" href="/vault-mark.svg">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="#/" aria-label="VAult home">
+      <img src="/vault-mark.svg" alt="" width="40" height="40">
+      <span class="wordmark"><b><i>VA</i>ult</b><small>Virtual Circle</small></span>
+    </a>
+    <nav class="top-nav" id="top-nav" hidden></nav>
+  </div>
+</header>
+<main id="app" class="wrap" aria-live="polite">
+  <p class="muted pad">Loading the library…</p>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<script src="/js/md.js"></script>
+<script src="/js/rich.js"></script>
+<script src="/js/upload.js"></script>
+<script src="/js/paste-format.js"></script>
+<script src="/js/app.js"></script>
+<!-- 🧭 the Blueprint: a VA deck and (admins) an admin deck, with a PDF of each.
+     blueprint-content.js is this site's slides; blueprint.js draws them and makes the PDFs. -->
+<script src="/js/blueprint-content.js"></script>
+<script src="/js/blueprint.js"></script>
+<script src="/js/show-password.js?v=1"></script>
+</body>
+</html>

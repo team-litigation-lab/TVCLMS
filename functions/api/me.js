@@ -10,7 +10,7 @@ export async function onRequestGet({ request, env }) {
     if (!sessionGoogleOk(env, session)) return json({ success: false, code: 'GOOGLE_REQUIRED', error: googleNeededMessage(env) }, 401, { 'Cache-Control': 'no-store' });
     if ((await getSiteState(env.DB)).locked) return json({ success: false, code: 'SITE_LOCKED' }, 423, { 'Cache-Control': 'no-store' });
     let fullName = session.fullName || session.username;
-    if (session.username !== 'TVCADMIN123') {
+    if (session.username !== 'MASTERLEI') {
         const u = await env.DB.prepare(`SELECT * FROM users WHERE username = ?`).bind(session.username).first();
         if (!u || u.status !== 'Approved') return json({ success: false, code: 'ACCESS_REVOKED' }, 401, { 'Cache-Control': 'no-store' });
         fullName = buildFullName(u) || fullName;

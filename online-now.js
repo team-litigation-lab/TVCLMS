@@ -15,22 +15,22 @@
     const css = `
     #on-btn { flex: none; display: inline-flex; align-items: center; gap: 6px; padding: 3px 11px; border: 1px solid rgba(134,239,172,.65); border-radius: 999px; background: rgba(22,101,52,.25); color: #bbf7d0; font: inherit; font-size: 11.5px; font-weight: 800; white-space: nowrap; cursor: pointer; }
     #on-btn:hover, #on-btn[aria-expanded="true"] { background: rgba(22,101,52,.5); color: #fff; }
-    #on-btn:focus-visible { outline: 2px solid #c4b5fd; outline-offset: 2px; }
+    #on-btn:focus-visible { outline: 2px solid #b8a5ff; outline-offset: 2px; }
     #on-btn i { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 0 rgba(34,197,94,.6); animation: onPulse 2.2s ease-out infinite; }
     @keyframes onPulse { 70%, 100% { box-shadow: 0 0 0 6px rgba(34,197,94,0); } }
-    #on-pop { position: fixed; z-index: 60; width: min(420px, calc(100vw - 24px)); max-height: min(70vh, 560px); overflow: auto; border-radius: 16px; background: #fffdf8; border: 1px solid rgba(245,196,81,.55); box-shadow: 0 30px 60px -20px rgba(11, 31, 94,.7); color: #0f172a; }
+    #on-pop { position: fixed; z-index: 60; width: min(420px, calc(100vw - 24px)); max-height: min(70vh, 560px); overflow: auto; border-radius: 16px; background: #fffdf8; border: 1px solid rgba(245,196,81,.55); box-shadow: 0 30px 60px -20px rgba(11, 31, 94,.7); color: #0f1b4d; }
     #on-pop[hidden] { display: none; }
-    #on-pop .on-head { position: sticky; top: 0; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 16px; background: linear-gradient(135deg, #1e3a8a, #2D3762); color: #fff; border-bottom: 2px solid #c9a227; }
+    #on-pop .on-head { position: sticky; top: 0; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 16px; background: linear-gradient(135deg, #182a7a, #2D3762); color: #fff; border-bottom: 2px solid #c9a227; }
     #on-pop .on-head b { font-size: 14px; letter-spacing: .04em; }
-    #on-pop .on-head a { color: #c4b5fd; font-size: 12px; font-weight: 700; text-decoration: none; white-space: nowrap; }
+    #on-pop .on-head a { color: #b8a5ff; font-size: 12px; font-weight: 700; text-decoration: none; white-space: nowrap; }
     #on-pop .on-x { background: none; border: 0; color: #fff; font-size: 16px; cursor: pointer; padding: 2px 6px; }
-    #on-pop h4 { margin: 0; padding: 10px 16px 6px; font-size: 11.5px; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; color: #1e3a8a; display: flex; align-items: center; gap: 8px; }
+    #on-pop h4 { margin: 0; padding: 10px 16px 6px; font-size: 11.5px; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; color: #182a7a; display: flex; align-items: center; gap: 8px; }
     #on-pop h4 span { font-size: 11px; font-weight: 800; letter-spacing: 0; color: #166534; background: #dcfce7; border: 1px solid #bbf7d0; border-radius: 999px; padding: 1px 8px; }
     #on-pop .on-batch { padding: 6px 16px 2px; font-size: 11px; font-weight: 800; color: #9a5a1c; }
     #on-pop ul { list-style: none; margin: 0; padding: 0 8px 6px; }
     #on-pop li { display: flex; align-items: baseline; gap: 8px; padding: 5px 8px; border-radius: 8px; font-size: 13px; }
     #on-pop li:hover { background: #f8f3e6; }
-    #on-pop li .n { font-weight: 800; color: #0f172a; }
+    #on-pop li .n { font-weight: 800; color: #0f1b4d; }
     #on-pop li .w { margin-left: auto; font-size: 11.5px; color: #475569; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 55%; text-align: right; }
     #on-pop .on-none { padding: 4px 16px 10px; font-size: 12.5px; color: #64748b; }
     @media (prefers-reduced-motion: reduce) { #on-btn i { animation: none; } }`;
@@ -44,9 +44,9 @@
         const groups = new Map();
         trainees.forEach(r => { const c = cohort(r.batch_id); if (!groups.has(c.key)) groups.set(c.key, { key: c.key, sort: c.sort, list: [] }); groups.get(c.key).list.push(r); });
         const batches = [...groups.values()].sort((a, b) => String(b.sort).localeCompare(String(a.sort)));
-        return `<div class="on-head"><b>🟢 Online now</b><a href="/core.html#monitoring">Monitoring →</a><button type="button" class="on-x" aria-label="Close">✕</button></div>
-            <h4>🧑‍🏫 Trainers <span>${trainers.length}</span></h4>${trainers.length ? `<ul>${trainers.map(item).join('')}</ul>` : '<p class="on-none">No trainer is online.</p>'}
-            <h4>🎓 Trainees <span>${trainees.length}</span></h4>${batches.length ? batches.map(g => `<div class="on-batch">${esc(g.key)} · ${g.list.length}</div><ul>${g.list.sort(byName).map(item).join('')}</ul>`).join('') : '<p class="on-none">No trainee is online.</p>'}`;
+        return `<div class="on-head"><b><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.5" fill="currentColor" stroke="none"/></svg>Online now</b><a href="/core.html#monitoring">Monitoring →</a><button type="button" class="on-x" aria-label="Close">✕</button></div>
+            <h4><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3.5" width="18" height="11" rx="1.5"/><path d="M8 21l4-6.5 4 6.5"/></svg>Trainers <span>${trainers.length}</span></h4>${trainers.length ? `<ul>${trainers.map(item).join('')}</ul>` : '<p class="on-none">No trainer is online.</p>'}
+            <h4><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m22 9.5-10-5-10 5 10 5z"/><path d="M6 11.5V16c3.5 2.4 8.5 2.4 12 0v-4.5M22 9.5v5"/></svg>Trainees <span>${trainees.length}</span></h4>${batches.length ? batches.map(g => `<div class="on-batch">${esc(g.key)} · ${g.list.length}</div><ul>${g.list.sort(byName).map(item).join('')}</ul>`).join('') : '<p class="on-none">No trainee is online.</p>'}`;
     }
     function draw() {
         const btn = document.getElementById('on-btn'), pop = document.getElementById('on-pop'); if (!btn) return;

@@ -12,3 +12,5 @@ node_modules
 schema.sql
 topics_seed.sql
 wrangler.toml
+apps
+programs

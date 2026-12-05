@@ -4,7 +4,7 @@
 //   - /api/launch puts p = the program's topic key (or the tool's id) in every ticket it makes, a trainee's and an admin's,
 //     and the trainee's full name (middle initial, suffix) as `full`; the first and last name stay as they were.
 //   - /api/sso-check's system ticket names the program it is sent to.
-//   - /api/verify-ticket (the CMS, the KB, Virtual Circle Call Studio) and the Portal's own ticket sign-in refuse a ticket made for a
+//   - /api/verify-ticket (the CMS, the KB, RING CIRCLE) and the Portal's own ticket sign-in refuse a ticket made for a
 //     program (code 'audience'), and still take a tool's ticket and an old ticket with no p.
 // Run: node --no-warnings .github/scripts/sso-audience.mjs   (from the repository root)
 import { DatabaseSync } from 'node:sqlite';
@@ -17,7 +17,9 @@ const failures = []; const fail = (m) => failures.push(m);
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'aud-'));
 const put = (name, text) => { const p = path.join(tmp, name); fs.writeFileSync(p, text); return pathToFileURL(p).href; };
 const utilsUrl = put('_utils.mjs', fs.readFileSync('functions/_utils.js', 'utf8'));
-const fix = (t) => t.replace("'../_utils.js'", `'${utilsUrl}'`);
+const dtUrl = put('_deck-tracks.mjs', fs.readFileSync('functions/_deck-tracks.js', 'utf8'));
+const pwUrl = put('_paywall.mjs', fs.readFileSync('functions/_paywall.js', 'utf8').replace("'./_deck-tracks.js'", `'${dtUrl}'`));
+const fix = (t) => t.replace("'../_utils.js'", `'${utilsUrl}'`).replace("'../_paywall.js'", `'${pwUrl}'`);
 const launchUrl = put('launch.mjs', fix(fs.readFileSync('functions/api/launch.js', 'utf8')));
 const vtUrl = put('verify-ticket.mjs', fix(fs.readFileSync('functions/api/verify-ticket.js', 'utf8')));
 const tlUrl = put('ticket-login.mjs', fix(fs.readFileSync('functions/api/ticket-login.js', 'utf8')).replace("'./verify-ticket.js'", `'${vtUrl}'`));
@@ -91,7 +93,7 @@ for (const extra of [{}, { p: 'tool' }, { p: 'portal' }]) {
     const r = await post(tl.onRequestPost, t);
     if (r.status !== 200 || !r.body.success) fail(`a course's tool ticket (${JSON.stringify(extra)}) should still sign the trainee in at the Portal: ${JSON.stringify(r)}`);
 }
-// 4b. /api/verify-ticket (the CMS, the KB, Training Line) trusts only the account id u: the names given back are the account's, a
+// 4b. /api/verify-ticket (the CMS, the KB, RING CIRCLE) trusts only the account id u: the names given back are the account's, a
 //     forged name on a course's tool ticket changes nothing, and a trainee ticket with no u or another kind of account is refused
 {
     const forged = await launch.makeTicket(env.PORTAL_SSO_SECRET, { first: 'Bob', last: 'Victim', batch: 'B200000', uid: '1', aud: 'tool' });

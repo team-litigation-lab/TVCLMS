@@ -12,8 +12,8 @@
 <link rel="stylesheet" href="styles.css">
 <style>
     :root {
-        --navy: #1e3a8a; --navy-deep: #0b1f5e; --navy-mid: #1e40af;
-        --orange: #7c3aed; --orange-soft: #a78bfa; --slate: #334155; --paper: #fefce8;
+        --navy: var(--tvc-navy, #182a7a); --navy-deep: var(--tvc-ink, #0f1b4d); --navy-mid: #1e40af;
+        --orange: var(--tvc-purple, #5b3fc4); --orange-soft: var(--tvc-lilac, #b8a5ff); --slate: #334155; --paper: #fefce8;
     }
     * { box-sizing: border-box; }
     body {
@@ -51,7 +51,7 @@
     .idx-ticker-bar .ticker-viewport { min-width: 0; overflow: hidden; }
     .idx-ticker-bar .idx-ann-tag-edit { cursor: pointer; } .idx-ticker-bar .idx-ann-tag-edit:hover, .idx-ticker-bar .idx-ann-tag-edit:focus-visible { filter: brightness(1.12); box-shadow: 0 0 0 2px #f5c451; outline: none; }   /* a trainer: the pill opens the editor */
     .idx-ticker-bar .top-clock { color: #cbd5e1; font-size: 11px; font-weight: 600; white-space: nowrap; }
-    .idx-ticker-bar select { border: none; background: none; font: inherit; font-weight: 600; color: #c4b5fd; cursor: pointer; }
+    .idx-ticker-bar select { border: none; background: none; font: inherit; font-weight: 600; color: var(--tvc-lilac, #b8a5ff); cursor: pointer; }
     @media (max-width: 640px) { .idx-ticker-bar { padding: 8px 16px; gap: 8px 14px; } }
 
     .idx-top { display: flex; align-items: center; justify-content: space-between; padding: 16px 28px; background: var(--navy-deep); }
@@ -68,9 +68,9 @@
 
     .idx-wrap { max-width: 1880px; margin: 0 auto; padding: 12px 32px 12px; width: 100%; box-sizing: border-box; }   /* (a flex item with auto margins is only as narrow as its content: a wide table, the access requests, then pushed a phone sideways) */
 
-    .queue-card { background: #f5f3ff; border: 1px solid #ddd6fe; border-radius: 16px; padding: 18px 20px; margin-bottom: 28px; }
+    .queue-card { background: var(--tvc-lilac-50, #f6f3ff); border: 1px solid #ddd6fe; border-radius: 16px; padding: 18px 20px; margin-bottom: 28px; }
     .topic-free { display: inline-block; margin-left: 6px; padding: 2px 8px; border-radius: 999px; background: #dcfce7; color: #166534; font-size: 11px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; vertical-align: middle; }
-    .queue-card h3 { font-size: 13px; font-weight: 800; color: #5b21b6; margin: 0 0 12px; text-transform: uppercase; letter-spacing: 0.03em; }
+    .queue-card h3 { font-size: 13px; font-weight: 800; color: var(--tvc-purple, #5b3fc4); margin: 0 0 12px; text-transform: uppercase; letter-spacing: 0.03em; }
     .queue-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 0; border-top: 1px solid #ddd6fe; font-size: 12.5px; }
     .queue-row:first-of-type { border-top: none; }
     .queue-actions { display: flex; gap: 6px; flex-shrink: 0; }
@@ -79,10 +79,10 @@
     .queue-btn.deny { background: #fff; color: #b91c1c; border: 1px solid #fca5a5; }
     .queue-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
     .queue-head h3 { margin: 0; }
-    .queue-head a { font-size: 12px; font-weight: 700; color: #5b21b6; text-decoration: underline; }
+    .queue-head a { font-size: 12px; font-weight: 700; color: var(--tvc-purple, #5b3fc4); text-decoration: underline; }
     .queue-table { width: 100%; border-collapse: collapse; font-size: 12.5px; background: #fff; border-radius: 10px; overflow: hidden; }
-    .queue-table th { text-align: left; font-size: 10px; text-transform: uppercase; letter-spacing: 0.04em; color: #5b21b6; padding: 8px 10px; border-bottom: 1px solid #ddd6fe; background: #fffaf5; }
-    .queue-table td { padding: 8px 10px; border-top: 1px solid #ede9fe; vertical-align: middle; }
+    .queue-table th { text-align: left; font-size: 10px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--tvc-purple, #5b3fc4); padding: 8px 10px; border-bottom: 1px solid #ddd6fe; background: #fffaf5; }
+    .queue-table td { padding: 8px 10px; border-top: 1px solid var(--tvc-lilac-soft, #ece6ff); vertical-align: middle; }
     .queue-table .queue-actions { justify-content: flex-end; }
     .queue-table .sub { color: #64748b; font-size: 11.5px; }
     .queue-wrap { overflow-x: auto; }
@@ -101,17 +101,17 @@
     .topic-group-head { display: flex; align-items: center; justify-content: center; text-align: center; gap: 14px; flex-wrap: nowrap; margin: 0 0 7px; }
     /* The group's name sits in a dark pill, and a thin muted orange rule runs out from both sides of it. */
     /* the line either side of a section's name: 2px, solid orange where it meets the name and fading out, with a soft glow */
-    .topic-group-head::before, .topic-group-head::after { content: ""; flex: 1 1 0; min-width: 16px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, rgba(167, 139, 250,0), rgba(167, 139, 250,.55) 45%, #7c3aed); box-shadow: 0 0 8px rgba(167, 139, 250,.45); }
-    .topic-group-head::after { background: linear-gradient(90deg, #7c3aed, rgba(167, 139, 250,.55) 55%, rgba(167, 139, 250,0)); }
+    .topic-group-head::before, .topic-group-head::after { content: ""; flex: 1 1 0; min-width: 16px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, rgba(184, 165, 255,0), rgba(184, 165, 255,.55) 45%, var(--tvc-purple, #5b3fc4)); box-shadow: 0 0 8px rgba(184, 165, 255,.45); }
+    .topic-group-head::after { background: linear-gradient(90deg, var(--tvc-purple, #5b3fc4), rgba(184, 165, 255,.55) 55%, rgba(184, 165, 255,0)); }
     /* the lines beside each playbook's heading, clearer: 3px, solid orange most of the way (fading only at the far end) with a soft glow */
     .topic-group-head::before { height: 3px; background: linear-gradient(90deg, rgba(201, 162, 39,0), #c9a227 18%, #c9a227); box-shadow: 0 0 10px rgba(201, 162, 39,.5); }
     .topic-group-head::after { height: 3px; background: linear-gradient(90deg, #c9a227, #c9a227 82%, rgba(201, 162, 39,0)); box-shadow: 0 0 10px rgba(201, 162, 39,.5); }
     /* A quiet signpost, so the track cards stay the main thing on the page: a pill in the Portal's navy (the same gradient
        as the 📬 Daily Digest card), a thin muted orange edge, no glow, and slightly smaller capitals. */
     .topic-group-head h2 { display: inline-flex; align-items: center; gap: 8px; flex: 0 0 auto; font-size: 15px; line-height: 1.15; font-weight: 800; margin: 0; padding: 4px 18px; color: rgba(255,255,255,.92); letter-spacing: .1em; text-transform: uppercase; white-space: nowrap;
-        background: linear-gradient(135deg, var(--navy-deep) 0%, var(--navy) 55%, var(--navy-mid) 100%); border: 1px solid rgba(167, 139, 250,.45); border-radius: 999px;
+        background: linear-gradient(135deg, var(--navy-deep) 0%, var(--navy) 55%, var(--navy-mid) 100%); border: 1px solid rgba(184, 165, 255,.45); border-radius: 999px;
         box-shadow: 0 6px 14px -10px rgba(0,0,0,.55); }
-    .topic-group-head h2::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: rgba(167, 139, 250,.85); flex-shrink: 0; }
+    .topic-group-head h2::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: rgba(184, 165, 255,.85); flex-shrink: 0; }
     /* These section notes sit directly on the body backdrop, not on a card,
        so the wash behind them is all the contrast they get. The photo's
        darkest area composites to about rgb(151,149,150) under the 40% wash
@@ -124,7 +124,7 @@
     @media (max-width: 560px) { .topic-grid, .topic-grid.cols-3 { grid-template-columns: 1fr; } }
     /* The cards keep their gridlines: the navy frame around the card and around its title,
        so they read as a grid over the page's photo backdrop. */
-    .topic-card { background: #fff; border-radius: 14px; padding: clamp(7px, 1.2vh - 2px, 15px) 16px; border: 2px solid rgba(30, 58, 138,.35); box-shadow: 0 14px 28px -18px rgba(30, 58, 138,.35);
+    .topic-card { background: #fff; border-radius: 14px; padding: clamp(7px, 1.2vh - 2px, 15px) 16px; border: 2px solid rgba(24, 42, 122,.35); box-shadow: 0 14px 28px -18px rgba(24, 42, 122,.35);
         display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "title title" "status action"; align-items: center; gap: clamp(5px, 1vh - 2px, 11px) 10px; }
     .topic-card h3 { grid-area: title; }
     .topic-card .topic-status { grid-area: status; }
@@ -136,11 +136,11 @@
        sits before the name. A light shimmer passes over every name; an available track's frame also glows softly and
        its emblem bobs, so open programs are easy to spot. Nothing here changes a card's size; all motion stops for
        anyone whose system asks for reduced motion. */
-    .topic-card.tk { box-shadow: inset 0 4px 0 var(--tk), 0 14px 28px -18px rgba(30, 58, 138,.35); }
+    .topic-card.tk { box-shadow: inset 0 4px 0 var(--tk), 0 14px 28px -18px rgba(24, 42, 122,.35); }
     /* The name is the track's colour, deeper (--tk-ink: 72% of it with 28% navy), in the boldest weight with its shine: on the
        light frame below it reads well above WCAG AA. */
     .topic-card h3 { background: color-mix(in srgb, var(--navy) 9%, #fff); }
-    .topic-card.tk { --tk-ink: color-mix(in srgb, var(--tk) 72%, #0f172a); }   /* the name's ink: the track's colour, deeper, so it reads at WCAG AA (5.0:1 or better) on the wash */
+    .topic-card.tk { --tk-ink: color-mix(in srgb, var(--tk) 72%, var(--tvc-ink, #0f1b4d)); }   /* the name's ink: the track's colour, deeper, so it reads at WCAG AA (5.0:1 or better) on the wash */
     /* ✨ The title frame, lighter and glossy: a pale wash of the track's colour that brightens to near-white at the top-left (a soft
        sheen), inside a gradient border of that colour (deep, light, deep), with a thin white highlight along its top edge. */
     .topic-card.tk h3 { border-color: transparent;
@@ -184,7 +184,7 @@
     /* ⏳ A Coming Soon track steps back so the open programs lead: the card draws smaller inside its grid slot (the grid
        doesn't move), on a softer white with no shadow, a smaller title in a thinner, muted frame, and no shimmer.
        The words keep their full colour, so they still read at WCAG AA. */
-    .topic-card.soon { background: rgba(255,255,255,.84); box-shadow: none; border-color: rgba(30, 58, 138,.18); }   /* the same size as an open track's card: it steps back by its softer white, not by shrinking */
+    .topic-card.soon { background: rgba(255,255,255,.84); box-shadow: none; border-color: rgba(24, 42, 122,.18); }   /* the same size as an open track's card: it steps back by its softer white, not by shrinking */
     .topic-card.tk.soon { box-shadow: inset 0 3px 0 color-mix(in srgb, var(--tk) 45%, transparent); }
     .topic-card.soon h3 { border-width: 2px; border-color: color-mix(in srgb, var(--tk, var(--navy)) 40%, #fff); background: color-mix(in srgb, var(--tk, var(--navy)) 11%, #fff); }
     .topic-card.tk.soon h3 { border-color: transparent; box-shadow: inset 0 1px 0 rgba(255,255,255,.9);
@@ -192,18 +192,18 @@
             linear-gradient(120deg, color-mix(in srgb, var(--tk) 45%, #fff), color-mix(in srgb, var(--tk) 18%, #fff) 50%, color-mix(in srgb, var(--tk) 45%, #fff)) border-box; }
     .topic-card.soon .tk-name { animation: none; background-position: 0 0; }
     .topic-card.soon .tk-ic { filter: grayscale(.45); opacity: .85; }
-    /* The Legal VA Foundational and Executive/Personal Assistant Tracks' cards stand still: no glow, no bobbing emblem, no shine over its name (.still, STILL_TRACKS). */
+    /* The Legal VA Foundational and Executive/Personal Assistant Suites' cards stand still: no glow, no bobbing emblem, no shine over its name (.still, STILL_TRACKS). */
     /* ... and so does every card in Personal Injury Playbooks (.tg-still, groupedTopicsHtml). */
     .topic-card.tk.still h3, .topic-card.tk.still .tk-ic, .topic-card.tk.still .tk-name,
     .tg-still .topic-card.tk h3, .tg-still .topic-card.tk .tk-ic, .tg-still .topic-card.tk .tk-name { animation: none; }
     .topic-card.tk.still .tk-name, .tg-still .topic-card.tk .tk-name { background-position: 0 0; }
     /* Every track's name looks embossed, raised off its pill (a light edge above, a soft shadow below), and the pill is gently
-       bevelled (a highlight along its top, a shade along its foot). (It was the Legal VA Foundational Track's alone.) */
-    .topic-card.tk .tk-name { filter: drop-shadow(0 -1px 0 rgba(255,255,255,.95)) drop-shadow(0 1.5px 0 rgba(30, 58, 138,.28)) drop-shadow(0 3px 3px rgba(30, 58, 138,.22)); }
-    .topic-card.tk h3, .topic-card.tk.soon h3 { box-shadow: inset 0 2px 0 rgba(255,255,255,.95), inset 0 -3px 6px rgba(30, 58, 138,.12), 0 4px 10px -4px rgba(30, 58, 138,.35) !important; }
+       bevelled (a highlight along its top, a shade along its foot). (It was the Legal VA Foundational Suite's alone.) */
+    .topic-card.tk .tk-name { filter: drop-shadow(0 -1px 0 rgba(255,255,255,.95)) drop-shadow(0 1.5px 0 rgba(24, 42, 122,.28)) drop-shadow(0 3px 3px rgba(24, 42, 122,.22)); }
+    .topic-card.tk h3, .topic-card.tk.soon h3 { box-shadow: inset 0 2px 0 rgba(255,255,255,.95), inset 0 -3px 6px rgba(24, 42, 122,.12), 0 4px 10px -4px rgba(24, 42, 122,.35) !important; }
     /* 🎨 One colour per set of playbooks, so the Index reads calm (each track had its own): Personal Injury in Virtual Circle navy-blue,
        Cross-Practice in deep teal, Beyond-Legal Skills in bronze. The name's ink (--tk-ink) follows from it. */
-    .tg-pi .topic-card.tk { --tk: #2563eb !important; }
+    .tg-pi .topic-card.tk { --tk: var(--tvc-blue, #2545d3) !important; }
     .tg-cross .topic-card.tk { --tk: #0f5f66 !important; }
     .tg-beyond .topic-card.tk { --tk: #8a4b12 !important; }
     /* ✨ each title a shiny metallic gradient in its set's colour (one hue per set, so the page isn't a fiesta): light at the
@@ -216,18 +216,18 @@
     .topic-card h3, .topic-card.tk h3, .topic-card.soon h3, .topic-card.tk.soon h3 { border: 2px solid #111827; background: #fff; box-shadow: none; animation: none; }
     /* ▬ No pill inside the card: the track's name sits straight on the card, whose outer frame is the only border, with one
        subtle line under it between the title and the status / action row. */
-    #idx-topics .topic-card h3 { border: 0 !important; border-bottom: 1px solid rgba(30, 58, 138,.16) !important; border-radius: 0 !important;
+    #idx-topics .topic-card h3 { border: 0 !important; border-bottom: 1px solid rgba(24, 42, 122,.16) !important; border-radius: 0 !important;
         background: none !important; box-shadow: none !important; padding: 2px 4px clamp(6px, .9vh, 10px) !important; }
     /* the line under the name, clearer: 2px Virtual Circle navy (it was gold, and a faint 1px grey before that) */
-    #idx-topics .topic-card h3 { border-bottom: 2px solid #1e3a8a !important; }
+    #idx-topics .topic-card h3 { border-bottom: 2px solid var(--tvc-navy, #182a7a) !important; }
     /* 🎨 The emblem, big, on the card's left the full height of the card (in a soft tile of the set's colour); the name beside it,
        left-aligned; Available / Coming Soon moved aside to the right, beside Enter Program (Free Upskill just before them). */
     #idx-topics .topic-card.tk { grid-template-columns: auto minmax(0, 1fr) auto auto auto !important; grid-template-rows: minmax(0, 1fr) auto !important;
         grid-template-areas: "icon title title title title" "icon . free status action" !important; column-gap: 10px !important; }
     #idx-topics .topic-card.tk .tk-big { grid-area: icon; align-self: stretch; display: flex; align-items: center; justify-content: center; aspect-ratio: 1 / 1;
         height: 100%; min-height: 0; font-size: clamp(26px, 4.2vh, 46px); line-height: 1; border-radius: 12px;
-        background: linear-gradient(160deg, #fff, color-mix(in srgb, var(--tk, #1e3a8a) 12%, #fff)); border: 1.5px solid color-mix(in srgb, var(--tk, #1e3a8a) 30%, #fff);
-        box-shadow: inset 0 1px 0 #fff, 0 4px 10px -6px color-mix(in srgb, var(--tk, #1e3a8a) 50%, transparent); }
+        background: linear-gradient(160deg, #fff, color-mix(in srgb, var(--tk, var(--tvc-navy, #182a7a)) 12%, #fff)); border: 1.5px solid color-mix(in srgb, var(--tk, var(--tvc-navy, #182a7a)) 30%, #fff);
+        box-shadow: inset 0 1px 0 #fff, 0 4px 10px -6px color-mix(in srgb, var(--tk, var(--tvc-navy, #182a7a)) 50%, transparent); }
     #idx-topics .topic-card.tk .tk-big img { display: block; width: 1.1em; height: 1.1em; }
     #idx-topics .topic-card.tk h3 { justify-content: flex-start !important; text-align: left; padding-left: 2px !important; }
     #idx-topics .topic-card.tk .topic-status { grid-area: status; justify-self: end; }
@@ -261,23 +261,23 @@
     @media (prefers-reduced-motion: reduce) { .tk-name, .topic-card.tk.live h3, .topic-card.tk.live .tk-ic { animation: none; } .tk-name { background-position: 0 0; } }
     .topic-status { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; padding: 3px 9px; border-radius: 999px; display: inline-block; width: fit-content; }
     .topic-status.approved { background: #f0fdf4; color: #166534; }
-    .topic-status.passed { background: #f5f3ff; color: #5b21b6; }
+    .topic-status.passed { background: var(--tvc-lilac-50, #f6f3ff); color: var(--tvc-purple, #5b3fc4); }
     .topic-status.pending { background: #fffbeb; color: #b45309; }
     .topic-status.locked { background: #f1f5f9; color: #334155; }
     .topic-status.denied { background: #fef2f2; color: #b91c1c; }
     /* ✨ The card's outline, as on the Virtual Circle course cards: a thick rounded frame, navy along the top fading to gold at the bottom.
        Nothing inside the card changes. A Coming Soon card's frame is the same, softer. */
     #idx-topics .topic-card { border: 4px solid transparent; border-radius: 18px;
-        background: linear-gradient(#fff, #fff) padding-box, linear-gradient(180deg, #1e3a8a 0%, #2c3360 30%, #a8692f 78%, #c9a227 100%) border-box;
-        box-shadow: 0 16px 30px -16px rgba(30, 58, 138,.45), 0 4px 10px -6px rgba(30, 58, 138,.2); }
-    #idx-topics .topic-card.soon { background: linear-gradient(rgba(255,255,255,.9), rgba(255,255,255,.9)) padding-box, linear-gradient(180deg, rgba(30, 58, 138,.55) 0%, rgba(201, 162, 39,.55) 100%) border-box; box-shadow: none; }
+        background: linear-gradient(#fff, #fff) padding-box, linear-gradient(180deg, var(--tvc-navy, #182a7a) 0%, #2c3360 30%, #a8692f 78%, #c9a227 100%) border-box;
+        box-shadow: 0 16px 30px -16px rgba(24, 42, 122,.45), 0 4px 10px -6px rgba(24, 42, 122,.2); }
+    #idx-topics .topic-card.soon { background: linear-gradient(rgba(255,255,255,.9), rgba(255,255,255,.9)) padding-box, linear-gradient(180deg, rgba(24, 42, 122,.55) 0%, rgba(201, 162, 39,.55) 100%) border-box; box-shadow: none; }
     .topic-status.suspended, .topic-status.suspended-passed { background: #eef2ff; color: #3730a3; }
     .topic-action-btn {
         margin-top: auto; padding: 5px 14px; border-radius: 999px; border: none; font-weight: 700; font-size: 10.5px;
         text-transform: uppercase; letter-spacing: 0.03em; text-align: center; text-decoration: none; cursor: pointer;
     }
     .topic-action-btn.primary { background: var(--navy); color: #f5c451; }   /* Enter Program: navy with gold words (the Index's accents are gold) */
-    .topic-action-btn.request { background: var(--orange); color: #0f172a; }
+    .topic-action-btn.request { background: var(--orange); color: var(--tvc-ink, #0f1b4d); }
     .topic-action-btn.disabled { background: #f1f5f9; color: #334155; cursor: default; }
     /* 📬 Your Daily Digest: the Flash Cards card is one button that opens today's card in a popup (the popup's styles are below). */
     .tool-card { padding: clamp(6px, 1vh - 2px, 12px); }
@@ -290,7 +290,7 @@
     .tool-card .dd-open:hover { transform: none; background: rgba(245,196,81,.10) !important; }
     .tool-card .dd-open:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
     .dd-open .dd-t { font-size: clamp(13px, 1.9vh, 20px); font-weight: 900; letter-spacing: .01em; white-space: nowrap; }
-    .dd-open .dd-c { font-size: clamp(10.5px, 1.3vh, 13px); font-weight: 800; color: #1e3a8a; background: linear-gradient(180deg, #fde7b0 0%, #f5c451 50%, #e0a43a 100%); border-radius: 999px; padding: 3px 14px; white-space: nowrap; }
+    .dd-open .dd-c { font-size: clamp(10.5px, 1.3vh, 13px); font-weight: 800; color: var(--tvc-navy, #182a7a); background: linear-gradient(180deg, #fde7b0 0%, #f5c451 50%, #e0a43a 100%); border-radius: 999px; padding: 3px 14px; white-space: nowrap; }
     /* The popup: today's one card (flashcards-data.js one()), a daily dose rather than a stack, in the banners' elite look:
        a navy header with the gold title, the question, and the answer
        shown straight away (no Reveal button). */
@@ -307,13 +307,13 @@
     #dd-pop .dd-x { position: absolute; top: 12px; right: 12px; width: 34px; height: 34px; border-radius: 999px; border: 1px solid rgba(255,255,255,.28); background: rgba(255,255,255,.06); color: #fff; font-size: 16px; line-height: 1; cursor: pointer; }
     #dd-pop .dd-x:hover { background: rgba(255,255,255,.16); }
     #dd-pop .dd-body { padding: 20px 22px 6px; }
-    #dd-pop .dd-deck { display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #5b21b6; background: #fff3e0; border: 1px solid #ddd6fe; border-radius: 999px; padding: 3px 11px; }
+    #dd-pop .dd-deck { display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--tvc-purple, #5b3fc4); background: #fff3e0; border: 1px solid #ddd6fe; border-radius: 999px; padding: 3px 11px; }
     #dd-pop .dd-q { margin: 12px 0 16px; font-size: 19px; font-weight: 800; color: var(--navy-deep); line-height: 1.35; }
-    #dd-pop .dd-show { display: inline-flex; align-items: center; gap: 6px; border: 0; border-radius: 999px; padding: 9px 20px; font: inherit; font-size: 13.5px; font-weight: 900; letter-spacing: .03em; cursor: pointer; color: #0b1f5e;
+    #dd-pop .dd-show { display: inline-flex; align-items: center; gap: 6px; border: 0; border-radius: 999px; padding: 9px 20px; font: inherit; font-size: 13.5px; font-weight: 900; letter-spacing: .03em; cursor: pointer; color: var(--tvc-ink, #0f1b4d);
         background: linear-gradient(180deg, #fde7b0, #f5c451 55%, #e0a43a); box-shadow: 0 8px 18px -10px rgba(224,164,58,.9); transition: transform .12s ease; }
     #dd-pop .dd-show:hover { transform: translateY(-1px); }
     #dd-pop .dd-show:focus-visible, #dd-pop .dd-x:focus-visible, #dd-pop .dd-foot a:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
-    #dd-pop .dd-a { margin: 0; font-size: 15.5px; font-weight: 600; color: #1e293b; line-height: 1.55; background: linear-gradient(180deg, #ffffff, #fbf6ea); border: 1px solid #f1e3c2; border-left: 4px solid #e0a43a; border-radius: 10px; padding: 12px 14px; animation: dd-in .2s ease-out; }
+    #dd-pop .dd-a { margin: 0; font-size: 15.5px; font-weight: 600; color: var(--tvc-text, #16214f); line-height: 1.55; background: linear-gradient(180deg, #ffffff, #fbf6ea); border: 1px solid #f1e3c2; border-left: 4px solid #e0a43a; border-radius: 10px; padding: 12px 14px; animation: dd-in .2s ease-out; }
     #dd-pop .dd-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 14px 22px 18px; color: #64748b; font-size: 12.5px; }
     #dd-pop .dd-foot b { color: var(--navy-deep); }
     #dd-pop .dd-foot a { font-size: 13px; font-weight: 800; color: var(--navy-deep); text-decoration: none; border-bottom: 1.5px solid #f5c451; }
@@ -353,14 +353,14 @@
     .sim-banner-row .sim-banner-go { font-size: 12.5px; font-weight: 900; padding: 6px 12px;
         box-shadow: 0 0 0 0 rgba(224,164,58,.6); animation: sb-go 2.8s ease-out infinite; transition: transform .2s ease; }
     @keyframes sb-go { 0% { box-shadow: 0 0 0 0 rgba(224,164,58,.6); } 70%, 100% { box-shadow: 0 0 0 9px rgba(224,164,58,0); } }
-    .sim-banner-row .sim-banner-ic { font-size: 21px; box-shadow: 0 0 0 rgba(167, 139, 250,0); animation: sb-ic 3.2s ease-in-out infinite; }
+    .sim-banner-row .sim-banner-ic { font-size: 21px; box-shadow: 0 0 0 rgba(184, 165, 255,0); animation: sb-ic 3.2s ease-in-out infinite; }
     .sim-banner-row .sim-banner:nth-child(2) .sim-banner-ic { animation-delay: .8s; }
     .sim-banner-row .sim-banner:nth-child(3) .sim-banner-ic { animation-delay: 1.6s; }
     .sim-banner-row .sim-banner:nth-child(4) .sim-banner-ic { animation-delay: 2.4s; }
-    @keyframes sb-ic { 0%, 100% { transform: translateY(0) scale(1); box-shadow: 0 0 0 rgba(167, 139, 250,0); }
-        50% { transform: translateY(-2px) scale(1.06); box-shadow: 0 0 16px rgba(167, 139, 250,.55); } }
+    @keyframes sb-ic { 0%, 100% { transform: translateY(0) scale(1); box-shadow: 0 0 0 rgba(184, 165, 255,0); }
+        50% { transform: translateY(-2px) scale(1.06); box-shadow: 0 0 16px rgba(184, 165, 255,.55); } }
     .sim-banner-row .sim-banner:hover, .sim-banner-row .sim-banner:focus-visible { transform: translateY(-3px);
-        outline-color: rgba(196, 181, 253,.9); box-shadow: 0 16px 30px -14px rgba(11, 31, 94,.75), 0 0 0 2px rgba(167, 139, 250,.45), 0 0 22px rgba(167, 139, 250,.35); }
+        outline-color: rgba(196, 181, 253,.9); box-shadow: 0 16px 30px -14px rgba(11, 31, 94,.75), 0 0 0 2px rgba(184, 165, 255,.45), 0 0 22px rgba(184, 165, 255,.35); }
     .sim-banner-row .sim-banner:hover .sim-banner-go { transform: translateX(3px); }
     /* the tool banners stand still: no shimmer across them, no pulse on Open, no bobbing icon (the hover lift stays) */
     .sim-banner-row .sim-banner::before, .sim-banner-row .sim-banner-go, .sim-banner-row .sim-banner-ic { animation: none !important; }
@@ -370,9 +370,9 @@
     }
     @media (max-width: 1150px) { .sim-banner-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (max-width: 620px) { .sim-banner-row { grid-template-columns: 1fr; } }
-    .sim-banner-ic { width: 48px; height: 48px; border-radius: 14px; background: rgba(167, 139, 250,.18); border: 1px solid rgba(196, 181, 253,.45); display: flex; align-items: center; justify-content: center; font-size: 24px; flex-shrink: 0; }
+    .sim-banner-ic { width: 48px; height: 48px; border-radius: 14px; background: rgba(184, 165, 255,.18); border: 1px solid rgba(196, 181, 253,.45); display: flex; align-items: center; justify-content: center; font-size: 24px; flex-shrink: 0; }
     .sim-banner-tx { flex: 1; min-width: 0; text-align: center; } .sim-banner-tx b { display: block; font-size: 16px; text-transform: uppercase; letter-spacing: .06em; } .sim-banner-tx span { font-size: 13px; color: #c7d2fe; }
-    .sim-banner-go { background: linear-gradient(180deg, #fde7b0 0%, #f5c451 50%, #e0a43a 100%); color: #1e3a8a; font-weight: 800; font-size: 12px; border-radius: 999px; padding: 8px 16px; white-space: nowrap; }
+    .sim-banner-go { background: linear-gradient(180deg, #fde7b0 0%, #f5c451 50%, #e0a43a 100%); color: var(--tvc-navy, #182a7a); font-weight: 800; font-size: 12px; border-radius: 999px; padding: 8px 16px; white-space: nowrap; }
 
     /* The top bar: the Virtual Circle logo, the page's name, and the pill bar (trainees, visitors, or the admin bar). */
     .idx-top { --brand-panel: 200px; --brand-panel-sm: 162px; position: relative; z-index: 5; gap: 20px; padding: 8px 28px; background: var(--navy); border-bottom: 2px solid #e0a43a; }   /* a gold rule under the bar */
@@ -488,19 +488,19 @@
     /* 📑 The Virtual Circle training slides on a track's card (decks/data/index.json "track"): plays them right here in #vc-slides-pop */
     /* it sits on the bottom edge of the track's emblem tile (same grid cell, drawn over it), so the card's bottom row keeps its room */
     .topic-slides { grid-area: icon; z-index: 1; justify-self: center; align-self: end; margin-bottom: 6px; font: inherit; font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .04em;
-        padding: 3px 10px; border-radius: 999px; border: 0; cursor: pointer; white-space: nowrap; color: #0b1f5e; background: #ede9fe; box-shadow: inset 0 0 0 1.5px #c4b5fd, 0 3px 8px -3px rgba(11,31,94,.45); }
+        padding: 3px 10px; border-radius: 999px; border: 0; cursor: pointer; white-space: nowrap; color: var(--tvc-ink, #0f1b4d); background: var(--tvc-lilac-soft, #ece6ff); box-shadow: inset 0 0 0 1.5px var(--tvc-lilac, #b8a5ff), 0 3px 8px -3px rgba(11,31,94,.45); }
     .topic-card:not(.tk) .topic-slides { grid-area: auto; grid-column: 1 / -1; justify-self: start; margin: 0; }
     .topic-slides:hover, .topic-slides:focus-visible { background: #f5c451; box-shadow: inset 0 0 0 1.5px #e0a43a; outline: none; }
     #vc-slides-pop { position: fixed; inset: 0; z-index: 2147483000; display: none; align-items: center; justify-content: center; background: rgba(6,10,22,.7); padding: 16px; }
     #vc-slides-pop.open { display: flex; }
     #vc-slides-pop .vs-box { width: min(1280px, 100%); height: min(860px, 100%); display: flex; flex-direction: column; border-radius: 16px; overflow: hidden;
-        background: #0b1f5e; border: 3px solid #f5c451; box-shadow: 0 30px 80px -20px rgba(0,0,0,.7); }
-    #vc-slides-pop .vs-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 10px 14px; background: linear-gradient(90deg, #0b1f5e, #1e3a8a); }
+        background: var(--tvc-ink, #0f1b4d); border: 3px solid #f5c451; box-shadow: 0 30px 80px -20px rgba(0,0,0,.7); }
+    #vc-slides-pop .vs-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 10px 14px; background: linear-gradient(90deg, var(--tvc-ink, #0f1b4d), var(--tvc-navy, #182a7a)); }
     #vc-slides-pop .vs-head img { width: 36px; height: 36px; border-radius: 50%; border: 2px solid #f5c451; }
     #vc-slides-pop h2 { margin: 0; font-size: 17px; font-weight: 900; color: #fef9c3; flex: 1; min-width: 160px; }
-    #vc-slides-pop select { font: inherit; font-weight: 700; font-size: 14px; max-width: 100%; padding: 6px 10px; border-radius: 8px; border: 2px solid #c4b5fd; background: #fffdf0; color: #0b1f5e; }
-    #vc-slides-pop .vs-x { font: inherit; font-weight: 900; font-size: 16px; width: 36px; height: 36px; border-radius: 50%; border: 0; cursor: pointer; background: #f5c451; color: #0b1f5e; }
-    #vc-slides-pop iframe { flex: 1; width: 100%; border: 0; background: #0b1f5e; }
+    #vc-slides-pop select { font: inherit; font-weight: 700; font-size: 14px; max-width: 100%; padding: 6px 10px; border-radius: 8px; border: 2px solid var(--tvc-lilac, #b8a5ff); background: #fffdf0; color: var(--tvc-ink, #0f1b4d); }
+    #vc-slides-pop .vs-x { font: inherit; font-weight: 900; font-size: 16px; width: 36px; height: 36px; border-radius: 50%; border: 0; cursor: pointer; background: #f5c451; color: var(--tvc-ink, #0f1b4d); }
+    #vc-slides-pop iframe { flex: 1; width: 100%; border: 0; background: var(--tvc-ink, #0f1b4d); }
 </style>
 <script src="/portal-nav.js"></script>
 <script src="/flashcards-data.js"></script>
@@ -624,6 +624,25 @@
     .tp-lessons li::before { content: counter(l, decimal-leading-zero); font-family: var(--font-mono, monospace); font-size: 12px; font-weight: 600; color: var(--tvc-gold-deep, #b98100); }
     .tp-lessons li.lk { color: var(--tvc-muted, #434d74); }
     .tp-lessons li.more::before { content: ''; }
+    .tp-ll { grid-template-columns: 1fr !important; gap: 0 !important; max-height: 34vh; overflow: auto; padding-right: 4px !important; }
+    .tp-ll li { align-items: center !important; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--tvc-line, #e2dcf7); }
+    .tp-ll li:last-child { border-bottom: 0; }
+    .tp-lt { flex: 1; min-width: 0; }
+    .tp-ll li.lk .tp-lt::after { content: ' 🔒'; font-size: 12px; }
+    .tp-la { display: inline-flex; gap: 6px; flex-shrink: 0; }
+    .tp-mini { border: 0; border-radius: 999px; padding: 6px 12px; font: inherit; font-size: 12.5px; font-weight: 800; cursor: pointer; text-decoration: none; background: #fff; color: var(--tvc-ink, #0f1b4d); box-shadow: inset 0 0 0 1.5px var(--tvc-ink, #0f1b4d); }
+    .tp-mini.gold { background: var(--tvc-gold, #f5b915); box-shadow: none; }
+    .tp-ls { font-size: 12px; font-weight: 800; color: var(--tvc-muted, #434d74); flex-shrink: 0; }
+    .tp-ls.ok { color: #127a52; }
+    .tp-btn.sm { padding: 9px 14px; font-size: 13px; }
+    .tp-suite { display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; border-radius: var(--r-md, 12px); background: linear-gradient(135deg, #0f1b4d, #2545d3); color: #fff; }
+    .tp-suite b { font-family: var(--font-display, inherit); font-size: 16px; color: var(--tvc-gold, #f5b915); }
+    .tp-suite span { font-size: 13px; opacity: .9; }
+    .tp-suite.on { background: linear-gradient(135deg, #fff6d6, #fffcf0); color: var(--tvc-ink, #0f1b4d); box-shadow: inset 0 0 0 1px #f2d98a; }
+    .tp-suite.on b { color: var(--tvc-ink, #0f1b4d); }
+    .tp-suite-act { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+    .tp-suite .tp-btn.ghost { background: transparent; color: #fff; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.7); }
+    .tp-suite .tp-btn.off { background: rgba(255,255,255,.12); color: #fff; box-shadow: none; }
     .tp-admin { margin: auto 30px 0; padding: 18px 0 24px; }
     .tp-admin label { display: block; font-size: 14px; font-weight: 800; color: var(--tvc-navy, #182a7a); margin: 20px 0 8px; }
     .tp-admin label small { font-weight: 600; color: var(--tvc-muted, #434d74); }
@@ -643,6 +662,7 @@
 </style>
 <link rel="stylesheet" href="/lessons.css">
 <script src="/lessons.js" defer></script>
+<script src="/checkout.js" defer></script>
 </head>
 <body>
 <script>
@@ -682,7 +702,7 @@
 </div>
 
 <div class="idx-top">
-    <h1 class="idx-title" id="idx-heading">Virtual Circle Academy <span>Index</span></h1>
+    <h1 class="idx-title" id="idx-heading">Virtual Circle Training <span>Hub</span></h1>
     <div class="idx-user" id="idx-user">
         <script>document.write(PortalNav.traineeHtml('', { back: '/index.html?stay=1' }));</script>
         <a class="pn-pill" href="/admin-login.html" title="Admin monitoring (sign-in required)">Admin</a>
@@ -692,23 +712,23 @@
 <div class="idx-wrap">
     <div class="sim-banner-row">
     <a class="sim-banner" href="/kb.html">
-        <span class="sim-banner-ic">📚</span>
-        <span class="sim-banner-tx" title="Official SOPs and resources, plus tips, guides and lessons shared by Virtual Circle VAs. Search it, and share what you know."><b>Virtual Circle Knowledge Vault</b></span>
+        <span class="sim-banner-ic"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5v-14A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20"/><path d="M9 7.5h6"/></svg></span>
+        <span class="sim-banner-tx" title="Official SOPs and resources, plus tips, guides and lessons shared by Virtual Circle VAs. Search it, and share what you know."><b>VAult</b></span>
         <span class="sim-banner-go">Open →</span>
     </a>
     <a class="sim-banner" href="/simulators.html">
-        <span class="sim-banner-ic">🛠</span>
-        <span class="sim-banner-tx" title="Calls, live mock calls, calendaring, email, docketing, medical records requests and court e-filing: live and shared by every program. Chat is on the way."><b>Virtual Circle Toolkit</b></span>
+        <span class="sim-banner-ic"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.4-3.4a6 6 0 0 1-7.9 7.9l-6.6 6.6a2.1 2.1 0 0 1-3-3l6.6-6.6a6 6 0 0 1 7.9-7.9z"/></svg></span>
+        <span class="sim-banner-tx" title="Calls, live mock calls, calendaring, email, docketing, medical records requests and court e-filing: live and shared by every program. Chat is on the way."><b>REALeX</b></span>
         <span class="sim-banner-go">Open →</span>
     </a>
     <a class="sim-banner" id="ring-banner" href="/api/launch?tool=ringchannel" target="_blank" rel="noopener">
-        <span class="sim-banner-ic">☎</span>
-        <span class="sim-banner-tx" title="Mock calls on your training phone, with your trainer or a 🤖 AI caller: it rings, you answer, take the note, and the call is recorded and reviewed. Reception, Calendar and Intake. Use a headset. You are signed in from the Portal."><b>Virtual Circle Call Studio</b></span>
+        <span class="sim-banner-ic"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21.5 16.6v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 1.6 3.9 2 2 0 0 1 3.6 1.7h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L7.6 9.6a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></span>
+        <span class="sim-banner-tx" title="Mock calls on your training phone, with your trainer or a 🤖 AI caller: it rings, you answer, take the note, and the call is recorded and reviewed. Reception, Calendar and Intake. Use a headset. You are signed in from the Portal."><b>RING CIRCLE</b></span>
         <span class="sim-banner-go">Open →</span>
     </a>
     <a class="sim-banner" id="cms-banner" href="/api/launch?tool=cms" target="_blank" rel="noopener">
-        <span class="sim-banner-ic">🗂</span>
-        <span class="sim-banner-tx" title="Virtual Circle Case Desk, the practice CMS every program uses: mock case files, the scored Front Desk Drill and your own practice cases. You are signed in from the Portal; your work is saved for your trainer."><b>Virtual Circle Case Desk</b></span>
+        <span class="sim-banner-ic"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7"/><path d="M3 12.5h18"/></svg></span>
+        <span class="sim-banner-tx" title="CASEVINE, the practice CMS every program uses: mock case files, the scored Front Desk Drill and your own practice cases. You are signed in from the Portal; your work is saved for your trainer."><b>CASEVINE</b></span>
         <span class="sim-banner-go">Open →</span>
     </a>
     </div>
@@ -757,51 +777,51 @@
     // Every card ends in "Track" (was "Playbook", and "Training" before that); the
     // section badges above them say Playbooks.
     const PROGRAM_NAMES = {
-        'STANDARD TRAINING': 'Legal VA Foundational Track',
+        'STANDARD TRAINING': 'Legal VA Foundational Suite',
         // The live topics table still carries the old "CM Training" / "Revised CM Training"
         // from before the rename; these put the full names on the cards without a migration.
-        'CM TRAINING': 'Case Management Track',
-        'REVISED CM TRAINING': 'Revised Case Management Track',
-        'EA  PA TRAINING-OUTSOURCED MANP': 'Executive/Personal Assistant Track',
-        'REVISED EA PA TRAINING': 'Revised Executive/Personal Assistant Track',
-        'CALENDAR MANAGEMENT TRAINING': 'Calendar Management Track',
-        'PROPERTY DAMAGE': 'Property Damage Claims Track',
-        'MEDSUM AND DEMAND': 'Medsum & Demand Track',
-        'LIEN NEGOTIATION': 'Lien Negotiator Track',
-        'HEALTH SUBRO': 'Health Subro Track',
-        'LIEN VERIFICATION': 'Lien Verification Track',
-        'LITIGATION': 'Litigation Track',
-        'MASS TORT': 'Mass Tort Track',
-        'BUSINESS LAW': 'Business Law Track',
-        'ESTATE PLANNING': 'Estate Planning Track',
-        'FAMILY LAW': 'Family Law Track',
-        'IMMIGRATION LAW': 'Immigration Law Track',
-        'INTELLECTUAL PROPERTY LAW': 'Intellectual Property Law Track',
-        'REAL ESTATE LAW': 'Real Estate Law Track',
-        'FREE UPSKILL PROGRAMS': 'Communication Mastery Track',
-        'SETTLEMENTS CLOSING': 'Closing Specialist Track',
-        'CLIENT INTERVIEW PREP': 'Client Matching Essentials Track',
-        'SOCIAL MEDIA MANAGEMENT': 'Social Media Management Track',
-        'BOOKKEEPING': 'Bookkeeping Track',
-        'LEAD GENERATION OUTREACH': 'Lead Generation & Outreach Track',
-        'AUTOMATION UPSKILL': 'Automation Upskill Track',
-        'WEBSITE MANAGEMENT': 'Website Management Track',
+        'CM TRAINING': 'Case Management Suite',
+        'REVISED CM TRAINING': 'Revised Case Management Suite',
+        'EA  PA TRAINING-OUTSOURCED MANP': 'Executive/Personal Assistant Suite',
+        'REVISED EA PA TRAINING': 'Revised Executive/Personal Assistant Suite',
+        'CALENDAR MANAGEMENT TRAINING': 'Calendar Management Suite',
+        'PROPERTY DAMAGE': 'Property Damage Claims Suite',
+        'MEDSUM AND DEMAND': 'Medsum & Demand Suite',
+        'LIEN NEGOTIATION': 'Lien Negotiator Suite',
+        'HEALTH SUBRO': 'Health Subro Suite',
+        'LIEN VERIFICATION': 'Lien Verification Suite',
+        'LITIGATION': 'Litigation Suite',
+        'MASS TORT': 'Mass Tort Suite',
+        'BUSINESS LAW': 'Business Law Suite',
+        'ESTATE PLANNING': 'Estate Planning Suite',
+        'FAMILY LAW': 'Family Law Suite',
+        'IMMIGRATION LAW': 'Immigration Law Suite',
+        'INTELLECTUAL PROPERTY LAW': 'Intellectual Property Law Suite',
+        'REAL ESTATE LAW': 'Real Estate Law Suite',
+        'FREE UPSKILL PROGRAMS': 'Communication Mastery Suite',
+        'SETTLEMENTS CLOSING': 'Closing Specialist Suite',
+        'CLIENT INTERVIEW PREP': 'Client Matching Essentials Suite',
+        'SOCIAL MEDIA MANAGEMENT': 'Social Media Management Suite',
+        'BOOKKEEPING': 'Bookkeeping Suite',
+        'LEAD GENERATION OUTREACH': 'Lead Generation & Outreach Suite',
+        'AUTOMATION UPSKILL': 'Automation Upskill Suite',
+        'WEBSITE MANAGEMENT': 'Website Management Suite',
         'FLASH CARDS': 'Flash Cards'
     };
 
     // 🎨 Each track's identity on the Virtual Circle Training Hub: [emblem, colour]. The colours are dark enough to read as text
     // on the white card (the name is drawn in its track's colour, with a light shimmer passing over it).
     const TRACK_LOOK = {
-        'STANDARD TRAINING': ['🧭', '#1d4ed8'], 'LIEN NEGOTIATION': ['🤝', '#b45309'], 'MEDSUM AND DEMAND': ['🩺', '#be123c'],
-        'CM TRAINING': ['🗂', '#0f766e'], 'REVISED CM TRAINING': ['🗂', '#0f766e'], 'PROPERTY DAMAGE': ['🏠', '#6d28d9'],
+        'STANDARD TRAINING': ['🧭', '#1c37b4'], 'LIEN NEGOTIATION': ['🤝', '#b45309'], 'MEDSUM AND DEMAND': ['🩺', '#be123c'],
+        'CM TRAINING': ['🗂', '#0f766e'], 'REVISED CM TRAINING': ['🗂', '#0f766e'], 'PROPERTY DAMAGE': ['🏠', '#5b3fc4'],
         'HEALTH SUBRO': ['💊', '#7e22ce'], 'LIEN VERIFICATION': ['🔎', '#0369a1'], 'SETTLEMENTS CLOSING': ['💰', '#15803d'],
         'LITIGATION': ['⚖️', '#334155'], 'MASS TORT': ['🏭', '#9f1239'], 'BUSINESS LAW': ['💼', '#1e40af'],
         'ESTATE PLANNING': ['📜', '#92400e'], 'FAMILY LAW': ['👪', '#be185d'], 'IMMIGRATION LAW': ['🌎', '#0e7490'],
-        'INTELLECTUAL PROPERTY LAW': ['💡', '#6d28d9'], 'REAL ESTATE LAW': ['🏢', '#166534'],
+        'INTELLECTUAL PROPERTY LAW': ['💡', '#5b3fc4'], 'REAL ESTATE LAW': ['🏢', '#166534'],
         'EA  PA TRAINING-OUTSOURCED MANP': ['🗓', '#a16207'], 'REVISED EA PA TRAINING': ['🗓', '#a16207'],
-        'FREE UPSKILL PROGRAMS': ['🚀', '#0e7490'], 'CLIENT INTERVIEW PREP': ['🎙', '#4338ca'], 'CALENDAR MANAGEMENT TRAINING': ['📅', '#1d4ed8'],
+        'FREE UPSKILL PROGRAMS': ['🚀', '#0e7490'], 'CLIENT INTERVIEW PREP': ['🎙', '#4338ca'], 'CALENDAR MANAGEMENT TRAINING': ['📅', '#1c37b4'],
         'SOCIAL MEDIA MANAGEMENT': ['📣', '#c026d3'], 'BOOKKEEPING': ['📒', '#4d7c0f'], 'LEAD GENERATION OUTREACH': ['🎯', '#dc2626'],
-        'AUTOMATION UPSKILL': ['⚡', '#ca8a04'], 'WEBSITE MANAGEMENT': ['🌐', '#2563eb']
+        'AUTOMATION UPSKILL': ['⚡', '#ca8a04'], 'WEBSITE MANAGEMENT': ['🌐', '#2545d3']
     };
     // 🖼 Each emblem drawn from the site's own picture (img/tracks: Microsoft's Fluent emoji, MIT), not the computer's emoji
     // font: Windows 10, Windows 11, a Mac and a phone each draw 🧭 differently, so two trainees saw two different Indexes.
@@ -819,14 +839,14 @@
     // Not in TOPIC_SEQUENCE: free programs aren't gated behind progression.
     // It opens once it is in functions/_programs.js and launch.js (its own site).
     const EXTRA_PROGRAMS = [
-        { key: 'FREE UPSKILL PROGRAMS', name: 'Communication Mastery Track', sort_order: 0 },
-        { key: 'LIEN NEGOTIATION', name: 'Lien Negotiator Track', sort_order: 13 },
-        { key: 'SETTLEMENTS CLOSING', name: 'Closing Specialist Track', sort_order: 13 },
-        { key: 'CLIENT INTERVIEW PREP', name: 'Client Matching Essentials Track', sort_order: 0 },
+        { key: 'FREE UPSKILL PROGRAMS', name: 'Communication Mastery Suite', sort_order: 0 },
+        { key: 'LIEN NEGOTIATION', name: 'Lien Negotiator Suite', sort_order: 13 },
+        { key: 'SETTLEMENTS CLOSING', name: 'Closing Specialist Suite', sort_order: 13 },
+        { key: 'CLIENT INTERVIEW PREP', name: 'Client Matching Essentials Suite', sort_order: 0 },
         // Beyond-Legal Skills, Coming Soon (no site yet, so not in functions/_programs.js)
-        { key: 'SOCIAL MEDIA MANAGEMENT', name: 'Social Media Management Track', sort_order: 0 },
-        { key: 'BOOKKEEPING', name: 'Bookkeeping Track', sort_order: 0 },
-        { key: 'WEBSITE MANAGEMENT', name: 'Website Management Track', sort_order: 0 },
+        { key: 'SOCIAL MEDIA MANAGEMENT', name: 'Social Media Management Suite', sort_order: 0 },
+        { key: 'BOOKKEEPING', name: 'Bookkeeping Suite', sort_order: 0 },
+        { key: 'WEBSITE MANAGEMENT', name: 'Website Management Suite', sort_order: 0 },
         { key: 'FLASH CARDS', name: 'Flash Cards', sort_order: 0 }
     ];
     // Portal pages anyone can open from a card, with no access request: they live on this site.
@@ -835,7 +855,7 @@
     const toolCard = (t) => `
                 <div class="topic-card tool-card">
                     <button type="button" class="dd-open" onclick="openDailyDigest()" aria-haspopup="dialog" title="Today's flash card: one a day, a few minutes of the legal industry">
-                        <span class="dd-t">📬 Your Daily Digest</span><span class="dd-c">Click Here</span>
+                        <span class="dd-t"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 13.5 5.6 5.4A2 2 0 0 1 7.5 4h9a2 2 0 0 1 1.9 1.4L21 13.5V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 13.5h5l1.5 2.5h5l1.5-2.5h5"/></svg>Your Daily Digest</span><span class="dd-c">Click Here</span>
                     </button>
                 </div>`;
     // 📬 Your Daily Digest: a daily dose, not a stack. One card a day (flashcards-data.js one(): the same card for everyone
@@ -855,7 +875,7 @@
         const when = new Date().toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' });
         const { deck, i } = F.one(), [q, a] = deck.cards[i], next = F.one(F.day() + 1).deck;
         const ask = deck.id === 'terms' ? `What does “${q}” mean?` : q;
-        pop.innerHTML = `<div class="dd-box"><div class="dd-head"><h2 id="dd-title">📬 Your Daily Digest</h2><button type="button" class="dd-x" aria-label="Close">✕</button>
+        pop.innerHTML = `<div class="dd-box"><div class="dd-head"><h2 id="dd-title"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 13.5 5.6 5.4A2 2 0 0 1 7.5 4h9a2 2 0 0 1 1.9 1.4L21 13.5V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 13.5h5l1.5 2.5h5l1.5-2.5h5"/></svg>Your Daily Digest</h2><button type="button" class="dd-x" aria-label="Close">✕</button>
                 <p class="dd-sub">${escapeHtml(when)} · today's card, a minute of the legal industry</p></div>
             <div class="dd-body"><span class="dd-deck">${escapeHtml(deck.icon + ' ' + deck.label)}</span><p class="dd-q">${escapeHtml(ask)}</p>
                 <p class="dd-a">${escapeHtml(a)}</p></div>
@@ -925,7 +945,7 @@
         const name = ((__topicsCache.find((t) => t.key === key) || {}).name) || key;
         pop.dataset.key = key;
         pop.innerHTML = `<div class="vs-box"><div class="vs-head"><img src="/img/virtual-circle-mark.png" alt="">
-                <h2 id="vs-title">📑 ${escapeHtml(name)}: Training Slides</h2>
+                <h2 id="vs-title"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M12 16v4.5M8 20.5h8"/></svg>${escapeHtml(name)}: Training Slides</h2>
                 ${decks.length > 1 ? `<select aria-label="Choose a deck">${decks.map((d) => `<option value="${escapeHtml(d.slug)}"${d === pick ? ' selected' : ''}>${escapeHtml(d.title)} (${d.slides} slides)</option>`).join('')}</select>` : ''}
                 <button type="button" class="vs-x" aria-label="Close">✕</button></div>
             <iframe src="/decks/deck.html?d=${encodeURIComponent(pick.slug)}&amp;embed=1" title="${escapeHtml(pick.title)}" allow="fullscreen" allowfullscreen></iframe></div>`;
@@ -969,7 +989,7 @@
                     tag.addEventListener('click', go); tag.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } }); }
                 if (tk && window.OnlineNow) OnlineNow.mount(tk); }
             if (asTrainee) document.querySelector('.idx-top').insertAdjacentHTML('afterend',
-                `<div class="pn-trainee-view">👁 Trainee view: Virtual Circle Training Hub as trainees see it.<button type="button" onclick="PortalNav.switchView()">Back to the admin view</button></div>`);
+                `<div class="pn-trainee-view"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Trainee view: Virtual Circle Training Hub as trainees see it.<button type="button" onclick="PortalNav.switchView()">Back to the admin view</button></div>`);
         }
 
         if (session.userType === 'Trainee') {
@@ -982,7 +1002,7 @@
         const subheadEl = document.getElementById('idx-subhead');
         if ((session.userType !== 'Admin' || asTrainee) && subheadEl) subheadEl.textContent = 'Every Virtual Circle training program in one place. Trainees log in once here, then open each program from this page: no separate sign-in inside it.';
         if (session.userType === 'Admin' && !asTrainee) {
-            if (headingEl) headingEl.innerHTML = 'Virtual Circle Academy <span>Index</span> — Admin View';
+            if (headingEl) headingEl.innerHTML = 'Virtual Circle Training <span>Hub</span> — Admin View';
             if (subheadEl) subheadEl.style.display = 'none';
         }
 
@@ -1030,7 +1050,7 @@
         const when = v => { if (!v) return ''; const d = new Date(String(v).replace(' ', 'T') + (/[zZ]$/.test(String(v)) ? '' : 'Z')); return isNaN(d) ? escapeHtml(v) : d.toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }); };
         wrap.innerHTML = `
             <div class="queue-card" id="access-requests">
-                <div class="queue-head"><h3>🙋 Access Requests waiting (${pending.length})</h3><a href="/core.html#access-requests">Open in Master Control &rarr;</a></div>
+                <div class="queue-head"><h3><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="m16 11.5 2 2 4-4.5"/></svg>Access Requests waiting (${pending.length})</h3><a href="/core.html#access-requests">Open in Master Control &rarr;</a></div>
                 <div class="queue-wrap"><table class="queue-table">
                     <thead><tr><th>Trainee</th><th>Batch</th><th>Program / tool</th><th>Requested</th><th style="text-align:right;">Decision</th></tr></thead>
                     <tbody>${pending.map(a => {
@@ -1130,7 +1150,7 @@
             // 📑 the track's training slides, for an admin and for a trainee the track is open to
             const decks = TRACK_DECKS[t.key] || [];
             const slidesHtml = decks.length && (isAdmin || status === 'approved' || status === 'passed')
-                ? `<button type="button" class="topic-slides" onclick="openTrackDecks('${escapeJs(t.key)}')" aria-haspopup="dialog" title="Play this track's training slides here, or download them as PowerPoint">📑 Slides${decks.length > 1 ? ' (' + decks.length + ')' : ''}</button>` : '';
+                ? `<button type="button" class="topic-slides" onclick="openTrackDecks('${escapeJs(t.key)}')" aria-haspopup="dialog" title="Play this track's training slides here, or download them as PowerPoint"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M12 16v4.5M8 20.5h8"/></svg>Slides${decks.length > 1 ? ' (' + decks.length + ')' : ''}</button>` : '';
             return `
                 ${tkOpen(t, !!built)}
                     ${tkTitle(t)}
@@ -1155,11 +1175,50 @@
         const row = isAdmin || isPublic ? null : __accessCache.find(a => a.topic_key === t.key);
         const st = row ? String(row.status).toLowerCase() : '';
         const free = FREE_TRACKS.includes(t.key);
-        const unlocked = isAdmin || st === 'approved' || st === 'passed' || (free && !isPublic);
-        const label = isPublic ? 'Sign in to subscribe' : isAdmin ? 'Admin: everything open' : st === 'passed' ? 'Completed'
+        const suite = !isAdmin && !isPublic && suiteStatus() === 'approved' && !st.startsWith('suspended');
+        const unlocked = isAdmin || suite || st === 'approved' || st === 'passed' || (free && !isPublic);
+        const label = isPublic ? 'Sign in to subscribe' : isAdmin ? 'Admin: everything open' : st === 'passed' ? 'Completed' : suite ? 'Full Suite'
             : st === 'approved' ? 'Unlocked' : free ? 'Free' : st === 'pending' ? 'Unlock pending' : st.startsWith('suspended') ? 'Suspended' : 'Locked';
         const tone = unlocked ? 'open' : st === 'pending' ? 'wait' : st.startsWith('suspended') ? 'stop' : 'locked';
-        return { isAdmin, isPublic, st, free, unlocked, label, tone };
+        return { isAdmin, isPublic, st, free, unlocked, suite, label, tone };
+    }
+    // 💳 single-lesson and Full Suite unlocks (/api/unlocks): fetched once per visit for a signed-in subscriber
+    let __ul = null, __ulLoading = false;
+    const suiteStatus = () => String((__ul && __ul.suite && __ul.suite.status) || '').toLowerCase();
+    const lessonStatus = (slug) => String((__ul && __ul.lessons && __ul.lessons[slug]) || '').toLowerCase();
+    async function loadUnlocks(session) {
+        if (__ul || __ulLoading || !session || session.userType === 'Public') return;
+        __ulLoading = true;
+        try {
+            const [r] = await Promise.all([fetch('/api/unlocks', { credentials: 'include', cache: 'no-store' }).then(x => x.json()),
+                window.VCCheckout && session.userType === 'Trainee' ? VCCheckout.load(true) : null]);
+            if (r && r.success) { __ul = r; const g = document.getElementById('idx-topics'); if (g && g.classList.contains('tp')) renderPicker(session, g); }
+        } catch (e) { /* unlocks unknown: trainings show as before */ }
+        __ulLoading = false;
+    }
+    async function ulAsk(body, done) {
+        try {
+            const r = await postJson('/api/unlocks', body);
+            if (__ul) { if (body.action === 'REQUEST_SUITE') __ul.suite.status = r.status || 'Pending'; else __ul.lessons[body.slug] = r.status || 'Pending'; }
+            showToast(done, 'success');
+            renderPicker(__liveSession || window.__pickSession, document.getElementById('idx-topics'));
+        } catch (e) { showToast(e.message, 'error'); }
+    }
+    // after a checkout: read the unlocks and payments again, and draw the picker with them
+    window.afterCheckout = () => { __ul = null; loadUnlocks(__liveSession || window.__pickSession); };
+    const coPrice = (item) => window.VCCheckout && VCCheckout.priceOf(item);
+    const coPending = (item) => window.VCCheckout && VCCheckout.pendingFor(item);
+    window.requestSuiteUnlock = () => ulAsk({ action: 'REQUEST_SUITE' }, 'Thanks! The Master Account checks your payment and unlocks the Full Suite.');
+    function suiteCard(session) {
+        if (!session || session.userType !== 'Trainee') return '';
+        const st = suiteStatus(), url = String((__ul && __ul.suite && __ul.suite.paymentUrl) || '');
+        if (st === 'approved') return `<div class="tp-suite on"><b>♛ Full Suite member</b><span>Every training and lesson is unlocked for you.</span></div>`;
+        if (coPrice('suite')) return `<div class="tp-suite"><b>♛ Full Suite</b><span>Unlock every Suite and lesson with one payment.</span>
+            <div class="tp-suite-act">${coPending('suite') ? '<span class="tp-btn off sm">Payment being confirmed</span>'
+                : `<button type="button" class="tp-btn gold sm" onclick="VCCheckout.open('suite', 'Full Suite: everything', afterCheckout)">Unlock everything · ${escapeHtml(VCCheckout.label('suite'))}</button>`}</div></div>`;
+        return `<div class="tp-suite"><b>♛ Full Suite</b><span>Unlock every training and lesson with one payment.</span>
+            <div class="tp-suite-act">${st === 'pending' ? '<span class="tp-btn off sm">Payment being confirmed</span>'
+                : `${url ? `<a class="tp-btn gold sm" href="${escapeHtml(url)}" target="_blank" rel="noopener">Pay in full &rarr;</a>` : '<span class="tp-btn off sm">Contact us</span>'}<button type="button" class="tp-btn ghost sm" onclick="requestSuiteUnlock()">I've paid</button>`}</div></div>`;
     }
     function renderPicker(session, grid) {
         const all = orderedTopics().filter(t => !HIDDEN_TRACKS.includes(t.key) && !PORTAL_TOOLS[t.key]);
@@ -1183,11 +1242,13 @@
                         <option value="">Select a ${escapeHtml(g.title.replace(/ Playbooks$/, '').toLowerCase())} training…</option>
                         ${g.items.map(t => `<option value="${escapeHtml(t.key)}"${t.key === __pick ? ' selected' : ''}>${escapeHtml(optText(t))}</option>`).join('')}
                     </select></label>`).join('')}
+                ${suiteCard(session)}
                 <button type="button" class="tp-digest dd-open" onclick="openDailyDigest()" aria-haspopup="dialog" title="Today's flash card: one a day, a few minutes of the legal industry">
                     <span class="dd-t">Your Daily Digest</span><span class="dd-c">Open</span></button>
             </aside>
             <section class="tp-detail" id="tp-detail" aria-live="polite"></section>`;
         renderPickDetail(session);
+        loadUnlocks(session);
     }
     function renderPickDetail(session) {
         const box = document.getElementById('tp-detail'); if (!box) return;
@@ -1204,17 +1265,23 @@
         if (s.isPublic) {
             actions.push(`<a class="tp-btn gold" href="/trainee-login.html?next=%2Fprograms.html">Sign in to subscribe &rarr;</a>`, `<a class="tp-btn ghost" href="/registration.html">New here? Register</a>`);
         } else {
+            const mine = s.unlocked ? [] : decks.filter(d => lessonStatus(d.slug) === 'approved').map(d => d.slug);
+            window.__myLessons = mine;
             if (decks.length) actions.push(s.unlocked
                 ? `<button type="button" class="tp-btn gold" onclick="VCLessons.open('${k}', '${name}')">Read the lessons &rarr;</button>`
+                : mine.length ? `<button type="button" class="tp-btn gold" onclick="VCLessons.open('${k}', '${name}', window.__myLessons)">Read my ${mine.length} free preview${mine.length > 1 ? 's' : ''} &rarr;</button>`
                 : `<span class="tp-btn off" aria-disabled="true">Lessons locked</span>`);
-            if (built && s.unlocked && (s.isAdmin || s.st === 'approved' || s.st === 'passed')) actions.push(`<a class="tp-btn blue" href="${programHref(t.key)}" target="_blank" rel="noopener">Enter program &rarr;</a>`);
+            if (built && s.unlocked && (s.isAdmin || s.suite || s.st === 'approved' || s.st === 'passed')) actions.push(`<a class="tp-btn blue" href="${programHref(t.key)}" target="_blank" rel="noopener">Enter program &rarr;</a>`);
             if (built && s.free && !s.isAdmin && s.st !== 'approved' && s.st !== 'passed' && s.st !== 'pending') actions.push(`<button type="button" class="tp-btn blue" onclick="requestTopicAccess('${k}')">Join the program (free)</button>`);
             if (!s.unlocked && !s.free) {
                 if (s.st === 'pending') actions.push(`<span class="tp-btn off">Payment being confirmed</span>`);
                 else if (s.st.startsWith('suspended')) actions.push(`<span class="tp-btn off">Suspended: talk to your trainer</span>`);
-                else {
-                    actions.push(pay ? `<a class="tp-btn gold" href="${escapeHtml(pay)}" target="_blank" rel="noopener">Pay to unlock &rarr;</a>` : `<span class="tp-btn off">Contact us to subscribe</span>`);
-                    actions.push(`<button type="button" class="tp-btn ghost" onclick="requestTopicAccess('${k}')">I've paid: unlock it</button>`);
+                else if (coPrice('topic:' + t.key)) {
+                    actions.push(coPending('topic:' + t.key) ? `<span class="tp-btn off">Payment being confirmed</span>`
+                        : `<button type="button" class="tp-btn gold" onclick="VCCheckout.open('topic:${k}', '${name}', afterCheckout)">Unlock the whole Suite · ${escapeHtml(VCCheckout.label('topic:' + t.key))}</button>`);
+                } else {
+                    actions.push(pay ? `<a class="tp-btn gold" href="${escapeHtml(pay)}" target="_blank" rel="noopener">Pay for the whole training &rarr;</a>` : `<span class="tp-btn off">Contact us to subscribe</span>`);
+                    actions.push(`<button type="button" class="tp-btn ghost" onclick="requestTopicAccess('${k}')">I've paid for the training</button>`);
                 }
             }
             if (!decks.length && !built) actions.push(`<span class="tp-btn off">Coming soon</span>`);
@@ -1233,12 +1300,19 @@
             </div>
             <p class="tp-note">${escapeHtml(note)}</p>
             <div class="tp-actions">${actions.join('')}</div>
-            ${decks.length ? `<div class="tp-lessons"><div class="tp-sub">${decks.length} lesson${decks.length > 1 ? 's' : ''}${s.unlocked ? '' : ' · unlock to read'}</div>
-                <ol>${decks.slice(0, 8).map(d => `<li class="${s.unlocked ? '' : 'lk'}">${escapeHtml(d.title)}</li>`).join('')}${decks.length > 8 ? `<li class="more">+ ${decks.length - 8} more</li>` : ''}</ol></div>` : ''}
+            ${decks.length ? `<div class="tp-lessons"><div class="tp-sub">${decks.length} lesson${decks.length > 1 ? 's' : ''}${s.unlocked ? '' : ' · unlock the Suite to read them all'}</div>
+                <ol class="tp-ll">${decks.map(d => lessonRow(d, s)).join('')}</ol></div>` : ''}
             ${s.isAdmin ? `<form class="tp-admin" onsubmit="return savePaymentLink(event, '${k}')">
                 <label for="tp-pay">Payment link for this training <small>(Stripe Payment Link, PayPal, …)</small></label>
                 <div><input id="tp-pay" type="url" inputmode="url" placeholder="https://…" value="${escapeHtml(pay)}" maxlength="500"><button type="submit" class="tp-btn blue">Save</button></div>
             </form>` : ''}`;
+    }
+    // one lesson (day) in the detail panel: open, or locked until its Suite is paid for (payment is per Suite, never per day)
+    function lessonRow(d, s) {
+        const t = escapeHtml(d.title);
+        if (s.isPublic || s.isAdmin || s.unlocked) return `<li><span class="tp-lt">${t}</span></li>`;
+        if (lessonStatus(d.slug) === 'approved') return `<li class="op"><span class="tp-lt">${t}</span><span class="tp-ls ok">Free preview</span></li>`;
+        return `<li class="lk"><span class="tp-lt">${t}</span></li>`;
     }
     function pickTraining(key) {
         if (!key) return;
@@ -1264,7 +1338,7 @@
     function fitTrackTitles() {
         document.querySelectorAll('#idx-topics .topic-card h3').forEach(h => {
             h.style.fontSize = ''; h.classList.remove('two-line');
-            // a long name (Executive/Personal Assistant Track) goes onto two lines at the same size, if the card has the height
+            // a long name (Executive/Personal Assistant Suite) goes onto two lines at the same size, if the card has the height
             if (h.scrollWidth > h.clientWidth + 1 && h.closest('.tg-beyond')) {
                 h.classList.add('two-line');
                 if (h.scrollHeight > h.clientHeight + 1 || h.scrollWidth > h.clientWidth + 1) h.classList.remove('two-line');

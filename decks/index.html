@@ -4,41 +4,69 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Training Decks · The Virtual Circle</title>
-<link rel="icon" type="image/png" href="/img/virtual-circle-mark.png">
+<link rel="icon" type="image/png" href="/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@500;600;700;800&family=Montserrat:wght@800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/simulators/sim.css">
+<!-- Training Decks: every course deck, by course, each opening in the deck viewer (deck.html). The page wears the
+     portal's own chrome (theme.css, the admin or trainee bar from portal-nav.js), so it reads as one of the main pages. -->
 <style>
-:root { --blue-deep:#0b1f5e; --blue:#1e3a8a; --gold:#f5c451; --gold-deep:#e0a43a; --purple:#7c3aed; --purple-light:#c4b5fd; --purple-pale:#ede9fe; --yellow-light:#fef9c3; --yellow-pale:#fffdf0; --ink:#0b1f5e; }
-* { box-sizing: border-box; }
-body { margin: 0; font-family: 'IBM Plex Sans', Arial, sans-serif; background: var(--yellow-pale); color: var(--ink); }
-.top { display: flex; align-items: center; gap: 18px; padding: 18px 28px; background: linear-gradient(120deg, var(--blue-deep), var(--blue) 70%, #2347b8); border-bottom: 5px solid var(--gold); }
-.top img { width: 64px; height: 64px; border-radius: 50%; border: 3px solid var(--gold); }
-.top h1 { margin: 0; font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 30px; color: var(--yellow-light); }
-.top p { margin: 2px 0 0; font-weight: 700; color: var(--purple-light); }
-.top a { margin-left: auto; color: var(--gold); font-weight: 800; text-decoration: none; }
-main { max-width: 1200px; margin: 0 auto; padding: 26px 16px 60px; }
-.search { width: 100%; max-width: 480px; font: inherit; font-weight: 700; font-size: 17px; padding: 12px 16px; border-radius: 12px; border: 3px solid var(--purple-light); background: #fff; color: var(--ink); }
-.course { margin-top: 30px; }
-.course h2 { margin: 0 0 12px; font-size: 22px; font-weight: 800; display: inline-block; padding: 4px 14px; border-radius: 8px; background: var(--gold); color: var(--ink); }
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
-.card { display: flex; flex-direction: column; gap: 10px; padding: 18px 18px 16px; border-radius: 16px; text-decoration: none; color: #fff; background: linear-gradient(135deg, var(--blue-deep), var(--blue)); border: 3px solid transparent; box-shadow: 0 10px 24px -14px rgba(11,31,94,.6); }
-.card:hover, .card:focus-visible { border-color: var(--gold); outline: none; }
-.card b { font-size: 19px; line-height: 1.3; font-weight: 800; color: var(--yellow-light); }
-.card span { font-size: 14px; font-weight: 700; color: var(--purple-light); }
-.empty { margin-top: 30px; font-weight: 700; }
+    .dk-search { display: flex; align-items: center; gap: 10px; width: 100%; max-width: 520px; padding: 0 16px; border-radius: var(--r-md, 12px); background: #fff;
+        border: 1px solid var(--tvc-line-strong, #c9bff0); box-shadow: var(--sh-1); color: var(--tvc-muted, #434d74); }
+    .dk-search:focus-within { border-color: var(--tvc-blue, #2545d3); box-shadow: var(--ring); }
+    .dk-search input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; font: inherit; font-size: 16px; font-weight: 600; padding: 13px 0; color: var(--tvc-ink, #0f1b4d); }
+    .dk-count { margin-left: auto; font-size: 13px; font-weight: 700; color: var(--tvc-muted, #434d74); white-space: nowrap; }
+    .course { margin-top: 34px; }
+    .course-h { display: flex; align-items: center; gap: 12px; margin: 0 0 14px; }
+    .course-h h2 { margin: 0; font-family: var(--font-display); font-size: 21px; font-weight: 700; letter-spacing: -.015em; color: var(--tvc-navy, #182a7a); }
+    .course-h .n { font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--tvc-purple, #5b3fc4);
+        background: var(--tvc-lilac-50, #f6f3ff); border: 1px solid var(--tvc-line, #e2dcf7); border-radius: 999px; padding: 3px 10px; }
+    .course-h::after { content: ""; flex: 1; height: 1px; background: var(--tvc-line, #e2dcf7); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; }
+    .card { position: relative; display: flex; align-items: flex-start; gap: 14px; padding: 18px; border-radius: var(--r-lg, 16px); text-decoration: none;
+        background: #fff; border: 1px solid var(--tvc-line, #e2dcf7); box-shadow: var(--sh-1); color: var(--tvc-ink, #0f1b4d);
+        transition: transform .18s var(--ease), box-shadow .18s var(--ease), border-color .18s var(--ease); }
+    .card:hover { transform: translateY(-2px); border-color: var(--tvc-lilac, #b8a5ff); box-shadow: var(--sh-2); }
+    .card:focus-visible { outline: none; box-shadow: var(--ring); }
+    .card .ic { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; font-size: 22px;
+        background: var(--tvc-grad-lilac, #ece6ff); color: var(--tvc-purple, #5b3fc4); border: 1px solid var(--tvc-line, #e2dcf7); }
+    .card .tx { min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+    .card b { font-family: var(--font-display); font-size: 17px; line-height: 1.3; font-weight: 700; letter-spacing: -.01em; color: var(--tvc-navy, #182a7a); }
+    .card span { font-size: 13px; font-weight: 700; color: var(--tvc-muted, #434d74); }
+    .card:hover .ic { background: var(--tvc-grad-gold); color: var(--tvc-ink, #0f1b4d); border-color: var(--tvc-gold-deep, #b98100); }
+    .empty { margin-top: 30px; font-weight: 700; color: var(--tvc-muted, #434d74); }
+    @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } .card { padding: 14px; } }
 </style>
+<script src="/portal-nav.js"></script>
+<link rel="stylesheet" href="/theme.css">
 </head>
 <body>
-<header class="top">
-  <img src="/img/virtual-circle-mark.png" alt="">
-  <div><h1>Training Decks</h1><p>The Virtual Circle</p></div>
-  <a href="/programs.html">Back to the portal</a>
-</header>
-<main>
-  <input class="search" id="q" type="search" placeholder="Search decks…" aria-label="Search decks">
-  <div id="list"></div>
-</main>
+<div class="sim-top">
+    <a class="sim-brand" href="/programs.html"><span>The Virtual Circle VA Bootcamp<small>Training Decks</small></span></a>
+    <div class="sim-nav">
+        <script>
+            (function () {
+                let s = null;
+                try { const raw = sessionStorage.getItem('TVC_SESSION_V1') || localStorage.getItem('TVC_SESSION_V1'); s = raw && raw !== 'null' ? JSON.parse(raw) : null; } catch (e) {}
+                document.write(s && s.userType === 'Admin' ? PortalNav.adminHtml('decks', { back: '/programs.html' })
+                    : PortalNav.traineeHtml('decks', { back: '/programs.html', signedIn: !!s }));
+            })();
+        </script>
+    </div>
+</div>
+<div class="sim-wrap">
+    <section class="sim-hero">
+        <div class="eyebrow">Library · Every course</div>
+        <h1><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M12 16v4.5M8 20.5h8"/></svg>Training Decks</h1>
+        <p>Every course's slide deck, in one place. Open one to present it full screen with speaker notes, or download it as PowerPoint.</p>
+    </section>
+    <label class="dk-search"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.6-4.6"/></svg>
+        <input id="q" type="search" placeholder="Search decks or courses" aria-label="Search decks">
+        <span class="dk-count" id="dk-count"></span>
+    </label>
+    <div id="list"></div>
+</div>
 <script>
 (function () {
     const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -48,9 +76,11 @@ main { max-width: 1200px; margin: 0 auto; padding: 26px 16px 60px; }
         const hits = decks.filter((d) => !q || (d.title + ' ' + d.course).toLowerCase().includes(q));
         const byCourse = {};
         hits.forEach((d) => { (byCourse[d.course || 'Other'] = byCourse[d.course || 'Other'] || []).push(d); });
-        const html = Object.keys(byCourse).sort().map((c) => `<section class="course"><h2>${esc(c)}</h2><div class="grid">${
-            byCourse[c].map((d) => `<a class="card" href="/decks/deck.html?d=${encodeURIComponent(d.slug)}"><b>${esc(d.title)}</b><span>${d.slides} slides</span></a>`).join('')
+        const icon = (n) => (typeof PortalNav !== 'undefined' ? PortalNav.icon(n) : '');
+        const html = Object.keys(byCourse).sort().map((c) => `<section class="course"><div class="course-h"><h2>${esc(c)}</h2><span class="n">${byCourse[c].length} deck${byCourse[c].length === 1 ? '' : 's'}</span></div><div class="grid">${
+            byCourse[c].map((d) => `<a class="card" href="/decks/deck.html?d=${encodeURIComponent(d.slug)}"><span class="ic" aria-hidden="true">${icon('slides')}</span><span class="tx"><b>${esc(d.title)}</b><span>${d.slides} slides${d.pptx ? ' · PowerPoint' : ''}</span></span></a>`).join('')
         }</div></section>`).join('');
+        document.getElementById('dk-count').textContent = hits.length + ' of ' + decks.length;
         document.getElementById('list').innerHTML = html || '<p class="empty">No decks match.</p>';
     }
     document.getElementById('q').addEventListener('input', render);

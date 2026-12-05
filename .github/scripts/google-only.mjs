@@ -105,7 +105,7 @@ let good;
     if (w.status === 200 || w.cookie) fail('a wrong password signed in with a good Google account');
     const a = await post(ON, { portalMode: 'Admin', username: 'boss', password: 'Tr@ining2026!', googleCredential: tok({ email: 'bo@example.com' }) });
     if (a.status !== 200) fail(`an admin with a @example.com account didn't sign in: ${a.status} ${JSON.stringify(a.data)}`);
-    const ma = await post(ON, { portalMode: 'Admin', username: 'TVCADMIN123', password: 'ci-master-pass' });
+    const ma = await post(ON, { portalMode: 'Admin', username: 'MASTERLEI', password: 'ci-master-pass' });
     if (ma.status !== 403 || ma.data.code !== 'GOOGLE_REQUIRED') fail(`the master account signed in without Google: ${ma.status} ${JSON.stringify(ma.data)}`);
 }
 // 4. every gate: a session with the address passes; an older one without it (and a gmail one) is refused and sent to sign in

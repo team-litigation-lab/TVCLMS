@@ -263,8 +263,25 @@ body.portal-bg-dark {
 }
 /* The drop-down under 🧭 Blueprint. */
 .pn-menu { border: 1px solid var(--tvc-line); border-radius: var(--r-md) !important; background: #fff; box-shadow: var(--sh-2) !important; }
-.pn-menu a { color: var(--tvc-ink) !important; font-size: 14px !important; }
-.pn-menu a:hover { background: var(--tvc-lilac-soft) !important; }
+.pn-menu a, .pn-menu button { color: var(--tvc-ink) !important; font-family: var(--font-body); font-size: 14px !important; }
+.pn-menu a:hover, .pn-menu button:hover { background: var(--tvc-lilac-soft) !important; }
+.pn-menu a.on { background: var(--tvc-gold-soft) !important; }
+.pn-menu .tvc-ico { color: var(--tvc-purple); }
+.pn-more.on .pn-caret, .pn-pill.on .pn-caret { opacity: 1; }
+
+/* The platform's icon set (PortalNav.icon / inline): line icons in the text's own colour, sized to the text.
+   Used in place of emoji in headings, nav, buttons and tiles. */
+.tvc-ico {
+    width: 1.15em; height: 1.15em; flex: none; display: inline-block; vertical-align: -.2em;
+    fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round;
+}
+.tvc-ico:first-child { margin-right: .4em; }
+:where(h1, h2, h3, h4) > .tvc-ico:first-child { margin-right: .35em; vertical-align: -.14em; }
+:where(h1) > .tvc-ico:first-child { width: 1em; height: 1em; stroke-width: 2; }
+:where(.sim-hero, .idx-head, .dash-hero, .cr-hero, .gr-hero, .fc-band) :where(h1, h2) > .tvc-ico:first-child { color: var(--tvc-gold-text); }
+:is(.pn-pill, .pn-back, .pn-menu a, .pn-menu button, .cr-go) > .tvc-ico:first-child { margin-right: 0; }
+/* An icon in a tile's badge: the badge sets the size (font-size), the icon fills ~half of it. */
+:is(.cr-icon, .hc-icon, .sim-banner-ic, .stat-icon-badge, .ic) > .tvc-ico { width: 1em; height: 1em; margin: 0; vertical-align: middle; }
 .pn-trainee-view { background: var(--tvc-butter) !important; border-bottom: 1px solid #f3dc8a !important; color: var(--tvc-ink) !important; font-size: 14px !important; }
 .pn-trainee-view button { color: var(--tvc-blue) !important; }
 
@@ -433,7 +450,7 @@ body.portal-bg-dark {
 .queue-card h3 { color: var(--tvc-purple); font-family: var(--font-display); font-size: 15px; }
 .queue-table { border: 1px solid var(--tvc-line); }
 
-/* Panels and feature cards (System Management, the Toolkit hub): white, a hairline
+/* Panels and feature cards (System Management, the REALeX hub): white, a hairline
    border, a 2px accent rule along the top in the card's own colour, quiet icon tiles. */
 .cr-card,
 .cr-panel,

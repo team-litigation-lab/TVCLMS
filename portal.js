@@ -425,7 +425,7 @@ let __alertDismissedId = null;
 function renderAlertSwatches() {
     const container = document.getElementById('alert-bg-swatches');
     if (!container || container.dataset.rendered) return;
-    const colors = ['#b91c1c', '#6d28d9', '#0f172a', '#166534', '#1d4ed8', '#000000'];
+    const colors = ['#b91c1c', '#5b3fc4', '#0f1b4d', '#166534', '#1c37b4', '#000000'];
     container.innerHTML = colors.map(c =>
         `<button type="button" class="swatch" style="width:26px;height:26px;border-radius:5px;border:2px solid #e2e8f0;background:${c};margin-right:6px;cursor:pointer;" onclick="document.getElementById('alert-bg-color').value='${c}'"></button>`
     ).join('');
@@ -992,8 +992,8 @@ const ApprovalPopup = (() => {
         // Above the page and its dialogs (900–2000); below the alert, pause and lock screens (2600–3000), which
         // must stay on top, and the toasts (5000), so an approval's confirmation shows over it.
         st.textContent = `
-#${ID}{position:fixed;inset:0;z-index:2400;background:rgba(30, 58, 138,.55);display:flex;align-items:center;justify-content:center;padding:16px;font-family:inherit;}
-#${ID} .lap-card{background:#fff;color:#1e3a8a;border-radius:16px;box-shadow:0 24px 60px -18px rgba(0,0,0,.55);width:100%;max-width:540px;max-height:min(84vh,680px);display:flex;flex-direction:column;padding:22px 22px 18px;}
+#${ID}{position:fixed;inset:0;z-index:2400;background:rgba(24, 42, 122,.55);display:flex;align-items:center;justify-content:center;padding:16px;font-family:inherit;}
+#${ID} .lap-card{background:#fff;color:#182a7a;border-radius:16px;box-shadow:0 24px 60px -18px rgba(0,0,0,.55);width:100%;max-width:540px;max-height:min(84vh,680px);display:flex;flex-direction:column;padding:22px 22px 18px;}
 #${ID} h3{margin:0 0 6px;font-size:18px;font-weight:800;}
 #${ID} p{margin:0 0 12px;font-size:13.5px;color:#475569;line-height:1.45;}
 #${ID} .lap-list{overflow:auto;margin:0 -4px 14px;padding:0 4px;}
@@ -1001,13 +1001,13 @@ const ApprovalPopup = (() => {
 #${ID} .lap-who{min-width:0;}
 #${ID} .lap-who b{display:block;font-size:14.5px;overflow-wrap:anywhere;}
 #${ID} .lap-who span{display:block;font-size:12px;color:#64748b;overflow-wrap:anywhere;}
-#${ID} .lap-tag{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;background:#f5f3ff;color:#5b21b6;font-size:11px;font-weight:700;vertical-align:middle;}
+#${ID} .lap-tag{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;background:#f6f3ff;color:#5b3fc4;font-size:11px;font-weight:700;vertical-align:middle;}
 #${ID} .lap-btns{display:flex;gap:8px;flex-shrink:0;}
 #${ID} button{font:inherit;font-size:13px;font-weight:700;border-radius:9px;padding:7px 13px;cursor:pointer;border:1px solid transparent;}
 #${ID} button:disabled{opacity:.55;cursor:default;}
-#${ID} .lap-ok{background:#1e3a8a;color:#fff;}
+#${ID} .lap-ok{background:#182a7a;color:#fff;}
 #${ID} .lap-no{background:#fff;color:#b91c1c;border-color:#fecaca;}
-#${ID} .lap-go{background:#fff;color:#1e3a8a;border-color:#cbd5e1;}
+#${ID} .lap-go{background:#fff;color:#182a7a;border-color:#cbd5e1;}
 #${ID} .lap-foot{display:flex;justify-content:flex-end;}
 @media (max-width:520px){#${ID} .lap-row{flex-direction:column;align-items:stretch;}#${ID} .lap-btns{justify-content:flex-end;}}`;
         document.head.appendChild(st);

@@ -20,11 +20,11 @@ Every program and tool opens only from the Portal (`/api/launch`, below), so the
 Trainees log in once, here, and open each training program from Virtual Circle Training Hub. They aren't asked to sign in again inside the program.
 
 - **Register:** `/registration.html` (Trainee is the default type). An admin approves the account and assigns the Batch ID, as for admins. **Batch IDs** are the batch's: `B` + MMDDYY of the training start date (an admin's: the day the account was made), e.g. `B100526` for 5 October 2026, shared by everyone in the batch (`nextBatchId`, `functions/_utils.js`). Batch IDs given out before October 2026 have a trainee number (`B30092026-TVCTRAINEE-004`): they keep it in storage, since the programs know those trainees by it, but the pages show only the batch (`B300926`, `batchLabel` in `app.js`), and an admin's edit box leaves it alone unless a new Batch ID is typed. Two trainees with the same first and last name in one batch would share a program record (the M.I. isn't sent): give one of them a different Batch ID before they open a program. **Log in:** `/trainee-login.html` with the username and password they registered with (`/api/login`, `portalMode: "Trainee"`). A name alone no longer works. Admins still use `/admin-login.html`; an admin account used on the trainee form is told to use the Admin Portal.
-- **Open a program:** `/programs.html`. For a trainee whose access to the program is approved, the card's **Enter Program** goes to `/api/launch?program=<topic key>` (`functions/api/launch.js`), which checks the portal session and the approved access, then redirects to the program with a signed ticket (`?ticket=…`). The ticket carries the account's first name, last name and Batch ID, and is good for 5 minutes. Visitors who aren't logged in see **Log in to open** on those cards. Admins go through the same launch step, but a ticket only signs them in on Virtual Circle Call Studio (`ADMIN_TICKET_TOOLS` in `functions/api/launch.js`); on every other platform the launch lands them on that platform's own admin password prompt (`?admin=1`), by design.
+- **Open a program:** `/programs.html`. For a trainee whose access to the program is approved, the card's **Enter Program** goes to `/api/launch?program=<topic key>` (`functions/api/launch.js`), which checks the portal session and the approved access, then redirects to the program with a signed ticket (`?ticket=…`). The ticket carries the account's first name, last name and Batch ID, and is good for 5 minutes. Visitors who aren't logged in see **Log in to open** on those cards. Admins go through the same launch step, but a ticket only signs them in on RING CIRCLE (`ADMIN_TICKET_TOOLS` in `functions/api/launch.js`); on every other platform the launch lands them on that platform's own admin password prompt (`?admin=1`), by design.
 - **Which programs:** `SSO_PROGRAMS` in `programs.html` and `SSO_PROGRAMS` in `functions/api/launch.js` (keep them the same). Today **every program** (Standard Foundational Training, EA / PA, CM, PD Claims, Medsum & Demand, Lien Negotiator and Closing Specialist) accepts tickets; the other programs still open directly and keep their own sign-in until they get the same change (`js/portal-gate.js` and the Worker endpoints in the Foundational-Training repo).
 - **Sign-in check (admins):** `/api/sso-check` (no longer in the admin menus; open the address directly) signs a test ticket and tries it on every program, listing each as **OK**, **MISMATCH** (its `PORTAL_SSO_SECRET` differs from the Portal's), or **NOT LOCKED YET**. Reload it after changing a secret and redeploying the Portal. Nothing is stored.
 - **Secret:** `PORTAL_SSO_SECRET` (Pages → Settings → Variables and Secrets, as a secret) must be the same value as the program's. Without it `/api/launch` answers "Not available yet". The ticket is `base64url(JSON {first, last, b, exp})` + `.` + `base64url(HMAC-SHA256(key = "portal-sso:" + secret, message = that text))`.
-- **Virtual Circle Toolkit opens signed in from a course.** A course (Foundational, CM) adds a fresh ticket to its links to the Portal's simulator pages (`?ticket=`, its `js/tvc-tool-links.js`, signed by the course Worker with the same `PORTAL_SSO_SECRET`). `functions/_middleware.js` signs the trainee in from it before the page is sent (`ticketSession` in `functions/api/ticket-login.js`: their Approved Portal account with that first and last name and Batch ID; the same session as `/api/login`) and reloads the address without the ticket, so they never see the sign-in page. A bad, expired, revoked or admin ticket doesn't sign anyone in, and a signed-in admin keeps their session. `/api/ticket-login` is the same step as an API. Test: `front-door.mjs`.
+- **REALeX opens signed in from a course.** A course (Foundational, CM) adds a fresh ticket to its links to the Portal's simulator pages (`?ticket=`, its `js/tvc-tool-links.js`, signed by the course Worker with the same `PORTAL_SSO_SECRET`). `functions/_middleware.js` signs the trainee in from it before the page is sent (`ticketSession` in `functions/api/ticket-login.js`: their Approved Portal account with that first and last name and Batch ID; the same session as `/api/login`) and reloads the address without the ticket, so they never see the sign-in page. A bad, expired, revoked or admin ticket doesn't sign anyone in, and a signed-in admin keeps their session. `/api/ticket-login` is the same step as an API. Test: `front-door.mjs`.
 - **Whose results:** on the simulators, a signed-in trainee always practices as their account (*Practicing as <name> · <batch>*, not editable): a name typed earlier in that browser, or passed by a link (`?name=&batch=`), no longer replaces it (results were being saved under that other name). A course's link still passes `?program=`. This holds **on every simulator page, from the first paint**: a course's link opens the page in a new tab (with `noopener`), which carries the signed cookie but no copy of the person until `/api/me` answers, so `sim.js` asks once at load (`Sim.ready`) and the top bar and `Sim.saveResult` both wait for it. A page that rendered before then used to show a signed-in trainee the editable *Practicing as … ✎*, start no heartbeat and record their score under that other name. Everyone now reaches the simulators signed in through the Portal, so **no simulator asks "Who's practicing?" any more**: the box and the "just practice (don't save)" choice are gone, and a visitor is named only by the link that opened the page. Test: `sim-identity.cjs`. **Results reach the course:** a signed-in trainee's result from a simulator a course opened (`program` FT, CM, PD or EA) is also written to that course's store, `<prefix>simresults:<the course's trainee id>` (`{traineeId, updatedAt, results (latest 60), best: {<simulator>: {score, count, at}}}`), which the course shows on its Scorecard. Test: `sim-results.mjs`.
 - **Names must match the program's records.** The program makes a trainee's record id from the first name, last name and batch in the ticket, so a trainee already registered in a program keeps their progress only if their portal account has the same first name, last name and Batch ID they used there. (M.I. and suffix aren't sent.) Check this when creating accounts for existing trainees.
 
@@ -58,7 +58,7 @@ The portal only sends the fixed scenarios in `simulators/reply-packs/emails.json
 
 ## Legal-work simulators: Docket, Medical Records, Court E-Filing
 
-Three simulators on the Virtual Circle Toolkit hub (`/simulators.html`) train the paperwork side of case management. All three run in the browser (progress is saved in that browser) and send scores to the trainer like the other simulators (`Sim.saveResult`). Each shows a reference number (`DKT-…`, `MRR-…`, `ECF-…` / `ENV-…`) that trainees log in the CM course's tool steps.
+Three simulators on the REALeX hub (`/simulators.html`) train the paperwork side of case management. All three run in the browser (progress is saved in that browser) and send scores to the trainer like the other simulators (`Sim.saveResult`). Each shows a reference number (`DKT-…`, `MRR-…`, `ECF-…` / `ENV-…`) that trainees log in the CM course's tool steps.
 
 **⚖️ Docket System** (`/simulators/docket.html`), built from the Virtual Circle docket registry prototype:
 - **Docketing Inbox**: notices of electronic filing, mail and emails for one case. For each item, the trainee decides whether it belongs on the court docket (discovery and internal emails don't), then calendars every deadline it triggers with a responsible person and reminders. **Check My Docketing** grades each item and shows the computation for anything wrong.
@@ -116,8 +116,8 @@ The **Got a referral?** button on the home page (a pill in the top navigation) o
 The deck is drawn by **`tvc-blueprint.js`**, the Blueprint engine every Virtual Circle platform shares — the same navy cover band with the numbered contents, the same points / where to find it / tip slide, and the same real-text PDF as every program's blueprint, so they all read as one deck. The page itself is the front door: the standard portal header, the track, and **🧭 Open the blueprint**, which opens the deck over the page. Nothing here opens a deck inside a program or a tool.
 
 It has two tracks, switched at the top of the page:
-- **Trainees** (9 slides): what the portal is, registering and the one log in, Virtual Circle Training Hub (Tracks, Request Access, Enter Program, certificates), what's inside a program, Virtual Circle Toolkit, daily practice (Flash Cards, Virtual Circle Case Desk, My Evaluations), Virtual Circle Knowledge Vault, good habits, and first steps.
-- **Trainers & Admins** (9 slides, signed-in admins only: trainees never see this track or its tab): the admin bar, Virtual Circle Training Hub's admin view (topic requests, Switch view), System Management, Trainee Monitoring, Attendance, program admin, Virtual Circle Knowledge Vault review / referrals / Trainee Evaluations, the Master Control Dashboard & Directory, and a daily checklist.
+- **Trainees** (9 slides): what the portal is, registering and the one log in, Virtual Circle Training Hub (Tracks, Request Access, Enter Program, certificates), what's inside a program, REALeX, daily practice (Flash Cards, CASEVINE, My Evaluations), VAult, good habits, and first steps.
+- **Trainers & Admins** (9 slides, signed-in admins only: trainees never see this track or its tab): the admin bar, Virtual Circle Training Hub's admin view (topic requests, Switch view), System Management, Trainee Monitoring, Attendance, program admin, VAult review / referrals / Trainee Evaluations, the Master Control Dashboard & Directory, and a daily checklist.
 
 How to use it:
 - In the deck: **← →** (or Page Up / Page Down) change slides, the contents strip jumps to one, and **Esc** closes it.
@@ -130,9 +130,9 @@ To change the content, edit `SLIDES` in `blueprint.html` — each slide is the e
 
 ### 🔑 Admin accounts and Master Control
 
-One sign-in opens everything: a trainer registers on the Portal as **Admin / Trainer**, the **Master Account** approves it (only it can — `update-status.js`), and they sign in at **Admin Login** with their own username and password. **A trainer is given no Batch ID**: a batch is a group of trainees going through the course together, so approving a trainer leaves it empty and a Batch ID cannot be set on one afterwards either (`update-user.js`). Approving a *trainee* still issues theirs, dated from their start of training. That session opens Virtual Circle Training Hub, every program's admin, Virtual Circle Toolkit, Virtual Circle Knowledge Vault, Virtual Circle Call Studio, Trainee Monitoring, Attendance, Referrals and **Master Control** (users, registrations, program access, logs, Broadcast & Ping) — no second password anywhere.
+One sign-in opens everything: a trainer registers on the Portal as **Admin / Trainer**, the **Master Account** approves it (only it can — `update-status.js`), and they sign in at **Admin Login** with their own username and password. **A trainer is given no Batch ID**: a batch is a group of trainees going through the course together, so approving a trainer leaves it empty and a Batch ID cannot be set on one afterwards either (`update-user.js`). Approving a *trainee* still issues theirs, dated from their start of training. That session opens Virtual Circle Training Hub, every program's admin, REALeX, VAult, RING CIRCLE, Trainee Monitoring, Attendance, Referrals and **Master Control** (users, registrations, program access, logs, Broadcast & Ping) — no second password anywhere.
 
-The one exception is the **site-wide Lock**, which belongs to the master account (username `TVCADMIN123`), whose password is the `MASTER_ADMIN_PASSWORD` secret in Cloudflare (it has no row in the users table). Only a session belonging to it may LOCK, and UNLOCK takes that password since a lock leaves nobody with a valid session. A site with no `MASTER_ADMIN_PASSWORD` says so (`503 MASTER_NOT_SET`) at the Admin Login instead of "incorrect password". `.github/scripts/master-control.mjs` checks this in CI.
+The one exception is the **site-wide Lock**, which belongs to the master account (username `MASTERLEI`), whose password is the `MASTER_ADMIN_PASSWORD` secret in Cloudflare (it has no row in the users table). Only a session belonging to it may LOCK, and UNLOCK takes that password since a lock leaves nobody with a valid session. A site with no `MASTER_ADMIN_PASSWORD` says so (`503 MASTER_NOT_SET`) at the Admin Login instead of "incorrect password". `.github/scripts/master-control.mjs` checks this in CI.
 
 ### 📝 Log-in Approvals, 🙋 Access Requests and Program Access
 
@@ -153,44 +153,44 @@ Two things deliberately stay, because they are not the person's work: the **acti
 
 ### 🧭 The admin bar
 
-Every main page (Virtual Circle Training Hub, Blueprint, Trainee Monitoring, Attendance, Referrals, System Management) gives a signed-in admin the same top bar, from `PortalNav.adminHtml` in `portal-nav.js`: **🏠 Main Portal · Blueprint · System Management · Trainee Monitoring · Attendance · Referrals · Switch view · Logout**. **🏠 Main Portal** opens the public landing page; the Admin dashboard (`core.html`) carries the same button in its own top bar, next to ← Training Index. **System Management** (`system.html`, admins only) is the Master Control of the platform, laid out as a control room (`control-room.css`): a hero band with the one way into 🛡 Master Control (its Dashboard & Directory), then one engineered card per function under three section pills — **Access & People**: Access Management (Log-in Approvals with the waiting count; Access Requests & Program Access, one panel; Users & Accounts; the admin password check) and Referrals; **Platform Health**: AI Usage Monitoring and GitHub, Cloudflare & Version Control (Actions, version history, the Cloudflare dashboard); **Releases & Feedback**: Platform Feedback, Updates & Blueprint (feedback from trainees, Broadcast & Ping, the Platform Blueprint). The pages those cards open (Master Control's panels, Referrals, Trainee Monitoring, `/api/ai-usage`, `/api/admin-password-check`) share the same hero band, section pills and blue-gold framed panels; a new admin destination goes in as a row on its card, not as a new card. **Switch view** shows Virtual Circle Training Hub as a trainee sees it (this tab only); press it again to go back. Trainees get **Home · Blueprint · My Evaluations · Logout** on the Directory (`PortalNav.traineeHtml`). Every link to the landing page (**🏠 Main Portal**, **Home**) goes to `/index.html?stay=1`, so a signed-in person reaches it instead of being sent on to the Directory by `functions/_middleware.js`. The sign-in pages link back with **← Go to Main Portal**.
+Every main page (Virtual Circle Training Hub, Blueprint, Trainee Monitoring, Attendance, Referrals, System Management) gives a signed-in admin the same top bar, from `PortalNav.adminHtml` in `portal-nav.js`, on one line at 1440px: **Main Portal · Blueprint · System Management · Trainee Monitoring · Attendance · More ▾ · Logout**, where **More** holds Training Decks, Referrals and Switch view (it lights up on those pages, and Switch view comes out as its own pill while the trainee view is on). **Main Portal** opens the public landing page; the Admin dashboard (`core.html`) carries the same button in its own top bar, next to ← Training Index. **System Management** (`system.html`, admins only) is the Master Control of the platform, laid out as a control room (`control-room.css`): a hero band with the one way into 🛡 Master Control (its Dashboard & Directory), then one engineered card per function under three section pills — **Access & People**: Access Management (Log-in Approvals with the waiting count; Access Requests & Program Access, one panel; Users & Accounts; the admin password check) and Referrals; **Platform Health**: AI Usage Monitoring and GitHub, Cloudflare & Version Control (Actions, version history, the Cloudflare dashboard); **Releases & Feedback**: Platform Feedback, Updates & Blueprint (feedback from trainees, Broadcast & Ping, the Platform Blueprint). The pages those cards open (Master Control's panels, Referrals, Trainee Monitoring, `/api/ai-usage`, `/api/admin-password-check`) share the same hero band, section pills and blue-gold framed panels; a new admin destination goes in as a row on its card, not as a new card. **Switch view** shows Virtual Circle Training Hub as a trainee sees it (this tab only); press it again to go back. Trainees get **Home · Blueprint · My Evaluations · Logout** on the Directory (`PortalNav.traineeHtml`). Every link to the landing page (**Main Portal**, **Home**) goes to `/index.html?stay=1`, so a signed-in person reaches it instead of being sent on to the Directory by `functions/_middleware.js`. The sign-in pages link back with **← Go to Main Portal**.
 
-## Virtual Circle Knowledge Vault
+## VAult
 
-**📚 Virtual Circle Knowledge Vault** is its own site (`https://knowledge-base.COURSE_DOMAIN/`), the library of SOPs, videos and know-how for all Virtual Circle VAs. The Portal links to it from the home page, Virtual Circle Training Hub's menu, Orientation and Master Control, all through `/api/launch?tool=kb`.
+**📚 VAult** is its own site (`https://tvc-vault.COURSE_DOMAIN/`), the library of SOPs, videos and know-how for all Virtual Circle VAs. The Portal links to it from the home page, Virtual Circle Training Hub's menu, Orientation and Master Control, all through `/api/launch?tool=kb`.
 
 - **Trainees** open it from the Portal and are signed in with a short-lived signed ticket (their name and batch from their Portal account). There is no second sign-in and no access code. Any signed-in, approved trainee can open it (no program access to request).
 - **Admins** are sent to the site's **Admin Portal** tab and type the admin password there, like on every platform.
 - The old Portal page (`/kb.html`, `/kb`) redirects to the new site. Its posts, replies, votes and views were imported into the new site (same D1 tables); the old code was removed.
 
-## ☎️ Virtual Circle Call Studio
+## ☎️ RING CIRCLE
 
-**☎️ Virtual Circle Call Studio** is its own site (`https://ringchannel.COURSE_DOMAIN/`): the training phone (VOIP in the browser) for trainer-led Reception, Calendar and Intake mock calls, and **the home of the 📞 Call Sim** — every program's mock calls are taken on this phone.
+**☎️ RING CIRCLE** is its own site (`https://tvc-ringcircle.COURSE_DOMAIN/`): the training phone (VOIP in the browser) for trainer-led Reception, Calendar and Intake mock calls, and **the home of the 📞 Call Sim** — every program's mock calls are taken on this phone.
 - The trainer dials the trainee's desk extension and plays the caller.
 - Calls are recorded and graded on the program's Mock Calls Metrics.
 - Trainees can also practice with an AI caller.
 
-### 📞 The Call Sim is Virtual Circle Call Studio's
+### 📞 The Call Sim is RING CIRCLE's
 
 Every Call Sim link on the Portal, in a course and in a program opens the training phone, so a mock call is a real
 call on a real line instead of a panel in another platform: the phone rings on the line the link names (Reception and
 Calendar Management on the Main Line, Intake on the Intake Line), the trainee answers with a headset, uses the phone's own
 keys (mute, hold, transfer) and 🔎 Case lookup, and the call is graded on that line's Mock Calls Metrics.
 
-- **The address:** `/simulators/call.html` (and the Virtual Circle Toolkit hub's 📞 Call Sim card) → `/api/launch?tool=ringchannel&to=calls` → Virtual Circle Call Studio's 🎧 Practice, signed in. A link may say which line and which course: `?track=reception|calendar|intake` (or `?line=<the line's name>`, or an older `?flow=calendaring`), `?program=FT|CM|PD|EA`, and `?random=1` / `?mode=graded` for a **graded call** — it rings at once with a caller the trainee doesn't see first (`callsQuery` in `functions/api/launch.js`).
-- **Graded calls still count in the course:** Virtual Circle Call Studio sends each one to this Portal's `/api/call-results` (server to server, header `X-Gateway-Key` = `AI_GATEWAY_SECRET`, `via: 'ringchannel'`), which keeps it on the trainee's Portal account and in the course's own store, exactly as the CMS's panel did. Standard Training counts a call by its lesson (Reception 4, Calendar Management 5, Intake 6), the other programs by their line. **Set `AI_GATEWAY_SECRET` on Virtual Circle Call Studio Worker too** (the same value as here) or its graded calls stay on Virtual Circle Call Studio and never reach the course.
+- **The address:** `/simulators/call.html` (and the REALeX hub's 📞 Call Sim card) → `/api/launch?tool=ringchannel&to=calls` → RING CIRCLE's 🎧 Practice, signed in. A link may say which line and which course: `?track=reception|calendar|intake` (or `?line=<the line's name>`, or an older `?flow=calendaring`), `?program=FT|CM|PD|EA`, and `?random=1` / `?mode=graded` for a **graded call** — it rings at once with a caller the trainee doesn't see first (`callsQuery` in `functions/api/launch.js`).
+- **Graded calls still count in the course:** RING CIRCLE sends each one to this Portal's `/api/call-results` (server to server, header `X-Gateway-Key` = `AI_GATEWAY_SECRET`, `via: 'ringchannel'`), which keeps it on the trainee's Portal account and in the course's own store, exactly as the CMS's panel did. Standard Training counts a call by its lesson (Reception 4, Calendar Management 5, Intake 6), the other programs by their line. **Set `AI_GATEWAY_SECRET` on RING CIRCLE Worker too** (the same value as here) or its graded calls stay on RING CIRCLE and never reach the course.
 - **The CMS's older 📞 Call Sim panel** is still there and still reports its calls (`via: 'cms'`), so nothing already taken is lost; the Portal no longer sends anyone to it.
 - Tests: `.github/scripts/calls-route.mjs` (the route and what a link may carry), `.github/scripts/call-results.mjs` (the course's store).
 
-The Portal links to it from Virtual Circle Training Hub's banners, the home page's Virtual Circle Toolkit, the 🛠 Virtual Circle Toolkit hub (its 📞 Call Sim card) and Master Control's menu, all through `/api/launch?tool=ringchannel`.
+The Portal links to it from Virtual Circle Training Hub's banners, the home page's REALeX, the 🛠 REALeX hub (its 📞 Call Sim card) and Master Control's menu, all through `/api/launch?tool=ringchannel`.
 
-Virtual Circle Call Studio has **no sign-in of its own**: everyone opens it from here.
+RING CIRCLE has **no sign-in of its own**: everyone opens it from here.
 - **Trainees** land on their phone, signed in with the short-lived signed ticket (their name and batch). Any signed-in, approved trainee can open it (no program access to request).
-- **🤖 AI calls:** `?to=aicall` lands a trainee on Virtual Circle Call Studio's 🎧 Practice (an AI caller rings them), `?to=calls` the same with the Call Sim's line and graded call from the link, and `?to=console` lands a trainer on the console, where **🤖 AI caller** on the dialer sends one to a trainee. The 🛠 Virtual Circle Toolkit hub links them on the 📞 Call Sim card.
-- **🔑 Which AI answers first:** every AI call (the CMS, the programs, the Portal's simulators, and Virtual Circle Call Studio, which falls back to `/api/ai-gateway` on its own `ringchannel` line when its own keys run out) uses the Portal's Gemini keys (`GEMINI_API_KEY`, `GEMINI_API_KEY1`, … — add more keys to have more room; one out of credits rests while the next answers). With `AI_RELAY_SECRET` set, the US relay answers first and the keys are its fallback. **Set the Pages variable `AI_PREFER=gemini`** to turn that round: the Gemini keys answer first and the relay is used only when every key has failed (out of credits, or a region Gemini refuses), so the relay's credits last (`functions/_ai-gateway.js`).
-- **📚 Case Management handouts:** `/api/launch?tool=kb&to=cmkb` opens Virtual Circle Knowledge Vault on its Case Management collection, where the Case Management Training course's handouts are, one section per day. The course's 📚 Virtual Circle Knowledge Vault link uses it.
-- **Admins** land on its console as trainers, under their Portal name, with a ticket `{ r: 'a', n: name }`. Virtual Circle Call Studio is the only place an admin ticket signs anyone in (`ADMIN_TICKET_TOOLS` in `functions/api/launch.js`); every other platform still asks admins for the admin password.
-- **Checking tickets:** Virtual Circle Call Studio checks them with `PORTAL_SSO_SECRET` if it has the secret; otherwise it asks this Portal's `/api/verify-ticket` (which returns the admin's name), like the CMS. Each ticket works there only once.
+- **🤖 AI calls:** `?to=aicall` lands a trainee on RING CIRCLE's 🎧 Practice (an AI caller rings them), `?to=calls` the same with the Call Sim's line and graded call from the link, and `?to=console` lands a trainer on the console, where **🤖 AI caller** on the dialer sends one to a trainee. The 🛠 REALeX hub links them on the 📞 Call Sim card.
+- **🔑 Which AI answers first:** every AI call (the CMS, the programs, the Portal's simulators, and RING CIRCLE, which falls back to `/api/ai-gateway` on its own `ringchannel` line when its own keys run out) uses the Portal's Gemini keys (`GEMINI_API_KEY`, `GEMINI_API_KEY1`, … — add more keys to have more room; one out of credits rests while the next answers). With `AI_RELAY_SECRET` set, the US relay answers first and the keys are its fallback. **Set the Pages variable `AI_PREFER=gemini`** to turn that round: the Gemini keys answer first and the relay is used only when every key has failed (out of credits, or a region Gemini refuses), so the relay's credits last (`functions/_ai-gateway.js`).
+- **📚 Case Management handouts:** `/api/launch?tool=kb&to=cmkb` opens VAult on its Case Management collection, where the Case Management Training course's handouts are, one section per day. The course's 📚 VAult link uses it.
+- **Admins** land on its console as trainers, under their Portal name, with a ticket `{ r: 'a', n: name }`. RING CIRCLE is the only place an admin ticket signs anyone in (`ADMIN_TICKET_TOOLS` in `functions/api/launch.js`); every other platform still asks admins for the admin password.
+- **Checking tickets:** RING CIRCLE checks them with `PORTAL_SSO_SECRET` if it has the secret; otherwise it asks this Portal's `/api/verify-ticket` (which returns the admin's name), like the CMS. Each ticket works there only once.
 
 ## 🕘 Attendance (admin)
 
@@ -259,7 +259,7 @@ With these set, archiving a batch also saves it (a CSV report and the full JSON 
 
 ### 📂 The trainee's Backup Drive (graded, built in their own Google Drive)
 
-The Case Management course's **Backup Drive** (Case-Management-Training `js/cm-drive.js` and `/api/drive` in its `worker.js`), on the Portal for every program: the same folder structure, the same grading, the same Google set-up and the **same secret names**. Page: `/simulators/drive.html` (`simulators/drive.js`; a card on the Virtual Circle Toolkit hub; a course links it as `/simulators/drive.html?program=CM`). Server: `functions/api/drive.js`.
+The Case Management course's **Backup Drive** (Case-Management-Training `js/cm-drive.js` and `/api/drive` in its `worker.js`), on the Portal for every program: the same folder structure, the same grading, the same Google set-up and the **same secret names**. Page: `/simulators/drive.html` (`simulators/drive.js`; a card on the REALeX hub; a course links it as `/simulators/drive.html?program=CM`). Server: `functions/api/drive.js`.
 
 1. **Connect** their own Google account once (a personal Gmail address is fine). The Portal asks Google for **`drive.file` only**: it can see and change the folders and files it makes and nothing else in their Drive.
 2. **Lay the structure out themselves.** Nothing is prefilled: they add each folder, name it, nest it and put it in order.
@@ -300,30 +300,52 @@ background (theme.css): light yellow with a lilac glow top-right and a gold glow
 bottom-left. A page whose body copy is white adds `class="portal-bg-dark"` to its
 `<body>` for the deep-blue version instead (Progress and Flashcards do).
 
-**The panels.** Cards are solid white with a lilac hairline, 20px corners and a
-soft shadow — `.sim-card`, `.topic-card`, `.pdf-card`, `.dash-card`,
+**The panels.** Cards are solid white with a lilac hairline (`--tvc-line`),
+16px corners (`--r-lg`) and a soft navy-tinted shadow (`--sh-1`, `--sh-2` on
+hover) — `.sim-card`, `.topic-card`, `.pdf-card`, `.dash-card`,
 `.stat-card-v2`, `.admin-tile`, the Master Control pane. Use one of those classes
 and the page is right automatically; a new panel of your own uses the tokens at
 the top of theme.css (`--tvc-*` colours, `--r-*` radii, `--sh-*` shadows).
 
-**The colours, which exist because of the backdrop.** Text has to clear WCAG AA
-(4.5:1, or 3:1 at 24px/18.7px bold) against the photo, not against a white card
-that is no longer white:
+**The palette.** Four brand colours, each with one job, all defined once as
+`--tvc-*` tokens at the top of `theme.css` (a page's own CSS uses
+`var(--tvc-…, #fallback)`, never a new hex):
 
-- Muted text is `--slate` / `#334155`, not `#64748b` — 5.6:1 on a glass panel.
-  Text sitting straight on the backdrop with no panel is `#1e293b`.
-- Orange is a **fill** colour. As lettering on navy use `#fdba74`
-  (`--orange-lift` on the landing page); on white or paper use `#9a3412` or
-  `#c2410c`; on an orange fill the label is `#081226`, never white.
-- On a dark surface, "muted" means *lighter* (`#cbd5e1`, `#94a3b8`), not darker.
+- **Blue** is the base. Deep navy ink `--tvc-ink` `#0f1b4d` is body text and the
+  top bars (`--tvc-grad-chrome`) and heroes (`--tvc-grad-hero`); `--tvc-navy`
+  `#182a7a` is headings; `--tvc-blue` `#2545d3` is links and primary buttons
+  (white on it is 7.3:1).
+- **Gold** `--tvc-gold` `#f5b915` is the accent: the one action that matters on a
+  screen, the current nav pill, the rule under every bar (`--tvc-grad-rule`). Ink
+  is the label on gold, never white. As text on navy use `--tvc-gold-text`
+  `#ffd24d`; as a line on a light surface, `--tvc-gold-deep` `#b98100`.
+- **Light purple** `--tvc-lilac` `#b8a5ff` is for outlines, focus rings and
+  accents on blue; `--tvc-lilac-soft` / `--tvc-lilac-50` are soft fills. Purple
+  as text on white is `--tvc-purple` `#5b3fc4` (7.1:1).
+- **Light yellow** is the page: `--tvc-cream` `#fffcf0`, with `--tvc-butter`
+  `#fff6cf` for notices.
+- Neutrals are navy-tinted, not grey: muted text `--tvc-muted` `#434d74`
+  (8.6:1 on white), hairlines `--tvc-line` `#e2dcf7`. On a dark surface "muted"
+  means *lighter* (`#d6dcff`, `#e4e9ff`).
 
-The audit that produced those numbers screenshots a page twice — normally and
-with every glyph transparent — and scores each text run against the pixels
-actually behind its own lettering. Worth re-running after a visual change.
+Every text pairing clears WCAG AA, most clear AAA.
+
+**Type.** **Outfit** for display (headings, numbers, the names on the bars,
+`--font-display`), **Plus Jakarta Sans** for body and UI (`--font-body`), and
+**IBM Plex Mono** only for code-like data such as Batch IDs and case numbers
+(`--font-mono`), all from Google Fonts. The sizes are the `--fs-*` scale. The
+Google-look simulator screens (Gmail, Calendar, Meet) keep Roboto inside them.
+
+**Icons.** No emoji in the chrome: headings, nav pills, buttons and tiles use
+one set of line icons (24px grid, 1.75 stroke, round ends, drawn in the text's
+own colour). `PortalNav.icon('home')` in `portal-nav.js` returns one as an
+`<svg class="tvc-ico">`, and `theme.css` sizes `.tvc-ico` to the text around it;
+static pages carry the same paths inline. Emoji inside lesson content and
+simulator messages are content, and stay.
 
 ## 📉 Server requests (every Virtual Circle site shares one monthly allowance)
 
-Every request that runs a Pages Function counts toward the Cloudflare account's monthly requests, shared by every Virtual Circle site (the courses, the CMS, this portal, Virtual Circle Call Studio, Virtual Circle Knowledge Vault): 10 million a billing month on the Workers Paid plan, then charged. So open pages ask sparingly:
+Every request that runs a Pages Function counts toward the Cloudflare account's monthly requests, shared by every Virtual Circle site (the courses, the CMS, this portal, RING CIRCLE, VAult): 10 million a billing month on the Workers Paid plan, then charged. So open pages ask sparingly:
 
 | What | How often | Before |
 |---|---|---|
@@ -346,7 +368,7 @@ left in the dashboard does nothing and can be removed.
 | Variable | What it does | Default |
 |---|---|---|
 | 🔒 `SESSION_SECRET` | Signs every Portal session cookie. Without it nobody can sign in. Changing it signs everyone out. | (required) |
-| 🔒 `MASTER_ADMIN_PASSWORD` | The Master Account's password. (`TVCADMIN123` is that account's **username**, not its password; the password is only this secret.) | (none: the Master Account can't sign in) |
+| 🔒 `MASTER_ADMIN_PASSWORD` | The Master Account's password. (`MASTERLEI` is that account's **username**, not its password; the password is only this secret.) | (none: the Master Account can't sign in) |
 | 🔒 `PORTAL_SSO_SECRET` | Signs the program / tool sign-in tickets (`/api/launch`); the same value on every program Worker. | (none: programs can't be opened signed in) |
 | `GOOGLE_CLIENT_ID`, 🔒 `GOOGLE_CLIENT_SECRET`, `GOOGLE_ALLOWED_DOMAIN` | The @example.com Google sign-in rule (see the top of this file). | off |
 | 🔒 `AI_GATEWAY_SECRET` | The key the CMS and the program Workers send to `/api/ai-gateway`. | (gateway answers 501) |

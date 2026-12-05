@@ -21,7 +21,7 @@ html.vl-lock, html.vl-lock body { overflow: hidden; }
 #vl-sheet .vl-wait { margin: 20px auto; font-size: 17px; font-weight: 700; color: var(--vl-ink); text-align: center; }
 
 #vl-sheet .vl-card { flex: none; background: #fff; border: 2px solid var(--vl-lilac); border-radius: 16px; overflow: hidden; scroll-margin-top: 8px; }
-#vl-sheet .vl-card.open { border-color: var(--vl-purple); box-shadow: 0 14px 34px -18px rgba(124, 58, 237, .55); }
+#vl-sheet .vl-card.open { border-color: var(--vl-purple); box-shadow: 0 14px 34px -18px rgba(91, 63, 196, .55); }
 #vl-sheet .vl-card-head { width: 100%; display: flex; align-items: center; gap: 14px; padding: 16px 18px; border: 0; background: none; cursor: pointer;
     font: inherit; text-align: left; color: var(--vl-ink); }
 #vl-sheet .vl-card-head:hover { background: var(--vl-yellow); }
@@ -29,24 +29,24 @@ html.vl-lock, html.vl-lock body { overflow: hidden; }
     background: var(--vl-blue); color: var(--vl-gold); }
 #vl-sheet .vl-card-title { flex: 1; min-width: 0; }
 #vl-sheet .vl-card-title b { display: block; font-size: clamp(17px, 1.8vw, 20px); font-weight: 900; line-height: 1.25; }
-#vl-sheet .vl-card-title small { display: block; margin-top: 3px; font-size: 13.5px; font-weight: 700; color: #4c1d95; }
+#vl-sheet .vl-card-title small { display: block; margin-top: 3px; font-size: 13.5px; font-weight: 700; color: var(--tvc-purple, #5b3fc4); }
 #vl-sheet .vl-open { flex: none; padding: 9px 14px; border-radius: 999px; font-size: 13px; font-weight: 900; letter-spacing: .04em; text-transform: uppercase;
     background: var(--vl-gold); color: var(--vl-blue); }
-#vl-sheet .vl-card.open .vl-open { background: var(--vl-lilac); color: #4c1d95; }
+#vl-sheet .vl-card.open .vl-open { background: var(--vl-lilac); color: var(--tvc-purple, #5b3fc4); }
 
 #vl-sheet .vl-body { padding: 6px 24px 22px; border-top: 2px solid var(--vl-lilac); color: var(--vl-ink); font-size: 17px; line-height: 1.65; }
 #vl-sheet .vl-intro { margin: 14px 0 4px; padding: 16px 18px; border-radius: 14px; background: var(--vl-yellow); border-left: 6px solid var(--vl-gold2); }
-#vl-sheet .vl-sub { margin: 0 0 8px; font-size: 19px; font-weight: 900; color: #4c1d95; }
+#vl-sheet .vl-sub { margin: 0 0 8px; font-size: 19px; font-weight: 900; color: var(--tvc-purple, #5b3fc4); }
 #vl-sheet .vl-part { font-family: var(--font-display, inherit); margin: 28px 0 6px; padding: 12px 16px; border-radius: 12px; background: var(--vl-blue); color: #fff; font-size: clamp(19px, 2vw, 23px); font-weight: 900; line-height: 1.3; }
 #vl-sheet .vl-part span { display: block; font-size: 12.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--vl-gold); }
 #vl-sheet .vl-point { margin: 18px 0 0; padding-top: 14px; border-top: 1px dashed var(--vl-lilac); }
 #vl-sheet .vl-point h4 { font-family: var(--font-display, inherit); letter-spacing: -.01em; margin: 0 0 8px; font-size: clamp(18px, 1.9vw, 21px); font-weight: 900; line-height: 1.3; color: var(--vl-blue2); }
-#vl-sheet .vl-h { margin: 12px 0 4px; font-size: 17px; font-weight: 900; color: #4c1d95; }
+#vl-sheet .vl-h { margin: 12px 0 4px; font-size: 17px; font-weight: 900; color: var(--tvc-purple, #5b3fc4); }
 #vl-sheet .vl-p { margin: 0 0 8px; font-weight: 600; }
 #vl-sheet .vl-list { margin: 4px 0 10px; padding-left: 24px; font-weight: 600; }
 #vl-sheet .vl-list li { margin: 4px 0; }
 #vl-sheet .vl-list li::marker { color: var(--vl-purple); font-weight: 900; }
-#vl-sheet .vl-tip { margin: 10px 0; padding: 12px 16px; border-radius: 12px; background: #f5f3ff; border-left: 6px solid var(--vl-purple); font-weight: 700; }
+#vl-sheet .vl-tip { margin: 10px 0; padding: 12px 16px; border-radius: 12px; background: var(--tvc-lilac-50, #f6f3ff); border-left: 6px solid var(--vl-purple); font-weight: 700; }
 #vl-sheet .vl-tip-tag { display: inline-block; margin-right: 8px; padding: 2px 9px; border-radius: 999px; font-size: 12px; font-weight: 900; letter-spacing: .06em;
     text-transform: uppercase; background: var(--vl-purple); color: #fff; vertical-align: 2px; }
 #vl-sheet .vl-boxes { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin: 8px 0 12px; }

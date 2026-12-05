@@ -60,13 +60,13 @@
     <div class="sim-nav" id="fc-nav"></div>
 </div>
 <div class="sim-wrap fc-wrap">
-    <section class="fc-band"><h1>🃏 Daily Digest</h1><p id="fc-date">Five cards a day: Rules, Trivia, Terminologies, Process and FAQs. Click a card (or press Enter) to flip it.</p></section>
+    <section class="fc-band"><h1><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="7" width="13.5" height="13.5" rx="2"/><path d="M7.5 3.5H19a2 2 0 0 1 2 2V17"/></svg>Daily Digest</h1><p id="fc-date">Five cards a day: Rules, Trivia, Terminologies, Process and FAQs. Click a card (or press Enter) to flip it.</p></section>
     <div class="fc-tabs" role="tablist" aria-label="Decks" id="fc-tabs"></div>
     <div class="fc-grid" id="fc-grid"></div>
     <div class="fc-bar">
-        <button type="button" class="main" id="fc-today">📅 Today’s digest</button>
-        <button type="button" id="fc-more">🔀 More from this deck</button>
-        <button type="button" id="fc-got">✓ Mark the shown cards “Got it”</button>
+        <button type="button" class="main" id="fc-today"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Today’s digest</button>
+        <button type="button" id="fc-more"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 7h3.5c4.5 0 6.5 10 11 10H21M3 17h3.5c1.6 0 2.8-1.3 3.8-3M13.7 10c1-1.7 2.2-3 3.8-3H21"/><path d="m18.5 4.5 2.5 2.5-2.5 2.5M18.5 14.5l2.5 2.5-2.5 2.5"/></svg>More from this deck</button>
+        <button type="button" id="fc-got"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Mark the shown cards “Got it”</button>
     </div>
     <p class="fc-note">Practice material for Virtual Circle trainees. Deadlines, rules and terms vary by state and by firm: your attorney’s and firm’s rules always come first.</p>
 </div>
@@ -98,13 +98,16 @@
         return Array.from({ length: Math.min(5, d.cards.length) }, (_, k) => ({ d, i: (start + k) % d.cards.length }));
     }
     function paint() {
+        // each deck's emoji drawn as the platform's line icon (portal-nav.js); the emoji only if that isn't loaded
+        const FC_ICON = { '': 'calendar', rules: 'clipboard', trivia: 'sparkle', terms: 'book', process: 'refresh', faqs: 'message' };
+        const ic = (d) => (typeof PortalNav !== 'undefined' && FC_ICON[d.id]) ? PortalNav.icon(FC_ICON[d.id]) : d.icon + ' ';
         document.getElementById('fc-tabs').innerHTML = [{ id: '', label: 'Today’s digest', icon: '📅' }].concat(DECKS).map(d =>
-            `<button type="button" role="tab" class="fc-tab" aria-selected="${d.id === deck}" data-deck="${d.id}">${d.icon} ${esc(d.label)}</button>`).join('');
+            `<button type="button" role="tab" class="fc-tab" aria-selected="${d.id === deck}" data-deck="${d.id}">${ic(d)}${esc(d.label)}</button>`).join('');
         document.getElementById('fc-grid').innerHTML = picks().map(({ d, i }) => {
             const [q, a] = d.cards[i], key = d.id + ':' + i;
             return `<div role="button" tabindex="0" aria-pressed="false" class="fc-card${got[key] ? ' got' : ''}" data-key="${key}" title="Flip the card">
-                <div class="fc-face fc-front"><span class="fc-deck">${d.icon} ${esc(d.label)}</span><div class="fc-q">${esc(q)}</div><span class="fc-hint">Flip for the answer ↻</span></div>
-                <div class="fc-face fc-back"><span class="fc-deck">${d.icon} ${esc(d.label)} · answer</span><div class="fc-a">${esc(a)}</div><span class="fc-hint">Flip back ↻</span></div></div>`;
+                <div class="fc-face fc-front"><span class="fc-deck">${ic(d)}${esc(d.label)}</span><div class="fc-q">${esc(q)}</div><span class="fc-hint">Flip for the answer ↻</span></div>
+                <div class="fc-face fc-back"><span class="fc-deck">${ic(d)}${esc(d.label)} · answer</span><div class="fc-a">${esc(a)}</div><span class="fc-hint">Flip back ↻</span></div></div>`;
         }).join('');
         document.getElementById('fc-more').disabled = !deck;
         document.getElementById('fc-more').title = deck ? 'Five more cards from this deck' : 'Pick a deck first';

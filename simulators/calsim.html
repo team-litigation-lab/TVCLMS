@@ -12,12 +12,12 @@
 <link rel="stylesheet" href="/simulators/sim.css">
 <style>
     /* the colours and buttons the calendar page (calsim.js) was written with */
-    :root { --navy: #102a78; --card: #fff; --ink-soft: #475569; --line: #e5e7eb; --orange-deep: #6d28d9; }
+    :root { --navy: #102a78; --card: #fff; --ink-soft: #475569; --line: #e5e7eb; --orange-deep: var(--tvc-purple, #5b3fc4); }
     .cs-wrap .card { background: #fff; border: 1px solid #e5e7eb; border-radius: 14px; }
     .cs-wrap .btn { display: inline-block; border: 1px solid transparent; border-radius: 10px; padding: 9px 16px; font: inherit; font-weight: 700; font-size: 13.5px; cursor: pointer; text-decoration: none; line-height: 1.2; }
     .cs-wrap .btn-sm { padding: 6px 12px; font-size: 12.5px; }
     .cs-wrap .btn-navy { background: var(--navy); color: #fff; }
-    .cs-wrap .btn-primary { background: #7c3aed; color: #fff; }
+    .cs-wrap .btn-primary { background: var(--tvc-purple, #5b3fc4); color: #fff; }
     .cs-wrap .btn-ghost { background: #fff; color: var(--navy); border-color: #cbd5e1; }
     .cs-wrap .btn:disabled { opacity: .5; cursor: not-allowed; }
     .cs-wrap .fp-batch { margin: 10px 0; } .cs-wrap .fp-batch-hd { cursor: pointer; padding: 6px 2px; font-size: 14px; }
@@ -118,7 +118,7 @@ async function gsList(only) {
     ];
     // The three tracks. (Lesson 5's Calendar Management Mock Calls aren't here: they are part of the Foundational Training's
     // Standard Training - Appointment Setting Mock Calls, in the course.)
-    const kicker = (t) => `<div style="font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#6d28d9">${Sim.esc(t)}</div>`;
+    const kicker = (t) => `<div style="font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#5b3fc4">${Sim.esc(t)}</div>`;
     // 🤖 The automated calendar review, per track (a trainee's own): the last Check my calendar in the simulator (kept in this
     // browser by gcal.js, one calendar per name and track), what they submitted (their account's gsubs, with the check it had)
     // and the trainer's score on it.

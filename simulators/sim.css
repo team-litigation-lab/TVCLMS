@@ -1,5 +1,5 @@
 /* The Virtual Circle VA Bootcamp — shared simulator styles */
-:root{--navy:#1e3a8a;--navy-deep:#0b1f5e;--navy-mid:#1e40af;--orange:#7c3aed;--orange-soft:#a78bfa;--slate:#334155;--paper:#fefce8;--line:#e5e7eb;--ok:#166534;--bad:#991b1b;}
+:root{--navy:var(--tvc-navy, #182a7a);--navy-deep:var(--tvc-ink, #0f1b4d);--navy-mid:#1e40af;--orange:var(--tvc-purple, #5b3fc4);--orange-soft:var(--tvc-lilac, #b8a5ff);--slate:#334155;--paper:#fefce8;--line:#e5e7eb;--ok:#166534;--bad:#991b1b;}
 *{box-sizing:border-box;}
 body{margin:0;font-family:'Plus Jakarta Sans',Arial,Helvetica,sans-serif;background:var(--paper);color:var(--navy);height:auto;overflow:visible;}
 a{color:inherit;}
@@ -10,32 +10,32 @@ a{color:inherit;}
    is what the wordmark needs to stay legible rather than smear. */
 .sim-brand img{height:56px;width:auto;border-radius:0;padding:0;object-fit:contain;background:none;display:block;}
 /* the page's name under "The Virtual Circle VA Bootcamp", the same on every page that carries this bar */
-.sim-brand small{display:block;font-size:11px;font-weight:600;color:#c4b5fd;letter-spacing:.08em;text-transform:uppercase;}
+.sim-brand small{display:block;font-size:11px;font-weight:600;color:var(--tvc-lilac, #b8a5ff);letter-spacing:.08em;text-transform:uppercase;}
 /* The standard page header (Virtual Circle Training Hub's): the mark, then the page's name in capitals, and nothing beside it. */
 .sim-title{font-size:clamp(16px,2vw,26px);font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:#f5c451;background:linear-gradient(180deg,#fff3b0 0%,#f5c451 45%,#c8931a 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 1px 0 rgba(0,0,0,.35));white-space:nowrap;}
 /* the page's name in the Virtual Circle gold lettering (as the Virtual Circle Training Hub's tool banners): a white-to-gold gradient in the letters, gold where the gradient can't draw */
 .sim-title{color:#f5c451;background:linear-gradient(180deg,#ffffff 0%,#fde7b0 45%,#f5c451 75%,#e0a43a 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 2px 6px rgba(224,164,58,.35));}
 /* the bar's links as the Virtual Circle Training Hub's admin bar draws them: orange pills (white frame, orange words), the signed-in name included */
-.sim-top .sim-nav > a:not(.pn-pill):not(.pn-back),.sim-top .sim-nav > .who{padding:5px 14px;border:2px solid #fff;border-radius:999px;background:transparent;color:#c4b5fd;font-size:12.5px;font-weight:800;line-height:1.2;text-decoration:none;white-space:nowrap;}
-.sim-top .sim-nav > a:not(.pn-pill):not(.pn-back):hover{background:rgba(196, 181, 253,.14);border-color:#c4b5fd;color:#fff;}
-.sim-top .sim-nav > a.on:not(.pn-pill):not(.pn-back){background:rgba(167, 139, 250,.22);border-color:#c4b5fd;}
+.sim-top .sim-nav > a:not(.pn-pill):not(.pn-back),.sim-top .sim-nav > .who{padding:5px 14px;border:2px solid #fff;border-radius:999px;background:transparent;color:var(--tvc-lilac, #b8a5ff);font-size:12.5px;font-weight:800;line-height:1.2;text-decoration:none;white-space:nowrap;}
+.sim-top .sim-nav > a:not(.pn-pill):not(.pn-back):hover{background:rgba(196, 181, 253,.14);border-color:var(--tvc-lilac, #b8a5ff);color:#fff;}
+.sim-top .sim-nav > a.on:not(.pn-pill):not(.pn-back){background:rgba(184, 165, 255,.22);border-color:var(--tvc-lilac, #b8a5ff);}
 .sim-top .sim-nav > span.who{background:rgba(255,255,255,.06);}
 .sim-nav{display:flex;align-items:center;gap:16px;flex-wrap:wrap;}
 .sim-nav a{color:rgba(255,255,255,.7);font-size:12.5px;font-weight:700;text-decoration:none;cursor:pointer;} .sim-nav a:hover, .sim-nav a.on{color:#fff;}
 .sim-nav .who{color:rgba(255,255,255,.85);font-size:12.5px;font-weight:700;}
 .sim-wrap{width:100%;max-width:none;margin:0 auto;padding:34px clamp(16px,2.2vw,40px) 80px;}
 .sim-hero{background:linear-gradient(135deg,var(--navy-deep) 0%,var(--navy-mid) 70%,#1c3a7a 100%);border-radius:22px;padding:28px 32px;color:#fff;margin-bottom:26px;position:relative;overflow:hidden;}
-.sim-hero .eyebrow{display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#c4b5fd;border:1px solid rgba(196, 181, 253,.45);background:rgba(167, 139, 250,.14);border-radius:999px;padding:5px 12px;margin-bottom:12px;}
+.sim-hero .eyebrow{display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--tvc-lilac, #b8a5ff);border:1px solid rgba(196, 181, 253,.45);background:rgba(184, 165, 255,.14);border-radius:999px;padding:5px 12px;margin-bottom:12px;}
 .sim-hero h1{margin:0 0 8px;font-size:30px;font-weight:800;line-height:1.15;}
 .sim-hero p{margin:0;color:#c7d2fe;font-size:14.5px;line-height:1.6;max-width:none;}
-.sim-card{background:#fff;border-radius:18px;border:1px solid rgba(30, 58, 138,.07);box-shadow:0 6px 18px rgba(30, 58, 138,.05);padding:20px;}
+.sim-card{background:#fff;border-radius:18px;border:1px solid rgba(24, 42, 122,.07);box-shadow:0 6px 18px rgba(24, 42, 122,.05);padding:20px;}
 .sim-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:none;border-radius:999px;padding:10px 20px;font:inherit;font-weight:800;font-size:12.5px;letter-spacing:.02em;cursor:pointer;text-decoration:none;}
 .sim-btn.primary{background:var(--navy);color:var(--orange);} .sim-btn.primary:hover{background:var(--navy-mid);}
-.sim-btn.orange{background:var(--orange);color:#0f172a;} .sim-btn.orange:hover{background:var(--orange-soft);}
+.sim-btn.orange{background:var(--orange);color:var(--tvc-ink, #0f1b4d);} .sim-btn.orange:hover{background:var(--orange-soft);}
 .sim-btn.ghost{background:#fff;color:var(--navy);border:1px solid #cbd5e1;} .sim-btn.ghost:hover{border-color:var(--navy);}
 .sim-btn[disabled]{opacity:.5;cursor:default;}
 .sim-chip{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;border-radius:999px;padding:4px 10px;}
-.sim-chip.live{background:#f0fdf4;color:var(--ok);} .sim-chip.next{background:#eff6ff;color:#1d4ed8;} .sim-chip.input{background:#f5f3ff;color:#5b21b6;} .sim-chip.plan{background:#f1f5f9;color:var(--slate);}
+.sim-chip.live{background:#f0fdf4;color:var(--ok);} .sim-chip.next{background:#eff6ff;color:var(--tvc-blue-hover, #1c37b4);} .sim-chip.input{background:var(--tvc-lilac-50, #f6f3ff);color:var(--tvc-purple, #5b3fc4);} .sim-chip.plan{background:#f1f5f9;color:var(--slate);}
 .sim-kicker{font-family:'IBM Plex Mono',monospace;font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--orange);margin:0 0 6px;}
 .sim-muted{color:var(--slate);}
 .sim-loading{padding:14px;border-radius:12px;background:#fffdf0;color:var(--slate);font-size:13.5px;}

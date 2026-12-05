@@ -2,10 +2,10 @@
    trainee fills in is what they see in the download. Letter-width paper, serif
    body copy, and fields that read as blanks in the line rather than as a form. */
 .dr-bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
-.dr-tab { border: 1px solid #cbd5e1; background: #fff; color: var(--navy, #1e3a8a); border-radius: 999px;
+.dr-tab { border: 1px solid #cbd5e1; background: #fff; color: var(--navy, var(--tvc-navy, #182a7a)); border-radius: 999px;
     padding: 8px 16px; font: inherit; font-size: 12.5px; font-weight: 800; cursor: pointer; text-decoration: none; }
 .dr-tab.off { opacity: .45; cursor: not-allowed; background: #f1f5f9; color: #64748b; }
-.dr-tab.on { background: var(--navy, #1e3a8a); color: #fff; border-color: transparent; }
+.dr-tab.on { background: var(--navy, var(--tvc-navy, #182a7a)); color: #fff; border-color: transparent; }
 
 /* ---------- the layout: everything the trainee works from on the left, the document on the right ----------
    Left: the title, the letters (a column of their own) and the cards (Edit it on your computer, case notes, the
@@ -13,10 +13,10 @@
 .sim-wrap.dr-wrap { max-width: none; padding: 22px clamp(16px, 2.2vw, 40px) 80px; }
 .dr-layout { display: grid; grid-template-columns: minmax(0, 600px) minmax(0, 1fr); gap: 20px; align-items: start; }
 .dr-left { display: grid; grid-template-columns: 172px minmax(0, 1fr); gap: 12px; align-content: start; min-width: 0; }
-.dr-titlecard { margin-bottom: 18px; background: linear-gradient(135deg, var(--navy-deep, #0b1f5e) 0%, var(--navy-mid, #1e40af) 70%, #1c3a7a 100%);
+.dr-titlecard { margin-bottom: 18px; background: linear-gradient(135deg, var(--navy-deep, var(--tvc-ink, #0f1b4d)) 0%, var(--navy-mid, #1e40af) 70%, #1c3a7a 100%);
     color: #fff; border-radius: 18px; padding: 22px 28px; border-bottom: 3px solid #d4a017; }
 .dr-titlecard .eyebrow { display: inline-block; font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; font-weight: 700; letter-spacing: .12em;
-    text-transform: uppercase; color: #c4b5fd; border: 1px solid rgba(196, 181, 253, .45); background: rgba(167, 139, 250, .14); border-radius: 999px; padding: 4px 10px; margin-bottom: 9px; }
+    text-transform: uppercase; color: var(--tvc-lilac, #b8a5ff); border: 1px solid rgba(196, 181, 253, .45); background: rgba(184, 165, 255, .14); border-radius: 999px; padding: 4px 10px; margin-bottom: 9px; }
 .dr-titlecard h1 { margin: 0 0 6px; font-size: 28px; font-weight: 800; line-height: 1.2; }
 .dr-titlecard p { margin: 0; color: #c7d2fe; font-size: 14.5px; line-height: 1.55; }
 .dr-nav { display: flex; flex-direction: column; gap: 8px; align-self: start; position: sticky; top: 84px; padding: 12px; }
@@ -34,13 +34,13 @@
 /* the document's bar: Original / ✎ Edit here, the file name, the downloads */
 .dr-docrow { display: flex; align-items: center; justify-content: space-between; gap: 10px 14px; flex-wrap: wrap; width: 100%; }
 .dr-modes { display: inline-flex; background: #f1f5f9; border: 1px solid #e2e8f0; border-radius: 999px; padding: 3px; gap: 2px; }
-.dr-mode { border: 0; background: transparent; color: var(--navy, #1e3a8a); font: inherit; font-size: 12.5px; font-weight: 800; padding: 7px 14px; border-radius: 999px; cursor: pointer; }
-.dr-mode.on { background: var(--navy, #1e3a8a); color: #fff; }
+.dr-mode { border: 0; background: transparent; color: var(--navy, var(--tvc-navy, #182a7a)); font: inherit; font-size: 12.5px; font-weight: 800; padding: 7px 14px; border-radius: 999px; cursor: pointer; }
+.dr-mode.on { background: var(--navy, var(--tvc-navy, #182a7a)); color: #fff; }
 .dr-fname { display: flex; flex-direction: column; gap: 3px; flex: 1 1 340px; min-width: 0; font-size: 11.5px; font-weight: 700; color: #475569; }
 .dr-fname small { font-weight: 500; color: #64748b; overflow-wrap: anywhere; }
 .dr-fbox { display: flex; align-items: stretch; border: 1px solid #cbd5e1; border-radius: 8px; overflow: hidden; background: #fff; }
-.dr-fbox:focus-within { border-color: var(--orange, #7c3aed); box-shadow: 0 0 0 3px rgba(167, 139, 250, .15); }
-.dr-fbox input { flex: 1; min-width: 0; border: 0; outline: 0; padding: 8px 10px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--navy, #1e3a8a); }
+.dr-fbox:focus-within { border-color: var(--orange, var(--tvc-purple, #5b3fc4)); box-shadow: 0 0 0 3px rgba(184, 165, 255, .15); }
+.dr-fbox input { flex: 1; min-width: 0; border: 0; outline: 0; padding: 8px 10px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--navy, var(--tvc-navy, #182a7a)); }
 .dr-freset { border: 0; border-left: 1px solid #e2e8f0; background: #fffdf0; cursor: pointer; padding: 0 10px; font-size: 14px; }
 .dr-freset[hidden] { display: none; }
 .dr-upload { cursor: pointer; }
@@ -52,7 +52,7 @@
 .dr-waybtn { display: block !important; text-align: center; margin: 8px 0 4px; text-decoration: none; }
 
 /* the paper */
-.dr-paper { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; box-shadow: 0 18px 40px -28px rgba(30, 58, 138, .5);
+.dr-paper { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; box-shadow: 0 18px 40px -28px rgba(24, 42, 122, .5);
     padding: 54px 60px; font-family: 'Times New Roman', Times, serif; font-size: 15px; line-height: 1.55; color: #111; }
 @media (max-width: 620px) { .dr-paper { padding: 26px 20px; } }
 .dr-paper:not(.dr-docx) p { margin: 0 0 11px; }   /* the sketch's paragraphs; the Word view keeps Word's own spacing */
@@ -78,19 +78,19 @@ textarea.dr-f { display: block; width: 100%; min-height: 72px; resize: vertical;
 
 /* the side panel */
 .dr-side { position: sticky; top: 16px; display: flex; flex-direction: column; gap: 14px; }
-.dr-note { background: #fff; border: 1.5px solid #1e3a8a; border-top: 4px solid #d4a017; border-radius: 12px; padding: 16px 18px; font-size: 14px; font-weight: 600; box-shadow: 0 4px 14px -8px rgba(30, 58, 138, .45); }
-.dr-note h3 { margin: 0 0 10px; padding-bottom: 8px; border-bottom: 1.5px solid #d4a017; font-size: 13.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; color: var(--navy, #1e3a8a); }
-.dr-note dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 0; border: 1px solid #1e3a8a; border-radius: 8px; overflow: hidden; }
+.dr-note { background: #fff; border: 1.5px solid var(--tvc-navy, #182a7a); border-top: 4px solid #d4a017; border-radius: 12px; padding: 16px 18px; font-size: 14px; font-weight: 600; box-shadow: 0 4px 14px -8px rgba(24, 42, 122, .45); }
+.dr-note h3 { margin: 0 0 10px; padding-bottom: 8px; border-bottom: 1.5px solid #d4a017; font-size: 13.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; color: var(--navy, var(--tvc-navy, #182a7a)); }
+.dr-note dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 0; border: 1px solid var(--tvc-navy, #182a7a); border-radius: 8px; overflow: hidden; }
 .dr-note dt, .dr-note dd { padding: 7px 10px; border-bottom: 1px solid rgba(212, 160, 23, .55); }
 .dr-note dt:nth-last-of-type(1), .dr-note dd:last-of-type { border-bottom: none; }
-.dr-note dt { background: #eef2ff; border-right: 1px solid #1e3a8a; }
-.dr-note dt { color: #1e3a8a; font-weight: 800; }
-.dr-note dd { margin: 0; color: #0f172a; font-weight: 700; }
+.dr-note dt { background: #eef2ff; border-right: 1px solid var(--tvc-navy, #182a7a); }
+.dr-note dt { color: var(--tvc-navy, #182a7a); font-weight: 800; }
+.dr-note dd { margin: 0; color: var(--tvc-ink, #0f1b4d); font-weight: 700; }
 .dr-prog { height: 6px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin: 8px 0 4px; }
-.dr-prog i { display: block; height: 100%; background: linear-gradient(90deg, #7c3aed, #fbbf24); }
+.dr-prog i { display: block; height: 100%; background: linear-gradient(90deg, var(--tvc-purple, #5b3fc4), #fbbf24); }
 .dr-actions { display: flex; flex-direction: column; gap: 8px; }
 .dr-saved { font-size: 11.5px; color: #64748b; }
-.dr-name { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #1e3a8a; background: #f1f5f9;
+.dr-name { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--tvc-navy, #182a7a); background: #f1f5f9;
     border-radius: 6px; padding: 7px 9px; word-break: break-word; }
 
 /* The letter drawn from the firm's own .docx (docx-preview): Word's layout, not the sketch's.
@@ -98,7 +98,7 @@ textarea.dr-f { display: block; width: 100%; min-height: 72px; resize: vertical;
 .dr-paper.dr-docx { padding: 0; background: transparent; border: none; box-shadow: none; border-radius: 10px;
     font-family: initial; font-size: initial; line-height: normal; color: #000; overflow: hidden; overflow-wrap: normal; }
 .dr-paper.dr-docx .docx-wrapper { background: #e2e8f0; padding: 18px; border-radius: 10px; }
-.dr-paper.dr-docx .docx-wrapper > section.docx { box-shadow: 0 18px 40px -28px rgba(30, 58, 138, .5); margin-bottom: 18px; }
+.dr-paper.dr-docx .docx-wrapper > section.docx { box-shadow: 0 18px 40px -28px rgba(24, 42, 122, .5); margin-bottom: 18px; }
 .dr-paper.dr-docx .docx-wrapper > section.docx:last-child { margin-bottom: 0; }
 /* A blank in the Word layout: the firm's highlighted text, typed over in place (the portal's own
    contenteditable look — padding, border, full width — is switched off so the line stays Word's). */
@@ -182,7 +182,7 @@ textarea.dr-f { display: block; width: 100%; min-height: 72px; resize: vertical;
 .wd.wd-off .wd-ribbon, .wd.wd-off .wd-status .wd-zs { display: none; }
 /* Edit it on your computer: the two ways, the one the trainee chose first. */
 .dr-way { border: 1px solid #e2e8f0; border-radius: 10px; padding: 10px 12px; margin: 0 0 10px; }
-.dr-way.on { border-color: #7c3aed; background: #f5f3ff; }
+.dr-way.on { border-color: var(--tvc-purple, #5b3fc4); background: var(--tvc-lilac-50, #f6f3ff); }
 .dr-way ol { font-size: 13px; }
 /* A MedLOR's HIPAA, under the letter: the firm's PDF as an original, read-only. */
 .dr-main { min-width: 0; display: grid; gap: 18px; }
@@ -213,7 +213,7 @@ textarea.dr-f { display: block; width: 100%; min-height: 72px; resize: vertical;
 .dr-checks li:first-child { border-top: 0; }
 .dr-checks .ok { color: #15803d; font-weight: 800; } .dr-checks .no { color: #b91c1c; font-weight: 800; }
 .dr-checks small { display: block; color: #64748b; overflow-wrap: anywhere; }
-.dr-score { font-size: 22px; font-weight: 900; color: var(--navy, #1e3a8a); }
+.dr-score { font-size: 22px; font-weight: 900; color: var(--navy, var(--tvc-navy, #182a7a)); }
 
 /* Clipboard, lists and spacing on the ribbon; Paste Options; the gap between pages */
 .wd-col { display: flex; flex-direction: column; gap: 2px; }
@@ -238,7 +238,7 @@ textarea.dr-f { display: block; width: 100%; min-height: 72px; resize: vertical;
 /* The document's own bar: the original, and the three ways to work it (Edit in Word · Edit PDF · Download Doc). */
 .dr-docbar { display: flex; flex-direction: column; align-items: stretch; gap: 10px; flex-wrap: wrap;
     background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 10px 14px; margin-bottom: 14px; }
-.dr-docname { font-weight: 800; color: var(--navy, #1e3a8a); font-size: 14px; min-width: 0; overflow-wrap: anywhere; }
+.dr-docname { font-weight: 800; color: var(--navy, var(--tvc-navy, #182a7a)); font-size: 14px; min-width: 0; overflow-wrap: anywhere; }
 .dr-docacts { display: flex; gap: 8px; flex-wrap: wrap; }
 .dr-docacts .sim-btn { text-decoration: none; display: inline-flex; align-items: center; }
 .wd.wd-view .wd-canvas { cursor: default; }
@@ -250,7 +250,7 @@ textarea.dr-f { display: block; width: 100%; min-height: 72px; resize: vertical;
 .dr-paper .docx-wrapper { font-size: 10pt; }
 
 /* Case notes and the trainers' reminders: larger, bold, in blue and gold */
-.dr-note select { font-size: 14px !important; font-weight: 700; border: 1.5px solid #1e3a8a !important; padding: 8px !important; }
+.dr-note select { font-size: 14px !important; font-weight: 700; border: 1.5px solid var(--tvc-navy, #182a7a) !important; padding: 8px !important; }
 .dr-note ul { padding-left: 20px; margin: 0; } .dr-note li { margin: 0 0 8px; line-height: 1.5; }
 .dr-note li::marker { color: #d4a017; }
-.dr-nav { border: 1.5px solid #1e3a8a; border-top: 4px solid #d4a017; }
+.dr-nav { border: 1.5px solid var(--tvc-navy, #182a7a); border-top: 4px solid #d4a017; }

@@ -62,7 +62,7 @@
         rows.forEach(p => { const c = cohort(p.batch); if (!groups.has(c.key)) groups.set(c.key, { key: c.key, sort: c.sort, list: [] }); groups.get(c.key).list.push(p); });
         const batches = [...groups.values()].sort((a, b) => String(b.sort).localeCompare(String(a.sort)));
         const progs = state.programs;
-        const head = `<tr><th>Trainee</th>${progs.map(p => `<th title="${esc(p.label)}">${esc(SHORT[p.id] || p.label)}</th>`).join('')}<th title="Virtual Circle Toolkit simulator runs saved to the Portal">Simulators</th><th title="Activities graded on the Portal">Portal work</th><th>Overall</th></tr>`;
+        const head = `<tr><th>Trainee</th>${progs.map(p => `<th title="${esc(p.label)}">${esc(SHORT[p.id] || p.label)}</th>`).join('')}<th title="REALeX simulator runs saved to the Portal">Simulators</th><th title="Activities graded on the Portal">Portal work</th><th>Overall</th></tr>`;
         const line = p => `<tr><td class="gr-name">${esc(p.name)}</td>${progs.map(x => cell(p.programs[x.id])).join('')}
             <td>${p.sims ? `<b class="gr-s ${tone(p.sims.avg)}">${pct(p.sims.avg)}</b><small>${p.sims.runs} run${p.sims.runs === 1 ? '' : 's'}</small>` : '<span class="gr-na">—</span>'}</td>
             <td>${p.work ? `<b class="gr-s ${tone(p.work.avg)}">${pct(p.work.avg)}</b><small>${p.work.graded}/${p.work.submitted} graded</small>` : '<span class="gr-na">—</span>'}</td>
@@ -71,12 +71,12 @@
         // 🎓 one batch at a time, picked from a dropdown (newest first); a search shows every matching batch instead
         if (!batches.some(g => g.key === pickedBatch)) pickedBatch = batches.length ? batches[0].key : null;
         const shown = q ? batches : batches.filter(g => g.key === pickedBatch);
-        const picker = !q && batches.length > 1 ? `<div class="bp-wrap gr-pick"><label class="bp-label" for="gr-batch">🎓 Batch</label><select class="bp-select" id="gr-batch">${
+        const picker = !q && batches.length > 1 ? `<div class="bp-wrap gr-pick"><label class="bp-label" for="gr-batch"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m22 9.5-10-5-10 5 10 5z"/><path d="M6 11.5V16c3.5 2.4 8.5 2.4 12 0v-4.5M22 9.5v5"/></svg>Batch</label><select class="bp-select" id="gr-batch">${
             batches.map(g => `<option value="${esc(g.key)}"${g.key === pickedBatch ? ' selected' : ''}>${esc(g.key)} — ${g.list.length} trainee${g.list.length === 1 ? '' : 's'}</option>`).join('')}</select><span class="bp-count">${batches.length} batches</span></div>` : '';
         box.innerHTML = `<div class="gr-kpis"><div><b>${all.length}</b><span>Trainees</span></div><div><b>${groups.size}</b><span>Batches</span></div>
                 <div><b>${pct(avg(scored))}</b><span>Average overall</span></div><div><b>${all.filter(p => num(p.overall) && p.overall < 70).length}</b><span>Under 70%</span></div></div>
             ${state.notes.length ? `<p class="gr-note">${esc(state.notes.join(' '))}</p>` : ''}
-            ${picker}${shown.length ? shown.map(g => `<details class="gr-batch" open><summary>🎓 ${esc(g.key)} <span>${g.list.length}</span></summary>
+            ${picker}${shown.length ? shown.map(g => `<details class="gr-batch" open><summary><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m22 9.5-10-5-10 5 10 5z"/><path d="M6 11.5V16c3.5 2.4 8.5 2.4 12 0v-4.5M22 9.5v5"/></svg>${esc(g.key)} <span>${g.list.length}</span></summary>
                 <div class="gr-scroll"><table class="gr-table"><thead>${head}</thead><tbody>${g.list.sort((a, b) => a.name.localeCompare(b.name)).map(line).join('')}</tbody></table></div></details>`).join('')
                 : '<p class="gr-note">No trainee matches.</p>'}
             <p class="gr-foot">Each program's score is the average of its graders' averages (Knowledge Checks, Practice, Surprise Tasks, Role-plays): hover a score to see them. Updated ${esc(state.at.toLocaleString())}.</p>`;
@@ -104,8 +104,8 @@
         const view = document.getElementById('view-admin-grades'); if (!view || document.getElementById('gr-wrap')) return;
         [...view.children].forEach(el => { el.hidden = true; el.style.display = 'none'; });   // the old grading tools: still there for app.js, not shown
         const wrap = document.createElement('div'); wrap.id = 'gr-wrap';
-        wrap.innerHTML = `<div class="gr-tabs" role="tablist" aria-label="Grades & Progress"><span class="gr-tab on" role="tab" aria-selected="true">📊 Grades Report</span><a class="gr-tab" role="tab" aria-selected="false" href="/progress.html">📈 Progress &amp; Feedback</a></div>
-            <div class="gr-hero"><div><div class="gr-eyebrow">Master Control · Grading &amp; Progress</div><h2>📊 Grades Report</h2>
+        wrap.innerHTML = `<div class="gr-tabs" role="tablist" aria-label="Grades & Progress"><span class="gr-tab on" role="tab" aria-selected="true"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 20.5h17"/><path d="M6.5 16.5v-5M11 16.5V7M15.5 16.5v-7M20 16.5V4"/></svg>Grades Report</span><a class="gr-tab" role="tab" aria-selected="false" href="/progress.html"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 17.5 9 12l4 4 7.5-8"/><path d="M15 8h5.5v5.5"/></svg>Progress &amp; Feedback</a></div>
+            <div class="gr-hero"><div><div class="gr-eyebrow">Master Control · Grading &amp; Progress</div><h2><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 20.5h17"/><path d="M6.5 16.5v-5M11 16.5V7M15.5 16.5v-7M20 16.5V4"/></svg>Grades Report</h2>
                 <p>Every grader's scores, across every program, in one place. Grading and releasing happen inside each program.</p></div>
                 <div class="gr-actions"><button type="button" class="gr-btn" id="gr-refresh">↻ Refresh</button><button type="button" class="gr-btn gold" id="gr-csv">⬇ Download CSV</button></div></div>
             <input type="search" id="gr-search" placeholder="Search by name or batch" aria-label="Search the report">
@@ -115,12 +115,12 @@
         wrap.querySelector('#gr-csv').addEventListener('click', csv);
         wrap.querySelector('#gr-search').addEventListener('input', render);
         const nav = document.getElementById('nav-admin-grades');
-        if (nav) { nav.innerHTML = '<span>📊</span> Grades &amp; Progress'; nav.title = 'Every grader’s scores across every program, and each trainee’s progress and feedback'; }
+        if (nav) { nav.innerHTML = '<span><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 20.5h17"/><path d="M6.5 16.5v-5M11 16.5V7M15.5 16.5v-7M20 16.5V4"/></svg></span> Grades &amp; Progress'; nav.title = 'Every grader’s scores across every program, and each trainee’s progress and feedback'; }
         const st = document.createElement('style');
-        st.textContent = `#gr-wrap { color: #0f172a; }
+        st.textContent = `#gr-wrap { color: #0f1b4d; }
         .gr-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; padding: 6px; border-radius: 999px; width: fit-content; max-width: 100%; background: #fff; border: 1px solid #e2dcf7; }
         .gr-tab { padding: 9px 18px; border-radius: 999px; color: #182a7a; font-size: 14.5px; font-weight: 800; text-decoration: none; border: 1px solid transparent; }
-        a.gr-tab:hover { background: #fff; border-color: rgba(30, 58, 138,.15); }
+        a.gr-tab:hover { background: #fff; border-color: rgba(24, 42, 122,.15); }
         .gr-tab.on { background: linear-gradient(180deg, #3152e6, #2545d3); color: #fff; box-shadow: 0 8px 18px -10px rgba(37,69,211,.7); border-radius: 999px; }
         .gr-hero { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; padding: 18px 22px; border-radius: 28px; background: linear-gradient(125deg, #13226a 0%, #1f38b8 48%, #3150e0 78%, #5b3fc4 112%); color: #fff; margin-bottom: 18px; box-shadow: 0 26px 50px -22px rgba(15,27,77,.4); }
         .gr-eyebrow { display: inline-block; font: 800 12px/1 'Plus Jakarta Sans', sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #0f1b4d; background: #f5b915; border-radius: 999px; padding: 6px 12px; margin-bottom: 10px; }
@@ -132,17 +132,17 @@
         #gr-search { width: 100%; max-width: 420px; padding: 12px 16px; border: 2px solid #d6d0ee; border-radius: 999px; font-size: 15px; font-weight: 700; margin-bottom: 14px; }
         .gr-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 14px; }
         .gr-kpis div { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 12px 16px; }
-        .gr-kpis b { display: block; font-size: 24px; font-weight: 900; color: #1e3a8a; } .gr-kpis span { font-size: 12px; font-weight: 800; color: #475569; text-transform: uppercase; letter-spacing: .06em; }
+        .gr-kpis b { display: block; font-size: 24px; font-weight: 900; color: #182a7a; } .gr-kpis span { font-size: 12px; font-weight: 800; color: #475569; text-transform: uppercase; letter-spacing: .06em; }
         .gr-batch { margin-bottom: 12px; border-radius: 20px; overflow: hidden; border: 1px solid #e2dcf7; background: #fff; box-shadow: 0 10px 26px -14px rgba(15,27,77,.22); }
         .gr-batch summary { cursor: pointer; padding: 12px 18px; background: #182a7a; color: #fff; font-size: 15px; font-weight: 900; list-style: none; }
         .gr-batch summary span { margin-left: 8px; font-size: 12px; background: rgba(255,255,255,.15); border-radius: 999px; padding: 2px 9px; }
         .gr-scroll { overflow-x: auto; }
         .gr-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
-        .gr-table th { text-align: left; padding: 9px 12px; background: #f1f5f9; font-size: 11.5px; font-weight: 900; letter-spacing: .06em; text-transform: uppercase; color: #1e3a8a; white-space: nowrap; }
+        .gr-table th { text-align: left; padding: 9px 12px; background: #f1f5f9; font-size: 11.5px; font-weight: 900; letter-spacing: .06em; text-transform: uppercase; color: #182a7a; white-space: nowrap; }
         .gr-table td { padding: 9px 12px; border-top: 1px solid #eef2f7; vertical-align: middle; white-space: nowrap; }
         .gr-table td small { display: block; font-size: 11.5px; font-weight: 700; color: #64748b; }
         .gr-name { font-weight: 900; }
-        .gr-s { font-weight: 900; } .gr-s.big { font-size: 16px; } .gr-s.hi { color: #15803d; } .gr-s.ok { color: #1e3a8a; } .gr-s.lo { color: #b91c1c; } .gr-s.na, .gr-na { color: #94a3b8; font-weight: 700; }
+        .gr-s { font-weight: 900; } .gr-s.big { font-size: 16px; } .gr-s.hi { color: #15803d; } .gr-s.ok { color: #182a7a; } .gr-s.lo { color: #b91c1c; } .gr-s.na, .gr-na { color: #94a3b8; font-weight: 700; }
         .gr-note { font-size: 14px; font-weight: 700; color: #475569; } .gr-note.err { color: #b91c1c; }
         .gr-foot { font-size: 12.5px; font-weight: 700; color: #64748b; margin-top: 8px; }
         @media (max-width: 700px) { .gr-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }`;

@@ -45,10 +45,10 @@
 
     const st = document.createElement('style');
     st.textContent = `.bp-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 4px 0 12px; padding: 10px 14px; border-radius: 12px;
-        background: linear-gradient(135deg, #1e3a8a, #2D3762); border-bottom: 3px solid #c9a227; }
+        background: linear-gradient(135deg, #182a7a, #2D3762); border-bottom: 3px solid #c9a227; }
     .bp-label { color: #f5c451; font-size: 14px; font-weight: 900; letter-spacing: .04em; }
     .bp-select { flex: 1 1 320px; max-width: 640px; min-width: 0; padding: 9px 12px; border-radius: 9px; border: 1.5px solid #e0a43a; background: #fff;
-        color: #1e3a8a; font: inherit; font-size: 14.5px; font-weight: 800; cursor: pointer; }
+        color: #182a7a; font: inherit; font-size: 14.5px; font-weight: 800; cursor: pointer; }
     .bp-select:focus-visible { outline: 3px solid #f5c451; outline-offset: 2px; }
     .bp-count { color: #dbe2f5; font-size: 12.5px; font-weight: 800; }`;
     document.head.appendChild(st);

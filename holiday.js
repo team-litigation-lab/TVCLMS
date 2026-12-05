@@ -35,7 +35,7 @@
         @media (prefers-reduced-motion: reduce) { #xmas-snow { display: none; } #xmas-lights i, .xmas-sock { animation: none; } }
         @media print { #xmas-snow, #xmas-lights, .xmas-sock { display: none !important; } }`;
         document.head.appendChild(st);
-        const COLORS = ['#ef4444', '#f5c451', '#22c55e', '#3b82f6', '#7c3aed'];
+        const COLORS = ['#ef4444', '#f5c451', '#22c55e', '#3b82f6', '#5b3fc4'];
         const lights = document.createElement('div'); lights.id = 'xmas-lights'; lights.setAttribute('aria-hidden', 'true');
         lights.innerHTML = '<div class="xg"></div>';
         const n = Math.ceil(window.innerWidth / 40);

@@ -16,8 +16,8 @@
      (attendance-sync.gs, /api/attendance-feed). -->
 <style>
     .at-ptabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 16px; }
-    .at-ptabs button { font: inherit; font-size: 14px; font-weight: 800; padding: 10px 18px; border-radius: 12px; border: 1px solid #e2e8f0; background: #fff; color: var(--navy, #1e3a8a); cursor: pointer; }
-    .at-ptabs button.on { background: var(--navy, #1e3a8a); color: #fff; border-color: var(--navy, #1e3a8a); box-shadow: 0 6px 16px -10px rgba(30, 58, 138,.7); }
+    .at-ptabs button { font: inherit; font-size: 14px; font-weight: 800; padding: 10px 18px; border-radius: 12px; border: 1px solid #e2e8f0; background: #fff; color: var(--navy, var(--tvc-navy, #182a7a)); cursor: pointer; }
+    .at-ptabs button.on { background: var(--navy, var(--tvc-navy, #182a7a)); color: #fff; border-color: var(--navy, var(--tvc-navy, #182a7a)); box-shadow: 0 6px 16px -10px rgba(24, 42, 122,.7); }
     .at-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
     .at-bar input[type=date] { font: inherit; font-size: 14px; padding: 7px 10px; border: 1px solid #cbd5e1; border-radius: 10px; }
     .at-bigdate { font-size: 16px; font-weight: 800; color: var(--navy); margin-left: 4px; }
@@ -25,7 +25,7 @@
     .at-grow { flex: 1; }
     .at-save { font-size: 12.5px; font-weight: 700; color: var(--ok); white-space: nowrap; } .at-save.bad { color: var(--bad); }
     .at-muted { color: var(--slate); font-size: 13px; }
-    .at-note { background: #f5f3ff; border: 1px solid #ddd6fe; border-radius: 14px; padding: 12px 16px; font-size: 13.5px; margin: 14px 0; }
+    .at-note { background: var(--tvc-lilac-50, #f6f3ff); border: 1px solid #ddd6fe; border-radius: 14px; padding: 12px 16px; font-size: 13.5px; margin: 14px 0; }
     .at-sheet { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; }
     .at-sheet summary { cursor: pointer; font-weight: 800; color: var(--navy); }
     .at-sheet ol { margin: 8px 0 4px 20px; padding: 0; font-size: 13.5px; line-height: 1.6; }
@@ -39,7 +39,7 @@
     .at-chip.none { background: #f1f5f9; color: var(--slate); }
     .at-bbar { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin: 10px 0 8px; font-size: 13.5px; }
     .at-bbar label { display: inline-flex; gap: 6px; align-items: center; font-weight: 800; color: var(--navy); white-space: nowrap; min-width: 0; }
-    .at-table select, .at-table input, .at-bbar select, .at-bbar input { font: inherit; font-size: 13px; padding: 6px 8px; border: 1px solid #cbd5e1; border-radius: 10px; background: #fff; color: var(--ink, #0f172a); }
+    .at-table select, .at-table input, .at-bbar select, .at-bbar input { font: inherit; font-size: 13px; padding: 6px 8px; border: 1px solid #cbd5e1; border-radius: 10px; background: #fff; color: var(--ink, var(--tvc-ink, #0f1b4d)); }
     .at-day { width: 60px; }
     /* the page uses the window's whole width (a 24px gutter each side), not the simulators' centred 1280px column, so the batch tables have room */
     .sim-wrap { max-width: none; }
@@ -81,7 +81,7 @@
 <div class="sim-wrap">
     <section class="sim-hero">
         <div class="eyebrow">Admin · Attendance by program</div>
-        <h1>🕘 Attendance</h1>
+        <h1><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg>Attendance</h1>
         <p>Pick a program and a day, then tag each trainee batch by batch. Their Time In fills in on its own when they open their course (marked “auto”); add the time out, their status and notes. This is the one place attendance is taken — the programs no longer have their own Attendance tab. It saves as you go, and the attendance Google Sheet stays in step both ways.</p>
     </section>
     <div id="app"><div class="sim-card"><div class="sim-loading">Loading attendance…</div></div></div>
@@ -117,7 +117,7 @@ const mdy = iso => { const [y, m, d] = String(iso || '').split('-'); return y &&
 const time12 = v => { const m = /^(\d{1,2}):(\d{2})/.exec(String(v || '')); if (!m) return ''; const h = +m[1]; return `${h % 12 || 12}:${m[2]} ${h < 12 ? 'AM' : 'PM'}`; };
 // The programs' shown names (as on Virtual Circle Training Hub's cards). The server's own labels stay as they were:
 // they name the Attendance sheet's program column and the Drive archive folders.
-const TRACK_NAMES = { ft: 'Legal VA Foundational Track', eapa: 'Executive/Personal Assistant Track', cm: 'Case Management Track', pd: 'Property Damage Claims Track', md: 'Medsum & Demand Track', ln: 'Lien Negotiator Track', cs: 'Closing Specialist Track' };
+const TRACK_NAMES = { ft: 'Legal VA Foundational Suite', eapa: 'Executive/Personal Assistant Suite', cm: 'Case Management Suite', pd: 'Property Damage Claims Suite', md: 'Medsum & Demand Suite', ln: 'Lien Negotiator Suite', cs: 'Closing Specialist Suite' };
 const progLabel = id => TRACK_NAMES[id] || ((A.data && A.data.programs || []).find(p => p.id === id) || {}).label || id;
 const batchOf = key => ((A.data && A.data.batches) || []).find(b => b.key === key);
 const rec = b => b.record || (b.record = { v: 1, batch: b.batch, date: A.date, day: b.day, training: b.training, rows: {} });   // a day not saved yet
@@ -225,16 +225,16 @@ function batchSection(b) {
             <span class="at-muted">${esc(longDate(A.date))}</span>
             <label class="at-trl">Training ${trainingField(trainingOf(b), `At.head(${js(key)},'training',this.value)`)}</label>
             <span class="at-grow"></span>
-            <button type="button" class="sim-btn ghost" onclick="At.allPresent(${js(key)})">✓ Mark the rest Present</button>
-            <button type="button" class="sim-btn ghost" onclick="At.summary(${js(key)})">📊 ${A.sum[key] ? 'Hide summary' : 'Summary'}</button>
+            <button type="button" class="sim-btn ghost" onclick="At.allPresent(${js(key)})"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Mark the rest Present</button>
+            <button type="button" class="sim-btn ghost" onclick="At.summary(${js(key)})"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 20.5h17"/><path d="M6.5 16.5v-5M11 16.5V7M15.5 16.5v-7M20 16.5V4"/></svg>${A.sum[key] ? 'Hide summary' : 'Summary'}</button>
         </div>
         <div class="sim-table-wrap"><table class="sim-table at-table">
             <thead><tr><th>#</th><th>Name</th><th>Training</th><th>Time In (EST)</th><th>Time Out (EST)</th><th>Status</th><th>Notes</th></tr></thead>
             <tbody>${b.trainees.map((p, i) => { const row = rows[p.id] || {}, auto = row.timeIn ? '' : ((b.checkins || {})[p.id] || {}).timeIn || '';
                 return `<tr><td class="at-muted">${i + 1}</td><td class="nm">${esc(p.name)}</td>
                     <td title="${row.training ? 'Set for this trainee' : 'The batch’s training'}">${trainingField(row.training || '', `At.field(${js(key)},${js(p.id)},'training',this.value)`, trainingOf(b), row.training ? ' own' : '')}</td>
-                    <td class="at-time"><input type="time" class="${auto ? 'auto' : ''}" title="${auto ? 'Recorded automatically when they opened the course' : ''}" value="${esc(row.timeIn || auto)}" onchange="At.field(${js(key)},${js(p.id)},'timeIn',this.value)"><button type="button" class="at-now" title="Now (Eastern time)" onclick="At.now(${js(key)},${js(p.id)},'timeIn',this)">⏱</button>${auto ? '<span class="at-auto">auto</span>' : ''}</td>
-                    <td class="at-time"><input type="time" value="${esc(row.timeOut || '')}" onchange="At.field(${js(key)},${js(p.id)},'timeOut',this.value)"><button type="button" class="at-now" title="Now (Eastern time)" onclick="At.now(${js(key)},${js(p.id)},'timeOut',this)">⏱</button></td>
+                    <td class="at-time"><input type="time" class="${auto ? 'auto' : ''}" title="${auto ? 'Recorded automatically when they opened the course' : ''}" value="${esc(row.timeIn || auto)}" onchange="At.field(${js(key)},${js(p.id)},'timeIn',this.value)"><button type="button" class="at-now" title="Now (Eastern time)" onclick="At.now(${js(key)},${js(p.id)},'timeIn',this)"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg></button>${auto ? '<span class="at-auto">auto</span>' : ''}</td>
+                    <td class="at-time"><input type="time" value="${esc(row.timeOut || '')}" onchange="At.field(${js(key)},${js(p.id)},'timeOut',this.value)"><button type="button" class="at-now" title="Now (Eastern time)" onclick="At.now(${js(key)},${js(p.id)},'timeOut',this)"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg></button></td>
                     <td>${statusSelect(key, p.id, row.status)}</td>
                     <td><input type="text" class="at-notes" maxlength="300" placeholder="Notes" value="${esc(row.note || '')}" oninput="At.field(${js(key)},${js(p.id)},'note',this.value)"></td></tr>`; }).join('')}</tbody>
         </table></div>
@@ -252,7 +252,7 @@ function renderSummary(b) {
     ids.forEach(id => { tally[id] = {}; S.records.forEach(r => { const s = statusOf(((r.rows || {})[id] || {}).status); if (s) { tally[id][s.label] = (tally[id][s.label] || 0) + 1; used.add(s.label); } }); });
     const cols = STATUSES.filter(s => used.has(s.label)), recent = S.records.slice(-10);
     return `<div class="at-sum">
-        <div class="at-sum-hd"><b>📊 ${S.records.length} day${S.records.length === 1 ? '' : 's'} logged</b> <span class="at-muted">${esc(mdy(S.records[0].date))} – ${esc(mdy(S.records[S.records.length - 1].date))}</span>
+        <div class="at-sum-hd"><b><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 20.5h17"/><path d="M6.5 16.5v-5M11 16.5V7M15.5 16.5v-7M20 16.5V4"/></svg>${S.records.length} day${S.records.length === 1 ? '' : 's'} logged</b> <span class="at-muted">${esc(mdy(S.records[0].date))} – ${esc(mdy(S.records[S.records.length - 1].date))}</span>
             <button type="button" class="sim-btn ghost" onclick="At.csvBatch(${js(b.key)})">⬇ Download all days (CSV)</button></div>
         <div class="sim-table-wrap"><table class="sim-table at-table"><thead><tr><th>Name</th>${cols.map(s => `<th><span class="at-chip" style="background:${s.bg};color:${s.fg};">${esc(s.label)}</span></th>`).join('')}<th>Not tagged</th><th>Last ${recent.length} day${recent.length === 1 ? '' : 's'}</th></tr></thead>
         <tbody>${ids.map(id => { const tagged = Object.values(tally[id]).reduce((a, n) => a + n, 0);
@@ -281,12 +281,12 @@ function paint() {
             <button type="button" class="sim-btn ghost" onclick="load()">Refresh</button>
         </div>
         <div class="at-sheet">
-            ${SHEET_URL ? `<a class="sim-btn primary" href="${SHEET_URL}" target="_blank" rel="noopener">📗 Open the attendance Google Sheet</a>` : '<span class="at-muted"><b>No attendance sheet linked yet.</b> Make a Google Sheet, follow the steps below, and put its link in <code>attendance.html</code> (SHEET_URL).</span>'}
+            ${SHEET_URL ? `<a class="sim-btn primary" href="${SHEET_URL}" target="_blank" rel="noopener"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16M4 15h16M10 3v18"/></svg>Open the attendance Google Sheet</a>` : '<span class="at-muted"><b>No attendance sheet linked yet.</b> Make a Google Sheet, follow the steps below, and put its link in <code>attendance.html</code> (SHEET_URL).</span>'}
             <span class="at-muted">Its “Platform Attendance” tab updates itself every 15 minutes from every program, and edits made there come back here.</span>
             <details><summary>Set up the sheet’s sync (once)</summary>
                 <ol>
-                    <li>In the sheet: <b>Extensions → Apps Script</b>. Replace what’s there with the sheet script (<button type="button" class="sim-btn ghost" onclick="At.copyScript()">📋 Copy the sheet script</button>) and save.</li>
-                    <li>Reload the sheet. In the new <b>🕘 Platform Attendance</b> menu, choose <b>Set up (feed key)…</b> and paste the feed key: the <code>ATTENDANCE_FEED_KEY</code> secret of this portal’s Cloudflare Pages project.</li>
+                    <li>In the sheet: <b>Extensions → Apps Script</b>. Replace what’s there with the sheet script (<button type="button" class="sim-btn ghost" onclick="At.copyScript()"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="4.5" width="14" height="17" rx="2"/><path d="M9 4.5V3h6v1.5M9 11h6M9 15h4"/></svg>Copy the sheet script</button>) and save.</li>
+                    <li>Reload the sheet. In the new <b><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg>Platform Attendance</b> menu, choose <b>Set up (feed key)…</b> and paste the feed key: the <code>ATTENDANCE_FEED_KEY</code> secret of this portal’s Cloudflare Pages project.</li>
                     <li>Allow the permissions Google asks for. It syncs now, then every 15 minutes, and edits made in the sheet to Training, Time In, Time Out, Status or Notes come back to the platform straight away. <b>Sync now</b> syncs any time.</li>
                 </ol>
             </details>

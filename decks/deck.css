@@ -2,27 +2,27 @@
    Every slide is drawn at 1920x1080 and scaled to fit, so sizes below are in
    slide pixels and stay big and bold at any window size. */
 :root {
-    --blue-deep: #0b1f5e;
+    --blue-deep: #0f1b4d;
     --blue: #1e40af;
     --blue-mid: #1e40af;
-    --blue-bright: #2563eb;
+    --blue-bright: #2545d3;
     --gold: #f5c451;
     --gold-deep: #e0a43a;
     --gold-soft: #fde7b0;
-    --purple: #7c3aed;
-    --purple-light: #a78bfa;
+    --purple: #5b3fc4;
+    --purple-light: #b8a5ff;
     --purple-soft: #ddd6fe;
-    --purple-pale: #ede9fe;
+    --purple-pale: #ece6ff;
     --yellow-light: #fef9c3;
     --yellow-pale: #fffdf0;
-    --ink: #0b1f5e;
+    --ink: #0f1b4d;
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; }
 body {
     background: var(--blue-deep);
     color: #fff;
-    font-family: 'IBM Plex Sans', Arial, sans-serif;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
 }
 .dk-app { display: flex; flex-direction: column; height: 100vh; }
 .dk-bar {
@@ -73,7 +73,7 @@ body.embed .dk-bar { padding: 8px 12px; }
     background: var(--yellow-pale); color: var(--ink);
     display: flex; flex-direction: column;
     padding: 56px 110px 110px 115px;
-    font-family: 'Calibri', 'IBM Plex Sans', Arial, sans-serif;
+    font-family: 'Calibri', 'Plus Jakarta Sans', Arial, sans-serif;
 }
 .sl::after {   /* quiet footer: the brand name, bottom left */
     content: "THE VIRTUAL CIRCLE"; position: absolute; left: 115px; bottom: 38px;
@@ -111,7 +111,7 @@ body.embed .dk-bar { padding: 8px 12px; }
 .sl.cover::before, .sl.section::before {
     content: ""; position: absolute; top: 50%; transform: translateY(-50%); border-radius: 50%;
     border: 3px solid var(--gold);
-    outline: 2px solid rgba(167,139,250,.45); outline-offset: 88px;
+    outline: 2px solid rgba(184, 165, 255,.45); outline-offset: 88px;
 }
 .sl.cover::before { right: 159px; width: 684px; height: 684px; }
 .sl.cover::after, .sl.section::after { color: var(--purple-light); left: 115px; }

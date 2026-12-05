@@ -1,6 +1,6 @@
 // One sign-in for admins: a trainer's own admin account (registered as Admin / Trainer and approved) opens everything,
 // Master Control included — no second password anywhere. Only the site-wide Lock stays with the master account
-// (TVCADMIN123, whose password is the MASTER_ADMIN_PASSWORD secret; it has no row in the users table).
+// (MASTERLEI, whose password is the MASTER_ADMIN_PASSWORD secret; it has no row in the users table).
 // Checks: a trainer admin opens Master Control's APIs; a trainee cannot; only the master account may LOCK; UNLOCK takes the
 // master password (and says so when the secret is missing).
 // Run: node --no-warnings .github/scripts/master-control.mjs   (from the repository root)
@@ -30,9 +30,9 @@ CREATE TABLE activity_log (id INTEGER PRIMARY KEY AUTOINCREMENT, actor_username 
 INSERT INTO site_state VALUES (1, 0, NULL, 0, NULL);
 INSERT INTO users VALUES ('1','ann','Ann',NULL,'Lee',NULL,'a@x','Approved','Trainee','B1',NULL,NULL),
  ('2','matt','Matt',NULL,'Gan',NULL,'m@x','Approved','Admin','B1',NULL,NULL),
- ('3','TVCADMIN123','System',NULL,'Administrator',NULL,NULL,'Approved','Admin','MASTER-ADMIN',NULL,NULL);
+ ('3','MASTERLEI','System',NULL,'Administrator',NULL,NULL,'Approved','Admin','MASTER-ADMIN',NULL,NULL);
 INSERT INTO heartbeats VALUES ('ann','Ann Lee','B1','Trainee',NULL,datetime('now')), ('matt','Matt Gan','B1','Admin',NULL,datetime('now')),
- ('TVCADMIN123','System Administrator','MASTER-ADMIN','Admin',NULL,datetime('now'));`);
+ ('MASTERLEI','System Administrator','MASTER-ADMIN','Admin',NULL,datetime('now'));`);
 const stmt = (q) => { let a = []; const o = { bind: (...x) => { a = x; return o; }, run: async () => sql.prepare(q).run(...a), first: async () => sql.prepare(q).get(...a) || null, all: async () => ({ results: sql.prepare(q).all(...a) }) }; return o; };
 const env = { DB: { prepare: stmt }, TRAINING_DB: { prepare: stmt }, SESSION_SECRET: 'test-secret', MASTER_ADMIN_PASSWORD: 'master-pw' };
 
@@ -43,7 +43,7 @@ const req = (cookie, body) => new Request('https://p/api/x', { method: body === 
 const read = async (res) => ({ status: res.status, body: await res.json().catch(() => ({})) });
 
 const trainer = await cookieFor('matt', 'Admin');
-const master = await cookieFor('TVCADMIN123', 'Admin', 'MASTER-ADMIN');
+const master = await cookieFor('MASTERLEI', 'Admin', 'MASTER-ADMIN');
 const trainee = await cookieFor('ann', 'Trainee');
 
 // a trainer's own admin account opens Master Control, with no second password
@@ -57,17 +57,17 @@ r = await read(await users.onRequestGet({ request: req(trainee), env }));
 check(r.status === 403, 'a trainee cannot open Master Control');
 
 // the site-wide Lock stays the master account's; Pause is any admin's
-r = await read(await state.onRequestPost({ request: req(trainer, { action: 'LOCK', username: 'TVCADMIN123', password: 'master-pw' }), env }));
+r = await read(await state.onRequestPost({ request: req(trainer, { action: 'LOCK', username: 'MASTERLEI', password: 'master-pw' }), env }));
 check(r.status === 403, `only the master account may lock the site: ${r.status}`);
 r = await read(await state.onRequestPost({ request: req(trainer, { action: 'PAUSE' }), env }));
 check(r.status === 200, `a trainer admin may pause: ${r.status}`);
-r = await read(await state.onRequestPost({ request: req(master, { action: 'LOCK', username: 'TVCADMIN123', password: 'master-pw' }), env }));
+r = await read(await state.onRequestPost({ request: req(master, { action: 'LOCK', username: 'MASTERLEI', password: 'master-pw' }), env }));
 check(r.status === 200, `the master account locks the site: ${r.status}`);
 
 // unlocking takes the master password, and says so when the site has none
-r = await read(await state.onRequestPost({ request: req('', { action: 'UNLOCK', username: 'TVCADMIN123', password: 'nope' }), env }));
+r = await read(await state.onRequestPost({ request: req('', { action: 'UNLOCK', username: 'MASTERLEI', password: 'nope' }), env }));
 check(r.status === 401, 'a wrong master password does not unlock');
-r = await read(await state.onRequestPost({ request: req('', { action: 'UNLOCK', username: 'TVCADMIN123', password: 'master-pw' }), env }));
+r = await read(await state.onRequestPost({ request: req('', { action: 'UNLOCK', username: 'MASTERLEI', password: 'master-pw' }), env }));
 check(r.status === 200, `the master password unlocks: ${r.status}`);
 
 if (failures.length) { console.log(`\n${failures.length} failure(s)`); process.exit(1); }

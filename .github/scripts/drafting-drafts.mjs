@@ -42,7 +42,7 @@ r = await call('POST', { action: 'draft', letter: 'lor1p', data: letter('BBB', '
 const second = r.j.updatedAt;
 r = await call('POST', { action: 'draft', letter: 'lor1p', data: letter('OLD', '0'), base: first }); ck(r.st === 409 && r.j.code === 'DRAFT_NEWER' && r.j.updatedAt === second, 'an older copy (another tab) is refused: DRAFT_NEWER');
 r = await call('GET', null, '?letter=lor1p'); ck(JSON.parse(r.j.data).z === 'BBB', 'and the newer copy is untouched');
-r = await call('POST', { action: 'draft', letter: 'prov:akers-chiropractic:medlor', data: letter('MMM', '3') }); ck(r.st === 200, 'a provider\'s letter is saved under its own id');
+r = await call('POST', { action: 'draft', letter: 'prov:alder-creek-chiropractic:medlor', data: letter('MMM', '3') }); ck(r.st === 200, 'a provider\'s letter is saved under its own id');
 r = await call('POST', { action: 'draft', letter: '_state', data: JSON.stringify({ caseNo: 2, answers: {} }) }); ck(r.st === 200, 'the page\'s own choices are saved too');
 r = await call('GET'); ck(r.j.letters.length === 3 && r.j.letters.every(l => l.updatedAt), 'the trainee lists their saved letters');
 r = await call('POST', { action: 'draft', letter: '../etc', data: letter('X', '1') }); ck(r.st === 400, 'a letter id that isn\'t one is refused');

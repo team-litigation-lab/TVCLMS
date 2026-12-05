@@ -43,12 +43,12 @@ export async function onRequestGet({ request, env }) {
     }
     const color = { ok: '#16a34a', bad: '#dc2626', warn: '#d97706' };
     const html = `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Sign-in check</title></head>
-<body style="font-family:Arial,Helvetica,sans-serif;background:#0b1f5e;color:#fff;padding:32px 20px;max-width:760px;margin:0 auto">
+<body style="font-family:system-ui,-apple-system,'Segoe UI',Arial,sans-serif;background:#0f1b4d;color:#fff;padding:32px 20px;max-width:760px;margin:0 auto">
 <h1 style="font-size:20px">Single sign-in check</h1>
 <p style="color:#cbd5e1;font-size:13px">Each program is sent a test ticket signed with the Portal's secret. <b>OK</b> means it works. Reload this page after changing a secret (and after redeploying the Portal).</p>
-${rows.map(r => `<div style="background:#1e3a8a;border-radius:12px;padding:14px 16px;margin:10px 0;border-left:5px solid ${color[r.result[1]]}">
+${rows.map(r => `<div style="background:#182a7a;border-radius:12px;padding:14px 16px;margin:10px 0;border-left:5px solid ${color[r.result[1]]}">
 <div style="font-weight:800">${esc(r.key)} <span style="color:${color[r.result[1]]};float:right">${esc(r.result[0])}</span></div>
 <div style="font-size:12px;color:#cbd5e1;margin-top:4px">${esc(r.url)}<br>${esc(r.result[2])}</div></div>`).join('')}
-<p><a href="/programs.html" style="color:#7c3aed;font-weight:700">&larr; Back to Virtual Circle Training Hub</a></p></body></html>`;
+<p><a href="/programs.html" style="color:#ffd24d;font-weight:700">&larr; Back to Virtual Circle Training Hub</a></p></body></html>`;
     return new Response(html, { status: 200, headers: { 'Content-Type': 'text/html; charset=UTF-8', 'Cache-Control': 'no-store' } });
 }

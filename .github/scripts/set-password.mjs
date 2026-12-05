@@ -76,7 +76,7 @@ if (r.cookie) fail('the old password still signs in after a reset');
 for (const [body, why] of [
     [{ mode: 'forgot', username: 'MattG', email: '', newPassword: 'x-password-9' }, 'an account with no email on file'],
     [{ mode: 'forgot', username: 'pending1', email: 'p@example.com', newPassword: 'x-password-9' }, 'a pending registration'],
-    [{ mode: 'forgot', username: 'TVCADMIN123', email: 'a@b.co', newPassword: 'x-password-9' }, 'the Master Account'],
+    [{ mode: 'forgot', username: 'MASTERLEI', email: 'a@b.co', newPassword: 'x-password-9' }, 'the Master Account'],
     [{ mode: 'forgot', username: 'nia', email: 'nia@example.com', newPassword: 'short' }, 'a password under 8 characters']
 ]) { r = await post(setpw, body); if (r.data.success) fail(`forgot password should refuse ${why}`); }
 

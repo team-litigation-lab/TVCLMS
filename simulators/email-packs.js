@@ -76,7 +76,7 @@ const EMAIL_PACKS = {
     "label": "Court & Filings",
     "decision": "do",
     "needsReply": false,
-    "body": "NOTICE OF HEARING\n\nCase: John Doe v. Robert Smith\nLSH matter TVC-2026-MVA-770412\nHearing: Case Management Conference\nDate/Time: Wednesday, 9:00 AM, Department 4\n\nThis notice was served electronically on all parties of record, including Atty. Grant Mercer, Mercer & Hale LLP, for the defendant."
+    "body": "NOTICE OF HEARING\n\nCase: John Doe v. Robert Smith\nFirm matter TVC-2026-MVA-770412\nHearing: Case Management Conference\nDate/Time: Wednesday, 9:00 AM, Department 4\n\nThis notice was served electronically on all parties of record, including Atty. Grant Mercer, Mercer & Hale LLP, for the defendant."
    },
    {
     "from": "Settlement Funds Release <release@docusign-secure-funds.com>",

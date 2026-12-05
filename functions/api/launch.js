@@ -1,4 +1,5 @@
 import { requireSession, b64url, isMaster, buildFullName, courseUrl } from '../_utils.js';
+import { suiteUnlocked } from '../_paywall.js';
 
 // Opens a training program for the signed-in trainee or administrator, with no second sign-in there.
 //
@@ -36,14 +37,14 @@ export const SSO_PROGRAMS = {
     'IMMIGRATION LAW': 'https://immigrationlawtraining.COURSE_DOMAIN/'
 };
 // Shared tools that aren't programs: any signed-in, approved person opens them (no program access to request).
-// ringchannel is Virtual Circle Training Line (the ringchannel repo), the VOIP phone for trainer-led mock calls and the home of the
+// ringchannel is RING CIRCLE (the ringchannel repo), the VOIP phone for trainer-led mock calls and the home of the
 // 📞 Call Simulator (to=calls). It has no sign-in of its own:
 // a trainee's ticket opens their phone, and an administrator's opens the console as a trainer (ADMIN_TICKET_TOOLS). It checks
 // tickets at its /api/auth/portal (with PORTAL_SSO_SECRET, or here at /api/verify-ticket), and each one works only once there.
 export const SSO_TOOLS = {
-    cms: 'https://trainingcrm.COURSE_DOMAIN/',
-    kb: 'https://knowledge-base.COURSE_DOMAIN/',
-    ringchannel: 'https://ringchannel.COURSE_DOMAIN/'
+    cms: 'https://tvc-casevine.COURSE_DOMAIN/',
+    kb: 'https://tvc-vault.COURSE_DOMAIN/',
+    ringchannel: 'https://tvc-ringcircle.COURSE_DOMAIN/'
 };
 // Administrators sign in once, here on the Portal, with their own admin account. Every training program and the
 // tools listed here open signed in as that trainer from a ticket { r: 'a', n: their name }, which each accepts only once
@@ -51,10 +52,10 @@ export const SSO_TOOLS = {
 export const ADMIN_TICKET_TOOLS = ['ringchannel', 'cms', 'kb'];
 const TICKET_TTL_MS = 5 * 60 * 1000;
 // Where inside a program or tool a link lands (?to=): a program's own Live Roleplay, the CMS Front Desk Drill, the CMS's
-// Training Line's 💬 Client Messaging (to=messages, messagesQuery) and its 💬 Automated Messaging (to=automessages,
+// RING CIRCLE's 💬 Client Messaging (to=messages, messagesQuery) and its 💬 Automated Messaging (to=automessages,
 // autoMessagesQuery: the texting simulator, where the firm's automation texts a client and the trainee answers), or the
-// Call Simulator (to=calls: every platform's Call Simulator opens on Virtual Circle Training Line's 🎧 Practice, on the line the link
-// names, callsQuery), or Training Line's 🎧 Practice (to=aicall: an AI caller rings the trainee) or console (to=console: a
+// Call Simulator (to=calls: every platform's Call Simulator opens on RING CIRCLE's 🎧 Practice, on the line the link
+// names, callsQuery), or RING CIRCLE's 🎧 Practice (to=aicall: an AI caller rings the trainee) or console (to=console: a
 // trainer sends AI callers).
 // Only these are allowed, and each only on its own tool, so a link can't send anyone anywhere else.
 // cmkb: the Knowledge Base's Case Management collection, where the Case Management Training course's handouts are (its
@@ -72,7 +73,7 @@ function landing(to, isTool, params, tool) {
     if (to === 'automessages') return { query: '&' + autoMessagesQuery(params), hash: '' };
     return { query: l.query || '', hash: l.hash || '' };
 }
-/* 💬 Client Messaging on Virtual Circle Training Line (to=messages): its conversations on the Training Library files, by program. What a link
+/* 💬 Client Messaging on RING CIRCLE (to=messages): its conversations on the Training Library files, by program. What a link
    may say: ?program= reception | intake | cm | md | pd | ea (the tab it opens on), ?thread= a conversation's id (it starts
    it), ?mode=graded (graded). Anything else is dropped. */
 const MESSAGE_PROGRAMS = ['reception', 'intake', 'cm', 'md', 'pd', 'ea'];
@@ -85,7 +86,7 @@ export function messagesQuery(params) {
     if (String(params.get('mode') || '').toLowerCase() === 'graded') q.set('mode', 'graded');
     return q.toString();
 }
-/* 💬 Automated Messaging on Virtual Circle Training Line (to=automessages): the texting simulator, where the firm's
+/* 💬 Automated Messaging on RING CIRCLE (to=automessages): the texting simulator, where the firm's
    automation texts a client, the client texts back, and the trainee answers the thread. It is Ring
    Channel's, as the Call Simulator is, and it reads the same things a Client Messaging link says, so one
    card can send a trainee to either: ?thread= a thread's id (it opens at once), ?program= the course it
@@ -104,16 +105,16 @@ export function autoMessagesQuery(params) {
 }
 
 /* The Call Simulator's line from a link (the Portal's /simulators/call.html and Simulators page, a course, a program).
-   Every Call Simulator is Virtual Circle Training Line's: the calls are taken on the training phone itself, graded on the line's
+   Every Call Simulator is RING CIRCLE's: the calls are taken on the training phone itself, graded on the line's
    Mock Calls Metrics, and each graded call goes back to the Portal's /api/call-results, so it counts in the trainee's
    course exactly as before. What a link may say:
-     ?track=   reception | calendar | intake (Training Line's lines), or an older ?flow= (calendaring → calendar)
-     ?line=    the line's name ("Reception Mock Calls"), for a line a track name doesn't cover: Training Line reads it
+     ?track=   reception | calendar | intake (RING CIRCLE's lines), or an older ?flow= (calendaring → calendar)
+     ?line=    the line's name ("Reception Mock Calls"), for a line a track name doesn't cover: RING CIRCLE reads it
      ?program= FT, CM, PD or EA: the course the call counts in
      ?random=1 or ?mode=graded → &graded=1: a graded call rings at once, with a caller unknown until the debrief. */
 const CALL_TRACKS = ['reception', 'calendar', 'intake'];
 const FLOW_TRACKS = { calendaring: 'calendar', calendars: 'calendar' };
-// The lines the courses name (Standard Training's three) are Training Line's own lines.
+// The lines the courses name (Standard Training's three) are RING CIRCLE's own lines.
 const lineTrack = (line) => /calendar/i.test(line) ? 'calendar' : /intake/i.test(line) ? 'intake' : /reception|front desk/i.test(line) ? 'reception' : '';
 const CALL_PROGRAMS = ['FT', 'CM', 'PD', 'EA'];
 export function callsQuery(params) {
@@ -148,8 +149,8 @@ export async function makeTicket(secret, who, now = Date.now()) {
 
 const page = (status, title, msg, href = '/programs.html', label = '&larr; Back to Virtual Circle Training Hub') => new Response(
     `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>${title}</title></head>` +
-    `<body style="font-family:Arial,Helvetica,sans-serif;background:#0b1f5e;color:#fff;text-align:center;padding:60px 20px"><h1 style="font-size:20px">${title}</h1><p style="color:#cbd5e1">${msg}</p>` +
-    `<p><a href="${href}" style="color:#7c3aed;font-weight:700">${label}</a></p></body></html>`,
+    `<body style="font-family:system-ui,-apple-system,'Segoe UI',Arial,sans-serif;background:#0f1b4d;color:#fff;text-align:center;padding:60px 20px"><h1 style="font-size:20px">${title}</h1><p style="color:#cbd5e1">${msg}</p>` +
+    `<p><a href="${href}" style="color:#ffd24d;font-weight:700">${label}</a></p></body></html>`,
     { status, headers: { 'Content-Type': 'text/html; charset=UTF-8', 'Cache-Control': 'no-store' } }
 );
 
@@ -161,13 +162,14 @@ export async function onRequestGet(ctx) {
         const detail = String((e && (e.message || e)) || 'unknown error').slice(0, 220);
         console.error('launch failed:', e && e.stack || e);
         return page(500, 'Couldn\'t open the program', 'Something went wrong on the Portal while opening it. Please send this to your administrator: ' +
-            `<br><code style="display:inline-block;margin-top:8px;padding:6px 10px;background:#1e3a8a;border-radius:8px;color:#fde68a">${detail.replace(/[<>&]/g, c => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;' }[c]))}</code>`);
+            `<br><code style="display:inline-block;margin-top:8px;padding:6px 10px;background:#182a7a;border-radius:8px;color:#fde68a">${detail.replace(/[<>&]/g, c => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;' }[c]))}</code>`);
     }
 }
 
 async function launch({ request, env }) {
     const params = new URL(request.url).searchParams;
-    const tool = params.get('tool') || '';
+    // RING CIRCLE's own links say tool=ringcircle: the same tool as ringchannel here.
+    const tool = (params.get('tool') || '') === 'ringcircle' ? 'ringchannel' : (params.get('tool') || '');
     const program = params.get('program') || '';
     const isTool = Object.prototype.hasOwnProperty.call(SSO_TOOLS, tool);
     const target = isTool ? SSO_TOOLS[tool] : (Object.prototype.hasOwnProperty.call(SSO_PROGRAMS, program) ? SSO_PROGRAMS[program] : null);
@@ -219,7 +221,7 @@ async function launch({ request, env }) {
     if (access && String(access.status).startsWith('Suspended')) {
         return page(403, 'Access suspended', 'An administrator has suspended your access to this program for now. Please talk to your trainer.');
     }
-    if (!access || (access.status !== 'Approved' && access.status !== 'Passed')) {
+    if ((!access || (access.status !== 'Approved' && access.status !== 'Passed')) && !(await suiteUnlocked(env, auth.session).catch(() => false))) {
         return page(403, 'Access not approved', 'Request access to this program in Virtual Circle Training Hub first, and wait for an administrator to approve it.');
     }
 

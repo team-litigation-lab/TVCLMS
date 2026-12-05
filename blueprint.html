@@ -15,9 +15,9 @@
   slide, and the same real-text PDF — so the portal's blueprint and every program's blueprint
   read as one deck. This page is its front door: the standard portal header and the two tracks.
   Every blueprint link stays here: nothing on this page opens a deck inside a program or a tool.
-    • Trainees: the portal, Virtual Circle Training Hub, program sign-in, Virtual Circle Toolkit, Virtual Circle Knowledge Vault.
+    • Trainees: the portal, Virtual Circle Training Hub, program sign-in, REALeX, VAult.
     • Trainers & Admins: admin sign-in, Virtual Circle Training Hub's admin view, System Management,
-      Trainee Monitoring, Attendance, program admin, Virtual Circle Knowledge Vault review, the daily workflow.
+      Trainee Monitoring, Attendance, program admin, VAult review, the daily workflow.
   Public page: nothing private is shown (no passwords, access codes or trainee data).
   Trainees read it on screen; ⬇ Download PDF is a trainer's, for sharing the deck outside the portal.
   Slides are in SLIDES below. Deep link: /blueprint.html?track=admin&slide=3 (/orientation.html forwards here)
@@ -25,9 +25,9 @@
 -->
 <style>
     :root {
-        --navy: #1e3a8a; --navy-deep: #0b1f5e; --navy-mid: #1e40af;
-        --orange: #7c3aed; --orange-soft: #a78bfa; --orange-deep: #6d28d9; --orange-pale: #f5f3ff;
-        --slate: #334155; --paper: #fefce8; --line: rgba(30, 58, 138,.1);
+        --navy: var(--tvc-navy, #182a7a); --navy-deep: var(--tvc-ink, #0f1b4d); --navy-mid: #1e40af;
+        --orange: var(--tvc-purple, #5b3fc4); --orange-soft: var(--tvc-lilac, #b8a5ff); --orange-deep: var(--tvc-purple, #5b3fc4); --orange-pale: var(--tvc-lilac-50, #f6f3ff);
+        --slate: #334155; --paper: #fefce8; --line: rgba(24, 42, 122,.1);
     }
     * { box-sizing: border-box; }
     body { margin: 0; font-family: 'Plus Jakarta Sans', Arial, Helvetica, sans-serif; background: var(--paper); color: var(--navy); -webkit-font-smoothing: antialiased; }
@@ -66,7 +66,7 @@
     .bp-contents li { break-inside: avoid; display: flex; align-items: center; gap: 12px; font-size: 14.5px; color: #e8ebf5; margin-bottom: 11px; }
     /* White on the orange fill is 2.80:1; the dark navy every other orange
        control on the portal uses for its label is 6.66:1. */
-    .bp-contents li span { flex: 0 0 auto; width: 26px; height: 23px; border-radius: 6px; background: var(--tvc-gold, #f5b915); color: #0b1f5e; font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+    .bp-contents li span { flex: 0 0 auto; width: 26px; height: 23px; border-radius: 6px; background: var(--tvc-gold, #f5b915); color: var(--tvc-ink, #0f1b4d); font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
     @media (max-width: 640px) { .bp-contents { columns: 1; } }
 </style>
 <link rel="stylesheet" href="/simulators/sim.css">
@@ -97,7 +97,7 @@ function signedIn() { return !!tvcSession(); }
     <div class="or-head">
         <div>
             <div class="eyebrow">Platform Blueprint · for screen sharing</div>
-            <h1>🧭 Welcome to The Virtual Circle VA Bootcamp</h1>
+            <h1><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2.2 4.8-4.8 2.2 2.2-4.8z"/></svg>Welcome to The Virtual Circle VA Bootcamp</h1>
         </div>
         <div class="or-tools">
             <div class="or-tabs" role="tablist" aria-label="Blueprint track">
@@ -112,13 +112,13 @@ function signedIn() { return !!tvcSession(); }
     <section class="bp-open">
         <h2 id="bpTitle">The Trainee blueprint</h2>
         <p id="bpSub"></p>
-        <button type="button" class="btn pri" onclick="openDeck()">🧭 Open the blueprint</button>
+        <button type="button" class="btn pri" onclick="openDeck()"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2.2 4.8-4.8 2.2 2.2-4.8z"/></svg>Open the blueprint</button>
         <ol class="bp-contents" id="bpContents"></ol>
     </section>
 </main>
 
 <script>
-const PROGRAMS_LIVE = 'Legal VA Foundational Track, Case Management Track, Executive/Personal Assistant Track, Property Damage Claims Track, Medsum & Demand Track and Lien Negotiator Track';
+const PROGRAMS_LIVE = 'Legal VA Foundational Suite, Case Management Suite, Executive/Personal Assistant Suite, Property Damage Claims Suite, Medsum & Demand Suite and Lien Negotiator Suite';
 
 /* The slides, in the Blueprint engine's own shape: { icon, title, points, where, tip }.
    The engine draws them, and builds the PDF from the same objects. */
@@ -126,27 +126,27 @@ const SLIDES = {
 trainee: [
 { icon: '🏠', title: 'One portal for all of your Virtual Circle training', points: [
     'The Virtual Circle VA Bootcamp is the master portal: the front door to every Virtual Circle training program, plus the practice tools and resources all programs share.',
-    'Main page → Log In → Virtual Circle Training Hub → your program, with Virtual Circle Toolkit and Virtual Circle Knowledge Vault beside it.',
-    'One log in: sign in once on the portal. Your programs, Virtual Circle Toolkit and Virtual Circle Knowledge Vault open without asking you to sign in again.',
+    'Main page → Log In → Virtual Circle Training Hub → your program, with REALeX and VAult beside it.',
+    'One log in: sign in once on the portal. Your programs, REALeX and VAult open without asking you to sign in again.',
     'Your program holds your lessons, activities, scores, feedback and certificate.',
-    'Virtual Circle Toolkit and Virtual Circle Knowledge Vault are where you practice real work, and look up the SOPs.'],
+    'REALeX and VAult are where you practice real work, and look up the SOPs.'],
   where: 'The main page of The Virtual Circle VA Bootcamp — Home on any section band brings you back to it.',
   tip: 'Bookmark the main page rather than a program: everything else opens from here, already signed in.' },
 { icon: '🔑', title: 'Register once, then log in once', points: [
     'New to The Virtual Circle? Press Register on the log-in page and choose a username and password. An admin approves your registration and gives you your Batch ID.',
     'After that, press Log In on the main page and use your username and password. You land on Virtual Circle Training Hub.',
-    "You won't be asked to sign in again inside a Program, Virtual Circle Toolkit or Virtual Circle Knowledge Vault: the portal signs you in for you.",
+    "You won't be asked to sign in again inside a Program, REALeX or VAult: the portal signs you in for you.",
     'Your progress is saved to your account, not your browser, so you can pick up on any computer.',
     'Log-in details for work tools (email, CMS, time tracker) are never posted on the portal. Your trainer shares them privately.'],
   where: 'Log In on the main page (/trainee-login.html).',
   tip: 'Registered already but unsure of your Batch ID? Ask your trainer — registering a second time makes a duplicate account they then have to clean up.' },
 { icon: '📚', title: 'Find your program in Virtual Circle Training Hub', points: [
-    'Virtual Circle Training Hub lists every Virtual Circle program as a Track, with the training tools (🛠 Virtual Circle Toolkit, 📚 Virtual Circle Knowledge Vault, ☎️ Virtual Circle Call Studio, 🗂 Virtual Circle Case Desk) on the banner above it.',
-    'Tracks are grouped: Personal Injury Playbooks, Cross-Practice Playbooks, and Beyond-Legal Skills Playbooks (EA PA, Communication Mastery (marked Free Upskill), Client Matching Essentials Track, the Coming Soon Social Media Management, Bookkeeping and Website Management Tracks, and 📬 Your Daily Digest).',
+    'Virtual Circle Training Hub lists every Virtual Circle program as a Track, with the training tools (🛠 REALeX, 📚 VAult, ☎️ RING CIRCLE, 🗂 CASEVINE) on the banner above it.',
+    'Tracks are grouped: Personal Injury Playbooks, Cross-Practice Playbooks, and Beyond-Legal Skills Playbooks (EA PA, Communication Mastery (marked Free Upskill), Client Matching Essentials Suite, the Coming Soon Social Media Management, Bookkeeping and Website Management Suites, and 📬 Your Daily Digest).',
     'Request Access asks for a program; it shows Awaiting Admin Approval until a trainer approves it.',
     'Enter Program opens the program in a new tab, already signed in.',
     'Completed: a program your trainer marked passed keeps Enter Program, so you can go back into it.',
-    'Coming Soon tracks are listed too, such as the new Closing Specialist Track.',
+    'Coming Soon tracks are listed too, such as the new Closing Specialist Suite.',
     'Programs open now: ' + PROGRAMS_LIVE + '.'],
   where: 'Virtual Circle Training Hub (/programs.html), straight after you log in.',
   tip: 'A program you cannot open yet shows Request Access. Press it once and carry on; your trainer sees the request.' },
@@ -158,35 +158,35 @@ trainee: [
     '💬 Your feedback: rate the lessons and the training. You can send it anonymously.',
     '🎓 Certificate: unlocks when you complete the program.'],
   where: 'Virtual Circle Training Hub → Enter Program, which opens in a new tab.',
-  tip: 'Leave the portal tab open. It is what signs you in to the Program, Virtual Circle Toolkit and Virtual Circle Knowledge Vault.' },
-{ icon: '🛠', title: 'Practice on Virtual Circle Toolkit', points: [
-    'Virtual Circle Toolkit lets you practice real work safely, with fictional cases, and send your scores to your trainer.',
-    '📞 Call Sim on ☎️ Virtual Circle Call Studio: every mock call on one training phone — a caller rings your line, you answer with a headset, and the call is graded on your line\'s Mock Calls Metrics (practice with an 🤖 AI caller, take a graded call, or answer a trainer-led mock call).',
+  tip: 'Leave the portal tab open. It is what signs you in to the Program, REALeX and VAult.' },
+{ icon: '🛠', title: 'Practice on REALeX', points: [
+    'REALeX lets you practice real work safely, with fictional cases, and send your scores to your trainer.',
+    '📞 Call Sim on ☎️ RING CIRCLE: every mock call on one training phone — a caller rings your line, you answer with a headset, and the call is graded on your line\'s Mock Calls Metrics (practice with an 🤖 AI caller, take a graded call, or answer a trainer-led mock call).',
     '📆 Calendaring Sims: Google Calendar for your program — book and manage the attorney’s week, then Submit to trainer for review.',
     '✉️ Email Sims: triage a practice inbox, and answer emails like you would at work.',
     '⚖️ Docket, 🗂 Records and 🏛 E-Filing: docket court deadlines, request medical records and bills, and file with the court.',
     "You're already signed in, so every run is saved under your name and batch. My recent results shows your scores."],
-  where: 'Virtual Circle Training Hub → Virtual Circle Toolkit (/simulators.html).',
+  where: 'Virtual Circle Training Hub → REALeX (/simulators.html).',
   tip: 'Put your name in when a Sim asks for it, or the run is practice only and your trainer never sees the score.' },
-{ icon: '🃏', title: 'Daily practice: Flash Cards, Case Desk and My Evaluations', points: [
+{ icon: '🃏', title: 'Daily practice: Flash Cards, CASEVINE and My Evaluations', points: [
     '🃏 Flash Cards: the Daily Digest — one card a day from each deck: Rules, Trivia, Terminologies, Process and FAQs. Everyone gets the same card on the same day, so the batch can talk about it.',
     'Open a deck straight from its pill on the Flash Cards card in Virtual Circle Training Hub; Got it marks the cards you know (kept in this browser).',
-    '🗂 Virtual Circle Case Desk: the practice case management system every program uses — mock case files, the scored Front Desk Drill and your own practice cases, saved for your trainer.',
+    '🗂 CASEVINE: the practice case management system every program uses — mock case files, the scored Front Desk Drill and your own practice cases, saved for your trainer.',
     '📋 My Evaluations: your calendars in progress, the ones you submitted, and your trainer’s reports on them.'],
-  where: 'Virtual Circle Training Hub → Beyond-Legal Skills (📬 Your Daily Digest); the tool banner (Virtual Circle Case Desk); My Evaluations in the top bar.',
+  where: 'Virtual Circle Training Hub → Beyond-Legal Skills (📬 Your Daily Digest); the tool banner (CASEVINE); My Evaluations in the top bar.',
   tip: 'Make the Daily Digest the first five minutes of your day: five cards, every day, adds up fast.' },
-{ icon: '📖', title: 'Look things up in Virtual Circle Knowledge Vault', points: [
-    "Virtual Circle Knowledge Vault is where Virtual Circle VAs find the firm's SOPs and share what they know. It's for the team only.",
+{ icon: '📖', title: 'Look things up in VAult', points: [
+    "VAult is where Virtual Circle VAs find the firm's SOPs and share what they know. It's for the team only.",
     'Open it from Virtual Circle Training Hub: the portal signs you in, so there is no access code to type.',
     'Featured, Library, Glossary and SOPs, each official SOP with its original file to download.',
     'From the team: tips, how-to guides and templates. Mark them 👍 Helpful, or comment with your own experience.',
     'Contribute your own. An admin reviews every post before it is published; your contributor profile shows who wrote it.'],
-  where: 'Virtual Circle Training Hub → Virtual Circle Knowledge Vault.',
+  where: 'Virtual Circle Training Hub → VAult.',
   tip: 'Search it before messaging your trainer: most of what gets asked is already written up there as an SOP.' },
 { icon: '✅', title: 'Tips for a smooth training', points: [
     'Use Google Chrome, and keep the portal and your program open in separate tabs.',
     'Most links open in a new tab, so you never lose your place. ← Back on every page takes you up one level.',
-    'Never share passwords in chat, notes or Virtual Circle Knowledge Vault.',
+    'Never share passwords in chat, notes or VAult.',
     'Log Out when you are done on a shared computer.',
     "Can't get into a program, or something looks wrong? Message your trainer or batch administrator with your name, Batch ID and a screenshot."],
   where: 'Everywhere — your progress is saved to your account, not to the computer you used.',
@@ -196,7 +196,7 @@ trainee: [
     '2. Log In (or Register first, and wait for approval).',
     '3. In Virtual Circle Training Hub, request your program, then press Enter Program once it is approved.',
     '4. Start your first open lesson.',
-    '5. Try a Sim, and look around Virtual Circle Knowledge Vault.'],
+    '5. Try a Sim, and look around VAult.'],
   where: 'Log In on the main page, then pick your program in Virtual Circle Training Hub.',
   tip: 'Something not working? Message your trainer with your name, your Batch ID and a screenshot — that is everything they need to fix it.' }
 ],
@@ -205,8 +205,8 @@ admin: [
     'Trainers and Admins sign in to the Portal to run every batch, monitor trainees, and review what they share.',
     'Sign in with Admin in the main page header.',
     'Every main page then has the same admin bar: Blueprint ▾ · System Management ▾ · Trainee Monitoring · Attendance · Referrals · Switch view · Logout.',
-    'Blueprint ▾ also opens every Track’s own blueprint and the Virtual Circle Case Desk, Virtual Circle Call Studio and Virtual Circle Knowledge Vault blueprints.',
-    "The portal signs you in to each program's admin, Virtual Circle Knowledge Vault and Virtual Circle Toolkit: one admin password everywhere."],
+    'Blueprint ▾ also opens every Track’s own blueprint and the CASEVINE, RING CIRCLE and VAult blueprints.',
+    "The portal signs you in to each program's admin, VAult and REALeX: one admin password everywhere."],
   where: 'Admin in the main page header (/admin-login.html).',
   tip: 'Sign in before you start screen sharing, never during it.' },
 { icon: '📚', title: 'Virtual Circle Training Hub, admin view', points: [
@@ -220,7 +220,7 @@ admin: [
     "🛡 Master Control: users, program access, who's online, activity logs, Broadcast & Ping, and pausing or locking the workspace.",
     "📝 Registrations: approve new sign-ups; approving issues the trainee's Batch ID.",
     '👥 Users and 🔑 Program Access: revoke access, or change which programs a trainee can open.',
-    '🛠 Virtual Circle Toolkit, 📚 Virtual Circle Knowledge Vault and ☎️ Virtual Circle Call Studio: open each tool already signed in as an admin.',
+    '🛠 REALeX, 📚 VAult and ☎️ RING CIRCLE: open each tool already signed in as an admin.',
     '🔐 Checks and 🤖 AI Usage: sign-in and admin password checks across platforms, and today’s use of the shared AI budget.'],
   where: 'System Management ▾ in the admin bar (/system.html).',
   tip: "Approving a registration is what issues the trainee's Batch ID — clear the queue before the batch's first day, not during it." },
@@ -246,12 +246,12 @@ admin: [
     'Credentials are never posted on the platform. Share log-in details with trainees privately.'],
   where: 'The program’s own 🛡 Admin, reached with Enter Program.',
   tip: 'Open only the day you are teaching. Trainees read ahead, and a day you have opened cannot be un-seen.' },
-{ icon: '🤝', title: 'Virtual Circle Knowledge Vault review, Referrals and Sim reviews', points: [
-    '📚 Virtual Circle Knowledge Vault review: approve posts, comments and profile changes, or send a post back with a note. Feature, archive, mark obsolete, edit or delete articles.',
+{ icon: '🤝', title: 'VAult review, Referrals and Sim reviews', points: [
+    '📚 VAult review: approve posts, comments and profile changes, or send a post back with a note. Feature, archive, mark obsolete, edit or delete articles.',
     '🤝 Referrals: people referred with "Got a referral?" on the main page — contact details and CV. Set a status, keep a note, delete when done.',
     "📆 Trainee Evaluations: trainees' Google Calendar work, one block per trainee (a row per track) with Last saved, Scorecard, Submitted and Review status; review it and your result shows on their My Evaluations.",
     "🛠 Sim Scores: every run is saved under the trainee's name and batch, and shows in Trainee Monitoring."],
-  where: 'Virtual Circle Knowledge Vault review inside Virtual Circle Knowledge Vault; Referrals in the admin bar.',
+  where: 'VAult review inside VAult; Referrals in the admin bar.',
   tip: 'Send a post back with a note rather than deleting it — every post carries its contributor’s profile, so the author can fix it themselves.' },
 { icon: '🧭', title: 'Master Control Dashboard & Directory', points: [
     'Dashboard comes first: a one-line KPI strip (registrations waiting, access requests, users, submissions, who’s online).',
@@ -267,7 +267,7 @@ admin: [
     '3. Post an announcement in Broadcast & Ping if the batch needs it.',
     '4. Grade activities (Check & Release Grades) and Trainee Evaluations, and write Trainer Feedback.',
     '5. Check Trainee Monitoring for anyone falling behind.',
-    '6. Review new Virtual Circle Knowledge Vault posts and comments, and any new referrals.'],
+    '6. Review new VAult posts and comments, and any new referrals.'],
   where: 'The admin bar, left to right: System Management, Trainee Monitoring, Attendance, Referrals.',
   tip: 'Keep this order: approvals first, so nobody is locked out of the day you are about to open.' }
 ]

@@ -40,7 +40,7 @@ function ago(iso) {
 const date = (iso) => iso ? new Date(iso).toLocaleDateString() : '—';
 // The programs' shown names (as on Virtual Circle Training Hub's cards). The server's labels stay as they were: they name
 // the Drive archive folders and the Attendance sheet's program column.
-const TRACK_NAMES = { ft: 'Legal VA Foundational Track', eapa: 'Executive/Personal Assistant Track', cm: 'Case Management Track', pd: 'Property Damage Claims Track', md: 'Medsum & Demand Track', ln: 'Lien Negotiator Track', cs: 'Closing Specialist Track' };
+const TRACK_NAMES = { ft: 'Legal VA Foundational Suite', eapa: 'Executive/Personal Assistant Suite', cm: 'Case Management Suite', pd: 'Property Damage Claims Suite', md: 'Medsum & Demand Suite', ln: 'Lien Negotiator Suite', cs: 'Closing Specialist Suite' };
 function progLabel(id) { if (TRACK_NAMES[id]) return TRACK_NAMES[id]; const p = (P.data.programs || []).find(x => x.id === id); return p ? p.label : id; }
 function score(n) { if (n == null) return '<span class="pg-muted">—</span>'; const c = n >= 85 ? 'good' : n >= 70 ? 'mid' : 'low'; return `<span class="sim-score ${c}">${n}%</span>`; }
 function rating(r) { return r ? `<span class="pg-rt ${esc(String(r).split(' ')[0])}">${esc(r)}</span>` : ''; }
@@ -145,9 +145,9 @@ function render() {
         ${d.connected && !d.partial ? '' : `<div class="pg-note">${esc(d.note || 'Course data isn’t connected yet.')}</div>`}
         <div class="pg-cards">${cards()}</div>
         <div class="pg-tabs" role="tablist">
-            <button role="tab" class="${P.tab === 'people' ? 'on' : ''}" onclick="P.tab='people';render()">👤 Trainees <span class="n">${people().filter(p => !p.enrollments.every(t => t.status === 'Archived')).length}</span></button>
-            <button role="tab" class="${P.tab === 'feedback' ? 'on' : ''}" onclick="P.tab='feedback';render()">💬 Feedback from Trainees <span class="n">${nFb}</span></button>
-            <button role="tab" class="${P.tab === 'scores' ? 'on' : ''}" onclick="P.tab='scores';render()">📊 Scores by module <span class="n">${moduleCount()}</span></button>
+            <button role="tab" class="${P.tab === 'people' ? 'on' : ''}" onclick="P.tab='people';render()"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/></svg>Trainees <span class="n">${people().filter(p => !p.enrollments.every(t => t.status === 'Archived')).length}</span></button>
+            <button role="tab" class="${P.tab === 'feedback' ? 'on' : ''}" onclick="P.tab='feedback';render()"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.6L3.5 20.5l1.4-4.6A8.5 8.5 0 1 1 21 11.5z"/></svg>Feedback from Trainees <span class="n">${nFb}</span></button>
+            <button role="tab" class="${P.tab === 'scores' ? 'on' : ''}" onclick="P.tab='scores';render()"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 20.5h17"/><path d="M6.5 16.5v-5M11 16.5V7M15.5 16.5v-7M20 16.5V4"/></svg>Scores by module <span class="n">${moduleCount()}</span></button>
         </div>
         <div id="pane"></div>
         <p class="pg-muted" style="margin-top:10px;">Records are matched across programs, simulators and portal activities by the trainee’s name. Updated ${esc(d.generatedAt ? ago(d.generatedAt) : '—')}.</p>`;
@@ -187,7 +187,7 @@ function traineeRows(list) {
             <td>${esc(ago(p.lastActive))}</td></tr>
             ${open ? `<tr class="pg-detail"><td colspan="11"><div class="pg-detail-in">${detail(p)}</div></td></tr>` : ''}`; }).join('');
 }
-const TABLE_HEAD = `<thead><tr><th>Trainee</th><th>Progress</th><th>Completion</th><th>Knowledge Checks</th><th>Practice</th><th>Random tasks</th><th>Trainer feedback</th><th>Their feedback</th><th>Virtual Circle Toolkit</th><th>Portal activities</th><th>Last active</th></tr></thead>`;
+const TABLE_HEAD = `<thead><tr><th>Trainee</th><th>Progress</th><th>Completion</th><th>Knowledge Checks</th><th>Practice</th><th>Random tasks</th><th>Trainer feedback</th><th>Their feedback</th><th>REALeX</th><th>Portal activities</th><th>Last active</th></tr></thead>`;
 function renderTable() {
     const el = document.getElementById('tbl'); if (!el) return;
     const list = rows(), groups = {};
@@ -202,7 +202,7 @@ function renderTable() {
             <div class="pg-batch-hd" onclick="P.closed[${esc(JSON.stringify(b))}]=${!closed};renderTable()" aria-expanded="${!closed}">
                 <span class="pg-caret">${closed ? '▸' : '▾'}</span><b class="pg-batch-pill">${esc(batchName(b))}</b>${i === 0 ? '<span class="pg-latest">Latest batch</span>' : ''}
                 <span class="pg-muted">${ps.length} trainee${ps.length === 1 ? '' : 's'} · avg completion ${done}% · last active ${esc(ago(last))}</span>
-                <a class="pg-att" href="/attendance.html" onclick="event.stopPropagation()" title="This batch's attendance logs">🕘 Attendance logs →</a>
+                <a class="pg-att" href="/attendance.html" onclick="event.stopPropagation()" title="This batch's attendance logs"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg>Attendance logs →</a>
                 ${b && !PREVIEW ? `<button class="pg-arch-btn" onclick="event.stopPropagation();archiveBatch(${esc(JSON.stringify(b))})">📦 Archive batch</button>` : ''}
             </div>
             ${closed ? '' : `<div class="sim-card" style="padding:0;"><div class="sim-table-wrap"><table class="sim-table pg-table">${TABLE_HEAD}<tbody>${traineeRows(ps)}</tbody></table></div></div>`}
@@ -233,8 +233,8 @@ function renderArchived() {
                 <div><b>${esc(batchName(a.batch))}</b> <span class="pg-muted">${a.count} trainee${a.count === 1 ? '' : 's'}${a.archivedAt ? ` · archived ${esc(date(a.archivedAt))}` : ' · archived in the course'}</span></div>
                 <div class="pg-arch-acts">
                     ${a.snapshot ? `<button onclick="openSnapshot(${esc(JSON.stringify(a.batch))})">${snap && snap.show ? 'Hide' : 'Open'}</button>` : ''}
-                    ${a.driveUrl ? `<a class="pg-drive" href="${esc(a.driveUrl)}" target="_blank" rel="noopener">📁 Google Drive ↗</a>`
-                        : a.snapshot && P.data.driveConfigured && !PREVIEW ? `<button onclick="saveToDrive(${esc(JSON.stringify(a.batch))})">☁ Save to Drive</button>` : ''}
+                    ${a.driveUrl ? `<a class="pg-drive" href="${esc(a.driveUrl)}" target="_blank" rel="noopener"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 7.5A2 2 0 0 1 5 5.5h4l2 2h8a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Google Drive ↗</a>`
+                        : a.snapshot && P.data.driveConfigured && !PREVIEW ? `<button onclick="saveToDrive(${esc(JSON.stringify(a.batch))})"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 19a4.5 4.5 0 0 1-.7-8.95A6 6 0 0 1 17.8 8.6 4.2 4.2 0 0 1 17.5 19z"/></svg>Save to Drive</button>` : ''}
                     ${PREVIEW ? '' : `<button onclick="restoreBatch(${esc(JSON.stringify(a.batch))})">↩ Restore</button>`}
                 </div>
                 ${snap && snap.show ? `<div class="pg-arch-snap">${snap.loading ? '<span class="pg-muted">Loading…</span>' : snap.error ? `<span class="sim-error">${esc(snap.error)}</span>`
@@ -301,7 +301,7 @@ function dayFeedback(t) {
             <span class="pg-muted">${f.status === 'sent' ? `Sent ${esc(date(f.sentAt))}${f.sentBy ? ' by ' + esc(f.sentBy) : ''} · ${f.readAt ? 'read ' + esc(date(f.readAt)) : 'not read yet'}` : '<b>Draft</b> — not sent to the trainee'}</span></summary>
         <div class="body">${f.summary ? `<p>${esc(f.summary)}</p>` : ''}
             ${f.strengths.length ? `<b>Strengths</b>${ul(f.strengths)}` : ''}${f.areasToBuild.length ? `<b>Areas to build</b>${ul(f.areasToBuild)}` : ''}${f.nextDayFocus.length ? `<b>Next focus</b>${ul(f.nextDayFocus)}` : ''}
-            ${f.trainerNote ? `<div class="private">🔒 <b>Trainer note</b> (trainee doesn’t see this): ${esc(f.trainerNote)}</div>` : ''}</div></details>`).join('');
+            ${f.trainerNote ? `<div class="private"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4.5" y="10.5" width="15" height="10.5" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg><b>Trainer note</b> (trainee doesn’t see this): ${esc(f.trainerNote)}</div>` : ''}</div></details>`).join('');
 }
 function tfbCard(f, withName) {
     const r = AREAS.filter(([k]) => f.ratings && f.ratings[k]);
@@ -314,7 +314,7 @@ function tfbCard(f, withName) {
 function detail(p) {
     const d = P.data || {};
     const cal = (t) => { const c = (byPerson(d.calsim, p.key, p.name) || {})[t.program]; if (!c) return '';
-        return `<h5>📅 Calendaring Sims</h5>` + c.weeks.map(w => `<div class="pg-muted"><b>${esc(w.label)}</b> · 🤖 ${w.auto ?? '—'}${w.auto != null ? '%' : ''} · ${w.score != null ? '👤 ' + w.score + '/100' : 'to review'} · ${esc(date(w.at))}${w.comment ? '<br>' + esc(w.comment) : ''}</div>`).join(''); };
+        return `<h5><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Calendaring Sims</h5>` + c.weeks.map(w => `<div class="pg-muted"><b>${esc(w.label)}</b> · 🤖 ${w.auto ?? '—'}${w.auto != null ? '%' : ''} · ${w.score != null ? '👤 ' + w.score + '/100' : 'to review'} · ${esc(date(w.at))}${w.comment ? '<br>' + esc(w.comment) : ''}</div>`).join(''); };
     const enr = p.enrollments.map(t => `<div class="pg-enr">
         <h4><span class="pg-prog ${esc(t.program)}">${esc(progLabel(t.program))}</span><span class="pg-st ${esc(t.status)}">${esc(t.status)}</span>
             <span class="pg-muted">${t.batch ? esc(t.batch) + ' · ' : ''}registered ${esc(date(t.registeredAt))} · last active ${esc(ago(t.lastActive))}</span></h4>
@@ -324,9 +324,9 @@ function detail(p) {
         ${cal(t)}<h5>Trainer feedback</h5>${dayFeedback(t)}
         ${p.sent.some(f => f.program === t.program) ? `<h5>Feedback they sent about ${esc(progLabel(t.program))}</h5>${p.sent.filter(f => f.program === t.program).map(f => tfbCard(f, false)).join('')}` : ''}
     </div>`).join('');
-    const sim = p.sim ? `<div class="pg-enr"><h4>🛠 Portal simulators</h4><span class="pg-muted">${p.sim.runs} run${p.sim.runs === 1 ? '' : 's'} · average ${p.sim.avg ?? '—'}${p.sim.avg != null ? '%' : ''} · last ${esc(ago(p.sim.last))}</span>
+    const sim = p.sim ? `<div class="pg-enr"><h4><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.4-3.4a6 6 0 0 1-7.9 7.9l-6.6 6.6a2.1 2.1 0 0 1-3-3l6.6-6.6a6 6 0 0 1 7.9-7.9z"/></svg>Portal simulators</h4><span class="pg-muted">${p.sim.runs} run${p.sim.runs === 1 ? '' : 's'} · average ${p.sim.avg ?? '—'}${p.sim.avg != null ? '%' : ''} · last ${esc(ago(p.sim.last))}</span>
         <div class="pg-days">${Object.entries(p.sim.sims).map(([n, c]) => `<div class="pg-day"><b>${esc(n)}</b>${c}×</div>`).join('')}</div></div>` : '';
-    const work = p.work ? `<div class="pg-enr"><h4>📝 Portal activities</h4><span class="pg-muted">${p.work.submitted} submitted · ${p.work.graded} graded${p.work.avgScore != null ? ` · average ${p.work.avgScore}` : ''}</span>
+    const work = p.work ? `<div class="pg-enr"><h4><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Portal activities</h4><span class="pg-muted">${p.work.submitted} submitted · ${p.work.graded} graded${p.work.avgScore != null ? ` · average ${p.work.avgScore}` : ''}</span>
         <ul class="pg-work">${p.work.items.map(w => `<li><b>${esc(w.title)}</b> <span class="pg-muted">${esc(w.status)}${w.score != null ? ' · score ' + w.score : ''} · ${esc(date(w.submittedAt))}</span>${w.feedback ? `<br>${esc(w.feedback)}` : ''}</li>`).join('')}</ul></div>` : '';
     return enr + sim + work;
 }
@@ -371,7 +371,7 @@ function renderFeedbackList() {
     items.forEach(x => { (groups[x.batch || ''] = groups[x.batch || ''] || []).push(x); });
     el.innerHTML = Object.keys(groups).sort((a, b) => String(b).localeCompare(String(a), undefined, { numeric: true })).map(b => {
         const g = groups[b], st = starAvg(g);
-        return `<section class="pg-batch"><div class="pg-batch-hd"><b>📁 ${esc(batchName(b))}</b>
+        return `<section class="pg-batch"><div class="pg-batch-hd"><b><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 7.5A2 2 0 0 1 5 5.5h4l2 2h8a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>${esc(batchName(b))}</b>
             <span class="pg-muted">${g.length} response${g.length === 1 ? '' : 's'}${st != null ? ` · avg ${(st / 20).toFixed(1)}★` : ''}</span></div>
             ${g.map(x => tfbCard(x, true)).join('')}</section>`;
     }).join('');
@@ -433,7 +433,7 @@ function renderScoresTable() {
     const list = moduleRows(), n = moduleCount(), groups = {};
     list.forEach(r => { (groups[batchOf(r.person)] = groups[batchOf(r.person)] || []).push(r); });
     const keys = Object.keys(groups).sort((a, b) => (a === '') - (b === '') || b.localeCompare(a, undefined, { numeric: true }));
-    const head = `<thead><tr><th>Trainee</th>${Array.from({ length: n }, (_, i) => `<th title="Module ${i + 1} — day ${i + 1}">M${i + 1}</th>`).join('')}<th>Modules scored</th><th>Module avg</th><th>Virtual Circle Toolkit</th><th>Portal activities</th></tr></thead>`;
+    const head = `<thead><tr><th>Trainee</th>${Array.from({ length: n }, (_, i) => `<th title="Module ${i + 1} — day ${i + 1}">M${i + 1}</th>`).join('')}<th>Modules scored</th><th>Module avg</th><th>REALeX</th><th>Portal activities</th></tr></thead>`;
     el.innerHTML = keys.length ? keys.map((b, i) => {
         const rs = groups[b], closed = P.closed['mx:' + b] !== undefined ? !!P.closed['mx:' + b] : (i > 0 && !P.q);
         const batchAvg = Array.from({ length: n }, (_, k) => avg(rs.map(r => r.mods[k].score)));

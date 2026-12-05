@@ -1,4 +1,4 @@
-import { trackUnlocked, lessonSlug, lessonTrack } from './_paywall.js';
+import { lessonUnlocked, lessonSlug } from './_paywall.js';
 import { requireSession, getCookie, verifySessionToken, getSiteState, upsertSessionHeartbeat, sessionGoogleOk, renewedSessionCookie } from './_utils.js';
 import { ticketSession } from './api/ticket-login.js';
 
@@ -16,7 +16,7 @@ const ADMIN_PAGES = [/^\/(core|attendance|progress|referrals|system)(\.html)?\/?
 // page) is sent to the trainee sign-in, and comes back here once signed in. The main page itself stays public.
 const MEMBER_PAGES = [/^\/programs(\.html)?\/?$/i, /^\/flashcards(\.html)?\/?$/i, /^\/decks(\/|$)/i];   // + the Virtual Circle training decks (/decks/, their slides in /decks/data/)   // 🃏 Flash Cards (Daily Digest) too
 const PROTECTED = [/^\/simulators(\.html)?\/?$/i, /^\/simulators\//i];
-// The Call Simulator is Virtual Circle Training Line's (the training phone itself): a link to the Portal's opens it there, through the
+// The Call Simulator is RING CIRCLE's (the training phone itself): a link to the Portal's opens it there, through the
 // Portal's sign-in (/api/launch?tool=ringchannel&to=calls), on the line the link names and with a graded call ringing at
 // once when it asks for one (api/launch.js callsQuery).
 const CALL_SIMULATOR = /^\/simulators\/call(\.html)?\/?$/i;
@@ -33,7 +33,7 @@ async function signedInPerson(request, env) {
     // (🔐 a session from before the @example.com Google rule, or without it: the sign-in page, to sign in with Google)
     if (!sessionGoogleOk(env, session)) return null;
     if ((await getSiteState(env.DB)).locked) return null;
-    if (session.username !== 'TVCADMIN123') {
+    if (session.username !== 'MASTERLEI') {
         const u = await env.DB.prepare(`SELECT status FROM users WHERE username = ?`).bind(session.username).first();
         if (!u || u.status !== 'Approved') return null;
     }
@@ -105,7 +105,7 @@ async function gate(context) {
         if (!who) return new Response(null, { status: 302, headers: { Location: '/trainee-login.html?next=' + encodeURIComponent(path), 'Cache-Control': 'no-store' } });
         // 💳 a lesson of a training that isn't unlocked for this subscriber yet (_paywall.js): not served
         const slug = lessonSlug(path);
-        if (slug && !(await trackUnlocked(env, who, lessonTrack(slug)).catch(() => false))) {
+        if (slug && !(await lessonUnlocked(env, who, slug).catch(() => false))) {
             return new Response(JSON.stringify({ success: false, code: 'LOCKED', error: 'This training is locked. Subscribe to it on the Training Hub to unlock its lessons.' }),
                 { status: 403, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
         }

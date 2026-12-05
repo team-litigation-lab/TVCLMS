@@ -15,7 +15,7 @@
         btn.textContent = 'Show';
         btn.setAttribute('aria-label', 'Show password');
         btn.setAttribute('aria-pressed', 'false');
-        btn.style.cssText = 'position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:#e2e8f0;color:#0f172a;border-radius:6px;padding:4px 9px;font-size:12px;font-weight:700;cursor:pointer;line-height:1.2;';
+        btn.style.cssText = 'position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:#e2e8f0;color:#0f1b4d;border-radius:6px;padding:4px 9px;font-size:12px;font-weight:700;cursor:pointer;line-height:1.2;';
         btn.addEventListener('click', function () {
             const show = input.type === 'password';
             input.type = show ? 'text' : 'password';

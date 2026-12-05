@@ -302,12 +302,12 @@ function openAdminDashboard() {
 // only page these elements exist on now.
 function applyLockPermissionUI() {
     const session = getSession();
-    // 'TVCADMIN123' mirrors MASTER_USERNAME in functions/_utils.js — the
+    // 'MASTERLEI' mirrors MASTER_USERNAME in functions/_utils.js — the
     // client can't import from a Pages Function module, so this is
     // duplicated here for the UI-only check. The actual security boundary
     // is enforced server-side in functions/api/site-state.js; if
     // MASTER_USERNAME ever changes there, update this to match.
-    const isMasterAccount = !!(session && session.username === 'TVCADMIN123');
+    const isMasterAccount = !!(session && session.username === 'MASTERLEI');
     const lockBtn = document.getElementById('lock-page-btn');
     const note = document.getElementById('lock-master-only-note');
     if (lockBtn) lockBtn.classList.toggle('hidden', !isMasterAccount);
@@ -518,9 +518,9 @@ function renderUsersList() {
     const container = document.getElementById('users-list');
     if (!container) return;
 
-    // The Master Account (TVCADMIN123) signs in with its own secret and can't be edited, suspended or revoked,
+    // The Master Account (MASTERLEI) signs in with its own secret and can't be edited, suspended or revoked,
     // so it isn't listed here even when a users row exists for it.
-    const visible = __usersCache.filter(u => (u.status === 'Approved' || u.status === 'Suspended') && u.username !== 'TVCADMIN123');
+    const visible = __usersCache.filter(u => (u.status === 'Approved' || u.status === 'Suspended') && u.username !== 'MASTERLEI');
     if (visible.length === 0) {
         container.innerHTML = `<p class="pa-empty">No accounts yet.</p>`;
         return;
@@ -553,7 +553,7 @@ function renderUsersList() {
                 <tbody>${users.map(u => renderUserRow(u, isTrainer)).join('')}</tbody></table></div></details>`;
     };
 
-    const search = `<input type="text" id="users-search" placeholder="Search name, username, email or batch" value="${escapeHtml(q)}" oninput="renderUsersList(); const i=document.getElementById('users-search'); i.focus(); i.setSelectionRange(i.value.length,i.value.length);" style="width:100%;max-width:460px;padding:12px 14px;border:1.5px solid #94a3b8;border-radius:8px;margin-bottom:12px;font-size:16px;font-weight:600;color:#0f172a;">`;
+    const search = `<input type="text" id="users-search" placeholder="Search name, username, email or batch" value="${escapeHtml(q)}" oninput="renderUsersList(); const i=document.getElementById('users-search'); i.focus(); i.setSelectionRange(i.value.length,i.value.length);" style="width:100%;max-width:460px;padding:12px 14px;border:1.5px solid #94a3b8;border-radius:8px;margin-bottom:12px;font-size:16px;font-weight:600;color:#0f1b4d;">`;
     const toolbar = `<div class="pa-toolbar"><button class="btn-ghost" onclick="paExpandAll(true, 'users-list')">Expand all</button><button class="btn-ghost" onclick="paExpandAll(false, 'users-list')">Collapse all</button></div>`;
     container.innerHTML = search
         + ((!admins.length && !batches.length) ? '<p class="pa-empty">No accounts match.</p>' : toolbar
@@ -937,13 +937,13 @@ function formatLogTimestamp(ts) {
 // event in each header ({ label, cls, test(row) }); `searching` opens every section, since each one holds a match.
 function logPlace(row, ev) {
     const u = (__usersCache || []).find(x => x.username === row.actor_username);
-    const trainer = u ? u.userType === 'Admin' : (row.actor_username === 'TVCADMIN123' || row.actor_batch === 'MASTER-ADMIN');
+    const trainer = u ? u.userType === 'Admin' : (row.actor_username === 'MASTERLEI' || row.actor_batch === 'MASTER-ADMIN');
     const batch = u ? u.batchId : row.actor_batch;
     const c = trainer ? null : batch ? batchCohort(batch) : null;
     const group = trainer ? { key: 'trainers', sort: '9' }
         : (u || (c && /^B\d{6}$/.test(c.key))) ? (c || { key: 'No Batch', sort: '0' })
         : { key: 'gone', sort: '' };
-    const name = u ? u.fullName : (row.actor_username === 'TVCADMIN123' ? 'Master Account' : '');
+    const name = u ? u.fullName : (row.actor_username === 'MASTERLEI' ? 'Master Account' : '');
     return { row, ev, group, name };
 }
 function logSectionsHtml(prefix, placed, searching, counts) {
@@ -1265,12 +1265,12 @@ function renderAiReviewHtml(sub, isAdminView) {
 
     if (!isAdminView) {
         return `
-            <div class="admin-tile" style="text-align:left;background:#f5f3ff;border-color:#ddd6fe;margin-bottom:8px;">
-                <div style="font-weight:800;font-size:11px;color:#6d28d9;margin-bottom:6px;">🤖 AI Commentary</div>
+            <div class="admin-tile" style="text-align:left;background:#f6f3ff;border-color:#ddd6fe;margin-bottom:8px;">
+                <div style="font-weight:800;font-size:11px;color:#5b3fc4;margin-bottom:6px;">🤖 AI Commentary</div>
                 <div style="font-size:12.5px;line-height:1.6;">${escapeHtml(review.traineeCommentary || '')}</div>
             </div>
-            <div class="admin-tile" style="text-align:left;background:#f5f3ff;border-color:#ddd6fe;margin-bottom:8px;">
-                <div style="font-weight:800;font-size:11px;color:#6d28d9;margin-bottom:6px;">🔑 Key to Correction</div>
+            <div class="admin-tile" style="text-align:left;background:#f6f3ff;border-color:#ddd6fe;margin-bottom:8px;">
+                <div style="font-weight:800;font-size:11px;color:#5b3fc4;margin-bottom:6px;">🔑 Key to Correction</div>
                 <div style="font-size:12.5px;line-height:1.6;white-space:pre-wrap;">${escapeHtml(review.keyToCorrection || '')}</div>
             </div>
         `;
@@ -1281,21 +1281,21 @@ function renderAiReviewHtml(sub, isAdminView) {
         : '';
 
     return `
-        <div class="admin-tile" style="text-align:left;background:#f5f3ff;border-color:#ddd6fe;margin-bottom:8px;">
-            <div style="font-weight:800;font-size:11px;color:#6d28d9;margin-bottom:6px;">🤖 AI Commentary (Admin View)</div>
+        <div class="admin-tile" style="text-align:left;background:#f6f3ff;border-color:#ddd6fe;margin-bottom:8px;">
+            <div style="font-weight:800;font-size:11px;color:#5b3fc4;margin-bottom:6px;">🤖 AI Commentary (Admin View)</div>
             <div style="font-size:12.5px;line-height:1.6;">${escapeHtml(review.adminCommentary || '')}</div>
         </div>
-        <div class="admin-tile" style="text-align:left;background:#f5f3ff;border-color:#ddd6fe;margin-bottom:8px;">
-            <div style="font-weight:800;font-size:11px;color:#6d28d9;margin-bottom:6px;">💡 Insights</div>
+        <div class="admin-tile" style="text-align:left;background:#f6f3ff;border-color:#ddd6fe;margin-bottom:8px;">
+            <div style="font-weight:800;font-size:11px;color:#5b3fc4;margin-bottom:6px;">💡 Insights</div>
             <div style="font-size:12.5px;line-height:1.6;">${escapeHtml(review.insights || '')}</div>
         </div>
-        <div class="admin-tile" style="text-align:left;background:#f5f3ff;border-color:#ddd6fe;margin-bottom:8px;">
-            <div style="font-weight:800;font-size:11px;color:#6d28d9;margin-bottom:6px;">📊 Grading Suggestion</div>
+        <div class="admin-tile" style="text-align:left;background:#f6f3ff;border-color:#ddd6fe;margin-bottom:8px;">
+            <div style="font-weight:800;font-size:11px;color:#5b3fc4;margin-bottom:6px;">📊 Grading Suggestion</div>
             <div style="font-size:12.5px;line-height:1.6;margin-bottom:4px;">${escapeHtml(review.gradingSuggestion || '')}</div>
             ${scoreBtn}
         </div>
-        <div class="admin-tile" style="text-align:left;background:#f5f3ff;border-color:#ddd6fe;margin-bottom:8px;">
-            <div style="font-weight:800;font-size:11px;color:#6d28d9;margin-bottom:6px;">🔑 Key to Correction (also shown to the trainee)</div>
+        <div class="admin-tile" style="text-align:left;background:#f6f3ff;border-color:#ddd6fe;margin-bottom:8px;">
+            <div style="font-weight:800;font-size:11px;color:#5b3fc4;margin-bottom:6px;">🔑 Key to Correction (also shown to the trainee)</div>
             <div style="font-size:12.5px;line-height:1.6;white-space:pre-wrap;">${escapeHtml(review.keyToCorrection || '')}</div>
         </div>
         <button class="btn-ghost" style="margin-bottom:8px;padding:8px 14px;font-size:11px;border-radius:6px;" onclick="regenerateAiReview(${sub.id})">🔄 Regenerate AI Review</button>
@@ -2686,7 +2686,7 @@ function showPerfectScoreBanner() {
     banner.textContent = '🎉 Perfect Score! 🎉';
     banner.style.cssText = `
         position: fixed; top: 90px; left: 50%; transform: translateX(-50%) scale(0.85);
-        background: linear-gradient(135deg, #7c3aed, #dc2626);
+        background: linear-gradient(135deg, #5b3fc4, #dc2626);
         color: #fff; font-family: 'Plus Jakarta Sans', Arial, sans-serif;
         font-size: 22px; font-weight: 900; letter-spacing: 0.03em;
         padding: 14px 32px; border-radius: 12px; box-shadow: 0 12px 32px rgba(0,0,0,0.35);
@@ -2713,7 +2713,7 @@ function showConfettiCelebration() {
     document.body.appendChild(canvas);
     const ctx2d = canvas.getContext('2d');
 
-    const colors = ['#7c3aed', '#facc15', '#22c55e', '#3b82f6', '#ec4899', '#ffffff', '#dc2626'];
+    const colors = ['#5b3fc4', '#facc15', '#22c55e', '#3b82f6', '#ec4899', '#ffffff', '#dc2626'];
     const particles = [];
     const count = 180;
     for (let i = 0; i < count; i++) {
@@ -3071,7 +3071,7 @@ async function loadProgramAccess() {
 }
 const PA_HIDDEN = ['REVISED CM TRAINING', 'REVISED EA PA TRAINING', 'CALENDAR MANAGEMENT TRAINING'];   // keep in step with ARCHIVED_TOPICS in programs.html (same list; a different name because programs.html loads app.js into the same global scope)
 // the programs' names as Virtual Circle Training Hub shows them (PROGRAM_NAMES in programs.html)
-const PA_NAMES = { 'STANDARD TRAINING': 'Legal VA Foundational Track', 'CM TRAINING': 'Case Management Track', 'REVISED CM TRAINING': 'Revised Case Management Track', 'PROPERTY DAMAGE': 'Property Damage Claims Track', 'MEDSUM AND DEMAND': 'Medsum & Demand Track', 'LIEN NEGOTIATION': 'Lien Negotiator Track', 'SETTLEMENTS CLOSING': 'Closing Specialist Track', 'HEALTH SUBRO': 'Health Subro Track', 'LIEN VERIFICATION': 'Lien Verification Track', 'IMMIGRATION LAW': 'Immigration Law Track', 'EA  PA TRAINING-OUTSOURCED MANP': 'Executive/Personal Assistant Track' };
+const PA_NAMES = { 'STANDARD TRAINING': 'Legal VA Foundational Suite', 'CM TRAINING': 'Case Management Suite', 'REVISED CM TRAINING': 'Revised Case Management Suite', 'PROPERTY DAMAGE': 'Property Damage Claims Suite', 'MEDSUM AND DEMAND': 'Medsum & Demand Suite', 'LIEN NEGOTIATION': 'Lien Negotiator Suite', 'SETTLEMENTS CLOSING': 'Closing Specialist Suite', 'HEALTH SUBRO': 'Health Subro Suite', 'LIEN VERIFICATION': 'Lien Verification Suite', 'IMMIGRATION LAW': 'Immigration Law Suite', 'EA  PA TRAINING-OUTSOURCED MANP': 'Executive/Personal Assistant Suite' };
 const paName = (key) => PA_NAMES[key] || ((__paTopics.find(t => t.key === key) || {}).name) || key;
 const paIsSuspended = (st) => String(st || '').startsWith('Suspended');
 const paPillClass = (st) => paIsSuspended(st) ? 'suspended' : String(st || '').toLowerCase();
@@ -3131,7 +3131,7 @@ function renderProgramAccess() {
     const match = u => !q || [u.fullName, u.username, u.batchId, batchLabel(u.batchId)].some(v => String(v || '').toLowerCase().includes(q));
     const byName = (a, b) => String(a.fullName).localeCompare(String(b.fullName));
     const topics = __paTopics.filter(t => !PA_HIDDEN.includes(t.key));
-    const active = (__usersCache || []).filter(u => (u.status === 'Approved' || u.status === 'Suspended') && u.username !== 'TVCADMIN123');
+    const active = (__usersCache || []).filter(u => (u.status === 'Approved' || u.status === 'Suspended') && u.username !== 'MASTERLEI');
     const trainers = active.filter(u => u.userType === 'Admin' && match(u)).sort(byName);
     const groups = new Map();
     active.filter(u => u.userType === 'Trainee' && match(u)).forEach(u => {
@@ -3196,7 +3196,7 @@ async function paFtSweep() {
     const btn = document.getElementById('pa-ft-sweep-btn'); if (btn) btn.disabled = true;
     try {
         const r = await postJson('/api/topics', { action: 'FT_SWEEP' });
-        const list = (r.blocked || []).map(x => x.name + (x.batch ? ' (' + batchLabel(x.batch) + ')' : '') + ': Legal VA Foundational Track')
+        const list = (r.blocked || []).map(x => x.name + (x.batch ? ' (' + batchLabel(x.batch) + ')' : '') + ': Legal VA Foundational Suite')
             .concat((r.programs || []).map(x => x.name + (x.batch ? ' (' + batchLabel(x.batch) + ')' : '') + ': ' + (PA_NAMES[x.program] || x.program)));
         showToast(list.length ? `Taken off the program's sheets and scorecards: ${list.join('; ')}.` : 'Nobody to take off: every revoked trainee is already off every program\'s sheets.', 'success');
     } catch (e) { showToast(e.message, 'error'); }
@@ -3206,7 +3206,7 @@ window.paFtSweep = paFtSweep;
 // 🧹 Users: everyone revoked before Revoke reached every program is wiped from all six (revoked-sweep.js). Like a revocation,
 // nothing goes until a copy is safe: filed to the Drive, or (no Drive) downloaded here first and then the second call deletes.
 async function usersRevokedSweep() {
-    if (!confirm('Wipe every revoked trainee from every training program?\n\nAnyone whose account was revoked and who still has records in the Legal VA Foundational Track, Executive/Personal Assistant Track, Case Management Track, Property Damage Claims Track, Medsum & Demand Track or Lien Negotiator Track is taken off every sheet and scorecard there. A copy is filed to their batch\'s folder (or downloaded) first. This cannot be undone.')) return;
+    if (!confirm('Wipe every revoked trainee from every training program?\n\nAnyone whose account was revoked and who still has records in the Legal VA Foundational Suite, Executive/Personal Assistant Suite, Case Management Suite, Property Damage Claims Suite, Medsum & Demand Suite or Lien Negotiator Suite is taken off every sheet and scorecard there. A copy is filed to their batch\'s folder (or downloaded) first. This cannot be undone.')) return;
     const btn = document.getElementById('users-revoked-sweep-btn'); if (btn) btn.disabled = true;
     try {
         let r = await postJson('/api/revoked-sweep', {});
@@ -3234,8 +3234,8 @@ async function paSet(username, topicKey, action) {
     try {
         const r = await postJson('/api/topics', { action, topicKey, traineeUsername: username });
         const ft = r && r.ft;
-        showToast((PA_DONE[action] || 'Saved.') + (ft && ft.blocked && ft.blocked.length ? ' They are off the Legal VA Foundational Track sheets.' : ft && ft.unblocked && ft.unblocked.length ? ' They are back on the Legal VA Foundational Track sheets.' : ''), 'success');
-        if (ft && ft.error) showToast('Legal VA Foundational Track wasn’t told: ' + ft.error, 'error');
+        showToast((PA_DONE[action] || 'Saved.') + (ft && ft.blocked && ft.blocked.length ? ' They are off the Legal VA Foundational Suite sheets.' : ft && ft.unblocked && ft.unblocked.length ? ' They are back on the Legal VA Foundational Suite sheets.' : ''), 'success');
+        if (ft && ft.error) showToast('Legal VA Foundational Suite wasn’t told: ' + ft.error, 'error');
         loadProgramAccess();
     } catch (e) { showToast(e.message, 'error'); }
 }
@@ -3252,7 +3252,7 @@ window.openAccessRequests = openAccessRequests;
 function canEditUser(u) {
     const me = getSession();
     // Any trainer edits any account, a trainee's or another trainer's; nobody edits the Master Account here.
-    return !!me && u.username !== 'TVCADMIN123';
+    return !!me && u.username !== 'MASTERLEI';
 }
 function openEditUser(id) {
     const u = (__usersCache || []).find(x => x.id === id);

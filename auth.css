@@ -2,8 +2,8 @@
    registration page (registration.html, its tuned variant scoped to html.auth-register at the end). The split card,
    the visual panel and the form styles. Loads AFTER styles.css: the body rules below undo its app-shell height lock. */
     :root {
-        --navy: #1e3a8a; --navy-deep: #0b1f5e; --navy-mid: #1e40af;
-        --orange: #7c3aed; --orange-soft: #a78bfa; --slate: #334155; --paper: #fefce8;
+        --navy: var(--tvc-navy, #182a7a); --navy-deep: var(--tvc-ink, #0f1b4d); --navy-mid: #1e40af;
+        --orange: var(--tvc-purple, #5b3fc4); --orange-soft: var(--tvc-lilac, #b8a5ff); --slate: #334155; --paper: #fefce8;
     }
     * { box-sizing: border-box; }
     body {
@@ -35,8 +35,8 @@
     .back-link:hover { color: #fff; }
     .visual-copy { position: relative; z-index: 1; }
     .visual-copy .badge {
-        display: inline-flex; align-items: center; gap: 8px; background: rgba(167, 139, 250,0.15);
-        color: #c4b5fd; font-size: 11px; font-weight: 700; letter-spacing: 0.08em;
+        display: inline-flex; align-items: center; gap: 8px; background: rgba(184, 165, 255,0.15);
+        color: var(--tvc-lilac, #b8a5ff); font-size: 11px; font-weight: 700; letter-spacing: 0.08em;
         text-transform: uppercase; padding: 6px 14px; border-radius: 999px; margin-bottom: 20px;
     }
     .visual-copy h1 { color: #fff; font-size: 32px; font-weight: 800; line-height: 1.15; margin: 0 0 12px; letter-spacing: -0.01em; }
@@ -76,7 +76,7 @@
     }
     .auth-msg.error { display: block; background: #fef2f2; color: #b91c1c; animation: msgPop .25s ease; }
     .auth-msg.success { display: block; background: #f0fdf4; color: #166534; animation: msgPop .25s ease; }
-    .auth-msg.info { display: block; background: #eff6ff; color: #1d4ed8; animation: msgPop .25s ease; }
+    .auth-msg.info { display: block; background: #eff6ff; color: var(--tvc-blue-hover, #1c37b4); animation: msgPop .25s ease; }
     @keyframes msgPop { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
 
     .field { margin-bottom: 12px; }
@@ -86,7 +86,7 @@
         font-size: 13.5px; font-family: 'Plus Jakarta Sans', sans-serif; outline: none; color: var(--navy);
         transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
-    .field input:focus { border-color: var(--orange); box-shadow: 0 0 0 3px rgba(167, 139, 250,0.12); }
+    .field input:focus { border-color: var(--orange); box-shadow: 0 0 0 3px rgba(184, 165, 255,0.12); }
     .field input::placeholder { color: #cbd5e1; }
 
     .auth-submit {
@@ -106,7 +106,7 @@
     .auth-pw-lead { font-size: 12.5px; color: var(--slate); line-height: 1.5; margin: 0 0 12px; }
     /* A link on the white sign-in card, not on navy: --orange is 2.80:1 on
        white. This is the brand's orange darkened to clear AA (5.18:1). */
-    .auth-switch a { color: #6d28d9; font-weight: 700; text-decoration: none; cursor: pointer; }
+    .auth-switch a { color: var(--tvc-purple, #5b3fc4); font-weight: 700; text-decoration: none; cursor: pointer; }
     .auth-switch a:hover { text-decoration: underline; }
     .role-switch { text-align: center; margin-top: 10px; }
     .role-switch a { font-size: 12px; color: var(--slate); text-decoration: none; }
@@ -233,7 +233,7 @@
     :where(html.auth-register) .back-link:hover { color: #fff; }
     :where(html.auth-register) .visual-copy { position: relative; z-index: 1; }
     :where(html.auth-register) .visual-copy .badge {
-        display: inline-flex; align-items: center; gap: 8px; background: rgba(167, 139, 250,0.15);
+        display: inline-flex; align-items: center; gap: 8px; background: rgba(184, 165, 255,0.15);
         color: var(--orange-soft); font-size: 11px; font-weight: 700; letter-spacing: 0.08em;
         text-transform: uppercase; padding: 6px 14px; border-radius: 999px; margin-bottom: 20px;
     }
@@ -280,7 +280,7 @@
     }
     :where(html.auth-register) .auth-msg.error { display: block; background: #fef2f2; color: #b91c1c; }
     :where(html.auth-register) .auth-msg.success { display: block; background: #f0fdf4; color: #166534; }
-    :where(html.auth-register) .auth-msg.info { display: block; background: #eff6ff; color: #1d4ed8; }
+    :where(html.auth-register) .auth-msg.info { display: block; background: #eff6ff; color: var(--tvc-blue-hover, #1c37b4); }
 
     :where(html.auth-register) .field { margin-bottom: 14px; }
     :where(html.auth-register) .field label { display: block; font-size: 11.5px; font-weight: 700; color: var(--navy); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.03em; }
@@ -290,7 +290,7 @@
         font-size: 14px; font-family: 'Plus Jakarta Sans', sans-serif; outline: none; color: var(--navy);
         transition: border-color 0.15s ease, box-shadow 0.15s ease; background: #fff;
     }
-    :where(html.auth-register) .field input:focus, :where(html.auth-register) .field select:focus { border-color: var(--orange); box-shadow: 0 0 0 3px rgba(167, 139, 250,0.12); }
+    :where(html.auth-register) .field input:focus, :where(html.auth-register) .field select:focus { border-color: var(--orange); box-shadow: 0 0 0 3px rgba(184, 165, 255,0.12); }
     :where(html.auth-register) .field input::placeholder { color: #cbd5e1; }
     :where(html.auth-register) .field input[disabled] { background: #fffdf0; color: #334155; cursor: not-allowed; }
     :where(html.auth-register) .field-row { display: grid; gap: 12px; }
@@ -298,7 +298,7 @@
 
     :where(html.auth-register) .auth-submit {
         width: 100%; padding: 13px; border-radius: 999px; border: none; background: var(--navy);
-        color: #c4b5fd; font-weight: 800; font-size: 13px; text-transform: uppercase;
+        color: var(--tvc-lilac, #b8a5ff); font-weight: 800; font-size: 13px; text-transform: uppercase;
         letter-spacing: 0.04em; cursor: pointer; margin-top: 8px;
         transition: background 0.2s ease, transform 0.12s ease;
     }
@@ -308,7 +308,7 @@
     :where(html.auth-register) .auth-switch { text-align: center; font-size: 12.5px; color: var(--slate); margin-top: 20px; }
     /* A link on the near-paper form card: --orange is 2.6:1 there. Same
        darkened orange as the sign-in pages. */
-    :where(html.auth-register) .auth-switch a { color: #6d28d9; font-weight: 700; text-decoration: none; cursor: pointer; }
+    :where(html.auth-register) .auth-switch a { color: var(--tvc-purple, #5b3fc4); font-weight: 700; text-decoration: none; cursor: pointer; }
     :where(html.auth-register) .auth-switch a:hover { text-decoration: underline; }
 
     /* ===== Lock-restricted state (site-wide Lock is active) ===== */
@@ -329,9 +329,9 @@
    (authorized staff only), a new account orange-to-navy. There is no switch
    between the two sign-ins: each card signs in its own role only (portal.js).
    --------------------------------------------------------------------------- */
-    body.auth-uni { --role-accent: linear-gradient(90deg, #7c3aed, #fbbf24); --role-ink: #5b21b6; --role-chip: #f5f3ff; --role-line: #ddd6fe; }
-    body.auth-uni[data-role="admin"] { --role-accent: linear-gradient(90deg, #0b1f5e, #2563eb 55%, #b91c1c); --role-ink: #7f1d1d; --role-chip: #fef2f2; --role-line: #fecaca; }
-    body.auth-uni[data-role="register"] { --role-accent: linear-gradient(90deg, #7c3aed, #2563eb); --role-ink: #1e3a8a; --role-chip: #eff6ff; --role-line: #bfdbfe; }
+    body.auth-uni { --role-accent: linear-gradient(90deg, var(--tvc-purple, #5b3fc4), #fbbf24); --role-ink: var(--tvc-purple, #5b3fc4); --role-chip: var(--tvc-lilac-50, #f6f3ff); --role-line: #ddd6fe; }
+    body.auth-uni[data-role="admin"] { --role-accent: linear-gradient(90deg, var(--tvc-ink, #0f1b4d), var(--tvc-blue, #2545d3) 55%, #b91c1c); --role-ink: #7f1d1d; --role-chip: #fef2f2; --role-line: #fecaca; }
+    body.auth-uni[data-role="register"] { --role-accent: linear-gradient(90deg, var(--tvc-purple, #5b3fc4), var(--tvc-blue, #2545d3)); --role-ink: var(--tvc-navy, #182a7a); --role-chip: #eff6ff; --role-line: #bfdbfe; }
 
     body.auth-uni .auth-shell { display: block; position: relative; min-height: 100vh; }
     body.auth-uni .auth-visual { display: flex; position: fixed; inset: 0; z-index: 0; }
@@ -345,13 +345,13 @@
         pointer-events: auto; position: relative; overflow: hidden;
         width: 100%; max-width: 430px;
         background: #fff; border-radius: 22px; padding: 34px 34px 28px;
-        box-shadow: 0 0 0 1px rgba(30, 58, 138, .06), 0 32px 80px -30px rgba(11, 31, 94, .8);
+        box-shadow: 0 0 0 1px rgba(24, 42, 122, .06), 0 32px 80px -30px rgba(11, 31, 94, .8);
     }
     body.auth-uni[data-role="register"] .auth-card { max-width: 560px; }
     body.auth-uni .auth-card::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 6px; background: var(--role-accent); }
 
     body.auth-uni .auth-card-brand { gap: 12px; margin-bottom: 18px; }
-    body.auth-uni .auth-card-mark { border-radius: 12px; padding: 6px 12px; background: #0b1f5e; }   /* navy: the one Virtual Circle logo is the one made for dark backgrounds */
+    body.auth-uni .auth-card-mark { border-radius: 12px; padding: 6px 12px; background: var(--tvc-ink, #0f1b4d); }   /* navy: the one Virtual Circle logo is the one made for dark backgrounds */
     body.auth-uni .auth-card-mark img { height: 50px; }
     body.auth-uni .auth-card-brand span { font-size: 15px; font-weight: 800; }
 
@@ -368,38 +368,38 @@
     body.auth-uni .auth-msg a { color: inherit; font-weight: 800; text-decoration: underline; }
 
     body.auth-uni .field { margin-bottom: 15px; }
-    body.auth-uni .field label { font-size: 12px; font-weight: 800; letter-spacing: .05em; margin-bottom: 7px; color: #1e3a8a; }
+    body.auth-uni .field label { font-size: 12px; font-weight: 800; letter-spacing: .05em; margin-bottom: 7px; color: var(--tvc-navy, #182a7a); }
     body.auth-uni .field label span { text-transform: none; font-weight: 500; color: #475569; letter-spacing: 0; }
     body.auth-uni .field input, body.auth-uni .field select {
         width: 100%; padding: 13px 15px; border: 1.5px solid #cbd5e1; border-radius: 12px;
-        font-size: 15px; font-weight: 500; font-family: 'Plus Jakarta Sans', sans-serif; color: #1e3a8a;
+        font-size: 15px; font-weight: 500; font-family: 'Plus Jakarta Sans', sans-serif; color: var(--tvc-navy, #182a7a);
         background: #fffdf0; outline: none;
         transition: border-color .15s ease, box-shadow .15s ease, background-color .15s ease;
     }
     body.auth-uni .field input:hover, body.auth-uni .field select:hover { border-color: #94a3b8; }
-    body.auth-uni .field input:focus, body.auth-uni .field select:focus { background: #fff; border-color: #7c3aed; box-shadow: 0 0 0 4px rgba(167, 139, 250, .16); }
+    body.auth-uni .field input:focus, body.auth-uni .field select:focus { background: #fff; border-color: var(--tvc-purple, #5b3fc4); box-shadow: 0 0 0 4px rgba(184, 165, 255, .16); }
     body.auth-uni .field input::placeholder { color: #94a3b8; }
-    body.auth-uni .field input[disabled] { background: #eef2f7; color: #1e3a8a; font-weight: 800; letter-spacing: .06em; cursor: default; }
+    body.auth-uni .field input[disabled] { background: #eef2f7; color: var(--tvc-navy, #182a7a); font-weight: 800; letter-spacing: .06em; cursor: default; }
     body.auth-uni .field-row { display: grid; gap: 12px; }
     body.auth-uni .field-hint { font-size: 12px; color: #475569; margin: 7px 0 0; line-height: 1.45; }
 
     /* Registration: the Onboarding / Orientation Day and the Batch ID it makes, as one highlighted step */
     body.auth-uni .reg-batch-box {
         margin: 4px 0 16px; padding: 16px 16px 2px; border-radius: 14px;
-        background: #f5f3ff; border: 1.5px solid #ddd6fe;
+        background: var(--tvc-lilac-50, #f6f3ff); border: 1.5px solid #ddd6fe;
     }
-    body.auth-uni .reg-batch-box .field input[disabled] { background: #fff; border-style: dashed; color: #5b21b6; }
+    body.auth-uni .reg-batch-box .field input[disabled] { background: #fff; border-style: dashed; color: var(--tvc-purple, #5b3fc4); }
 
     body.auth-uni .auth-submit {
         padding: 15px; font-size: 14px; font-weight: 800; margin-top: 8px; border-radius: 999px;
         box-shadow: 0 2px 0 rgba(11, 31, 94, .25), 0 12px 24px -12px rgba(11, 31, 94, .55);
     }
-    body.auth-uni[data-role="trainee"] .auth-submit { background-image: linear-gradient(135deg, #7c3aed 0%, #a78bfa 55%, #fbbf24 100%); color: #0f172a; }
+    body.auth-uni[data-role="trainee"] .auth-submit { background-image: linear-gradient(135deg, var(--tvc-purple, #5b3fc4) 0%, var(--tvc-lilac, #b8a5ff) 55%, #fbbf24 100%); color: var(--tvc-ink, #0f1b4d); }
     body.auth-uni .auth-forgot { font-size: 13px; margin: -6px 0 14px; }
     body.auth-uni .auth-switch { font-size: 13.5px; margin-top: 18px; }
     body.auth-uni .role-switch { margin-top: 12px; padding-top: 14px; border-top: 1px solid #e2e8f0; font-size: 13px; color: #475569; }
-    body.auth-uni .role-switch a { font-size: 13px; font-weight: 700; color: #1e3a8a; text-decoration: underline; }
-    body.auth-uni .role-switch a:hover { color: #6d28d9; }
+    body.auth-uni .role-switch a { font-size: 13px; font-weight: 700; color: var(--tvc-navy, #182a7a); text-decoration: underline; }
+    body.auth-uni .role-switch a:hover { color: var(--tvc-purple, #5b3fc4); }
     body.auth-uni .field > span > input { padding-right: 64px !important; }   /* the Show button (show-password.js) */
 
     /* the headline on the panel only where it has room beside the card */

@@ -21,7 +21,7 @@
     /* System Management only: bold type throughout, and on a laptop or desktop every control on one screen with no scrolling.
        The hero is one compact band; the five cards sit in one row (Access & People 2, Platform Health 2, Releases & Feedback 1)
        and share the height under it, each card's buttons on its foot. */
-    .cr-page .cr-desc { font-weight: 700; color: #1e293b; }
+    .cr-page .cr-desc { font-weight: 700; color: var(--tvc-text, #16214f); }
     .cr-page .cr-row .lb small { font-weight: 600; color: #475569; }
     .cr-page .cr-hero p, .cr-page .cr-hero-cta small, .cr-page .cr-note { font-weight: 700; }
     @media (min-width: 1180px) and (min-height: 600px) {
@@ -96,7 +96,7 @@
     <section class="sim-hero cr-hero">
         <div class="cr-hero-text">
             <div class="eyebrow">Admin · Master Control</div>
-            <h1>⚙ System Management</h1>
+            <h1><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg>System Management</h1>
             <p>Every control for The Virtual Circle VA Bootcamp, one card per job: who gets in, how the platform is running, and what changes and why.</p>
         </div>
     </section>
@@ -107,18 +107,18 @@
             <div class="cr-cards">
                 <article class="cr-card" style="--ac:#c9a227">
                     <div class="cr-top"><span class="cr-tag"><b>CONTROL 01</b> <i>// ACCESS</i></span><span class="cr-state" id="sy-access-state">Portal</span></div>
-                    <div class="cr-head"><span class="cr-icon">🔑</span><h3>Access Management</h3></div>
+                    <div class="cr-head"><span class="cr-icon"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="8" cy="15" r="4"/><path d="m10.9 12.1 8.6-8.6M16.5 6.5l3 3M14.5 8.5l2 2"/></svg></span><h3>Access Management</h3></div>
                     <p class="cr-desc">Approve log-ins and access requests; grant, suspend, restore or revoke each trainee's programs and tools (and mark them passed).</p>
                     <ul class="cr-rows">
-                        <li><a class="cr-row" href="/core.html#access-requests"><span class="ic">🙋</span><span class="lb">Access Requests &amp; Program Access<small>Approve or deny · suspend, restore, revoke</small></span><b class="sy-badge" id="sy-acc"></b><span class="go">→</span></a></li>
-                        <li><a class="cr-row" href="/core.html#users"><span class="ic">👥</span><span class="lb">Users &amp; Accounts<small>Edit, suspend, restore or revoke a whole account</small></span><span class="go">→</span></a></li>
-                        <li><a class="cr-row" href="/core.html#site-lock" title="Does every platform accept the admin password? (Master Control → Site Lock &amp; Admin Password)"><span class="ic">🔐</span><span class="lb">Admin password check<small>Does every platform accept it?</small></span><span class="go">→</span></a></li>
+                        <li><a class="cr-row" href="/core.html#access-requests"><span class="ic"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="m16 11.5 2 2 4-4.5"/></svg></span><span class="lb">Access Requests &amp; Program Access<small>Approve or deny · suspend, restore, revoke</small></span><b class="sy-badge" id="sy-acc"></b><span class="go">→</span></a></li>
+                        <li><a class="cr-row" href="/core.html#users"><span class="ic"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14a6.5 6.5 0 0 1 3.5 6"/></svg></span><span class="lb">Users &amp; Accounts<small>Edit, suspend, restore or revoke a whole account</small></span><span class="go">→</span></a></li>
+                        <li><a class="cr-row" href="/core.html#site-lock" title="Does every platform accept the admin password? (Master Control → Site Lock &amp; Admin Password)"><span class="ic"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4.5" y="10.5" width="15" height="10.5" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg></span><span class="lb">Admin password check<small>Does every platform accept it?</small></span><span class="go">→</span></a></li>
                     </ul>
-                    <div class="cr-foot"><span class="cr-spec">People &amp; Access</span><a class="cr-go" href="/core.html#registrations">🛡 Master Control <b class="sy-badge" id="sy-reg"></b><span class="arr">→</span></a></div>
+                    <div class="cr-foot"><span class="cr-spec">People &amp; Access</span><a class="cr-go" href="/core.html#registrations"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg>Master Control <b class="sy-badge" id="sy-reg"></b><span class="arr">→</span></a></div>
                 </article>
                 <article class="cr-card" style="--ac:#0d9488">
                     <div class="cr-top"><span class="cr-tag"><b>CONTROL 02</b> <i>// REFERRALS</i></span><span class="cr-state">Portal</span></div>
-                    <div class="cr-head"><span class="cr-icon">🤝</span><h3>Referrals</h3></div>
+                    <div class="cr-head"><span class="cr-icon"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M19 8v6M16 11h6"/></svg></span><h3>Referrals</h3></div>
                     <p class="cr-desc">People referred with "Got a referral?" on the main page: their contact details and CV, a status and a note for each.</p>
                     <div class="cr-foot"><span class="cr-spec">Contacts · CVs · Status</span><a class="cr-go" href="/referrals.html">Open Referrals <span class="arr">→</span></a></div>
                 </article>
@@ -128,20 +128,20 @@
         <section class="cr-group">
             <div class="topic-group-head"><h2>Platform Health</h2></div>
             <div class="cr-cards">
-                <article class="cr-card" style="--ac:#7c3aed">
+                <article class="cr-card" style="--ac:#5b3fc4">
                     <div class="cr-top"><span class="cr-tag"><b>CONTROL 03</b> <i>// AI BUDGET</i></span><span class="cr-state live"><i></i>Today</span></div>
-                    <div class="cr-head"><span class="cr-icon">🤖</span><h3>AI Usage Monitoring</h3></div>
+                    <div class="cr-head"><span class="cr-icon"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4.5V8M9 13.5h.01M15 13.5h.01M9.5 17h5"/><circle cx="12" cy="3.5" r="1"/></svg></span><h3>AI Usage Monitoring</h3></div>
                     <p class="cr-desc">Today's use of the shared AI budget that every Virtual Circle platform draws on, flow by flow, and the last seven days.</p>
                     <div class="cr-foot"><span class="cr-spec">Shared budget · By flow</span><a class="cr-go" href="/api/ai-usage">Open AI usage <span class="arr">→</span></a></div>
                 </article>
-                <article class="cr-card" style="--ac:#2563eb">
+                <article class="cr-card" style="--ac:#2545d3">
                     <div class="cr-top"><span class="cr-tag"><b>CONTROL 04</b> <i>// CODE</i></span><span class="cr-state">External ↗</span></div>
-                    <div class="cr-head"><span class="cr-icon">🛰</span><h3>GitHub, Cloudflare &amp; Version Control</h3></div>
+                    <div class="cr-head"><span class="cr-icon"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 13a6 6 0 0 0 6 6M5 9a10 10 0 0 1 10 10"/><circle cx="5.5" cy="18.5" r="1.5"/><path d="m13 11 6.5-6.5M16 4.5l3.5 3.5"/></svg></span><h3>GitHub, Cloudflare &amp; Version Control</h3></div>
                     <p class="cr-desc">The code behind every Virtual Circle platform, its automatic checks and the history of every change, and the live sites on Cloudflare.</p>
                     <ul class="cr-rows">
-                        <li><a class="cr-row" href="https://github.com/team-litigation-lab/TVCLMS/actions" target="_blank" rel="noopener"><span class="ic">✅</span><span class="lb">Portal checks (Actions)</span><span class="go">↗</span></a></li>
-                        <li><a class="cr-row" href="https://github.com/team-litigation-lab/TVCLMS/commits/main" target="_blank" rel="noopener"><span class="ic">🕘</span><span class="lb">Version history<small>Every change to the Portal</small></span><span class="go">↗</span></a></li>
-                        <li><a class="cr-row" href="https://dash.cloudflare.com/" target="_blank" rel="noopener"><span class="ic">☁</span><span class="lb">Cloudflare dashboard</span><span class="go">↗</span></a></li>
+                        <li><a class="cr-row" href="https://github.com/team-litigation-lab/TVCLMS/actions" target="_blank" rel="noopener"><span class="ic"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.8 2.7L16 9.5"/></svg></span><span class="lb">Portal checks (Actions)</span><span class="go">↗</span></a></li>
+                        <li><a class="cr-row" href="https://github.com/team-litigation-lab/TVCLMS/commits/main" target="_blank" rel="noopener"><span class="ic"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg></span><span class="lb">Version history<small>Every change to the Portal</small></span><span class="go">↗</span></a></li>
+                        <li><a class="cr-row" href="https://dash.cloudflare.com/" target="_blank" rel="noopener"><span class="ic"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 19a4.5 4.5 0 0 1-.7-8.95A6 6 0 0 1 17.8 8.6 4.2 4.2 0 0 1 17.5 19z"/></svg></span><span class="lb">Cloudflare dashboard</span><span class="go">↗</span></a></li>
                     </ul>
                     <div class="cr-foot"><span class="cr-spec">GitHub · Cloudflare</span><a class="cr-go" href="https://github.com/team-litigation-lab" target="_blank" rel="noopener">GitHub <span class="arr">↗</span></a></div>
                 </article>
@@ -153,18 +153,18 @@
             <div class="cr-cards">
                 <article class="cr-card wide" style="--ac:#db2777">
                     <div class="cr-top"><span class="cr-tag"><b>CONTROL 05</b> <i>// FEEDBACK &amp; UPDATES</i></span><span class="cr-state">Portal</span></div>
-                    <div class="cr-head"><span class="cr-icon">💬</span><h3>Platform Feedback, Updates &amp; Blueprint</h3></div>
+                    <div class="cr-head"><span class="cr-icon"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.6L3.5 20.5l1.4-4.6A8.5 8.5 0 1 1 21 11.5z"/></svg></span><h3>Platform Feedback, Updates &amp; Blueprint</h3></div>
                     <p class="cr-desc">What trainees say about the platform and the training, announcements to everyone, and the Platform Blueprint (its PDF carries the live version).</p>
                     <ul class="cr-rows">
-                        <li><a class="cr-row" href="/core.html#announce"><span class="ic">📣</span><span class="lb">Broadcast &amp; Ping<small>Ticker announcement, full-screen alert, ping</small></span><span class="go">→</span></a></li>
-                        <li><a class="cr-row" href="/blueprint.html?track=admin"><span class="ic">🧭</span><span class="lb">Platform Blueprint<small>For trainers and trainees, with its PDF</small></span><span class="go">→</span></a></li>
+                        <li><a class="cr-row" href="/core.html#announce"><span class="ic"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 10v4a1 1 0 0 0 1 1H7l6.5 4.5v-15L7 9H4.5a1 1 0 0 0-1 1z"/><path d="M17 9a4.5 4.5 0 0 1 0 6M19.5 6.5a8 8 0 0 1 0 11"/></svg></span><span class="lb">Broadcast &amp; Ping<small>Ticker announcement, full-screen alert, ping</small></span><span class="go">→</span></a></li>
+                        <li><a class="cr-row" href="/blueprint.html?track=admin"><span class="ic"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2.2 4.8-4.8 2.2 2.2-4.8z"/></svg></span><span class="lb">Platform Blueprint<small>For trainers and trainees, with its PDF</small></span><span class="go">→</span></a></li>
                     </ul>
                     <div class="cr-foot"><span class="cr-spec">Ratings · Announcements</span><a class="cr-go" href="/progress.html">Feedback from trainees <span class="arr">→</span></a></div>
                 </article>
             </div>
         </section>
     </div>
-    <p class="cr-note">Virtual Circle Training Hub, 🛠 Virtual Circle Toolkit, 📚 Virtual Circle Knowledge Vault, ☎️ Virtual Circle Call Studio and 🗂 Virtual Circle Case Desk open from Virtual Circle Training Hub.</p>
+    <p class="cr-note">Virtual Circle Training Hub, REALeX, VAult, RING CIRCLE and CASEVINE open from Virtual Circle Training Hub.</p>
 </div>
 
 <script src="/app.js"></script>
