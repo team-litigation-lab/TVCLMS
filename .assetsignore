@@ -1,0 +1,13 @@
+# Not served by the Worker's static assets (wrangler.toml [assets] directory = "./")
+.git
+.github
+.claude
+.wrangler
+node_modules
+functions
+wrangler.toml
+.assetsignore
+.gitignore
+schema.sql
+topics_seed.sql
+*.gs

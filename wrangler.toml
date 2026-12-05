@@ -1,10 +1,25 @@
 # TVCLMS: the Virtual Circle (blue / gold / light purple / light yellow) copy of the Training Portal.
 # Its own databases and KV namespace below, separate from the original portal's: it never reads or writes the
 # original's accounts, activities or course progress.
-# name must match the Cloudflare Pages project's name, or the Pages build fails.
+# name must match the Cloudflare Worker project's name ("tvclms"), or the Workers build fails.
 name = "tvclms"
 compatibility_date = "2025-06-01"
-pages_build_output_dir = "./" 
+# Deployed as a Worker with static assets (the Cloudflare project is a Worker whose deploy command is
+# `npx wrangler deploy`). The Pages Functions in functions/ are compiled into the Worker by the [build] step below,
+# and every request runs them first (as on Pages: _middleware.js guards the member pages), falling back to the
+# site's files through the ASSETS binding.
+main = ".wrangler/pages-functions/index.js"
+
+[build]
+command = "npx wrangler pages functions build --outdir ./.wrangler/pages-functions --compatibility-date 2025-06-01"
+watch_dir = "functions"
+
+[assets]
+directory = "./"
+binding = "ASSETS"
+run_worker_first = true
+not_found_handling = "single-page-application"
+
 
 # 1. OLD D1 DATABASE: Accounts, Logins, Registrations, Heartbeats
 [[d1_databases]]

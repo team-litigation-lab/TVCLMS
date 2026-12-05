@@ -34,9 +34,12 @@ table is created by the Pages Functions the first time it is needed. To set up a
 
 Deploying:
 
-1. Workers & Pages → **Create → Pages → Connect to Git** → `team-litigation-lab/TVCLMS`, branch `main`.
-   Project name **`tvclms`** (it must match `name` in `wrangler.toml`; if you pick another name, change it there too).
-   Framework preset: None. Build command: *(empty)*. Build output directory: `/`.
+1. It deploys as a **Worker** (Workers & Pages → Create → Import a repository → `team-litigation-lab/TVCLMS`,
+   branch `main`). Project name **`tvclms`** (it must match `name` in `wrangler.toml`).
+   Build command: *(empty)*. Deploy command: `npx wrangler deploy`.
+   `wrangler deploy` first runs the `[build]` step in `wrangler.toml`, which compiles `functions/` into
+   `.wrangler/pages-functions/index.js` (the Worker); the site's files are served as static assets, and
+   `.assetsignore` keeps `functions/`, `wrangler.toml`, the SQL files and similar out of them.
 2. The bindings come from `wrangler.toml`, so nothing to add under Settings → Bindings.
 3. Settings → Variables and Secrets: add the secrets the original uses (see `README.md`, e.g. `GOOGLE_CLIENT_ID`,
    `MASTER_ADMIN_PASSWORD`, session secrets). Use **new** values, not the live portal's.
