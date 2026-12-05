@@ -1,5 +1,7 @@
 // 💰 Checkout (functions/api/payments.js): payment is per Suite. A subscriber pays for a Suite or the Full Suite straight to the
 // Master Account: GCash or bank transfer (QR) in pesos, Wise or PayPal in dollars, then types the reference from the receipt.
+// 🌐 When PayMongo is set up (functions/api/paymongo.js), "Pay online" comes first: the subscriber pays on PayMongo's secure
+// page (GCash, Maya, card, GrabPay) and the Suite unlocks by itself, with nothing to type.
 // Account details are shown masked (the server never sends them in full). The Master Account verifies it and the Suite unlocks.
 // window.VCCheckout = { load() → the payments data, priceOf(item), pendingFor(item), open(item, title, onDone) }
 (function () {
@@ -67,13 +69,51 @@
     }
     function close() { if (sheet) sheet.classList.remove('open'); }
 
-    const WAYS = { PHP: ['gcash', 'bank'], USD: ['wise', 'paypal'] };
-    const WAY_NAME = { gcash: 'GCash', bank: 'Bank transfer', wise: 'Wise', paypal: 'PayPal' };
-    const ways = (cur) => WAYS[cur].filter((k) => data && data.settings && data.settings.methods && data.settings.methods[k]);
+    const WAYS = { PHP: ['online', 'gcash', 'bank'], USD: ['wise', 'paypal'] };
+    const WAY_NAME = { online: 'Pay online', gcash: 'GCash', bank: 'Bank transfer', wise: 'Wise', paypal: 'PayPal' };
+    const ways = (cur) => WAYS[cur].filter((k) => data && data.settings && (k === 'online' ? data.settings.online : data.settings.methods && data.settings.methods[k]));
     // a PayPal.me link can carry the amount (paypal.me/name/49USD)
     const payLink = (k, m, amount) => k === 'paypal' && /^https:\/\/(www\.)?paypal\.me\/[^/?#]+\/?$/i.test(m.link) ? m.link.replace(/\/?$/, '/') + (amount / 100).toFixed(2) + 'USD' : m.link;
 
+    function top(title) {
+        return `<div class="co-top"><small>Unlock the Suite</small><h2 id="co-title">${esc(title)}</h2><button type="button" class="co-x" aria-label="Close">✕</button></div>`;
+    }
+    function curButtons(p, cur) {
+        return `<div class="co-cur" role="group" aria-label="Currency">
+              <button type="button" data-cur="PHP" aria-pressed="${cur === 'PHP'}"${p.php && ways('PHP').length ? '' : ' disabled'}><b>${money(p.php, 'PHP') || '—'}</b><span>Pesos · ${data.settings.online ? 'GCash, Maya or card' : 'GCash or bank'}</span></button>
+              <button type="button" data-cur="USD" aria-pressed="${cur === 'USD'}"${p.usd && ways('USD').length ? '' : ' disabled'}><b>${money(p.usd, 'USD') || '—'}</b><span>Dollars · Wise or PayPal</span></button>
+            </div>
+            <div class="co-ways" role="group" aria-label="Pay with">${ways(cur).map((k) => `<button type="button" data-way="${k}" aria-pressed="${k === current.way}">${WAY_NAME[k]}</button>`).join('')}</div>`;
+    }
+    function wire() {
+        sheet.querySelectorAll('[data-cur]').forEach((b) => b.onclick = () => { current.cur = b.dataset.cur; current.way = ways(current.cur)[0]; render(); });
+        sheet.querySelectorAll('[data-way]').forEach((b) => b.onclick = () => { current.way = b.dataset.way; render(); });
+    }
+    // 🌐 Pay online: off to PayMongo's checkout page; it sends the subscriber back to /paid.html, which unlocks the Suite
+    function renderOnline() {
+        const { title, cur } = current, p = priceOf(current.item) || {}, s = (data && data.settings) || {};
+        sheet.innerHTML = `<div class="co-panel">${top(title)}<div class="co-body">${curButtons(p, cur)}
+            <div class="co-step"><span class="co-n">1</span><p>Pay <b>${money(p.php, 'PHP')}</b> on PayMongo's secure page with <b>GCash, Maya, a card or GrabPay</b>.</p></div>
+            <div class="co-step"><span class="co-n">2</span><p>That's it. <b>${esc(title)}</b> unlocks by itself as soon as you've paid. Nothing to type.</p></div>
+            <button type="button" class="co-go" id="co-go">Pay ${money(p.php, 'PHP')} securely &rarr;</button>
+            <p class="co-msg" id="co-msg"></p>
+            <span class="co-lock">🔒 Payments go to ${esc(s.payeeName || 'TVC Learning Suite')}, processed by PayMongo</span>
+          </div></div>`;
+        wire();
+        sheet.querySelector('#co-go').onclick = async () => {
+            const btn = sheet.querySelector('#co-go'), msg = sheet.querySelector('#co-msg');
+            btn.disabled = true; msg.className = 'co-msg'; msg.textContent = 'Opening the secure payment page…';
+            try {
+                const r = await fetch('/api/paymongo', { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'START', item: current.item }) });
+                const out = await r.json().catch(() => ({}));
+                if (!r.ok || !out.success || !out.url) throw new Error(out.error || 'The payment page could not be opened. Please try again.');
+                location.href = out.url;
+            } catch (e) { msg.className = 'co-msg bad'; msg.textContent = e.message; btn.disabled = false; }
+        };
+    }
+
     function render() {
+        if (current.way === 'online') return renderOnline();
         const { item, title, cur, way } = current, p = priceOf(item) || {}, s = (data && data.settings) || {}, m = (s.methods || {})[way] || {};
         const amount = cur === 'USD' ? p.usd : p.php;
         const rows = [m.bank ? ['Bank', esc(m.bank)] : null, ['Pay to', esc(m.name || s.payeeName || 'TVC Learning Suite')], m.number ? [way === 'gcash' ? 'GCash number' : 'Account number', esc(m.number)] : null, ['Amount', money(amount, cur)]].filter(Boolean);
@@ -81,13 +121,8 @@
         const how = m.qr ? `Scan the QR with your ${way === 'gcash' ? 'GCash' : way === 'bank' ? 'banking or GCash' : WAY_NAME[way]} app and send exactly <b>${money(amount, cur)}</b>.`
             : link ? `Pay exactly <b>${money(amount, cur)}</b> through the secure ${WAY_NAME[way]} link.` : `Send exactly <b>${money(amount, cur)}</b>.`;
         const refLabel = way === 'gcash' ? 'GCash reference number' : way === 'bank' ? 'Bank reference / transaction number' : WAY_NAME[way] + ' transaction ID';
-        sheet.innerHTML = `<div class="co-panel"><div class="co-top"><small>Unlock the Suite</small><h2 id="co-title">${esc(title)}</h2><button type="button" class="co-x" aria-label="Close">✕</button></div>
-          <div class="co-body">
-            <div class="co-cur" role="group" aria-label="Currency">
-              <button type="button" data-cur="PHP" aria-pressed="${cur === 'PHP'}"${p.php && ways('PHP').length ? '' : ' disabled'}><b>${money(p.php, 'PHP') || '—'}</b><span>Pesos · GCash or bank</span></button>
-              <button type="button" data-cur="USD" aria-pressed="${cur === 'USD'}"${p.usd && ways('USD').length ? '' : ' disabled'}><b>${money(p.usd, 'USD') || '—'}</b><span>Dollars · Wise or PayPal</span></button>
-            </div>
-            <div class="co-ways" role="group" aria-label="Pay with">${ways(cur).map((k) => `<button type="button" data-way="${k}" aria-pressed="${k === way}">${WAY_NAME[k]}</button>`).join('')}</div>
+        sheet.innerHTML = `<div class="co-panel">${top(title)}
+          <div class="co-body">${curButtons(p, cur)}
             <div class="co-step"><span class="co-n">1</span><p>${how}</p></div>
             <div class="co-gcash">${m.qr ? `<img src="${esc(m.qr)}" alt="${WAY_NAME[way]} QR code">` : ''}<dl>${rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl></div>
             ${link ? `<p style="margin:-4px 0 14px 38px"><a class="co-link" href="${esc(link)}" target="_blank" rel="noopener">Pay ${money(amount, cur)} with ${WAY_NAME[way]} &rarr;</a></p>` : ''}
@@ -99,8 +134,7 @@
             <p class="co-msg" id="co-msg"></p>
             <p class="co-fine">${esc(s.paymentsNote || 'We check your payment and unlock the Suite for you, usually within the day. Every reference number can be used once.')}</p>
           </div></div>`;
-        sheet.querySelectorAll('[data-cur]').forEach((b) => b.onclick = () => { current.cur = b.dataset.cur; current.way = ways(current.cur)[0]; render(); });
-        sheet.querySelectorAll('[data-way]').forEach((b) => b.onclick = () => { current.way = b.dataset.way; render(); });
+        wire();
         sheet.querySelector('#co-go').onclick = submit;
         setTimeout(() => { const r = sheet.querySelector('#co-ref'); if (r) r.focus(); }, 30);
     }

@@ -22,7 +22,7 @@ import { ensurePaywallTables, cleanPaymentUrl } from '../_paywall.js';
 //                 paypal: {name, email, link, qr}, payeeName, paymentsNote}     Master
 export const DEFAULT_PAYEE = 'TVC Learning Suite';
 const CURRENCIES = ['PHP', 'USD'];
-const METHODS = ['GCash', 'Bank transfer', 'Wise', 'PayPal', 'Cash', 'Other'];
+const METHODS = ['GCash', 'Bank transfer', 'Wise', 'PayPal', 'PayMongo', 'Cash', 'Other'];
 // the ways a subscriber pays at checkout: the currency each takes and the fields it keeps
 const PAY = {
     gcash: { method: 'GCash', currency: 'PHP', fields: ['name', 'number', 'qr'] },
@@ -35,7 +35,7 @@ const noCache = { 'Cache-Control': 'no-store' };
 const QR_MAX = 400000;   // a GCash QR as a data: image, at most ~400 KB
 
 let tablesOk = false;
-async function ensureTables(db) {
+export async function ensureTables(db) {
     await ensurePaywallTables(db);
     if (tablesOk) return;
     for (const q of [
@@ -48,7 +48,7 @@ async function ensureTables(db) {
 }
 
 // the item a payment is for: its kind, and its name for the ledger ('' = no such item)
-async function itemInfo(db, item) {
+export async function itemInfo(db, item) {
     const s = String(item || '');
     if (s === 'suite') return { kind: 'suite', label: 'Full Suite (everything)' };
     if (s.startsWith('topic:')) {
@@ -60,7 +60,7 @@ async function itemInfo(db, item) {
 }
 
 // unlock (or lock again) what a payment paid for
-async function setAccess(db, info, username, status, by) {
+export async function setAccess(db, info, username, status, by) {
     if (info.kind === 'suite') return db.prepare(`INSERT INTO suite_access (trainee_username, status, requested_at, decided_at, decided_by) VALUES (?, ?, datetime('now'), datetime('now'), ?)
         ON CONFLICT(trainee_username) DO UPDATE SET status = excluded.status, decided_at = excluded.decided_at, decided_by = excluded.decided_by`).bind(username, status, by).run();
     // a Suite of lessons: its program access (the same row Program Access shows); never over a suspension or a completion
@@ -107,7 +107,7 @@ async function settingsOf(db, full) {
     }
     return { methods, payeeName, paymentsNote: m.payments_note || '' };
 }
-async function pricesOf(db) {
+export async function pricesOf(db) {
     const { results } = await db.prepare(`SELECT item, php, usd FROM prices`).all();
     return Object.fromEntries((results || []).map((r) => [r.item, { php: r.php, usd: r.usd }]));
 }
@@ -141,6 +141,7 @@ export async function onRequestGet({ request, env }) {
         await ensureTables(db);
         const [settings, prices, mine] = await Promise.all([settingsOf(db, isMaster(me)), pricesOf(db),
             db.prepare(`SELECT id, item, item_label, currency, amount, method, reference, status, note, submitted_at, decided_at FROM payments WHERE username = ? ORDER BY id DESC LIMIT 100`).bind(me.username).all()]);
+        settings.online = !!env.PAYMONGO_SECRET_KEY;   // 🌐 pay on the website through PayMongo (functions/api/paymongo.js)
         const out = { success: true, master: isMaster(me), settings, prices, mine: mine.results || [] };
         if (new URL(request.url).searchParams.get('view') === 'ledger') {
             if (!isMaster(me)) return json({ success: false, error: 'The financials are for the Master Account only.' }, 403, noCache);

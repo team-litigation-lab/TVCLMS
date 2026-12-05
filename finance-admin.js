@@ -154,6 +154,7 @@
     function settings() {
         const m = data.settings.methods || {};
         return `<p class="fi-note">The ways subscribers pay. They never see your account name or email: every account shows as paid to the <b>payee name</b> below, with the number masked (e.g. 0917 ••• •567). Only you see the full details here.</p>
+          <p class="fi-note" style="margin:0 0 12px">${data.settings.online ? '🌐 <b>Pay online (PayMongo) is on</b>: subscribers can pay with GCash, Maya, a card or GrabPay on the website, and the Suite unlocks by itself. Those payments appear in the ledger as Verified.' : '🌐 Pay online (PayMongo) is off. Add the <code>PAYMONGO_SECRET_KEY</code> secret in Cloudflare to turn it on (SETUP.md).'}</p>
           <div class="fi-form"><label>Payee name (what subscribers see)<input id="fi-s-payee" value="${esc(data.settings.payeeName || '')}" maxlength="80" placeholder="TVC Learning Suite"></label></div>
           <div class="fi-ways">${WAYS.map(([k, title, cur, fields]) => { const v = m[k] || {}; return `<div class="fi-way"><div class="fi-way-h"><b>${title}</b><span>${cur}</span>${v.ready ? '<i>On</i>' : '<i class="off">Off</i>'}</div>
             ${fields.filter((f) => f !== 'qr').map((f) => `<label>${FIELD[f][0]}${k === 'gcash' && f === 'number' ? ' (09XX XXX XXXX)' : ''}<input data-w="${k}" data-f="${f}" value="${esc(v[f] || '')}" placeholder="${esc(FIELD[f][1])}"${f === 'number' ? ' inputmode="numeric"' : ''}></label>`).join('')}
