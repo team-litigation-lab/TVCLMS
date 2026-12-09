@@ -1,0 +1,795 @@
+{
+ "title": "VA Foundations 6: AI Utilization Mastery: AI Workflows & Responsible Use",
+ "course": "VA Foundations",
+ "source": "tvc-original",
+ "track": "VA FOUNDATIONS",
+ "slides": [
+  {
+   "layout": "cover",
+   "kicker": "VA Foundations",
+   "title": "AI Utilization Mastery",
+   "subtitle": "AI Workflows & Responsible Use",
+   "blocks": [],
+   "notes": "Welcome to AI Utilization Mastery, part two: AI Workflows and Responsible Use. In VA Foundations 5 you learned what AI assistants are and how to write good prompts. Now we put those skills to work in the real tasks U.S. clients hand to virtual assistants every day: emails, meeting notes, research, spreadsheets, social media captions, SOPs and customer-service replies.\n\nJust as important, you will learn how to use AI responsibly. Clients trust you with their business information and their customers' personal data. One careless paste into the wrong tool can break that trust. By the end of this lesson you will have a simple checklist you can run in your head before any task: can I use AI for this? Work through it at your own pace, and pause to try each workflow yourself."
+  },
+  {
+   "layout": "content",
+   "kicker": "AI Utilization Mastery",
+   "title": "Objective",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Apply AI to everyday VA workflows in a way that saves time, protects client data and keeps you in control of the final result."
+    },
+    {
+     "type": "callout",
+     "text": "By the end, you can run eight common VA workflows with AI, explain the client-confidentiality rules, and use the 'Can I use AI for this task?' checklist before every AI task."
+    }
+   ],
+   "notes": "Here is what you will be able to do after this lesson. First, run eight common VA workflows with the help of AI, from drafting emails to writing customer-service macros. Second, understand what AI features are built into Google Workspace and Microsoft 365, the two office suites most U.S. clients use. Third, explain and follow the rules of responsible use: confidentiality, the client's AI policy, disclosure, human review, accuracy and bias, copyright, and never giving legal advice.\n\nAnd fourth, use a short decision checklist before any AI task. A common mistake is treating responsible use as a boring rules section to skip. In reality, it is what clients care about most. A VA who is fast but careless with data is a risk. A VA who is fast and careful is someone clients keep for years."
+  },
+  {
+   "layout": "content",
+   "kicker": "AI Utilization Mastery",
+   "title": "Agenda",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "1. The AI-Assisted Workflow",
+      "2. Communication Workflows",
+      "3. Research, Spreadsheets and SOPs",
+      "4. Built-in AI and Simple Automation",
+      "5. Responsible Use and the Decision Checklist",
+      "Practice Activity, Self-Check and Key Takeaways"
+     ]
+    }
+   ],
+   "notes": "Here is today's path. Part one gives you a simple five-step loop that every AI task should follow. Part two covers communication work: email drafting and replies, meeting notes, customer-service macros and social media captions. Part three covers research with source checking, spreadsheet formula help and SOP writing. Part four looks at AI built into Google Workspace and Microsoft 365, and a simple automation idea that combines AI with templates. Part five is responsible use, ending with the Can I use AI for this task? checklist.\n\nAt the end you will do a practice activity, a self-check and a review of the key takeaways. Keep your prompt library from VA Foundations 5 open, because you will add new templates to it today."
+  },
+  {
+   "layout": "section",
+   "kicker": "AI Utilization Mastery",
+   "title": "Part 1: The AI-Assisted Workflow",
+   "blocks": [],
+   "notes": "Before we look at specific tasks, let's set up one simple routine that you will use for every AI-assisted task. Having the same routine every time keeps you fast and keeps you safe. It also makes your work easy to explain if a client ever asks how you use AI. This part has two slides: the five-step loop, and where AI fits and does not fit in your day."
+  },
+  {
+   "layout": "content",
+   "kicker": "AI Utilization Mastery",
+   "title": "The Five-Step Loop",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "1. Check",
+       "text": "Is AI allowed for this task and this data? (Checklist in Part 5.)"
+      },
+      {
+       "title": "2. Prepare",
+       "text": "Gather the facts. Remove or replace confidential details."
+      },
+      {
+       "title": "3. Prompt + Refine",
+       "text": "Use a template, then iterate with specific follow-ups."
+      },
+      {
+       "title": "4. Review + Finalize",
+       "text": "Verify facts, tone and promises. Add real details yourself. Save or send."
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "AI only touches step 3. Steps 1, 2 and 4 are your professional judgment."
+    }
+   ],
+   "notes": "Every AI task follows the same loop. Step one, check: is AI allowed for this task and this kind of data, under your client's policy? Step two, prepare: gather the facts you need and remove or replace confidential details, such as names, account numbers or health information. Step three, prompt and refine: use a template from your library, then improve the result with specific follow-ups. Step four, review and finalize: verify every fact, check the tone and any promises, add the real names and details yourself outside the AI tool, then save or send.\n\nNotice that AI only touches step three. The other steps are your judgment. A common mistake is jumping straight to step three because it feels productive. Skipping step one or two is how private data ends up in the wrong place, and skipping step four is how errors reach clients."
+  },
+  {
+   "layout": "content",
+   "kicker": "AI Utilization Mastery",
+   "title": "Where AI Fits in a VA's Day",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Good fit",
+       "text": "First drafts, rewrites, summaries of material you are allowed to share, formula help, outlines, idea lists."
+      },
+      {
+       "title": "Use with extra care",
+       "text": "Research, numbers, anything public-facing, anything about a client's customers."
+      },
+      {
+       "title": "Not a fit",
+       "text": "Confidential or sensitive data in unapproved tools, legal/medical/financial advice, final decisions, anything the client said no to."
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "When in doubt, do the task without AI or ask your client first."
+    }
+   ],
+   "notes": "Here is a quick map of where AI fits in your work. Good fit: first drafts, rewriting your own messages, summarizing material you are allowed to share, help with spreadsheet formulas, outlines and idea lists. These are low risk and easy to check.\n\nUse with extra care: research, because of hallucinations; anything with numbers; anything public, like social posts; and anything about your client's customers.\n\nNot a fit: confidential or sensitive data in a tool your client has not approved; any legal, medical or financial advice; final decisions such as approving a refund or hiring someone; and any task your client has said should not involve AI.\n\nWhen you are unsure, the safe choice is always to do the task yourself without AI, or to ask your client first. Asking never makes you look less skilled. It makes you look trustworthy."
+  },
+  {
+   "layout": "section",
+   "kicker": "AI Utilization Mastery",
+   "title": "Part 2: Communication Workflows",
+   "blocks": [],
+   "notes": "Communication is a huge part of most VA roles. You may manage a client's inbox, reply to customers, take meeting notes and post on social media. AI can speed up all of these. In this part you will see a practical workflow for each one: email drafting, email replies, meeting notes and summaries, customer-service macros and social media captions. For each, notice what you prepare, what you prompt, and what you check."
+  },
+  {
+   "layout": "content",
+   "kicker": "Communication Workflows",
+   "title": "Email Drafting",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Gather: purpose, recipient, key facts, deadline, tone",
+      "Prompt: use your email template with [placeholders] for names and details",
+      "Refine: 'shorter', 'warmer', 'add a clear next step'",
+      "Finalize: add real names, dates and links yourself; check time zones",
+      "Send from the client's account only as they've authorized"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Write the facts yourself. Let AI handle the wording."
+    }
+   ],
+   "notes": "Let's start with drafting a new email. First gather the facts: why you are writing, to whom, the key details, any deadline and the right tone. Then use your email template from your prompt library, with placeholders for names and details.\n\nFor example, your client runs a U.S. online furniture store and wants to email wholesale partners about a holiday shipping cutoff. You know the facts: the cutoff date, the time zone and the contact person. The AI only needs to turn them into a clear, friendly email.\n\nRefine with short follow-ups, like shorter, or add a clear next step. Then finalize: put in the real names, date and link yourself, and double-check the time zone. A December fifteenth cutoff at five p.m. Pacific is the morning of the sixteenth in the Philippines.\n\nRemember: write the facts yourself; let AI handle the wording."
+  },
+  {
+   "layout": "content",
+   "kicker": "Communication Workflows",
+   "title": "Email Replies",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Example prompt"
+    },
+    {
+     "type": "p",
+     "text": "\"Draft a reply to the customer email below for a U.S. coaching business. She wants to move her session. Offer the two times in my notes, ask her to pick one, friendly tone, under 80 words. Use [Customer] and [Coach] as placeholders.\nNotes: Tue 3 p.m. ET or Wed 11 a.m. ET.\nEmail: [anonymized email]\""
+    },
+    {
+     "type": "callout",
+     "text": "Never let AI agree to refunds, discounts or exceptions your client has not approved."
+    }
+   ],
+   "notes": "Replying to emails is where AI saves the most time, especially with routine messages. In the example, a coaching client's customer wants to reschedule. You check the coach's calendar yourself, write the two available times in your notes, and give the AI only what it needs.\n\nNotice that the email is anonymized and the names are placeholders. The AI does not need to know who the customer is to write a polite reply.\n\nAfter you get the draft, check that the times match your notes exactly, including the time zone, and that the tone fits the coach's style.\n\nA very common mistake: a customer asks for a refund or a discount, and the AI draft happily says yes, we will refund you. AI tends to be agreeable. Never let a draft make a promise your client has not approved. If a request needs a decision, forward it to your client instead."
+  },
+  {
+   "layout": "content",
+   "kicker": "Communication Workflows",
+   "title": "Meeting Notes and Summaries",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Use the client's approved recorder or transcript tool, if any",
+      "Tell participants when a meeting is recorded, as the client requires",
+      "Prompt: summary, decisions, action items (owner + due date), open questions",
+      "Check names, numbers and deadlines against the recording or your notes",
+      "Send the summary in the format and channel the client prefers"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Some U.S. states require everyone's consent to record a call. Follow your client's rules."
+    }
+   ],
+   "notes": "Meeting notes are a great AI workflow. Many meeting tools can create transcripts, and AI can turn a long transcript into a clean summary with decisions, action items and open questions. Use the summarize-and-extract template from VA Foundations 5.\n\nThere are a few rules. Use only the recorder or transcript tool your client has approved, and do not add your own third-party note-taking bot to a client's meeting without permission. Recording laws differ: in some U.S. states, everyone on a call must agree to be recorded. Your client decides the rules; you follow them.\n\nThen check. Transcripts often mishear names and numbers. If the transcript says fifteen thousand but the client actually said fifty thousand, your summary will be wrong. Compare key figures and deadlines with the recording or your own notes before sending the summary in the format your client likes."
+  },
+  {
+   "layout": "content",
+   "kicker": "Communication Workflows",
+   "title": "Customer-Service Macros",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "A macro is a saved, reusable reply for common questions, used in help desks and inboxes."
+    },
+    {
+     "type": "list",
+     "items": [
+      "List the top 10 repeated questions from past tickets",
+      "Write the correct answer facts for each (from the client's policy)",
+      "Ask AI to turn each into a short, friendly macro with [placeholders]",
+      "Client approves the final wording before anyone uses it",
+      "Review macros when policies change"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Personalize each macro before sending. Customers notice copy-paste replies."
+    }
+   ],
+   "notes": "A macro, also called a canned response or saved reply, is a ready-made answer for a common question. Online stores, subscription businesses and service companies use them in their help desk or shared inbox.\n\nHere is a smart AI workflow. First, look through past customer emails and list the ten questions that come up most, such as where is my order or how do I cancel. Second, write down the correct answer facts for each, taken from the client's actual policy. Third, ask AI to turn each into a short, friendly macro with placeholders like customer name and order number. Fourth, have your client approve the final wording. Fifth, update macros whenever a policy changes.\n\nA common mistake is sending a macro exactly as is. Always add one personal line, like the customer's name and a detail from their message, so they feel heard."
+  },
+  {
+   "layout": "content",
+   "kicker": "Communication Workflows",
+   "title": "Social Media Captions",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Give context: business, audience, platform, goal, brand voice",
+      "Ask for 5 options with different hooks and a call to action",
+      "Edit for the client's real voice; remove clichés and over-promises",
+      "Check facts, prices, dates, hashtags and claims",
+      "Follow the client's approval process before posting"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Avoid health, income or legal claims. Public posts represent your client."
+    }
+   ],
+   "notes": "Social media captions are a fun, low-risk AI task, as long as you review carefully. Give the AI context: what the business is, who the audience is, which platform, the goal of the post and the brand voice. For example: a real estate agent in Texas, first-time buyers, an Instagram post announcing a free homebuyer workshop, warm and encouraging.\n\nAsk for five options with different hooks, then pick and edit the best one. Remove clichés and anything that sounds generic. Check every fact: the workshop date, the time zone and the link.\n\nBe extra careful with claims. AI may write guaranteed results, lose ten pounds in a week, or this will save you thousands. Claims like that can mislead people and create problems for your client. Keep posts honest, and follow your client's approval process. Many clients want to approve every post before it goes live."
+  },
+  {
+   "layout": "section",
+   "kicker": "AI Utilization Mastery",
+   "title": "Part 3: Research, Spreadsheets and SOPs",
+   "blocks": [],
+   "notes": "In this part we move to tasks that need more checking: research, spreadsheet formulas and writing standard operating procedures. AI can save hours on each of these, but each one has a specific trap. For research, it is invented sources. For formulas, it is formulas that run but give the wrong answer. For SOPs, it is generic steps that do not match how your client really works."
+  },
+  {
+   "layout": "content",
+   "kicker": "Research and Documentation",
+   "title": "Research With Source Checking",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Use AI to plan: questions to ask, terms to search, comparison criteria",
+      "Use a tool with web search, and ask for sources with links",
+      "Open every source; confirm it exists and says what AI claims",
+      "Prefer official sites: government, the company itself, the original document",
+      "Give your client the sources, not just the AI's answer"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "An AI answer is a lead to check, not a source to cite."
+    }
+   ],
+   "notes": "Research is one of the most common VA tasks: comparing software tools, finding venues for an event, listing suppliers, or gathering background on a topic. AI is a great research planner. Ask it what questions to consider, what terms to search and what criteria to compare.\n\nWhen you need actual facts, use a tool with web search and ask it to show sources with links. Then open every single source. Confirm the page exists, that it is current, and that it really says what the AI claims. Prefer official sources: the company's own website for prices and features, government websites for regulations, and the original document rather than a blog about it.\n\nWhen you deliver research to your client, include the links so they can see where each fact came from. Remember: an AI answer is a lead to check, never a source to cite."
+  },
+  {
+   "layout": "content",
+   "kicker": "Research and Documentation",
+   "title": "Research Example",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Task",
+       "text": "A real estate client wants 3 scheduling tools for property showings, compared on price, calendar sync and texting."
+      },
+      {
+       "title": "AI helps",
+       "text": "Suggest criteria, find candidates, draft a comparison table."
+      },
+      {
+       "title": "You check",
+       "text": "Each tool's official pricing and feature pages, current as of today."
+      },
+      {
+       "title": "You deliver",
+       "text": "A table with links, the date checked, and 'confirm before buying' notes."
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Prices and features change often. Always write the date you checked."
+    }
+   ],
+   "notes": "Let's walk through an example. Your real estate client asks for three scheduling tools for property showings, compared on price, calendar sync and text reminders.\n\nAI helps you get started: it suggests comparison criteria, finds candidate tools and drafts a comparison table. But AI may show old prices or features that changed or never existed.\n\nSo you check each tool's official pricing and feature pages yourself and correct the table. Then you deliver a clean table with links, the date you checked, and a note like please confirm the plan details before purchasing.\n\nWriting the date checked is a professional habit. Software prices and features change often, and a comparison from three months ago may already be outdated. A common mistake is copying the AI's price list directly, then the client signs up and finds the price is different. That damages trust quickly."
+  },
+  {
+   "layout": "content",
+   "kicker": "Research and Documentation",
+   "title": "Spreadsheet Formula Help",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Describe your sheet in plain words and ask for a formula plus an explanation."
+    },
+    {
+     "type": "p",
+     "text": "\"In Google Sheets, column B has order dates and column D has status ('Shipped' or 'Pending'). Write a formula that counts Pending orders older than 7 days. Explain each part.\""
+    },
+    {
+     "type": "list",
+     "items": [
+      "Test on a copy of the sheet with a few rows you can check by hand",
+      "Say which app: Google Sheets or Excel",
+      "Describe columns, not real customer data"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "A formula that runs is not always a formula that's right."
+    }
+   ],
+   "notes": "AI is very helpful with spreadsheet formulas. Instead of searching forums, describe your sheet in plain words: which app, which columns hold what, and what result you want. Ask for the formula and an explanation of each part. The explanation helps you learn and spot mistakes. You covered formula basics in Documents and Spreadsheets, and AI builds on that.\n\nSay whether you use Google Sheets or Excel, because some functions differ between them. And describe the columns, not the data. You do not need to paste real customer names or order details to get a formula.\n\nThen test it. Make a copy of the sheet, or a small test tab, with a few rows where you already know the right answer. If you know three orders are pending and old, the formula should return three. A common trap is a formula that runs without errors but counts the wrong thing."
+  },
+  {
+   "layout": "content",
+   "kicker": "Research and Documentation",
+   "title": "Writing SOPs With AI",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "1. Do the task yourself and write rough notes or record your screen",
+      "2. Ask AI to turn your notes into a numbered SOP: purpose, tools, steps, checks",
+      "3. Test it: follow the SOP exactly, step by step",
+      "4. Fix gaps; add screenshots and the client's real tool names",
+      "5. Ask the client to approve; store it in their shared drive"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "AI organizes your knowledge. It cannot invent your client's process."
+    }
+   ],
+   "notes": "A standard operating procedure, or SOP, is a written step-by-step guide for a task. Clients love VAs who write SOPs, because it means work can continue when someone is sick or on leave.\n\nHere is the workflow. First, do the task yourself and write rough notes, or record your screen while you narrate. Second, ask AI to turn your notes into a clean SOP with a purpose, the tools needed, numbered steps and quality checks. Third, test it by following the SOP exactly as written. You will find gaps, like a missing login step. Fourth, fix those gaps and add screenshots and the real tool names. Fifth, ask your client to approve it, and store it in their shared drive, not your personal one.\n\nThe common mistake is asking AI to write an SOP for a task without giving it your notes. You get a generic process that does not match your client at all."
+  },
+  {
+   "layout": "section",
+   "kicker": "AI Utilization Mastery",
+   "title": "Part 4: Built-in AI and Simple Automation",
+   "blocks": [],
+   "notes": "Many of your clients already pay for AI without thinking about it, because it is built into the office tools they use every day. In this part we look at AI features in Google Workspace and Microsoft 365, described in general terms because features and names change often. Then we look at a simple automation idea that combines AI with templates to save time on repeated work."
+  },
+  {
+   "layout": "content",
+   "kicker": "Built-in AI",
+   "title": "AI in Google Workspace",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Google builds its Gemini assistant into many Workspace apps. Depending on the client's plan and admin settings, you may see:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Gmail: help writing replies and summarizing long threads",
+      "Docs: drafting, rewriting and summarizing",
+      "Sheets: help organizing data and building tables or formulas",
+      "Meet: note-taking and meeting summaries",
+      "Drive: questions about files you have access to"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Availability depends on the client's account. Ask before using it on client work."
+    }
+   ],
+   "notes": "Google Workspace, which includes Gmail, Docs, Sheets, Drive and Meet, has Google's Gemini assistant built into many of its apps. Depending on your client's plan and their admin settings, you may see options to help write an email or summarize a thread in Gmail, draft or rewrite text in Docs, organize data in Sheets, take notes in Meet, and ask questions about files in Drive.\n\nFeature names and menus change often, so look for the Gemini icon or a help me write type option rather than memorizing exact paths.\n\nOne advantage is that this AI works inside the client's own account. A business account may come with different data protections than a personal chatbot account, depending on the client's setup. But that is the client's decision to confirm, not yours to assume. Ask your client whether they want you to use these features on their work."
+  },
+  {
+   "layout": "content",
+   "kicker": "Built-in AI",
+   "title": "AI in Microsoft 365",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Microsoft builds Copilot into many Microsoft 365 apps. Depending on the client's license and settings, you may see:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Outlook: drafting emails and summarizing threads",
+      "Word: drafting, rewriting and summarizing documents",
+      "Excel: help analyzing data and writing formulas",
+      "Teams: meeting recaps and action items",
+      "PowerPoint: drafting slides from an outline"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Use the client's account, not your personal one, when the client wants Copilot used on their work."
+    }
+   ],
+   "notes": "Microsoft 365, which includes Outlook, Word, Excel, Teams and PowerPoint, has Microsoft's Copilot built into many apps. Depending on the client's license and settings, you may see Copilot options to draft and summarize emails in Outlook, write and rewrite in Word, analyze data and suggest formulas in Excel, recap meetings and list action items in Teams, and draft slides from an outline in PowerPoint.\n\nLike Google, Microsoft updates these features often, and some need a specific business license, so your client may or may not have them.\n\nAn important point: when a client wants you to use Copilot on their work, use it inside the client's account, the one they gave you. Do not copy their files into your personal account to use a personal AI tool. Business tools are usually set up and managed by the client's administrator, which is exactly the control they want over their data."
+  },
+  {
+   "layout": "content",
+   "kicker": "Built-in AI",
+   "title": "Simple Automation: AI + Templates",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "The idea",
+       "text": "Repeated tasks follow a pattern. Turn the pattern into a template, and let AI fill only the parts that change."
+      },
+      {
+       "title": "Example",
+       "text": "Weekly client report: a fixed template in Docs, plus AI turning your task log into 5 summary bullets."
+      },
+      {
+       "title": "Next level",
+       "text": "Automation tools (like those built into Workspace or 365, or connector services) can move data into templates, with the client's approval."
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Start small: one template, one repeated task, checked by you every time."
+    }
+   ],
+   "notes": "Automation sounds technical, but the simplest version is easy. Many VA tasks repeat with the same structure: weekly reports, new-lead follow-ups, invoice reminders, onboarding emails. Turn that structure into a template, and let AI fill only the parts that change.\n\nFor example, every Friday you send your e-commerce client a weekly report. Keep a fixed template in Docs with sections for completed tasks, issues and next week. Each Friday, paste your own task log, free of private data, into AI and ask for five summary bullets. You paste the bullets into the template, check them and send. What took forty minutes now takes ten.\n\nThe next level is automation tools that move data between apps automatically. Some are built into Workspace and 365, others are separate services. Only set these up with your client's approval, because they connect to client accounts and data."
+  },
+  {
+   "layout": "content",
+   "kicker": "Built-in AI",
+   "title": "Automation Example: New Inquiry Follow-Up",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Trigger: a new inquiry arrives through the client's website form",
+      "Template: approved reply with [Name], [Service], [Booking link]",
+      "AI: suggests one personalized sentence based on the inquiry",
+      "You: review, adjust and send within the client's response-time goal",
+      "Log: record the inquiry in the client's tracker"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Keep a human checkpoint before anything goes to a customer."
+    }
+   ],
+   "notes": "Here is a concrete example for a U.S. cleaning business. A new inquiry arrives through the website form. Your client has an approved reply template with placeholders for name, service and booking link. AI suggests one personalized sentence based on what the person wrote, such as mentioning their move-out date. You review it, fill in the details, and send it within the client's response-time goal, say within two business hours U.S. time. Then you log the inquiry in the client's tracker.\n\nThis gives the customer a fast, personal reply, while every message still passes through a human. That human checkpoint matters. Fully automatic AI replies can send wrong information or an awkward tone to a real customer without anyone noticing.\n\nA common mistake is automating too much too soon. Start with one template and one task. Expand only when it works reliably and your client agrees."
+  },
+  {
+   "layout": "section",
+   "kicker": "Responsible Use",
+   "title": "Part 5: Responsible Use",
+   "blocks": [],
+   "notes": "This is the most important part of the lesson. Everything you have learned is only valuable if you use it responsibly. In this part we cover client confidentiality, how to anonymize information, asking for the client's AI policy, disclosure, human review, accuracy and bias, copyright basics, and the rule that you never use AI to give legal advice. Then we bring it all together in one decision checklist."
+  },
+  {
+   "layout": "content",
+   "kicker": "Responsible Use",
+   "title": "Client Confidentiality: The Golden Rule",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Your client trusted you with their information, not the AI tool. Treat anything you paste into an AI tool as if you were sharing it with an outside company."
+    },
+    {
+     "type": "callout",
+     "text": "Golden rule: never paste confidential client data into an AI tool your client has not approved for that kind of data."
+    },
+    {
+     "type": "list",
+     "items": [
+      "Approved tool + approved data type = you may proceed",
+      "Unapproved tool or unsure = anonymize fully or don't use AI"
+     ]
+    }
+   ],
+   "notes": "Here is the golden rule of responsible AI use: never paste confidential client data into an AI tool your client has not approved for that kind of data.\n\nWhy? When you paste something into an AI tool, it goes to an outside company's systems. Depending on the tool and account settings, it may be stored, reviewed or used to improve the product. Your client trusted you with their information. They did not agree to share it with that company.\n\nThink of it this way: pasting a client's file into a chatbot is like emailing it to a stranger who promised to be careful. You would never do that without permission.\n\nSo the rule is simple. If the tool is approved for that type of data, you may proceed carefully. If the tool is not approved, or you are not sure, anonymize fully or do the task without AI."
+  },
+  {
+   "layout": "content",
+   "kicker": "Responsible Use",
+   "title": "Never Paste Into an Unapproved Tool",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Confidential business information: finances, contracts, pricing, strategy, passwords",
+      "Personal data: full names with contact details, addresses, birthdays, ID numbers",
+      "Financial data: bank, card or payment details",
+      "Medical information about anyone",
+      "Legal case details and privileged attorney-client communications",
+      "HR matters: employee reviews, complaints, payroll"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "If it would hurt someone if it leaked, it stays out."
+    }
+   ],
+   "notes": "Here are the types of information that must never go into an AI tool your client has not approved. Confidential business information, such as finances, contracts, pricing plans, strategy and of course passwords. Personal data about customers or anyone else, like full names with contact details, home addresses, birthdays and ID numbers such as Social Security numbers. Financial data like bank or card details. Medical information about anyone. Legal case details and privileged communications between an attorney and their client; if you support a law firm, this is especially serious. And HR matters, like employee reviews or payroll.\n\nA simple test: if this information leaked, would it hurt someone or embarrass my client? If yes, it stays out. A common mistake is thinking it is fine because it is only one email. One email can contain a name, an address, a diagnosis and a payment detail."
+  },
+  {
+   "layout": "content",
+   "kicker": "Responsible Use",
+   "title": "How to Anonymize",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Before",
+       "text": "\"Maria Lopez (maria.l@email.com, 512-555-0143) says her order #48213 arrived broken and her daughter got cut on the glass.\""
+      },
+      {
+       "title": "After",
+       "text": "\"[Customer] says her order arrived broken and a family member had a minor injury from the glass.\""
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      "Replace names with roles; remove contact info, account and order numbers",
+      "Generalize sensitive details; keep only what the task needs"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Anonymize first, then add real details back yourself in the final version."
+    }
+   ],
+   "notes": "Anonymizing means removing or replacing details that identify a person or reveal confidential information, while keeping what the AI needs to do the task.\n\nLook at the example. Before: a full name, an email address, a phone number, an order number and a specific injury to a named family member. After: the customer, an order that arrived broken, and a family member with a minor injury. The AI can still write a caring, appropriate reply with the anonymized version.\n\nThe steps: replace names with roles, like Customer, Client A or Vendor. Remove contact details, account numbers and order numbers. Generalize sensitive details. Keep only what the task truly needs.\n\nThen add the real details back yourself in the final version, outside the AI tool. Also note that anonymizing reduces risk but is not a permission slip; if the client has said no AI for certain work, anonymizing does not change that."
+  },
+  {
+   "layout": "content",
+   "kicker": "Responsible Use",
+   "title": "Ask for the Client's AI Policy",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Do you allow AI tools for my work? Which ones, and which accounts?",
+      "What kinds of information may I use with them?",
+      "Should I tell you, or your customers, when AI helped?",
+      "Are there tasks where you never want AI used?",
+      "Do you have AI built into your Workspace or 365 that I should use?"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Get the answer in writing (email or a message) and save it."
+    }
+   ],
+   "notes": "Every client is different. Some encourage AI and give you a company account. Some allow it only for drafts with no client data. Some, such as certain law firms, medical practices or financial businesses, may not allow it at all, or have strict written policies.\n\nSo ask early, ideally during onboarding. Do you allow AI tools for my work, and which ones? What information may I use? Should I disclose when AI helped? Are there tasks where you never want AI used? Do you have AI built into Google Workspace or Microsoft 365 that I should use instead of an outside tool?\n\nGet the answer in writing, such as an email or a chat message, and save it in your notes. If the policy changes, update your notes. A common mistake is assuming that because a previous client allowed something, this client does too. Policies belong to each client."
+  },
+  {
+   "layout": "content",
+   "kicker": "Responsible Use",
+   "title": "Disclose AI Use When Expected",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Be honest about how you work. Disclose AI use when your client's policy asks for it, when the client asks you, or when the work is presented as fully human-made."
+    },
+    {
+     "type": "list",
+     "items": [
+      "Tell your client how you use AI in your workflow",
+      "Follow any rule about labeling AI-assisted content",
+      "Never claim AI work is fully original if asked"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Trust grows when clients never feel surprised by how their work was made."
+    }
+   ],
+   "notes": "Disclosure means being open about when AI helped with your work. Some clients want to know every time. Some only care that the final result is excellent. Some businesses must label AI-assisted content because of their industry or the platform they post on.\n\nThe basic rule is honesty. Disclose when your client's policy asks for it, when your client asks you directly, or when the work is presented as fully written by a person, such as an article under the client's name if the client expects it to be original.\n\nA good practice is telling your client during onboarding how you use AI: for example, I use AI to help draft and polish emails, and I review everything before sending. Most clients appreciate this. The worst situation is a client discovering later, on their own, that you used AI in a way they did not expect."
+  },
+  {
+   "layout": "content",
+   "kicker": "Responsible Use",
+   "title": "Human Review, Accuracy and Bias",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Human review",
+       "text": "A person reads and approves every AI output before it is used. That person is you, and sometimes also the client."
+      },
+      {
+       "title": "Accuracy",
+       "text": "Check facts, numbers, links and promises against the source (see VA Foundations 5)."
+      },
+      {
+       "title": "Bias",
+       "text": "AI can repeat stereotypes or unfair assumptions. Watch job posts, screening, descriptions of people and images."
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "If AI output treats any group unfairly, rewrite it or don't use it."
+    }
+   ],
+   "notes": "Three more responsibilities. First, human review. Every AI output must be read and approved by a person before it is used. Usually that person is you, and for important items, your client too.\n\nSecond, accuracy. You learned the verification checklist in VA Foundations 5: check facts, numbers, links, promises and tone against the source.\n\nThird, bias. AI learned from human writing, which includes stereotypes and unfair assumptions. It might write a job post that sounds like it prefers young applicants, describe a customer unfairly, or suggest screening candidates in a way that discriminates. U.S. employment laws prohibit discrimination based on things like age, race, sex, religion and disability, so this matters a lot for hiring tasks.\n\nIf AI output treats any group unfairly, rewrite it or do not use it. And never let AI decide who gets hired, rejected or served."
+  },
+  {
+   "layout": "content",
+   "kicker": "Responsible Use",
+   "title": "Copyright Basics",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Don't ask AI to copy or closely imitate someone else's article, song lyrics or brand content",
+      "Don't paste other people's paid or copyrighted content to reuse as your client's",
+      "Use only images your client has rights to, or approved AI image tools",
+      "Rules about owning AI-generated content are still developing; follow your client's guidance",
+      "When in doubt, write original content and credit sources"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Original, honest content protects your client from takedowns and disputes."
+    }
+   ],
+   "notes": "Copyright protects creative work like articles, photos, videos, music and designs. Here are the basics for a VA.\n\nDo not ask AI to copy or closely imitate another business's article, song lyrics or brand content. Do not paste a competitor's paid content and ask AI to rewrite it so your client can publish it; that can still be copying. Use only images your client has the rights to, such as their own photos, licensed stock, or an AI image tool your client approved.\n\nThe law about who owns AI-generated content is still developing in the U.S. and elsewhere. In the U.S., purely AI-generated material may not receive copyright protection the same way human work does. You do not need to be an expert; just follow your client's guidance and ask when unsure.\n\nThe safest habit: create original content, and credit sources when you use someone else's facts or ideas."
+  },
+  {
+   "layout": "content",
+   "kicker": "Responsible Use",
+   "title": "Never Use AI to Give Legal Advice",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Only licensed attorneys may give legal advice. VAs, even those supporting law firms, never give it, with or without AI."
+    },
+    {
+     "type": "list",
+     "items": [
+      "Don't ask AI legal questions and pass the answers to anyone",
+      "Don't let AI drafts tell customers what their rights are or what they should do legally",
+      "Redirect: 'I'll pass your question to the attorney.'"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "The same goes for medical, tax and financial advice: refer it to the licensed professional."
+    }
+   ],
+   "notes": "This rule is short but absolute: never use AI to give legal advice. In the U.S., only licensed attorneys may give legal advice. Giving it without a license can be the unauthorized practice of law, which is a serious problem for you and for your client.\n\nThis applies to every VA, whether you support a law firm, a real estate agent or an online store. Do not ask a chatbot a legal question and pass the answer to a customer. Do not let an AI draft tell someone what their rights are, whether they have a case, or what they should sign. AI legal answers can also be outdated or simply invented.\n\nInstead, redirect politely: that's a great question; I'll pass it to the attorney. The same goes for medical, tax and financial advice. Your job is to route the question to the licensed professional, quickly and kindly."
+  },
+  {
+   "layout": "content",
+   "kicker": "Responsible Use",
+   "title": "Can I Use AI for This Task?",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "1. Does my client allow AI for this kind of task?",
+      "2. Is this tool approved by my client for this data?",
+      "3. Can I remove all confidential and personal details?",
+      "4. Is the task free of legal, medical or financial advice and final decisions?",
+      "5. Can I check the output against a reliable source?",
+      "6. Will I review it, and disclose AI use if expected?"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Any 'no' or 'not sure' = stop. Do it without AI, or ask your client first."
+    }
+   ],
+   "notes": "Here is your decision checklist. Run through it before any AI task until it becomes automatic.\n\nOne: does my client allow AI for this kind of task? Two: is this specific tool approved by my client for this kind of data? Three: can I remove all confidential and personal details, or is the tool approved for them? Four: is the task free of legal, medical or financial advice and final decisions? Five: can I check the output against a reliable source? Six: will I review it before use, and disclose AI use if my client expects it?\n\nIf every answer is yes, go ahead using the five-step loop. If any answer is no or not sure, stop. Do the task without AI, or ask your client first. Notice that not sure counts as no. That one habit will protect you and your clients more than anything else in this lesson."
+  },
+  {
+   "layout": "content",
+   "kicker": "Responsible Use",
+   "title": "The Checklist in Action",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Caption ideas for a bakery's new cupcake",
+       "text": "All yes. Use AI, review, follow the posting approval."
+      },
+      {
+       "title": "Summarize a client's customer complaints with names and phone numbers in a personal chatbot",
+       "text": "No on tool and data. Anonymize, or use the approved tool, or skip AI."
+      },
+      {
+       "title": "Customer asks if they can break their lease",
+       "text": "No: legal advice. Forward to the client or attorney."
+      },
+      {
+       "title": "Formula to total monthly sales",
+       "text": "Yes, if you describe the columns only and test it."
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Practice saying the checklist out loud until it takes 10 seconds."
+    }
+   ],
+   "notes": "Let's apply the checklist to four situations. First, caption ideas for a bakery's new cupcake. The client allows AI for social posts, no private data is involved, and you can check the result. All yes: go ahead, review, and follow the posting approval.\n\nSecond, summarizing customer complaints that include names and phone numbers, using your personal chatbot account. That fails on the tool and the data. Anonymize fully if the client allows AI for this, use the client's approved tool, or do it without AI.\n\nThird, a customer asks a property manager's VA whether they can break their lease. That is a legal question. No AI, no answer from you; forward it to your client.\n\nFourth, a formula to total monthly sales. Yes, as long as you describe the columns rather than paste customer data, and test the formula on a copy."
+  },
+  {
+   "layout": "content",
+   "kicker": "Practice",
+   "title": "Practice Activity",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Using made-up business details only:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "1. Rewrite the decision checklist in your own words; test it on 5 tasks",
+      "2. Anonymize the sample email from this lesson in your own words, then draft a reply with AI",
+      "3. Create 3 customer-service macros for an imaginary U.S. online store",
+      "4. Turn rough notes into a 6-10 step SOP; follow it to test it",
+      "5. Write 5 questions to ask a new client about their AI policy"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Done looks like: one document with your checklist decisions, the anonymized email and reply, 3 macros, a tested SOP and your 5 policy questions."
+    }
+   ],
+   "notes": "Time to practice on your own. Use only made-up business details.\n\nFirst, write the decision checklist in your own words and run it on five tasks, such as replying to a vendor, summarizing a meeting, or answering a customer's refund question. Write your decision and why.\n\nSecond, anonymize the sample email from this lesson in your own words, then use AI to draft a caring reply. Check it with the verification checklist.\n\nThird, create three customer-service macros for an imaginary U.S. online store: where is my order, how do I return an item, and a damaged item.\n\nFourth, take any task you know well, write rough notes, turn them into a six to ten step SOP with AI, then follow the SOP yourself to test it and fix gaps.\n\nFifth, write five questions for a new client about their AI policy. You are done when all five pieces are in one document."
+  },
+  {
+   "layout": "content",
+   "kicker": "Practice",
+   "title": "Self-Check",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "1. What are the five steps of the AI-assisted workflow loop?",
+      "2. Name four types of information you must never paste into an unapproved AI tool.",
+      "3. How do you anonymize a customer email before using AI?",
+      "4. Why must you test an AI-suggested spreadsheet formula?",
+      "5. A customer asks whether they have a legal case. What do you do?",
+      "6. In the decision checklist, what does 'not sure' mean?"
+     ]
+    }
+   ],
+   "notes": "Answer these yourself first, then check. One: check, prepare, prompt and refine, review and finalize; AI is only involved in the prompting step. Two: any four of confidential business information, personal data, financial data, medical information, legal case details or privileged communications, and HR matters. Three: replace names with roles, remove contact details and account or order numbers, generalize sensitive details and keep only what the task needs; add real details back yourself afterward. Four: a formula can run without errors and still calculate the wrong thing, so test it on a copy with rows where you already know the answer. Five: do not answer and do not ask AI; politely tell the customer you will pass the question to the attorney or your client. Six: not sure counts as no: do it without AI or ask your client first."
+  },
+  {
+   "layout": "content",
+   "kicker": "AI Utilization Mastery",
+   "title": "Key Takeaways",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Follow the loop: check, prepare, prompt and refine, review and finalize",
+      "AI speeds up emails, notes, macros, captions, research, formulas and SOPs",
+      "Built-in AI in Workspace and 365 runs in the client's account, if they allow it",
+      "Never paste confidential or personal data into unapproved tools; anonymize",
+      "Ask for the client's AI policy and disclose AI use when expected",
+      "Watch accuracy, bias and copyright; never give legal advice",
+      "Any 'no' or 'not sure' on the checklist means stop"
+     ]
+    }
+   ],
+   "notes": "Let's review. Every AI task follows the same loop: check, prepare, prompt and refine, review and finalize. Used this way, AI can speed up emails, meeting notes, customer-service macros, captions, research, formulas and SOPs.\n\nGoogle Workspace and Microsoft 365 have AI built in, and it runs inside the client's account, but only use it if your client wants you to.\n\nProtect client data: never paste confidential or personal information into tools your client has not approved, and anonymize whenever you use AI. Ask for each client's AI policy in writing, and disclose AI use when expected. Watch for accuracy problems, bias and copyright issues, and never use AI to give legal, medical or financial advice.\n\nMost importantly, run the decision checklist before every AI task. Any no or not sure means stop. Fast and careful is what makes you valuable."
+  },
+  {
+   "layout": "section",
+   "kicker": "AI Utilization Mastery",
+   "title": "Thank You",
+   "blocks": [],
+   "notes": "Thank you for completing AI Utilization Mastery, part two: AI Workflows and Responsible Use. You now have practical workflows for everyday VA tasks and the judgment to use AI safely. Before you move on, finish your practice activity and add your new templates and checklist to your prompt library. Used responsibly, AI will make you a faster, more valuable assistant, and your careful habits will be what earns your clients' long-term trust."
+  }
+ ]
+}

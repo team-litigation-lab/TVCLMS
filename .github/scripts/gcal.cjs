@@ -246,7 +246,7 @@ const server = http.createServer(async (req, res) => {
     const rup = await page.evaluate((f) => `s:fri-charles@${f}`, fri);
     await page.click(`#gc-main .ev[data-iid="${rup}"]`); await page.waitForSelector('.gc-pop');
     if (await page.locator('.gc-pop [data-a="d-edit"], .gc-pop [data-a="d-del"]').count()) fail('a trainee should not get Edit / Delete on the attorney\'s existing schedule');
-    if (!/only your trainer can change it/.test(await page.textContent('.gc-pop'))) fail('the attorney\'s appointment should say it is locked for the trainee');
+    if (!/only an admin can change it/.test(await page.textContent('.gc-pop'))) fail('the attorney\'s appointment should say it is locked for the trainee');
     await page.click('.gc-pop [data-a="pop-x"]');
     if (await page.locator(`#gc-main .ev[data-iid="${rup}"] .rs`).count()) fail('a locked appointment should have no resize handle');
     const rb = await page.locator(`#gc-main .ev[data-iid="${rup}"]`).boundingBox();

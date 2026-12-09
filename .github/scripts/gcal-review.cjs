@@ -116,7 +116,7 @@ const server = http.createServer((req, res) => {
     await page.reload({ waitUntil: 'load' }); await page.waitForTimeout(800);
     const rev = await page.$$eval('#cs-root .cs-review', els => els.map(e => e.innerText.replace(/\s+/g, ' ').trim()));
     // (the cards: Standard Training's two calendars, the mock calls' and the blank Calendaring Activity, then Litigation Week and Executive Week)
-    if (rev.length !== 4 || !/Automated review: 90% · 4 of 5 right · 2026-10-06/.test(rev[0]) || !/^🤖 No automated review yet\.$/.test(rev[1]) || !/Submitted · its review 40% · 👤 trainer 77\/100/.test(rev[2]) || !/No automated review yet/.test(rev[3])) fail('the trainee\'s cards should show each track\'s automated review: ' + JSON.stringify(rev));
+    if (rev.length !== 4 || !/Automated review: 90% · 4 of 5 right · 2026-10-06/.test(rev[0]) || !/^🤖 No automated review yet\.$/.test(rev[1]) || !/Submitted · its review 40% · 👤 review 77\/100/.test(rev[2]) || !/No automated review yet/.test(rev[3])) fail('the trainee\'s cards should show each track\'s automated review: ' + JSON.stringify(rev));
     await page.close();
     // 7. 👥 Your trainees' calendars are on Trainee Evaluations (trainees-on-evaluations.cjs), not on the Calendaring Sims page:
     // a trainer's page has no table there, only a line pointing to Trainee Evaluations
@@ -182,7 +182,7 @@ const server = http.createServer((req, res) => {
     if (posted.length) fail('a scorecard was posted: ' + JSON.stringify(posted));
     // a trainee can't open someone's calendar
     page = await open('/simulators/gcal.html?trainee=zed');
-    if (!/for trainers|Admin access/i.test(await page.textContent('#app'))) fail('a trainee opened another trainee\'s calendar');
+    if (!/for admins|Admin access/i.test(await page.textContent('#app'))) fail('a trainee opened another trainee\'s calendar');
     await page.close();
     await browser.close(); server.close();
     if (failures.length) { console.error('Google Calendar submit and review test FAILED:\n- ' + failures.join('\n- ')); process.exit(1); }

@@ -42,7 +42,7 @@ const server = http.createServer((req, res) => {
     if (!/calendars in progress/i.test(t) || !/Draft saved/.test(t) || !/Continue my calendar/.test(t)) fail('the trainee does not see their saved draft: ' + t.slice(0, 200));
     const hrefs = await page.$$eval('.me-track a', a => a.map(x => x.getAttribute('href')));
     if (!hrefs.includes('/simulators/gcal.html?track=cm') || !hrefs.includes('/simulators/gcal.html') || !hrefs.includes('/simulators/gcal.html?track=ea')) fail('the way back into each simulator is missing: ' + JSON.stringify(hrefs));
-    if (!/With your trainer/.test(t) || !/Final report sent/.test(t) || !/New/.test(t)) fail('the submitted calendars and their status are not listed: ' + t.slice(0, 300));
+    if (!/Waiting for review/.test(t) || !/Final report sent/.test(t) || !/New/.test(t)) fail('the submitted calendars and their status are not listed: ' + t.slice(0, 300));
     if (/Watch the buffers|Most appointments are right/.test(t)) fail('a report that is not opened shows its feedback in the list');
     await page.click('[data-a="open"]'); await page.waitForTimeout(300); t = await body(page);
     if (!/Most appointments are right/.test(t) || !/Add Google Meet/.test(t) || !/Watch the buffers/.test(t) || !/82\/100/.test(t)) fail('the final report is not showing: ' + t.slice(0, 300));

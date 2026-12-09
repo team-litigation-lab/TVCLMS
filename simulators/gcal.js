@@ -859,7 +859,7 @@ function renderSidePanel() {
     if (S.panel === 'evals') { panel.innerHTML = head('My evaluations') + `<div class="pb">${evalsHtml()}</div>`; return; }
     const open = S.reqs.filter(q => !q.done).length;
     panel.innerHTML = head('Calendar requests' + (TRK ? ' · ' + esc(CFG.label) : '')) + `<div class="pb"><p class="lead">Today is <b>${esc(longDate(S.today))}</b> (Eastern). These callers want appointments booked, moved or cancelled on the ${WW('attorney’s')} calendar. ${open ? `${open} still open.` : 'All marked done.'}</p>
-        ${RV ? '' : '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px"><button class="blue" data-a="check">Check my calendar</button><button class="pill" data-a="submit-eval" title="Send these appointments to your trainer for an AI and trainer review">📤 Submit for evaluation</button><button class="pill" data-a="new-set">New set</button></div>'}
+        ${RV ? '' : '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px"><button class="blue" data-a="check">Check my calendar</button><button class="pill" data-a="submit-eval" title="Send these appointments for an AI review">📤 Submit for evaluation</button><button class="pill" data-a="new-set">New set</button></div>'}
         <p class="lead"><a href="#gc-scores" data-a="to-scores">${RV ? '📊 The scores are below the calendar ↓' : '📊 See your scores'}</a></p>
         ${S.reqs.map(reqCard).join('')}</div>`;
 }
@@ -952,7 +952,7 @@ function openDetail(iid, rect) {
         ${(e.guests || []).length ? `<div class="row">${ic('people')}<div class="sub">${e.guests.length} guest${e.guests.length === 1 ? '' : 's'}<br>${e.guests.map(esc).join('<br>')}</div></div>` : ''}
         ${e.desc ? `<div class="row">${ic('notes')}<div class="desc">${sanitize(e.desc)}</div></div>` : ''}
         ${notif.length ? `<div class="row">${ic('bell')}<div class="sub">${notif.map(esc).join('<br>')}</div></div>` : ''}
-        <div class="row">${ic('cal')}<div class="sub">${esc(c.name)}${e.seed ? `<br><span style="font-size:12.5px">${WW('The attorney’s standing appointment (every week)')}</span>` : ''}${e.locked && !RV ? `<br><span style="font-size:12.5px" class="gc-locked">🔒 ${WW('Part of the attorney’s existing schedule: only your trainer can change it.')}</span>` : ''}</div></div>
+        <div class="row">${ic('cal')}<div class="sub">${esc(c.name)}${e.seed ? `<br><span style="font-size:12.5px">${WW('The attorney’s standing appointment (every week)')}</span>` : ''}${e.locked && !RV ? `<br><span style="font-size:12.5px" class="gc-locked">🔒 ${WW('Part of the attorney’s existing schedule: only an admin can change it.')}</span>` : ''}</div></div>
         ${(e.tz || ET) !== ET ? `<div class="row">${ic('clock')}<div class="sub">Time zone: ${esc((TZS.find(z => z[0] === e.tz) || [0, e.tz])[1])}</div></div>` : ''}
         <div style="height:12px"></div>`;
     gc().appendChild(el); place(el, rect); G.pop = el; G.popIid = iid;
@@ -1065,13 +1065,13 @@ function colorDialog() {
     // clearing a row hands it back to the program rather than to the default.
     const fallbackCal = (c) => forEveryone ? c.color : (GCAL_COLORS[CC.cal[c.id]] || c.color);
     const fallbackType = (ty) => forEveryone ? '#9aa0a6' : (GCAL_COLORS[CC.type[ty]] || '#9aa0a6');
-    const sw = (grp, key, now, dflt) => `<span class="cc-sw" role="radiogroup" aria-label="Color of ${esc(key)}"><button type="button" class="cc-def ${now ? '' : 'on'}" data-cc="${grp}" data-k="${esc(key)}" data-v="" title="${forEveryone ? 'The default' : 'As your trainer set it'}" aria-label="${forEveryone ? 'Default' : 'As your trainer set it'}" aria-checked="${!now}" role="radio" style="background:${esc(dflt)}"></button>${Object.keys(GCAL_COLORS).map(c => `<button type="button" class="${now === c ? 'on' : ''}" data-cc="${grp}" data-k="${esc(key)}" data-v="${c}" title="${c}" aria-label="${c}" aria-checked="${now === c}" role="radio" style="background:${GCAL_COLORS[c]}"></button>`).join('')}</span>`;
+    const sw = (grp, key, now, dflt) => `<span class="cc-sw" role="radiogroup" aria-label="Color of ${esc(key)}"><button type="button" class="cc-def ${now ? '' : 'on'}" data-cc="${grp}" data-k="${esc(key)}" data-v="" title="${forEveryone ? 'The default' : 'The default'}" aria-label="${forEveryone ? 'Default' : 'The default'}" aria-checked="${!now}" role="radio" style="background:${esc(dflt)}"></button>${Object.keys(GCAL_COLORS).map(c => `<button type="button" class="${now === c ? 'on' : ''}" data-cc="${grp}" data-k="${esc(key)}" data-v="${c}" title="${c}" aria-label="${c}" aria-checked="${now === c}" role="radio" style="background:${GCAL_COLORS[c]}"></button>`).join('')}</span>`;
     const body = () => `<div class="cc"><h4>Calendars</h4>${GCAL_CALENDARS.map(c => `<div class="cc-row"><span>${esc(c.name)}</span>${sw('cal', c.id, pick.cal[c.id] || '', fallbackCal(c))}</div>`).join('')}
         <h4>The existing schedule, by type</h4>${SCHEDULE_TYPES.map(ty => { const n = ROWS.filter(r => r.type === ty).length; return `<div class="cc-row"><span>${esc(ty)} <em>${n} in the week</em></span>${sw('type', ty, pick.type[ty] || '', fallbackType(ty))}</div>`; }).join('')}
         <p class="cc-note">${forEveryone
             ? 'Applies to everyone on this simulator. An appointment you colored yourself keeps its own color; a person’s own events keep theirs. The first swatch is the default.'
-            : WW('Your own colors, saved to your account — your trainer and other trainees keep theirs. The first swatch hands a row back to the way your trainer set it. This is only how the calendar looks to you: the color of an appointment you book is set in the event itself, and that is what the attorney’s rule is checked against.')}</p>
-        <button type="button" class="txt" data-cc-clear style="padding:0 6px;height:28px">${forEveryone ? 'Clear all colors' : 'Back to my trainer’s colors'}</button></div>`;
+            : WW('Your own colors, saved to your account — other trainees keep theirs. The first swatch hands a row back to the default color. This is only how the calendar looks to you: the color of an appointment you book is set in the event itself, and that is what the attorney’s rule is checked against.')}</p>
+        <button type="button" class="txt" data-cc-clear style="padding:0 6px;height:28px">${forEveryone ? 'Clear all colors' : 'Back to the default colors'}</button></div>`;
     dialog('Color coding', body(), async () => {
         if (!forEveryone) {
             if (!S) return;
@@ -1117,7 +1117,7 @@ function colorLegend() {
             const cs = typeColors(ty);
             return `<div class="cc-row"><span>${esc(ty)} <em>${n} in the week</em></span><span class="cc-sw">${cs.length ? cs.map(chip).join('') : dot('#9aa0a6')}</span></div>`;
         }).join('')}
-        <p class="cc-note">The colors as this trainee sees them: their trainer’s coding, and their own on top of it.</p></div>`;
+        <p class="cc-note">The colors as this trainee sees them: the program’s coding, and their own on top of it.</p></div>`;
     dialog('Color coding', body, () => {}, 'Close');
     const x = gc().lastElementChild.querySelector('[data-x]'); if (x) x.remove();
 }
@@ -1242,7 +1242,7 @@ function mySubBox() {
     if (!last) return '';
     const rv = (MINE.data.reviews || {})[SUBKEY(last.at)];
     const per = rv && rv.tasks ? last.result.results.map((x, i) => rv.tasks['r' + i] ? `<li><b>${esc(x.head)}:</b> ${esc(rv.tasks['r' + i])}</li>` : '').join('') : '';
-    return `<div class="rq"><div class="nm">📤 Submitted ${esc(new Date(last.at).toLocaleString())} · 🤖 ${last.result.score}%</div>${rv ? `<div class="av2"><b>👤 Your trainer: ${esc(rv.score)}/100</b>${rv.comment ? '<br>' + esc(rv.comment) : ''}${per ? '<ul>' + per + '</ul>' : ''}</div>` : '<div class="av2">Waiting for your trainer’s feedback.</div>'}</div>`;
+    return `<div class="rq"><div class="nm">📤 Submitted ${esc(new Date(last.at).toLocaleString())} · 🤖 ${last.result.score}%</div>${rv ? `<div class="av2"><b>👤 Review: ${esc(rv.score)}/100</b>${rv.comment ? '<br>' + esc(rv.comment) : ''}${per ? '<ul>' + per + '</ul>' : ''}</div>` : '<div class="av2">Waiting for review.</div>'}</div>`;
 }
 // A review of a submission (?review=): the automated check and the trainer's feedback form, below the calendar.
 function reviewScoresHTML() {
@@ -1270,7 +1270,7 @@ async function saveReview() {
 async function reviewStart() {
     S = fresh(); render();
     try {
-        const j = await recFetch(RV.user); if (!j.me.admin) throw new Error('Reviewing is for trainers.');
+        const j = await recFetch(RV.user); if (!j.me.admin) throw new Error('Reviewing is for admins.');
         const subs = (j.data && Array.isArray(j.data.gsubs) ? j.data.gsubs : []).filter(x => x.track === GT && x.at === RV.at);
         if (!subs.length) throw new Error('That submission was not found.');
         const sub = subs[0], snap = sub.snap || {};
@@ -1291,7 +1291,7 @@ async function liveStart(again) {
         const [dr, j] = await Promise.all([
             Sim.fetchRetry(EV_API + '?draft=' + encodeURIComponent(GCAL_TRACK || 'standard') + '&user=' + encodeURIComponent(RV.user), { credentials: 'include' }).then(r => r.json()),
             recFetch(RV.user)]);
-        if (!j.me || !j.me.admin) throw new Error('Viewing a trainee’s calendar is for trainers.');
+        if (!j.me || !j.me.admin) throw new Error('Viewing a trainee’s calendar is for admins.');
         if (!dr || !dr.success) throw new Error((dr && dr.error) || 'Their calendar couldn’t be loaded.');
         RV.name = (dr.person && dr.person.name) || (j.person && j.person.name) || RV.user;
         RV.batch = (dr.person && dr.person.batch) || (j.person && j.person.batch) || '';   // (internal: dates the Calendaring Activity's check; never shown)
@@ -1487,11 +1487,11 @@ function trimPayload(p) {
     return p;
 }
 async function submitEval() {
-    if (Sim.isAdmin()) { snack('Trainers review submissions in Trainee evaluations (in Settings).'); return; }
+    if (Sim.isAdmin()) { snack('Admins review submissions in Trainee evaluations (in Settings).'); return; }
     if (EV.busy) return;
     const p = trimPayload(evalPayload());
     if (!p.calendar.appointments.length && !p.calendar.automatedCheck.results.some(x => x.met.length) && !(p.calendar.automatedCheck.attorneyAppointmentsChanged || []).length) { snack('Book the appointments first, then submit them.'); return; }
-    dialog('Submit for evaluation?', `<p style="margin:0;color:#444746">${OPEN ? `Your ${p.calendar.appointments.length} appointment${p.calendar.appointments.length === 1 ? '' : 's'}` : `Your appointments for these ${S.reqs.length} requests`} go to your trainer. An AI review is written for them, your trainer goes through it with you and adds their own feedback, and then the final report shows under <b>My evaluations</b>.</p>`, async () => {
+    dialog('Submit for evaluation?', `<p style="margin:0;color:#444746">${OPEN ? `Your ${p.calendar.appointments.length} appointment${p.calendar.appointments.length === 1 ? '' : 's'}` : `Your appointments for these ${S.reqs.length} requests`} are submitted for review. An AI review is written for them, an admin may add their own feedback, and then the final report shows under <b>My evaluations</b>.</p>`, async () => {
         EV.busy = true;
         save(true); cloudSave();
         try {
@@ -1499,7 +1499,7 @@ async function submitEval() {
             const d = await res.json().catch(() => ({}));
             if (res.status === 401) { snack('Sign in to The Virtual Circle VA Bootcamp to submit.'); return; }
             if (!res.ok || !d.success) { snack(d.error || 'Could not submit. Try again.'); return; }
-            S.panel = 'evals'; EV.open = null; save(); renderPanel(); renderRail(); snack('Submitted to your trainer'); loadEvals();
+            S.panel = 'evals'; EV.open = null; save(); renderPanel(); renderRail(); snack('Submitted for review'); loadEvals();
         } catch (e) { snack('Could not submit: check your connection.'); }
         finally { EV.busy = false; }
     }, 'Submit');
@@ -1529,10 +1529,10 @@ function evalsHtml() {
             <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="blue" data-a="eval-pdf" data-id="${r.id}">⬇ Download PDF</button></div>`;
     }
     const all = `<p style="margin:0 0 8px"><a href="/simulators/my-evaluations.html" target="_blank" rel="noopener">📋 Open My Evaluations (all my calendars and reports)</a></p>`;
-    if (!EV.list.length) return all + `<p class="lead">Nothing submitted yet. When your appointments are on the calendar, click <b>📤 Submit for evaluation</b> on the requests. Your trainer goes through the AI review with you, adds their own feedback, and the final report shows here to keep and download.</p>`;
-    return all + `<p class="lead">Your submitted calendars. Each report shows here once your trainer has sent it.</p>` + EV.list.map(r => {
+    if (!EV.list.length) return all + `<p class="lead">Nothing submitted yet. When your appointments are on the calendar, click <b>📤 Submit for evaluation</b> on the requests. An AI review is written, an admin may add their own feedback, and the final report shows here to keep and download.</p>`;
+    return all + `<p class="lead">Your submitted calendars. Each report shows here once its review is complete.</p>` + EV.list.map(r => {
         const st = r.status === 'final' ? `<button class="blue" data-a="eval-open" data-id="${r.id}">View report</button>`
-            : `<span class="ev-st">${r.aiStatus === 'pending' ? '🤖 AI review being written…' : '👤 With your trainer for review'}</span>`;
+            : `<span class="ev-st">${r.aiStatus === 'pending' ? '🤖 AI review being written…' : '👤 Waiting for review'}</span>`;
         return `<div class="res-r"><h5><span>${esc(evWhen(r.submittedAt))} · ${esc(trackName(r))}</span><span>${r.checkScore == null ? '' : r.checkScore + '%'}</span></h5><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">${st}${r.status === 'final' && !seenFinal(r.id) ? '<span class="ev-new">New</span>' : ''}</div></div>`;
     }).join('');
 }

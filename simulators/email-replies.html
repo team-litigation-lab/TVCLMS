@@ -193,7 +193,7 @@ async function gradeReply(text, mode) {
     if (bare.length < 20) { alert('Write your reply first.'); return; }
     stopPoll();
     E.phase = 'debrief'; E.debrief = { loading: true, text, mode }; render();
-    const system = 'You are an experienced legal-support trainer grading a practice email reply. Be fair, specific and encouraging; frame gaps as "not yet — here is the better way".';
+    const system = 'You are an experienced legal-support reviewer grading a practice email reply. Be fair, specific and encouraging; frame gaps as "not yet — here is the better way".';
     const prompt = `SCENARIO: ${m.title}
 TRAINEE ROLE: ${m.you}
 WHAT THE TRAINEE KNEW: ${m.facts}

@@ -1,0 +1,722 @@
+{
+ "title": "VA Foundations 3: Google Workspace Mastery: Drive, Docs & Sharing",
+ "course": "VA Foundations",
+ "source": "tvc-original",
+ "track": "VA FOUNDATIONS",
+ "slides": [
+  {
+   "layout": "cover",
+   "kicker": "VA Foundations",
+   "title": "Google Workspace Mastery",
+   "subtitle": "Drive, Docs & Sharing",
+   "blocks": [],
+   "notes": "Welcome to VA Foundations 3, the second lesson of the Google Workspace Mastery module. In the last lesson you took control of a client's inbox and calendar. Now we move to where a business keeps its work: Google Drive, Google Docs and Google Slides. Almost every U.S. client you support, whether an online store, a real estate team, a coaching business or a small law firm, stores contracts, proposals, invoices, listings and customer files in Drive. If those files are messy, nobody can find anything. If they are shared carelessly, private information can leak to the wrong person. By the end of this lesson you will be able to build a clean folder system, share files safely, collaborate in Docs with comments and suggestions, and create simple, professional slides. Open your practice Google account in a browser so you can follow each step as you go."
+  },
+  {
+   "layout": "content",
+   "kicker": "Google Workspace Mastery",
+   "title": "Objective",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "By the end of this lesson you will be able to organize a client's Google Drive, share files with the right level of access, collaborate in Google Docs using comments, suggestions and version history, and build a basic Google Slides presentation."
+    },
+    {
+     "type": "callout",
+     "text": "Goal: anyone on the client's team can find the right file in under a minute, and no one can open a file they should not."
+    }
+   ],
+   "notes": "Here is what this lesson is for. Clients rarely ask a VA to organize Drive in those words. Instead they say things like: I can never find the latest version of our price list, or, why can my old contractor still open our customer spreadsheet? Both problems come from poor Drive habits. You will learn to fix them. You already know basic document formatting, spacing, headers and footers, spell check and find and replace from the Documents and Spreadsheets lesson, so we will not repeat that here. Instead, we focus on the Google-specific features that make teamwork smooth and safe: Drive structure, sharing, comments, suggesting mode, version history, templates, smart chips, file conversion, e-signatures and Slides. Keep the goal on this slide in mind: findable and safe."
+  },
+  {
+   "layout": "content",
+   "kicker": "Google Workspace Mastery",
+   "title": "Agenda",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Part 1: Google Drive foundations: My Drive, Shared drives, folders, naming, search, offline",
+      "Part 2: Sharing and permissions: roles, link sharing, ownership, version history",
+      "Part 3: Collaborating in Docs: comments, assignments, suggesting mode",
+      "Part 4: Structure and speed: headings, outline, templates, smart chips, conversion, e-signatures",
+      "Part 5: Google Slides basics",
+      "Practice Activity, Self-Check and Key Takeaways"
+     ]
+    }
+   ],
+   "notes": "Here is the road map. Part 1 covers how Drive is organized and how to build a folder system a whole team can follow, including a naming convention that keeps files in order. Part 2 is the most important for protecting your clients: who can see and edit files, what link sharing really means, how ownership works, and how to recover older versions. Part 3 and Part 4 go beyond the basics of Google Docs: commenting, assigning tasks, suggesting edits, using headings and the outline, templates, smart chips, and converting files to and from Word and PDF. Part 5 introduces Google Slides. At the end you will complete a practice activity on your own and check yourself with a short quiz. Go at your own pace, and pause to practise after each part."
+  },
+  {
+   "layout": "section",
+   "kicker": "Google Workspace Mastery",
+   "title": "Part 1: Google Drive Foundations",
+   "blocks": [],
+   "notes": "Let's start with Google Drive itself. Open drive.google.com. On the left you will see New, Home, My Drive, possibly Shared drives, Shared with me, Recent, Starred, Spam, Trash and Storage. Understanding where files live, and who owns them, is the foundation for everything else in this lesson. A VA who understands this can clean up years of chaos for a client in a few days, which is one of the most visible and appreciated things you can do."
+  },
+  {
+   "layout": "content",
+   "kicker": "Google Drive Foundations",
+   "title": "My Drive vs. Shared Drives",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "My Drive",
+       "text": "Files belong to the person who created or uploaded them. If that person leaves, their files can leave with them."
+      },
+      {
+       "title": "Shared drives",
+       "text": "Files belong to the team or organization. Members come and go; the files stay. Available on many Google Workspace business plans."
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Business files should live in a Shared drive whenever the client has one. Not in the VA's My Drive."
+    }
+   ],
+   "notes": "This is a key difference. In My Drive, every file has an owner, usually the person who created or uploaded it. If you create the client's important documents in your own My Drive and share them, you are the owner. If your contract ends and your account is closed, the client could lose access. Shared drives solve this. Files in a Shared drive belong to the organization, not to one person, so team members can join and leave without files disappearing. Shared drives are part of many paid Google Workspace plans, so free personal accounts do not have them. If your client has Shared drives, keep business files there. If they do not, create files inside a folder the client owns, or transfer ownership to the client, which we cover later. A very common mistake is a VA building a whole client filing system in their own account."
+  },
+  {
+   "layout": "content",
+   "kicker": "Google Drive Foundations",
+   "title": "Shared Drive Roles",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Manager: manages members, settings and all content",
+      "Content manager: adds, edits, moves and deletes files",
+      "Contributor: adds and edits files, cannot move or delete them",
+      "Commenter: can comment only",
+      "Viewer: can view only"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "A VA usually needs Content manager or Contributor. Manager is for the business owner."
+    }
+   ],
+   "notes": "Shared drives have their own set of roles, which apply to everything inside that drive. A Manager controls members and settings; this should normally be the business owner or their IT person. A Content manager can add, edit, move and delete files, which suits a VA who organizes the drive. A Contributor can add and edit but not move or delete, which is a safer choice for a new VA or a freelancer. Commenter and Viewer are for people who only need to review or read. Why does this matter to you? If you are asked to reorganize folders but you are only a Contributor, you will get errors when moving files. Ask the client for the right role instead of working around it. And never ask for Manager just because it is easier: least access is the professional standard."
+  },
+  {
+   "layout": "content",
+   "kicker": "Google Drive Foundations",
+   "title": "Designing a Folder Structure",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Example for a U.S. real estate team:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "01 Admin (contracts, policies, logins guide)",
+      "02 Clients / 2026 / Lastname, Firstname - 123 Oak St",
+      "03 Listings / Active, Pending, Closed",
+      "04 Marketing (photos, flyers, social posts)",
+      "05 Finance (invoices, receipts, commissions)",
+      "99 Archive"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Rule: no more than three or four levels deep, and every file has one obvious home."
+    }
+   ],
+   "notes": "A good folder structure means anyone on the team can guess where a file lives. Start with a small number of top-level folders, numbered so they always appear in the same order. The example is for a real estate team, but the same idea works for an online store, with folders like Products, Suppliers, Orders and Marketing, or for a coaching business, with Programs, Clients and Content. Inside the client folder, use a consistent pattern, for example Lastname, Firstname and then the property address. Keep the structure shallow; if someone has to click seven folders deep, they will give up and save files to the top of My Drive. An Archive folder keeps old material out of the way without deleting it. Before reorganizing anything, write your proposed structure in a short document and get the client's approval, because moving folders changes where people look."
+  },
+  {
+   "layout": "content",
+   "kicker": "Google Drive Foundations",
+   "title": "Naming Conventions",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Pattern: YYYY-MM-DD - Client or Project - Document type - Version or status"
+    },
+    {
+     "type": "list",
+     "items": [
+      "2026-12-09 - Rivera - Purchase Agreement - SIGNED.pdf",
+      "2026-11-30 - Q4 Supplier Invoice - Bright Pack.pdf",
+      "2026-12-01 - Spring Launch - Proposal - DRAFT v2"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Dates go year first, so files sort in time order. Avoid: final, final2, new final."
+    }
+   ],
+   "notes": "File names are how people find things, so a consistent naming convention is worth more than any clever folder. Start with the date written year, month, day, with leading zeros, such as 2026-12-09. Why year first? Because computers sort names alphabetically, and a year-first date sorts correctly in time order. If you write 12-09-2026, December files from different years get mixed together. After the date, add the client or project, then the document type, then the status, like DRAFT or SIGNED. Americans usually write dates as month, day, year in letters and emails, which is fine in documents, but use year first in file names. The classic mistake is names like Final, Final2 and Final FINAL, which tell nobody which version is current. Write the convention into a short Read Me document in the Admin folder so the whole team follows it."
+  },
+  {
+   "layout": "content",
+   "kicker": "Google Drive Foundations",
+   "title": "Shortcuts, Stars and Copies",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Shortcut",
+       "text": "A pointer to a file or folder in another place. One real file, many ways to reach it. Right-click, Organize, Add shortcut."
+      },
+      {
+       "title": "Star",
+       "text": "Marks a file for quick access in Starred. Personal to you."
+      },
+      {
+       "title": "Make a copy",
+       "text": "Creates a separate, new file. Edits to one do not change the other."
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Use shortcuts, not copies, when the same file belongs in two places."
+    }
+   ],
+   "notes": "Sometimes one file belongs in two places, for example a signed contract that belongs both in the client's folder and in the Finance folder. Do not make a copy. Two copies quickly become two different versions, and nobody knows which is right. Instead, add a shortcut: right-click the file, choose Organize, then Add shortcut, and pick the second folder. The shortcut opens the original file, so there is only ever one version. Stars are different: starring a file adds it to your own Starred list for quick access, and it does not affect anyone else. Make a copy is still useful, but for the right reason, such as starting a new proposal from last month's one. A common mistake is downloading a file, editing it on your computer, and uploading it again as a new file. Edit in place instead, so links and history stay intact."
+  },
+  {
+   "layout": "content",
+   "kicker": "Google Drive Foundations",
+   "title": "Searching in Drive",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Search chips under the search bar: Type, People, Modified, Location",
+      "Search options (sliders icon): owner, item name, has the words, date modified, shared to",
+      "Operators: type:pdf, owner:me, before:2026-12-01, after:2026-11-01",
+      "Search finds words inside Docs and many PDFs, not only in titles"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Shared with me is a view, not a folder. Add a shortcut to My Drive for shared folders you use daily."
+    }
+   ],
+   "notes": "Drive search is powerful, and good file names make it even better. Type a word in the search bar and Drive looks in file names and also inside the content of Docs, Sheets, Slides and many PDFs. Below the search bar you can use chips to narrow results by type, by person, by date modified and by location. The sliders icon opens advanced search, where you can set owner, words in the item name, and dates. You can also type operators directly, for example type:pdf owner:me. If a client says, I know someone sent me the supplier price list last month, try searching the supplier name with type:spreadsheet. One thing confuses many beginners: Shared with me is a list of files others shared with you, not a real folder. To keep a shared folder handy, add a shortcut to it in your My Drive."
+  },
+  {
+   "layout": "content",
+   "kicker": "Google Drive Foundations",
+   "title": "Working Offline",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Settings (gear icon), Offline: turn on",
+      "Works in Chrome or Edge with the Google Docs Offline extension",
+      "Mark specific files: right-click, Make available offline",
+      "Edits sync back when you reconnect"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Brownout plan: turn offline on before you need it, for the files you will work on today."
+    }
+   ],
+   "notes": "Power interruptions and unstable internet are real for many remote workers in the Philippines. Google Drive has an offline mode that lets you keep working on Docs, Sheets and Slides without a connection. Turn it on in Drive settings under Offline. It works in the Chrome or Edge browser with the Google Docs Offline extension installed. Recently opened files are often available automatically, but for important files, right-click and choose Make available offline. When your internet returns, your changes sync back to the cloud. The catch: you must set this up before the outage, not during it. Also, only turn on offline access on your own secure work computer, never on a shared or public computer, because offline files are stored on that device. Check your client's rules too; some businesses do not allow offline copies of sensitive files."
+  },
+  {
+   "layout": "section",
+   "kicker": "Google Workspace Mastery",
+   "title": "Part 2: Sharing and Permissions",
+   "blocks": [],
+   "notes": "Now we come to the most important part of this lesson. Every time you click Share, you decide who can see a business's information. A customer list, a signed contract, a payroll sheet, a client's medical or financial information: if the wrong person sees these, the business can lose customers, face legal problems or lose trust. A VA who shares carefully is a VA who keeps clients. Let's look at the roles, link sharing, ownership and version history."
+  },
+  {
+   "layout": "content",
+   "kicker": "Sharing and Permissions",
+   "title": "Viewer, Commenter, Editor",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Viewer",
+       "text": "Can open and read. Cannot change or comment."
+      },
+      {
+       "title": "Commenter",
+       "text": "Can read and add comments or suggestions. Cannot change the text directly."
+      },
+      {
+       "title": "Editor",
+       "text": "Can change everything, and by default can share the file with others."
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Give the lowest role that does the job. Most outsiders need Viewer or Commenter."
+    }
+   ],
+   "notes": "When you click Share on a file or folder, you add people and choose a role. A Viewer can only read. A Commenter can read, leave comments and, in Docs, make suggestions that the owner accepts or rejects. An Editor can change anything, delete content, and by default can share the file with more people. Think about who really needs what. A customer reviewing a proposal needs Commenter, so they can ask questions but cannot rewrite your prices. A bookkeeper who updates an invoice tracker needs Editor on that one sheet, not on the whole Finance folder. Remember that sharing a folder shares everything inside it, including files added later. A common mistake is giving Editor to everyone because it seems friendlier. That is how important documents get changed or deleted by accident. Start small; you can always give more access later."
+  },
+  {
+   "layout": "content",
+   "kicker": "Sharing and Permissions",
+   "title": "General Access: Restricted vs. Anyone with the Link",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Restricted",
+       "text": "Only people you add by name can open it. They must sign in."
+      },
+      {
+       "title": "Your organization",
+       "text": "Anyone signed in to the client's company Google account (Workspace only)."
+      },
+      {
+       "title": "Anyone with the link",
+       "text": "Anyone who gets the link can open it, no sign-in. Links can be forwarded."
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Confidential files: Restricted. Always."
+    }
+   ],
+   "notes": "At the bottom of the Share window is General access. Restricted means only the people listed can open the file, and they must be signed in with that email. On a business Workspace account you may also see the company name, which lets anyone in that organization open it. Anyone with the link means exactly that: whoever has the link can open it, no questions asked. Links get forwarded, pasted into chats, and saved in old emails. If a contract, a customer list or a client's personal details are set to anyone with the link, the business has lost control of who sees them. Anyone with the link is fine for things meant to be public, like a free guide or a product photo folder for an influencer. For anything confidential, keep it Restricted and add people by email. Check this setting every time you share."
+  },
+  {
+   "layout": "content",
+   "kicker": "Sharing and Permissions",
+   "title": "A Safe-Sharing Checklist",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Is this the right file and the right version?",
+      "Am I sharing the file, or a whole folder?",
+      "Is General access Restricted?",
+      "Did I choose the lowest role that works?",
+      "Is the email address exactly right?",
+      "Should access expire? (available on some Workspace plans)",
+      "Did I note who has access in the tracker?"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "When unsure whether something is confidential, treat it as confidential and ask."
+    }
+   ],
+   "notes": "Use this checklist every time until it becomes automatic. First, confirm it is the right file; sharing last year's price list causes confusion. Second, ask whether you are sharing one file or a whole folder, because a folder shares everything in it. Third, check General access is Restricted for anything private. Fourth, choose the lowest role. Fifth, check the email address letter by letter; autocomplete can suggest a different person with a similar name. Sixth, on some Workspace plans you can set an access expiration date, which is useful for contractors and short projects. Finally, many VAs keep a simple access log in a sheet so the client knows who can open what. A real-world example: a real estate VA shares a closing folder with a buyer's agent and accidentally includes the seller's bank details. A ten-second check prevents that."
+  },
+  {
+   "layout": "content",
+   "kicker": "Sharing and Permissions",
+   "title": "More Sharing Settings",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "In the Share window, open the gear icon for extra settings:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Editors can change permissions and share: untick for sensitive files",
+      "Viewers and commenters can see the option to download, print, and copy: untick to discourage copying"
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      "Remove access: click the person's role, then Remove access",
+      "Review: open Share on key folders monthly and remove people who no longer need access"
+     ]
+    }
+   ],
+   "notes": "The Share window has a small gear icon with two useful settings. The first lets Editors change permissions and share. If you leave it on, any editor can invite anyone else, so the file can spread beyond your control. For sensitive files, turn it off, so only the owner controls sharing. The second controls whether viewers and commenters see the download, print and copy options. Turning it off makes casual copying harder, though it cannot stop someone from taking a screenshot, so it is not real protection for secrets. Equally important is removing access. When a freelancer finishes a project or an employee leaves, open the Share window on the folders they used, click their role and choose Remove access. Put a monthly access review on your calendar. Clients are often surprised and grateful when you find old contractors who could still see everything."
+  },
+  {
+   "layout": "content",
+   "kicker": "Sharing and Permissions",
+   "title": "Transferring Ownership",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Share, click the person's role dropdown, Transfer ownership",
+      "In personal Google accounts, the new owner must accept the request",
+      "In Workspace, ownership can usually only move to someone in the same organization",
+      "Files in a Shared drive have no single owner"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Before your contract ends: transfer ownership of every business file you created to the client."
+    }
+   ],
+   "notes": "Ownership matters because the owner has final control: they can delete the file and decide who has access. If you created files for a client in your own account, you are still the owner, even if the client is an editor. To fix this, open Share, find the client in the list, open the dropdown next to their role, and choose Transfer ownership. In personal Google accounts, the client receives a request and must accept it before ownership changes. In business Workspace accounts, ownership can usually only be transferred to someone inside the same organization, which is another reason to work inside the client's own account or Shared drive from the start. Make ownership transfer part of your offboarding checklist when a contract ends. A professional VA leaves the client with full control of their files, never stuck asking a former assistant for access."
+  },
+  {
+   "layout": "content",
+   "kicker": "Sharing and Permissions",
+   "title": "Version History and Trash",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Docs, Sheets, Slides",
+       "text": "File, Version history, See version history. Every change is saved automatically. You can name and restore versions."
+      },
+      {
+       "title": "Uploaded files (PDF, Word)",
+       "text": "Right-click, File information, Manage versions to upload a new version under the same link."
+      },
+      {
+       "title": "Trash",
+       "text": "Deleted files stay in Trash for 30 days, then are gone for good."
+      }
+     ]
+    }
+   ],
+   "notes": "Google saves Docs, Sheets and Slides automatically, and keeps a history of changes. Open File, Version history, See version history to see who changed what and when, and to restore an earlier version if something went wrong. You can also name a version, such as Sent to client 2026-12-09, so it is easy to find later. For uploaded files like PDFs or Word documents, use Manage versions, found under the file's information options, to upload an updated file that replaces the old one but keeps the same link. That way, people who already have the link always see the latest version; older uploaded versions are usually kept for a limited time unless you choose to keep them. Deleted files go to Trash and are removed permanently after 30 days. A common mistake is emptying Trash to tidy up, which removes the safety net."
+  },
+  {
+   "layout": "section",
+   "kicker": "Google Workspace Mastery",
+   "title": "Part 3: Collaborating in Docs",
+   "blocks": [],
+   "notes": "You already know how to format a document. Now let's learn how teams work together in Google Docs. Remote teams rarely sit in the same room, so they review and discuss documents through comments, assignments and suggestions right inside the file. When you use these features well, your client can review your work in minutes, and every decision is recorded in the document itself instead of being lost in chat messages."
+  },
+  {
+   "layout": "content",
+   "kicker": "Collaborating in Docs",
+   "title": "Comments",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Select text, then click the comment icon, or press Ctrl+Alt+M",
+      "Type @ and an email to notify someone",
+      "Reply to keep the discussion in one thread",
+      "Click the checkmark to Resolve when done",
+      "Open All comments (speech-bubble icon) to see open and resolved threads"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Write comments as clear questions: \"Should the price be $1,200 or $1,500? The quote email says $1,500.\""
+    }
+   ],
+   "notes": "Comments let people discuss a document without changing its text. Highlight a word or paragraph, then click the comment button or press Control plus Alt plus M. Type your comment and click Comment. If you type the at sign followed by a person's email or name, they get an email notification, which is how you get someone's attention. Others can reply in the same thread, so the whole conversation stays attached to that part of the document. When the issue is settled, click the checkmark to resolve it; the comment disappears from the margin but stays in the comment history. Good comments are specific and give context. Bad comments say things like: check this, or, wrong. A common mistake is resolving someone else's question without answering it. Only resolve a comment when the question has actually been answered or the change made."
+  },
+  {
+   "layout": "content",
+   "kicker": "Collaborating in Docs",
+   "title": "Assigning Comments as Tasks",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "In a comment, type @ and the person's email",
+      "Tick Assign to [name]",
+      "They receive an email and see it in their assigned list",
+      "When finished, they mark it done (resolve)"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Use assignments for real action items in proposals, SOPs and meeting notes, so nothing is lost in chat."
+    }
+   ],
+   "notes": "An assigned comment turns a comment into a task. When you mention someone with the at sign, Docs shows a checkbox to assign the comment to them. Tick it, and the person receives an email saying they have an action item in that document. When they finish, they mark it done, and you can see that it is completed. This is very useful in a remote team. Imagine you draft a proposal for a coaching client. You assign one comment to the coach: please confirm the program start date. You assign another to the designer: please add the logo here. Everyone knows exactly what they need to do, and you can check progress by opening the comments panel. A common mistake is assigning tasks to an email address outside the business without checking whether that person should have access to the document at all."
+  },
+  {
+   "layout": "content",
+   "kicker": "Collaborating in Docs",
+   "title": "Suggesting Mode",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Switch from Editing to Suggesting with the pencil-icon dropdown at the top right, or press Ctrl+Alt+Shift+X."
+    },
+    {
+     "type": "list",
+     "items": [
+      "Your changes appear in colour, with deletions crossed out",
+      "Each suggestion becomes a comment card with Accept and Reject",
+      "The document owner or editors decide what stays"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Use Suggesting whenever you edit someone else's writing. Never silently rewrite a client's document."
+    }
+   ],
+   "notes": "Suggesting mode is the Google Docs version of tracked changes. At the top right of the document there is a mode button that shows Editing, Suggesting or Viewing. Switch to Suggesting, and every change you make shows in colour, with deleted text crossed out, and a card appears in the margin. The owner can then accept or reject each suggestion, or all of them at once. Why is this important? Clients care about their own words, especially in contracts, website copy or emails to their customers. If you rewrite directly, they may not notice what changed, and that can damage trust or even introduce mistakes. In Suggesting mode, they see every change and stay in control. A common mistake is forgetting to switch back to Editing in your own documents, which leaves dozens of suggestions to accept. Check the mode button before you type."
+  },
+  {
+   "layout": "content",
+   "kicker": "Collaborating in Docs",
+   "title": "Version History in Docs",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "File, Version history, See version history, or Ctrl+Alt+Shift+H",
+      "Changes are grouped by time and coloured by person",
+      "Name a version: three-dot menu next to it, Name this version",
+      "Restore this version brings back an older copy; the newer version stays in history",
+      "Make a copy of an older version to compare side by side"
+     ]
+    }
+   ],
+   "notes": "Version history is your safety net in Docs. Open it from the File menu or with the keyboard shortcut. On the right you see a list of versions by date and time, and the changes made by each person are highlighted in their colour. You can name important versions, for example Approved by client, so you can find them quickly; there is also an option to show only named versions. If someone deletes a section by accident, open history, find the version before the mistake, and click Restore this version. Restoring does not erase the newer versions; they remain in the history, so you can always go back. You can also make a copy of an old version to compare. A common mistake is panicking and retyping lost work from memory, when version history could restore it exactly in seconds."
+  },
+  {
+   "layout": "section",
+   "kicker": "Google Workspace Mastery",
+   "title": "Part 4: Structure and Speed in Docs",
+   "blocks": [],
+   "notes": "Next we look at the features that make documents easier to navigate and faster to create. Long documents like standard operating procedures, onboarding guides and proposals become easy to use when they have proper headings and an outline. Templates and smart chips save time, and knowing how to convert between Google Docs, Microsoft Word and PDF lets you work with any client or partner. We will finish this part with the basics of electronic signatures."
+  },
+  {
+   "layout": "content",
+   "kicker": "Structure and Speed in Docs",
+   "title": "Headings and the Document Outline",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Apply styles from the style menu (Normal text, Title, Heading 1, 2, 3)",
+      "Shortcut: Ctrl+Alt+1, 2 or 3",
+      "Open the outline: View, Show outline, or the outline icon at the top left",
+      "Click a heading in the outline to jump to it",
+      "Insert, Table of contents builds one from your headings"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Bold text is not a heading. Only styled headings appear in the outline."
+    }
+   ],
+   "notes": "Headings are not just big bold text. When you apply a real heading style, from the style dropdown that usually says Normal text, Google Docs understands the structure of your document. Use Heading 1 for main sections, Heading 2 for subsections and Heading 3 below that. The document outline then lists every heading in a panel on the left, and clicking one jumps straight to that section. This turns a 20-page standard operating procedure into something your client can navigate in seconds. Headings also power the automatic table of contents, which you learned about in the Documents and Spreadsheets lesson. Long documents can also be split into tabs in the same left panel, each with its own headings. The common mistake is making text bold and larger by hand, so it looks like a heading but never appears in the outline."
+  },
+  {
+   "layout": "content",
+   "kicker": "Structure and Speed in Docs",
+   "title": "Templates",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Start one: File, New, From template, or the Template gallery",
+      "Business Workspace accounts may have a gallery with the company's own templates",
+      "Make your own: a clean master Doc in a Templates folder, used only through File, Make a copy",
+      "Mark placeholders clearly: [CLIENT NAME], [DATE]"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Examples: proposal, meeting notes, SOP, onboarding checklist, weekly report."
+    }
+   ],
+   "notes": "Templates help you create consistent documents quickly. Google Docs has a template gallery with designs for letters, resumes, proposals, meeting notes and more. Business Workspace accounts may also have a section with the company's own approved templates. In practice, many VAs keep their own master templates in a Templates folder in the client's Drive: a weekly report, a proposal, a standard operating procedure layout. The golden rule is never to type directly into the master. Always use File, Make a copy, rename the copy using your naming convention, and fill that in. Use clear placeholders in square brackets, like [CLIENT NAME], and search for the opening bracket before sending, to catch any you missed. A common mistake is editing the master by accident, so the next document starts with the last client's details. Setting the master to View only for others helps prevent this."
+  },
+  {
+   "layout": "content",
+   "kicker": "Structure and Speed in Docs",
+   "title": "Smart Chips and Building Blocks",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Type @ in a Doc to insert a chip",
+      "People chips: name and email, with a hover card",
+      "File chips: link to a Drive file with a preview",
+      "Date chips: click to pick a date",
+      "Dropdown chips: status like Not started, In progress, Done",
+      "Calendar event chips and meeting notes"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Smart chips keep documents current: a file chip always points to the live file, not a copy."
+    }
+   ],
+   "notes": "Smart chips are small interactive elements you add by typing the at sign in a document. A people chip shows a person's name, and hovering over it shows their email and options to contact them. A file chip links to another Drive file and shows a preview when hovered, which is much tidier than pasting long links. Date chips let you click and choose a date. Dropdown chips let you add a status, such as In progress or Done, which is great for task lists inside a document. Typing at sign followed by meeting notes can create a notes layout linked to a calendar event, with the attendees filled in. For example, in a weekly report for an e-commerce client, you can list each task with a people chip for who owns it, a dropdown for status, and a file chip for the related spreadsheet."
+  },
+  {
+   "layout": "content",
+   "kicker": "Structure and Speed in Docs",
+   "title": "Converting to and from Word and PDF",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Docs to Word or PDF",
+       "text": "File, Download, Microsoft Word (.docx) or PDF Document (.pdf)."
+      },
+      {
+       "title": "Word to Docs",
+       "text": "Open the .docx in Drive and edit it directly, or File, Save as Google Docs to convert."
+      },
+      {
+       "title": "PDF to Docs",
+       "text": "Right-click the PDF in Drive, Open with, Google Docs. Check formatting carefully."
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Send final, signed or official documents as PDF. Send editable drafts as Word or a shared Doc."
+    }
+   ],
+   "notes": "Your clients and their partners will not all use Google. You need to move smoothly between formats. To send a Google Doc to someone who uses Microsoft Word, choose File, Download, Microsoft Word. For a final version that should not be changed, such as an invoice or a signed agreement, download as PDF. When someone sends you a Word file, you can open it from Drive and edit it in Office editing mode, keeping it as a Word file, or use File, Save as Google Docs to create a Google version. You can even open a PDF with Google Docs to turn it into editable text, but tables and layouts often break, so check carefully. A common mistake is converting a client's Word contract to Google Docs and sending it back with changed formatting. If the client works in Word, keep the file in Word format."
+  },
+  {
+   "layout": "content",
+   "kicker": "Structure and Speed in Docs",
+   "title": "E-Signature Basics",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Some Google Workspace plans include eSignature in Docs and for PDFs in Drive",
+      "Add signature, initials, name and date fields, then request signatures by email",
+      "Many businesses use a dedicated e-signature service instead; follow the client's tool",
+      "The completed, signed copy is saved as a PDF"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "You prepare and send documents for signature. You never sign on anyone's behalf."
+    }
+   ],
+   "notes": "Electronic signatures are now normal for U.S. business documents such as service agreements, rental forms and engagement letters. On some Google Workspace plans, Google Docs and Drive include an eSignature feature: you add fields for signature, initials, name and date, enter the signers' email addresses, and send a request. When everyone has signed, a completed PDF is saved to Drive. Many businesses use a separate e-signature service instead, so always use the tool your client already uses, and learn it from their instructions. Your role as a VA is to prepare the document, place fields correctly, send it to the right people, track who has signed, follow up politely, and file the signed copy using your naming convention. The rule on this slide is firm: never sign anything on behalf of your client or anyone else, even if asked casually."
+  },
+  {
+   "layout": "section",
+   "kicker": "Google Workspace Mastery",
+   "title": "Part 5: Google Slides Basics",
+   "blocks": [],
+   "notes": "Finally, a quick introduction to Google Slides. Clients ask VAs to make or update presentations more often than you might expect: a sales pitch, a listing presentation for a home seller, a course module for a coach, or a monthly report for a business owner. You do not need to be a designer. You need to produce clean, consistent slides that are easy to read, using the same Drive, sharing and comment skills you just learned."
+  },
+  {
+   "layout": "content",
+   "kicker": "Google Slides Basics",
+   "title": "Slides: Themes and Layouts",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Create: New, Google Slides, then choose a theme",
+      "Slide, Apply layout: Title, Title and body, Section header, and more",
+      "Edit the master: Slide, Edit theme, to change fonts and colours once for all slides",
+      "Insert: images, shapes, tables, charts linked from Sheets"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Consistency wins: one theme, two fonts at most, the client's brand colours."
+    }
+   ],
+   "notes": "In Google Slides, a theme controls fonts, colours and backgrounds for the whole presentation. Pick one when you start, or apply the client's branded template if they have one. Each slide uses a layout, such as Title slide or Title and body; choose the layout instead of drawing your own text boxes, so everything lines up. To change the style of every slide at once, use Slide, Edit theme, which opens the master and layouts. Charts inserted from Google Sheets stay linked, so you can click Update when the numbers change, which is perfect for monthly reports. The common beginner mistake is designing each slide differently, with new fonts and colours, so the deck looks messy. Another is changing the font on every slide by hand instead of once in the theme. Keep it simple and consistent."
+  },
+  {
+   "layout": "content",
+   "kicker": "Google Slides Basics",
+   "title": "Slides: Build, Present, Share",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "One idea per slide; short phrases, not paragraphs",
+      "Put details in speaker notes (below each slide)",
+      "Present with Slideshow; Presenter view shows your notes and a timer",
+      "Share for review with Commenter access",
+      "Download as PDF or PowerPoint (.pptx) when needed"
+     ]
+    }
+   ],
+   "notes": "A good slide has one main idea and a few short points. Long paragraphs belong in the speaker notes, the box under each slide, where the presenter can read them. When it is time to present, click Slideshow; the Presenter view option shows the notes, the next slide and a timer on the presenter's screen while the audience sees only the slide. To get feedback, share the deck with Commenter access, and use comments and assignments exactly as in Docs. If the client needs to present from Microsoft PowerPoint or send a handout, use File, Download as PowerPoint or PDF. A practical example: a real estate agent asks for a listing presentation. You build it from their template, add the property photos and price, put talking points in the notes, and share it for review. A common mistake is packing ten bullet points onto one slide."
+  },
+  {
+   "layout": "content",
+   "kicker": "Google Workspace Mastery",
+   "title": "Practice Activity",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Use your own Google account. Set up Drive for a pretend U.S. online store."
+    },
+    {
+     "type": "list",
+     "items": [
+      "Create five numbered top-level folders and a Read Me with your naming convention",
+      "Upload or create three files named with YYYY-MM-DD dates",
+      "Share one file with a second email as Commenter, General access Restricted",
+      "Add a shortcut to one file in a second folder",
+      "In a Doc: use Heading 1 and 2, one assigned comment, two suggestions, and a named version",
+      "Make a 4-slide Slides deck with speaker notes; download it as PDF"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Done when: someone else could find any file in under a minute, and nothing is set to Anyone with the link."
+    }
+   ],
+   "notes": "Now practise on your own. Use your personal Google account and a second email address of your own to act as the client. Imagine you are setting up Drive for a small U.S. online store that sells home goods. First, create five numbered top-level folders, such as Admin, Products, Suppliers, Orders and Marketing, and write a short Read Me document explaining your naming convention. Second, create or upload three files with year-first dates in their names. Third, share one file with your second email as Commenter and check General access is Restricted. Fourth, add a shortcut to a file in a second folder. Fifth, in a Doc, use proper headings, assign a comment, make suggestions, and name a version. Finally, build a short Slides deck with notes and download it as a PDF. You are done when the checklist on the slide is true."
+  },
+  {
+   "layout": "content",
+   "kicker": "Google Workspace Mastery",
+   "title": "Self-Check",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "1. Why should business files live in a Shared drive rather than a VA's My Drive?",
+      "2. Write a file name for a proposal draft sent to client Patel on 5 January 2027.",
+      "3. What is the risk of Anyone with the link on a customer list?",
+      "4. Which role lets someone comment but not edit?",
+      "5. How do you edit a client's text so they can approve each change?",
+      "6. How do you get back a paragraph someone deleted yesterday?"
+     ]
+    }
+   ],
+   "notes": "Try to answer each question before reading on. One: files in a Shared drive belong to the organization, so they stay when people leave; files in a VA's My Drive are owned by the VA and could be lost. Two: something like 2027-01-05 - Patel - Proposal - DRAFT, with the date written year first. Three: anyone who gets the link, including through a forwarded email, can open it without signing in, so the business loses control of private customer data. Four: Commenter. Five: switch to Suggesting mode, so each change can be accepted or rejected. Six: open File, Version history, See version history, find the version before the deletion and restore it or copy the paragraph back. If you missed any, revisit that part of the lesson and repeat the matching step of the practice activity."
+  },
+  {
+   "layout": "content",
+   "kicker": "Google Workspace Mastery",
+   "title": "Key Takeaways",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Keep business files in the client's Shared drive or account, not yours",
+      "Shallow numbered folders plus YYYY-MM-DD file names make everything findable",
+      "Share with the lowest role; keep confidential files Restricted",
+      "Shortcuts, not copies; version history, not retyping",
+      "Comment, assign and suggest instead of silently rewriting",
+      "Headings, templates and smart chips make Docs fast and navigable",
+      "Never sign on anyone's behalf"
+     ]
+    }
+   ],
+   "notes": "Here is what to remember. Business files belong in the client's Shared drive or the client's own account, and you transfer ownership of anything you created before you leave. A shallow, numbered folder structure and year-first file names make finding things easy for the whole team. Sharing is a security decision: use the lowest role, keep anything confidential Restricted, and review access regularly. Use shortcuts instead of duplicate copies, and use version history instead of retyping lost work. In Docs, comments, assignments and suggesting mode keep the client in control of their words. Headings, templates and smart chips make you faster and your documents easier to use. And for e-signatures, you prepare and track, but you never sign for anyone. In VA Foundations 4 we finish the module with Sheets, Forms and Meet."
+  },
+  {
+   "layout": "section",
+   "kicker": "Google Workspace Mastery",
+   "title": "Thank You",
+   "blocks": [],
+   "notes": "Thank you for completing VA Foundations 3: Drive, Docs and Sharing. You can now build a clean, safe file system for a client and collaborate in Docs and Slides like an experienced remote professional. Before moving on, finish the practice activity and keep those practice files, because you will link to them from a spreadsheet tracker in the next lesson. See you in VA Foundations 4, where we cover Google Sheets, Forms and Meet."
+  }
+ ]
+}

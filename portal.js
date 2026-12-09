@@ -1007,7 +1007,7 @@ const ApprovalPopup = (() => {
 
     function row(u) {
         const when = u.createdAt ? new Date(String(u.createdAt).replace(' ', 'T') + (/[zZ]|[+-]\d\d:?\d\d$/.test(u.createdAt) ? '' : 'Z')).toLocaleString() : 'recently';
-        const tag = u.userType === 'Admin' ? '<span class="lap-tag">Admin / Trainer</span>' : '';
+        const tag = u.userType === 'Admin' ? '<span class="lap-tag">Admin</span>' : '';
         return `<div class="lap-row" data-id="${esc(u.id)}" data-type="${esc(u.userType)}">
   <div class="lap-who"><b>${esc(u.fullName || '(no name)')}${tag}</b><span>${esc(u.email)}</span><span>Registered ${esc(when)}</span></div>
   <div class="lap-btns"><button type="button" class="lap-no" data-act="Rejected">✕ Decline</button><button type="button" class="lap-ok" data-act="Approved">✓ Approve</button></div>

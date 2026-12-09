@@ -604,6 +604,8 @@
     .tp-emblem { flex: none; width: 64px; height: 64px; border-radius: 16px; display: grid; place-items: center; background: #fff; box-shadow: inset 0 0 0 3px var(--tk, var(--tvc-lilac, #b8a5ff)); }
     .tp-emblem img { width: 40px; height: 40px; }
     .tp-title { margin: 4px 0 0; font-family: var(--font-display, inherit); font-size: clamp(24px, 2.4vw, 34px); font-weight: 700; letter-spacing: -.025em; line-height: 1.1; color: #fff; }
+    .tp-title { overflow-wrap: normal; word-break: normal; hyphens: manual; }   /* never split a word ("Communicati-on") */
+    @media (max-width: 480px) { .tp-title { font-size: 21px; } .tp-head { gap: 10px; } .tp-emblem { width: 44px !important; height: 44px !important; } }
     .tp-chip { flex: none; padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
     .tp-chip.open { background: var(--tvc-ok-soft, #dcfce7); color: var(--tvc-ok, #15803d); }
     .tp-chip.locked { background: var(--tvc-gold, #f5b915); color: var(--tvc-ink, #0f1b4d); }
@@ -724,12 +726,12 @@
     </a>
     <a class="sim-banner" id="ring-banner" href="/api/launch?tool=ringchannel" target="_blank" rel="noopener">
         <span class="sim-banner-ic"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21.5 16.6v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 1.6 3.9 2 2 0 0 1 3.6 1.7h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L7.6 9.6a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></span>
-        <span class="sim-banner-tx" title="Mock calls on your training phone, with your trainer or a 🤖 AI caller: it rings, you answer, take the note, and the call is recorded and reviewed. Reception, Calendar and Intake. Use a headset. You are signed in from the Portal."><b>RING CIRCLE</b></span>
+        <span class="sim-banner-tx" title="Mock calls on your training phone, with a 🤖 AI caller: it rings, you answer, take the note, and the call is recorded and reviewed. Reception, Calendar and Intake. Use a headset. You are signed in from the Portal."><b>RING CIRCLE</b></span>
         <span class="sim-banner-go">Open →</span>
     </a>
     <a class="sim-banner" id="cms-banner" href="/api/launch?tool=cms" target="_blank" rel="noopener">
         <span class="sim-banner-ic"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7"/><path d="M3 12.5h18"/></svg></span>
-        <span class="sim-banner-tx" title="CASEVINE, the practice CMS every program uses: mock case files, the scored Front Desk Drill and your own practice cases. You are signed in from the Portal; your work is saved for your trainer."><b>CASEVINE</b></span>
+        <span class="sim-banner-tx" title="CASEVINE, the practice CMS every program uses: mock case files, the scored Front Desk Drill and your own practice cases. You are signed in from the Portal; your work is saved to your account."><b>CASEVINE</b></span>
         <span class="sim-banner-go">Open →</span>
     </a>
     </div>
@@ -778,6 +780,7 @@
     // Every card ends in "Track" (was "Playbook", and "Training" before that); the
     // section badges above them say Playbooks.
     const PROGRAM_NAMES = {
+        'VA FOUNDATIONS': 'VA Foundational Suite',   // the general beginner Suite (any niche); STANDARD TRAINING is the personal-injury one
         'STANDARD TRAINING': 'Legal VA Foundational Suite',
         // The live topics table still carries the old "CM Training" / "Revised CM Training"
         // from before the rename; these put the full names on the cards without a migration.
@@ -813,7 +816,7 @@
     // 🎨 Each track's identity on the Virtual Circle Training Hub: [emblem, colour]. The colours are dark enough to read as text
     // on the white card (the name is drawn in its track's colour, with a light shimmer passing over it).
     const TRACK_LOOK = {
-        'STANDARD TRAINING': ['🧭', '#1c37b4'], 'LIEN NEGOTIATION': ['🤝', '#b45309'], 'MEDSUM AND DEMAND': ['🩺', '#be123c'],
+        'VA FOUNDATIONS': ['🌱', '#0f766e'], 'STANDARD TRAINING': ['🧭', '#1c37b4'], 'LIEN NEGOTIATION': ['🤝', '#b45309'], 'MEDSUM AND DEMAND': ['🩺', '#be123c'],
         'CM TRAINING': ['🗂', '#0f766e'], 'REVISED CM TRAINING': ['🗂', '#0f766e'], 'PROPERTY DAMAGE': ['🏠', '#5b3fc4'],
         'HEALTH SUBRO': ['💊', '#7e22ce'], 'LIEN VERIFICATION': ['🔎', '#0369a1'], 'SETTLEMENTS CLOSING': ['💰', '#15803d'],
         'LITIGATION': ['⚖️', '#334155'], 'MASS TORT': ['🏭', '#9f1239'], 'BUSINESS LAW': ['💼', '#1e40af'],
@@ -840,6 +843,7 @@
     // Not in TOPIC_SEQUENCE: free programs aren't gated behind progression.
     // It opens once it is in functions/_programs.js and launch.js (its own site).
     const EXTRA_PROGRAMS = [
+        { key: 'VA FOUNDATIONS', name: 'VA Foundational Suite', sort_order: 0 },
         { key: 'FREE UPSKILL PROGRAMS', name: 'Communication Mastery Suite', sort_order: 0 },
         { key: 'LIEN NEGOTIATION', name: 'Lien Negotiator Suite', sort_order: 13 },
         { key: 'SETTLEMENTS CLOSING', name: 'Closing Specialist Suite', sort_order: 13 },
@@ -896,7 +900,7 @@
     // Resources) is reference material, not a gated training — always
     // freely requestable regardless of progression.
     const TOPIC_SEQUENCE = [
-        'STANDARD TRAINING', 'LITIGATION', 'MEDSUM AND DEMAND', 'CM TRAINING',
+        'VA FOUNDATIONS', 'STANDARD TRAINING', 'LITIGATION', 'MEDSUM AND DEMAND', 'CM TRAINING',
         'EA  PA TRAINING-OUTSOURCED MANP', 'REVISED EA PA TRAINING', 'REVISED CM TRAINING',
         'BUSINESS LAW', 'ESTATE PLANNING', 'FAMILY LAW',
         'HEALTH SUBRO', 'IMMIGRATION LAW', 'INTELLECTUAL PROPERTY LAW', 'LIEN VERIFICATION', 'LIEN NEGOTIATION', 'SETTLEMENTS CLOSING',
@@ -1113,7 +1117,7 @@
             const big = k ? `<span class="tk-big" aria-hidden="true">${emblem(k[0])}</span>` : '';
             const line = k ? `<span class="tk-name">${escapeHtml(t.name)}</span>` : escapeHtml(t.name);
             // the Free Upskill badge goes in the bottom row (.has-free), just before the status and the action
-            return big + `<h3>${line}</h3>` + (PINNED_PROGRAMS.includes(t.key) ? '<span class="topic-free">Free Upskill</span>' : ''); };
+            return big + `<h3>${line}</h3>` + (PINNED_PROGRAMS.includes(t.key) ? '<span class="topic-free">1 free lesson</span>' : ''); };
         const cardFor = (t) => {
             if (PORTAL_TOOLS[t.key]) return toolCard(t);
             const built = SSO_PROGRAMS.includes(t.key);
@@ -1141,7 +1145,7 @@
             } else if (status === 'pending') {
                 actionHtml = `<span class="topic-action-btn disabled">Awaiting Admin Approval</span>`;
             } else if (status.startsWith('suspended')) {   // ⏸ an admin paused it (Program Access → Suspend): no asking again until restored
-                actionHtml = `<span class="topic-action-btn disabled" title="Your trainer suspended your access for now">Suspended: talk to your trainer</span>`;
+                actionHtml = `<span class="topic-action-btn disabled" title="Your access is paused for now">Paused: contact us</span>`;
             } else {
                 // not requested yet, or denied: (re)request it
                 actionHtml = `<button class="topic-action-btn request" onclick="requestTopicAccess('${escapeHtml(t.key)}')">Request Access</button>`;
@@ -1167,7 +1171,7 @@
     // it, so the whole Training Hub is one screen. A training is unlocked for a subscriber once an admin approves it (after they paid
     // through its payment link, topics.payment_url); free ones are open. Its lessons are written out on lesson cards (lessons.js), and
     // the server keeps a locked training's lessons closed too (functions/_paywall.js).
-    const FREE_TRACKS = PINNED_PROGRAMS;
+    const FREE_TRACKS = [];   // no whole training is free: the free tier is one lesson (index.json "free", functions/_paywall.js)
     let __pick = null;
     try { __pick = localStorage.getItem('tvc_pick') || null; } catch (e) { /* no storage: start on the first training */ }
     function pickerState(session, t) {
@@ -1185,7 +1189,8 @@
     // 💳 single-lesson and Full Suite unlocks (/api/unlocks): fetched once per visit for a signed-in subscriber
     let __ul = null, __ulLoading = false, __certs = {};
     const suiteStatus = () => String((__ul && __ul.suite && __ul.suite.status) || '').toLowerCase();
-    const lessonStatus = (slug) => String((__ul && __ul.lessons && __ul.lessons[slug]) || '').toLowerCase();
+    const isFreeLesson = (slug) => Object.values(TRACK_DECKS).some(a => a.some(d => d.slug === slug && d.free));
+    const lessonStatus = (slug) => isFreeLesson(slug) ? 'approved' : String((__ul && __ul.lessons && __ul.lessons[slug]) || '').toLowerCase();
     async function loadUnlocks(session) {
         if (__ul || __ulLoading || !session || session.userType === 'Public') return;
         __ulLoading = true;
@@ -1274,13 +1279,13 @@
             window.__myLessons = mine;
             if (decks.length) actions.push(s.unlocked
                 ? `<button type="button" class="tp-btn gold" onclick="VCLessons.open('${k}', '${name}')">Read the lessons &rarr;</button>`
-                : mine.length ? `<button type="button" class="tp-btn gold" onclick="VCLessons.open('${k}', '${name}', window.__myLessons)">Read my ${mine.length} free preview${mine.length > 1 ? 's' : ''} &rarr;</button>`
+                : mine.length ? `<button type="button" class="tp-btn gold" onclick="VCLessons.open('${k}', '${name}', window.__myLessons)">${mine.every(isFreeLesson) ? 'Read the free lesson' : `Read my ${mine.length} open lesson${mine.length > 1 ? 's' : ''}`} &rarr;</button>`
                 : `<span class="tp-btn off" aria-disabled="true">Lessons locked</span>`);
             if (built && s.unlocked && (s.isAdmin || s.suite || s.st === 'approved' || s.st === 'passed')) actions.push(`<a class="tp-btn blue" href="${programHref(t.key)}" target="_blank" rel="noopener">Enter program &rarr;</a>`);
             if (built && s.free && !s.isAdmin && s.st !== 'approved' && s.st !== 'passed' && s.st !== 'pending') actions.push(`<button type="button" class="tp-btn blue" onclick="requestTopicAccess('${k}')">Join the program (free)</button>`);
             if (!s.unlocked && !s.free) {
                 if (s.st === 'pending') actions.push(`<span class="tp-btn off">Payment being confirmed</span>`);
-                else if (s.st.startsWith('suspended')) actions.push(`<span class="tp-btn off">Suspended: talk to your trainer</span>`);
+                else if (s.st.startsWith('suspended')) actions.push(`<span class="tp-btn off">Paused: contact us</span>`);
                 else if (coPrice('topic:' + t.key)) {
                     actions.push(coPending('topic:' + t.key) ? `<span class="tp-btn off">Payment being confirmed</span>`
                         : `<button type="button" class="tp-btn gold" onclick="VCCheckout.open('topic:${k}', '${name}', afterCheckout)">Unlock the whole Suite · ${VCCheckout.labelHtml('topic:' + t.key)}</button>`);
@@ -1296,7 +1301,8 @@
             : s.unlocked ? (s.free ? 'Free for every subscriber.' : 'Unlocked for you.')
             : s.st === 'pending' ? 'Thanks! Your unlock request is with an admin, who checks the payment and opens it for you.'
             : s.st === 'denied' ? 'Your last unlock request was not approved. Pay through the link, then ask again.'
-            : pay ? 'Pay through the secure link, then press “I’ve paid” and an admin unlocks it for you.' : 'This training is by subscription. Contact your trainer to subscribe.';
+            : coPrice('topic:' + t.key) ? (decks.some(d => d.free) ? 'One lesson is free. Unlock the Suite once to read every lesson, at your own pace.' : 'Unlock the Suite once to read every lesson, at your own pace.')
+            : pay ? 'Pay through the secure link, then press “I’ve paid” and an admin unlocks it for you.' : 'This Suite is by subscription. Contact us to subscribe.';
         box.innerHTML = `
             <div class="tp-head" style="${look ? `--tk:${escapeHtml(look[1])}` : ''}">
                 <span class="tp-emblem" aria-hidden="true">${look ? emblem(look[0]) : ''}</span>
@@ -1357,6 +1363,7 @@
 
     // The cards are grouped by practice area: everything personal injury is in one place.
     const TOPIC_GROUPS = [
+        { title: 'Start Here: VA Foundations', note: '', keys: ['VA FOUNDATIONS'] },   // the general beginner Suite, for any niche
         { title: 'Personal Injury Mastery', note: '',
           keys: ['STANDARD TRAINING', 'LIEN NEGOTIATION', 'MEDSUM AND DEMAND', 'CM TRAINING', 'PROPERTY DAMAGE', 'HEALTH SUBRO', 'LIEN VERIFICATION', 'SETTLEMENTS CLOSING'] },
         { title: 'Cross-Practice Legal VA Mastery', note: '',

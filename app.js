@@ -470,7 +470,7 @@ function renderRegistrations() {
                 <thead><tr><th>#</th><th style="width:22%;">Name</th><th>Username</th><th>Email</th><th>Registered</th><th style="text-align:right;">Decision</th></tr></thead>
                 <tbody>${users.map(row).join('')}</tbody></table></div></details>`;
     container.innerHTML = `<div class="pa-toolbar"><button class="btn-ghost" onclick="paExpandAll(true, 'registrations-list')">Expand all</button><button class="btn-ghost" onclick="paExpandAll(false, 'registrations-list')">Collapse all</button></div>`
-        + (trainers.length ? section('reg:trainers', '🧑‍🏫 Trainer registrations', 'pa-trainers', trainers, '') : '')
+        + (trainers.length ? section('reg:trainers', '🧑‍🏫 Admin registrations', 'pa-trainers', trainers, '') : '')
         + (trainees.length ? section('reg:trainees', '🎓 Trainee registrations', '', trainees, 'self-paced: starts on approval') : '');
 }
 
@@ -525,7 +525,7 @@ function renderUsersList() {
             <summary><span class="pa-caret" aria-hidden="true">▶</span><span class="pa-title">${escapeHtml(title)}</span>
                 <span class="pa-chip">${users.length} ${users.length === 1 ? 'login' : 'logins'}</span>${chip(users.length - sus, 'active', 'ok')}${chip(sus, 'suspended', 'bad')}</summary>
             <div class="mc-table-wrap pa-table-wrap"><table class="mc-table pa-table">
-                <thead><tr><th style="width:26%;">${isTrainer ? 'Trainer' : 'Trainee'}</th><th>Username</th><th>Email</th><th>Status</th><th style="text-align:right;">Actions</th></tr></thead>
+                <thead><tr><th style="width:26%;">${isTrainer ? 'Admin' : 'Trainee'}</th><th>Username</th><th>Email</th><th>Status</th><th style="text-align:right;">Actions</th></tr></thead>
                 <tbody>${users.map(u => renderUserRow(u, isTrainer)).join('')}</tbody></table></div></details>`;
     };
 
@@ -534,7 +534,7 @@ function renderUsersList() {
     container.innerHTML = search
         + ((!admins.length && !trainees.length) ? '<p class="pa-empty">No accounts match.</p>' : toolbar
             + (trainees.length ? section('users:trainees', '🎓 Trainees', '', trainees, false, true) : '')
-            + (admins.length ? section('users:trainers', '🧑‍🏫 Trainers', 'pa-trainers', admins, true, false) : ''));   // trainers below the trainees: rarely needed day to day
+            + (admins.length ? section('users:trainers', '🧑‍🏫 Admins', 'pa-trainers', admins, true, false) : ''));   // trainers below the trainees: rarely needed day to day
 }
 
 // =========================================================
@@ -668,11 +668,11 @@ function renderMonitoring(rows) {
             <summary><span class="pa-caret" aria-hidden="true">▶</span><span class="pa-title">${escapeHtml(title)}</span>
                 ${on ? `<span class="pa-chip ok">${on} online</span>` : ''}${away ? `<span class="pa-chip warn">${away} away</span>` : ''}</summary>
             <div class="mc-table-wrap pa-table-wrap"><table class="mc-table pa-table">
-                <thead><tr><th style="width:24%;">${isTrainer ? 'Trainer' : 'Trainee'}</th><th>Username</th><th>Currently viewing</th><th>Status</th><th>Last seen</th></tr></thead>
+                <thead><tr><th style="width:24%;">${isTrainer ? 'Admin' : 'Trainee'}</th><th>Username</th><th>Currently viewing</th><th>Status</th><th>Last seen</th></tr></thead>
                 <tbody>${list.map(r => row(r, isTrainer)).join('')}</tbody></table></div></details>`;
     };
     container.innerHTML = toolbar
-        + (trainers.length ? section('mon:trainers', '🧑‍🏫 Trainers', 'pa-trainers', trainers, true) : '')
+        + (trainers.length ? section('mon:trainers', '🧑‍🏫 Admins', 'pa-trainers', trainers, true) : '')
         + (trainees.length ? section('mon:trainees', '🎓 Trainees', '', trainees, false) : '');
 }
 
@@ -932,10 +932,10 @@ function logSectionsHtml(prefix, placed, searching, counts) {
             <summary><span class="pa-caret" aria-hidden="true">▶</span><span class="pa-title">${escapeHtml(title)}</span>
                 <span class="pa-chip">${g.items.length} ${g.items.length === 1 ? 'event' : 'events'}</span>${chips}<span class="pa-chip">latest ${formatLogTimestamp(g.items[0].row.timestamp)}</span></summary>
             <div class="mc-table-wrap pa-table-wrap"><table class="mc-table pa-table sl-table">
-                <thead><tr><th style="width:18%;">When</th><th style="width:22%;">${cls === 'pa-trainers' ? 'Trainer' : 'Who'}</th><th style="width:26%;">Event</th><th>Details</th></tr></thead>
+                <thead><tr><th style="width:18%;">When</th><th style="width:22%;">${cls === 'pa-trainers' ? 'Admin' : 'Who'}</th><th style="width:26%;">Event</th><th>Details</th></tr></thead>
                 <tbody>${g.items.map(row).join('')}</tbody></table></div></details>`;
     };
-    return (trainers ? section(prefix + 'trainers', '🧑‍🏫 Trainers', 'pa-trainers', trainers, true) : '')
+    return (trainers ? section(prefix + 'trainers', '🧑‍🏫 Admins', 'pa-trainers', trainers, true) : '')
         + (trainees ? section(prefix + 'trainees', '🎓 Trainees', '', trainees, true) : '')
         + (gone ? section(prefix + 'gone', '🗂 Accounts no longer listed', 'sl-gone', gone, false) : '');
 }
@@ -968,8 +968,8 @@ function serverLogEvent(row) {
     switch (row.action) {
         case 'login': return E('🔓', 'Logged in', 'ok', by);
         case 'logout': return E('🔒', 'Logged out', 'muted', row.sessionDurationSeconds != null ? 'Session length: ' + formatDuration(row.sessionDurationSeconds) : '');
-        case 'register': return E('📝', 'Registered', 'info', d.userType === 'Admin' ? 'as Admin / Trainer' : d.userType ? 'as ' + d.userType : '');
-        case 'create-user': return E('➕', 'Created an account', 'info', [target, d.userType === 'Admin' ? 'Admin / Trainer' : d.userType].filter(Boolean).join(' · '));
+        case 'register': return E('📝', 'Registered', 'info', d.userType === 'Admin' ? 'as Admin' : d.userType ? 'as ' + d.userType : '');
+        case 'create-user': return E('➕', 'Created an account', 'info', [target, d.userType].filter(Boolean).join(' · '));
         case 'update-status': return E(d.newStatus === 'Approved' ? '✅' : '✖️', d.newStatus === 'Approved' ? 'Approved a registration' : 'Rejected a registration', d.newStatus === 'Approved' ? 'ok' : 'bad', target);
         case 'update-user': return E('✏️', 'Edited an account', 'info', [target, Array.isArray(d.changed) && d.changed.length ? 'changed ' + d.changed.join(', ') : ''].filter(Boolean).join(' · '));
         case 'update-access': return E(d.newStatus === 'Suspended' ? '⏸️' : '▶️', d.newStatus === 'Suspended' ? 'Suspended an account' : 'Restored an account', d.newStatus === 'Suspended' ? 'warn' : 'ok', target);
@@ -3095,7 +3095,7 @@ function renderProgramAccess() {
     const trainers = active.filter(u => u.userType === 'Admin' && match(u)).sort(byName);
     const trainees = active.filter(u => u.userType === 'Trainee' && match(u));
     const batches = trainees.length ? [{ key: 'trainees', users: trainees }] : [];   // one section: every trainee, by name
-    if (!trainers.length && !batches.length) { box.innerHTML = '<p class="pa-empty">No trainees or trainers match.</p>'; return; }
+    if (!trainers.length && !batches.length) { box.innerHTML = '<p class="pa-empty">No trainees or admins match.</p>'; return; }
 
     const status = (u, key) => { const r = __paAccess.find(a => a.trainee_username === u.username && a.topic_key === key); return r ? r.status : ''; };
     const btn = (cls, label, u, key, action) => `<button class="${cls}" onclick="paSet('${escapeHtml(u.username)}','${escapeHtml(key)}','${action}')">${label}</button>`;
@@ -3136,10 +3136,10 @@ function renderProgramAccess() {
                 <tbody>${g.users.sort(byName).map(traineeRows).join('')}</tbody></table></div></details>`;
     };
     const trainerSection = trainers.length ? `<details class="pa-batch pa-trainers" data-key="trainers" ontoggle="paToggle(this)"${isOpen('trainers', false) ? ' open' : ''}>
-            <summary><span class="pa-caret" aria-hidden="true">▶</span><span class="pa-title">🧑‍🏫 Trainers</span>
-                <span class="pa-chip">${trainers.length} ${trainers.length === 1 ? 'trainer' : 'trainers'}</span><span class="pa-chip sus">every program, no grant needed</span></summary>
+            <summary><span class="pa-caret" aria-hidden="true">▶</span><span class="pa-title">🧑‍🏫 Admins</span>
+                <span class="pa-chip">${trainers.length} ${trainers.length === 1 ? 'admin' : 'admins'}</span><span class="pa-chip sus">every program, no grant needed</span></summary>
             <div class="mc-table-wrap pa-table-wrap"><table class="mc-table pa-table">
-                <thead><tr><th style="width:30%;">Trainer</th><th>Username</th><th>Email</th><th>Program access</th></tr></thead>
+                <thead><tr><th style="width:30%;">Admin</th><th>Username</th><th>Email</th><th>Program access</th></tr></thead>
                 <tbody>${trainers.map(u => `<tr><td class="pa-who"><div class="pa-name">${escapeHtml(u.fullName)}</div></td><td>${escapeHtml(u.username)}</td><td class="mc-sub">${escapeHtml(u.email || '')}</td><td>${u.status === 'Suspended' ? '<span class="mc-pill suspended">account suspended</span>' : '<span class="mc-pill approved">All programs</span>'}</td></tr>`).join('')}</tbody></table></div></details>` : '';
     box.innerHTML = `<div class="pa-toolbar"><button class="btn-ghost" onclick="paExpandAll(true)">Expand all</button><button class="btn-ghost" onclick="paExpandAll(false)">Collapse all</button></div>`
         + batches.map(batchSection).join('');   // no Trainers section here: trainers need no grants, and they are listed once, under 👥 Accounts (the Users list)
@@ -3265,7 +3265,7 @@ function openCreateUser() {
         <label style="display:block;font-size:10.5px;font-weight:800;text-transform:uppercase;color:#64748b;margin:10px 0 4px;">Account type</label>
         <select id="cu-usertype" onchange="onCreateUserTypeChange()" style="width:100%;padding:9px 10px;border:1px solid #e2e8f0;border-radius:6px;font-size:13px;">
             <option value="Trainee" selected>Trainee</option>
-            <option value="Admin">Admin / Trainer</option>
+            <option value="Admin">Admin</option>
         </select>
         ${f('first', 'First name')}${f('mi', 'Middle initial (optional)')}${f('last', 'Last name')}${f('suffix', 'Suffix (optional)')}
         ${f('email', 'Email', 'email')}

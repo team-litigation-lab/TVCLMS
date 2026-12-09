@@ -105,7 +105,7 @@ function traineeHTML() {
     const n = D ? (D.standard || []).length : 0;
     let body;
     if (!D) body = `<p class="drv-p">Checking your Backup Drive…</p>`;
-    else if (!D.configured) body = `<p class="drv-p">The Backup Drive isn't switched on for this site yet — a trainer sets it up once (README → 📂 The trainee's Backup Drive). Nothing else is blocked.</p>`;
+    else if (!D.configured) body = `<p class="drv-p">The Backup Drive isn't switched on for this site yet — an admin sets it up once (README → 📂 The trainee's Backup Drive). Nothing else is blocked.</p>`;
     else if (!D.connected) {
         preloadGis();
         body = `<p class="drv-p">Connect the Google account you want to practice on — a personal Gmail address is fine. The Portal asks Google for <b>drive.file</b> only: it can see and change the folders and files it makes here, and nothing else in your Drive. Everything it makes stays yours, and you can disconnect at any time.</p>
@@ -133,7 +133,7 @@ function traineeHTML() {
       }).join('')}</div>
       ${missing.length ? `<div class="drv-bad"><b>${missing.length} folder${missing.length === 1 ? ' is' : 's are'} no longer in your Drive.</b> A document filed into a folder that isn't there is a document the firm has lost.</div>`
         : verified ? `<div class="drv-good"><b>Every folder is where it should be.</b> Checked just now.</div>` : ''}
-      ${D.setup ? `<p class="drv-meta">Setup score: ${D.setup.score}% on ${D.setup.attempts} attempt${D.setup.attempts === 1 ? '' : 's'}${D.setup.at ? `, ${new Date(D.setup.at).toLocaleDateString()}` : ''}. Saved for your trainer.</p>` : ''}`;
+      ${D.setup ? `<p class="drv-meta">Setup score: ${D.setup.score}% on ${D.setup.attempts} attempt${D.setup.attempts === 1 ? '' : 's'}${D.setup.at ? `, ${new Date(D.setup.at).toLocaleDateString()}` : ''}. Saved to your record.</p>` : ''}`;
     }
     const foot = !D || !D.configured || !D.connected ? ''
         : !D.built ? `<button type="button" class="drv-btn drv-go" onclick="PortalDrive.submit()" ${busy ? 'disabled' : ''}>${busy ? 'Checking…' : 'Check and build it in my Drive'}</button>
@@ -156,7 +156,7 @@ function trainerHTML() {
         .sort((a, b) => String(a.name || a.traineeId).localeCompare(String(b.name || b.traineeId)));
     const when = (t) => t ? new Date(t).toLocaleString() : '—';
     return `<div class="drv-cardw">
-      <div class="drv-head"><div><div class="drv-eyebrow">Trainers · Automated scoring</div><h3>📂 Trainees' Backup Drives</h3></div>
+      <div class="drv-head"><div><div class="drv-eyebrow">Admins · Automated scoring</div><h3>📂 Trainees' Backup Drives</h3></div>
         <input class="drv-in drv-search" placeholder="Search name or email" value="${esc(query)}" oninput="PortalDrive.search(this.value)" aria-label="Search trainees"></div>
       <div class="drv-body">
         ${reportsConfigured ? '' : `<div class="drv-bad">The Backup Drive isn't switched on yet: set <b>GOOGLE_CLIENT_ID</b> and <b>GOOGLE_CLIENT_SECRET</b> on this Pages project (README → 📂 The trainee's Backup Drive).</div>`}

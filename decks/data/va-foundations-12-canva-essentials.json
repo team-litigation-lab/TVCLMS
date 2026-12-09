@@ -1,0 +1,687 @@
+{
+ "title": "VA Foundations 12: Canva Essentials for VAs",
+ "course": "VA Foundations",
+ "source": "tvc-original",
+ "track": "VA FOUNDATIONS",
+ "slides": [
+  {
+   "layout": "cover",
+   "kicker": "VA Foundations",
+   "title": "Canva Essentials for VAs",
+   "subtitle": "Simple, professional designs for your clients",
+   "blocks": [],
+   "notes": "Welcome to VA Foundations 12: Canva Essentials for VAs. Many U.S. small business owners do not have a designer on staff, so when they need a social media post, a flyer, a slide deck, or a clean PDF, they often turn to their VA. Canva is the tool most of them use, and knowing it well can make you much more valuable.\n\nYou do not need to be a professional designer for this. In this lesson you will learn how Canva is organized, how to start from templates and the right sizes, how to work with text, colors, images and brand kits, and a handful of design basics that make any design look cleaner. Then we will cover common VA tasks, sharing with clients, downloading the right file type, using images legally, and keeping a client's brand consistent. Open Canva in another tab and follow along as you go."
+  },
+  {
+   "layout": "content",
+   "kicker": "Canva Essentials",
+   "title": "Objective",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "By the end of this lesson, you will be able to create clean, on-brand designs in Canva for common client requests, share them for feedback, and deliver them in the right file format, using only properly licensed images."
+    },
+    {
+     "type": "callout",
+     "text": "Your goal is not award-winning art. It is clear, consistent, correctly sized designs delivered on time."
+    }
+   ],
+   "notes": "Here is what you will be able to do after this lesson. You will find your way around Canva's home screen, projects, and folders. You will start designs from templates at the correct size. You will edit text, fonts, colors, images, and elements with confidence, and you will understand what a brand kit is. You will apply four design basics: contrast, hierarchy, consistency, and white space, plus alignment and spacing. You will complete common VA tasks such as social posts, flyers, presentations, PDF reports, and resized versions. Finally, you will share designs with clients, download the right format, and use images legally. A common mistake new VAs make is trying to make designs fancy. Clients usually want simple, readable, and on-brand. Keep that in mind throughout this lesson."
+  },
+  {
+   "layout": "content",
+   "kicker": "Canva Essentials",
+   "title": "Agenda",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Part 1: Getting Started with Canva",
+      "Part 2: The Building Blocks: Text, Colour, Brand Kit, Images",
+      "Part 3: Design Basics That Make Work Look Professional",
+      "Part 4: Common VA Design Tasks",
+      "Part 5: Collaborating, Sharing and Downloading",
+      "Part 6: Licensing and Brand Consistency",
+      "Practice Activity, Self-Check and Key Takeaways"
+     ]
+    }
+   ],
+   "notes": "This lesson has six parts. Part 1 covers why VAs use Canva, account and workspace basics, templates, and design sizes. Part 2 covers the building blocks of every design: text and fonts, colors, the brand kit, and images and elements. Part 3 teaches simple design basics: alignment, spacing, contrast, hierarchy, consistency, and white space. Part 4 walks through common VA tasks: social media posts, simple flyers, presentations, PDF reports, and resizing. Part 5 covers collaborating with your client, sharing with view or edit links, comments, and downloading the right format. Part 6 covers using only licensed images and keeping a client's brand consistent. At the end, you will complete a practice brief on your own and test yourself with the Self-Check. Canva updates its interface often, so focus on the features and ideas rather than the exact position of each button."
+  },
+  {
+   "layout": "section",
+   "kicker": "Canva Essentials",
+   "title": "Part 1: Getting Started with Canva",
+   "blocks": [],
+   "notes": "Let's begin with the basics. Canva is an online design tool that runs in your web browser and in desktop and mobile apps. It offers ready-made templates for almost everything a small business needs, from social media posts to presentations and documents, and you edit them by dragging, dropping, and typing. That is why so many non-designers use it, and why clients expect VAs to know it. In this part you will learn why Canva matters for your VA career, how accounts and workspaces are organized, how to start from a template, and how to choose the correct size from the start. Choosing the right size first saves you from redoing work later, which is one of the most common beginner problems."
+  },
+  {
+   "layout": "content",
+   "kicker": "Canva Essentials",
+   "title": "Why VAs Use Canva",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Clients already use it",
+       "text": "Many small businesses keep their designs and brand assets in Canva."
+      },
+      {
+       "title": "Fast results",
+       "text": "Templates let you produce clean designs in minutes, not hours."
+      },
+      {
+       "title": "Easy collaboration",
+       "text": "Clients can view, comment on and edit designs in the browser."
+      },
+      {
+       "title": "More value",
+       "text": "Design support adds a valuable skill to admin work."
+      }
+     ]
+    }
+   ],
+   "notes": "Why is Canva such a useful skill for a VA? First, many U.S. small business owners already use it, so they may simply invite you into their account. Second, it is fast. A real estate agent who needs a Just Listed post does not want to wait three days for a designer; with a template, you can deliver it the same shift. Third, collaboration is easy: the client can open a link, leave comments, and approve without downloading anything. Fourth, it adds value to your services. A VA who can manage the inbox and also produce a clean weekly social post or a tidy PDF report is more useful than one who only does admin. A common mistake is to list Canva as a skill on your profile without practicing. Clients will notice quickly, so practice with real-looking tasks."
+  },
+  {
+   "layout": "content",
+   "kicker": "Canva Essentials",
+   "title": "Account and Workspace Basics",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Free and paid plans: some features and content need a paid plan",
+      "Home: search, templates and recent designs",
+      "Projects: your designs, folders, uploads and brand items",
+      "Folders: organize by client and type, e.g. 'Social Posts - Dec'",
+      "Teams: a client may invite you to their team to work in their account",
+      "Use the email the client invites; keep each client's work separate"
+     ]
+    }
+   ],
+   "notes": "Canva has a free plan and paid plans. The free plan is enough to learn and do many tasks, but some features, templates, and elements need a paid plan, and these are usually marked in the interface. When you open Canva, the home screen lets you search templates and see recent designs. Your projects area holds your designs, folders, and uploaded files. Create folders by client and by type, such as Social Posts December, so nothing gets lost. Often a client will invite you into their own team account. In that case, you work inside their workspace, with their brand assets and their paid features, and the designs stay with the client. Accept the invite with the email address they used, and keep each client's work in their own account. A common mistake is creating client designs in your personal account, which makes handover messy later."
+  },
+  {
+   "layout": "content",
+   "kicker": "Canva Essentials",
+   "title": "Starting with Templates",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Search by what you need: 'real estate open house flyer', 'Instagram quote'",
+      "Filter by type, style or color",
+      "Choose a layout that fits the content you actually have",
+      "Replace all placeholder text, images and colors",
+      "Check every page; delete what you do not need"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "A template is a starting point. Make it match the client's brand, not the template's."
+    }
+   ],
+   "notes": "Templates are the fastest way to a good-looking design. Search using words that describe the task, such as real estate open house flyer or coaching webinar announcement, and filter by type or style. Pick a template that fits the content you actually have. If the client has only one photo and four lines of text, do not choose a layout that needs six photos and a long paragraph. Then make it the client's own: replace every placeholder text, photo, logo, and color. Check every page; some templates include several pages, and leftover sample text is embarrassing. A common mistake is leaving the template's colors and fonts unchanged, so the design looks generic and off-brand. Another is not reading the placeholder text closely and sending a flyer that still says something like Your Text Here in a corner."
+  },
+  {
+   "layout": "content",
+   "kicker": "Canva Essentials",
+   "title": "Choosing the Right Size",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Instagram post: 1080 x 1080 px (square) or 1080 x 1350 px (portrait)",
+      "Instagram/Facebook Story or Reel cover: 1080 x 1920 px",
+      "Presentation: 1920 x 1080 px (16:9)",
+      "U.S. flyer or document: US Letter, 8.5 x 11 in",
+      "Custom size: enter width, height and units"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "U.S. clients usually print on US Letter, not A4. Ask before you start."
+    }
+   ],
+   "notes": "Always choose the size before you design. Canva offers ready-made design types, and you can also enter a custom size in pixels, inches, millimeters, or centimeters. Common sizes include square and portrait Instagram posts, vertical Stories, and widescreen 16:9 presentations. Platforms do change their recommended sizes, so if you are unsure, check the platform's current guidance or Canva's design type for it. One important point for U.S. clients: standard U.S. paper is US Letter, 8.5 by 11 inches, not the A4 size common in the Philippines. If you design a flyer on A4 and the client prints it in the U.S., the edges may be cut off or the layout may shift. A common mistake is designing first and resizing later, which often breaks layouts. Confirm the size, and where it will be used, before you start."
+  },
+  {
+   "layout": "section",
+   "kicker": "Canva Essentials",
+   "title": "Part 2: The Building Blocks",
+   "blocks": [],
+   "notes": "Every Canva design is built from the same few pieces: text, colors, images, and elements such as shapes, icons, and lines. Once you are comfortable with these, you can edit any template or build a simple design from scratch. In this part you will learn how to work with text and fonts so your designs are easy to read, how to use colors well, what a brand kit is and why clients use one, and how to add and adjust images and elements. As you go, try each feature in a blank design. Canva is learned by doing, and small experiments now will make you faster when a client is waiting."
+  },
+  {
+   "layout": "content",
+   "kicker": "Canva Essentials",
+   "title": "Text and Fonts",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Use 1 to 2 fonts per design, usually a heading font and a body font",
+      "Make headings clearly larger than body text",
+      "Keep body text readable: not too small, not too thin",
+      "Use the text toolbar: font, size, color, bold, spacing, alignment",
+      "Keep lines short; break long text into points",
+      "Spell-check every word, especially names, dates and prices"
+     ]
+    }
+   ],
+   "notes": "Text is where most messages live, so readability comes first. Choose one or two fonts per design: often one for headings and one for body text. More than that usually looks messy. Make headings clearly bigger than the body, so the reader knows what to look at first. Avoid very thin or decorative fonts for small text; they look nice up close but are hard to read on a phone. Use the text toolbar to change font, size, color, bold, letter spacing, line spacing, and alignment. Keep lines short and break longer text into short points. Most importantly, check every word. A typo in a price, date, address, or phone number on a flyer can cost a client real business. A common mistake is trusting the template and never proofreading. Read your design slowly before you share it."
+  },
+  {
+   "layout": "content",
+   "kicker": "Canva Essentials",
+   "title": "Colours",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Use the client's brand colours first",
+      "Limit to 2 to 3 main colours plus neutrals (white, black, gray)",
+      "Use colour codes (hex, e.g. #1A3C6E) for exact matches",
+      "Make sure text and background contrast strongly",
+      "Use one accent colour for the most important item"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Ask the client for their exact colour codes. Do not guess from a screenshot."
+    }
+   ],
+   "notes": "Color sets the mood of a design and makes a brand recognizable. Start with the client's brand colors. Limit yourself to two or three main colors plus neutrals like white, black, or gray; too many colors makes a design look busy. In Canva you can enter a hex code, a six-character code that starts with a hash sign, to match a color exactly. Use strong contrast between text and background so the text is easy to read, and save your brightest accent color for the one thing you want people to notice, such as a button or a date. Canva also offers color palettes and a color picker for matching colors from an image. A common mistake is guessing brand colors from a logo screenshot, which creates slightly different shades. Ask the client for their exact color codes, then save them."
+  },
+  {
+   "layout": "content",
+   "kicker": "Canva Essentials",
+   "title": "The Brand Kit",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "A brand kit stores a client's logos, colours and fonts in one place, so every design stays consistent. It is available on paid plans."
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Logos",
+       "text": "Main logo, alternate versions, icon"
+      },
+      {
+       "title": "Colours",
+       "text": "Exact brand colour codes"
+      },
+      {
+       "title": "Fonts",
+       "text": "Heading, subheading and body fonts"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "No brand kit? Keep a simple 'brand notes' page in a design or doc with the same details."
+    }
+   ],
+   "notes": "A brand kit is a place in Canva where a business stores its logos, brand colors, and fonts, and sometimes other brand assets. When it is set up, you can apply the right colors and fonts with a few clicks, and everyone on the team uses the same ones. Brand kit features are available on Canva's paid plans, so you may see one when a client invites you to their paid team. If you have permission, you can help keep it up to date. If the client is on a free plan, create a simple brand notes page instead, for example a one-page design or document listing the logo files, color codes, and font names, and refer to it every time. A common mistake is using a logo pulled from the client's website, which is often blurry. Ask for the original logo files."
+  },
+  {
+   "layout": "content",
+   "kicker": "Canva Essentials",
+   "title": "Images and Elements",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Upload client photos and logos in the Uploads area",
+      "Search Canva's photos, graphics, shapes, icons and frames",
+      "Crop, flip and adjust images; use frames to fit photos into shapes",
+      "Use transparency to soften images behind text",
+      "Group related items; lock items that must not move",
+      "Use high-resolution images only"
+     ]
+    }
+   ],
+   "notes": "Images and elements bring a design to life. Upload the client's own photos and logos to the Uploads area so they are easy to reuse. Canva also has a large library of photos, graphics, shapes, icons, lines, and frames; frames let you drop a photo into a shape, like a circle for a team headshot. You can crop, flip, and adjust images, and use transparency to soften a photo so text on top stays readable. Grouping keeps related items together when you move them, and locking stops important items, like a logo, from moving by accident. Use only high-resolution images; a blurry photo makes a whole design look unprofessional, especially when printed. A common mistake is adding too many icons and decorations. Every element should help the message. If it does not, remove it."
+  },
+  {
+   "layout": "section",
+   "kicker": "Canva Essentials",
+   "title": "Part 3: Design Basics That Make Work Look Professional",
+   "blocks": [],
+   "notes": "You do not need art school to make clean designs. A few simple principles explain most of the difference between a design that looks amateur and one that looks professional. In this part we cover alignment and spacing, contrast, hierarchy, consistency, and white space. These ideas apply to everything you create, from a social post to a client report, and even to emails and documents. As you learn each one, open a template in Canva and look for it. You will start to notice these principles in good designs everywhere, and once you see them, you can use them on purpose. At the end of this part you will have a quick checklist to run before you share any design."
+  },
+  {
+   "layout": "content",
+   "kicker": "Canva Essentials",
+   "title": "Alignment and Spacing",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Line items up along a shared edge or center",
+      "Use Canva's guides that appear as you drag items",
+      "Keep equal space between similar items",
+      "Keep a safe margin from the edges",
+      "Use the Position tool to align and space items evenly"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "If two items are almost aligned, they look like a mistake. Align them exactly."
+    }
+   ],
+   "notes": "Alignment means lining items up along the same edge or center line. When text, images, and logos line up, a design looks calm and organized. When they are scattered, it looks careless. Canva helps by showing guide lines as you drag items, and the Position tool can align selected items and space them evenly. Spacing matters too: keep equal space between similar items, such as three features or three photos, and keep a safe margin from the edges so nothing important gets cut off, especially in printed designs and on phone screens. A common mistake is placing items by eye so they are almost, but not quite, aligned. That small gap looks like an error. Zoom in, use the guides, and align exactly. This one habit will instantly improve your designs."
+  },
+  {
+   "layout": "content",
+   "kicker": "Canva Essentials",
+   "title": "Contrast and Hierarchy",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Contrast",
+       "text": "Make important things stand out: dark text on light backgrounds, or light on dark; big vs small; bold vs regular."
+      },
+      {
+       "title": "Hierarchy",
+       "text": "Guide the eye in order: 1. headline, 2. key detail (date, price, offer), 3. supporting text, 4. logo and contact."
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Squint test: squint at your design. What you still notice first should be the most important message."
+    }
+   ],
+   "notes": "Contrast is the difference between elements, and it is what makes things readable and noticeable. Dark text on a light background, or light text on a dark background, is easy to read; gray text on a busy photo is not. You can also create contrast with size and weight, such as a big bold headline above smaller regular text. Hierarchy uses contrast to guide the reader in order. For an open house flyer, the reader should see Open House first, then the date and address, then the details, and finally the agent's logo and contact. Try the squint test: squint at your design until it is blurry. Whatever still stands out is what people will notice first. A common mistake is making everything big and bold. When everything shouts, nothing stands out."
+  },
+  {
+   "layout": "content",
+   "kicker": "Canva Essentials",
+   "title": "Consistency and White Space",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Consistency",
+       "text": "Same fonts, colors, sizes and spacing across all pages and all posts in a series."
+      },
+      {
+       "title": "White space",
+       "text": "Empty space around items. It makes designs feel clean and easier to read."
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      "Repeat the same heading style on every page",
+      "Keep logos in the same position in a series",
+      "Leave breathing room; do not fill every corner"
+     ]
+    }
+   ],
+   "notes": "Consistency means using the same fonts, colors, sizes, and spacing throughout a design, and across every design in a series. If page one of a report uses a navy heading and page three uses a green one, readers notice, even if they cannot say why. For a client's weekly social posts, keep the logo in the same position and use the same heading style, so followers recognize the brand at a glance. White space, sometimes called negative space, is the empty space around and between items. It does not need to be white; it just needs to be empty. White space makes a design feel calm, premium, and easy to read. A common beginner mistake is filling every empty corner with another icon, shape, or line of text. Leave room to breathe. Less, done well, almost always looks more professional."
+  },
+  {
+   "layout": "content",
+   "kicker": "Canva Essentials",
+   "title": "Quick Design Checklist",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Correct size for where it will be used",
+      "Brand colours, fonts and logo applied",
+      "Clear hierarchy: main message stands out",
+      "Items aligned; even spacing; safe margins",
+      "Strong contrast; text readable on a phone",
+      "No placeholder text; names, dates, prices checked",
+      "Only licensed images and elements"
+     ]
+    }
+   ],
+   "notes": "Before you share any design with a client, run this quick checklist. Is it the correct size for where it will be used? Are the client's brand colors, fonts, and logo applied? Does the main message stand out first? Are items aligned, evenly spaced, and inside safe margins? Is the contrast strong, and can you read the text on a phone screen? Is all placeholder text gone, and have you checked every name, date, price, phone number, and link? Are all images and elements properly licensed for the client's use? It takes about two minutes, and it catches most beginner mistakes. Many experienced designers use a checklist like this, because it is easy to miss small things when you are close to a design. Save this list in your notes and use it every time."
+  },
+  {
+   "layout": "section",
+   "kicker": "Canva Essentials",
+   "title": "Part 4: Common VA Design Tasks",
+   "blocks": [],
+   "notes": "Now let's apply what you have learned to the tasks clients actually ask VAs for. Most Canva requests from small businesses fall into a few categories: social media posts, simple flyers, presentations, PDF reports or one-pagers, and resizing an existing design for another platform. In this part we will look at each one, with practical tips and the mistakes to avoid. The examples come from different kinds of U.S. clients: a real estate agent, an e-commerce store, a coaching business, and a small law firm. Whatever the niche, the same basics apply: the right size, the client's brand, a clear message, and a careful final check."
+  },
+  {
+   "layout": "content",
+   "kicker": "Canva Essentials",
+   "title": "Social Media Posts",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Confirm the platform and size first",
+      "One main message per post",
+      "Short headline; let the caption carry the detail",
+      "Create a reusable template for recurring posts",
+      "Keep text readable on a small phone screen",
+      "Name and organize posts by date"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Example: an e-commerce store's weekly 'New Arrival' post built from one reusable template."
+    }
+   ],
+   "notes": "Social posts are the most common Canva request. Start by confirming the platform and size, because a square post, a portrait post, and a Story are different. Keep each post to one main message, like a new product, a quote, or an event, and keep the text on the image short; the caption can carry the details. For recurring content, such as an e-commerce store's weekly New Arrival post, build one template with the brand fonts, colors, and logo in place, then duplicate it each week and swap the photo and text. This saves time and keeps the feed consistent. Always preview at phone size, since most people will see it on a phone. A common mistake is putting a whole paragraph on the image. If it takes more than a few seconds to read, it is too long."
+  },
+  {
+   "layout": "content",
+   "kicker": "Canva Essentials",
+   "title": "Simple Flyers",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Size: usually US Letter for U.S. printing; confirm with the client",
+      "Headline: what it is (e.g. 'Open House')",
+      "Key details: date, time, address, price or offer",
+      "One strong image",
+      "Call to action and contact details",
+      "Logo and any required notices from the client"
+     ]
+    }
+   ],
+   "notes": "A flyer needs to give the key information quickly, often to someone walking past. For a U.S. client, use US Letter size unless the client says otherwise. Start with a clear headline that says what it is, like Open House or Grand Opening. Then the key details: date, time, address, and price or offer. Add one strong, high-quality image rather than many small ones. Include a call to action, such as Call to schedule a showing or Scan to register, with contact details, and add the logo. Some industries, such as real estate or legal services, may require certain notices or wording on marketing materials. Never guess these; ask the client to provide any required text. A common mistake is a beautiful flyer with the wrong date or a missing phone number. Double-check every detail against the client's request."
+  },
+  {
+   "layout": "content",
+   "kicker": "Canva Essentials",
+   "title": "Presentations",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Start from a presentation template (16:9)",
+      "One idea per slide; short points, not paragraphs",
+      "Use the same layout style on every slide",
+      "Add speaker notes if the client will present",
+      "Present directly from Canva or download as PDF or PPTX"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Example: a coaching client's 10-slide webinar deck with their brand colours, fonts and logo on every slide."
+    }
+   ],
+   "notes": "Clients may ask you to build or clean up a slide deck for a webinar, a sales pitch, or a team meeting. Start from a 16:9 presentation template, then apply the client's brand. Keep to one idea per slide, with short points instead of long paragraphs; the speaker does the explaining. Use the same layout style throughout, so headings, colors, and logo positions stay consistent. If the client will present, add speaker notes to help them. Canva lets you present directly from the browser, or download the deck as a PDF or as a PowerPoint file. If you download to PowerPoint, check it afterwards, because some fonts or effects may change. A common mistake is copying an entire document onto slides word for word. Your job is to make the message easy to follow, not to fit in every sentence."
+  },
+  {
+   "layout": "content",
+   "kicker": "Canva Essentials",
+   "title": "PDF Reports and One-Pagers",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Use a document or US Letter design",
+      "Cover: title, client name, date or period",
+      "Clear headings and short sections",
+      "Use simple tables, charts or icons for numbers",
+      "Page numbers and consistent margins",
+      "Download as PDF Standard for email and screens"
+     ]
+    }
+   ],
+   "notes": "VAs are often asked to turn information into a clean PDF: a monthly social media report, a client welcome guide, a service menu, or a one-page summary. Use a document or US Letter design, add a simple cover with the title, client name, and period, and organize the content with clear headings and short sections. For numbers, simple tables or charts are easier to read than paragraphs, and Canva includes chart and table elements. Add page numbers and keep margins consistent on every page. For example, a small law firm might want a one-page What to Expect at Your First Consultation guide for new clients; that must be accurate, so the content should come from the firm, and you handle the design. When it is ready, download as PDF Standard for email and screen reading. A common mistake is crowding a one-pager with too much text."
+  },
+  {
+   "layout": "content",
+   "kicker": "Canva Essentials",
+   "title": "Resizing a Design",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Paid plans: Canva's resize feature creates copies in new sizes",
+      "Free plan: create a new design at the new size and copy elements over",
+      "Always check the resized copy: text, cropping, spacing",
+      "Keep the original; resize into a copy",
+      "Label each version clearly, e.g. 'Sale - IG Story'"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Resizing is never fully automatic. A square layout rarely fits a tall Story without adjustments."
+    }
+   ],
+   "notes": "Clients often want the same design in several sizes, such as an Instagram post, a Story, and a Facebook cover. Canva's paid plans include a resize feature that creates a copy of your design in new dimensions. On the free plan, you can create a new design at the new size and copy and paste your elements across. Either way, always review the resized version carefully. A square layout stretched into a tall Story may leave text too close to the edges, crop the main photo badly, or leave awkward empty space. Adjust positions, sizes, and cropping until it looks intentional. Resize into a copy so the original stays safe, and name each version clearly. A common mistake is clicking resize and sending the result without checking it. The client will notice the problems before you do."
+  },
+  {
+   "layout": "section",
+   "kicker": "Canva Essentials",
+   "title": "Part 5: Collaborating, Sharing and Downloading",
+   "blocks": [],
+   "notes": "A design is only finished when the client has approved it and has it in the right format. In this part you will learn how to share designs with your client using view, comment, or edit access, how to handle feedback with comments, how to choose the right download format, and how to name and deliver files professionally. These steps sound small, but they are where many VAs lose time: unclear feedback, wrong file types, and messy file names lead to extra rounds of back-and-forth. A clean, professional delivery process makes your client's life easier, and that is exactly what they are paying you for."
+  },
+  {
+   "layout": "content",
+   "kicker": "Canva Essentials",
+   "title": "Sharing with Your Client",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Use the Share button to invite people or create a link",
+      "Choose who can access: only invited people, or anyone with the link",
+      "Choose permission: can view, can comment or can edit",
+      "Use view or comment access for approvals",
+      "Give edit access only when the client wants to make changes",
+      "Check access settings before sending any link"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Client designs can be confidential. Never set 'anyone with the link' unless the client agrees."
+    }
+   ],
+   "notes": "Canva makes sharing simple through the Share button. You can invite specific people by email, or create a link and choose who can access it: only people you invite, people in a team, or anyone with the link. You also choose the permission level: can view, can comment, or can edit. For approvals, view or comment access is usually best, because the client can see the design and leave feedback without accidentally moving things. Give edit access only when the client wants to make changes themselves. Some designs contain private information, like a client list in a report or an unannounced product, so check access settings before sending any link. A common mistake is sharing an edit link widely, and later finding the design changed by someone you do not know. When in doubt, choose the most limited access that works."
+  },
+  {
+   "layout": "content",
+   "kicker": "Canva Essentials",
+   "title": "Comments and Feedback Rounds",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Ask the client to comment directly on the element",
+      "Reply to each comment when you fix it, then resolve it",
+      "Group feedback into rounds instead of constant small changes",
+      "Confirm unclear feedback before changing anything",
+      "Keep a copy of the approved version"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Example reply: \"Changed the headline to navy and moved the date above the address. Ready for your review.\""
+    }
+   ],
+   "notes": "Comments keep feedback clear and attached to the right spot. Ask your client to click on the element they want changed and leave a comment there, instead of sending a long chat message like make the top bit bigger. When you fix something, reply to the comment with what you changed, then resolve it, so both of you can see what is done. Group feedback into rounds: the client reviews, leaves all comments, you make the changes, and then they review again. This is much faster than ten separate small requests. If feedback is unclear, such as make it pop, ask a short question with options, like brighter colors or a bigger headline. When the design is approved, keep a copy of the approved version. A common mistake is making changes based on a guess, which often leads to another round."
+  },
+  {
+   "layout": "content",
+   "kicker": "Canva Essentials",
+   "title": "Downloading the Right Format",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "PNG",
+       "text": "Sharp graphics, text and logos; best for most social posts. Transparent background is a paid-plan option."
+      },
+      {
+       "title": "JPG",
+       "text": "Smaller file size; good for photos and quick sharing."
+      },
+      {
+       "title": "PDF Standard / PDF Print",
+       "text": "Standard for email and screens. Print for high quality printing, with options like crop marks and bleed."
+      },
+      {
+       "title": "MP4",
+       "text": "For designs with video or animation, such as Reels and animated posts."
+      }
+     ]
+    }
+   ],
+   "notes": "Choosing the right download format matters. PNG keeps text, logos, and graphics sharp, so it is usually the best choice for social posts with text. A PNG with a transparent background is available on paid plans and is useful for logos. JPG makes smaller files and works well for photos and quick sharing, though text can look a little less crisp. PDF Standard is for documents people will read on screen or receive by email, keeping the file size reasonable. PDF Print is higher quality for printing, and offers options such as crop marks and bleed, which a print shop may ask for. MP4 is the video format for animated designs and Reels. A common mistake is sending a PDF Standard file to a print shop, or a huge print PDF by email. Ask how the file will be used, then choose."
+  },
+  {
+   "layout": "content",
+   "kicker": "Canva Essentials",
+   "title": "Naming and Delivering Files",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Use clear names: Client_Item_Size_Date (e.g. 'OpenHouse_Flyer_Letter_2026-12-05')",
+      "Save in the client's agreed folder: Canva folder, Google Drive or shared drive",
+      "Include the editable Canva link and the final files",
+      "List what you delivered in your message",
+      "Keep the approved version untouched"
+     ]
+    }
+   ],
+   "notes": "How you deliver work makes a strong impression. Name every file clearly, for example by client or item, size, and date, so the client can find it months later without opening each one. Save files where the client wants them: a Canva folder in their account, a Google Drive folder, or a shared drive. In your delivery message, include the editable Canva link and the final downloaded files, and list what you delivered. For example: Attached are the Open House flyer as PDF Print for the printer and PDF Standard for email, plus a square Instagram post and a Story as PNG. The editable design is in your Canva folder Listings December. Keep the approved version untouched and make any later changes in a copy. A common mistake is sending files called design1.png or Untitled, which creates confusion for busy clients."
+  },
+  {
+   "layout": "section",
+   "kicker": "Canva Essentials",
+   "title": "Part 6: Licensing and Brand Consistency",
+   "blocks": [],
+   "notes": "The final part covers two responsibilities that protect your client. The first is using only images and elements that the client is legally allowed to use. Using a random image from the internet can lead to copyright complaints or demands for payment, and that problem lands on your client's business. The second is keeping the client's brand consistent across everything you create, so their business looks professional and recognizable. Both come down to the same mindset: you are a careful guardian of the client's reputation. In this part you will learn practical rules for licensed images and simple habits that keep every design on-brand."
+  },
+  {
+   "layout": "content",
+   "kicker": "Canva Essentials",
+   "title": "Use Only Licensed Images",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Use the client's own photos, or images they have rights to",
+      "Use Canva's library within its content license terms",
+      "Paid-plan content needs an active paid plan on the account",
+      "Never copy images from Google search or other websites",
+      "Do not use other brands' logos, characters or trademarks",
+      "Ask permission before using photos of real people"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "When unsure whether an image is allowed, ask the client or choose a different one."
+    }
+   ],
+   "notes": "Here is the rule: only use images you have the right to use. Safe sources are the client's own photos and logos, images the client has bought or licensed, and Canva's library used within Canva's content license terms. Some Canva photos and elements are only for paid plans, so make sure the account you design in has the right plan for them. Never copy images from a Google search, social media, or another company's website; just because you can see an image online does not mean anyone can use it. Do not use other brands' logos, cartoon characters, or trademarks in a client's marketing. For photos of real people, such as customers or staff, make sure the client has their permission. A common mistake is using a famous movie image for a fun post. If you are unsure, ask or choose something else."
+  },
+  {
+   "layout": "content",
+   "kicker": "Canva Essentials",
+   "title": "Keeping Client Brand Consistency",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Use the brand kit or brand notes every time",
+      "Build reusable templates for recurring designs",
+      "Use the same logo version, colours and fonts",
+      "Follow any brand guide the client provides",
+      "Do not 'improve' the brand without approval",
+      "Keep a folder of approved past designs as a reference"
+     ]
+    }
+   ],
+   "notes": "Brand consistency means every design looks like it comes from the same business. Use the brand kit, or your brand notes page if the client has no paid plan, every single time. Build reusable templates for recurring work, such as weekly posts or monthly reports, so the fonts, colors, and logo placement never drift. If the client has a brand guide, follow it, even if you prefer a different style. Do not change the logo, invent new brand colors, or try a new font without the client's approval; that is their decision, not yours. Keep a folder of approved past designs as a reference, which also helps when a new team member joins. A common mistake is making each design look different to keep it fresh. For a small business, recognition is more valuable than variety."
+  },
+  {
+   "layout": "content",
+   "kicker": "Canva Essentials",
+   "title": "Practice Activity: A Client Design Brief",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Client: a real estate agent in Phoenix, Arizona. Open house this Saturday, 1 to 4 PM, at a sample address."
+    },
+    {
+     "type": "list",
+     "items": [
+      "1. Create a free brand notes page: 2 colours, 2 fonts, logo placeholder",
+      "2. Design a US Letter open house flyer",
+      "3. Design a square Instagram post and a Story version",
+      "4. Run the Quick Design Checklist",
+      "5. Download: flyer as PDF Print and PDF Standard; posts as PNG",
+      "6. Write a short delivery message with a view-only link"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Done looks like: 3 designs, 4 correctly named files and a delivery message."
+    }
+   ],
+   "notes": "Now complete this brief on your own. Your client is a real estate agent in Phoenix, Arizona, hosting an open house this Saturday from 1 to 4 PM. Make up a sample address and price, and use only Canva library images or your own photos. First, create a brand notes page with two colors, two fonts, and a logo placeholder. Second, design a US Letter flyer with a clear headline, key details, one strong image, a call to action, and contact details. Third, create a square Instagram post and a Story version, adjusting the layout for the tall format. Fourth, run the Quick Design Checklist. Fifth, download the flyer as PDF Print and PDF Standard, and the posts as PNG, with clear file names. Finally, write a short delivery message with a view-only link. You are done when you have three designs, four named files, and a message."
+  },
+  {
+   "layout": "content",
+   "kicker": "Canva Essentials",
+   "title": "Self-Check",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "1. Why should you confirm the size before designing for a U.S. client's flyer?",
+      "2. What is a brand kit, and what can you use if the client has no paid plan?",
+      "3. What does the squint test check?",
+      "4. Which access level is best for a client to approve a design?",
+      "5. Which format would you send to a print shop, and which for social posts with text?",
+      "6. Can you use an image you found on Google search? Why or why not?"
+     ]
+    }
+   ],
+   "notes": "Try these on your own, then check. One: U.S. clients usually print on US Letter, 8.5 by 11 inches, not A4, and resizing later often breaks the layout. Two: a brand kit stores a business's logos, colors, and fonts in Canva, available on paid plans; without it, use a brand notes page or document listing the same details. Three: it checks hierarchy, whether the most important message is what stands out first. Four: view or comment access, so the client can review and leave feedback without accidentally changing the design. Five: PDF Print for the print shop; PNG for social posts with text. Six: no. Seeing an image online does not give you the right to use it. Use the client's own images, licensed images, or Canva's library within its license terms."
+  },
+  {
+   "layout": "content",
+   "kicker": "Canva Essentials",
+   "title": "Key Takeaways",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Start from a template at the correct size; US Letter for U.S. print",
+      "Apply the client's brand: logo, colours, fonts",
+      "Align, space, contrast, hierarchy, consistency, white space",
+      "Proofread every name, date, price and contact detail",
+      "Share with the most limited access that works; use comments",
+      "Download the right format: PNG, JPG, PDF Standard or Print, MP4",
+      "Use only licensed images, and keep the brand consistent"
+     ]
+    }
+   ],
+   "notes": "Let's review. Canva is a valuable VA skill because so many U.S. small businesses use it. Start every design from the correct size, with a template that fits the content, and remember that U.S. print usually means US Letter. Apply the client's brand every time, using a brand kit on paid plans or brand notes otherwise. Use the design basics: alignment, spacing, contrast, hierarchy, consistency, and white space, and keep designs simple. Proofread every detail, because one wrong date can cost a client business. Share with the most limited access that works, and use comments for clear feedback rounds. Choose the right download format for the job, and name files clearly. Finally, use only licensed images and protect the client's brand. Simple, accurate, and on-brand will win you repeat work."
+  },
+  {
+   "layout": "section",
+   "kicker": "Canva Essentials",
+   "title": "Thank You",
+   "blocks": [],
+   "notes": "Thank you for completing VA Foundations 12: Canva Essentials for VAs. You now know how to find your way around Canva, start from the right template and size, work with text, colors, brand kits, images and elements, and apply simple design principles that make your work look professional. You also know how to handle common client requests, share and collect feedback, download the right formats, and use images legally while keeping each client's brand consistent. Keep practicing with your own briefs, and build a small portfolio of sample designs you create yourself to show future clients. Great work, and see you in the next lesson."
+  }
+ ]
+}

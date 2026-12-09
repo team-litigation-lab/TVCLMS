@@ -33,7 +33,7 @@
     <section class="sim-hero">
         <div class="eyebrow">Trainee · Calendar Management</div>
         <h1>My Evaluations</h1>
-        <p>Your calendars in the Google Calendar Sim: pick up where you left off (your work saves to your account as you go), and see each calendar you submitted for evaluation. When your trainer has been through the AI review with you and sends your final report, it appears here to read and download.</p>
+        <p>Your calendars in the Google Calendar Sim: pick up where you left off (your work saves to your account as you go), and see each calendar you submitted for evaluation. When the review is complete and your final report is sent, it appears here to read and download.</p>
     </section>
     <div id="app"><div class="sim-loading" style="padding:40px;text-align:center;">Loading…</div></div>
 </div>
@@ -77,7 +77,7 @@ async function load() {
 }
 function status(r) {
     if (r.status === 'final') return `<span class="chip ready">✅ Final report sent</span>${seenFinal(r.id) ? '' : '<span class="chip new">New</span>'}`;
-    return r.aiStatus === 'pending' ? '<span class="chip pend">🤖 AI review being written…</span>' : '<span class="chip pend">👤 With your trainer</span>';
+    return r.aiStatus === 'pending' ? '<span class="chip pend">🤖 AI review being written…</span>' : '<span class="chip pend">👤 Waiting for review</span>';
 }
 function inProgress() {
     return `<div class="me-card"><h2>📝 My calendars in progress</h2><p class="me-lead">Your work saves to your account as you go, so you can close this and come back on any computer.</p><div class="me-tracks">${TRACKS.map(t => {
@@ -89,8 +89,8 @@ function inProgress() {
             <a class="btn btn-navy" href="${t.href}">${c ? 'Continue my calendar →' : 'Start →'}</a></div>`; }).join('')}</div></div>`;
 }
 function submitted() {
-    if (!M.list.length) return `<div class="me-card"><h2>📤 Submitted for evaluation</h2><p class="me-lead">Nothing submitted yet. In the simulator, once your appointments are on the calendar, press <b>📤 Submit for evaluation</b>. An AI review is written straight away, your trainer goes through it with you, and the final report is sent here.</p></div>`;
-    return `<div class="me-card"><h2>📤 Submitted for evaluation</h2><p class="me-lead">Each report shows once your trainer has sent it.</p>${M.list.map(r => {
+    if (!M.list.length) return `<div class="me-card"><h2>📤 Submitted for evaluation</h2><p class="me-lead">Nothing submitted yet. In the simulator, once your appointments are on the calendar, press <b>📤 Submit for evaluation</b>. An AI review is written straight away, an admin may add their own feedback, and the final report is sent here.</p></div>`;
+    return `<div class="me-card"><h2>📤 Submitted for evaluation</h2><p class="me-lead">Each report shows once its review is complete.</p>${M.list.map(r => {
         const t = trackOf(r.track);
         return `<div class="me-row"><div><b>${t.icon} ${esc(t.name)}</b><div class="me-sub">${esc(when(r.submittedAt))} · automated check ${r.checkScore == null ? '—' : r.checkScore + '%'}</div></div>
             <div>${status(r)}${r.status === 'final' ? `<button class="btn btn-ghost" data-a="open" data-id="${r.id}">View report</button>` : ''}</div></div>`; }).join('')}</div>`;
@@ -122,7 +122,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (!Sim.isAdmin()) fetch('/api/me', { credentials: 'include', cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(d => {
         const w = document.querySelector('.sim-nav .who'); if (w && d && d.user) w.outerHTML = '<span class="who">' + esc(d.user.fullName || d.user.username) + '</span>';
     }).catch(() => { /* the name is a courtesy */ });
-    if (Sim.isAdmin()) { $('#app').innerHTML = '<div class="me-note">This page is the trainee\'s own section. Trainers review and send evaluations on <a href="/simulators/gcal-review.html">Trainee Evaluations</a>.</div>'; return; }
+    if (Sim.isAdmin()) { $('#app').innerHTML = '<div class="me-note">This page is the trainee\'s own section. Admins review and send evaluations on <a href="/simulators/gcal-review.html">Trainee Evaluations</a>.</div>'; return; }
     load();
 });
 })();

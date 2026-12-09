@@ -27,7 +27,7 @@ const TRACKS = [
 
 const SCENARIOS = [
   {id:"rivera", track:"standard", short:"Standard · Week 1", title:"Week 1 · Attorney Rivera", level:"Core", gap:15,
-   brief:"Attorney Rivera’s week already has a hearing, a mediation, a deposition and two meetings. Build the calendar: add each task below as an event (drag on an empty part of the week), keep clear of the fixed events, lunch and travel time, leave 15 minutes between events, and follow each task’s notes. Give every event a description, add Google Meet and the email reminder where the task asks for them, then submit it to your trainer.",
+   brief:"Attorney Rivera’s week already has a hearing, a mediation, a deposition and two meetings. Build the calendar: add each task below as an event (drag on an empty part of the week), keep clear of the fixed events, lunch and travel time, leave 15 minutes between events, and follow each task’s notes. Give every event a description, add Google Meet and the email reminder where the task asks for them, then submit it for review.",
    fixed:[
     {id:"review", title:"Weekly case review", day:0, start:t(9), end:t(9, 30), kind:"fixed"},
     {id:"hearing", title:"Court hearing: Smith v. Allied", day:1, start:t(9, 30), end:t(12), kind:"court", buffer:30, note:"Travel: keep 30 minutes free before and after."},
@@ -46,7 +46,7 @@ const SCENARIOS = [
     {id:"courthouse", title:"Client signing at the courthouse: Park", dur:45, weight:10, rules:{buffer:30}, note:"Off site: leave 30 minutes free before and after for travel."}
    ]},
   {id:"chen", track:"standard", short:"Standard · Week 2", title:"Week 2 · Attorney Chen (trial week)", level:"Advanced", gap:15,
-   brief:"A heavier week: a deposition, a motion hearing and a mediation are fixed, and the prep and client items have to fit around them in the right order. Prep always goes before the event it prepares for. Leave 15 minutes between events, fill in each event’s details, and submit the calendar to your trainer.",
+   brief:"A heavier week: a deposition, a motion hearing and a mediation are fixed, and the prep and client items have to fit around them in the right order. Prep always goes before the event it prepares for. Leave 15 minutes between events, fill in each event’s details, and submit the calendar for review.",
    fixed:[
     {id:"intake", title:"Intake review", day:0, start:t(9), end:t(10), kind:"fixed"},
     {id:"depo", title:"Deposition: Lopez", day:1, start:t(10), end:t(12), kind:"fixed"},
@@ -63,7 +63,7 @@ const SCENARIOS = [
     {id:"demand", title:"Demand letter review", dur:30, weight:15, rules:{days:[0, 1, 2]}, note:"Needs to go out by Wednesday: schedule it Monday to Wednesday."}
    ]},
   {id:"litigation", track:"litigation", short:"Litigation Week", title:"Litigation Week · Case Management", level:"Litigation", gap:15,
-   brief:"Attorney Okafor is in litigation this week: the Nguyen deposition, a motion to compel hearing and the Brooks mediation are fixed. Put the prep, the debrief, the client and the expert calls around them in the right order, with a 15-minute gap between events and the details each one needs. Then submit it to your trainer.",
+   brief:"Attorney Okafor is in litigation this week: the Nguyen deposition, a motion to compel hearing and the Brooks mediation are fixed. Put the prep, the debrief, the client and the expert calls around them in the right order, with a 15-minute gap between events and the details each one needs. Then submit it for review.",
    fixed:[
     {id:"team", title:"Litigation team meeting", day:0, start:t(9, 30), end:t(10, 30), kind:"fixed"},
     {id:"depo", title:"Deposition: Nguyen", day:1, start:t(10), end:t(12), kind:"fixed"},
@@ -82,7 +82,7 @@ const SCENARIOS = [
     {id:"sol", title:"Statute of limitations check: Hale file", dur:30, weight:10, rules:{from:t(9), to:t(12)}, note:"Morning, before lunch: the attorney reads dates when fresh."}
    ]},
   {id:"executive", track:"executive", short:"Executive Week", title:"Executive Week · EA / PA", level:"Executive", gap:15,
-   brief:"You support Ms. Alvarez, the CEO. The board meeting, the investor call, the offsite client visit and the all-hands are fixed. Protect prep and focus time, book the interviews and meetings she has asked for, keep 15 minutes between events, and fill in each event’s details. Then submit the calendar to your trainer.",
+   brief:"You support Ms. Alvarez, the CEO. The board meeting, the investor call, the offsite client visit and the all-hands are fixed. Protect prep and focus time, book the interviews and meetings she has asked for, keep 15 minutes between events, and fill in each event’s details. Then submit the calendar for review.",
    fixed:[
     {id:"standup", title:"Leadership stand-up", day:0, start:t(9), end:t(10), kind:"fixed"},
     {id:"board", title:"Board meeting", day:1, start:t(9), end:t(12), kind:"fixed"},

@@ -228,7 +228,7 @@ const check = (name, cond, detail) => (cond ? oks : fails).push(name + (cond ? '
     check('…and it builds again from them', (await page.evaluate(async (b) => (await PDFLib.PDFDocument.load(new Uint8Array(b))).getPageCount(), Array.from(fs.readFileSync(await dl2.path()))) === 18), 'not 18');
 
     // ---- sent to the trainer ----
-    await page.click('text=✓ Send it to my trainer');
+    await page.click('text=✓ Submit for review');
     await page.waitForTimeout(500);
     const sent = RESULTS[RESULTS.length - 1] || {};
     check('sent to the trainer as Drafting — Demand Packet, with the score and the index', sent.simulator === 'Drafting — Demand Packet' && sent.score === 100 && sent.details && sent.details.index && sent.details.index.length > 5 && sent.who && sent.who.name === 'Ann Lee', JSON.stringify(sent).slice(0, 300));

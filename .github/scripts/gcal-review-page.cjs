@@ -89,15 +89,15 @@ const server = http.createServer((req, res) => {
     };
     who = ADMIN;
     let r = await text();
-    ok(!/This page is for trainers/.test(r.t), 'a signed-in admin in a new tab still gets "This page is for trainers": ' + r.t.slice(0, 120));
+    ok(!/This page is for admins/.test(r.t), 'a signed-in admin in a new tab still gets "This page is for admins": ' + r.t.slice(0, 120));
     ok(r.kept && JSON.parse(r.kept).userType === 'Admin', 'the tab did not keep the admin session after asking /api/me');
     who = { username: 'ann', fullName: 'Ann Lee', userType: 'Trainee' };
     r = await text();
-    ok(/This page is for trainers/.test(r.t), 'a trainee should be told this page is for trainers: ' + r.t.slice(0, 120));
+    ok(/This page is for admins/.test(r.t), 'a trainee should be told this page is for admins: ' + r.t.slice(0, 120));
     ok(r.kept && JSON.parse(r.kept).username === 'ann', 'the tab did not keep the trainee session after asking /api/me (the heartbeat needs it, or the Portal calls them signed out after 90 s)');
     who = null;
     r = await text();
-    ok(/This page is for trainers/.test(r.t), 'a signed-out browser should be told this page is for trainers: ' + r.t.slice(0, 120));
+    ok(/This page is for admins/.test(r.t), 'a signed-out browser should be told this page is for admins: ' + r.t.slice(0, 120));
 
     // ---- the page itself, signed in as the trainer ----
     who = ADMIN;
@@ -170,7 +170,7 @@ const server = http.createServer((req, res) => {
         ok(/locked by an administrator/.test(b) && await page.$('#rv-banner [data-a="reload"]'), 'a 423 shows no "locked" banner with a Reload: ' + b);
         S.fail.list = { status: 403, body: { success: false, error: 'Admin access required.' } };
         await tick(page, 9000); await sleep(400);
-        ok(/for trainers/.test(await txt(page, '#rv-banner') || '') && await page.$('#rv-banner a[href="/admin-login.html"]'), 'a 403 shows no "for trainers" banner with a sign-in: ' + await txt(page, '#rv-banner'));
+        ok(/for admins/.test(await txt(page, '#rv-banner') || '') && await page.$('#rv-banner a[href="/admin-login.html"]'), 'a 403 shows no "for admins" banner with a sign-in: ' + await txt(page, '#rv-banner'));
         S.fail.list = { status: 500 }; await tick(page, 9000); await sleep(400);
         ok(/Not updating/.test(await txt(page, '#rv-banner') || '') && await page.$('.rv-row[data-id="5"]'), 'a failing refresh should say the list is not updating and keep the rows: ' + await txt(page, '#rv-banner'));
         S.fail.list = null; await page.click('#rv-banner [data-a="refresh"]'); await sleep(500);
