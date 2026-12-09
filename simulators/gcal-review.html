@@ -73,7 +73,7 @@
 <div id="topbar"></div>
 <div class="sim-wrap rv-wide">
     <section class="sim-hero">
-        <div class="eyebrow">Trainers · Calendar Management</div>
+        <div class="eyebrow">Admins · Calendar Management</div>
         <h1>Trainee Evaluations</h1>
         <p>Calendars your trainees submit from the Google Calendar Sim, with the AI review written from the attorney’s rules and your own rules and notes. Open one, go through the feedback with the trainee as it comes in, add what the AI missed and your own insights, then <b>send the final report to the trainee</b>: they see it under <b>My Evaluations</b> (in the Portal and in the simulator) and can download it.</p>
     </section>
@@ -131,7 +131,7 @@ function paintBanner() {
     if (e) {
         bits.push(s === 401 ? `<span><b>Your session has ended, so this page has stopped updating.</b> <a href="/admin-login.html" target="_blank" rel="noopener">Sign in again</a> in a new tab${R.dirty ? '; what you typed stays here and is saved once you are in' : ''}.</span>`
             : s === 423 ? '<span><b>This page has been locked by an administrator.</b> It updates again when it is unlocked.</span><button type="button" class="btn btn-ghost" data-a="reload">Reload</button>'
-            : s === 403 ? '<span><b>This page is for trainers.</b> <a href="/admin-login.html" target="_blank" rel="noopener">Sign in as an admin</a>, then reload.</span>'
+            : s === 403 ? '<span><b>This page is for admins.</b> <a href="/admin-login.html" target="_blank" rel="noopener">Sign in as an admin</a>, then reload.</span>'
             : `<span><b>Not updating:</b> ${esc(e.message)}</span>`);
         bits.push('<button type="button" class="btn btn-ghost" data-a="refresh">Try again</button>');
     }
@@ -443,7 +443,7 @@ window.addEventListener('beforeunload', (ev) => { if (R.dirty || R.rulesDirty) {
 document.addEventListener('DOMContentLoaded', async () => {
     if (!Sim.isAdmin()) await Sim.restore();   // opened in a new tab (noopener): the cookie says who is signed in, this tab has no copy yet
     document.getElementById('topbar').innerHTML = Sim.topbar('gcal');
-    if (!Sim.isAdmin()) { $('#app').innerHTML = '<div class="rv-card" style="background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:16px">This page is for trainers. Sign in to the Portal as an admin to review your trainees’ calendars.</div>'; return; }
+    if (!Sim.isAdmin()) { $('#app').innerHTML = '<div class="rv-card" style="background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:16px">This page is for admins. Sign in to the Portal as an admin to review trainees’ calendars.</div>'; return; }
     page(); loadList();
 });
 })();

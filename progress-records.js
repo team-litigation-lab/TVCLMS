@@ -27,7 +27,7 @@ function rowKey(t, d) {
     return same.length === 1 ? same[0] : k;
 }
 const avg = (xs) => { xs = xs.filter(v => v != null); return xs.length ? Math.round(xs.reduce((a, b) => a + b, 0) / xs.length) : null; };
-const AREAS = [['platform', 'Platform & ease of use'], ['lessons', 'Lessons & content'], ['facilitator', 'Facilitator / trainer'], ['practice', 'Practice & roleplays'], ['assessment', 'Knowledge Checks & feedback']];
+const AREAS = [['platform', 'Platform & ease of use'], ['lessons', 'Lessons & content'], ['facilitator', 'Facilitator'], ['practice', 'Practice & roleplays'], ['assessment', 'Knowledge Checks & feedback']];
 const STATUS_RANK = { Approved: 0, Pending: 1, Rejected: 2, Archived: 3 };
 
 function ago(iso) {
@@ -121,7 +121,7 @@ function cards() {
         return `<div class="sim-card pg-card"><div class="k">${esc(TRACK_NAMES[p.id] || p.label)} · ${p.days} ${esc(p.unit || 'days')}</div><div class="v">${act.length}</div>
             <div class="s">${act.length === 1 ? 'approved trainee' : 'approved trainees'} · ${recent} active this week${pending ? ` · <b>${pending} pending approval</b>` : ''}${nArch ? ` · ${nArch} archived group${nArch === 1 ? '' : 's'}` : ''}</div>
             <div class="s" style="margin-top:6px;">Avg completion ${done == null ? '—' : done + '%'} · Knowledge Checks ${avg(act.map(t => t.kcAvg)) == null ? '—' : avg(act.map(t => t.kcAvg)) + '%'}</div>
-            <div class="s" style="margin-top:6px;">Trainer feedback: ${sentFb} sent${drafts ? ` · <b>${drafts} draft${drafts === 1 ? '' : 's'} to review</b>` : ''} · From trainees: ${theirs.length}${st != null ? ` (avg ${(st / 20).toFixed(1)}★)` : ''}</div>
+            <div class="s" style="margin-top:6px;">Admin feedback: ${sentFb} sent${drafts ? ` · <b>${drafts} draft${drafts === 1 ? '' : 's'} to review</b>` : ''} · From trainees: ${theirs.length}${st != null ? ` (avg ${(st / 20).toFixed(1)}★)` : ''}</div>
             ${p.url ? `<div class="s" style="margin-top:6px;"><a href="${esc(p.url)}" target="_blank" rel="noopener">Open course admin ↗</a></div>` : ''}</div>`;
     }).join('');
 }
@@ -165,7 +165,7 @@ function renderPeoplePane() {
         </div>
         <div id="tbl"></div>
         <div id="arch"></div>
-        <p class="pg-muted" style="margin-top:10px;">Click a trainee for everything on record: each program’s days, the trainer’s feedback, the feedback they sent, simulators and portal activities.</p>`;
+        <p class="pg-muted" style="margin-top:10px;">Click a trainee for everything on record: each program’s days, the admin’s feedback, the feedback they sent, simulators and portal activities.</p>`;
     renderTable();
 }
 
@@ -187,7 +187,7 @@ function traineeRows(list) {
             <td>${esc(ago(p.lastActive))}</td></tr>
             ${open ? `<tr class="pg-detail"><td colspan="11"><div class="pg-detail-in">${detail(p)}</div></td></tr>` : ''}`; }).join('');
 }
-const TABLE_HEAD = `<thead><tr><th>Trainee</th><th>Progress</th><th>Completion</th><th>Knowledge Checks</th><th>Practice</th><th>Random tasks</th><th>Trainer feedback</th><th>Their feedback</th><th>REALeX</th><th>Portal activities</th><th>Last active</th></tr></thead>`;
+const TABLE_HEAD = `<thead><tr><th>Trainee</th><th>Progress</th><th>Completion</th><th>Knowledge Checks</th><th>Practice</th><th>Random tasks</th><th>Admin feedback</th><th>Their feedback</th><th>REALeX</th><th>Portal activities</th><th>Last active</th></tr></thead>`;
 function renderTable() {
     const el = document.getElementById('tbl'); if (!el) return;
     const list = rows(), groups = {};
@@ -293,13 +293,13 @@ window.addEventListener('resize', fitDetails);
 
 function dayFeedback(t) {
     const days = Object.entries((t.feedback || {}).days || {}).sort((a, b) => Number(a[0]) - Number(b[0]));
-    if (!days.length) return '<div class="pg-muted">No trainer feedback yet.</div>';
+    if (!days.length) return '<div class="pg-muted">No admin feedback yet.</div>';
     const ul = (xs) => xs && xs.length ? `<ul>${xs.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '';
     return days.map(([d, f]) => `<details class="pg-fb"><summary><b>Day ${esc(d)}</b> ${rating(f.rating)}
             <span class="pg-muted">${f.status === 'sent' ? `Sent ${esc(date(f.sentAt))}${f.sentBy ? ' by ' + esc(f.sentBy) : ''} · ${f.readAt ? 'read ' + esc(date(f.readAt)) : 'not read yet'}` : '<b>Draft</b> — not sent to the trainee'}</span></summary>
         <div class="body">${f.summary ? `<p>${esc(f.summary)}</p>` : ''}
             ${f.strengths.length ? `<b>Strengths</b>${ul(f.strengths)}` : ''}${f.areasToBuild.length ? `<b>Areas to build</b>${ul(f.areasToBuild)}` : ''}${f.nextDayFocus.length ? `<b>Next focus</b>${ul(f.nextDayFocus)}` : ''}
-            ${f.trainerNote ? `<div class="private"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4.5" y="10.5" width="15" height="10.5" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg><b>Trainer note</b> (trainee doesn’t see this): ${esc(f.trainerNote)}</div>` : ''}</div></details>`).join('');
+            ${f.trainerNote ? `<div class="private"><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4.5" y="10.5" width="15" height="10.5" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg><b>Admin note</b> (trainee doesn’t see this): ${esc(f.trainerNote)}</div>` : ''}</div></details>`).join('');
 }
 function tfbCard(f, withName) {
     const r = AREAS.filter(([k]) => f.ratings && f.ratings[k]);
@@ -319,7 +319,7 @@ function detail(p) {
         <div class="pg-days">${Object.entries(t.days).map(([d, x]) => { const f = ((t.feedback || {}).days || {})[d];
             return `<div class="pg-day ${x.done ? 'done' : ''}"><b>Day ${d}</b>${x.done ? '✓ done' : 'not yet'}${x.score != null ? ` · KC ${x.score}%` : ''}${x.task != null ? `<br><span class="pg-muted">Task ${x.task}%</span>` : ''}${f ? `<br>${f.status === 'sent' ? rating(f.rating) : '<span class="pg-muted">feedback draft</span>'}` : ''}</div>`; }).join('')}</div>
         <span class="pg-muted">Knowledge Checks ${t.kcAvg ?? '—'}${t.kcAvg != null ? '%' : ''} · Practice ${t.practiceAvg ?? '—'}${t.practiceAvg != null ? '%' : ''} (${t.practiceDone} done, ${t.practiceRuns} run${t.practiceRuns === 1 ? '' : 's'}) · Roleplay ${t.roleplayAvg ?? '—'}${t.roleplayAvg != null ? `% (${t.roleplayRuns}×)` : ''}</span>
-        ${cal(t)}<h5>Trainer feedback</h5>${dayFeedback(t)}
+        ${cal(t)}<h5>Admin feedback</h5>${dayFeedback(t)}
         ${p.sent.some(f => f.program === t.program) ? `<h5>Feedback they sent about ${esc(progLabel(t.program))}</h5>${p.sent.filter(f => f.program === t.program).map(f => tfbCard(f, false)).join('')}` : ''}
     </div>`).join('');
     const sim = p.sim ? `<div class="pg-enr"><h4><svg class="tvc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.4-3.4a6 6 0 0 1-7.9 7.9l-6.6 6.6a2.1 2.1 0 0 1-3-3l6.6-6.6a6 6 0 0 1 7.9-7.9z"/></svg>Portal simulators</h4><span class="pg-muted">${p.sim.runs} run${p.sim.runs === 1 ? '' : 's'} · average ${p.sim.avg ?? '—'}${p.sim.avg != null ? '%' : ''} · last ${esc(ago(p.sim.last))}</span>
@@ -461,7 +461,7 @@ function download(name, lines) {
 const csvq = (v) => { const s = String(v == null ? '' : v); return `"${(/^[=+\-@\t\r]/.test(s) ? `'${s}` : s).replace(/"/g, '""')}"`; };
 function exportCsv() {
     const head = ['Name', 'Program', 'Status', 'Days done', 'Days total', 'Knowledge Check avg', 'Practice avg', 'Practice done', 'Random task avg', 'Roleplay avg',
-        'Trainer feedback sent', 'Trainer feedback drafts', 'Latest trainer rating', 'Feedback they sent', 'Their avg stars', 'Sim runs', 'Sim avg', 'Portal activities', 'Portal avg', 'Last active', 'Registered'];
+        'Admin feedback sent', 'Admin feedback drafts', 'Latest admin rating', 'Feedback they sent', 'Their avg stars', 'Sim runs', 'Sim avg', 'Portal activities', 'Portal avg', 'Last active', 'Registered'];
     const lines = [head.map(csvq).join(',')];
     rows().forEach(p => p.enrollments.filter(t => t.program === P.program).forEach(t => {
         const fb = t.feedback || {}, sent = p.sent.filter(f => f.program === t.program), st = starAvg(sent);

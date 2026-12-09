@@ -1,0 +1,747 @@
+{
+ "title": "VA Foundations 11: Freelancing Essentials: Rates, Contracts & Getting Paid",
+ "course": "VA Foundations",
+ "source": "tvc-original",
+ "track": "VA FOUNDATIONS",
+ "slides": [
+  {
+   "layout": "cover",
+   "kicker": "VA Foundations",
+   "title": "Freelancing Essentials",
+   "subtitle": "Rates, contracts and getting paid",
+   "blocks": [],
+   "notes": "Welcome to VA Foundations 11: Freelancing Essentials. Doing great work is only half of a successful VA career. The other half is the business side: choosing how you want to work, setting a fair rate, agreeing on clear terms, sending proper invoices, receiving money from abroad safely, avoiding scams, and keeping your taxes and records in order.\n\nMany talented Filipino VAs lose money, time, or even clients because nobody taught them these basics. This lesson fixes that. You will not become a lawyer or an accountant here, and you should always get professional advice for your specific situation, but you will understand the key ideas well enough to protect yourself and look professional to U.S. clients. Go at your own pace, and complete the practice activity at the end to create your own starter documents."
+  },
+  {
+   "layout": "content",
+   "kicker": "Freelancing Essentials",
+   "title": "Objective",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "By the end of this lesson, you will be able to choose a working model, price your services with confidence, agree on clear written terms, invoice correctly, get paid safely from abroad, and keep your records and tax obligations in order."
+    },
+    {
+     "type": "callout",
+     "text": "Treat your VA work as a real business. Clients take you more seriously when you do."
+    }
+   ],
+   "notes": "Here is what you will be able to do after this lesson. You will understand the difference between freelancing, working through an agency, and direct employment, and know roughly where clients come from. You will know the main ways to price your work and how to think about your own rate. You will recognize what a simple service agreement should include, and you will be able to create a clean invoice. You will understand the general options for receiving payments from U.S. clients and what to watch out for. You will be able to spot common scams. And you will know, in general terms, your responsibility to register and file with the BIR, and how to keep simple records. A common mistake is thinking these topics only matter later. They matter from your very first paid task."
+  },
+  {
+   "layout": "content",
+   "kicker": "Freelancing Essentials",
+   "title": "Agenda",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Part 1: Ways to Work as a VA",
+      "Part 2: Setting Your Rate",
+      "Part 3: Contracts and Service Agreements",
+      "Part 4: Invoicing and Getting Paid",
+      "Part 5: Avoiding Scams",
+      "Part 6: Taxes and Record-Keeping",
+      "Practice Activity, Self-Check and Key Takeaways"
+     ]
+    }
+   ],
+   "notes": "This lesson has six parts. Part 1 compares freelancing, agency work, and direct employment, and gives a short overview of where clients are found. Part 2 covers pricing: hourly, fixed-price, and retainer arrangements, and how to think about your rate. Part 3 explains contracts and the key parts of a simple service agreement, including confidentiality and who owns the work. Part 4 covers invoices and the common ways to get paid from abroad. Part 5 is about scams that target new VAs and how to avoid them. Part 6 covers taxes in general terms and simple record-keeping. At the end, you will draft your own rate card, agreement checklist, and invoice in the Practice Activity, then test yourself with the Self-Check. Take notes as you go, because you will use them in the activity."
+  },
+  {
+   "layout": "section",
+   "kicker": "Freelancing Essentials",
+   "title": "Part 1: Ways to Work as a VA",
+   "blocks": [],
+   "notes": "There is more than one way to build a VA career, and each one comes with different responsibilities. Some VAs freelance and find their own clients. Some work through an agency like The Virtual Circle, which finds clients and manages the relationship. Others are hired directly as employees of a company. None of these is automatically better; each fits different goals and stages of your career. In this part you will compare the three models, think about which one suits you now, and get a quick overview of where clients usually come from. Understanding your model matters, because it decides who sets your rate, who handles contracts and invoices, and who is responsible for your taxes."
+  },
+  {
+   "layout": "content",
+   "kicker": "Freelancing Essentials",
+   "title": "Three Ways to Work",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Freelance",
+       "text": "You run your own small business: you find clients, set rates, sign agreements, invoice and handle taxes."
+      },
+      {
+       "title": "Agency",
+       "text": "An agency finds the client and manages the relationship. You follow the agency's rates, rules and processes."
+      },
+      {
+       "title": "Direct employment",
+       "text": "A company hires you as an employee, with a salary and the employer's policies and benefits, where applicable."
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Know which model you are in. It decides who handles your contract, pay and taxes."
+    }
+   ],
+   "notes": "Let's compare the three models. As a freelancer, you are your own boss: you find clients, set your rates, write or sign agreements, send invoices, and handle your own taxes and records. You have the most freedom, and also the most responsibility. With an agency, the agency brings the clients, agrees on the terms, and usually handles billing, while you focus on the work and follow the agency's rules. You may earn a set rate rather than negotiating your own, but you get support and a steady pipeline. With direct employment, a company hires you as an employee with a salary, policies, and, depending on the arrangement, benefits. A common mistake is mixing up the models, for example treating an agency's client as your own freelance client. If you work through an agency, always follow its agreement about contacting and working with its clients."
+  },
+  {
+   "layout": "content",
+   "kicker": "Freelancing Essentials",
+   "title": "Comparing the Models",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Freedom: highest as a freelancer",
+      "Steady work: usually easier with an agency or employer",
+      "Admin load: highest as a freelancer (contracts, invoices, taxes)",
+      "Support and training: often stronger with an agency or employer",
+      "Income ceiling: depends on your skills, clients and model",
+      "Risk: freelancers carry more risk of late or missed payments"
+     ]
+    }
+   ],
+   "notes": "Here is a side-by-side view. Freelancing gives you the most freedom over clients, hours, and rates, but you also carry all the admin and risk: if a client pays late, you chase the money yourself. Agency work and direct employment usually give steadier work, more structure, and someone to turn to when problems come up, in exchange for less control over pricing and clients. Your income potential depends less on the model and more on your skills, your reliability, and the clients you serve. For example, a beginner might start with an agency to gain experience with U.S. clients, then later take on a freelance client in a niche like real estate or e-commerce. A common mistake is choosing freelancing only because it looks more profitable, without being ready for the admin. Choose the model that fits your current skills and situation."
+  },
+  {
+   "layout": "content",
+   "kicker": "Freelancing Essentials",
+   "title": "Where Clients Are Found",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Freelance marketplaces: platforms where clients post jobs and VAs apply",
+      "Agencies: companies that match VAs with clients",
+      "Referrals: happy clients and contacts who recommend you",
+      "Professional networks: for example LinkedIn",
+      "Online communities and job boards for remote work"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "This is only an overview. A separate free lesson covers how to land clients step by step."
+    }
+   ],
+   "notes": "Where do VA clients come from? Here is a quick overview. Freelance marketplaces are websites where businesses post jobs and freelancers send proposals; they usually charge fees and have their own rules. Agencies match VAs with clients and handle much of the business side. Referrals are often the best source of long-term clients, because a happy client tells another business owner about you. Professional networks such as LinkedIn help clients find you when your profile clearly shows your skills. Online communities and remote job boards also list VA roles. We will not go deeper here, because a separate free lesson covers landing clients step by step, including profiles and proposals. For now, remember one rule: always read and follow the terms of any platform or agency you use, especially about payments and contact outside the platform."
+  },
+  {
+   "layout": "section",
+   "kicker": "Freelancing Essentials",
+   "title": "Part 2: Setting Your Rate",
+   "blocks": [],
+   "notes": "Setting your rate is one of the hardest parts of freelancing for new VAs. Charge too little and you burn out working long hours for little money, and some clients may even doubt your quality. Charge too much for your current skills and you may struggle to win work. In this part you will learn the three common pricing models, hourly, fixed price, and retainer, and when each one makes sense. Then we will look at how to think about your own rate based on your costs, skills, and the value you bring. We will not give market-rate figures, because they vary widely and change over time. Instead you will learn a method you can use again and again as your skills grow."
+  },
+  {
+   "layout": "content",
+   "kicker": "Freelancing Essentials",
+   "title": "Three Pricing Models",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Hourly",
+       "text": "You are paid for each hour worked and tracked. Simple and flexible."
+      },
+      {
+       "title": "Fixed price",
+       "text": "One agreed price for a defined project or deliverable."
+      },
+      {
+       "title": "Retainer",
+       "text": "A set monthly fee for a reserved block of hours or a defined scope of ongoing work."
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Whatever the model, write down exactly what is included."
+    }
+   ],
+   "notes": "There are three common ways to price VA work. Hourly means the client pays for each hour you work, usually tracked with a time tracker or timesheet. Fixed price means you agree on one price for a clearly defined project, like setting up a client's project board or designing ten social media templates. A retainer is a monthly arrangement: the client pays a set fee, often in advance, for a reserved number of hours or an ongoing set of tasks, like managing their inbox and calendar. Each model can work well. The problems almost always come from unclear scope, meaning nobody wrote down what was included. Whatever model you use, describe the work, the hours or deliverables, and what happens if the client wants more."
+  },
+  {
+   "layout": "content",
+   "kicker": "Freelancing Essentials",
+   "title": "Hourly Pricing",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Best for: ongoing, varied or unpredictable tasks",
+      "Pros: you are paid for all the time you work",
+      "Cons: your income is capped by your hours",
+      "Needs: honest time tracking and clear descriptions",
+      "Agree on: weekly hour limit and what needs approval beyond it"
+     ]
+    }
+   ],
+   "notes": "Hourly pricing is the most common starting point for VAs. It works best when tasks are varied or hard to predict, such as general admin support where one day is all email and the next is research. The advantage is fairness: if the work grows, you are paid for the extra time. The disadvantage is that your income is limited by the number of hours you can work, and you need to track time honestly and clearly, as covered in VA Foundations 8 on time management. Always agree on a weekly hour limit, for example up to 20 hours per week, and what happens if more is needed. A common mistake is working extra hours without asking, then billing for them. The client may feel surprised and refuse. Ask before going over, every time."
+  },
+  {
+   "layout": "content",
+   "kicker": "Freelancing Essentials",
+   "title": "Fixed-Price Pricing",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Best for: clear, one-time projects with a defined result",
+      "Pros: client knows the cost; you earn more if you are efficient",
+      "Cons: you lose out if the project takes longer than expected",
+      "Needs: a detailed scope and a set number of revisions",
+      "Tip: ask for part of the payment upfront on larger projects"
+     ]
+    }
+   ],
+   "notes": "Fixed-price work suits projects with a clear result, like building a lead spreadsheet of 200 local businesses or creating a set of email templates. The client likes knowing the total cost, and if you work efficiently, you can earn well for your time. The risk is underestimating. If the project takes twice as long as you planned, you still get the same price. That is why the scope must be detailed: exactly what you will deliver, by when, and how many rounds of revisions are included, for example two rounds. Anything beyond that is extra work at an agreed price. For larger projects, many freelancers ask for part of the payment upfront, such as a deposit, and the rest on delivery. A common mistake is agreeing to 'a few small changes' with no limit, which can turn into unpaid work."
+  },
+  {
+   "layout": "content",
+   "kicker": "Freelancing Essentials",
+   "title": "Retainer Pricing",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Best for: steady, ongoing support each month",
+      "Pros: predictable income for you and predictable cost for the client",
+      "Cons: needs clear limits on hours or tasks",
+      "Agree on: hours included, unused-hours rule, extra-hours rate",
+      "Usually billed: at the start of each month"
+     ]
+    }
+   ],
+   "notes": "A retainer is an ongoing monthly agreement, and it is the goal for many freelance VAs because it brings stable income. For example, a real estate agent in Arizona might pay a monthly fee for up to 40 hours of support covering listing updates, appointment scheduling, and follow-up emails. Retainers are usually billed at the start of the month, so you are paid before the work. To make a retainer work, agree on three things. First, what is included: hours, tasks, or both. Second, what happens to unused hours: do they expire at month end or roll over? Third, how extra hours are charged. A common mistake is leaving these unanswered. When the client asks for twice the work in a busy month, you need a clear agreement to point to, not an awkward conversation."
+  },
+  {
+   "layout": "content",
+   "kicker": "Freelancing Essentials",
+   "title": "How to Think About Your Rate",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Your costs: internet, backup power, equipment, software, fees",
+      "Taxes and savings: set aside a share of every payment",
+      "Your skills and experience: specialized skills are worth more",
+      "The value to the client: time saved, revenue protected",
+      "Your hours: night work, availability and response times",
+      "Payment and platform fees that reduce what you receive"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Rate = what covers your costs and taxes, plus fair pay for your skills."
+    }
+   ],
+   "notes": "How do you choose a number? Start from your own situation. List your monthly business costs: internet, a backup connection, power backup, your laptop and headset, software, and payment or platform fees. Remember that taxes and savings will come out of every payment, so a rate that just covers your bills is too low. Then think about your skills. A VA who can manage a calendar, write clear emails, and handle basic bookkeeping or design brings more value than one who can only do data entry. Consider the value to the client too: if your work frees an owner to close more sales, that is worth a lot. Finally, research what similar VAs with similar skills charge on the platforms you use, and position yourself fairly. A common mistake is copying the lowest rate you can find to win work quickly."
+  },
+  {
+   "layout": "content",
+   "kicker": "Freelancing Essentials",
+   "title": "Talking About Your Rate",
+   "blocks": [
+    {
+     "type": "callout",
+     "text": "Sample: \"My rate for ongoing admin support is [amount] USD per hour, with a minimum of 10 hours per week. For your listing updates and scheduling, I'd estimate 15 to 20 hours weekly. I'm happy to start with a two-week trial at that rate.\""
+    },
+    {
+     "type": "list",
+     "items": [
+      "State your rate clearly and calmly",
+      "Connect it to the client's needs",
+      "Offer options, not discounts",
+      "Review your rates as your skills grow"
+     ]
+    }
+   ],
+   "notes": "When a client asks about your rate, say it clearly, without apologizing. Look at the sample. It states the rate and the currency, sets a minimum, links the rate to the client's actual work with an estimate, and offers a low-risk way to start. Notice it does not say 'I'm new, so I'm cheap.' If a client says your rate is too high, you can offer options instead of dropping your price: fewer hours, a smaller scope, or a fixed-price project to begin. As your skills and results grow, review your rates, for example once a year, and give existing clients advance notice of any increase, such as 30 days. A common mistake is raising rates suddenly or by surprise. Another is never raising them at all, even after you have become much more valuable."
+  },
+  {
+   "layout": "section",
+   "kicker": "Freelancing Essentials",
+   "title": "Part 3: Contracts and Service Agreements",
+   "blocks": [],
+   "notes": "Now let's talk about putting things in writing. A contract, or service agreement, is simply a written record of what you and the client agreed to: the work, the hours, the price, and the rules. Many problems between VAs and clients come from things that were only said in a call or chat and remembered differently later. A clear agreement protects both of you. In this part you will learn why written terms matter, the key items that a simple service agreement should include, and what to check before you sign anything. This is general guidance, not legal advice. For important or unusual agreements, consider asking a qualified lawyer to review them. If you work through an agency, the agency's agreement will usually cover these points for you."
+  },
+  {
+   "layout": "content",
+   "kicker": "Freelancing Essentials",
+   "title": "Why Put It in Writing?",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Everyone remembers the same terms",
+      "Scope creep is easier to manage",
+      "Payment terms are clear before work starts",
+      "Confidentiality expectations are stated",
+      "It shows you are a professional business"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "A short, clear agreement is far better than none. Even an email confirming terms is a start."
+    }
+   ],
+   "notes": "Why bother with a written agreement for VA work? Because memory is unreliable, and money and expectations are sensitive. Imagine you agree in a video call to support a coaching business for 15 hours a week at an hourly rate, paid every two weeks. A month later, the client remembers it as 20 hours a week and monthly payment. Without anything in writing, you have no easy way to settle it. A written agreement keeps everyone on the same page. It helps you manage scope creep, which is when the work slowly grows beyond what was agreed, and it makes payment terms clear before you start. It also signals professionalism. It does not need to be long. Even a clear email summarizing the terms, which the client replies to and confirms, is much better than nothing."
+  },
+  {
+   "layout": "content",
+   "kicker": "Freelancing Essentials",
+   "title": "What a Simple Service Agreement Includes",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Scope: the tasks and deliverables, and what is not included",
+      "Hours: expected hours, schedule and availability",
+      "Rate: amount, currency and pricing model",
+      "Payment terms: when you invoice, when payment is due, how it is paid",
+      "Confidentiality / NDA: how client information is protected",
+      "Termination: how either side can end the agreement, and notice",
+      "Ownership of work: who owns what you create"
+     ]
+    }
+   ],
+   "notes": "Here are the seven key items for a simple VA service agreement. Scope describes the tasks and deliverables, and ideally what is not included. Hours sets the expected hours per week or month, your working schedule, and response times. Rate gives the amount, the currency, usually U.S. dollars, and the model: hourly, fixed, or retainer. Payment terms say when you invoice, how many days the client has to pay, and the payment method. Confidentiality, sometimes in a separate non-disclosure agreement or NDA, explains how you protect the client's information. Termination explains how either side can end the agreement and how much notice is needed. Ownership of work states who owns the documents, designs, and files you create. Also include both parties' names, contact details, and a start date. We will look at several of these more closely next."
+  },
+  {
+   "layout": "content",
+   "kicker": "Freelancing Essentials",
+   "title": "Scope, Hours and Scope Creep",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Clear scope",
+       "text": "\"Manage inbox, schedule appointments, update CRM, up to 20 hours per week, Mon to Fri, 9 AM to 1 PM ET.\""
+      },
+      {
+       "title": "Vague scope",
+       "text": "\"General help as needed.\""
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "text": "When a new request falls outside the scope, say so politely and offer options: extra hours, a separate price, or swapping out another task."
+    }
+   ],
+   "notes": "Scope is the part of an agreement that causes the most trouble. Compare the two examples. The clear scope lists the tasks, the hour limit, and the working schedule in the client's time zone. The vague one, general help as needed, can mean anything, and often turns into far more work than you priced. Scope creep is when extra tasks slowly pile on: a few social posts here, a bit of bookkeeping there, until you are doing two jobs for the price of one. When a request falls outside the scope, respond positively but clearly. For example: 'Happy to help with the newsletter. It's outside our current scope, so I can add it as about 3 extra hours a month, or swap it for the weekly report. Which works best?' That keeps the relationship friendly and fair."
+  },
+  {
+   "layout": "content",
+   "kicker": "Freelancing Essentials",
+   "title": "Confidentiality and NDAs",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "You will see private client data: emails, customers, finances",
+      "An NDA is a promise not to share or misuse that information",
+      "Read it fully before signing; ask what is unclear",
+      "Keep client files only in the client's approved systems",
+      "Keep the duty even after the work ends, if the agreement says so"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Never post client names, screenshots or documents in your portfolio or social media without written permission."
+    }
+   ],
+   "notes": "As a VA, you often see sensitive information: customer lists, financial records, private emails, passwords, and in law firm work, confidential case details. Clients need to trust that you will protect it. Many will ask you to sign a non-disclosure agreement, or NDA, which is a promise not to share or misuse their confidential information. Read it fully before signing, and ask the client about anything you do not understand, such as how long the duty lasts. Many NDAs continue after the work ends. In practice, confidentiality means storing files only where the client approves, not on personal drives, and never discussing one client's business with another. A common mistake is sharing a screenshot of a nice project on social media or in a portfolio. Always get written permission first, and remove any private details."
+  },
+  {
+   "layout": "content",
+   "kicker": "Freelancing Essentials",
+   "title": "Termination and Ownership of Work",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Termination",
+       "text": "How either side can end the agreement, the notice period (for example 2 weeks), and payment for work already done."
+      },
+      {
+       "title": "Handover",
+       "text": "Returning files, passwords and access, and a short status note."
+      },
+      {
+       "title": "Ownership",
+       "text": "Usually, work you create for the client belongs to the client once paid. Say this clearly."
+      },
+      {
+       "title": "Your tools",
+       "text": "Your own templates and know-how can stay yours. State this if it matters."
+      }
+     ]
+    }
+   ],
+   "notes": "Every agreement should explain how it ends. A termination clause states how much notice either side must give, for example two weeks, and confirms that you are paid for all work done up to the end date. It is also good practice to describe a handover: returning files, removing your access, and sending a short status note, so the client is not left with loose ends. Ownership of work is just as important. In most client arrangements, the documents, designs, and content you create for the client belong to the client, often once they have paid. If you use your own general templates or checklists that you created before, you can state that these stay yours while the client owns the final work. A common mistake is leaving ownership unclear, which can cause conflict later about who may reuse what."
+  },
+  {
+   "layout": "content",
+   "kicker": "Freelancing Essentials",
+   "title": "Before You Sign",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Read every page; do not skim",
+      "Check scope, hours, rate and payment terms match what you discussed",
+      "Look for unusual penalties or very long non-compete clauses",
+      "Ask questions in writing and keep the answers",
+      "Keep a signed copy in your records",
+      "Get a lawyer's advice for anything large or unclear"
+     ]
+    }
+   ],
+   "notes": "Before you sign any agreement, slow down. Read every page, even if it is long. Check that the scope, hours, rate, and payment terms match what you discussed; mistakes happen, and it is much easier to fix them before signing. Watch for unusual items, such as large penalties for small delays, a requirement to pay the client money, or a very broad non-compete clause that would stop you working with any other business for a long time. If something is unclear, ask in writing and keep the reply. Always keep a signed copy for your records. For large or unusual agreements, it is worth paying a qualified lawyer for advice. A common mistake is signing quickly because you are excited about a new client. A good client will be happy to give you time to read."
+  },
+  {
+   "layout": "section",
+   "kicker": "Freelancing Essentials",
+   "title": "Part 4: Invoicing and Getting Paid",
+   "blocks": [],
+   "notes": "You have done the work. Now you need to get paid, correctly and on time. As a freelancer, that usually means sending an invoice, which is a formal request for payment, and receiving the money from a client in another country. In this part you will learn what belongs on an invoice and see a sample, how to set and follow up on payment terms, and the general options for receiving money from the U.S., including PayPal, Wise, Payoneer, and bank transfer. We will not quote fees, because they change often. Instead you will learn what to compare, so you can make a smart choice when you check each provider's current fees yourself. If you work through an agency, it usually handles client billing for you."
+  },
+  {
+   "layout": "content",
+   "kicker": "Freelancing Essentials",
+   "title": "What Goes on an Invoice",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Your name or business name and contact details",
+      "Client's name, business and contact details",
+      "Invoice number and invoice date",
+      "Service period, for example Nov 1 to Nov 15",
+      "Line items: description, hours or quantity, rate, amount",
+      "Total amount and currency (e.g. USD)",
+      "Payment due date, payment method and instructions"
+     ]
+    }
+   ],
+   "notes": "An invoice should give the client everything they need to pay you without asking questions. Include your name or business name and contact details, and the client's details. Give each invoice a unique invoice number, such as 2026-014, so you can track it, plus the date you sent it. State the service period. Then list the work as line items, each with a description, hours or quantity, rate, and amount. Show the total and the currency, usually U.S. dollars for U.S. clients. Finish with the due date and clear payment instructions, such as the payment platform and your account email. Depending on your BIR registration, there may be additional requirements for the invoices or receipts you issue, so check that with the BIR or an accountant. A common mistake is sending an invoice with no number or no due date."
+  },
+  {
+   "layout": "content",
+   "kicker": "Freelancing Essentials",
+   "title": "Sample Invoice",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Invoice 2026-014 | Date: Dec 1, 2026 | Due: Dec 8, 2026"
+    },
+    {
+     "type": "p",
+     "text": "From: Juan Dela Cruz, Virtual Assistant. To: [Client Business Name]."
+    },
+    {
+     "type": "list",
+     "items": [
+      "Inbox and calendar management, Nov 16 to 30: 22 hrs x [rate] = [amount]",
+      "Client onboarding emails, 12 sent: 4 hrs x [rate] = [amount]",
+      "Total due: [amount] USD"
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Pay via: [payment platform] to [your account email]. Thank you for your business!"
+    }
+   ],
+   "notes": "Here is a simple sample invoice, using a made-up VA and a made-up coaching business. At the top: the invoice number, the date, and the due date, seven days later. Then who it is from and who it is for. The line items describe the work clearly, with hours, rate, and amount for each. The rates are left as placeholders here because you will use your own. The total is shown with its currency, and the payment instructions are clear. Notice the descriptions match the time log entries you learned about in VA Foundations 8, so the client can easily connect the invoice to the work. You can create invoices with a simple template in Google Docs or Sheets, or with invoicing features inside some payment platforms. Save every invoice as a PDF with a clear file name, such as Invoice_2026-014_ClientName.pdf."
+  },
+  {
+   "layout": "content",
+   "kicker": "Freelancing Essentials",
+   "title": "Payment Terms and Late Payments",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Agree on terms first: for example, due within 7 days",
+      "Invoice on a fixed schedule: weekly, every two weeks or monthly",
+      "Send a friendly reminder the day after the due date",
+      "Follow up again, politely, with the invoice attached",
+      "Pause new work, as your agreement allows, if payment stays overdue"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Reminder sample: \"Hi Jenna, a quick reminder that Invoice 2026-014 was due yesterday. I've attached it again for convenience. Thank you!\""
+    }
+   ],
+   "notes": "Payment terms tell the client how long they have to pay. Agree on them before you start; due within seven days is a common, reasonable choice, but use what fits your agreement. Send invoices on a regular schedule, so both of you know what to expect. If a payment is late, stay calm and professional. Most late payments are simply forgotten, especially by busy small business owners. Send a short, friendly reminder like the sample, with the invoice attached again. If there is still no payment, follow up again a few days later. If your agreement allows, you may pause new work until the account is up to date, and tell the client clearly before you do. A common mistake is continuing to work for weeks without payment, hoping it will sort itself out. The unpaid amount only grows."
+  },
+  {
+   "layout": "content",
+   "kicker": "Freelancing Essentials",
+   "title": "Getting Paid from Abroad",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "PayPal",
+       "text": "Widely known by U.S. clients. Receive to your PayPal balance, then withdraw to a local bank."
+      },
+      {
+       "title": "Wise",
+       "text": "Account details for receiving payments in several currencies, then converting to pesos."
+      },
+      {
+       "title": "Payoneer",
+       "text": "Often used by freelance marketplaces and businesses to pay freelancers abroad."
+      },
+      {
+       "title": "Bank transfer",
+       "text": "International wire directly to your Philippine bank account."
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Check each provider's current fees, limits and requirements on its official website."
+    }
+   ],
+   "notes": "There are several common ways to receive money from U.S. clients. PayPal is familiar to many U.S. business owners; you receive payments to your PayPal balance and then withdraw to a Philippine bank account. Wise lets you receive payments using account details for different currencies, then convert to pesos and send them to your local bank. Payoneer is often used by marketplaces and companies to pay freelancers abroad, and lets you withdraw to a local bank. A direct international bank transfer, or wire, sends money straight to your Philippine bank account. Each option has its own fees, limits, verification steps, and processing times, and these change over time. Always check the provider's official website for current details. Use your real name and verified identity, and make sure the account is in your name, never someone else's."
+  },
+  {
+   "layout": "content",
+   "kicker": "Freelancing Essentials",
+   "title": "Watch Fees and Exchange Rates",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Transfer or receiving fees charged by the provider",
+      "Withdrawal fees to your local bank",
+      "Exchange rate: compare it with the mid-market rate",
+      "Fees charged by intermediary or receiving banks on wires",
+      "Who pays which fees: agree on this with your client"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Compare what actually lands in your bank account in pesos, not just the headline fee."
+    }
+   ],
+   "notes": "When you compare payment options, look beyond the headline fee. You may pay a fee to receive the money, another to withdraw it, and you may also lose money through the exchange rate, which is the rate used to convert U.S. dollars into pesos. Some providers convert at a rate less favorable than the mid-market rate, the rate you see on financial news sites, and that difference is a hidden cost. International wires can also involve fees from intermediary banks along the way. The best test is simple: send yourself a small payment, or ask the client to send a first payment, and compare how many pesos actually arrive in your bank account. Also agree with your client on who pays which fees. A common mistake is choosing the option with the lowest advertised fee while losing more on conversion."
+  },
+  {
+   "layout": "section",
+   "kicker": "Freelancing Essentials",
+   "title": "Part 5: Avoiding Scams",
+   "blocks": [],
+   "notes": "Sadly, new VAs are a favorite target for scammers. They know you are eager for your first client, may not know how U.S. businesses usually work, and may be working alone. Scams can cost you money, personal information, or many hours of unpaid work, and some can even involve you in illegal activity without your knowledge. The good news is that most scams follow a few predictable patterns. In this part you will learn the most common ones, including fake checks, paying to get hired, and pressure to move off a platform, plus other red flags and what to do if something feels wrong. Remember this rule: a real employer pays you. You should never have to pay them."
+  },
+  {
+   "layout": "content",
+   "kicker": "Freelancing Essentials",
+   "title": "Common Scams",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Fake checks",
+       "text": "A 'client' sends a check or payment, asks you to buy equipment or send part of it back. The payment later bounces."
+      },
+      {
+       "title": "Paying to get hired",
+       "text": "You must pay for training, software, a 'starter kit' or registration before starting."
+      },
+      {
+       "title": "Off-platform pressure",
+       "text": "Someone on a marketplace pushes you to chat and get paid outside the platform before any contract."
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Never send money to a client, and never pay to get a job."
+    }
+   ],
+   "notes": "Here are three of the most common scams. The fake check scam: a new client sends you a check or payment, often for more than expected, and asks you to use part of it to buy equipment from their vendor or send the extra back. Days later, the payment is reversed or bounces, and the money you sent is gone. The pay-to-get-hired scam: you are offered a job, but first you must pay for training, special software, a starter kit, or a registration fee. Legitimate clients and agencies do not charge you to work for them. Off-platform pressure: on a freelance marketplace, someone insists on moving to private chat and outside payment before any contract starts. This often breaks the platform's rules and removes the protection the platform offers. If you see any of these, stop and step back."
+  },
+  {
+   "layout": "content",
+   "kicker": "Freelancing Essentials",
+   "title": "More Red Flags",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Pay that seems too good for very little work",
+      "Interviews only by chat, with no video and no company details",
+      "Requests for your bank login, OTPs or ID before a real offer",
+      "Asking you to receive and forward money or packages",
+      "Urgency: 'decide now or lose the job'",
+      "Company names, emails or websites that do not match"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "If it feels wrong, pause. Verify the business independently before you continue."
+    }
+   ],
+   "notes": "Other warning signs include pay that is far higher than normal for simple tasks, interviews done only through text chat with no video and no clear company information, and requests for sensitive details such as your bank login, one-time passwords, or ID copies before any real job offer. Be very careful with anyone who asks you to receive money or packages and forward them; this can involve you in fraud. Scammers also create urgency, saying you must decide right now. Check that the company name, email domain, and website match, and look the business up independently. What should you do if something feels wrong? Stop, do not send money or personal information, report the account to the platform if you met there, and talk to someone you trust. Never share one-time passwords or bank logins with anyone, including real clients."
+  },
+  {
+   "layout": "section",
+   "kicker": "Freelancing Essentials",
+   "title": "Part 6: Taxes and Record-Keeping",
+   "blocks": [],
+   "notes": "The last part of the business side is taxes and records. Many new freelancers ignore this until it becomes a problem. As a self-employed person earning income in the Philippines, including income from foreign clients, you have obligations with the Bureau of Internal Revenue, or BIR. This lesson explains the idea in general terms only. Tax rules, forms, and deadlines change, and they depend on your situation, so you must check the BIR's official guidance or consult a licensed accountant for specifics. Alongside taxes, we will look at simple record-keeping, which makes taxes, invoicing, and planning much easier. If you are an employee rather than a freelancer, your employer may handle some of this, so check your own arrangement."
+  },
+  {
+   "layout": "content",
+   "kicker": "Freelancing Essentials",
+   "title": "Taxes in General Terms",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Freelance income from foreign clients is generally still taxable in the Philippines",
+      "Self-employed individuals register with the BIR",
+      "Registered freelancers file returns and pay taxes on the BIR's schedule",
+      "You may need to issue BIR-compliant invoices or receipts",
+      "Set aside part of every payment for taxes"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "For your specific situation, forms and rates, consult the BIR or a licensed accountant."
+    }
+   ],
+   "notes": "Here is the general picture. If you live in the Philippines and earn as a freelancer, income from foreign clients is generally still taxable here. As a self-employed individual, you are expected to register with the BIR, which gives you official registration and obligations to file tax returns and pay taxes on the BIR's schedule. Depending on your registration, you may need to issue invoices or receipts that meet BIR requirements. We are not giving rates, forms, or deadlines in this lesson, because they depend on your situation and change over time. Check the BIR's official website or visit your local BIR office, and consider working with a licensed accountant, especially in your first year. One practical habit helps everyone: set aside a portion of every payment for taxes, so the money is ready when you need to file. Ignoring taxes is a common, costly mistake."
+  },
+  {
+   "layout": "content",
+   "kicker": "Freelancing Essentials",
+   "title": "Keeping Good Records",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Income",
+       "text": "Every invoice and every payment received, with dates and amounts in USD and PHP."
+      },
+      {
+       "title": "Expenses",
+       "text": "Receipts for internet, equipment, software and fees."
+      },
+      {
+       "title": "Agreements",
+       "text": "Signed contracts, NDAs and written changes to scope or rate."
+      },
+      {
+       "title": "Communication",
+       "text": "Important emails about payments, deadlines and approvals."
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Keep records organized and backed up. Ask an accountant how long to keep them."
+    }
+   ],
+   "notes": "Good records make your freelance life much easier. Keep a record of every invoice you send and every payment you receive, with the date, the U.S. dollar amount, and the peso amount that arrived after fees and conversion. Keep receipts for business expenses like internet, equipment, software, and payment fees; an accountant can tell you which ones matter for your taxes. Keep signed agreements, NDAs, and any written changes, such as an email confirming a new rate. And keep important messages about payments, deadlines, and approvals. Store everything in an organized folder, and back it up in the cloud. Ask the BIR or your accountant how long you are required to keep records. A common mistake is relying on your email inbox or payment app history alone. When you need to file taxes or settle a dispute, you want everything in one place."
+  },
+  {
+   "layout": "content",
+   "kicker": "Freelancing Essentials",
+   "title": "A Simple Record System",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "One folder per year, with subfolders: Invoices, Receipts, Agreements, Statements",
+      "One income tracker spreadsheet: date, client, invoice no., USD, PHP, fees, status",
+      "Monthly 30-minute review: match payments to invoices",
+      "Download monthly statements from your payment platforms and bank",
+      "Back up to cloud storage"
+     ]
+    }
+   ],
+   "notes": "Here is a simple system you can set up in one afternoon. Create a folder for the year, for example Freelance 2026, with subfolders for Invoices, Receipts, Agreements, and Statements. Then create an income tracker in Google Sheets or Excel with columns for date, client, invoice number, amount in U.S. dollars, amount received in pesos, fees, and status: sent, paid, or overdue. Once a month, spend about thirty minutes matching payments to invoices, downloading statements from PayPal, Wise, Payoneer, or your bank, and following up on anything overdue. Finally, make sure everything is backed up to cloud storage. This small habit means you always know who owes you money, how much you actually earned after fees, and you have what you need when it is time to file with the BIR."
+  },
+  {
+   "layout": "content",
+   "kicker": "Freelancing Essentials",
+   "title": "Practice Activity: Your Freelance Starter Kit",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "1. Write your rate card: model, rate placeholder, minimum hours",
+      "2. Draft a one-page agreement checklist with all 7 key items",
+      "3. Build an invoice template and fill in a sample invoice",
+      "4. Write a payment reminder message",
+      "5. Create your income tracker spreadsheet and year folder",
+      "6. List 3 scam red flags you will watch for"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Done looks like: four files saved in your freelance folder, ready to reuse with a real client."
+    }
+   ],
+   "notes": "Time to build your own freelance starter kit. Imagine a U.S. e-commerce store owner wants 15 hours a week of support with customer emails and order tracking. First, write a short rate card: which pricing model you would offer, a placeholder for your rate, and your minimum hours. Second, draft an agreement checklist that covers scope, hours, rate, payment terms, confidentiality, termination, and ownership of work, filled in for this client. Third, build an invoice template in Google Docs or Sheets and complete a sample invoice for two weeks of work. Fourth, write a friendly payment reminder. Fifth, create your income tracker spreadsheet and your year folder. Sixth, list three scam red flags. You are done when your rate card, agreement checklist, invoice, and tracker are saved in your folder, ready for a real client."
+  },
+  {
+   "layout": "content",
+   "kicker": "Freelancing Essentials",
+   "title": "Self-Check",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "1. Name one advantage and one disadvantage of freelancing compared with agency work.",
+      "2. When does a fixed-price project make sense?",
+      "3. List the seven key items of a simple service agreement.",
+      "4. Name five things every invoice should include.",
+      "5. A new client sends extra money and asks you to send some back. What is this?",
+      "6. Who should you ask for your specific tax obligations?"
+     ]
+    }
+   ],
+   "notes": "Answer on your own first, then check. One: freelancing gives more freedom over clients and rates, but you carry all the admin and the risk of late payment; agency work usually means steadier work and support but less control over pricing. Two: when the project has a clear, defined result, a detailed scope, and a set number of revisions. Three: scope, hours, rate, payment terms, confidentiality or NDA, termination, and ownership of work. Four: any five of your details, the client's details, invoice number, invoice date, service period, line items, total and currency, due date, and payment instructions. Five: a fake check or overpayment scam; do not send any money, and report it. Six: the BIR, through its official guidance or offices, or a licensed accountant."
+  },
+  {
+   "layout": "content",
+   "kicker": "Freelancing Essentials",
+   "title": "Key Takeaways",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Know your model: freelance, agency or employee",
+      "Price with a method: costs, taxes, skills and value",
+      "Put scope, hours, rate, payment, confidentiality, termination and ownership in writing",
+      "Send clear, numbered invoices with due dates",
+      "Compare what actually arrives in pesos after fees and exchange",
+      "Real clients pay you; you never pay them",
+      "Register with the BIR, set aside tax money and keep records"
+     ]
+    }
+   ],
+   "notes": "Let's wrap up. First, know which model you are working in, because it decides who handles contracts, billing, and taxes. Second, price your work with a method: cover your costs and taxes, then charge fairly for your skills and the value you bring, using hourly, fixed, or retainer pricing as the work requires. Third, put the key terms in writing, and manage scope creep politely. Fourth, send clear, numbered invoices with due dates, and follow up calmly on late payments. Fifth, compare payment options by what actually lands in your account. Sixth, remember the scam rule: real clients pay you; you never pay them, and you never forward money. Finally, as a self-employed person in the Philippines, register with the BIR, file as required, set money aside, keep good records, and get professional advice for the specifics."
+  },
+  {
+   "layout": "section",
+   "kicker": "Freelancing Essentials",
+   "title": "Thank You",
+   "blocks": [],
+   "notes": "Thank you for completing VA Foundations 11: Freelancing Essentials. You now understand the business side of VA work: the different ways to work, how to price your services, what a simple agreement should include, how to invoice and get paid from abroad, how to avoid scams, and how to handle taxes and records in general terms. Keep the starter kit you built in the Practice Activity and improve it with every client you work with. When you are ready to find clients, look for the separate free lesson on landing clients. Running your work like a real business is one of the best ways to earn trust and grow. Well done, and see you in the next lesson."
+  }
+ ]
+}

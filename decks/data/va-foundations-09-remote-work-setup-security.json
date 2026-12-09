@@ -1,0 +1,817 @@
+{
+ "title": "VA Foundations 9: Remote Work Setup, Tools & Data Security",
+ "course": "VA Foundations",
+ "source": "tvc-original",
+ "track": "VA FOUNDATIONS",
+ "slides": [
+  {
+   "layout": "cover",
+   "kicker": "VA Foundations",
+   "title": "Remote Work Setup & Security",
+   "subtitle": "Tools, Home Office & Data Protection",
+   "blocks": [],
+   "notes": "Welcome to VA Foundations 9: Remote Work Setup, Tools and Data Security. As a virtual assistant working from the Philippines for U.S. clients, your home is your office. Your client cannot walk over to your desk to see if your internet is stable, your headset works or your laptop is locked. They trust you to have a professional setup and to protect their information as carefully as an in-house employee would.\n\nIn this lesson you will learn how to set up a reliable home office, including backups for brownouts and internet outages, how to use the communication and time-tracking tools clients rely on, and how to protect client data from the most common threats: weak passwords, phishing and careless file handling. Go at your own pace, and check your own setup as you go."
+  },
+  {
+   "layout": "content",
+   "kicker": "Remote Work Setup & Security",
+   "title": "Objective",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Build a reliable, professional remote workspace and protect your clients' accounts and data with practical security habits."
+    },
+    {
+     "type": "callout",
+     "text": "By the end, you can describe a client-ready home office with backup power and internet, use common communication and time-tracking tools properly, spot phishing and payment scams, secure your accounts and devices, and explain basic U.S. and Philippine privacy expectations."
+    }
+   ],
+   "notes": "Here is what you will be able to do after this lesson. First, set up a home office that clients trust: the right computer, a good headset and webcam, decent lighting, and a backup plan for power and internet. Second, use the communication tools U.S. clients commonly use, and handle time trackers and remote access honestly and professionally. Third, protect accounts with strong passwords, a password manager and two-factor authentication. Fourth, recognize phishing, fake invoices and impersonation scams, and know exactly what to do if you click something bad. Fifth, keep devices and files safe and understand the basics of U.S. privacy expectations and the Philippine Data Privacy Act of 2012.\n\nA common mistake is thinking security is only for IT people. Most data breaches start with an ordinary person clicking a link. You are part of the defense."
+  },
+  {
+   "layout": "content",
+   "kicker": "Remote Work Setup & Security",
+   "title": "Agenda",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "1. Home Office Setup",
+      "2. Communication and Work Tools",
+      "3. Passwords and Accounts",
+      "4. Phishing and Scams",
+      "5. Safe Devices, Data and Privacy Laws",
+      "Practice Activity, Self-Check and Key Takeaways"
+     ]
+    }
+   ],
+   "notes": "Here is our plan. Part one covers your home office: computer, audio and video, lighting, workspace, and backup internet and power. Part two covers communication tools like Slack, Microsoft Teams, Zoom and Google Meet, plus time trackers and remote-access etiquette. Part three is about passwords, password managers, two-factor authentication and why you never share client logins. Part four teaches you to spot phishing, fake invoices and fake boss emails, and what to do if you click something bad. Part five covers safe Wi-Fi, screen locks, browser profiles, confidential files, and the basics of privacy laws in the U.S. and the Philippines.\n\nAt the end you will do a hands-on practice activity on your own setup, answer a self-check and review the key takeaways."
+  },
+  {
+   "layout": "section",
+   "kicker": "Home Office Setup",
+   "title": "Part 1: Home Office Setup",
+   "blocks": [],
+   "notes": "Let's start with your physical workspace. Clients judge your professionalism quickly: a choppy video call, a noisy background or a two-hour disappearance during a brownout can cost you trust. The good news is that a reliable setup does not need to be expensive. In this part we cover your computer, audio and video, lighting and workspace, and a backup plan for internet and power."
+  },
+  {
+   "layout": "content",
+   "kicker": "Home Office Setup",
+   "title": "Computer: What Clients Usually Expect",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "A laptop or desktop, not only a phone or tablet",
+      "A modern processor; 8 GB RAM minimum, 16 GB is more comfortable",
+      "SSD storage for speed",
+      "An operating system that still receives security updates",
+      "A working webcam and microphone (or external ones)",
+      "Optional: a second monitor for productivity"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Check each client's stated requirements. Some list minimum specs in the job post or contract."
+    }
+   ],
+   "notes": "Your computer is your main work tool. Most clients expect a laptop or desktop; a phone alone is not enough for real VA work. Look for a reasonably modern processor and at least eight gigabytes of memory, or RAM. Sixteen gigabytes is more comfortable if you keep many browser tabs, a video call and a spreadsheet open at the same time, which VAs often do. An SSD, a solid-state drive, makes everything load faster.\n\nVery important: your operating system must still receive security updates. An old version that no longer gets updates is a security risk for your client. A second monitor is optional but very helpful, for example a client's inbox on one screen and their project tool on the other.\n\nAlways check each client's requirements. Some clients state minimum specs in the job post or contract, and some ask for a screenshot of your system information."
+  },
+  {
+   "layout": "content",
+   "kicker": "Home Office Setup",
+   "title": "Internet Connection",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Use a stable fiber or broadband plan as your main connection",
+      "Use a wired (LAN) cable to your router when possible",
+      "Run a speed test; check download, upload and stability",
+      "Keep a screenshot of a recent speed test; many clients ask for one",
+      "Ask household members to avoid heavy downloads during important calls"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Upload speed and stability matter for video calls, not just download speed."
+    }
+   ],
+   "notes": "Your internet connection is the bridge between you and your client. Use a stable fiber or broadband plan as your main connection. If you can, connect your computer to the router with a LAN cable, because a wired connection is usually more stable than Wi-Fi, especially when walls or other devices interfere.\n\nRun a speed test using a well-known speed test website. Look at three things: download speed, upload speed, and whether the connection stays steady. Many people only check download speed, but upload speed is what carries your voice and video in calls.\n\nKeep a recent speed test screenshot ready, because many clients ask for one during hiring. And talk to your household. If someone starts streaming movies or downloading large games during your client's morning meeting, which may be late night in the Philippines, your call may freeze."
+  },
+  {
+   "layout": "content",
+   "kicker": "Home Office Setup",
+   "title": "Headset, Webcam and Lighting",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Headset",
+       "text": "A wired or reliable wireless headset with a noise-cancelling microphone. Test how you sound."
+      },
+      {
+       "title": "Webcam",
+       "text": "Built-in is fine if clear; an external webcam at eye level looks more professional."
+      },
+      {
+       "title": "Lighting",
+       "text": "Light in front of you (window or lamp), not behind you. Avoid sitting with a bright window at your back."
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Do a test call or recording before your first client meeting."
+    }
+   ],
+   "notes": "Audio is the most important part of any call. Use a headset with a noise-cancelling microphone. It reduces background sounds like roosters, tricycles, karaoke from the neighbors or rain on a tin roof, which are common in many Filipino homes. Laptop speakers and microphones often cause echo and pick up every sound in the room.\n\nFor video, a built-in webcam is acceptable if the picture is clear. An external webcam placed at eye level looks more professional than a laptop camera pointing up at your chin.\n\nLighting makes a big difference. Put your light source in front of you, like a window or a lamp, not behind you. A bright window behind you turns you into a dark shadow.\n\nBefore your first client call, record yourself or do a test call with a friend, and listen honestly to how you sound and look."
+  },
+  {
+   "layout": "content",
+   "kicker": "Home Office Setup",
+   "title": "Your Workspace",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "A quiet, dedicated spot, away from TV and foot traffic",
+      "A neutral background or a professional virtual background",
+      "A comfortable chair; screen at eye level to protect your neck",
+      "A door or a 'working' sign for family members during calls",
+      "Nothing confidential visible on camera or to visitors"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Your workspace is also a security space: others in the house should not see client screens."
+    }
+   ],
+   "notes": "Your workspace should be quiet and, if possible, dedicated to work. A corner of a bedroom works fine if it is away from the TV and the main path through the house.\n\nUse a neutral background, or a simple virtual background if your space is busy. Invest in a comfortable chair and raise your screen to eye level. Long shifts, often at night because of U.S. time zones, are hard on your back and neck.\n\nAgree on simple signals with family, like a closed door or a working sign, so no one walks in during a client call.\n\nRemember that your workspace is also a security space. Family members, visitors or helpers should not be able to read client emails over your shoulder, and nothing confidential, like printed documents or sticky notes with information, should be visible on camera. We will return to this in Part 5."
+  },
+  {
+   "layout": "content",
+   "kicker": "Home Office Setup",
+   "title": "Backup Internet and Power",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Mobile data backup",
+       "text": "A pocket Wi-Fi or a phone hotspot on a different network from your main internet, with enough data loaded."
+      },
+      {
+       "title": "UPS",
+       "text": "An uninterruptible power supply keeps your router, modem and desktop running for a short time during a brownout."
+      },
+      {
+       "title": "Laptop battery",
+       "text": "Keep it healthy and charged; it lasts through short outages."
+      },
+      {
+       "title": "Power bank",
+       "text": "To charge your phone or pocket Wi-Fi during longer outages."
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Test your backups before you need them."
+    }
+   ],
+   "notes": "Brownouts and internet outages happen, especially during typhoon season. U.S. clients understand that problems occur, but they expect you to have a plan.\n\nFirst, a mobile data backup: a pocket Wi-Fi or your phone's hotspot, ideally on a different network provider from your main internet, so one outage does not take both down. Keep enough data loaded for at least a full shift.\n\nSecond, a UPS, or uninterruptible power supply. It is a battery box that keeps your router, modem and, if you use one, your desktop running for a short time during a brownout. Without it, your internet drops the moment the power blinks, even if your laptop is charged.\n\nThird, a healthy, charged laptop battery, and fourth, a power bank for your phone or pocket Wi-Fi.\n\nTest your backups regularly. A pocket Wi-Fi with expired data is not a backup."
+  },
+  {
+   "layout": "content",
+   "kicker": "Home Office Setup",
+   "title": "When an Outage Happens",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "1. Switch to your backup internet or power right away",
+      "2. Tell your client quickly, in the channel they prefer",
+      "3. Say what happened, what is affected and when you expect to be back",
+      "4. Save your work and prioritize urgent tasks",
+      "5. Log the downtime honestly in your time tracker or report"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Example: \"Power outage in my area. I'm on backup internet; the 2 p.m. ET call is fine. Updating you by 3 p.m. ET.\""
+    }
+   ],
+   "notes": "When an outage happens, act fast and communicate. Step one, switch to your backup internet or power immediately. Step two, tell your client quickly, using the channel they prefer, such as Slack or a text message. Step three, be specific: what happened, what is affected, and when you expect to be back to normal. Look at the example on the slide: it is calm, short and gives a U.S. time with the time zone.\n\nStep four, save your work and focus on the most urgent tasks first. Step five, record the downtime honestly. If you were offline for forty minutes, do not bill or log those forty minutes as work.\n\nThe most common mistake is silence. A VA who disappears for two hours without a message worries the client far more than a VA who sends a quick update and keeps working on backup."
+  },
+  {
+   "layout": "section",
+   "kicker": "Communication & Work Tools",
+   "title": "Part 2: Communication and Work Tools",
+   "blocks": [],
+   "notes": "Remote teams live inside their communication tools. U.S. clients commonly use Slack or Microsoft Teams for chat, and Zoom, Google Meet or Teams for video calls. In this part you will learn what each tool is for, the basic etiquette clients expect, how time trackers work and why honesty matters, and how to behave when you have remote access to a client's systems."
+  },
+  {
+   "layout": "content",
+   "kicker": "Communication & Work Tools",
+   "title": "Slack",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Workspaces contain channels (team topics) and direct messages",
+      "Use threads to reply, so channels stay organized",
+      "Set your status and working hours; use 'away' when offline",
+      "Mention people with @ only when you need their attention",
+      "Use the right channel; don't put client data in public channels"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Write one complete message instead of many short ones: say hello and your question together."
+    }
+   ],
+   "notes": "Slack is a team chat tool that many U.S. companies and small businesses use. A company has a workspace, inside which are channels, like a marketing channel or an operations channel, plus direct messages between people.\n\nA few habits make you look experienced. Reply in threads so a channel does not become a messy stream. Set your status and working hours so your client knows when you are available. Use the at-mention only when you really need someone's attention, since it sends them a notification.\n\nPut messages in the right place, and never post sensitive client information in a channel that many people can see.\n\nA common Filipino VA habit is sending just Hi, then waiting for a reply before asking the question. With time zone differences, that can waste hours. Write your greeting and full question in one message."
+  },
+  {
+   "layout": "content",
+   "kicker": "Communication & Work Tools",
+   "title": "Microsoft Teams",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Common in businesses that use Microsoft 365",
+      "Teams and channels for group work; chats for one-on-one or small groups",
+      "Meetings and calls built in, often scheduled from Outlook",
+      "Files shared in Teams are stored in the client's Microsoft 365",
+      "Same etiquette as Slack: status, threads, clear messages"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Join meetings a few minutes early to check your audio and video."
+    }
+   ],
+   "notes": "Microsoft Teams is common in businesses that use Microsoft 365, such as many law firms, accounting offices and larger companies. It combines chat, meetings and file sharing.\n\nTeams are groups, and inside them are channels for topics. Chats are for one-on-one or small group conversations. Meetings and calls are built in, and are often scheduled from Outlook, so check your Outlook calendar as well as Teams.\n\nFiles shared in Teams are stored in the client's Microsoft 365 account. That is good for security: keep client files there instead of downloading copies to your personal computer.\n\nThe etiquette is the same as Slack: keep your status updated, reply in threads, and write clear complete messages. Join meetings a few minutes early to test your audio and video. A common mistake is arriving exactly on time and then spending two minutes fixing the microphone while everyone waits."
+  },
+  {
+   "layout": "content",
+   "kicker": "Communication & Work Tools",
+   "title": "Zoom and Google Meet",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Zoom",
+       "text": "Video meetings with screen sharing, chat and optional recording. Clients send a link; you may not need an account to join."
+      },
+      {
+       "title": "Google Meet",
+       "text": "Video meetings inside Google Workspace, often linked from a Google Calendar invite."
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      "Mute when not speaking; camera on if the client expects it",
+      "Check the time zone on every invite",
+      "Close private tabs and notifications before sharing your screen"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Before screen sharing, share one window, not your whole screen."
+    }
+   ],
+   "notes": "Zoom and Google Meet are two common video meeting tools. Zoom is a standalone service; clients usually send you a link. Google Meet is part of Google Workspace and usually appears as a link inside a Google Calendar invite. Teams, which we just covered, is the third common option.\n\nBasic meeting etiquette: mute when you are not speaking, keep your camera on if your client expects it, and look at the camera when you talk. Check the time zone on every invite. A meeting at nine a.m. Eastern is ten p.m. or nine p.m. in Manila, depending on U.S. daylight saving time.\n\nBefore you share your screen, close personal tabs, other clients' work and chat notifications. Share a single window instead of your whole screen when you can. A common mistake is sharing your whole screen and having another client's message pop up for everyone to see."
+  },
+  {
+   "layout": "content",
+   "kicker": "Communication & Work Tools",
+   "title": "Time Trackers",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Many clients use time-tracking apps to log hours and support billing. Depending on the tool and the client's settings, they may record:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Start and stop times per task or project",
+      "Periodic screenshots of your screen",
+      "Activity levels (keyboard and mouse use)",
+      "Apps and websites used during tracked time"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "You should be told what is tracked. Ask if it is unclear, and keep personal activity completely outside tracked time."
+    }
+   ],
+   "notes": "Many U.S. clients use time-tracking apps, especially when paying by the hour. These tools log when you start and stop work, and often which task or project you were on. Depending on the tool and the client's settings, some also take periodic screenshots, measure activity levels from keyboard and mouse use, or record which apps and websites you used while tracking.\n\nThis is normal in remote work, and it protects both sides: the client sees the work, and you have proof of your hours. You should be told what is tracked; usually it is in the contract or onboarding instructions. If it is unclear, ask politely.\n\nBecause screenshots may be taken, keep personal activity completely outside tracked time. Do not check your personal social media or bank account while the timer is running. Stop the timer for breaks, then start it again."
+  },
+  {
+   "layout": "content",
+   "kicker": "Communication & Work Tools",
+   "title": "Honesty in Time Tracking",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Track only time you actually work on that client's tasks",
+      "Stop the timer for breaks, meals and interruptions",
+      "Never use tools or tricks to fake activity",
+      "If you forget to start the timer, tell the client and add time manually only as allowed",
+      "Never bill two clients for the same hour"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Faking activity is dishonest, can breach your contract and usually gets discovered."
+    }
+   ],
+   "notes": "Time tracking only works if it is honest. Track only the time you actually spend on that client's tasks. Stop the timer for breaks, meals and household interruptions.\n\nNever use tools or tricks that fake keyboard or mouse activity, or leave the timer running while you do something else. This is dishonest, it can breach your contract, and it is usually discovered, because screenshots and activity patterns tell the story. Losing a client this way can also damage your reputation on hiring platforms.\n\nIf you forget to start the timer, do not hide it. Tell your client and add the time manually only in the way they allow. And if you work for more than one client, never bill two clients for the same hour.\n\nHonest tracking is one of the fastest ways to build trust. Clients who trust your hours give you more hours."
+  },
+  {
+   "layout": "content",
+   "kicker": "Communication & Work Tools",
+   "title": "Remote-Access Etiquette",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Access only the systems, folders and files you need for the task",
+      "Use remote-desktop or screen-control only when the client starts or approves it",
+      "Tell the client what you are doing while you control their screen",
+      "Don't open personal files, emails or browser history you see",
+      "Log out and end the session when finished"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Being able to see something does not mean you have permission to open it."
+    }
+   ],
+   "notes": "Sometimes you will get remote access to a client's systems: a shared drive, a client's computer through a remote-desktop tool, or control of their screen during a call. This requires extra care.\n\nAccess only what you need for the task. If you are fixing a calendar, you have no reason to open the client's finance folder. Use remote control only when the client starts the session or approves it. While you control their screen, say what you are doing: I'm opening your settings now to change the notification.\n\nIf you see personal files, private emails or browser tabs, do not open or read them. Being able to see something does not mean you have permission to open it.\n\nWhen finished, log out, end the session and tell the client you are done. These small habits show professionalism and build trust."
+  },
+  {
+   "layout": "section",
+   "kicker": "Passwords & Accounts",
+   "title": "Part 3: Passwords and Accounts",
+   "blocks": [],
+   "notes": "Now we move to data security. Most account break-ins do not involve clever hacking. They happen because of weak or reused passwords, missing two-factor authentication, or logins shared in a chat message. In this part you will learn how to create strong passwords, why a password manager is essential, how two-factor authentication works, and why you never share client logins."
+  },
+  {
+   "layout": "content",
+   "kicker": "Passwords & Accounts",
+   "title": "Strong, Unique Passwords",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Long: at least 12-16 characters; longer is better",
+      "Passphrases are easier: four or more random words plus a number or symbol",
+      "Unique: a different password for every account",
+      "Avoid names, birthdays, pets, 'password123' or keyboard patterns",
+      "Change a password immediately if you think it was exposed"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Reusing one password everywhere means one leak opens every account."
+    }
+   ],
+   "notes": "A strong password has two qualities: it is long, and it is unique. Long means at least twelve to sixteen characters; longer is better. Passphrases make this easy: four or more random words, with a number or symbol, are long, hard to guess and easier to remember than a jumble of characters. Of course, do not use the examples you see in training materials.\n\nUnique means a different password for every account. Here is why: websites get breached, and attackers try leaked email and password pairs on other sites. If you reuse one password, one leak from a random shopping site can open your email, and from your email, your client's accounts.\n\nAvoid anything about you, like your name, birthday or pet, and obvious patterns like password123 or qwerty. If you suspect a password was exposed, change it immediately."
+  },
+  {
+   "layout": "content",
+   "kicker": "Passwords & Accounts",
+   "title": "Use a Password Manager",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Stores all your passwords in an encrypted vault",
+      "Generates strong, unique passwords for you",
+      "Fills logins automatically, which also helps avoid fake sites",
+      "Protect it with one strong master password plus two-factor authentication",
+      "Keep client passwords in the client's own manager or shared vault if they provide one"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Never keep passwords in a notebook, a spreadsheet, a phone note or chat messages."
+    }
+   ],
+   "notes": "No one can remember dozens of long, unique passwords. That is why you need a password manager. It is an app that stores your passwords in an encrypted vault, generates strong random passwords, and fills in logins for you. Many reputable password managers exist, some free and some paid, and some are built into browsers.\n\nA hidden benefit: a password manager only auto-fills on the real website. If you land on a fake login page, it will not fill in, which is a warning sign.\n\nProtect the manager with one strong master password and two-factor authentication. If your client uses a company password manager or a shared vault, keep their passwords there, not in your personal one, so they stay in control.\n\nNever store passwords in a notebook, a spreadsheet, a phone note or chat messages. These are the first places an intruder looks."
+  },
+  {
+   "layout": "content",
+   "kicker": "Passwords & Accounts",
+   "title": "Two-Factor Authentication (2FA)",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "2FA adds a second proof after your password, so a stolen password alone is not enough."
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Authenticator app",
+       "text": "Codes from an app on your phone. Strong and common."
+      },
+      {
+       "title": "Security key / passkey",
+       "text": "Very strong; uses a device or your phone's lock."
+      },
+      {
+       "title": "SMS code",
+       "text": "Better than nothing, but weaker: numbers can be hijacked."
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Never share a 2FA code. No real company or client will ask you to read it to them."
+    }
+   ],
+   "notes": "Two-factor authentication, also called 2FA or multi-factor authentication, adds a second step after your password, such as a code from your phone. Even if someone steals your password, they cannot log in without the second factor.\n\nThere are several types. Authenticator apps generate a new code every thirty seconds; they are strong and common. Security keys and passkeys are even stronger and use a physical device or your phone's lock screen. SMS text codes are better than nothing, but weaker, because attackers can sometimes take over a phone number.\n\nTurn on 2FA for your email, your password manager and every work account that offers it. Save backup codes somewhere safe, in case you lose your phone.\n\nMost important: never share a 2FA code with anyone. Scammers often call or message pretending to be support and ask you to read them a code. That is always a scam."
+  },
+  {
+   "layout": "content",
+   "kicker": "Passwords & Accounts",
+   "title": "Never Share Client Logins",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Use the login the client created for you, not someone else's",
+      "Don't share your client credentials with family, friends or other VAs",
+      "Don't send passwords by email, chat or text; use the client's password manager or secure sharing",
+      "Don't let your browser save client passwords on a shared computer",
+      "If someone asks for a login, check with your client first"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "When your contract ends, return access and let the client change the passwords."
+    }
+   ],
+   "notes": "Client logins belong to the client. Use only the account the client created for you, and if they share a login, use it only for their work.\n\nNever share client credentials with anyone: not family members, not a friend helping you, not another VA, even one you trust. If you need help on a task, ask your client to give that person their own access.\n\nDo not send passwords through email, chat or text messages. Those messages stay in history and can be read if any account is compromised. Use the client's password manager or a secure sharing feature instead.\n\nIf someone, even someone claiming to be from the client's team, asks you for a login, check with your client through a channel you already trust before doing anything. And when a contract ends, hand back access and remind the client to change the passwords. That is a sign of a true professional."
+  },
+  {
+   "layout": "section",
+   "kicker": "Phishing & Scams",
+   "title": "Part 4: Phishing and Scams",
+   "blocks": [],
+   "notes": "Phishing is the most common way attackers get into business accounts, and VAs are frequent targets because they handle email, payments and logins for their clients. In this part you will learn what phishing is, the red flags to look for, how fake invoices and fake boss emails work, how to verify before you act, and exactly what to do if you clicked something bad."
+  },
+  {
+   "layout": "content",
+   "kicker": "Phishing & Scams",
+   "title": "What Is Phishing?",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Phishing is a message that pretends to come from someone you trust, to trick you into clicking a link, opening a file, sharing a password or sending money."
+    },
+    {
+     "type": "list",
+     "items": [
+      "Email phishing: fake login alerts, shared documents, delivery notices",
+      "Smishing: phishing by SMS text",
+      "Vishing: phishing by voice call",
+      "Chat phishing: fake messages in Slack, Teams, WhatsApp or social media"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Phishing targets people, not computers. Your attention is the defense."
+    }
+   ],
+   "notes": "Phishing is when a scammer sends a message pretending to be someone you trust, like a bank, a delivery company, a software service or even your client, to trick you into clicking a link, opening a file, typing a password or sending money.\n\nIt comes in many forms. Email phishing includes fake password-reset alerts, fake shared documents and fake delivery notices. Smishing is phishing by text message, such as the fake parcel or prize texts many Filipinos receive. Vishing is by phone call, where someone pretends to be from a bank or IT support. And phishing can arrive in chat apps too.\n\nModern phishing can look very professional, with real logos and good grammar. AI tools make it even easier for scammers to write convincing messages. So do not rely on spotting typos. Rely on the habits you learn in the next slides."
+  },
+  {
+   "layout": "content",
+   "kicker": "Phishing & Scams",
+   "title": "Red Flags to Spot",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Urgency or fear: 'Your account will be closed today'",
+      "A sender address that doesn't match the real company or person",
+      "Links whose real address (hover to see) doesn't match the sender",
+      "Unexpected attachments or 'shared files' you weren't expecting",
+      "Requests for passwords, 2FA codes, gift cards or payments",
+      "Requests for secrecy: 'Don't tell anyone'",
+      "Generic greetings or details that don't fit your client's business"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "One red flag is enough to stop and verify."
+    }
+   ],
+   "notes": "Here are the red flags to look for. Urgency or fear, like your account will be closed today or pay within one hour. A sender address that does not match the real company or person; look closely, because scammers use tiny differences, such as an extra letter or a different domain. Links whose real destination does not match; on a computer, hover your mouse over a link to see the actual address before clicking.\n\nUnexpected attachments or shared files. Any request for passwords, 2FA codes, gift cards or payments. Requests for secrecy, like do not tell anyone, I'll explain later. And generic greetings or details that do not fit, such as an invoice from a vendor your client never uses.\n\nOne red flag is enough to stop. You do not need to be certain it is a scam. You only need to pause and verify before acting."
+  },
+  {
+   "layout": "content",
+   "kicker": "Phishing & Scams",
+   "title": "Fake Invoices and Fake Boss (CEO Fraud) Emails",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Fake invoice",
+       "text": "A bill that looks like it comes from a real vendor, often with 'new bank details'. Paying it sends money to the scammer."
+      },
+      {
+       "title": "Fake boss / CEO fraud",
+       "text": "A message pretending to be your client: 'I'm in a meeting, buy gift cards' or 'Wire this payment today, keep it quiet.'"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Any change to payment details, or any urgent payment request, must be verified by phone or a known channel before you act."
+    }
+   ],
+   "notes": "Two scams target VAs directly. The first is the fake invoice. You receive a bill that looks exactly like one from a real vendor your client uses, sometimes even sent from a hacked vendor email account. Often it says we have changed our bank account; please pay to these new details. If you pay it, the money goes to the scammer and is usually very hard to recover.\n\nThe second is the fake boss, also called CEO fraud or business email compromise. A message appears to come from your client: I'm stuck in a meeting, please buy five gift cards and send me the codes, or wire this payment today and keep it quiet. It uses urgency and authority, because a new VA wants to be helpful.\n\nThe rule: any change to payment details, and any urgent or unusual payment request, must be verified before you act."
+  },
+  {
+   "layout": "content",
+   "kicker": "Phishing & Scams",
+   "title": "Verify Before You Act",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Contact the person through a channel you already know: a saved phone number or your usual Slack or Teams chat",
+      "Never use the phone number, link or reply address in the suspicious message",
+      "Type website addresses yourself or use your bookmarks",
+      "Ask your client to set a rule: payment changes need a call",
+      "Delaying a real request is fine; paying a fake one is not"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "\"Hi! Just confirming you sent the gift card request by email? I want to make sure it's really you.\""
+    }
+   ],
+   "notes": "Verifying is simple. Contact the person through a channel you already know is real: a phone number you saved earlier, or your usual Slack or Teams chat with your client. Never use the contact details inside the suspicious message, because those lead straight to the scammer.\n\nFor websites, do not click the link in the message. Type the address yourself or use your bookmark, and log in from there. If there really is an issue with the account, you will see it.\n\nIt helps to agree on a rule with your client during onboarding, such as: any new payee or change of bank details must be confirmed by a phone call.\n\nDo not worry about bothering your client. Most U.S. clients are happy you checked. Delaying a real request by ten minutes is fine. Paying a fake invoice can cost thousands of dollars."
+  },
+  {
+   "layout": "content",
+   "kicker": "Phishing & Scams",
+   "title": "If You Clicked Something Bad",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "1. Stop: don't type anything more, close the page",
+      "2. Disconnect from the internet if a file was downloaded or opened",
+      "3. Report immediately to your client (and their IT contact, if any)",
+      "4. From a safe device, change the affected password and check 2FA",
+      "5. Follow the client's instructions; run a security scan",
+      "6. Write down what happened and when"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Report immediately, even if you're embarrassed. Minutes matter, and hiding it makes it worse."
+    }
+   ],
+   "notes": "Everyone can make a mistake, even careful professionals. What matters is what you do next.\n\nStep one: stop. Do not type anything more, and close the page. Step two: if you downloaded or opened a file, disconnect from the internet to limit damage. Step three, and most important: report it immediately to your client, and to their IT contact if they have one. Say exactly what you clicked and when. Step four: from a different, safe device, change the password of any account you may have entered, and check that 2FA is still on. Step five: follow your client's instructions and run a security scan. Step six: write down what happened and the times.\n\nThe biggest mistake is hiding it out of embarrassment. An attacker can do much more damage in a few hours. Clients forgive an honest, quick report. They rarely forgive a cover-up."
+  },
+  {
+   "layout": "section",
+   "kicker": "Safe Devices & Data",
+   "title": "Part 5: Safe Devices, Data and Privacy Laws",
+   "blocks": [],
+   "notes": "In this last part we look at the everyday habits that keep your devices and your clients' files safe: secure Wi-Fi, screen locks and updates, a separate work browser profile, and careful handling of confidential files. Then we cover the basics of privacy expectations in the United States and the Philippine Data Privacy Act of 2012, kept general so you understand why these habits matter."
+  },
+  {
+   "layout": "content",
+   "kicker": "Safe Devices & Data",
+   "title": "Safe Wi-Fi",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Change your router's default admin password and Wi-Fi password",
+      "Use WPA2 or WPA3 security on your home Wi-Fi",
+      "Don't share your work Wi-Fi password widely; use a guest network if available",
+      "Avoid public Wi-Fi (cafés, malls) for client work; use your mobile hotspot",
+      "Use a VPN if your client requires one, and only the one they specify"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "If you must work away from home, your own phone hotspot is safer than free public Wi-Fi."
+    }
+   ],
+   "notes": "Your home Wi-Fi is the door to your work. Change the default router admin password and set a strong Wi-Fi password. Make sure the security setting is WPA2 or WPA3, which you can usually see in your router settings or your provider's app.\n\nAvoid giving your Wi-Fi password to every visitor; if your router supports a guest network, use it for guests and smart devices.\n\nPublic Wi-Fi in cafés, malls and airports is convenient but risky, because you do not know who controls it or who else is connected. For client work, use your own mobile hotspot instead.\n\nSome clients require a VPN, a virtual private network, to connect to their systems. If so, use only the one they specify. A common mistake is installing a random free VPN app; some of these collect your data, which is the opposite of what you want."
+  },
+  {
+   "layout": "content",
+   "kicker": "Safe Devices & Data",
+   "title": "Screen Lock and Device Habits",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Lock your screen every time you step away (Windows key + L, or Control + Command + Q on Mac)",
+      "Set an automatic lock after a few minutes of inactivity",
+      "Install system and app updates promptly",
+      "Keep built-in antivirus and firewall turned on",
+      "Use your own user account on the computer; don't let others use your work login",
+      "Turn on full-disk encryption if available"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "A family member borrowing your laptop 'just for a minute' is a data risk."
+    }
+   ],
+   "notes": "Simple device habits stop many problems. Lock your screen every single time you step away, even to get water. On Windows, press the Windows key and L. On a Mac, press Control, Command and Q. Also set an automatic lock after a few minutes of inactivity.\n\nInstall system and app updates promptly. Updates often fix security holes that attackers already know about. Keep the built-in antivirus and firewall turned on.\n\nIf you share a computer at home, create a separate user account for yourself, protected by a password, and do not let anyone else use it. Turn on full-disk encryption if your system offers it, such as BitLocker or device encryption on Windows and FileVault on Mac, so a stolen laptop does not expose client files.\n\nA very common risk in Filipino households: a sibling borrows the laptop for school just for a minute. Keep work and family devices separate."
+  },
+  {
+   "layout": "content",
+   "kicker": "Safe Devices & Data",
+   "title": "Separate Work Browser Profile",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Create a separate browser profile for work (and, ideally, one per client)."
+    },
+    {
+     "type": "list",
+     "items": [
+      "Keeps work logins, bookmarks and history apart from personal ones",
+      "Reduces the chance of posting from the wrong account",
+      "Makes screen sharing safer: no personal tabs or suggestions",
+      "Easy to remove when a contract ends"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Install only the browser extensions your work needs. Extensions can read what you see on pages."
+    }
+   ],
+   "notes": "Most modern browsers, such as Chrome, Edge and Firefox, let you create separate profiles. Each profile has its own logins, bookmarks, history and extensions. Create one for work, and ideally one for each client.\n\nThe benefits are big. Work and personal logins stay separate, so you will not accidentally post on your client's social media from your personal account, or the other way around. When you share your screen, no personal tabs or embarrassing autocomplete suggestions appear. And when a contract ends, you simply remove that client's profile.\n\nBe careful with browser extensions. Many extensions can read everything on the pages you visit, including client emails and documents. In your work profile, install only extensions your work truly needs, from trusted publishers, or only those your client approves. A common mistake is installing a free coupon or download helper extension in the same profile used for client work."
+  },
+  {
+   "layout": "content",
+   "kicker": "Safe Devices & Data",
+   "title": "Handling Confidential Files",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Keep client files in the client's systems (their drive, cloud or case software)",
+      "Avoid downloading; if you must, delete local copies when done",
+      "Never move client files to personal email, personal cloud or USB drives",
+      "Share with the minimum access needed; check who already has access",
+      "Don't print unless required; shred what you print",
+      "Double-check the recipient before sending any attachment"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Need-to-know: only people who need the information for the work should see it."
+    }
+   ],
+   "notes": "Confidential files include contracts, financial records, customer lists, HR files, medical records and legal case files. Here are the rules.\n\nKeep client files inside the client's own systems, such as their Google Drive, Microsoft 365 or case management software. Avoid downloading them. If you must download a file to work on it, delete the local copy, including from your Downloads folder and trash, when you are done.\n\nNever move client files to your personal email, personal cloud storage or a USB drive, even to work on them later.\n\nWhen sharing, give the minimum access needed, for example view only, and check who already has access. Avoid printing; if you must, shred the pages afterward.\n\nAnd double-check the recipient before you send any attachment. Email auto-complete makes it easy to send a file to the wrong person with a similar name. That is one of the most common data leaks of all."
+  },
+  {
+   "layout": "content",
+   "kicker": "Safe Devices & Data",
+   "title": "U.S. Privacy Expectations",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The U.S. has no single privacy law for everything. Instead, protections come from several sources:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Sector laws, e.g. HIPAA for health information handled by health care providers, health plans and their business partners",
+      "State laws: every state has data breach notification rules; some states have broader consumer privacy laws",
+      "Professional duties, e.g. lawyers must keep client information confidential",
+      "Contracts and NDAs you sign with your client"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Your client's rules and your contract tell you what applies. Treat all client data as confidential."
+    }
+   ],
+   "notes": "Here is the general picture of privacy in the United States. Unlike many countries, the U.S. does not have one privacy law that covers everything. Protection comes from several sources.\n\nFirst, sector laws for specific kinds of information. The best known is HIPAA, which protects health information handled by health care providers, health plans and the businesses that work with them. If you handle medical records for a client, expect strict rules.\n\nSecond, state laws. Every U.S. state has rules about notifying people when their personal data is breached, and some states, like California, have broader consumer privacy laws.\n\nThird, professional duties. For example, lawyers have strict ethical duties to keep client information confidential, and that duty extends to the people who work for them, including VAs.\n\nFourth, the contract and any non-disclosure agreement, or NDA, you sign. When in doubt, treat all client data as confidential."
+  },
+  {
+   "layout": "content",
+   "kicker": "Safe Devices & Data",
+   "title": "Philippine Data Privacy Act of 2012",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Republic Act No. 10173 protects personal information processed in the Philippines and created the National Privacy Commission (NPC)."
+    },
+    {
+     "type": "list",
+     "items": [
+      "Covers personal information and stricter 'sensitive personal information' (e.g. health, government ID numbers)",
+      "Principles: transparency, legitimate purpose, proportionality",
+      "People have rights, such as to be informed and to access and correct their data",
+      "Requires security measures and reporting of certain breaches",
+      "Violations can lead to fines and imprisonment"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "As a VA in the Philippines, you are expected to handle personal data lawfully and securely."
+    }
+   ],
+   "notes": "The Philippines has its own privacy law: the Data Privacy Act of 2012, also known as Republic Act number 10173. It protects personal information that is processed, including when it is collected, stored, used or shared, and it created the National Privacy Commission, or NPC, which enforces the law.\n\nThe law covers personal information, and gives stricter protection to sensitive personal information, such as health information and government-issued ID numbers. Processing should follow three principles: transparency, legitimate purpose and proportionality, which means using only the data you really need. People have rights, such as being informed about how their data is used and being able to access and correct it. Organizations must have security measures and report certain data breaches to the NPC. Violations can lead to fines and even imprisonment.\n\nFor you, the practical message is simple: handle personal data only for the work, keep it secure, and report problems quickly."
+  },
+  {
+   "layout": "content",
+   "kicker": "Practice",
+   "title": "Practice Activity",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Do a security and setup audit of your own workspace:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "1. Run a speed test and save a screenshot; note your backup internet and power",
+      "2. Record a 1-minute test video and check audio, lighting and background",
+      "3. Set up a password manager and turn on 2FA for your email and the manager",
+      "4. Create a separate work browser profile and set an auto screen lock",
+      "5. Write a 5-line outage message and a 5-line 'I clicked a bad link' report template"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Done looks like: a one-page checklist with your speed test, setup notes, both templates, and every item marked done or planned with a date."
+    }
+   ],
+   "notes": "Now apply everything to your own setup. First, run a speed test and save the screenshot. Write down your backup internet, such as a pocket Wi-Fi on a different network, and your backup power, such as a UPS. If you do not have one yet, note your plan.\n\nSecond, record a one-minute test video and honestly review your audio, lighting and background.\n\nThird, set up a password manager and turn on two-factor authentication for your email and for the manager itself.\n\nFourth, create a separate work browser profile and set your screen to lock automatically after a few minutes.\n\nFifth, write two short templates: an outage message to a client, and a report for when you clicked a bad link, including what happened, when, and what you have done.\n\nYou are done when you have a one-page checklist with every item marked done, or planned with a date."
+  },
+  {
+   "layout": "content",
+   "kicker": "Practice",
+   "title": "Self-Check",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "1. Why do you need a UPS if your laptop has a battery?",
+      "2. What three things should an outage message to a client include?",
+      "3. What makes a password strong, and why use a password manager?",
+      "4. An email from your 'client' asks you to buy gift cards urgently. What do you do?",
+      "5. You clicked a suspicious link and typed your password. What are your first steps?",
+      "6. What does the Philippine Data Privacy Act of 2012 require of you in practice?"
+     ]
+    }
+   ],
+   "notes": "Answer these on your own first, then check. One: during a brownout your router and modem lose power, so your internet drops even if your laptop is charged; a UPS keeps them running for a short time. Two: what happened, what is affected, and when you expect to be back, with U.S. times and time zones. Three: it is long and unique to each account; a password manager generates and stores unique passwords so you do not reuse them, and it will not auto-fill on fake sites. Four: do not reply or buy anything; verify with your client through a known channel, like a saved phone number or your usual Slack chat. Five: stop, report it to your client immediately, and change the password from a safe device while checking 2FA. Six: handle personal data only for legitimate work purposes, keep it secure, use only what you need, and report problems quickly."
+  },
+  {
+   "layout": "content",
+   "kicker": "Remote Work Setup & Security",
+   "title": "Key Takeaways",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "A client-ready office: good computer, noise-cancelling headset, clear video and light",
+      "Backups: mobile data on another network, a UPS for brownouts, and a quick outage message",
+      "Use Slack, Teams, Zoom and Meet professionally; track time honestly",
+      "Long, unique passwords in a password manager, plus 2FA; never share logins",
+      "Spot phishing; verify payment changes and urgent requests by a known channel",
+      "Clicked something bad? Report immediately",
+      "Keep client files in client systems; respect U.S. and PH privacy rules"
+     ]
+    }
+   ],
+   "notes": "Let's review. A client-ready home office has a capable, updated computer, a noise-cancelling headset, clear video and good lighting. Backups matter in the Philippines: keep mobile data on a different network, a UPS for brownouts, and send a quick, clear message when an outage happens.\n\nUse Slack, Teams, Zoom and Meet professionally, and track your time honestly. Protect accounts with long, unique passwords in a password manager, turn on two-factor authentication, and never share client logins.\n\nWatch for phishing, fake invoices and fake boss emails, and verify any payment change or urgent request through a channel you already trust. If you click something bad, report it immediately.\n\nFinally, keep client files inside client systems, lock your screen, use a separate work browser profile, and respect privacy laws in both the U.S. and the Philippines."
+  },
+  {
+   "layout": "section",
+   "kicker": "Remote Work Setup & Security",
+   "title": "Thank You",
+   "blocks": [],
+   "notes": "Thank you for completing VA Foundations 9: Remote Work Setup, Tools and Data Security. Your setup and your security habits are invisible to clients when they work well, and very visible when they fail. Finish your practice audit, fix the items you marked as planned, and review your setup every few months. A reliable, secure VA is a VA clients keep and recommend."
+  }
+ ]
+}

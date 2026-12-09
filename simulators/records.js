@@ -394,7 +394,7 @@ function destCard() {
 function renderScore() {
     const s = score();
     pane().innerHTML = `<div class="sim-card"><div class="dk-res-top"><div class="ring">${s.total}%</div><div><h3 style="margin:0">Objectives</h3>
-        <p class="sim-muted">Your score so far. Keep working, or finish to record it for your trainer.${S.finished ? ` Finished ${LR.short(S.finished.date)} with ${S.finished.score}%.` : ''}</p>
+        <p class="sim-muted">Your score so far. Keep working, or finish to record it.${S.finished ? ` Finished ${LR.short(S.finished.date)} with ${S.finished.score}%.` : ''}</p>
         <div class="lx-acts"><button class="sim-btn orange" onclick="MR.finish()">🏁 Finish and Record My Score</button><button class="sim-btn ghost" onclick="MR.restart()">↺ Start Over</button></div></div></div>
         ${s.items.map(i => `<div class="dk-res-item"><div class="dk-res-h"><b>${E(i.label)}</b><span class="mono">${i.got}/${i.max}</span></div><p class="mr-small ${i.got >= i.max ? 'ok' : 'bad'}">${E(i.detail)}</p></div>`).join('')}</div>`;
 }

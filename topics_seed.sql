@@ -1,4 +1,5 @@
 INSERT INTO topics (key, name, sort_order) VALUES
+('VA FOUNDATIONS', 'VA Foundational Suite', 0),
 ('FREE UPSKILL PROGRAMS', 'Communication Mastery Suite', 0),
 ('STANDARD TRAINING', 'Legal VA Foundational Suite', 1),
 ('EA  PA TRAINING-OUTSOURCED MANP', 'EA / PA Suite - Outsourced Manpower', 2),

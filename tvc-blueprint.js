@@ -42,8 +42,8 @@
     const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     const cfg = () => window.TVC_BLUEPRINT || {};
     const role = () => { try { return (cfg().role && cfg().role()) || null; } catch (e) { return null; } };
-    const NAMES = { trainee: 'Trainee blueprint', trainer: 'Trainer blueprint', admin: 'Admin blueprint' };
-    const FILES = { trainee: 'Trainee', trainer: 'Trainer', admin: 'Admin' };
+    const NAMES = { trainee: 'Trainee blueprint', trainer: 'Admin blueprint', admin: 'Platform admin blueprint' };
+    const FILES = { trainee: 'Trainee', trainer: 'Admin', admin: 'Platform_Admin' };
     const canAdmin = () => { try { return typeof cfg().canAdmin === 'function' && !!cfg().canAdmin(); } catch (e) { return false; } };
     const deckOf = (which) => { const d = cfg()[which]; return d && d.slides && d.slides.length ? Object.assign({ key: which, name: NAMES[which] }, d) : null; };
     let cur = 'trainee', at = 0, version = '';

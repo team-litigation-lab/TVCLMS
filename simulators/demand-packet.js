@@ -18,7 +18,7 @@
 
    ✔ Check my packet grades what the firm checks before a packet leaves (every required section there,
    every document described, the bills' total matching the PIP log, records for every provider billed,
-   nothing password-protected, built after the last change); ✓ Send it to my trainer reports that score
+   nothing password-protected, built after the last change); ✓ Submit for review reports that score
    through Sim.saveResult as "Drafting — Demand Packet".
 
    What the trainee typed is kept in this browser (TVC_PACKET_V1, per trainee); the PDFs themselves are
@@ -742,7 +742,7 @@ function sideHtml() {
                 <button class="sim-btn ghost" type="button" onclick="TVCPacket.build('zip')">⬇ Each section as its own PDF (.zip)</button>
                 <button class="sim-btn ghost" type="button" onclick="TVCPacket.csv()">⬇ The index (.csv)</button>
                 <button class="sim-btn ghost" type="button" onclick="TVCPacket.check()">✔ Check my packet</button>
-                <button class="sim-btn ghost" type="button" onclick="TVCPacket.submit()">✓ Send it to my trainer</button>
+                <button class="sim-btn ghost" type="button" onclick="TVCPacket.submit()">✓ Submit for review</button>
                 <button class="sim-btn ghost" type="button" onclick="TVCPacket.reset()">Start over</button>
             </div>
             <p style="margin:12px 0 4px;color:#64748b;">Saved as</p>
@@ -1022,7 +1022,7 @@ const API = {
     },
     async submit() {
         const res = API.check(), failed = res.checks.filter(c => !c.ok);
-        if (failed.length && !confirm(`Check my packet found ${failed.length} thing${failed.length === 1 ? '' : 's'} to fix (${res.score}%). Send it to your trainer anyway?`)) return;
+        if (failed.length && !confirm(`Check my packet found ${failed.length} thing${failed.length === 1 ? '' : 's'} to fix (${res.score}%). Submit it for review anyway?`)) return;
         const pk = P();
         await Sim.saveResult({
             simulator: 'Drafting — Demand Packet',
@@ -1032,7 +1032,7 @@ const API = {
             details: { type: S.type, fileName: fileName() + '.pdf', checks: res.checks.map(c => ({ check: c.label, ok: c.ok, detail: c.detail })),
                 index: S.built && S.built.type === S.type ? S.built.rows : null, sections: pk.sections.map(s => ({ title: s.title, documents: s.docs.length })) }
         });
-        alert(fileRec().filed ? 'Sent to your trainer.' : 'Sent to your trainer. File the packet itself into the case in CASEVINE too.');
+        alert(fileRec().filed ? 'Submitted for review.' : 'Submitted for review. File the packet itself into the case in CASEVINE too.');
     },
     reset() {
         if (!confirm(`Start the ${TYPES[S.type].short} over? Every document and everything typed in it is removed.`)) return;

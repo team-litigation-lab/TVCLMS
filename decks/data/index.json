@@ -16,6 +16,39 @@
   "pptx": true
  },
  {
+  "slug": "career-upskill-01-articulation-training",
+  "title": "Career Upskill 1: Articulation Training",
+  "course": "Communication Mastery",
+  "slides": 36,
+  "track": "FREE UPSKILL PROGRAMS",
+  "pptx": true,
+  "free": true
+ },
+ {
+  "slug": "career-upskill-02-executive-presence",
+  "title": "Career Upskill 2: Executive Presence",
+  "course": "Communication Mastery",
+  "slides": 34,
+  "track": "FREE UPSKILL PROGRAMS",
+  "pptx": true
+ },
+ {
+  "slug": "career-upskill-03-nailing-the-interview",
+  "title": "Career Upskill 3: Nailing the Interview",
+  "course": "Communication Mastery",
+  "slides": 35,
+  "track": "FREE UPSKILL PROGRAMS",
+  "pptx": true
+ },
+ {
+  "slug": "career-upskill-04-landing-a-client",
+  "title": "Career Upskill 4: Best Practices to Land a Client",
+  "course": "Communication Mastery",
+  "slides": 36,
+  "track": "FREE UPSKILL PROGRAMS",
+  "pptx": true
+ },
+ {
   "slug": "case-management-training-day-1",
   "title": "Case Management Training Day 1",
   "course": "Case Management",
@@ -589,6 +622,102 @@
   "course": "Immigration Law",
   "slides": 58,
   "track": "IMMIGRATION LAW",
+  "pptx": true
+ },
+ {
+  "slug": "va-foundations-01-welcome-to-the-va-world",
+  "title": "VA Foundations 1: Welcome to the VA World",
+  "course": "VA Foundations",
+  "slides": 37,
+  "track": "VA FOUNDATIONS",
+  "pptx": true
+ },
+ {
+  "slug": "va-foundations-02-google-workspace-gmail-calendar",
+  "title": "VA Foundations 2: Google Workspace Mastery: Gmail & Calendar",
+  "course": "VA Foundations",
+  "slides": 42,
+  "track": "VA FOUNDATIONS",
+  "pptx": true
+ },
+ {
+  "slug": "va-foundations-03-google-workspace-drive-docs",
+  "title": "VA Foundations 3: Google Workspace Mastery: Drive, Docs & Sharing",
+  "course": "VA Foundations",
+  "slides": 36,
+  "track": "VA FOUNDATIONS",
+  "pptx": true
+ },
+ {
+  "slug": "va-foundations-04-google-workspace-sheets-forms-meet",
+  "title": "VA Foundations 4: Google Workspace Mastery: Sheets, Forms & Meet",
+  "course": "VA Foundations",
+  "slides": 38,
+  "track": "VA FOUNDATIONS",
+  "pptx": true
+ },
+ {
+  "slug": "va-foundations-05-ai-utilization-basics-prompting",
+  "title": "VA Foundations 5: AI Utilization Mastery: AI Basics & Prompting",
+  "course": "VA Foundations",
+  "slides": 40,
+  "track": "VA FOUNDATIONS",
+  "pptx": true
+ },
+ {
+  "slug": "va-foundations-06-ai-utilization-workflows",
+  "title": "VA Foundations 6: AI Utilization Mastery: AI Workflows & Responsible Use",
+  "course": "VA Foundations",
+  "slides": 37,
+  "track": "VA FOUNDATIONS",
+  "pptx": true
+ },
+ {
+  "slug": "va-foundations-07-business-email-writing",
+  "title": "VA Foundations 7: Business Email & Professional Writing",
+  "course": "VA Foundations",
+  "slides": 38,
+  "track": "VA FOUNDATIONS",
+  "pptx": true
+ },
+ {
+  "slug": "va-foundations-08-time-management-productivity",
+  "title": "VA Foundations 8: Time Management & Productivity Tools",
+  "course": "VA Foundations",
+  "slides": 38,
+  "track": "VA FOUNDATIONS",
+  "pptx": true
+ },
+ {
+  "slug": "va-foundations-09-remote-work-setup-security",
+  "title": "VA Foundations 9: Remote Work Setup, Tools & Data Security",
+  "course": "VA Foundations",
+  "slides": 39,
+  "track": "VA FOUNDATIONS",
+  "pptx": true
+ },
+ {
+  "slug": "va-foundations-10-working-with-clients",
+  "title": "VA Foundations 10: Working with Clients: Updates, Reports & Feedback",
+  "course": "VA Foundations",
+  "slides": 39,
+  "track": "VA FOUNDATIONS",
+  "pptx": true
+ },
+ {
+  "slug": "va-foundations-11-freelancing-essentials",
+  "title": "VA Foundations 11: Freelancing Essentials: Rates, Contracts & Getting Paid",
+  "course": "VA Foundations",
+  "slides": 38,
+  "track": "VA FOUNDATIONS",
+  "pptx": true
+ },
+ {
+  "slug": "va-foundations-12-canva-essentials",
+  "title": "VA Foundations 12: Canva Essentials for VAs",
+  "course": "VA Foundations",
+  "slides": 36,
+  "track": "VA FOUNDATIONS",
   "pptx": true
  },
  {

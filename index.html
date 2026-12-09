@@ -54,15 +54,26 @@
     .nav-pills .pill.pill-auth { background: var(--tvc-gold); border-color: var(--tvc-gold); color: var(--tvc-ink); font-weight: 800; padding-inline: 22px; }
     .nav-pills .pill.pill-auth:hover { filter: brightness(1.06); }
     .pill[hidden] { display: none !important; }
+    /* 📱 Phones and small tablets: one tidy row (brand, Log In, Menu); the Menu button opens the links as a list below */
+    .nav-quick, .nav-menu-btn { display: none; }
     @media (max-width: 860px) {
-        .nav-inner { flex-direction: column; align-items: flex-start; gap: 12px; padding-top: 12px; padding-bottom: 14px; }
-        .nav-pills { width: 100%; }
-        .brand-title .bt-main { font-size: 24px; }
-        .brand-ring { width: 38px; height: 38px; border-width: 3px; }
-        .nav-pills .pill { font-size: 14px; padding: 8px 14px; }
-        /* the row scrolls sideways; Log In stays pinned at its right end, always in reach */
-        .nav-pills .pill.pill-auth { position: sticky; right: 0; box-shadow: -12px 0 12px -4px #eef5ff, var(--sh-gold); }
+        .nav-inner { flex-wrap: wrap; gap: 10px; padding-top: 10px; padding-bottom: 12px; }
+        .brand { gap: 10px; flex: 1 1 auto; }
+        .brand-title .bt-top { font-size: 9.5px; letter-spacing: .24em; }
+        .brand-title .bt-main { font-size: 22px; margin-top: 3px; }
+        .brand-ring { width: 34px; height: 34px; border-width: 3px; box-shadow: inset 0 0 0 5px var(--tvc-ink), inset 0 0 0 6.5px rgba(184, 165, 255, .7); }
+        .nav-quick, .nav-menu-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; flex: none; height: 42px; border-radius: var(--r-sm);
+            font: inherit; font-size: 14px; font-weight: 800; text-decoration: none; cursor: pointer; white-space: nowrap; }
+        .nav-quick { padding: 0 16px; background: var(--tvc-gold); color: var(--tvc-ink); border: 0; box-shadow: var(--sh-gold); }
+        .nav-quick[hidden] { display: none; }
+        .nav-menu-btn { width: 44px; padding: 0; background: #fff; color: var(--tvc-navy); border: 1px solid rgba(37, 69, 211, .25); }
+        .nav-menu-btn svg { width: 22px; height: 22px; }
+        .nav-pills { order: 3; width: 100%; display: none; flex-direction: column; align-items: stretch; gap: 8px; overflow: visible; padding: 4px 0 2px; }
+        nav.open .nav-pills { display: flex; }
+        .nav-pills .pill { font-size: 16px; padding: 13px 16px; text-align: left; border-radius: 12px; }
+        .nav-pills .pill.pill-auth { text-align: center; }
     }
+    @media (max-width: 360px) { .brand-title .bt-top { display: none; } .nav-quick { padding: 0 12px; } }
 
     /* ===== SECTIONS ===== */
     :root { --anchor-gap: 12px; }
@@ -138,7 +149,10 @@
 <nav>
     <div class="nav-inner">
         <div class="brand"><span class="brand-ring" aria-hidden="true"></span><span class="brand-title"><span class="bt-top">The Virtual Circle</span><span class="bt-rule" aria-hidden="true"></span><span class="bt-main">VA Bootcamp</span></span></div>
-        <div class="nav-pills">
+        <a class="nav-quick" id="nav-quick" href="/trainee-login.html">Log In</a>
+        <button type="button" class="nav-menu-btn" id="nav-menu-btn" aria-expanded="false" aria-controls="nav-pills" aria-label="Menu"
+            onclick="const n=this.closest('nav'),o=n.classList.toggle('open');this.setAttribute('aria-expanded',o)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+        <div class="nav-pills" id="nav-pills">
             <!-- The pills that scroll this page come first, in the order the sections appear on it
                  (niches, how it works, faq), then the places that leave it, then the actions. -->
             <a class="pill" href="#niches">The Suites</a>
@@ -152,6 +166,21 @@
         </div>
     </div>
 </nav>
+<script>
+(function () {
+    const nav = document.querySelector('nav'), q = document.getElementById('nav-quick'), lin = document.getElementById('pill-login'), lout = document.getElementById('pill-logout');
+    // a link in the open menu: close the menu first, then scroll, so the page lands on the section (not short of it)
+    nav.querySelectorAll('.nav-pills .pill').forEach((p) => p.addEventListener('click', (e) => {
+        const wasOpen = nav.classList.contains('open');
+        nav.classList.remove('open'); document.getElementById('nav-menu-btn').setAttribute('aria-expanded', 'false');
+        const id = (p.getAttribute('href') || '').startsWith('#') ? p.getAttribute('href').slice(1) : '', t = id && document.getElementById(id);
+        if (wasOpen && t) { e.preventDefault(); requestAnimationFrame(() => { t.scrollIntoView({ behavior: 'smooth', block: 'start' }); history.replaceState(null, '', '#' + id); }); }
+    }));
+    // the phone header's quick button mirrors the menu's Log In / Log Out (portal-nav.js shows one of them)
+    const sync = () => { const out = lin.hidden && !lout.hidden; q.textContent = out ? 'Log Out' : 'Log In'; q.href = out ? '#' : lin.href; q.onclick = out ? (e) => { e.preventDefault(); lout.click(); } : null; };
+    new MutationObserver(sync).observe(lin, { attributes: true }); new MutationObserver(sync).observe(lout, { attributes: true }); sync();
+})();
+</script>
 
 <!-- ============================ HERO: the first multi-niche Legal VA Full Suite Bootcamp -->
 <header class="first-screen lp-dark lp-hero" id="top" data-loop>
@@ -188,7 +217,7 @@
                 </div>
                 <ul class="lp-trust lp-rise d5">
                     <li><svg class="lp-ico" aria-hidden="true"><use href="#i-check"/></svg>Pay per Suite: GCash, bank transfer, Wise or PayPal</li>
-                    <li><svg class="lp-ico" aria-hidden="true"><use href="#i-check"/></svg>Trainer feedback + a certificate per Suite</li>
+                    <li><svg class="lp-ico" aria-hidden="true"><use href="#i-check"/></svg>Instant feedback + a certificate per Suite</li>
                     <li><svg class="lp-ico" aria-hidden="true"><use href="#i-check"/></svg>Free upskill programs included</li>
                 </ul>
             </div>
@@ -307,7 +336,7 @@
                 <div class="lp-in">
                     <div class="lp-card-top"><span class="ic"><svg class="lp-ico" aria-hidden="true"><use href="#i-award"/></svg></span></div>
                     <h3>Real feedback. A certificate for every Suite.</h3>
-                    <p>No pass or fail: this is training. You get instant feedback when you submit, plus trainer feedback, so you keep improving. Complete a Suite and earn its certificate.</p>
+                    <p>No pass or fail: this is training. You get instant, detailed feedback every time you submit, so you keep improving at your own pace. Complete a Suite and earn its certificate.</p>
                 </div>
             </article>
             <article class="lp-glow lp-card c-hot w3" data-reveal>
@@ -415,7 +444,7 @@
         </div>
         <div class="faq-item">
             <button class="faq-question" onclick="this.parentElement.classList.toggle('open')">What is REALeX? <span class="chev">&#9660;</span></button>
-            <div class="faq-answer"><p>Practice versions of the tools and tasks you'll use on the job — phone calls, an email inbox, calendaring, docketing, medical records requests and court e-filing. Nothing you do there reaches a real client or court. You're signed in, so your scores go to your trainer under your own name — there is nothing to fill in first.</p></div>
+            <div class="faq-answer"><p>Practice versions of the tools and tasks you'll use on the job — phone calls, an email inbox, calendaring, docketing, medical records requests and court e-filing. Nothing you do there reaches a real client or court. You're signed in, so your scores are saved to your own account — there is nothing to fill in first.</p></div>
         </div>
         <div class="faq-item">
             <button class="faq-question" onclick="this.parentElement.classList.toggle('open')">What's in VAult? <span class="chev">&#9660;</span></button>
@@ -431,15 +460,15 @@
         </div>
         <div class="faq-item">
             <button class="faq-question" onclick="this.parentElement.classList.toggle('open')">How do I get feedback? <span class="chev">&#9660;</span></button>
-            <div class="faq-answer"><p>There's no pass or fail: this is training. Most activities give you instant feedback when you submit, and a trainer reviews the rest and adds their own notes. You'll find it all on your Grades &amp; Submissions page. When you complete a Suite, you get its certificate.</p></div>
+            <div class="faq-answer"><p>There's no pass or fail: this is training. Every activity gives you instant feedback when you submit: automated checks plus an AI review that shows what to fix and how. You'll find it all on your Grades &amp; Submissions page. When you complete a Suite, you get its certificate.</p></div>
         </div>
         <div class="faq-item">
             <button class="faq-question" onclick="this.parentElement.classList.toggle('open')">Where can I find my programs and lessons? <span class="chev">&#9660;</span></button>
             <div class="faq-answer"><p>On <b>Virtual Circle Training Hub</b>, the page you land on once you're logged in. Each program is a card there: press <b>Enter Program</b> on yours to open its lessons, activities and recorded lectures.</p></div>
         </div>
         <div class="faq-item">
-            <button class="faq-question" onclick="this.parentElement.classList.toggle('open')">Where can I find my grades and my trainer's feedback? <span class="chev">&#9660;</span></button>
-            <div class="faq-answer"><p>Inside your program: open it from Virtual Circle Training Hub, then go to its <b>Grades &amp; Submissions</b> page. Released grades and feedback show there as soon as your trainer sends them.</p></div>
+            <button class="faq-question" onclick="this.parentElement.classList.toggle('open')">Where can I find my scores and feedback? <span class="chev">&#9660;</span></button>
+            <div class="faq-answer"><p>Inside your program: open it from Virtual Circle Training Hub, then go to its <b>Grades &amp; Submissions</b> page. Your scores and feedback show there as soon as you submit.</p></div>
         </div>
         <div class="faq-item">
             <button class="faq-question" onclick="this.parentElement.classList.toggle('open')">Where can I find the SOPs and how-to guides? <span class="chev">&#9660;</span></button>
@@ -459,7 +488,7 @@
         </div>
         <div class="faq-item">
             <button class="faq-question" onclick="this.parentElement.classList.toggle('open')">Where can I see announcements? <span class="chev">&#9660;</span></button>
-            <div class="faq-answer"><p>In the <b>Announcement</b> bar across the top of Virtual Circle Training Hub. Your trainer posts schedule changes and reminders there.</p></div>
+            <div class="faq-answer"><p>In the <b>Announcement</b> bar across the top of Virtual Circle Training Hub. We post updates and reminders there.</p></div>
         </div>
         <div class="faq-item">
             <button class="faq-question" onclick="this.parentElement.classList.toggle('open')">Where can I find my Daily Digest? <span class="chev">&#9660;</span></button>
@@ -634,6 +663,7 @@ fetch('/api/me', { credentials: 'include', cache: 'no-store' }).then(r => r.json
     var nav = document.querySelector('nav');
     if (!nav) return;
     var set = function () {
+        if (nav.classList.contains('open')) return;   // 📱 the open phone menu is not the nav's height
         document.documentElement.style.setProperty('--nav-h', Math.round(nav.getBoundingClientRect().height) + 'px');
     };
     set();

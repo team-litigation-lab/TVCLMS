@@ -403,7 +403,7 @@ async function runChecks(t, a) {
     add(!!given && nameMatches(t, given), 'File name follows the naming convention',
         !given ? 'Name the file as the naming convention gives it (the reminder under File name).'
         : nameMatches(t, given) ? '' : `“${given}” does not follow it: check the reminder under File name — the side, the insurance provider or provider, the letter, today's date and your first name.`
-            + (trainee() ? '' : ` The trainers' name: ${fileName(t)}`), 2);
+            + (trainee() ? '' : ` The model file name: ${fileName(t)}`), 2);
     if (isMedlor(t)) {
         const ticked = /☒|☑|✓|✔|\bX\b(?= ?(Medical|Itemized|Bills|Records))/.test(text) || (a.checks || []).some(Boolean);
         add(ticked, 'A box ticked for what you are requesting', ticked ? '' : 'Tick bills, records or both: double-click a ☐, or Insert › Symbol ☒.');
@@ -458,7 +458,7 @@ function caseHtml() {
     // a trainee works only the case their trainer assigned (📄 Assign LORs in the course): no list of every case
     if (S.assigned == null && !Sim.isAdmin()) return `<div class="dr-note" data-nocase>
         <h3>Case notes · ${S.tab === 'lor3p' ? '3P' : '1P'}</h3>
-        <p style="margin:0;color:#64748b;">Your trainer hasn't assigned your case yet. Once they do, your case and its notes show here — ask your trainer if you are ready to draft.</p>
+        <p style="margin:0;color:#64748b;">Your case hasn't been assigned yet. Once it is, your case and its notes show here — contact us if you are ready to draft.</p>
     </div>`;
     const c = CASES[S.caseNo] || CASES[0], side = S.tab === 'lor3p' ? c.p3 : c.p1;
     const rows = Object.keys(side || {}).map(k => `<dt>${esc(k)}</dt><dd>${esc(side[k])}</dd>`).join('');
@@ -545,7 +545,7 @@ function convention(t) {
 }
 const hintText = (t) => trainee()
     ? 'Reminder: ' + convention(t) + (t.dir === 'providers' ? ' · NPIM: the doctor\'s name after the provider' : '') + ' · your file name is graded (attention to detail)'
-    : (customName(t) ? 'Your own name · the trainers\' is ' + fileName(t) : 'The trainers\' naming (18-Day guide) · type to change it');
+    : (customName(t) ? 'Your own name · the model name is ' + fileName(t) : 'The model naming (18-Day guide) · type to change it');
 // ✔ the name the trainee gave the file, against the convention: the dashes, spacing and letter case aside, and
 // today's date as mm.dd.yyyy or mm.dd.yy.
 function nameMatches(t, given) {
@@ -600,7 +600,7 @@ function packetHtml(t) {
         ${HIPAA_FIELDS.map(f => `<label style="display:block;margin:0 0 8px;font-weight:700;color:#334155;">${esc(f.label)}
             <input class="dr-hip" data-h="${f.id}" value="${esc(hipaaVal(t, f.id))}" oninput="TVCDrafting.setHipaa('${f.id}', this.value)"
                 style="display:block;width:100%;box-sizing:border-box;margin-top:3px;padding:7px 9px;border:1px solid #cbd5e1;border-radius:7px;font:inherit;font-weight:500;"></label>`).join('')}
-        ${admin ? `<p style="margin:12px 0 0;"><b>For trainers:</b> <a href="${MODEL_SRC}" download>the firm's finished packet</a> (model answer — trainees can't open it).</p>` : ''}
+        ${admin ? `<p style="margin:12px 0 0;"><b>For admins:</b> <a href="${MODEL_SRC}" download>the firm's finished packet</a> (model answer — trainees can't open it).</p>` : ''}
     </div>`;
 }
 // The HIPAA as an original too, under a MedLOR's letter: the firm's own PDF, read-only, as Intake has it.
@@ -655,19 +655,19 @@ async function openHipaa() {
 // The trainers' own reminders for each letter, from the 18-Day Foundational Training guide.
 function guideHtml(t) {
     const li = (xs) => '<ul style="margin:0;padding-left:18px;">' + xs.map(x => `<li style="margin:0 0 5px;">${x}</li>`).join('') + '</ul>';
-    if (t.dir === 'templates') return `<div class="dr-note"><h3>The trainers' reminders</h3>${li([
+    if (t.dir === 'templates') return `<div class="dr-note"><h3>Reminders for this letter</h3>${li([
         '<b>F/E</b> means Fax or E-mail: replace it with the actual fax number or e-mail address you are sending to (see the case notes).',
         '<b>SENT VIA FACSIMILE AND E-MAIL</b>: keep only the method you are using and remove the other.',
         'Check the spacing, the layout of the recipient\'s address and that the font and alignment are consistent.',
         'These letters go to insurance companies: clear, accurate and professional.',
         '<b>No highlighted text may be left in your final letter.</b>'])}</div>`;
-    if (t.id.endsWith(':medlor')) return `<div class="dr-note"><h3>The trainers' reminders</h3>${li([
+    if (t.id.endsWith(':medlor')) return `<div class="dr-note"><h3>Reminders for this letter</h3>${li([
         'Tick the boxes for what you are requesting (bills, records or both).',
         'Check the client\'s details against the current contact card in SA — don\'t trust what the template already has.',
         'The firm sends it with the client\'s signed HIPAA in front. The platform does not combine PDFs: download your MedLOR here and put the packet together outside the platform, as the firm does.',
         'On the HIPAA: <b>Validity of Authorization</b> is the date the client signed it (shown at the bottom); <b>Relationship to Patient</b> is <b>Self</b>.',
         'NPIM doctors: the doctor\'s name goes in the file name after the provider.'])}</div>`;
-    return `<div class="dr-note"><h3>The trainers' reminders</h3>${li([
+    return `<div class="dr-note"><h3>Reminders for this letter</h3>${li([
         'Check the client\'s details against the current contact card in SA.',
         'NPIM doctors: the doctor\'s name goes in the file name after the provider.',
         'E-mail subject: <i>Client name - Lien holder (provider) - Request for Lien Verification</i>.'])}</div>`;
@@ -705,7 +705,7 @@ function docBarHtml(t) {
                 <span class="dr-fbox"><input id="dr-fname" value="${esc(docName(t))}" spellcheck="false" autocomplete="off" aria-describedby="dr-fname-hint"
                     ${trainee() ? 'placeholder="Type the file name, as the naming convention gives it"' : ''}
                     oninput="TVCDrafting.rename(this.value)" onblur="TVCDrafting.renamed()"><button type="button" class="dr-freset" data-fname-reset ${!trainee() && customName(t) ? '' : 'hidden'}
-                    title="Back to the trainers' name" aria-label="Back to the trainers' name" onclick="TVCDrafting.rename('')">↺</button></span>
+                    title="Back to the model name" aria-label="Back to the model name" onclick="TVCDrafting.rename('')">↺</button></span>
                 <small id="dr-fname-hint" data-fname-hint>${esc(hintText(t))}</small>
             </label>
             <span class="dr-docacts">
@@ -735,7 +735,7 @@ function letterLabel(id) {
 }
 function trainerHtml() {
     return Sim.isAdmin() ? `<details class="dr-note" id="dr-trainer" open style="margin-bottom:14px;">
-        <summary style="cursor:pointer;"><h3 style="display:inline;">Trainees' uploaded letters (trainer)</h3></summary>
+        <summary style="cursor:pointer;"><h3 style="display:inline;">Trainees' uploaded letters (admin)</h3></summary>
         <div data-list style="margin-top:10px;color:#64748b;">Loading…</div></details>` : '';
 }
 async function showTrainer() {

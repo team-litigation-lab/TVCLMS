@@ -205,7 +205,7 @@ const PortalNav = {
             + pill('orient', '/blueprint.html', 'Blueprint', 'The Platform Blueprint: how the portal works')
             + (opts.signedIn
                 ? pill('decks', '/decks/', 'Training Decks', 'Every training deck, in The Virtual Circle look')
-                  + pill('mine', '/simulators/my-evaluations.html', 'My Evaluations', 'Your calendars in progress, submitted, and your trainer’s reports')
+                  + pill('mine', '/simulators/my-evaluations.html', 'My Evaluations', 'Your calendars in progress, submitted, and their review reports')
                   + `<button type="button" class="pn-pill" onclick="PortalNav.logout()">Logout</button>`
                 : pill('login', '/trainee-login.html', 'Log In', 'Log in once for every program'));
     },

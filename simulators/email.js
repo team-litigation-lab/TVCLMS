@@ -413,7 +413,7 @@ async function wsSubmit(){
   if(needs.length){
     const replies = needs.map(e=>`--- Email from ${e.from} ---\nSubject: ${e.subject}\n${e.body}\n\nTrainee's reply:\n${W.meta[e.id].action==='reply' ? W.notes[e.id] : '(no reply sent — handled another way)'}`).join('\n\n');
     try{
-      wr = await Sim.ai({ system:'You are an experienced legal-support trainer grading written replies. Be fair, specific and encouraging; frame gaps as "not yet — here is the better way".',
+      wr = await Sim.ai({ system:'You are an experienced legal-support reviewer grading written replies. Be fair, specific and encouraging; frame gaps as "not yet — here is the better way".',
         messages:[{role:'user', text:`Context: ${W.pack.role}\n\nGrade these replies for (1) matching each sender's tone and style, (2) acknowledging, clarifying and giving a timeline, (3) accuracy and staying within the trainee's authority (no legal advice or promises), (4) professionalism. A missing reply to an email that needed one is a significant gap.\n\n${replies}\n\nReturn ONLY JSON: {"score":0-100,"strengths":["…"],"improve":["concrete next step","…"],"perEmail":[{"subject":"…","note":"one line"}]}`}], json:true, maxTokens:900 });
       writing = Math.max(0, Math.min(100, Math.round(+wr.score||0)));
     }catch(err){ wr = {error: err.message}; }

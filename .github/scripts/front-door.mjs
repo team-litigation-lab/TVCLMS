@@ -72,11 +72,12 @@ check(!/^\/attendance-sync\.gs\s/m.test(fs.readFileSync('_redirects', 'utf8')), 
 check(fs.existsSync('attendance-sync.gs') && /function\s/.test(fs.readFileSync('attendance-sync.gs', 'utf8')), 'attendance-sync.gs is a script');
 tr = await hit('/simulators/drafting/hipaa/INTAKE%20-%20HIPAA%202.0%20for%20training%20purposes.pdf', ann); check(tr.passed, 'a trainee gets the HIPAA they work from');
 // 💳 a training's lessons open only once it is unlocked for the subscriber (_paywall.js); the lesson list, free lessons and admins always
-check(pw.lessonTrack('case-management-training-day-1') === 'CM TRAINING' && pw.FREE_TRACKS.includes(pw.lessonTrack('mychart')), 'every lesson knows its track');
+check(pw.lessonTrack('case-management-training-day-1') === 'CM TRAINING' && pw.lessonTrack('mychart') === 'FREE UPSKILL PROGRAMS' && !pw.FREE_TRACKS.length, 'every lesson knows its track');
 tr = await hit('/decks/data/case-management-training-day-1.json', ann); check(tr.status === 403 && !tr.passed, 'a locked training\'s lesson is not served to a subscriber');
 tr = await hit('/decks/pptx/case-management-training-day-1.pptx', ann); check(tr.status === 403 && !tr.passed, 'nor its PowerPoint');
 tr = await hit('/decks/data/index.json', ann); check(tr.passed, 'the lesson list is served (it names the lessons, not their content)');
-tr = await hit('/decks/data/mychart.json', ann); check(tr.passed, 'a free training\'s lesson is served');
+tr = await hit('/decks/data/career-upskill-01-articulation-training.json', ann); check(tr.passed, 'the free lesson is served');
+tr = await hit('/decks/data/mychart.json', ann); check(tr.status === 403 && !tr.passed, 'the rest of the Communication Mastery Suite is paid');
 tr = await hit('/decks/data/case-management-training-day-1.json', boss); check(tr.passed, 'an admin reads every lesson');
 sql.exec(`INSERT INTO trainee_topic_access VALUES ('ann', 'CM TRAINING', 'Pending', datetime('now'), NULL, NULL)`);
 tr = await hit('/decks/data/case-management-training-day-1.json', ann); check(tr.status === 403, 'a request waiting for approval does not unlock it');

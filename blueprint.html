@@ -102,7 +102,7 @@ function signedIn() { return !!tvcSession(); }
         <div class="or-tools">
             <div class="or-tabs" role="tablist" aria-label="Blueprint track">
                 <button type="button" role="tab" data-track="trainee" onclick="setTrack('trainee')">Trainees</button>
-                <button type="button" role="tab" data-track="admin" onclick="setTrack('admin')">Trainers &amp; Admins</button>
+                <button type="button" role="tab" data-track="admin" onclick="setTrack('admin')">Admins</button>
             </div>
             <button type="button" class="btn pri" id="orPdf" hidden onclick="downloadTrackPdf()" title="Download this track as a PDF, made from the live site">⬇ Download PDF</button>
         </div>
@@ -137,42 +137,42 @@ trainee: [
     'After that, press Log In on the main page and use your username and password. You land on Virtual Circle Training Hub.',
     "You won't be asked to sign in again inside a Program, REALeX or VAult: the portal signs you in for you.",
     'Your progress is saved to your account, not your browser, so you can pick up on any computer.',
-    'Log-in details for work tools (email, CMS, time tracker) are never posted on the portal. Your trainer shares them privately.'],
+    'Log-in details for work tools (email, CMS, time tracker) are never posted on the portal. They are shared with you privately.'],
   where: 'Log In on the main page (/trainee-login.html).',
-  tip: 'Registered already but can’t sign in yet? Ask your trainer — registering a second time makes a duplicate account they then have to clean up.' },
+  tip: 'Registered already but can’t sign in yet? Contact us — registering a second time makes a duplicate account that then has to be cleaned up.' },
 { icon: '📚', title: 'Find your program in Virtual Circle Training Hub', points: [
     'Virtual Circle Training Hub lists every Virtual Circle program as a Track, with the training tools (🛠 REALeX, 📚 VAult, ☎️ RING CIRCLE, 🗂 CASEVINE) on the banner above it.',
-    'Suites are grouped: Personal Injury Mastery, Cross-Practice Legal VA Mastery, and Multi-Niche Mastery (EA PA, Communication Mastery (marked Free Upskill), Client Matching Essentials Suite, the Coming Soon Social Media Management, Bookkeeping and Website Management Suites, and 📬 Your Daily Digest).',
-    'Request Access asks for a program; it shows Awaiting Admin Approval until a trainer approves it.',
+    'Suites are grouped: Start Here: VA Foundations (the general beginner VA Foundational Suite, for any niche), Personal Injury Mastery, Cross-Practice Legal VA Mastery, and Multi-Niche Mastery (EA PA, Communication Mastery (marked Free Upskill), Client Matching Essentials Suite, the Coming Soon Social Media Management, Bookkeeping and Website Management Suites, and 📬 Your Daily Digest).',
+    'Request Access asks for a program; it shows Awaiting Admin Approval until an admin approves it.',
     'Enter Program opens the program in a new tab, already signed in.',
-    'Completed: a program your trainer marked completed keeps Enter Program, so you can go back into it.',
+    'Completed: a program marked completed keeps Enter Program, so you can go back into it.',
     'Coming Soon tracks are listed too, such as the new Closing Specialist Suite.',
     'Programs open now: ' + PROGRAMS_LIVE + '.'],
   where: 'Virtual Circle Training Hub (/programs.html), straight after you log in.',
-  tip: 'A program you cannot open yet shows Request Access. Press it once and carry on; your trainer sees the request.' },
+  tip: 'A program you cannot open yet shows Request Access. Press it once and carry on; an admin sees the request.' },
 { icon: '🎓', title: 'What you do inside your program', points: [
     '📚 Lessons: slides you move through one at a time, with Full screen. Work through each lesson at your own pace.',
     '▶ Videos and files: lecture videos and documents open right on the page, or in a new tab.',
     '🧪 Practice: activities, Knowledge Checks and Practice Labs. Your work saves as you go.',
-    "🎯 Trainer Feedback: your trainer's notes on your work — strengths, areas to build and what to focus on next.",
+    "🎯 Review Feedback: notes on your work — strengths, areas to build and what to focus on next.",
     '💬 Your feedback: rate the lessons and the training. You can send it anonymously.',
     '🎓 Certificate: unlocks when you complete the program.'],
   where: 'Virtual Circle Training Hub → Enter Program, which opens in a new tab.',
   tip: 'Leave the portal tab open. It is what signs you in to the Program, REALeX and VAult.' },
 { icon: '🛠', title: 'Practice on REALeX', points: [
-    'REALeX lets you practice real work safely, with fictional cases, and send your scores to your trainer.',
-    '📞 Call Sim on ☎️ RING CIRCLE: every mock call on one training phone — a caller rings your line, you answer with a headset, and the call is graded on your line\'s Mock Calls Metrics (practice with an 🤖 AI caller, take a graded call, or answer a trainer-led mock call).',
-    '📆 Calendaring Sims: Google Calendar for your program — book and manage the attorney’s week, then Submit to trainer for review.',
+    'REALeX lets you practice real work safely, with fictional cases, and save your scores to your record.',
+    '📞 Call Sim on ☎️ RING CIRCLE: every mock call on one training phone — a caller rings your line, you answer with a headset, and the call is graded on your line\'s Mock Calls Metrics (practice with an 🤖 AI caller, take a graded call, or answer a live mock call).',
+    '📆 Calendaring Sims: Google Calendar for your program — book and manage the attorney’s week, then submit it for review.',
     '✉️ Email Sims: triage a practice inbox, and answer emails like you would at work.',
     '⚖️ Docket, 🗂 Records and 🏛 E-Filing: docket court deadlines, request medical records and bills, and file with the court.',
     "You're already signed in, so every run is saved under your name. My recent results shows your scores."],
   where: 'Virtual Circle Training Hub → REALeX (/simulators.html).',
-  tip: 'Put your name in when a Sim asks for it, or the run is practice only and your trainer never sees the score.' },
+  tip: 'Put your name in when a Sim asks for it, or the run is practice only and the score is not saved.' },
 { icon: '🃏', title: 'Daily practice: Flash Cards, CASEVINE and My Evaluations', points: [
     '🃏 Flash Cards: the Daily Digest — one card a day from each deck: Rules, Trivia, Terminologies, Process and FAQs. Everyone gets the same card on the same day.',
     'Open a deck straight from its pill on the Flash Cards card in Virtual Circle Training Hub; Got it marks the cards you know (kept in this browser).',
-    '🗂 CASEVINE: the practice case management system every program uses — mock case files, the scored Front Desk Drill and your own practice cases, saved for your trainer.',
-    '📋 My Evaluations: your calendars in progress, the ones you submitted, and your trainer’s reports on them.'],
+    '🗂 CASEVINE: the practice case management system every program uses — mock case files, the scored Front Desk Drill and your own practice cases, saved to your record.',
+    '📋 My Evaluations: your calendars in progress, the ones you submitted, and their review reports.'],
   where: 'Virtual Circle Training Hub → Beyond-Legal Skills (📬 Your Daily Digest); the tool banner (CASEVINE); My Evaluations in the top bar.',
   tip: 'Make the Daily Digest the first five minutes of your day: five cards, every day, adds up fast.' },
 { icon: '📖', title: 'Look things up in VAult', points: [
@@ -182,15 +182,15 @@ trainee: [
     'From the team: tips, how-to guides and templates. Mark them 👍 Helpful, or comment with your own experience.',
     'Contribute your own. An admin reviews every post before it is published; your contributor profile shows who wrote it.'],
   where: 'Virtual Circle Training Hub → VAult.',
-  tip: 'Search it before messaging your trainer: most of what gets asked is already written up there as an SOP.' },
+  tip: 'Search it before contacting us: most of what gets asked is already written up there as an SOP.' },
 { icon: '✅', title: 'Tips for a smooth training', points: [
     'Use Google Chrome, and keep the portal and your program open in separate tabs.',
     'Most links open in a new tab, so you never lose your place. ← Back on every page takes you up one level.',
     'Never share passwords in chat, notes or VAult.',
     'Log Out when you are done on a shared computer.',
-    "Can't get into a program, or something looks wrong? Message your trainer with your name, your username and a screenshot."],
+    "Can't get into a program, or something looks wrong? Contact us with your name, your username and a screenshot."],
   where: 'Everywhere — your progress is saved to your account, not to the computer you used.',
-  tip: "Do a day's activities on the day. Scores and trainer feedback are far easier to act on while the lesson is fresh." },
+  tip: "Do a day's activities on the day. Scores and review feedback are far easier to act on while the lesson is fresh." },
 { icon: '🚀', title: "You're ready: your first steps", points: [
     '1. Bookmark The Virtual Circle VA Bootcamp.',
     '2. Log In (or Register first, and wait for approval).',
@@ -198,11 +198,11 @@ trainee: [
     '4. Start your first open lesson.',
     '5. Try a Sim, and look around VAult.'],
   where: 'Log In on the main page, then pick your program in Virtual Circle Training Hub.',
-  tip: 'Something not working? Message your trainer with your name, your username and a screenshot — that is everything they need to fix it.' }
+  tip: 'Something not working? Contact us with your name, your username and a screenshot — that is everything we need to fix it.' }
 ],
 admin: [
 { icon: '🔒', title: 'Running training from the Master Portal', points: [
-    'Trainers and Admins sign in to the Portal to run the course, monitor trainees, and review what they share.',
+    'Admins sign in to the Portal to run the course, monitor trainees, and review what they share.',
     'Sign in with Admin in the main page header.',
     'Every main page then has the same admin bar: Blueprint ▾ · System Management ▾ · Trainee Monitoring · Referrals · Switch view · Logout.',
     'Blueprint ▾ also opens every Track’s own blueprint and the CASEVINE, RING CIRCLE and VAult blueprints.',
@@ -226,7 +226,7 @@ admin: [
   tip: "Approving a registration is what lets a trainee sign in — trainees enrol any time, so clear the queue every day." },
 { icon: '📈', title: 'Trainee Monitoring: every trainee on one page', points: [
     'A tab per program, with every trainee in one list.',
-    'For each trainee: days completed, Knowledge Check and practice averages, Trainer Feedback, their own feedback, Sim scores, and when they were last active.',
+    'For each trainee: days completed, Knowledge Check and practice averages, Admin Feedback, their own feedback, Sim scores, and when they were last active.',
     'Click a trainee for the full record. Filter, sort by "furthest behind", search, and download a CSV.',
     '💬 Feedback from trainees shows ratings and comments; anonymous feedback stays anonymous.'],
   where: 'Trainee Monitoring in the admin bar (/progress.html).',
@@ -235,7 +235,7 @@ admin: [
     "Each program's own 🛡 Admin is where you run it day to day.",
     "Check each program's lessons and days are open: trainees work through them at their own pace.",
     'Run the live session in 🖥 Presenter view, and check what trainees see with 👁 Trainee view.',
-    'Review activities, and write each trainee’s Trainer Feedback: strengths and areas to improve.',
+    'Review activities, and write each trainee’s Admin Feedback: strengths and areas to improve.',
     'Credentials are never posted on the platform. Share log-in details with trainees privately.'],
   where: 'The program’s own 🛡 Admin, reached with Enter Program.',
   tip: 'Open only the day you are teaching. Trainees read ahead, and a day you have opened cannot be un-seen.' },
@@ -258,7 +258,7 @@ admin: [
     '1. Approve new registrations and program requests.',
     "2. Check that each program's lessons are open.",
     '3. Post an announcement in Broadcast & Ping if trainees need it.',
-    '4. Review activities (Check & Release Grades) and Trainee Evaluations, and write Trainer Feedback.',
+    '4. Review activities (Check & Release Grades) and Trainee Evaluations, and write Admin Feedback.',
     '5. Check Trainee Monitoring for anyone falling behind.',
     '6. Review new VAult posts and comments, and any new referrals.'],
   where: 'The admin bar, left to right: System Management, Trainee Monitoring, Referrals.',
@@ -295,7 +295,7 @@ window.TVC_BLUEPRINT = {
 /* The page itself: the contents of the track that's showing, and the button that opens the deck over it. */
 function renderTrack() {
     const slides = track === 'admin' ? SLIDES.admin : SLIDES.trainee;
-    $('bpTitle').textContent = track === 'admin' ? 'The Trainer blueprint' : 'The Trainee blueprint';
+    $('bpTitle').textContent = track === 'admin' ? 'The Admin blueprint' : 'The Trainee blueprint';
     $('bpSub').textContent = `${SUBS[track]} — ${slides.length} slides. ← → or the contents strip move through it${isAdmin() && track === 'admin' ? ', ⬇ Download PDF saves it' : ''}, Esc closes it.`;
     $('bpContents').innerHTML = slides.map((s, i) => `<li><span>${i + 1}</span>${s.title}</li>`).join('');
     document.querySelectorAll('.or-tabs button').forEach(b => { const on = b.dataset.track === track; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
@@ -303,7 +303,7 @@ function renderTrack() {
     // the deck outside the portal, so it is not on the Trainees track even for an admin.
     const pdf = $('orPdf');
     if (pdf) pdf.hidden = !(isAdmin() && track === 'admin');
-    document.title = (track === 'admin' ? 'Trainer Blueprint' : 'Blueprint') + ' — The Virtual Circle VA Bootcamp';
+    document.title = (track === 'admin' ? 'Admin Blueprint' : 'Blueprint') + ' — The Virtual Circle VA Bootcamp';
     const q = new URLSearchParams(location.search);
     q.set('track', track);
     history.replaceState(null, '', location.pathname + '?' + q);

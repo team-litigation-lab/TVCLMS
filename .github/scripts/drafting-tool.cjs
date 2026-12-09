@@ -87,7 +87,7 @@ const check = (name, cond, detail) => (cond ? oks : fails).push(name + (cond ? '
     const lay = await page.evaluate(() => {
         const l = document.querySelector('.dr-left').getBoundingClientRect(), r = document.querySelector('.dr-pane').getBoundingClientRect();
         return { side: l.right <= r.left + 1, wider: r.width > l.width, nav: !!document.querySelector('.dr-left .dr-nav'), cards: ['.dr-left .dr-note h3'].every(q => document.querySelector(q)),
-            notes: /Case notes/.test(document.querySelector('.dr-left').textContent) && /The trainers' reminders/.test(document.querySelector('.dr-left').textContent) };
+            notes: /Case notes/.test(document.querySelector('.dr-left').textContent) && /Reminders for this letter/.test(document.querySelector('.dr-left').textContent) };
     });
     check('the letters, steps and case notes on the left, the document on the right and wider', lay.side && lay.wider && lay.nav && lay.cards && lay.notes, JSON.stringify(lay));
     check('no "Edit it on your computer" card, no Edit in Word / Edit in PDF', !/Edit it on your computer/.test(await page.textContent('body')) && !(await page.$('[data-word], [data-pdfedit]')), 'still there');

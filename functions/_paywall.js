@@ -3,10 +3,12 @@
 //   • a training: all of that training's lessons (trainee_topic_access Approved, or Passed once finished),
 //   • a single lesson: that one lesson (trainee_lesson_access Approved).
 // The subscriber pays through a payment link (the suite's, the training's topics.payment_url, or the lesson's own),
-// presses "I've paid", and an admin approves it. Free trainings are open to every signed-in subscriber; admins see all.
-import { DECK_TRACKS } from './_deck-tracks.js';
+// presses "I've paid", and an admin approves it. The free tier is ONE lesson (a deck with "free": true, listed in
+// DECK_FREE by decks/build-index.py), open to every signed-in subscriber; everything else is paid. Admins see all.
+import { DECK_TRACKS, DECK_FREE } from './_deck-tracks.js';
 
-export const FREE_TRACKS = ['FREE UPSKILL PROGRAMS'];
+export const FREE_TRACKS = [];   // no whole training is free any more: only the free lesson(s) below
+export const FREE_LESSONS = DECK_FREE || [];
 const OPEN = ['approved', 'passed'];
 const open = (row) => !!row && OPEN.includes(String(row.status || '').toLowerCase());
 
@@ -40,6 +42,7 @@ export async function trackUnlocked(env, session, track) {
 
 export async function lessonUnlocked(env, session, slug) {
     if (!session) return false;
+    if (FREE_LESSONS.includes(slug)) return true;   // the free tier: open to every signed-in subscriber
     if (await trackUnlocked(env, session, lessonTrack(slug))) return true;
     return open(await env.TRAINING_DB.prepare(`SELECT status FROM trainee_lesson_access WHERE trainee_username = ? AND lesson_slug = ?`)
         .bind(session.username, slug).first());

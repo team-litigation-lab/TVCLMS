@@ -1,0 +1,769 @@
+{
+ "title": "VA Foundations 7: Business Email & Professional Writing",
+ "course": "VA Foundations",
+ "source": "tvc-original",
+ "track": "VA FOUNDATIONS",
+ "slides": [
+  {
+   "layout": "cover",
+   "kicker": "VA Foundations",
+   "title": "Business Email & Professional Writing",
+   "subtitle": "Clear, friendly-professional writing for U.S. clients",
+   "blocks": [],
+   "notes": "Welcome to VA Foundations 7, Business Email and Professional Writing. As a remote VA, most of your communication with clients happens in writing: emails, chat messages, reports, and notes. Your client may rarely hear your voice, but they will read your words every single day. That means your writing is your reputation. In this lesson, you will learn how to write emails that U.S. clients love to read: short, clear, friendly, and easy to act on. You will also learn which Filipino-English habits to drop, how to avoid common grammar traps, and how to use ready-made templates for the situations you will face most often. Keep a document open as you go, because you will collect your own template library by the end."
+  },
+  {
+   "layout": "content",
+   "kicker": "Business Email & Writing",
+   "title": "Objective",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "By the end of this lesson, you will be able to write clear, friendly-professional emails and chat messages that U.S. clients can understand and act on quickly."
+    },
+    {
+     "type": "callout",
+     "text": "You will build a personal template library for status updates, questions, follow-ups, apologies, and polite pushback, and use a proofreading checklist before you hit Send."
+    }
+   ],
+   "notes": "Here is the goal of this lesson. A U.S. client should be able to open your email, understand it in about ten seconds, and know exactly what to do next. That is the standard. To get there, you will learn a simple structure, the right tone, and the phrases that sound natural to Americans. You will also practise writing on behalf of a client, which many VAs do every day, for example replying to customers or vendors in the client's name. By the end, you will have five reusable templates and a proofreading checklist. A common mistake beginners make is thinking that longer, more formal emails look more professional. To U.S. clients, the opposite is true. Short and clear looks professional; long and stiff looks unsure."
+  },
+  {
+   "layout": "content",
+   "kicker": "Business Email & Writing",
+   "title": "Agenda",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "1. Why Writing Matters for a Remote VA",
+      "2. Anatomy of a Good Email: Subject Lines and BLUF",
+      "3. Finding the Right Tone",
+      "4. Filipino-English Habits and Grammar Traps",
+      "5. Writing for a Client and Ready-to-Use Templates",
+      "6. Chat vs. Email and Proofreading"
+     ]
+    }
+   ],
+   "notes": "Here is our path. First, we look at why writing matters so much in remote work. Second, we break down a great business email: the subject line, the BLUF structure, which means bottom line up front, and formatting that is easy to skim. Third, we find the right tone, friendly-professional, not too stiff and not too casual. Fourth, we tackle Filipino-English phrases that confuse or sound odd to Americans, plus the grammar traps that show up most often. Fifth, you will learn to write on behalf of a client and get five templates you can reuse. And sixth, we compare chat tools like Slack and Microsoft Teams with email, and finish with a proofreading checklist you can use every day."
+  },
+  {
+   "layout": "section",
+   "kicker": "Business Email & Writing",
+   "title": "Part 1: Why Writing Matters for a Remote VA",
+   "blocks": [],
+   "notes": "Before we look at techniques, let's understand why writing is one of the most valuable skills you can have as a VA. In an office, people can walk over and ask, \"What did you mean?\" In remote work, especially across a twelve-hour time difference, a confusing message can cost a full day. This part explains what U.S. clients expect from your writing, so every technique after this makes sense."
+  },
+  {
+   "layout": "content",
+   "kicker": "Business Email & Writing",
+   "title": "Your Writing Is Your Voice",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Remote clients judge your skill, reliability, and attitude largely through what you write."
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Clarity saves time",
+       "text": "A clear message gets a fast answer. A vague one gets a question back, and the work waits."
+      },
+      {
+       "title": "Time zones raise the stakes",
+       "text": "When the client replies while you sleep, one unclear email can delay a task by a full day."
+      },
+      {
+       "title": "Writing builds trust",
+       "text": "Clean, confident messages tell the client you are careful with their work, too."
+      }
+     ]
+    }
+   ],
+   "notes": "Think about it from the client's side. A real estate broker in Florida has never met you in person. What she knows about you comes mostly from your messages. If they are clear and tidy, she assumes your work is clear and tidy. If they are confusing or full of errors, she starts to worry about your other tasks too. Time zones make this even more important. Say you email her at 11 PM Manila time with an unclear question. She reads it in the morning her time, replies with \"What do you mean?\" while you are asleep, and you only see it the next night. One unclear message just cost a whole day. Good writing is not about fancy words. It is about making the reader's job easy."
+  },
+  {
+   "layout": "content",
+   "kicker": "Business Email & Writing",
+   "title": "What U.S. Clients Expect",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Short: get to the point in the first one or two sentences",
+      "Clear: one main topic per email, specific dates, names, and numbers",
+      "Actionable: the reader knows exactly what you need and by when",
+      "Friendly: warm but not chatty; polite without being overly formal",
+      "Correct: no spelling errors, wrong names, or missing attachments"
+     ]
+    }
+   ],
+   "notes": "American business culture values directness and efficiency. Most U.S. clients read email quickly, often on their phones between meetings. They want the main point fast. They want one topic per email, so it is easy to find later. They want specific details, like \"Thursday, March 12 at 2 PM Eastern\" instead of \"later this week.\" They want to know what you need from them: an approval, a file, a decision. And they appreciate warmth, but in small doses: a friendly greeting and a polite thank-you are enough. Finally, they notice errors, especially a misspelled name or a forgotten attachment. A common mistake is writing the way you were taught in school, with long formal introductions. In U.S. business, that style feels slow. Keep these five expectations in mind for every message you write."
+  },
+  {
+   "layout": "section",
+   "kicker": "Business Email & Writing",
+   "title": "Part 2: Anatomy of a Good Email",
+   "blocks": [],
+   "notes": "Now let's build a great email from top to bottom. We will start with the subject line, because that decides whether your email is opened now, later, or never. Then we will learn BLUF, bottom line up front, the single most useful writing habit for a VA. Finally, we will look at the full structure of an email and how to format it so a busy client can skim it in seconds."
+  },
+  {
+   "layout": "content",
+   "kicker": "Business Email & Writing",
+   "title": "Subject Lines That Get Opened",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "A good subject line tells the reader what the email is about and whether they need to act."
+    },
+    {
+     "type": "list",
+     "items": [
+      "Be specific: name the topic, person, file, or date",
+      "Signal action: start with \"Action needed:\", \"Approval needed:\", or \"FYI:\"",
+      "Add a deadline when there is one: \"by Thu 3/12\"",
+      "Keep it short: about 4 to 9 words",
+      "One subject per email; start a new email for a new topic"
+     ]
+    }
+   ],
+   "notes": "The subject line is the first thing your client sees, often in a long list of unread emails. A good subject line answers two questions: what is this about, and do I need to do something? Be specific. \"Question\" tells the client nothing. \"Question about the Johnson closing date\" tells her exactly what to expect. Use simple labels like \"Action needed\" or \"FYI\" so she can decide what to open first. If there is a deadline, put it right in the subject. Keep it short so it fits on a phone screen. A common mistake is replying to an old email thread about a different topic because it is convenient. That buries your new topic. When the topic changes, start a fresh email with a fresh subject line, or update the subject."
+  },
+  {
+   "layout": "content",
+   "kicker": "Business Email & Writing",
+   "title": "Subject Lines: Weak vs. Strong",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Weak",
+       "text": "\"Update\"  /  \"Hello\"  /  \"Question po\"  /  \"Urgent!!!\""
+      },
+      {
+       "title": "Strong",
+       "text": "\"Weekly lead report: Mar 2-6\"  /  \"Approval needed: Instagram posts for next week\"  /  \"Question: refund for order #4821\"  /  \"Action needed by 3 PM ET: sign engagement letter\""
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Test: could your client find this email again by searching one word from the subject?"
+    }
+   ],
+   "notes": "Let's compare. \"Update\" could be about anything. \"Weekly lead report: March 2 to 6\" tells the client exactly what is inside and makes it easy to find later. \"Hello\" is a greeting, not a subject. \"Question po\" mixes in Filipino and still does not say what the question is about. \"Urgent\" with three exclamation marks creates stress without information. Instead, say what is needed and when, like \"Action needed by 3 PM ET: sign engagement letter.\" Here is a useful test: months from now, could your client find this email by searching one word in the subject, like a client name, an order number, or the word report? If yes, your subject line is doing its job. Practise rewriting your own last few subject lines with this test."
+  },
+  {
+   "layout": "content",
+   "kicker": "Business Email & Writing",
+   "title": "BLUF: Bottom Line Up Front",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Put the most important point, usually your request or your conclusion, in the first sentence or two. Details come after."
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Ask yourself",
+       "text": "If the client reads only my first two lines, will they know what I need?"
+      },
+      {
+       "title": "Why it works",
+       "text": "Busy readers skim. BLUF makes sure the key message is never missed."
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Lead with the answer or the ask, not with the background story."
+    }
+   ],
+   "notes": "BLUF stands for bottom line up front. It is a writing habit used widely in the U.S. military, government, and business, and it is perfect for VAs. The rule is simple: say the most important thing first. If you need a decision, ask for it in the first sentence. If you finished a task, say so first. Background and details come after. Why? Because busy clients skim. Many read only the first two lines before deciding whether to keep reading. Many Filipinos are taught to build up to the point politely, starting with context and saving the request for the end. That is respectful in many settings, but in U.S. business email it can bury your question. Before you send, ask yourself: if the client reads only my first two lines, will they know what I need?"
+  },
+  {
+   "layout": "content",
+   "kicker": "Business Email & Writing",
+   "title": "BLUF: Before and After",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Before",
+       "text": "\"Good day! I hope you are doing well. I was checking the calendar today and I noticed that you have a lot of meetings on Thursday, and one of them is the call with the accountant, which overlaps with the dentist appointment...\""
+      },
+      {
+       "title": "After",
+       "text": "\"Can I move your Thursday 2 PM accountant call to Friday at 10 AM? It overlaps with your dentist appointment. The accountant is free Friday morning. Reply \"yes\" and I'll send the update.\""
+      }
+     ]
+    }
+   ],
+   "notes": "Here is BLUF in action. In the first version, the client has to read three long lines before discovering there is a problem, and the request still has not appeared. In the second version, the very first sentence is a clear yes-or-no question. The next two sentences give just enough context: why the change is needed and that the other person is available. The last sentence makes replying easy: just type \"yes.\" Notice also that the second version is shorter, but it is not rude. It is helpful. That is the balance you want. A common mistake when learning BLUF is cutting all warmth. You can still add a short friendly line, like \"Hope your week is going well,\" but put it after the main point or keep it to a few words at the start."
+  },
+  {
+   "layout": "content",
+   "kicker": "Business Email & Writing",
+   "title": "The Structure of a Good Email",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "1. Greeting: \"Hi Karen,\"",
+      "2. Bottom line: your main point or request",
+      "3. Details: short context, facts, options (bullets if more than two)",
+      "4. Next step: what you need, from whom, by when",
+      "5. Sign-off: \"Thanks,\" or \"Best,\" plus your name"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Aim for an email that fits on a phone screen without scrolling."
+    }
+   ],
+   "notes": "Here is a simple structure you can use for almost every email. Start with a short greeting using the person's first name, unless they prefer otherwise. Then state the bottom line. Next, give the details the reader needs, and only those. If you have more than two points, use bullets or numbers. Then make the next step crystal clear: \"Please send the signed form by Wednesday,\" or \"No action needed; this is just an update.\" Finally, sign off simply with \"Thanks\" or \"Best\" and your name. A good target is an email that fits on a phone screen. The most common mistake is forgetting the next step. The client reads your email, agrees with it, and then is not sure whether you are waiting for them. Always close the loop."
+  },
+  {
+   "layout": "content",
+   "kicker": "Business Email & Writing",
+   "title": "Formatting for Skimming",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Short paragraphs: 1 to 3 sentences each",
+      "Bullets or numbers for lists, steps, and options",
+      "Bold sparingly for one key date or action",
+      "Number your questions so the client can answer \"1. Yes 2. No\"",
+      "Clear links and attachments: say what each one is",
+      "No ALL CAPS, colored fonts, or many exclamation marks"
+     ]
+    }
+   ],
+   "notes": "Formatting helps a busy reader. Keep paragraphs short, one to three sentences. Use bullets when you list items, and numbers when the order matters or when you ask several questions. Numbering questions is a great VA habit: the client can reply \"1. Yes, 2. Use the blue version, 3. Friday is fine\" in a few seconds. Bold one important item, like a deadline, but not whole paragraphs. When you attach or link a file, say what it is: \"Attached: March invoice, PDF.\" Avoid all caps, which reads like shouting, and avoid colored fonts and many exclamation marks, which look unprofessional. A common mistake is writing one giant paragraph with five questions hidden inside. The client answers one and misses four. Formatting is not decoration. It is how you make sure everything gets read."
+  },
+  {
+   "layout": "section",
+   "kicker": "Business Email & Writing",
+   "title": "Part 3: Finding the Right Tone",
+   "blocks": [],
+   "notes": "Tone is how your message feels to the reader. Two emails can contain the same information, but one feels warm and confident while the other feels cold, nervous, or too casual. For U.S. clients, the target is what we call friendly-professional. In this part, you will learn what that sounds like, see examples of tone that misses, and pick greetings and sign-offs that fit."
+  },
+  {
+   "layout": "content",
+   "kicker": "Business Email & Writing",
+   "title": "Friendly-Professional",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Friendly",
+       "text": "Use first names, contractions (I'll, we're), \"thanks\", and a short warm line when it fits."
+      },
+      {
+       "title": "Professional",
+       "text": "Stay clear, accurate, and respectful; no slang, memes, or oversharing."
+      },
+      {
+       "title": "Confident",
+       "text": "Say \"I'll send it by 5 PM\" instead of \"I will try to send it if possible.\""
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Write the way a helpful, competent colleague would speak in a quick meeting."
+    }
+   ],
+   "notes": "Friendly-professional is the tone most U.S. workplaces use. Friendly means relaxed and human: first names, contractions like \"I'll\" and \"we're,\" and simple thanks. Professional means accurate, respectful, and focused. You skip slang, memes, and personal stories that do not relate to the work. Confident means you commit clearly. Compare \"I will try to finish it if I can\" with \"I'll have it done by 5 PM Eastern.\" The second one makes the client relax. If you are unsure you can meet a deadline, say so honestly with a specific reason and a new time, rather than using vague, hesitant words. A helpful test: read your email out loud. Would a capable colleague say it this way in a quick meeting? If it sounds like a legal contract or a text to your best friend, adjust it."
+  },
+  {
+   "layout": "content",
+   "kicker": "Business Email & Writing",
+   "title": "Too Stiff, Too Casual, Just Right",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Too stiff",
+       "text": "\"Dear Sir, Kindly be informed that the requested document has been duly accomplished and is attached herewith for your perusal.\""
+      },
+      {
+       "title": "Too casual",
+       "text": "\"hey! done na with the doc lol, check it out when u can :)\""
+      },
+      {
+       "title": "Just right",
+       "text": "\"Hi Mark, the client intake summary is done and attached. Let me know if you'd like any changes. Thanks!\""
+      }
+     ]
+    }
+   ],
+   "notes": "Let's see the three tones side by side. The first is too stiff. Phrases like \"kindly be informed,\" \"duly accomplished,\" \"herewith,\" and \"perusal\" sound old-fashioned to Americans, like a government notice from decades ago. It also uses \"Dear Sir,\" which feels distant when your client calls you by your first name. The second is too casual: no capital letters, Taglish, \"lol,\" and text-speak like \"u.\" That might be fine with friends, but it makes a client wonder if you take the work seriously. The third is just right. It uses the client's name, states what is done, mentions the attachment, invites feedback, and says thanks, all in two short sentences. When in doubt, aim for the middle, and match the client's style once you know it."
+  },
+  {
+   "layout": "content",
+   "kicker": "Business Email & Writing",
+   "title": "Greetings and Sign-Offs",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Greetings",
+       "text": "\"Hi Sarah,\" (most common)  /  \"Hello Mr. Rivera,\" (first contact, formal clients)  /  \"Hi team,\" (groups)"
+      },
+      {
+       "title": "Sign-offs",
+       "text": "\"Thanks,\"  /  \"Thank you,\"  /  \"Best,\"  /  \"Best regards,\" (more formal)"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Mirror your client: if they write \"Hi\" and sign with their first name, do the same."
+    }
+   ],
+   "notes": "Greetings and sign-offs set the tone in seconds. \"Hi\" plus the first name is the most common greeting in U.S. business, and it is perfectly professional. For a first message to someone outside the business, or to a client who seems formal, \"Hello Mr. Rivera\" is safe. For a group, \"Hi team\" or \"Hi all\" works well. Avoid \"Dear Sir or Madam\" unless you truly do not know the person's name. For sign-offs, \"Thanks\" or \"Thank you\" is great when you are asking for something; \"Best\" or \"Best regards\" is good for everything else. The best rule is to mirror your client. If they write \"Hi\" and sign with just their first name, follow their lead. A common mistake is using \"Sir\" and \"Ma'am\" in every line, which Americans can find overly formal."
+  },
+  {
+   "layout": "section",
+   "kicker": "Business Email & Writing",
+   "title": "Part 4: Filipino-English Habits and Grammar Traps",
+   "blocks": [],
+   "notes": "Filipinos are known for excellent English, and that is a real advantage. But every country develops its own English expressions, and some common Philippine office phrases sound unusual or even confusing to Americans. This is not about one English being right and another wrong. It is about writing in the style your U.S. client reads every day. In this part, we will replace common habits with natural U.S. phrasing and fix the grammar traps that appear most often."
+  },
+  {
+   "layout": "content",
+   "kicker": "Business Email & Writing",
+   "title": "Phrases to Retire",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "\"Kindly...\"",
+       "text": "Sounds stiff or even impatient to many Americans. Use \"Please...\" or \"Could you...?\""
+      },
+      {
+       "title": "\"For your perusal\"",
+       "text": "Old-fashioned. Use \"Attached for your review\" or \"Here's the...\""
+      },
+      {
+       "title": "\"Revert\" / \"Please be guided\"",
+       "text": "\"Revert\" means \"go back to a previous state\" in U.S. English. Say \"reply\" or \"get back to you.\" \"Please be guided\" can sound bossy; say \"Just so you know\" or \"FYI.\""
+      },
+      {
+       "title": "\"Po\" and \"Opo\"",
+       "text": "Respectful in Filipino, but meaningless to a U.S. client. Show respect with \"please\" and \"thank you.\""
+      }
+     ]
+    }
+   ],
+   "notes": "Let's retire some common phrases. \"Kindly\" is very common in Philippine offices, but to many Americans it sounds stiff, and in some sentences it even sounds annoyed, like \"Kindly respond.\" Use \"please\" or \"could you\" instead. \"For your perusal\" sounds like an old legal document; just say \"attached for your review.\" \"Revert\" is a big one. In U.S. English, revert means to go back to an earlier state, like reverting a file to an older version, so \"I will revert to you\" confuses readers. Say \"I'll get back to you.\" \"Please be guided accordingly\" can sound like you are giving orders to your boss. Use \"FYI\" or \"just so you know.\" And \"po\" is a lovely sign of respect at home, but your U.S. client will not understand it. Show respect through polite words instead."
+  },
+  {
+   "layout": "content",
+   "kicker": "Business Email & Writing",
+   "title": "Better Alternatives",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "\"Please advise\" -> \"What would you like me to do?\"",
+      "\"As of the moment\" -> \"Right now\" / \"Currently\"",
+      "\"It's still on process\" -> \"It's in progress\"",
+      "\"I will be the one to send it\" -> \"I'll send it\"",
+      "\"Can I ask for the file?\" -> \"Could you send me the file?\"",
+      "\"Noted with thanks\" -> \"Got it, thanks!\"",
+      "\"Sir/Ma'am\" in every line -> use their first name once"
+     ]
+    }
+   ],
+   "notes": "Here are more everyday swaps. \"Please advise\" is not wrong, but it can sound like you are handing the problem back without thinking. It is better to suggest an option: \"Should I reschedule or cancel?\" \"As of the moment\" becomes \"right now\" or \"currently.\" \"On process\" is a common error; the U.S. phrase is \"in progress.\" \"I will be the one to send it\" is longer than it needs to be; just say \"I'll send it.\" \"Can I ask for the file\" becomes a direct, polite request: \"Could you send me the file?\" \"Noted with thanks\" becomes \"Got it, thanks.\" And instead of \"Sir\" or \"Ma'am\" in every sentence, use the client's first name once in the greeting. Pick three of these that you use often and focus on changing them first."
+  },
+  {
+   "layout": "content",
+   "kicker": "Business Email & Writing",
+   "title": "Grammar Traps: Tenses and Small Words",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Past tense after \"did\": \"Did you receive it?\" not \"Did you received it?\"",
+      "\"Already\" with past: \"I already sent it\" or \"I've already sent it\"",
+      "Articles: \"I sent the invoice to the client\", not \"I sent invoice to client\"",
+      "Subject-verb: \"The list of files is attached\", not \"are attached\"",
+      "Plurals: \"information\", \"equipment\", \"feedback\" have no -s",
+      "\"Since\" + start point: \"since Monday\"; \"for\" + length: \"for three days\""
+     ]
+    }
+   ],
+   "notes": "Now some grammar traps that appear often. First, after \"did,\" the verb stays in its base form: \"Did you receive it?\" not \"Did you received it?\" Second, use \"already\" with the past or present perfect: \"I already sent it\" or \"I've already sent it.\" Third, articles. Tagalog has no exact match for \"a\" and \"the,\" so they are easy to drop. Read your sentence again and check that nouns like \"invoice\" and \"client\" have their article. Fourth, subject-verb agreement: in \"the list of files,\" the subject is \"list,\" so it takes \"is.\" Fifth, words like information, equipment, and feedback do not take an s, so never write \"feedbacks.\" Sixth, \"since\" goes with a starting point, \"for\" goes with a length of time. A common slip: \"I've been waiting since three days.\""
+  },
+  {
+   "layout": "content",
+   "kicker": "Business Email & Writing",
+   "title": "Grammar Traps: Confusing Word Pairs",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "its / it's",
+       "text": "\"It's due today\" (it is). \"The store updated its policy\" (belonging to it)."
+      },
+      {
+       "title": "your / you're",
+       "text": "\"Your file\" (belongs to you). \"You're right\" (you are)."
+      },
+      {
+       "title": "then / than",
+       "text": "\"Then I'll send it\" (next). \"Faster than email\" (comparison)."
+      },
+      {
+       "title": "affect / effect",
+       "text": "\"The delay will affect the order\" (verb). \"The effect was small\" (noun)."
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Also watch: \"borrow\" vs \"lend\", \"loose\" vs \"lose\", and \"advice\" (noun) vs \"advise\" (verb)."
+    }
+   ],
+   "notes": "These word pairs trip up even native speakers, and clients notice them. \"It's\" always means \"it is\" or \"it has.\" \"Its\" shows ownership, like \"its policy.\" \"You're\" means \"you are,\" while \"your\" shows ownership. \"Then\" is about time or sequence; \"than\" is for comparisons. \"Affect\" is usually the action, a verb, and \"effect\" is usually the result, a noun. A few more: you borrow from someone, but someone lends to you, so \"Can you lend me the template?\" not \"Can you borrow me.\" \"Lose\" means to misplace; \"loose\" means not tight. \"Advice\" is the noun and \"advise\" is the verb. A quick trick for its and it's: replace it with \"it is.\" If the sentence still makes sense, use the apostrophe. Spell checkers often miss these, so check them yourself."
+  },
+  {
+   "layout": "content",
+   "kicker": "Business Email & Writing",
+   "title": "Dates, Times, and Numbers the U.S. Way",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Dates: month first: 3/12/2027 is March 12; write \"Mar 12\" to avoid confusion",
+      "Times: 2:00 PM ET, always with the time zone",
+      "Money: $1,250.00 with the dollar sign first",
+      "Numbers: commas for thousands, periods for decimals",
+      "Days: add the weekday to important dates: \"Thu, Mar 12\""
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Never write \"tomorrow\" alone: your tomorrow may still be your client's today."
+    }
+   ],
+   "notes": "Small format details prevent big mistakes. Americans write dates month first, so 3/12 is March 12, not 3 December. To be safe, write the month as a word, like \"Mar 12.\" Always include the time zone with a time, for example \"2 PM ET\" or \"10 AM PT,\" because you, your client, and their customers may all be in different zones. A free time zone converter takes care of the math. Money is written with the dollar sign first and commas for thousands. Adding the weekday to important dates helps catch errors: if you write \"Thursday, March 12\" and March 12 is actually a Friday, someone will notice. The most dangerous word is \"tomorrow.\" When you write at 1 AM Manila time, it is still the previous afternoon in the U.S., so \"tomorrow\" can mean two different days. Use the actual date."
+  },
+  {
+   "layout": "section",
+   "kicker": "Business Email & Writing",
+   "title": "Part 5: Writing for a Client, and Templates",
+   "blocks": [],
+   "notes": "Many VAs write not only to their client but also for their client: replying to customers, vendors, leads, or partners from the client's email or a shared inbox. In this part, you will learn the rules for writing on someone else's behalf. Then you will get five templates for the situations you will face most often. Copy them into your own template document and adjust them to fit each client."
+  },
+  {
+   "layout": "content",
+   "kicker": "Business Email & Writing",
+   "title": "Writing on Behalf of a Client",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Confirm how to sign: as yourself (\"Ana, Assistant to Dr. Lee\") or as the client",
+      "Learn their voice: read their sent emails for greetings, sign-offs, and tone",
+      "Know your limits: no promises on price, refunds, legal, or medical matters without approval",
+      "Use approved templates and facts only; never guess",
+      "Draft first when unsure, and ask the client to approve",
+      "Keep a record of what you sent and why"
+     ]
+    }
+   ],
+   "notes": "When you write for a client, you represent their business, so the rules are stricter. First, confirm how to sign. Many clients prefer you sign as yourself, like \"Ana, Assistant to Dr. Lee,\" which is honest and clear. Others want emails sent in their name. Ask; do not assume. Second, learn their voice. Read twenty of their sent emails and notice how they greet people, how long their messages are, and how they sign off. Third, know your limits. Never promise a discount, a refund, a delivery date, or anything legal or medical without approval. For a law firm, that means never giving legal advice, even if the answer seems obvious. Fourth, stick to approved facts. If unsure, save it as a draft and ask the client to check it. Finally, keep a record."
+  },
+  {
+   "layout": "content",
+   "kicker": "Business Email & Writing",
+   "title": "Template 1: Status Update",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Subject: Status update: [project] - [date]"
+    },
+    {
+     "type": "p",
+     "text": "Hi [Name], quick update on [project]: [overall status, e.g., on track for Friday]."
+    },
+    {
+     "type": "list",
+     "items": [
+      "Done: [what you finished]",
+      "In progress: [what you're working on, expected finish]",
+      "Blocked / need from you: [decision or item, by when]"
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Thanks, [Your name]"
+    }
+   ],
+   "notes": "Your first template is the status update. Use it when a project spans several days or when the client asks, \"Where are we on this?\" The subject names the project and date. The first sentence is the bottom line: on track, slightly delayed, or done. Then three short sections: done, in progress, and what you need from the client. Here is an example: \"Hi Jenna, quick update on the product upload: on track for Friday. Done: 40 of 60 products uploaded with photos. In progress: the last 20, finishing Thursday. Need from you: prices for the three new candle scents by Wednesday.\" The \"need from you\" line is the most important one. If you need nothing, write \"Nothing needed right now.\" Daily end-of-day reports are a related skill covered in VA Foundations 10."
+  },
+  {
+   "layout": "content",
+   "kicker": "Business Email & Writing",
+   "title": "Template 2: Asking a Question",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Subject: Question: [topic] - needed by [time]"
+    },
+    {
+     "type": "p",
+     "text": "Hi [Name], quick question about [task]: [the specific question]?"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Context: [one or two lines]",
+      "Options I see: A) [option] or B) [option]",
+      "My suggestion: [A or B, and why]"
+     ]
+    },
+    {
+     "type": "p",
+     "text": "If I don't hear back by [time], I'll [default action]. Thanks!"
+    }
+   ],
+   "notes": "Your second template is for asking a question. The key is to ask a specific question in the first line and make it easy to answer. Give a little context, offer options, and share your suggestion. Clients love VAs who think before asking. Then state a sensible default: what you will do if you do not hear back. Example: \"Hi Tom, quick question about the Garcia consultation: should I book it for Tuesday at 10 AM or Wednesday at 3 PM Central? Both work for the client. I suggest Tuesday, since Wednesday afternoon is already full. If I don't hear back by noon your time, I'll hold Tuesday.\" Use a default only for low-risk decisions. For anything involving money, legal matters, or a client's customer, wait for an answer. VA Foundations 10 covers asking good questions in more depth."
+  },
+  {
+   "layout": "content",
+   "kicker": "Business Email & Writing",
+   "title": "Template 3: Following Up",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Subject: Following up: [original topic]"
+    },
+    {
+     "type": "p",
+     "text": "Hi [Name], just following up on my [day] email about [topic]. I still need [specific item] to [reason / next step]."
+    },
+    {
+     "type": "p",
+     "text": "Could you [action] by [date/time]? I've included the original message below for easy reference."
+    },
+    {
+     "type": "callout",
+     "text": "Follow up once after about one business day; for urgent items, send a short chat message too."
+    }
+   ],
+   "notes": "Following up is a normal part of business, not a sign of impatience. Many beginners are afraid to follow up because it feels pushy. In U.S. business culture, a polite follow-up shows ownership. The template is short: remind them of the topic, restate exactly what you need and why, give a clear deadline, and keep the original message below so they do not have to search. Example: \"Hi Linda, just following up on Monday's email about the listing photos. I still need the final photos to publish the 14 Oak Street listing. Could you share them by Thursday noon Pacific?\" Wait about one business day before following up, unless the matter is urgent. A common mistake is writing \"Any update?\" with nothing else. Always restate the specific request so the client can act right away."
+  },
+  {
+   "layout": "content",
+   "kicker": "Business Email & Writing",
+   "title": "Template 4: Apologizing for a Mistake",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Subject: Correction: [what was affected]"
+    },
+    {
+     "type": "p",
+     "text": "Hi [Name], I made an error on [task]: [what happened, in one sentence]."
+    },
+    {
+     "type": "list",
+     "items": [
+      "Impact: [who or what was affected]",
+      "Fixed: [what you've already done]",
+      "Prevention: [what you'll do differently]"
+     ]
+    },
+    {
+     "type": "p",
+     "text": "I'm sorry for the trouble. Thanks, [Your name]"
+    }
+   ],
+   "notes": "Everyone makes mistakes. What matters is how you handle them. A good apology email is fast, honest, and focused on solutions. State the error plainly in one sentence. Explain the impact. Say what you have already done to fix it, and what you will do so it does not happen again. Apologize once, sincerely, and move on. Example: \"Hi Mark, I made an error on the appointment reminders: I sent Thursday's reminders with Wednesday's date. Impact: 6 clients received the wrong date. Fixed: I've sent corrected reminders and confirmed with 5 of the 6 so far. Prevention: I'll check the date against the calendar before sending each batch.\" Avoid long excuses or repeated apologies like \"I'm so so sorry, it won't happen again po.\" U.S. clients value the fix more than the feelings."
+  },
+  {
+   "layout": "content",
+   "kicker": "Business Email & Writing",
+   "title": "Template 5: Declining or Pushing Back Politely",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Hi [Name], thanks for sending this. I want to flag one concern before I start: [the issue]."
+    },
+    {
+     "type": "list",
+     "items": [
+      "Option A: [do it, with the trade-off, e.g., \"the report moves to Friday\"]",
+      "Option B: [an alternative that meets their goal]"
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Which would you prefer? Happy to go with either."
+    },
+    {
+     "type": "callout",
+     "text": "Push back on the plan, not the person: give a reason and an option."
+    }
+   ],
+   "notes": "Sometimes the right answer is not a simple yes. Maybe a new request will push back an important deadline, or a task is outside what you agreed, or an instruction could cause a problem. Many Filipino VAs say yes to everything to avoid conflict, then quietly struggle. In U.S. work culture, a polite, reasoned pushback is respected. The formula: thank them, name the concern, offer options with trade-offs, and let them decide. Example: \"Hi Dana, thanks for the new graphics request. I want to flag that it would push this week's newsletter to Friday. Option A: I do the graphics first and send the newsletter Friday. Option B: I send the newsletter Thursday as planned and finish the graphics Monday. Which works better?\" Scope creep and boundaries are covered more in VA Foundations 10."
+  },
+  {
+   "layout": "section",
+   "kicker": "Business Email & Writing",
+   "title": "Part 6: Chat vs. Email, and Proofreading",
+   "blocks": [],
+   "notes": "Many clients use a chat tool like Slack, Microsoft Teams, or Google Chat alongside email. Chat is faster and more casual, but it has its own rules. In this final part, you will learn when to use chat and when to use email, how to write chat messages that do not interrupt your client unnecessarily, and a proofreading checklist to use before you send anything important."
+  },
+  {
+   "layout": "content",
+   "kicker": "Business Email & Writing",
+   "title": "Chat or Email?",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Use chat (Slack, Teams)",
+       "text": "Quick questions, short updates, time-sensitive alerts, friendly check-ins during overlap hours."
+      },
+      {
+       "title": "Use email",
+       "text": "Anything formal, long, or external; approvals you need on record; attachments; messages to customers or vendors."
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Follow the client's preference. Ask in week one: \"Where would you like quick questions vs. updates?\""
+    }
+   ],
+   "notes": "How do you decide between chat and email? Chat is for quick, short, and often urgent items: \"The 3 PM caller is on the line; can you take it?\" or \"Is the blue or green banner approved?\" Email is for anything longer, more formal, or that needs to be on record, like approvals, reports, and documents, and for anyone outside the business, like customers and vendors. Some clients prefer everything in chat; others want chat only for emergencies. That is why you should ask in your first week where they want questions, updates, and reports. A common mistake is having an important decision only in a chat thread that disappears into history. If a big decision is made in chat, confirm it in a short email or in your tracker so there is a clear record."
+  },
+  {
+   "layout": "content",
+   "kicker": "Business Email & Writing",
+   "title": "Chat Message Etiquette",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Write the full message in one go; don't send \"Hi\" and wait",
+      "BLUF still applies: question or update first",
+      "Use threads to keep topics together",
+      "Use @mentions only when you need that person's attention",
+      "Keep it professional: emojis only if your client uses them",
+      "Respect their off-hours: schedule messages for their morning"
+     ]
+    }
+   ],
+   "notes": "Chat has its own etiquette. The biggest rule: do not send just \"Hi\" and wait for a reply. Your client sees a notification, stops what they are doing, and then has to wait for your actual question. Write it all in one message: \"Hi Sam, quick question: should the March invoices go out today or after your review?\" BLUF still applies in chat. Reply in threads to keep topics organized, and use @mentions only when you need someone's attention. Match your client's style: if they use emojis like a thumbs up, you can too, but keep it light. Finally, respect their off-hours. Your 9 AM shift end is their evening, so for non-urgent messages, use the schedule-send feature, which both Slack and Gmail offer, so your message arrives at the start of their day."
+  },
+  {
+   "layout": "content",
+   "kicker": "Business Email & Writing",
+   "title": "Proofreading Checklist",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Subject line: specific, with action and deadline if needed",
+      "First two lines: is the bottom line clear?",
+      "Names, dates, times (with time zone), numbers, and links: all correct?",
+      "Attachment: actually attached, and the right version?",
+      "Recipients: right people in To and CC; no one who shouldn't see it?",
+      "Tone and grammar: read it out loud once",
+      "Next step: does the reader know what to do?"
+     ]
+    }
+   ],
+   "notes": "Before you hit Send on anything important, run this checklist. Check the subject line. Re-read the first two lines and confirm the bottom line is clear. Check every name, date, time, number, and link; these are the details clients notice. Check that the attachment is really attached and is the final version. Check the recipients, especially when using Reply All or when the email contains private information. Sending a client's private file to the wrong person can be a serious confidentiality problem. Read the message out loud once; your ear catches awkward phrasing and missing words your eyes skip. Grammar tools and AI assistants can help, as covered in the AI lessons, but they do not replace your own final check. Finally, confirm the next step is clear. This takes one or two minutes and saves hours."
+  },
+  {
+   "layout": "content",
+   "kicker": "Business Email & Writing",
+   "title": "Practice Activity: Build Your Template Library",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Create a document called \"My Email Templates\". Pick an imaginary U.S. client (a law firm, online store, real estate agent, or coach) and write:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "1. A status update on a three-day project",
+      "2. A question with two options and your suggestion",
+      "3. A follow-up on an unanswered request",
+      "4. An apology for a wrong date in a reminder",
+      "5. A polite pushback on a last-minute request"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Done = 5 emails, each with a subject line, BLUF first line, under 120 words, checked against the proofreading checklist."
+    }
+   ],
+   "notes": "Now it's your turn to practise. Create a document called \"My Email Templates\" and save it in your portfolio folder. Choose one imaginary U.S. client, for example a small family law firm in Ohio, an online pet supply store, a real estate agent in Arizona, or a business coach. Then write the five emails listed on the slide, using the templates from Part 5 but with realistic names, dates, and details. Each email needs a clear subject line, a first line that states the bottom line, and no more than about 120 words. When you finish, run every email through the proofreading checklist and read each one out loud. Then search your emails for the phrases from Part 4, like kindly, revert, and on process, and fix any you find. You are done when all five pass the checklist."
+  },
+  {
+   "layout": "content",
+   "kicker": "Business Email & Writing",
+   "title": "Self-Check",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "1. What does BLUF stand for, and why does it help U.S. clients?",
+      "2. Rewrite this subject line: \"Update po\"",
+      "3. What is a better phrase than \"I will revert to you\"?",
+      "4. Why is \"tomorrow\" risky when writing to a U.S. client?",
+      "5. Name three things to check before sending an email.",
+      "6. When should you use email instead of chat?"
+     ]
+    }
+   ],
+   "notes": "Answer these on your own first, then check. One: BLUF means bottom line up front. It helps because busy clients skim, so putting the main point or request first makes sure it is never missed. Two: any specific subject works, for example \"Status update: March invoices - sent 8 of 10.\" Drop \"po\" and say what the update is about. Three: \"I'll get back to you,\" because in U.S. English revert means to return to a previous state. Four: because of the time difference, your tomorrow may still be your client's today, so use the actual date instead. Five: any three of the subject line, the bottom line, names, dates and times, numbers, links, attachments, recipients, tone and grammar, and the next step. Six: for anything formal, long, external, needing a record, or with attachments."
+  },
+  {
+   "layout": "content",
+   "kicker": "Business Email & Writing",
+   "title": "Key Takeaways",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Your writing is your reputation in remote work",
+      "Specific subject lines and BLUF make emails fast to read and act on",
+      "Aim for friendly-professional, and mirror your client's style",
+      "Retire stiff phrases: kindly, perusal, revert, please be guided, po",
+      "Use dates with month names, time zones, and real dates instead of \"tomorrow\"",
+      "Reuse templates, and proofread before every important send"
+     ]
+    }
+   ],
+   "notes": "Let's recap. In remote work, your client knows you mostly through your writing, so clear writing is one of your most valuable skills. Write specific subject lines and put the bottom line up front, so a busy client understands your email in seconds. Aim for a friendly-professional tone and mirror the way your client writes. Replace stiff or confusing phrases like kindly, for your perusal, revert, please be guided, and po with natural U.S. phrasing. Write dates and times in a way that cannot be misread, always with a time zone. Use your five templates for status updates, questions, follow-ups, apologies, and pushback, and choose chat or email based on the message and the client's preference. And before you send anything important, run the proofreading checklist."
+  },
+  {
+   "layout": "section",
+   "kicker": "Business Email & Writing",
+   "title": "Thank You",
+   "blocks": [],
+   "notes": "Thank you for completing VA Foundations 7, Business Email and Professional Writing. You now have a clear structure, the right tone, a set of phrases to retire, and five templates you can use from your very first day with a client. Make sure your template library is saved in your portfolio folder, because it will also make a great writing sample for interviews. In the coming lessons, you will build on these skills, and in VA Foundations 10 you will use them to write daily reports and work smoothly with clients. Great writing is a habit. Practise it in every message."
+  }
+ ]
+}

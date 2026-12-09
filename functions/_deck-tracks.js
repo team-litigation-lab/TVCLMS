@@ -2,6 +2,10 @@
 export const DECK_TRACKS = {
  "business-law-training-material": "BUSINESS LAW",
  "calendar-management-training": "EA  PA TRAINING-OUTSOURCED MANP",
+ "career-upskill-01-articulation-training": "FREE UPSKILL PROGRAMS",
+ "career-upskill-02-executive-presence": "FREE UPSKILL PROGRAMS",
+ "career-upskill-03-nailing-the-interview": "FREE UPSKILL PROGRAMS",
+ "career-upskill-04-landing-a-client": "FREE UPSKILL PROGRAMS",
  "case-management-training-day-1": "CM TRAINING",
  "case-management-training-day-2": "CM TRAINING",
  "case-management-training-day-3": "CM TRAINING",
@@ -74,6 +78,20 @@ export const DECK_TRACKS = {
  "us-immigration-law-day-1": "IMMIGRATION LAW",
  "us-immigration-law-day-2": "IMMIGRATION LAW",
  "us-immigration-law-day-5": "IMMIGRATION LAW",
+ "va-foundations-01-welcome-to-the-va-world": "VA FOUNDATIONS",
+ "va-foundations-02-google-workspace-gmail-calendar": "VA FOUNDATIONS",
+ "va-foundations-03-google-workspace-drive-docs": "VA FOUNDATIONS",
+ "va-foundations-04-google-workspace-sheets-forms-meet": "VA FOUNDATIONS",
+ "va-foundations-05-ai-utilization-basics-prompting": "VA FOUNDATIONS",
+ "va-foundations-06-ai-utilization-workflows": "VA FOUNDATIONS",
+ "va-foundations-07-business-email-writing": "VA FOUNDATIONS",
+ "va-foundations-08-time-management-productivity": "VA FOUNDATIONS",
+ "va-foundations-09-remote-work-setup-security": "VA FOUNDATIONS",
+ "va-foundations-10-working-with-clients": "VA FOUNDATIONS",
+ "va-foundations-11-freelancing-essentials": "VA FOUNDATIONS",
+ "va-foundations-12-canva-essentials": "VA FOUNDATIONS",
  "virtual-assistant-essentials": "STANDARD TRAINING",
  "yocierge": "FREE UPSKILL PROGRAMS"
 };
+// The free tier: lessons every signed-in subscriber may open (a deck with "free": true).
+export const DECK_FREE = ["career-upskill-01-articulation-training"];

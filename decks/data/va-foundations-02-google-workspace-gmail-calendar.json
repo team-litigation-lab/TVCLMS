@@ -1,0 +1,866 @@
+{
+ "title": "VA Foundations 2: Google Workspace Mastery: Gmail & Calendar",
+ "course": "VA Foundations",
+ "source": "tvc-original",
+ "track": "VA FOUNDATIONS",
+ "slides": [
+  {
+   "layout": "cover",
+   "kicker": "VA Foundations",
+   "title": "Google Workspace Mastery",
+   "subtitle": "Gmail & Calendar",
+   "blocks": [],
+   "notes": "Welcome to VA Foundations 2, the first lesson of the Google Workspace Mastery module. Google Workspace is the set of online tools many U.S. small businesses run on: Gmail, Calendar, Drive, Docs, Sheets, Forms and Meet. In this lesson you will master the two tools you will touch every single working day: Gmail and Google Calendar. When a U.S. client hands you access to their inbox and calendar, they are trusting you with the front door of their business. A missed email from a court, a client or a customer, or a meeting booked at the wrong hour because of a time zone mistake, can cost them money and reputation. By the end of this lesson you will know how to keep a client's inbox clean and searchable, write and schedule emails professionally, and run an executive's calendar across Philippine and U.S. time without mistakes. Get a free Gmail account ready so you can practise every step as we go."
+  },
+  {
+   "layout": "content",
+   "kicker": "Google Workspace Mastery",
+   "title": "Objective",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "By the end of this lesson you will be able to organize, search and automate a Gmail inbox, work safely inside a client's mailbox, and manage a U.S. executive's Google Calendar across time zones."
+    },
+    {
+     "type": "callout",
+     "text": "Goal: a client should be able to hand you their inbox and calendar on Monday and trust them completely by Friday."
+    }
+   ],
+   "notes": "Here is what this lesson is for. Many U.S. clients, whether a two-attorney law firm, an online store or a real estate team, start a VA relationship with the same request: please take my inbox and my calendar off my hands. That sounds simple, but it takes real skill. You need to sort and find emails fast, set up rules so the inbox mostly cleans itself, send emails at the right U.S. time even though you work at night in the Philippines, and protect your client's schedule from double bookings. A common mistake new VAs make is to treat a client's inbox like their personal one, deleting or archiving freely. You will learn a safer, more professional routine. Keep the goal in mind: trust in the first week."
+  },
+  {
+   "layout": "content",
+   "kicker": "Google Workspace Mastery",
+   "title": "Agenda",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Part 1: Your Gmail workspace: inbox types, labels, categories",
+      "Part 2: Search operators, filters and stars",
+      "Part 3: Writing and sending: templates, scheduled send, undo send, signatures",
+      "Part 4: Working in a client's inbox: delegation, snooze, inbox-zero routine",
+      "Part 5: Google Calendar essentials: time zones, invites, sharing, booking pages",
+      "Part 6: Managing an executive's calendar",
+      "Practice Activity, Self-Check and Key Takeaways"
+     ]
+    }
+   ],
+   "notes": "Here is our road map. We start with how Gmail is organized: the inbox types and the difference between labels and folders. Then we learn to find anything in seconds with search operators, and to make Gmail do the sorting for you with filters. Part 3 covers sending: templates for repeated replies, scheduled send so your emails arrive during U.S. business hours, undo send, and signatures. Part 4 is the most important for client work: delegated access and a daily inbox-zero routine. Parts 5 and 6 move to Google Calendar, from time zones and invites to managing a busy executive's day. The lesson ends with a hands-on practice activity and a self-check. Take your time; you can pause and practise after each part."
+  },
+  {
+   "layout": "section",
+   "kicker": "Google Workspace Mastery",
+   "title": "Part 1: Your Gmail Workspace",
+   "blocks": [],
+   "notes": "Let's begin with Gmail itself. Before you can manage a client's inbox well, you need to understand how Gmail organizes mail, because it works differently from older email programs that use folders. Open Gmail in your browser as we go. Most of what you will see in this part sits under the gear icon, Settings, at the top right, and in the left-hand menu where your labels live. Everything we do here applies to a free Gmail account and to a business Google Workspace account, with a few differences we will point out."
+  },
+  {
+   "layout": "content",
+   "kicker": "Your Gmail Workspace",
+   "title": "Why Gmail Skills Matter",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "For many small U.S. businesses, the inbox is where new leads, client questions, invoices and deadlines arrive."
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Law firm",
+       "text": "Court notices, opposing counsel letters, new client inquiries."
+      },
+      {
+       "title": "E-commerce",
+       "text": "Customer complaints, supplier invoices, platform alerts."
+      },
+      {
+       "title": "Real estate",
+       "text": "Showing requests, offers, closing documents."
+      },
+      {
+       "title": "Coach",
+       "text": "Session bookings, payments, program questions."
+      }
+     ]
+    }
+   ],
+   "notes": "Think about what actually lands in a client's inbox. For a small personal injury law firm, it might be a notice from the court, a letter from an insurance adjuster, and a new person asking for help after a car accident, all mixed with newsletters and spam. If the one urgent email gets buried, the firm could miss a deadline or lose a new client to a competitor who answered faster. An online store owner faces the same problem with angry customers and supplier invoices. Your job is to make sure the important things are seen, answered and tracked. This is why clients value a VA who is fast and organized in Gmail: you are protecting their income. Keep these four examples in mind as we go; we will use them throughout."
+  },
+  {
+   "layout": "content",
+   "kicker": "Your Gmail Workspace",
+   "title": "Inbox Types and Categories",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Default: newest first, with category tabs",
+      "Important first: Gmail's guess at what matters on top",
+      "Unread first or Starred first",
+      "Priority Inbox: sections such as Important and unread, Starred, Everything else",
+      "Multiple Inboxes: several custom sections, each based on a search"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Category tabs (Primary, Promotions, Social, Updates, Forums) can be turned on or off in Settings, Inbox."
+    }
+   ],
+   "notes": "Gmail lets you change how the inbox is laid out. In Settings, open the Inbox tab and look at Inbox type. Default shows the newest mail first and can split mail into category tabs like Primary, Promotions and Updates. Important first and Priority Inbox use Gmail's guesses to bring key mail to the top. Starred first is useful if you star everything that needs action. Multiple Inboxes lets you build sections from searches, for example one section for is:starred and another for label:Waiting. Here is the important point: never change a client's inbox type without asking. They are used to their layout, and a sudden change can make them think emails disappeared. A common mistake is a VA turning off category tabs, after which hundreds of promotions flood the client's Primary view. Ask first, then suggest."
+  },
+  {
+   "layout": "content",
+   "kicker": "Your Gmail Workspace",
+   "title": "Labels vs. Folders",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Folder (old style)",
+       "text": "An email lives in one place only."
+      },
+      {
+       "title": "Label (Gmail)",
+       "text": "An email can carry several labels at once, like sticky tags."
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      "Label as: adds a tag; the email stays in the inbox",
+      "Move to: adds the label and removes it from the inbox (archives)",
+      "Archive: removes from inbox, keeps in All Mail",
+      "Delete: goes to Trash, removed for good after 30 days"
+     ]
+    }
+   ],
+   "notes": "This is the idea that confuses most new Gmail users. In older programs, an email sits inside one folder. In Gmail, labels are more like sticky tags. One email from a client about an invoice can carry both the label for that client and the label Billing, and you will find it under either. The inbox itself is really just a label too. When you archive, you simply remove the Inbox label; the email still exists in All Mail and in search. Delete is different: the email goes to Trash and is removed permanently after about 30 days. That is why, in a client's mailbox, you should almost always archive instead of delete. A common mistake is using Move to when you only wanted to tag an email, which makes it vanish from the inbox before the client has seen it."
+  },
+  {
+   "layout": "content",
+   "kicker": "Your Gmail Workspace",
+   "title": "Building a Label System",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Example label set for a small U.S. law firm:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "1-Action: needs a reply or task",
+      "2-Waiting: waiting on someone else",
+      "3-Reference: keep, no action",
+      "Clients/Garcia, Clients/Nguyen (nested labels)",
+      "Court & Deadlines",
+      "Billing"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Keep it short. If a label has not been used in a month, it probably is not needed."
+    }
+   ],
+   "notes": "A good label system is simple enough that your client can understand it at a glance. One approach that works well is a small set of action labels, numbered so they sort to the top: 1-Action, 2-Waiting and 3-Reference. Then add topic labels such as Court & Deadlines and Billing, and nested labels for clients or matters. To nest a label, choose Nest label under when you create it, so Clients becomes the parent and each client name sits under it. You can give each label a colour from the three-dot menu next to it in the sidebar. The common mistake is creating fifty labels in the first week. Your client will not use them and you will spend more time tagging than working. Propose your label plan to the client in writing before you build it."
+  },
+  {
+   "layout": "section",
+   "kicker": "Google Workspace Mastery",
+   "title": "Part 2: Search, Filters & Stars",
+   "blocks": [],
+   "notes": "Now for the skills that make you fast. A client will often message you with something like: can you find that email from the insurance company last month with the PDF? A slow VA scrolls for ten minutes. A skilled VA types one search line and finds it in five seconds. Then we will use the same search skills to build filters, which are rules that sort incoming mail automatically. Finally we will look at stars and other markers that help you see what needs attention."
+  },
+  {
+   "layout": "content",
+   "kicker": "Search, Filters & Stars",
+   "title": "Search Operators",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "from:adjuster@insureco.com: sent by this address",
+      "to:me or to:client@firm.com: sent to someone",
+      "subject:invoice: word in the subject line",
+      "has:attachment: emails with files attached",
+      "after:2026/11/01 before:2026/12/01: date range",
+      "is:unread or is:starred: by status",
+      "label:billing: emails with that label"
+     ]
+    }
+   ],
+   "notes": "Search operators are short commands you type into the Gmail search bar. from: finds emails sent by a person or address; you can type a full address or just a name or domain, like from:insureco.com. to: finds emails sent to someone. subject: looks only in the subject line. has:attachment shows only emails with files. Dates use after: and before:, written year, month, day with slashes, for example after:2026/11/01. is:unread and is:starred filter by status, and label: searches within a label. The real power comes from combining them. For example: from:insureco.com has:attachment after:2026/11/01 finds every email from that insurer with a file since November first. A common mistake is putting a space after the colon, like from: john. Gmail then treats john as a separate word, so always keep the operator and value together."
+  },
+  {
+   "layout": "content",
+   "kicker": "Search, Filters & Stars",
+   "title": "Combining and Refining Searches",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "\"settlement offer\": exact phrase",
+      "from:garcia OR from:nguyen: either one",
+      "-label:billing: exclude a label",
+      "filename:pdf: only PDF attachments",
+      "older_than:7d or newer_than:2d: relative dates",
+      "larger:10M: emails bigger than 10 MB",
+      "in:anywhere: include Spam and Trash"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Click the sliders icon in the search bar for a form that builds searches for you."
+    }
+   ],
+   "notes": "Here are more operators that experienced VAs use daily. Quotation marks search for an exact phrase, which is handy for names or phrases like settlement offer. OR, written in capitals, finds either term. A minus sign excludes something: -label:billing hides everything already labelled Billing. filename:pdf narrows to a file type. older_than and newer_than use d for days, m for months and y for years, so is:unread older_than:2d finds unread mail sitting for more than two days, a great daily check. larger: helps when a mailbox is nearly full. in:anywhere also searches Spam and Trash, useful when a client insists an email never arrived. If you forget the syntax, click the sliders icon at the right of the search bar. It gives you a form with From, To, Subject, Has the words, Date within, and a Has attachment box."
+  },
+  {
+   "layout": "content",
+   "kicker": "Search, Filters & Stars",
+   "title": "Creating Filters",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "1. Run a search that finds exactly the emails you want",
+      "2. Open the search options (sliders icon)",
+      "3. Click Create filter",
+      "4. Choose actions: Skip the Inbox, Apply the label, Star it, Never send it to Spam, Mark as important, Categorize",
+      "5. Tick Also apply filter to matching conversations if needed",
+      "6. Click Create filter"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Test the search first. A filter only does what the search finds."
+    }
+   ],
+   "notes": "A filter is a rule Gmail applies to new mail automatically. The safest way to build one is to start with a search. Type your search, check the results are exactly right, then open the search options and click Create filter. Gmail shows a list of actions. Apply the label tags the email. Skip the Inbox archives it straight away so it never clutters the inbox. Star it and Mark as important help urgent mail stand out. Never send it to Spam protects emails from, say, the court system. There is also a checkbox to apply the filter to emails already in the mailbox. You can see, edit and delete all filters in Settings, under Filters and Blocked Addresses. A common mistake is choosing Skip the Inbox for something important, so the client never sees it. Use Skip the Inbox only for mail nobody needs to read right away."
+  },
+  {
+   "layout": "content",
+   "kicker": "Search, Filters & Stars",
+   "title": "Filter Examples for Clients",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Court notices",
+       "text": "from:(court domain) : Apply label Court & Deadlines, Star it, Never send to Spam."
+      },
+      {
+       "title": "Newsletters",
+       "text": "Has the words: unsubscribe : Apply label Reading, Skip the Inbox."
+      },
+      {
+       "title": "Store orders",
+       "text": "from:(store platform) subject:order : Apply label Orders."
+      },
+      {
+       "title": "Invoices",
+       "text": "subject:invoice OR subject:receipt has:attachment : Apply label Billing."
+      }
+     ]
+    }
+   ],
+   "notes": "Here are four practical filters. For a law firm, court notices are the highest priority. A filter that labels them, stars them and protects them from Spam makes sure they are never missed; you would use the court's actual email domain from a real notice. For newsletters, a search for the word unsubscribe catches most marketing mail; labelling it Reading and skipping the inbox keeps the inbox for real conversations. Be careful though: some important emails also contain the word unsubscribe, so review the results before you create this filter. For an e-commerce client, label order notifications from their store platform. For any client, an invoice filter keeps billing documents together for the bookkeeper. After creating a filter, check the label over the next few days to confirm it is catching the right emails and nothing else."
+  },
+  {
+   "layout": "content",
+   "kicker": "Search, Filters & Stars",
+   "title": "Stars and Markers",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Turn on extra star types in Settings, General, Stars, then click a star repeatedly to cycle through them."
+    },
+    {
+     "type": "list",
+     "items": [
+      "Yellow star: reply needed",
+      "Red bang (!): urgent, today",
+      "Purple question mark: need the client's input",
+      "Green check: done, ready to archive"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Agree the meaning of each marker with your client and write it down."
+    }
+   ],
+   "notes": "Stars are quick visual markers. By default Gmail has one yellow star, but in Settings, on the General tab, the Stars section lets you add others such as a red exclamation mark, a purple question mark and a green check. Once enabled, each click on the star cycles through them. Many VAs and clients agree on a simple code like the one on this slide. You can then search for a specific one, for example has:red-bang finds everything marked urgent. Why does this matter? Your client might only look at the inbox for five minutes between meetings. If the urgent items are marked clearly, they can act on them immediately. The common mistake is using stars with no agreed meaning, so the client cannot tell why something is starred. Write the code into your handover notes."
+  },
+  {
+   "layout": "section",
+   "kicker": "Google Workspace Mastery",
+   "title": "Part 3: Writing and Sending",
+   "blocks": [],
+   "notes": "In this part we focus on sending email professionally and efficiently. You will often answer the same kinds of questions again and again, and you will be working while your U.S. client is asleep. Gmail has tools for both situations: templates for repeated replies and scheduled send so your emails arrive at a sensible U.S. time. We will also set up undo send as a safety net and create a clean, professional signature. For tone and writing style, refer back to Law Firm Communications Mastery."
+  },
+  {
+   "layout": "content",
+   "kicker": "Writing and Sending",
+   "title": "Templates",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Turn on: Settings, Advanced, Templates, Enable, then Save Changes",
+      "Create: write the email, then three-dot menu, Templates, Save draft as template",
+      "Use: open a new email, three-dot menu, Templates, pick one",
+      "Personalize every time: name, date, details"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Examples: new inquiry acknowledgment, document request, appointment confirmation, invoice reminder."
+    }
+   ],
+   "notes": "Templates, sometimes called canned responses, save you from typing the same email repeatedly. First enable them: Settings, the Advanced tab, Templates, Enable, and save. Then write an email the way you want it, click the three dots at the bottom of the compose window, choose Templates and Save draft as template. Next time, open the same menu and insert it. For a law firm, a useful template is the new inquiry acknowledgment: thank you for contacting the firm, a team member will call you within one business day, please do not send confidential details by email. For an online store, a template for where is my order saves hours each week. The big mistake is sending a template without personalizing it, for example leaving the wrong client name in or a placeholder like [NAME]. Always reread before sending. Templates should sound human, not robotic."
+  },
+  {
+   "layout": "content",
+   "kicker": "Writing and Sending",
+   "title": "Scheduled Send",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Click the arrow next to Send, then Schedule send, and pick a suggested time or Pick date & time."
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Why",
+       "text": "Your email arrives at the top of the U.S. inbox during business hours, not at 3:00 AM their time."
+      },
+      {
+       "title": "Watch out",
+       "text": "Scheduled times use your computer's time zone. Convert carefully from PH time."
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Check the Scheduled folder in the left menu to edit or cancel."
+    }
+   ],
+   "notes": "You work during the Philippine day or night, while your client's customers are often asleep. If you send an email at 2:00 PM Manila time, it lands at 1:00 AM in New York in December, and by morning it is buried under newer mail. Scheduled send fixes this. Click the small arrow next to the Send button, choose Schedule send, and pick a date and time. The times shown are in your computer's time zone, which will usually be Philippine time. So if you want an email to arrive at 9:00 AM Eastern on a winter day, you schedule it for 10:00 PM Philippine time on the same date. Scheduled emails wait in the Scheduled folder, where you can open one and click Cancel send to edit it. The common mistake is converting the time wrongly; double-check with a time zone converter."
+  },
+  {
+   "layout": "content",
+   "kicker": "Writing and Sending",
+   "title": "Undo Send and Proofreading",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Settings, General, Undo Send: choose 5, 10, 20 or 30 seconds",
+      "Set it to 30 seconds on every account you manage, with the client's okay",
+      "After sending, click Undo in the bottom-left notice"
+     ]
+    },
+    {
+     "type": "h",
+     "text": "Before you click Send"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Right recipients? Check Cc and Reply all",
+      "Attachment actually attached?",
+      "Names, dates, amounts correct?"
+     ]
+    }
+   ],
+   "notes": "Undo send gives you a few seconds to take an email back. In Settings, General, find Undo Send and choose a cancellation period; 30 seconds is the longest and the safest. After you click Send, a small notice appears at the bottom left with an Undo button. This catches the classic mistakes: a forgotten attachment, the wrong recipient picked by autocomplete, or replying to all when you meant to reply to one person. In legal work, sending a confidential document to the wrong person can be a serious problem for the firm, so slow down before you send. Make it a habit to check three things every time: who it is going to, whether the attachment is there, and whether names, dates and amounts are correct. Undo send is a safety net, not a replacement for proofreading."
+  },
+  {
+   "layout": "content",
+   "kicker": "Writing and Sending",
+   "title": "Signatures",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Settings, General, Signature, Create new. You can save several and set defaults for new emails and replies."
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Your own signature",
+       "text": "Name, title such as Virtual Assistant to Attorney [Name], firm name, phone, website."
+      },
+      {
+       "title": "Client's signature",
+       "text": "When sending as the client, use their approved signature only."
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Keep it clean: no quotes, no large images, no personal social links."
+    }
+   ],
+   "notes": "A signature tells the reader who you are and how to reach the business. Set it up in Settings, General, Signature. Click Create new, give it a name, and type the text. You can create more than one signature and choose which is the default for new emails and for replies. A clean professional signature has your name, your role, the business name, a phone number and the website. Many law firms also require a confidentiality notice; your client will give you their exact wording. If you send emails from your client's mailbox on their behalf, never invent your own version: use the signature the client approved. Common mistakes are using a different font and colour in every line, adding inspirational quotes, or including a large logo image that shows up as an attachment for some recipients."
+  },
+  {
+   "layout": "section",
+   "kicker": "Google Workspace Mastery",
+   "title": "Part 4: Working in a Client's Inbox",
+   "blocks": [],
+   "notes": "This part is where many VA relationships succeed or fail. Working inside someone else's mailbox is a position of trust. You may see private conversations, financial information and, in a law firm, confidential case details protected by attorney-client privilege. We will look at how clients give you access safely through delegation, how to use snooze for follow-ups, and a clear daily routine that keeps the inbox at or near zero without hiding anything from the client."
+  },
+  {
+   "layout": "content",
+   "kicker": "Working in a Client's Inbox",
+   "title": "Delegated Access",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "The client goes to Settings, Accounts (or Accounts and Import), Grant access to your account, Add another account",
+      "You accept the email invitation",
+      "You open their inbox from your profile picture menu, in a separate tab",
+      "Emails you send can show sent by your address"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Delegation means the client never shares their password with you. Never ask for it."
+    }
+   ],
+   "notes": "Delegation lets a client give you access to their Gmail without sharing their password. The client opens Settings, goes to the Accounts tab, sometimes labelled Accounts and Import, and under Grant access to your account adds your email address. You receive an invitation to accept. After that, you open their mailbox from your account menu, and it opens in its own browser tab. As a delegate you can read, send, archive and label emails, but you cannot change their password or most settings. In a business Google Workspace account, the administrator may need to turn delegation on first, and some companies only allow delegates inside the same company domain. Why does this matter? Password sharing is risky and often breaks security rules, especially at law firms. If a client offers their password, politely suggest delegation instead. Access can be removed by the client at any time."
+  },
+  {
+   "layout": "content",
+   "kicker": "Working in a Client's Inbox",
+   "title": "Delegate Etiquette and Security",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Archive, do not delete, unless the client says otherwise",
+      "Never change settings, filters or forwarding without approval",
+      "Keep anything you open unread if the client wants to see it",
+      "Do not download client files to personal devices",
+      "Sign out on shared computers; use two-step verification on your own account"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "When in doubt about a sensitive email, flag it and ask. Do not guess."
+    }
+   ],
+   "notes": "Here are the rules of good behaviour inside a client's mailbox. Archive instead of delete, because archived mail can always be found again. Do not change settings, filters or forwarding rules without written approval; even a helpful change can confuse the client. Some clients want to see certain emails themselves, so if you open one, use Mark as unread. Keep files in the client's systems, not on your personal laptop's Downloads folder. Protect your own account with two-step verification, because if your account is hacked, the client's mailbox is exposed too. And for a law firm, remember that emails may be privileged and confidential. A common mistake is replying to a legal question from a client of the firm. You are not an attorney, so you never give legal advice. Flag it for the attorney instead."
+  },
+  {
+   "layout": "content",
+   "kicker": "Working in a Client's Inbox",
+   "title": "Snooze for Follow-Ups",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Hover over an email and click the clock icon, or open it and choose Snooze. Pick a time or a custom date."
+    },
+    {
+     "type": "list",
+     "items": [
+      "Emails leave the inbox and return at the chosen time",
+      "Find them in the Snoozed folder",
+      "Use it for: waiting on a reply, a bill due next week, a task the client starts on Monday"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Snooze times use your time zone. Snooze to the client's morning, in your time."
+    }
+   ],
+   "notes": "Snooze temporarily removes an email from the inbox and brings it back at a time you choose. Hover over a message and click the small clock icon, or open it and use Snooze from the toolbar. Choose a suggested time or Pick date and time. When the time arrives, the email returns to the top of the inbox as if it just arrived. This is perfect for follow-ups. For example, you emailed a medical provider on Monday asking for records. Snooze that sent message, or the thread, to Thursday. If nobody has replied by then, it reappears and reminds you to follow up. Snoozed emails are listed in the Snoozed folder. The common mistake is snoozing something that actually needs action today, so the client thinks it was handled. Snooze only what can truly wait."
+  },
+  {
+   "layout": "content",
+   "kicker": "Working in a Client's Inbox",
+   "title": "A Daily Inbox-Zero Routine",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "1. Scan new mail since your last session (is:unread)",
+      "2. Handle urgent items first: court, money, angry customers",
+      "3. Reply to what you can, using templates",
+      "4. Label and archive anything done or for reference",
+      "5. Star or label 1-Action what needs the client",
+      "6. Snooze anything waiting",
+      "7. Send the client a short summary"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Inbox zero means every email has been decided on, not that every email is answered."
+    }
+   ],
+   "notes": "Inbox zero does not mean deleting everything. It means every email in the inbox has been looked at and given a decision. Here is a routine you can run at the start of each shift. Search is:unread to see new mail. Deal with urgent items first; for a law firm that means court notices, deadlines and anything about money or upset clients. Reply to routine emails yourself, if the client has authorized you to. Label and archive what is finished or only for reference. Mark what needs the client's decision with your agreed star or the 1-Action label. Snooze what is waiting on someone else. Then send the client a short summary. Run a smaller version again before you end your shift. Done this way, your client opens their inbox in the morning and sees only what truly needs them."
+  },
+  {
+   "layout": "content",
+   "kicker": "Working in a Client's Inbox",
+   "title": "The End-of-Shift Summary",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Send it by email or chat at the end of your shift, so it is waiting when the client starts their day."
+    },
+    {
+     "type": "list",
+     "items": [
+      "Needs your decision (3): new inquiry from J. Rivera; vendor contract; refund request",
+      "Done (12): replied to scheduling emails, filed invoices under Billing",
+      "Waiting (2): records request to clinic, follow-up set for Thursday",
+      "FYI: court hearing notice saved to Court & Deadlines and added to calendar"
+     ]
+    }
+   ],
+   "notes": "The summary is what turns your invisible work into visible value. A busy attorney or business owner will rarely open every label to check what you did. A short message at the end of your shift tells them exactly where things stand. Organize it in the same order every day: what needs their decision, what you finished, what you are waiting on, and anything they should simply know. Keep each line short, with names and enough detail to act. Notice that the example does not include confidential details beyond what is needed; for a law firm, follow the firm's rules on where summaries are sent, often an internal chat or the firm's own email. A common mistake is sending a long paragraph that the client has to read twice. Use bullet points and counts so they can read it in thirty seconds."
+  },
+  {
+   "layout": "section",
+   "kicker": "Google Workspace Mastery",
+   "title": "Part 5: Google Calendar Essentials",
+   "blocks": [],
+   "notes": "Now let's move to Google Calendar. The general ideas of calendar management, like colour-coding, time blocking and recurring events, are covered in the Calendar Management Training. Here we focus on the exact Google Calendar features you will use for U.S. clients: time zones, invitations and guest permissions, multiple calendars, sharing levels, reminders, and booking pages. Open calendar.google.com in a new tab and follow along."
+  },
+  {
+   "layout": "content",
+   "kicker": "Google Calendar Essentials",
+   "title": "Time Zone Settings",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Settings, General, Time zone: set your primary time zone",
+      "Tick Display secondary time zone to see two time columns side by side",
+      "World clock: show extra clocks for other cities",
+      "When editing an event, click Time zone to set a different zone for that event"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Tip: set the client's U.S. zone as primary and PH time as secondary when you manage their calendar."
+    }
+   ],
+   "notes": "Time zone mistakes are the number one calendar error for Filipino VAs, so set up your calendar to prevent them. In Calendar settings, under General, you will find Time zone. Choose your primary zone and tick Display secondary time zone. Now the calendar shows two columns of hours, for example Eastern Time and Philippine Time, side by side. You can also turn on World clock to show the current time in other cities. When you create an event, you can click Time zone in the event details and set the zone for that event, even a different start and end zone for a flight. When you manage a client's calendar, it usually helps to view it in their zone, because that is how they think about their day. The common mistake is assuming everyone sees the same numbers. Google converts event times automatically for each viewer."
+  },
+  {
+   "layout": "content",
+   "kicker": "Google Calendar Essentials",
+   "title": "PH Time vs. U.S. Time",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Philippines (PHT)",
+       "text": "UTC+8 all year. No daylight saving time."
+      },
+      {
+       "title": "U.S. Eastern",
+       "text": "Standard (EST, UTC-5): PH is 13 hours ahead. Daylight (EDT, UTC-4): 12 hours ahead."
+      },
+      {
+       "title": "U.S. Pacific",
+       "text": "Standard (PST, UTC-8): PH is 16 hours ahead. Daylight (PDT, UTC-7): 15 hours ahead."
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "U.S. daylight saving runs from the second Sunday of March to the first Sunday of November. Recheck recurring meetings on both dates."
+    }
+   ],
+   "notes": "Let's do the math once so you understand it. The Philippines is always UTC plus 8 and has no daylight saving time. U.S. Eastern is UTC minus 5 in winter and minus 4 in summer, so the Philippines is 13 hours ahead in winter and 12 hours ahead in summer. Pacific is 16 hours behind in winter and 15 in summer. Example: in December, a 9:00 AM meeting in New York is 10:00 PM in Manila the same day. A 9:00 AM meeting in Los Angeles is 1:00 AM in Manila the next day. In the U.S., clocks change on the second Sunday of March and the first Sunday of November. On those dates, every recurring meeting with you shifts by one hour on your side, even though nothing changed for the client. The common mistake is keeping your old PH schedule and arriving an hour late. Mark both dates in your own calendar."
+  },
+  {
+   "layout": "content",
+   "kicker": "Google Calendar Essentials",
+   "title": "Creating an Event the Right Way",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Clear title: Call: Garcia intake, Atty. Chen",
+      "Correct date, time and time zone",
+      "Location or Add Google Meet video conferencing",
+      "Description: agenda, phone number, documents needed",
+      "Attach files from Drive if needed",
+      "Set notifications and calendar colour"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Write the title so the client understands it from the week view without opening it."
+    }
+   ],
+   "notes": "Every event you create should answer the client's questions before they ask them. Start with a clear title: what it is and with whom, for example Call: Garcia intake, Atty. Chen. Check the date, time and time zone carefully. Add a location for in-person meetings, or click Add Google Meet video conferencing for an online meeting, which creates a link automatically. In the description, put the agenda, a dial-in or phone number if the client is calling someone, and any documents they should review. You can attach files from Drive using the paperclip icon. A common mistake is creating events titled Meeting or Call with nothing else, so the client opens their calendar and has no idea who they are about to speak with. Another is double-booking because you did not check the calendar first. Always look at the whole day before you add something."
+  },
+  {
+   "layout": "content",
+   "kicker": "Google Calendar Essentials",
+   "title": "Invites and Guest Permissions",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Add guests by email; mark someone Optional if they are not required",
+      "Use Find a time to see guests' availability",
+      "Guest permissions: Modify event, Invite others, See guest list",
+      "When saving, choose whether to send invitation emails"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "For client meetings, untick See guest list when guests should not see each other's emails."
+    }
+   ],
+   "notes": "When you add guests to an event, Google Calendar sends each of them an invitation they can accept or decline. In the guest section you can mark a person as optional. The Find a time tab shows the guests' availability next to each other, if they are in the same organization or have shared their calendar. Under Guest permissions there are three checkboxes: Modify event, Invite others, and See guest list. Think about these. If you invite several prospective clients to the same webinar, you probably do not want them to see each other's email addresses, so untick See guest list. If you let outside guests modify the event, they can change the time without asking. When you save or change an event, Calendar asks whether to send emails to guests; choose sensibly, so people get updates but are not spammed with small edits."
+  },
+  {
+   "layout": "content",
+   "kicker": "Google Calendar Essentials",
+   "title": "Multiple Calendars and Colours",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Create one: next to Other calendars, click the plus sign, then Create new calendar",
+      "Examples: Court Dates, Team Out of Office, Marketing, Personal blocks",
+      "Turn calendars on and off in the left list to see only what you need",
+      "Set a colour per calendar; override a single event's colour if needed"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Agree a colour meaning with the client: e.g. red for court and deadlines, green for client calls."
+    }
+   ],
+   "notes": "One Google account can hold several calendars. To make a new one, click the plus sign next to Other calendars and choose Create new calendar. A law firm might keep a separate Court Dates calendar, a real estate agent might keep a Showings calendar, and a coach might keep a Sessions calendar. Separate calendars let you share some things but not others, turn layers on and off, and give each one its own colour. You can also change the colour of one event by right-clicking it. Colour is powerful only if it means something consistently. Agree on a simple meaning with your client and keep it. The calendar training covers colour-coding ideas in more depth. A common mistake is putting events on the wrong calendar, for example a court date on a calendar the client has hidden, so it never appears in their view."
+  },
+  {
+   "layout": "content",
+   "kicker": "Google Calendar Essentials",
+   "title": "Sharing a Calendar",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Settings for my calendars, choose the calendar, Share with specific people or groups."
+    },
+    {
+     "type": "list",
+     "items": [
+      "See only free/busy (hide details)",
+      "See all event details",
+      "Make changes to events",
+      "Make changes and manage sharing"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Give the lowest level that does the job. Make public is almost never right for client calendars."
+    }
+   ],
+   "notes": "Sharing lets others see a calendar without being invited to each event. Open Settings, choose the calendar under Settings for my calendars, then Share with specific people or groups. There are four permission levels. See only free/busy shows when someone is busy but not what they are doing, which is right for a team that only needs to know availability. See all event details shows titles and descriptions. Make changes to events lets the person add and edit, which is what a VA usually needs to manage a client's calendar. Make changes and manage sharing also lets them share the calendar with others, which is rarely needed for a VA. Use the lowest level that does the job. In a law firm, event titles often contain client names and case details, which are confidential. Avoid the Make available to public option unless the client clearly asks."
+  },
+  {
+   "layout": "content",
+   "kicker": "Google Calendar Essentials",
+   "title": "Reminders and Notifications",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Per event: add a notification, e.g. 10 minutes before, or 1 day before by email",
+      "Default: Settings, your calendar, Event notifications and All-day event notifications",
+      "Tasks in Calendar: deadlines that show on the day they are due",
+      "Working hours: Settings, Working hours & location, so others see when the person is available"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "For court dates and filing deadlines, add more than one reminder, e.g. 1 week and 1 day before."
+    }
+   ],
+   "notes": "Notifications remind people before an event. Each event can have its own: for example 10 minutes before as a pop-up and 1 day before as an email. You can set defaults for each calendar in its settings, under Event notifications, so you do not add them by hand every time. Google Tasks also appear in Calendar, which is useful for deadlines that are not meetings, like submit invoice by Friday. In Settings you can set working hours, so people who try to book outside those hours see a warning. For important dates, one reminder is not enough. A filing deadline in a law firm might deserve reminders a week before, three days before and the day before, so there is time to prepare. A common mistake is adding so many pop-up reminders that the client starts ignoring all of them. Keep reminders meaningful."
+  },
+  {
+   "layout": "content",
+   "kicker": "Google Calendar Essentials",
+   "title": "Appointment Schedules (Booking Pages)",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Create, Appointment schedule: set title, duration and available hours",
+      "Scheduling window and minimum notice",
+      "Buffer time between appointments and a daily maximum",
+      "Booking form questions and Google Meet or phone details",
+      "Share the booking page link in emails or on a website"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Some options depend on the client's Google plan. Always test-book once before sharing the link."
+    }
+   ],
+   "notes": "Appointment schedules let outside people book time directly on the client's calendar through a booking page, without back-and-forth emails. Click Create and choose Appointment schedule. Set a title such as Free 15-minute consultation, the duration, and the hours when bookings are allowed. Then set the scheduling window, for example no more than 60 days ahead, and a minimum notice, so nobody books a call for ten minutes from now. You can add buffer time between appointments and a maximum number per day. The booking form can ask questions like phone number or reason for the call. Booked appointments appear on the calendar and the guest gets a confirmation. Some features depend on the client's Google plan. Always do a test booking yourself and check the time zone shown on the page. A common mistake is leaving the client's lunch hour or school pickup open for booking."
+  },
+  {
+   "layout": "section",
+   "kicker": "Google Workspace Mastery",
+   "title": "Part 6: Managing an Executive's Calendar",
+   "blocks": [],
+   "notes": "Now let's put it all together. Managing a busy attorney's or business owner's calendar is more than entering events. You protect their time and energy, catch conflicts before they become problems, and handle rescheduling politely on their behalf. These skills are what separate an average VA from one clients never want to lose. In this part we cover buffers and protected time, handling conflicts, and the etiquette of rescheduling, with an example message you can adapt."
+  },
+  {
+   "layout": "content",
+   "kicker": "Managing an Executive's Calendar",
+   "title": "Buffers and Protected Time",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Add 15 minutes between back-to-back meetings",
+      "Travel time before in-person meetings, court or showings",
+      "Prep time before important calls, with the file linked in the event",
+      "Focus blocks for deep work",
+      "Lunch and personal commitments, marked private if needed"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "A calendar with no empty space is a calendar that will break."
+    }
+   ],
+   "notes": "Most executives say yes to too many meetings. Your job is to protect the gaps. Add a short buffer between meetings so the client can take notes, use the bathroom and get ready for the next one. Before in-person events, such as a court hearing or a property showing, add travel time as its own event. Before important calls, add prep time and link the relevant documents. If the client uses a Google Workspace account, they may have Focus time and Out of office event types, which can automatically decline new invitations during those blocks. Personal events like a child's school event can be set to private, so others only see busy. A common mistake is filling every empty slot because someone asked for a meeting. Instead, offer times that keep the buffers in place, and check with the client before giving away protected time."
+  },
+  {
+   "layout": "content",
+   "kicker": "Managing an Executive's Calendar",
+   "title": "Handling Conflicts",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Daily: scan the next 7 days for overlaps",
+      "Ask: which is fixed (court, flight) and which can move?",
+      "Never decline or move a meeting on the client's behalf without their rule or approval",
+      "Hold a tentative slot by creating a placeholder: HOLD: Call with J. Rivera",
+      "Remove holds as soon as a time is confirmed"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Fixed beats flexible. External clients beat internal meetings, unless the client says otherwise."
+    }
+   ],
+   "notes": "A conflict happens when two events overlap, or when an event makes another impossible, like a call that ends ten minutes before a hearing across town. Check the next seven days every day. When you find a conflict, decide which event is fixed. A court hearing, a flight or a closing usually cannot move. An internal team check-in usually can. Then follow the client's rules. Many clients give simple rules, like: client meetings beat internal ones, and never book before 9 AM. If you have no rule, ask. Placeholders called holds are a useful tool: when you offer someone three possible times, put HOLD events on those slots so nobody else books them, and delete the extras once a time is confirmed. A common mistake is forgetting to delete old holds, so the calendar looks full when it is not."
+  },
+  {
+   "layout": "content",
+   "kicker": "Managing an Executive's Calendar",
+   "title": "Rescheduling Etiquette",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Give as much notice as possible; apologize once, briefly",
+      "Offer two or three specific new times in the other person's time zone",
+      "Update the existing event instead of creating a new one",
+      "Confirm in writing once agreed"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "\"Hi Ms. Lopez, Attorney Chen has an unexpected court matter on Thursday. Could we move your call to Friday, Dec 11 at 10:00 AM or 2:00 PM Pacific? Apologies for the change.\""
+    }
+   ],
+   "notes": "Rescheduling happens, but how you do it reflects on your client. Give notice as early as possible. Apologize once and briefly; there is no need for a long explanation, and in a law firm you should not share details about other cases. Offer specific alternatives in the other person's time zone, not your own, so they do not have to convert. When a new time is agreed, open the existing event and change it, so the history and Meet link stay the same, and Calendar notifies the guests. Do not delete the event and create a new one, which confuses people and can break links. A common mistake for Filipino VAs is offering times in Manila time, or forgetting to say which U.S. zone. Always write the zone, like 10:00 AM Pacific. Finally, confirm the new time in writing."
+  },
+  {
+   "layout": "content",
+   "kicker": "Google Workspace Mastery",
+   "title": "Practice Activity",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Use your own free Gmail and Google Calendar. Pretend you are the VA of a small Florida law firm."
+    },
+    {
+     "type": "list",
+     "items": [
+      "Create labels 1-Action, 2-Waiting, 3-Reference and Clients/Sample",
+      "Build one filter from a search and test it",
+      "Save one template: new inquiry acknowledgment",
+      "Schedule an email to arrive at 9:00 AM Eastern tomorrow",
+      "Set Eastern as primary and PH time as secondary in Calendar",
+      "Create a booking page for 15-minute consultations, Mon-Thu, with 10-minute buffers"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Done when: all six items exist and a test booking shows the right Eastern time."
+    }
+   ],
+   "notes": "Now it is your turn. Use your own free Gmail and Google Calendar so nothing real is at risk. Imagine you have just started as VA for a small law firm in Florida, which uses Eastern Time. First, create the four labels on the slide. Second, build one filter from a search, for example emails from your own second address, and send yourself a test to see it work. Third, save a template for acknowledging a new inquiry. Fourth, schedule an email to yourself to arrive at 9:00 AM Eastern tomorrow; work out the Philippine time carefully, remembering whether daylight saving is in effect. Fifth, set up the two time zones in Calendar. Finally, create an appointment schedule and book a slot yourself from another browser or account. You are done when everything exists and the test booking shows the correct time."
+  },
+  {
+   "layout": "content",
+   "kicker": "Google Workspace Mastery",
+   "title": "Self-Check",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "1. What is the difference between archiving and deleting in Gmail?",
+      "2. Write a search for unread emails from insureco.com with attachments.",
+      "3. How does a client give you access to their Gmail without sharing a password?",
+      "4. A 9:00 AM Pacific meeting in January: what time is it in Manila?",
+      "5. Which calendar sharing level lets you edit events but not reshare?",
+      "6. What should you do with HOLD events once a time is confirmed?"
+     ]
+    }
+   ],
+   "notes": "Answer these questions on your own first, then check. One: archiving removes an email from the inbox but keeps it in All Mail and search; deleting sends it to Trash, where it is permanently removed after about 30 days. Two: from:insureco.com is:unread has:attachment. Three: through delegation, in Settings, Accounts, Grant access to your account. Four: in January, Pacific is on standard time, UTC minus 8, so Manila is 16 hours ahead: 1:00 AM the next day. Five: Make changes to events. Six: delete the HOLD events you no longer need so the calendar shows real availability. If you missed more than two, go back to that part of the lesson and practise the steps again before moving on."
+  },
+  {
+   "layout": "content",
+   "kicker": "Google Workspace Mastery",
+   "title": "Key Takeaways",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Labels are tags; archive instead of delete in a client's mailbox",
+      "Search operators and filters make you fast and keep the inbox self-sorting",
+      "Templates, scheduled send and undo send make your emails professional and timely",
+      "Delegation, not passwords, is how you access a client's inbox",
+      "Always check time zones and daylight saving; write the zone in every message",
+      "Protect the executive's time with buffers, holds and polite rescheduling"
+     ]
+    }
+   ],
+   "notes": "Let's review the main points. Gmail labels work like tags, and archiving keeps mail safe while clearing the inbox. Search operators and filters let you find anything in seconds and keep the inbox organized automatically. Templates save time, scheduled send makes sure your emails arrive during U.S. business hours, and undo send gives you a safety net. You access a client's mailbox through delegation, never by asking for a password, and you follow a daily inbox-zero routine with an end-of-shift summary. In Calendar, time zones and daylight saving are where most mistakes happen, so set a secondary time zone and always state the zone in writing. Finally, managing an executive's calendar means protecting their time. Next, in VA Foundations 3, we move on to Google Drive, Docs and sharing."
+  },
+  {
+   "layout": "section",
+   "kicker": "Google Workspace Mastery",
+   "title": "Thank You",
+   "blocks": [],
+   "notes": "Thank you for completing VA Foundations 2: Gmail and Calendar. You now have the skills to take over a client's inbox and calendar with confidence. Before you move on, make sure you finished the practice activity; these are skills you learn with your hands, not just your eyes. Keep your practice Gmail account, because you will use it again in the next lessons on Drive, Docs, Sheets, Forms and Meet. See you in VA Foundations 3."
+  }
+ ]
+}

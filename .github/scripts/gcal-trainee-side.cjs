@@ -88,7 +88,7 @@ const server = http.createServer((req, res) => {
     // 7. the Calendaring Sims cards show the track's evaluation
     page = await open('/simulators/calsim.html');
     const cards = await page.evaluate(() => [...document.querySelectorAll('.cs-review')].map(e => e.innerText.replace(/\s+/g, ' ').trim()));
-    if (!cards.some(c => /Evaluation: submitted/.test(c) && /with your trainer/.test(c)) || !cards.some(c => /Evaluation: submitted/.test(c) && /final report sent/.test(c) && /88\/100/.test(c))) fail('the cards do not show each track’s evaluation: ' + JSON.stringify(cards));
+    if (!cards.some(c => /Evaluation: submitted/.test(c) && /waiting for review/.test(c)) || !cards.some(c => /Evaluation: submitted/.test(c) && /final report sent/.test(c) && /88\/100/.test(c))) fail('the cards do not show each track’s evaluation: ' + JSON.stringify(cards));
     await page.close();
     // 8. a trainer opening a trainee's calendar in a NEW TAB (the tab has no copy of the session, only the cookie)
     who = 'admin'; serverDraft = { v: 1, events: [], savedAt: 5 };

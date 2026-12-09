@@ -1,0 +1,747 @@
+{
+ "title": "VA Foundations 4: Google Workspace Mastery: Sheets, Forms & Meet",
+ "course": "VA Foundations",
+ "source": "tvc-original",
+ "track": "VA FOUNDATIONS",
+ "slides": [
+  {
+   "layout": "cover",
+   "kicker": "VA Foundations",
+   "title": "Google Workspace Mastery",
+   "subtitle": "Sheets, Forms & Meet",
+   "blocks": [],
+   "notes": "Welcome to VA Foundations 4, the final lesson of the Google Workspace Mastery module. So far you have mastered Gmail and Calendar, then Drive, Docs and sharing. Now we finish with the tools that turn a VA into a real operations partner: Google Sheets for trackers, Google Forms for collecting information, and Google Meet for running and supporting meetings, plus a quick look at Google Tasks and Keep. U.S. clients love VAs who can build a simple tracker that shows, at a glance, which leads need a follow-up, which orders are late or which tasks are overdue. They also love a clean intake form that feeds information straight into that tracker. By the end of this lesson you will be able to build both, protect them, share them safely, and run a professional online meeting. Open your practice Google account and follow along step by step."
+  },
+  {
+   "layout": "content",
+   "kicker": "Google Workspace Mastery",
+   "title": "Objective",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "By the end of this lesson you will be able to design and protect a Google Sheets tracker, use essential formulas in real VA tasks, build an intake form that feeds a sheet, and run and document a Google Meet call."
+    },
+    {
+     "type": "callout",
+     "text": "Goal: your client opens one sheet and instantly sees what is done, what is late and what needs them."
+    }
+   ],
+   "notes": "Here is what this lesson is for. In the Documents and Spreadsheets lesson you learned the core spreadsheet skills: cell references, ranges and functions such as SUM, COUNTIF, IF, VLOOKUP and TODAY. We will not teach those from scratch again. Instead, we use them for real VA work: building trackers that a busy business owner understands in ten seconds. You will learn how to design a tracker, keep it tidy with frozen headers, dropdowns and colour rules, and stop people from breaking it. Then you will connect a Google Form to it, so information from customers or new clients arrives already organized. Finally, you will learn how to schedule, run and take notes for meetings in Google Meet. Every skill here is something a client can see and appreciate in your first week."
+  },
+  {
+   "layout": "content",
+   "kicker": "Google Workspace Mastery",
+   "title": "Agenda",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Part 1: Designing a tracker: structure, freeze, sort, filters, dropdowns, colour rules",
+      "Part 2: Essential formulas applied: COUNTIF, IF, TODAY, XLOOKUP, joining text",
+      "Part 3: Protecting and sharing a tracker safely",
+      "Part 4: Google Forms: intake forms that feed a sheet",
+      "Part 5: Google Meet: scheduling, presenting, recording, etiquette and notes",
+      "Part 6: Google Tasks and Keep",
+      "Practice Activity, Self-Check and Key Takeaways"
+     ]
+    }
+   ],
+   "notes": "Here is the plan. Part 1 is all about tracker design in Google Sheets: how to lay out columns, keep the header visible, sort and filter without disturbing teammates, and use dropdowns and conditional formatting so the sheet stays clean and easy to read. Part 2 applies a small set of essential formulas to that tracker. Part 3 covers protecting important cells and sharing a tracker without risk. Part 4 moves to Google Forms and shows you how to build an intake form whose answers land in a sheet automatically. Part 5 covers Google Meet, from scheduling to etiquette and taking good notes. Part 6 is a short look at Google Tasks and Keep. Then you will build your own tracker and form in the practice activity. Work through it at your own speed."
+  },
+  {
+   "layout": "section",
+   "kicker": "Google Workspace Mastery",
+   "title": "Part 1: Designing a Tracker",
+   "blocks": [],
+   "notes": "Let's start with tracker design. A tracker is simply a spreadsheet that follows a list of things over time: leads, tasks, orders, invoices, job applicants, social media posts. Almost every client will need at least one. A well-designed tracker saves your client time every single day. A badly designed one, with merged cells, random colours and notes typed everywhere, becomes a mess that nobody trusts. Open sheets.google.com and create a blank spreadsheet to follow along."
+  },
+  {
+   "layout": "content",
+   "kicker": "Designing a Tracker",
+   "title": "Rules of a Good Tracker",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "One row = one item (one lead, one task, one order)",
+      "One column = one fact (date, owner, status)",
+      "One header row at the top; no blank rows or columns inside the data",
+      "No merged cells inside the data",
+      "Dates as real dates, amounts as numbers, no units typed in",
+      "A Notes column for free text, kept at the right"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "If you can sort and filter it without breaking it, it is a good tracker."
+    }
+   ],
+   "notes": "Before you add colours or formulas, get the structure right. Every row should be one item, such as one lead or one task. Every column should hold one type of fact, such as the date received or the status. Keep a single header row at the top and avoid blank rows in the middle, because sorting and filtering treat a blank row as the end of the data. Never merge cells inside the data; merged cells break sorting and filters. Type dates as real dates, like 12/09/2026, and amounts as plain numbers, like 1500, without typing USD or dollars in the cell; use number formatting instead. Put free-text comments in a Notes column on the right. The common mistake is designing a tracker to look like a printed form, with merged titles and decorations. Design it for sorting and filtering first; make it pretty later."
+  },
+  {
+   "layout": "content",
+   "kicker": "Designing a Tracker",
+   "title": "Example: A Lead Tracker",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "For a U.S. real estate agent or coaching business:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "A: Date In",
+      "B: First Name   C: Last Name",
+      "D: Email   E: Phone",
+      "F: Source (dropdown: Website, Referral, Instagram, Open House)",
+      "G: Status (dropdown: New, Contacted, Meeting Set, Won, Lost)",
+      "H: Next Follow-Up (date)   I: Days Since In (formula)",
+      "J: Notes"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Every column answers a question the client actually asks."
+    }
+   ],
+   "notes": "Here is a practical lead tracker you can build for many kinds of clients. Each new inquiry becomes one row. Date In records when the lead arrived. First and last name are in separate columns, so you can sort by last name and join them later with a formula. Email and phone make follow-up easy. Source tells the client which marketing is working, and Status shows where each lead stands. Next Follow-Up is the date you or the client should contact them again, and Days Since In is calculated automatically, so slow responses stand out. Notes holds anything else. Before adding a column, ask: will the client ever sort, filter or count by this? If not, it probably belongs in Notes. A common mistake is a single Name column with both names typed in different orders, which makes searching and sorting unreliable."
+  },
+  {
+   "layout": "content",
+   "kicker": "Designing a Tracker",
+   "title": "Freeze the Header and Format It",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "View, Freeze, 1 row: the header stays visible as you scroll",
+      "Freeze 1 or 2 columns too, so names stay visible when you scroll right",
+      "Bold the header, add a fill colour, turn on Wrap",
+      "Format, Convert to table: adds column types, dropdown headers and alternating colours",
+      "Format dates and currency with Format, Number"
+     ]
+    }
+   ],
+   "notes": "When a tracker grows past one screen, people lose track of which column is which. Freezing fixes that. Click View, Freeze, then 1 row, and the header stays at the top while you scroll. You can also freeze the first column or two, so a lead's name stays visible while you scroll right to the notes. Make the header bold with a light fill colour and turn on text wrapping so long titles fit. Google Sheets can also convert a range into a table from the Format menu. A table gives each column a type, such as date or dropdown, adds filter controls in the header, and applies alternating row colours, which is a quick way to get a professional look. Use Format, Number to show dates and money consistently. A common mistake is freezing too many rows, which leaves little room on a laptop screen."
+  },
+  {
+   "layout": "content",
+   "kicker": "Designing a Tracker",
+   "title": "Sorting Without Breaking Data",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Select the whole data range, then Data, Sort range, Advanced range sorting options",
+      "Tick Data has header row, then choose the column and A to Z or Z to A",
+      "Add another sort column, e.g. Status, then Next Follow-Up",
+      "Never sort just one selected column on its own"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Sorting a single column scrambles your data: names no longer match their emails. Undo immediately with Ctrl+Z."
+    }
+   ],
+   "notes": "Sorting puts rows in order, for example the oldest follow-up dates first. The safe method is to select the whole data range, then use Data, Sort range, and open the advanced options. Tick Data has header row, so your header stays at the top, and choose the column and the direction. You can add a second sort, for example by Status and then by Next Follow-Up. If you have a filter or a table, you can also sort from the menu in the header. The most dangerous beginner mistake is selecting only one column and sorting it. Sheets then reorders that one column while the others stay put, so every lead's email now belongs to someone else. If this happens, press Control plus Z immediately, or use version history from the File menu. Always check two or three rows after sorting to confirm the data still lines up."
+  },
+  {
+   "layout": "content",
+   "kicker": "Designing a Tracker",
+   "title": "Filters and Filter Views",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Filter (Data, Create a filter)",
+       "text": "Hides rows for everyone looking at the sheet. Good when you work alone."
+      },
+      {
+       "title": "Filter view",
+       "text": "Your own saved filter and sort, with its own name and link. Others are not affected. Best for shared trackers."
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      "Example filter views: My Follow-Ups This Week, Won Deals, Lost - Reason Needed"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "On a shared tracker, use filter views so you never hide rows from the client by accident."
+    }
+   ],
+   "notes": "Filters let you show only the rows you need. A regular filter, from Data, Create a filter, adds small icons to the header, and you can filter by values or conditions such as Status is New. But there is a catch: a regular filter changes the view for everyone with the sheet open. If you filter to show only Won leads while your client is checking the sheet, they might think the other leads were deleted. Filter views solve this. A filter view is a saved filter and sort that only affects the person using it. You can name it, for example My Follow-Ups This Week, and even share its unique link. Create one from the Data menu under filter views. When you are done, close it and the sheet returns to normal. On any sheet someone else uses, prefer filter views."
+  },
+  {
+   "layout": "content",
+   "kicker": "Designing a Tracker",
+   "title": "Dropdowns with Data Validation",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Select the column, then Data, Data validation, Add rule (or Insert, Dropdown)",
+      "Criteria: Dropdown, then type each option",
+      "Give each option a colour chip, e.g. Won green, Lost grey",
+      "Advanced options: Reject the input for invalid data",
+      "Other rules: Is valid date, Is valid email, Number between"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Dropdowns make COUNTIF and filters reliable, because nobody types \"contacted\", \"Contactd\" and \"CONTACTED\"."
+    }
+   ],
+   "notes": "Data validation controls what can be typed into a cell. The most useful rule is a dropdown. Select the Status column, open Data, Data validation, add a rule, and choose Dropdown. Type the options: New, Contacted, Meeting Set, Won, Lost. You can give each option a colour, so the status looks like a coloured chip. In the advanced options, choose Reject the input, so people cannot type anything else. Why does this matter so much? Formulas and filters need exact matches. If one person types Contacted and another types contacted with a typo, your COUNTIF for Contacted will be wrong, and your client will make decisions on bad numbers. You can also validate dates, emails and number ranges, which prevents mistakes like a follow-up date in the year 2062. A common mistake is changing the dropdown options later without updating old rows."
+  },
+  {
+   "layout": "content",
+   "kicker": "Designing a Tracker",
+   "title": "Conditional Formatting",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Format, Conditional formatting, choose the range, add a rule",
+      "Simple rule: Text is exactly Won, then fill green",
+      "Date rule: Date is before today, then fill light red",
+      "Custom formula for whole rows: =AND($H2<TODAY(),$G2<>\"Won\",$G2<>\"Lost\")",
+      "Colour scale for numbers, e.g. order value"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Use colour to flag exceptions, not to decorate. Three colours at most."
+    }
+   ],
+   "notes": "Conditional formatting changes a cell's colour automatically based on its value. Open Format, Conditional formatting, select the range and add a rule. A simple rule might make Won green. A date rule might colour Next Follow-Up light red when the date is before today. The most powerful option is Custom formula is, which can colour a whole row. Apply it to the range A2 to J, and use a formula like the one on the slide: it highlights any row where the follow-up date has passed and the lead is not yet won or lost. The dollar sign before the column letter keeps the formula looking at the right column for every cell in the row. The goal is that your client opens the sheet and their eyes go straight to what is late. A common mistake is using so many colours that nothing stands out anymore."
+  },
+  {
+   "layout": "section",
+   "kicker": "Google Workspace Mastery",
+   "title": "Part 2: Essential Formulas Applied",
+   "blocks": [],
+   "notes": "Now let's put formulas to work in our tracker. You learned how functions are built in the Documents and Spreadsheets lesson, so this part is a practical refresher with VA examples, plus one function you may not have used yet: XLOOKUP. Remember that every formula starts with an equals sign and that you can drag the fill handle to copy a formula down a column. Type each example into your practice tracker as we go."
+  },
+  {
+   "layout": "content",
+   "kicker": "Essential Formulas Applied",
+   "title": "SUM, AVERAGE and COUNTIF in a Tracker",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "=COUNTIF(G2:G,\"New\"): how many new leads",
+      "=COUNTIF(F2:F,\"Referral\"): leads from referrals",
+      "=SUM(K2:K): total deal value",
+      "=AVERAGE(I2:I): average days since inquiry",
+      "=COUNTIFS(G2:G,\"Won\",F2:F,\"Instagram\"): won leads from Instagram"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Put summary numbers on a separate Summary tab, not inside the data."
+    }
+   ],
+   "notes": "Clients usually want a few numbers, not the whole sheet. COUNTIF counts rows that match a condition, so COUNTIF of the Status column equal to New tells you how many leads still need a first contact. Notice the range G2 colon G with no end row: this covers the whole column from row 2 down, so new rows are included automatically. SUM adds up values, like the total value of deals, and AVERAGE gives you, for example, how many days leads have been waiting on average. COUNTIFS lets you combine conditions, such as leads that are both Won and from Instagram, which tells the client which marketing channel brings real customers. Put these summary formulas on a separate tab called Summary, so they never get sorted or filtered with the data. A common mistake is placing totals directly under the data, where new rows push into them."
+  },
+  {
+   "layout": "content",
+   "kicker": "Essential Formulas Applied",
+   "title": "IF for Status Flags",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "=IF(G2=\"Won\",\"Send welcome pack\",\"\")",
+      "=IF(I2>2,\"Slow reply\",\"OK\")",
+      "=IF(AND(H2<TODAY(),G2<>\"Won\"),\"OVERDUE\",\"\")",
+      "Wrap with IFERROR to hide errors: =IFERROR(formula,\"\")"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Flags tell the client what to do next, in words, without them reading every column."
+    }
+   ],
+   "notes": "The IF function checks a condition and returns one result if it is true and another if it is false. In a tracker, IF is great for creating action flags. The first example shows Send welcome pack only when a lead is Won, and leaves the cell empty otherwise. The second flags slow replies, any lead waiting more than two days. The third combines conditions with AND: if the follow-up date is before today and the lead is not won, it shows OVERDUE. Text values must be inside straight double quotes, and an empty pair of quotes means leave the cell blank. If a formula might show an error, for example because a cell is empty, wrap it in IFERROR. A common mistake is typing curly quotes copied from a document or email, which Sheets does not accept. Type the quotes directly in Sheets."
+  },
+  {
+   "layout": "content",
+   "kicker": "Essential Formulas Applied",
+   "title": "TODAY and Date Math",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "=TODAY(): today's date, updates every day",
+      "=TODAY()-A2: days since the lead came in",
+      "=H2-TODAY(): days until the follow-up (negative = late)",
+      "=A2+7: a date one week later",
+      "=WORKDAY(A2,3): three working days later, skipping weekends"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "TODAY uses the spreadsheet's time zone: File, Settings. Set it to the client's U.S. zone."
+    }
+   ],
+   "notes": "Dates in Sheets are really numbers, which means you can add and subtract them. TODAY returns the current date and updates automatically each day. TODAY minus the Date In column gives the number of days a lead has been waiting; format that column as a plain number, not a date. A follow-up date minus TODAY tells you how many days are left; a negative number means it is late. Adding seven to a date gives the date one week later, and WORKDAY adds working days while skipping weekends, which is handy for setting follow-ups. Here is an important detail for Filipino VAs: TODAY uses the spreadsheet's own time zone setting, found in File, Settings. Because you work while your client sleeps, set the sheet to the client's U.S. time zone. Otherwise, a task can show as overdue on your Philippine morning when it is still yesterday for the client."
+  },
+  {
+   "layout": "content",
+   "kicker": "Essential Formulas Applied",
+   "title": "VLOOKUP and XLOOKUP",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "VLOOKUP",
+       "text": "=VLOOKUP(A2,Products!A:C,3,FALSE). Looks right only; needs a column number."
+      },
+      {
+       "title": "XLOOKUP",
+       "text": "=XLOOKUP(A2,Products!A:A,Products!C:C,\"Not found\"). Looks in any direction; you point at the result column; built-in not-found text."
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Example: type a product SKU in an Orders tab and pull its price from the Products tab automatically."
+    }
+   ],
+   "notes": "Lookups pull information from another table. You met VLOOKUP in the Documents and Spreadsheets lesson: it searches the first column of a range and returns a value from the column number you give, with FALSE for an exact match. Google Sheets also has XLOOKUP, which many people find easier. You give it what to find, the column to search, and the column to return, and optionally the text to show if nothing is found. Because you point at the result column directly, inserting a new column does not break it, and it can look to the left, which VLOOKUP cannot. A practical example for an online store: the Orders tab lists SKU codes, and XLOOKUP pulls the product name and price from the Products tab. A common mistake is a lookup that fails because of an extra space in the data; TRIM, from the earlier lesson, fixes that."
+  },
+  {
+   "layout": "content",
+   "kicker": "Essential Formulas Applied",
+   "title": "Joining Text",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "=B2&\" \"&C2: Maria Santos",
+      "=C2&\", \"&B2: Santos, Maria",
+      "=\"Hi \"&B2&\", following up on your inquiry from \"&TEXT(A2,\"mmmm d\")",
+      "=TEXTJOIN(\", \",TRUE,D2:F2): joins a range, skipping blanks"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Joining text is great for building greeting lines, file names and labels for mail merges."
+    }
+   ],
+   "notes": "Concatenation means joining text together. The ampersand symbol is the simplest way: B2, ampersand, a space in quotes, ampersand, C2, joins first and last name with a space between them. Swap the order and add a comma to get Last, First, which is useful for sorting or for file names. You can mix fixed text and cell values to build a personalized line, and the TEXT function formats a date the way people read it, such as December 9, instead of a raw number. TEXTJOIN joins a whole range with a separator you choose, and TRUE tells it to skip empty cells, so you do not get double commas. CONCATENATE, from the earlier lesson, also works, but ampersand is quicker to type. A common mistake is forgetting the space in quotes, which gives MariaSantos. Always check the first result before copying the formula down."
+  },
+  {
+   "layout": "section",
+   "kicker": "Google Workspace Mastery",
+   "title": "Part 3: Protecting and Sharing a Tracker",
+   "blocks": [],
+   "notes": "A tracker is only useful if people trust it. When several people edit the same sheet, formulas get overwritten, dropdown lists get changed and rows get deleted by accident. In this part you will learn how to protect the parts that should not change, and how to share a tracker so the right people can use it without putting the client's information at risk. Then we will walk through a complete task tracker example."
+  },
+  {
+   "layout": "content",
+   "kicker": "Protecting and Sharing a Tracker",
+   "title": "Protected Ranges",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Data, Protect sheets and ranges, Add a sheet or range",
+      "Protect header rows, formula columns and the Summary tab",
+      "Option 1: Show a warning when editing this range (soft protection)",
+      "Option 2: Restrict who can edit (only you and the client)",
+      "Protect a whole sheet, except certain cells people should fill in"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Protection stops accidents, not determined people. Sensitive data still needs careful sharing."
+    }
+   ],
+   "notes": "Protected ranges stop people from changing cells by mistake. Open Data, Protect sheets and ranges, and add either a range, such as the header row or a column of formulas, or a whole sheet. You then choose between two kinds of protection. Show a warning lets people edit but makes them confirm first, which is useful for a small, careful team. Restrict who can edit allows only the people you list to change those cells. You can also protect a whole sheet and exclude certain cells, so team members can only fill in the Status and Notes columns, for example. Protection is about preventing accidents; it does not hide information, because anyone who can view the sheet can still see every protected cell. A common mistake is protecting a range and listing only yourself as an editor, so the client is locked out of their own sheet."
+  },
+  {
+   "layout": "content",
+   "kicker": "Protecting and Sharing a Tracker",
+   "title": "Sharing a Tracker Safely",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Share by name with the lowest role; General access Restricted",
+      "Comment-only for reviewers; Editor only for people who update it",
+      "Keep sensitive data (bank details, IDs, health info) out of shared trackers",
+      "Use filter views so editors do not disturb each other",
+      "Check File, Version history if numbers change unexpectedly",
+      "Remove access when someone's work ends"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Link sharing set to Anyone with the link on a customer list is a data leak waiting to happen."
+    }
+   ],
+   "notes": "Everything you learned about sharing in VA Foundations 3 applies here, with a few spreadsheet points. Share by name, keep General access Restricted, and use the lowest role. Many trackers contain customer names, emails and phone numbers, which are personal data the business must protect. Do not add things like full bank account numbers, government ID numbers or health details to a general tracker; keep those in the systems the client chooses for them. If several people edit, filter views prevent them from hiding rows from one another. If a total suddenly looks wrong, version history shows who changed what. And when a freelancer or employee finishes, remove their access. A common mistake is making a copy of a client's tracker to work on at home. That creates a second, uncontrolled copy of their customer data, and two versions that no longer match."
+  },
+  {
+   "layout": "content",
+   "kicker": "Protecting and Sharing a Tracker",
+   "title": "Walk-Through: A Weekly Task Tracker",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Columns: Task, Owner (dropdown), Priority (High, Medium, Low), Due Date, Status (Not started, In progress, Waiting, Done), Link, Notes",
+      "Freeze row 1 and column A",
+      "Dropdowns on Owner, Priority, Status",
+      "Row turns red: =AND($D2<TODAY(),$E2<>\"Done\")",
+      "Summary tab: =COUNTIF(Tasks!E2:E,\"Done\") and =COUNTIF(Tasks!E2:E,\"Waiting\")",
+      "Filter view: Due This Week"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Link column: use a file smart chip or link to the related Drive file."
+    }
+   ],
+   "notes": "Let's put Parts 1 to 3 together with a task tracker for an e-commerce client. The columns are Task, Owner, Priority, Due Date, Status, Link and Notes. Freeze the header row and the Task column. Add dropdowns for Owner, Priority and Status so the values stay consistent. Add a conditional formatting rule with a custom formula so any row past its due date and not marked Done turns light red. On a Summary tab, use COUNTIF to show how many tasks are Done and how many are Waiting. Create a filter view called Due This Week for your own planning. In the Link column, insert a link or smart chip to the related Drive file, so nobody has to search for it. Protect the header row and the Summary tab. This one tracker, kept current every shift, can replace dozens of status messages between you and your client."
+  },
+  {
+   "layout": "section",
+   "kicker": "Google Workspace Mastery",
+   "title": "Part 4: Google Forms",
+   "blocks": [],
+   "notes": "Next, Google Forms. A form is the friendliest way to collect information from people outside the business: new client intake, customer feedback, event registrations, job applications, or requests from the client's own team. The magic is that every answer can flow straight into a Google Sheet, already organized in rows and columns, ready for the tracker skills you just learned. Open forms.google.com and start a blank form to follow along."
+  },
+  {
+   "layout": "content",
+   "kicker": "Google Forms",
+   "title": "Building an Intake Form",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Title and description: who it is for, how long it takes, what happens next",
+      "Ask only what you need; group questions into sections",
+      "Start with contact details, then the request, then scheduling",
+      "Customize the theme (palette icon) with the client's colour and header image",
+      "Preview (eye icon) and test it yourself before sharing"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Example: a coaching business intake form: name, email, phone, goals, budget range, preferred call times."
+    }
+   ],
+   "notes": "A good intake form feels short and clear to the person filling it in. Give it a title and a description that explains who it is for, roughly how long it takes, and what happens after they submit, for example: we will email you within one business day to book your call. Ask only for information the business will actually use; every extra question makes people more likely to give up. Order questions logically: contact details first, then what they need, then scheduling preferences. Use the palette icon to apply the client's brand colour and header image. Then click the eye icon to preview, and submit a test response yourself. A common mistake is copying every question from an old paper form, ending up with thirty questions. For a coaching business, six to eight questions are usually enough for a first contact."
+  },
+  {
+   "layout": "content",
+   "kicker": "Google Forms",
+   "title": "Question Types",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Text",
+       "text": "Short answer (name, email); Paragraph (describe your needs)."
+      },
+      {
+       "title": "Choice",
+       "text": "Multiple choice (one answer); Checkboxes (many); Dropdown (long lists)."
+      },
+      {
+       "title": "Scale and grid",
+       "text": "Linear scale, Rating, Multiple choice grid, Checkbox grid."
+      },
+      {
+       "title": "Other",
+       "text": "Date, Time, File upload (respondent must sign in to Google)."
+      }
+     ]
+    }
+   ],
+   "notes": "Choosing the right question type makes answers clean and easy to analyse. Short answer is for one line, like a name or email; Paragraph is for longer explanations. Multiple choice allows exactly one answer, Checkboxes allow several, and Dropdown keeps a long list, such as U.S. states, compact. Linear scale and Rating are useful for feedback, for example how satisfied are you, from 1 to 5. Grids ask the same question about several items. Date and Time give properly formatted dates in the response sheet. File upload lets people attach documents, but they must sign in to a Google account, and the files are saved to the form owner's Drive, so think about privacy before using it. A common mistake is using Short answer for something with fixed options, like the U.S. state, which gives you California, CA and Calif all in one column."
+  },
+  {
+   "layout": "content",
+   "kicker": "Google Forms",
+   "title": "Required Fields, Validation and Sections",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Toggle Required on questions you must have",
+      "Response validation (three-dot menu): email format, number range, text length",
+      "Add section to split a long form into pages",
+      "Go to section based on answer: skip questions that do not apply",
+      "Description text to explain why you ask sensitive questions"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Required is powerful. Make only the essentials required, or people abandon the form."
+    }
+   ],
+   "notes": "Required fields make sure you always get the essentials. Turn on the Required toggle at the bottom of a question, and the form will not submit without an answer. Response validation, in each question's three-dot menu, checks the format: for example, that an email looks like an email, or that a budget is a number. Sections split a long form into pages, which feels less overwhelming. With Go to section based on answer, on a multiple-choice question, people only see the questions that apply to them. For example, a real estate form can ask, are you buying or selling, and then show different questions for each. If you must ask something personal, add a short description explaining why. A common mistake is making every question required, which frustrates people and leads to fake answers like N/A or a single dot just to get through."
+  },
+  {
+   "layout": "content",
+   "kicker": "Google Forms",
+   "title": "Responses and the Linked Sheet",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Responses tab: summary charts and individual answers",
+      "Link to Sheets: creates a response sheet that fills automatically",
+      "Turn on email notifications for new responses",
+      "Settings: Collect email addresses, Limit to 1 response (requires sign-in), confirmation message",
+      "Add your own columns to the right of the response columns, not between them"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Treat the response tab as raw data. Build your tracker on another tab with formulas or filter views."
+    }
+   ],
+   "notes": "Once people start submitting, open the Responses tab to see summary charts and each individual response. Click Link to Sheets to create a spreadsheet that fills automatically with every new answer, one row per response, with a timestamp in the first column. From the Responses tab menu you can also turn on email notifications so the client or you know when a new lead arrives. In Settings you can collect email addresses, limit people to one response, which requires them to sign in, and write a friendly confirmation message. In the linked sheet, add your own working columns, such as Status and Assigned To, to the right of the form's columns. Never insert columns in the middle or rename the form columns, because new responses will not line up. Many VAs keep the response tab untouched and build the working tracker on a separate tab."
+  },
+  {
+   "layout": "section",
+   "kicker": "Google Workspace Mastery",
+   "title": "Part 5: Google Meet",
+   "blocks": [],
+   "notes": "Now let's move to Google Meet, Google's video meeting tool. As a VA you will schedule meetings, join calls with your client and their customers, share your screen to show your work, and often take notes and send the follow-up. You may also be the person who manages recordings and transcripts. Being calm and professional on video is part of how U.S. clients judge you, so we will finish this part with etiquette and note-taking habits."
+  },
+  {
+   "layout": "content",
+   "kicker": "Google Meet",
+   "title": "Scheduling and Joining",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "From Calendar: create an event, Add Google Meet video conferencing",
+      "From Gmail or meet.google.com: New meeting, then copy the link",
+      "Join: click the link or enter the meeting code; check camera and mic in the preview",
+      "Dial-in numbers may be available for phone joiners",
+      "Free accounts have time limits on group calls; business plans allow longer meetings"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Always schedule through Calendar so the link, time zone and guests are in one place."
+    }
+   ],
+   "notes": "The best way to schedule a Meet call is through Google Calendar, as you learned in VA Foundations 2. Create an event, add the guests, and click Add Google Meet video conferencing; the link is added to the invite automatically, and everyone sees the time in their own time zone. For an instant call, you can start a new meeting from meet.google.com or Gmail and share the link. To join, click the link or type the meeting code. Before entering, the preview screen lets you check your camera, microphone and speakers. Some meetings include dial-in numbers for people joining by phone. Free personal accounts have time limits on group calls, while business Workspace plans allow longer meetings, so check before scheduling a long workshop. A common mistake is sending a link in a chat message only, so the meeting never appears on the client's calendar."
+  },
+  {
+   "layout": "content",
+   "kicker": "Google Meet",
+   "title": "Presenting Your Screen",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Click the Share screen button, then choose a tab, a window or your entire screen",
+      "Share a single tab or window, not your whole screen",
+      "Close private tabs, chats and notifications first; turn on Do Not Disturb",
+      "Zoom in so small text is readable",
+      "Click Stop sharing when done"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Before sharing: would you be comfortable if the client saw everything on that screen?"
+    }
+   ],
+   "notes": "Screen sharing lets you show a document, a tracker or a website during a call. Click the Share screen button at the bottom of the Meet window and choose what to share. A single browser tab or a single window is safest, because only that content is shown. If you share your entire screen, everyone sees everything, including notifications, other clients' files and personal chats. Before sharing, close tabs you do not need, especially other clients' information, and turn on Do Not Disturb so message pop-ups do not appear. Zoom in on spreadsheets so text is readable for people on small laptops. When you finish, click Stop sharing. A common and embarrassing mistake is sharing the entire screen and showing a message from another client, which is also a confidentiality problem. Practise sharing once with your second account before an important call."
+  },
+  {
+   "layout": "content",
+   "kicker": "Google Meet",
+   "title": "Recording, Transcripts and Notes",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Recording and transcripts are available on many Google Workspace plans, not all",
+      "Find them under Activities or Meeting tools; recordings save to the organizer's Drive",
+      "Some plans offer automatic note-taking that creates a notes Doc",
+      "Captions can be turned on for anyone to read along"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Always get permission before recording. Some U.S. states require everyone's consent, and the client's rules come first."
+    }
+   ],
+   "notes": "Recording a meeting lets people who could not attend watch later, and transcripts turn speech into searchable text. These features are available on many paid Google Workspace plans but not on free accounts, so check what your client has. When available, you will find them in the Activities or meeting tools menu; recordings are saved to the meeting organizer's Drive, usually in a Meet Recordings folder, and the organizer gets an email with the link. Some plans also offer automatic note-taking that creates a summary document. Captions are a simple, widely available feature that helps when accents or audio quality make things hard to follow. The most important rule: always ask before recording, and announce it at the start. Laws about recording calls differ between U.S. states, and some require every participant's consent. Never record a call on your own initiative."
+  },
+  {
+   "layout": "content",
+   "kicker": "Google Meet",
+   "title": "Meeting Etiquette",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Join 2 to 3 minutes early; test audio and video",
+      "Quiet place, headset, neutral background or blur",
+      "Mute when not speaking",
+      "Camera on unless told otherwise; look at the camera when speaking",
+      "Use the client's time zone when you mention times",
+      "Raise hand or use chat to avoid talking over people",
+      "If your internet fails, rejoin quickly and message the client"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Have a backup: mobile data or a phone hotspot ready for brownouts."
+    }
+   ],
+   "notes": "How you show up on a call says a lot about your professionalism. Join a few minutes early so you can fix audio problems before the meeting starts. Use a headset with a microphone to reduce echo and background noise, and choose a quiet spot; use background blur if your space is busy. Mute yourself when you are not speaking, especially if there are roosters, traffic or family nearby. Keep your camera on unless the client prefers otherwise, and look at the camera, not at your own image, when you talk. Use the raise hand feature or the chat in larger calls. When you mention times or deadlines, use the client's U.S. time zone. Finally, have a backup internet plan, such as mobile data, and if you drop out, rejoin quickly and send a short message. A common mistake is eating or multitasking visibly on camera."
+  },
+  {
+   "layout": "content",
+   "kicker": "Google Meet",
+   "title": "Taking Notes and Following Up",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Before: open a notes Doc from your template, linked in the event",
+      "During: decisions, action items with owner and due date, open questions",
+      "After: send a recap within the same business day",
+      "Add action items to the task tracker or Google Tasks"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Recap format: Decisions / Action items (who, what, when) / Open questions / Next meeting date."
+    }
+   ],
+   "notes": "Good notes turn a meeting into results. Before the call, create a notes document from your template and attach it to the calendar event, so everyone can find it. During the call, do not try to write everything. Focus on three things: decisions made, action items with an owner and a due date, and questions still open. After the call, send a short recap by email the same business day for the client, while everyone still remembers. Use a simple format, like the one on the slide, and write dates in the U.S. style with the time zone. Then put the action items into your task tracker or Google Tasks, so nothing depends on memory. For example, after a call with a coaching client about a new program launch, your recap lists who writes the sales page, who sets up the form, and the launch date."
+  },
+  {
+   "layout": "section",
+   "kicker": "Google Workspace Mastery",
+   "title": "Part 6: Google Tasks and Keep",
+   "blocks": [],
+   "notes": "Finally, a short look at two small tools that help you stay organized: Google Tasks and Google Keep. Neither replaces a proper tracker for client work, but both are useful for personal to-do lists, quick reminders and capturing ideas. They are built into the side panel of Gmail, Calendar and Docs, so you can use them without leaving the tool you are working in."
+  },
+  {
+   "layout": "content",
+   "kicker": "Google Tasks and Keep",
+   "title": "Google Tasks and Keep",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Google Tasks",
+       "text": "To-do lists with due dates and repeats. Turn an email into a task from Gmail. Tasks with dates appear in Calendar."
+      },
+      {
+       "title": "Google Keep",
+       "text": "Quick notes and checklists with colours and labels. Can be shared. Good for ideas and drafts."
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      "Open both from the side panel in Gmail, Calendar, Docs and Sheets"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Do not store passwords or confidential client data in Keep or personal task lists."
+    }
+   ],
+   "notes": "Google Tasks is a simple to-do list. You can create lists, give tasks due dates and set them to repeat, such as send weekly report every Friday. In Gmail you can turn an email into a task, and the task keeps a link back to the email. Tasks with dates appear in Google Calendar, so your to-dos sit next to your meetings. Google Keep is like digital sticky notes: quick notes, checklists, colours and labels, and you can share a note with someone. Both open from the side panel in Gmail, Calendar, Docs and Sheets. Use Tasks for your own personal work list and Keep for ideas, drafts and checklists. For anything the client needs to see, use the shared tracker. And never store passwords or confidential client information in these tools; use the password manager and systems your client approves."
+  },
+  {
+   "layout": "content",
+   "kicker": "Google Workspace Mastery",
+   "title": "Practice Activity",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Build a lead system for a pretend U.S. coaching business, using your own Google account."
+    },
+    {
+     "type": "list",
+     "items": [
+      "Create an intake form: 6 to 8 questions, at least 3 types, 3 required, one section jump",
+      "Link it to a new sheet and submit 5 test responses",
+      "Add Status and Next Follow-Up columns with dropdowns and dates",
+      "Freeze the header; add a red overdue rule with a custom formula",
+      "Summary tab: COUNTIF by status and one XLOOKUP",
+      "Protect the Summary tab; create a filter view; schedule a Meet call with yourself"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Done when: a new form response appears in the sheet and overdue rows turn red on their own."
+    }
+   ],
+   "notes": "Time to build it yourself. Imagine a U.S. life coach wants a simple system for new inquiries. First, build a Google Form with six to eight questions, using at least three question types, at least three required questions and one section that appears only for certain answers. Second, link it to a new sheet and submit five test responses with different answers. Third, add your own Status and Next Follow-Up columns to the right, with a dropdown and dates; give one response a follow-up date in the past. Fourth, freeze the header and add a custom formula rule that turns overdue rows red. Fifth, create a Summary tab with COUNTIF by status and one XLOOKUP that finds a lead's email by name. Finally, protect the Summary tab, make a filter view and schedule a Meet call. You are done when a new test response appears automatically and the overdue row turns red."
+  },
+  {
+   "layout": "content",
+   "kicker": "Google Workspace Mastery",
+   "title": "Self-Check",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "1. Why should you avoid sorting a single selected column?",
+      "2. What is the difference between a filter and a filter view?",
+      "3. Write a formula that counts how many rows in G2:G say Won.",
+      "4. Why should a tracker's time zone match the client's?",
+      "5. Where should you add your own columns in a form response sheet?",
+      "6. What must you do before recording a Meet call?"
+     ]
+    }
+   ],
+   "notes": "Answer each question first, then compare. One: sorting one column reorders only that column, so the data in each row no longer matches; always select the whole range and use Sort range with a header row. Two: a filter changes what everyone sees, while a filter view is personal and does not affect other people using the sheet. Three: =COUNTIF(G2:G,\"Won\"). Four: TODAY and date rules use the sheet's time zone, and you work while the client sleeps, so a mismatch can mark tasks overdue too early or too late. Five: to the right of the form's columns, never between them, and do not rename the form columns. Six: get permission from the client and announce it to everyone, because some U.S. states require all participants to consent. Review any part where you missed an answer, then redo that step."
+  },
+  {
+   "layout": "content",
+   "kicker": "Google Workspace Mastery",
+   "title": "Key Takeaways",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "One row per item, one column per fact, no merged cells",
+      "Freeze headers, use dropdowns, flag exceptions with conditional formatting",
+      "Filter views on shared sheets; protect formulas and headers",
+      "COUNTIF, IF, TODAY and XLOOKUP cover most VA tracker needs",
+      "Forms feed sheets: add your columns to the right",
+      "Meet: schedule in Calendar, share one tab, get consent before recording",
+      "Recap every meeting with decisions and action items"
+     ]
+    }
+   ],
+   "notes": "Let's review. A good tracker has one row per item and one column per fact, with no merged cells, so it can be sorted and filtered safely. Freeze the header, use dropdowns so values are consistent, and let conditional formatting flag what is late. On shared sheets, use filter views and protect the cells that should not change. A small set of formulas, COUNTIF, IF, TODAY and XLOOKUP, plus joining text, covers most of what clients need. Google Forms collect clean information and feed it straight into a sheet. In Meet, schedule through Calendar, share a single tab, and never record without consent. Finally, send a clear recap after every meeting. Congratulations: you have completed the Google Workspace Mastery module. These tools are the daily foundation of your work as a VA."
+  },
+  {
+   "layout": "section",
+   "kicker": "Google Workspace Mastery",
+   "title": "Thank You",
+   "blocks": [],
+   "notes": "Thank you for completing VA Foundations 4: Sheets, Forms and Meet, and with it the whole Google Workspace Mastery module. You can now run a client's inbox and calendar, organize and share their files safely, build trackers and forms, and run professional online meetings. Keep your practice tracker, form and Drive folders; they make great examples to show future clients what you can do. Before moving on, finish the practice activity and the self-check, and revisit any part you found difficult. Well done."
+  }
+ ]
+}

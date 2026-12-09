@@ -126,7 +126,7 @@ function inspect(buf) {
     if (!st.tabs || !st.admin || st.track !== 'admin') fail(`an Admin should get both tracks, starting on the admin one: ${JSON.stringify(st)}`);
     if (await hidden(page, '#orPdf')) fail('an Admin has no ⬇ Download PDF button');
     pdf = await pdfOf(page);
-    if (pdf.name !== 'VA_Bootcamp_Blueprint_Trainer.pdf' || pdf.pages !== st.adminSlides + 1) fail(`the admin PDF: ${pdf.name}, ${pdf.pages} pages for ${st.adminSlides} slides`);
+    if (pdf.name !== 'VA_Bootcamp_Blueprint_Admin.pdf' || pdf.pages !== st.adminSlides + 1) fail(`the admin PDF: ${pdf.name}, ${pdf.pages} pages for ${st.adminSlides} slides`);
     const missing = st.adminTitles.map(t => t.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/[^\x00-\xff]/g, '').trim()).filter(t => !pdf.text.includes(t));
     if (missing.length) fail(`the admin PDF is missing slides: ${missing.join(' | ')}`);
     numbered(pdf, st.adminSlides, 'admin');

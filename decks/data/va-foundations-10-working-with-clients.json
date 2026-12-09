@@ -1,0 +1,806 @@
+{
+ "title": "VA Foundations 10: Working with Clients: Updates, Reports & Feedback",
+ "course": "VA Foundations",
+ "source": "tvc-original",
+ "track": "VA FOUNDATIONS",
+ "slides": [
+  {
+   "layout": "cover",
+   "kicker": "VA Foundations",
+   "title": "Working with Clients",
+   "subtitle": "Updates, Reports & Feedback",
+   "blocks": [],
+   "notes": "Welcome to VA Foundations 10, Working with Clients. Your skills get you hired, but how you work with your client day to day decides whether they keep you for months or for years. In this lesson, you will learn what to do in your first week with a new client, how to set clear expectations about hours and response times, and how to send start-of-day messages, end-of-day reports, and weekly summaries that make your client feel informed and in control. You will also learn how to ask good questions, handle feedback and mistakes, raise problems early, keep SOPs, and protect your boundaries when the work starts to grow beyond what was agreed. This lesson uses the writing skills from VA Foundations 7, so keep your template library close."
+  },
+  {
+   "layout": "content",
+   "kicker": "Working with Clients",
+   "title": "Objective",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "By the end of this lesson, you will be able to onboard with a new client smoothly, set clear expectations, and keep your client informed with daily and weekly reports."
+    },
+    {
+     "type": "callout",
+     "text": "You will also know how to ask good questions, handle feedback and mistakes, raise problems early, write SOPs, and manage scope creep while building a long-term relationship."
+    }
+   ],
+   "notes": "Here is the goal for this lesson. Many U.S. clients have never worked with a remote assistant before, and most of them are busy. They worry about one thing above all: \"Is the work getting done, and do I know what's happening?\" A VA who answers that question every day, without being asked, becomes very hard to replace. By the end of this lesson, you will have a full system for doing exactly that: an onboarding checklist, a working agreement, a start-of-day message, an end-of-day report, and a weekly summary. You will also learn the people skills that keep the relationship strong when things go wrong. A common mistake is thinking good work speaks for itself. In remote work, the client cannot see you working. Your updates make your good work visible."
+  },
+  {
+   "layout": "content",
+   "kicker": "Working with Clients",
+   "title": "Agenda",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "1. Onboarding with a New Client",
+      "2. Setting Expectations",
+      "3. Daily and Weekly Reporting",
+      "4. Questions, Feedback, and Mistakes",
+      "5. Writing and Keeping SOPs",
+      "6. Trust, Boundaries, and Scope Creep"
+     ]
+    }
+   ],
+   "notes": "Here is our path through this lesson. First, onboarding: the questions to ask, how to handle access to accounts safely, and how to learn existing processes. Second, setting expectations about working hours, overlap with U.S. time, and response times, and writing them down. Third, reporting: start-of-day messages, end-of-day or EOD reports, and weekly summaries, each with a sample you can copy. Fourth, how to ask good questions, receive feedback, own your mistakes, and raise problems early. Fifth, SOPs, or standard operating procedures: why they matter and how to write and maintain them. Sixth, how to build trust over the long term, set healthy boundaries, and handle scope creep politely. Every part ends with something practical you can use with your very first client."
+  },
+  {
+   "layout": "section",
+   "kicker": "Working with Clients",
+   "title": "Part 1: Onboarding with a New Client",
+   "blocks": [],
+   "notes": "Your first week with a new client sets the tone for the entire relationship. The client is watching closely, deciding whether they can trust you. You are learning their business, their tools, and their preferences all at once. In this part, you will learn what to ask, how to handle account access, and how to learn the client's existing processes, so your first week feels organized instead of overwhelming."
+  },
+  {
+   "layout": "content",
+   "kicker": "Working with Clients",
+   "title": "Why the First Week Matters",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "First impressions stick",
+       "text": "Clients decide early whether they can rely on you."
+      },
+      {
+       "title": "Questions are cheapest now",
+       "text": "Asking in week one is expected; asking the same thing in month three is not."
+      },
+      {
+       "title": "Habits start here",
+       "text": "The reporting and communication rhythm you set now becomes the norm."
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Goal for week one: understand the work, get the right access, and deliver a few small wins."
+    }
+   ],
+   "notes": "The first week is special for three reasons. First, impressions stick. If you are organized and responsive in week one, the client relaxes and starts handing you more work. Second, this is the best time to ask questions. Every client expects a new VA to have many questions in the beginning, so ask them now and write down the answers. If you ask the same basic question three months later, it looks like you were not paying attention. Third, the habits you start now become the normal way of working. If you send an EOD report from day one, the client will expect and value it. A good goal for week one is simple: understand the work, get the right access, and deliver a few small wins, like a cleaned-up inbox or an organized calendar."
+  },
+  {
+   "layout": "content",
+   "kicker": "Working with Clients",
+   "title": "Onboarding Questions: The Work",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "What are the top three tasks you want off your plate first?",
+      "What does \"done well\" look like for each task?",
+      "Which tasks are urgent, and which can wait?",
+      "Who else will I work with: staff, other VAs, vendors?",
+      "Which tools do you use for email, files, tasks, and chat?",
+      "Are there examples of past work I can follow?",
+      "What should I never do without asking you first?"
+     ]
+    }
+   ],
+   "notes": "Start your onboarding by asking about the work itself. Ask which three tasks the client most wants to hand over. This keeps you focused instead of trying to learn everything at once. Ask what \"done well\" looks like, because a coach and a lawyer may have very different standards for the same task, like a meeting summary. Ask about priorities and about the people you will work with. Ask which tools they use, so you can learn them quickly. Ask for examples of past work, like a previous report or email, so you can match their style. The last question is the most important: \"What should I never do without asking you first?\" For a law firm, that might be contacting opposing counsel. For an online store, it might be issuing refunds. Write every answer in your notes."
+  },
+  {
+   "layout": "content",
+   "kicker": "Working with Clients",
+   "title": "Onboarding Questions: Communication",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Where do you want quick questions: chat, text, or email?",
+      "How do you want daily updates: EOD report by email or chat?",
+      "What are your working hours and time zone?",
+      "What counts as urgent, and how should I reach you then?",
+      "Do you prefer short messages or detailed ones?",
+      "How do you like to give feedback?"
+     ]
+    }
+   ],
+   "notes": "Next, ask about communication. Every client is different, and guessing wrong creates friction. Ask where they want quick questions. Some clients love Slack; others only read email. Ask how and when they want your daily update. Ask about their working hours and time zone, so you know when they are reachable. Ask what counts as urgent and how to reach them in an emergency. For a real estate agent, an urgent issue might be a buyer's offer deadline; for a law firm, a court deadline. Ask whether they like short or detailed messages. And ask how they like to give feedback: in the moment, or saved for a weekly call. A common mistake is skipping these questions because you are nervous about taking up the client's time. These ten minutes save hours of confusion later."
+  },
+  {
+   "layout": "content",
+   "kicker": "Working with Clients",
+   "title": "Getting and Handling Access",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Ask for your own login or delegated access, not the owner's password",
+      "Store passwords only in the client's approved password manager",
+      "Use two-factor authentication when the account allows it",
+      "Keep a simple access list: tool, access level, date granted",
+      "Never save client logins in your personal browser or notes",
+      "When access ends, confirm it is removed"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Treat every login like a key to the client's office."
+    }
+   ],
+   "notes": "You will need access to the client's tools, and how you handle it builds or breaks trust. Whenever possible, ask for your own user account or delegated access, for example Gmail delegation or your own seat in their project tool, instead of the owner's personal password. That way, the client can see what you did and can remove your access cleanly. If they share passwords, use the password manager they approve, never a notebook or a chat message. Turn on two-factor authentication when the account offers it. Keep a simple list of what you have access to and when it was granted. When the engagement ends, confirm your access is removed. Your remote setup and security lesson goes deeper on protecting accounts. The mindset here is simple: every login is a key to the client's office."
+  },
+  {
+   "layout": "content",
+   "kicker": "Working with Clients",
+   "title": "Learning Existing Processes",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Ask: \"Do you have any SOPs, checklists, or recorded walkthroughs?\""
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "If SOPs exist",
+       "text": "Read them, follow them exactly at first, and note questions or gaps."
+      },
+      {
+       "title": "If nothing is written",
+       "text": "Ask the client to show you once on a screen-share or a recorded video, then write the SOP yourself."
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Your first contribution can be documenting how things are done."
+    }
+   ],
+   "notes": "Most businesses have some way of doing things, even if it lives only in the owner's head. In your first week, ask whether they have SOPs, which means standard operating procedures, or checklists, or recorded walkthroughs. If they do, read them carefully and follow them exactly at first, even if you think there is a faster way. Note any questions or gaps, and suggest improvements later, once you understand why things are done that way. If nothing is written down, which is very common in small businesses, ask the client to show you the task once on a screen-share, or to record a short video while they do it. Then you write the SOP. This is one of the most valuable things a new VA can do, and we will cover how in Part 5."
+  },
+  {
+   "layout": "section",
+   "kicker": "Working with Clients",
+   "title": "Part 2: Setting Expectations",
+   "blocks": [],
+   "notes": "Most client problems are not caused by bad work. They are caused by mismatched expectations. The client thought you would reply in five minutes; you thought an hour was fine. The client thought you worked until 6 PM their time; you logged off at 5. In this part, you will learn to agree on hours, overlap, and response times up front, and to write it all down in a short working agreement."
+  },
+  {
+   "layout": "content",
+   "kicker": "Working with Clients",
+   "title": "Working Hours and Overlap",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Your hours",
+       "text": "State them in the client's time zone: \"Mon-Fri, 9 AM - 5 PM ET (9 PM - 5 AM Manila).\""
+      },
+      {
+       "title": "Overlap window",
+       "text": "The hours you're both online for calls and quick questions."
+      },
+      {
+       "title": "Async work",
+       "text": "Tasks you complete while the client is offline, ready by their morning."
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Confirm how U.S. holidays, PH holidays, and daylight saving time changes are handled."
+    }
+   ],
+   "notes": "Start with hours. Always state your schedule in the client's time zone, with your local time in brackets, so there is no confusion. Then agree on the overlap window, the hours when you are both online. A law firm with lots of incoming calls may need you online for their full business day. A coach might only need two hours of overlap for quick questions, with the rest of your work done asynchronously while they sleep. Also discuss holidays. Will you work on Philippine holidays like Holy Week? Is the U.S. Thanksgiving a day off? And remember that most U.S. states change clocks for daylight saving time while the Philippines does not, so your local hours shift twice a year. Confirm in advance how you will handle that. Check every time difference with a time zone converter."
+  },
+  {
+   "layout": "content",
+   "kicker": "Working with Clients",
+   "title": "Response Times",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Chat during overlap hours: within 10 to 15 minutes",
+      "Email during your shift: within 1 to 2 hours",
+      "Messages received while you're offline: by the start of your next shift",
+      "Urgent issues: the agreed channel, like a call or text",
+      "Away from your desk: set a status or send a quick note"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "These are examples. Agree on your own numbers with each client."
+    }
+   ],
+   "notes": "Next, agree on response times. U.S. clients often expect fast replies to chat during working hours, so a common agreement is ten to fifteen minutes for chat and one to two hours for email. Messages that arrive while you are offline get answered at the start of your next shift. For real emergencies, agree on a specific channel, like a phone call or text. When you step away for a break, set your chat status to \"Away, back at 1:30 AM\" or send a quick note, so the client is not left waiting and wondering. The numbers on this slide are examples, not rules. What matters is that you and the client agree. A common mistake is replying instantly at all hours in the first week, which sets an expectation you cannot keep long term."
+  },
+  {
+   "layout": "content",
+   "kicker": "Working with Clients",
+   "title": "Write It Down: The Working Agreement",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "After your kickoff call, send a short email summarizing what you agreed:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "Hours, time zone, and overlap window",
+      "Communication channels and response times",
+      "Daily and weekly reporting format",
+      "Top priorities for the first two weeks",
+      "Tasks that always need approval",
+      "Holiday and outage plan"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "End with: \"Please let me know if I missed or misunderstood anything.\""
+    }
+   ],
+   "notes": "Conversations are easy to forget, so always put agreements in writing. After your kickoff call, send a short email titled something like \"Summary: how we'll work together.\" List your hours and overlap, the channels and response times, how you will report, the first priorities, the tasks that always need approval, and your plan for holidays and power or internet outages. End by inviting corrections. This simple email protects both of you. If there is confusion later, you can both look back at what was agreed. It also shows the client, from day one, that you are organized and professional. Save it in a pinned place, such as a client notes document. If your agency has its own agreement or contract, your summary should match it; never promise something that conflicts with the official terms."
+  },
+  {
+   "layout": "section",
+   "kicker": "Working with Clients",
+   "title": "Part 3: Daily and Weekly Reporting",
+   "blocks": [],
+   "notes": "Reporting is how your client sees your work. Because you are remote and often working while they sleep, they cannot see you being busy. Your start-of-day message, end-of-day report, and weekly summary fill that gap. In this part, you will learn what each one contains and see samples you can adapt. These are often the single biggest reason clients describe a VA as \"so reliable.\""
+  },
+  {
+   "layout": "content",
+   "kicker": "Working with Clients",
+   "title": "Start-of-Day Message",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "A short note when you log in, so the client knows you are online and what you are focusing on."
+    },
+    {
+     "type": "callout",
+     "text": "\"Hi Karen, I'm online. Today's focus: 1) confirm Thursday's consultations, 2) update the intake tracker, 3) draft the client newsletter. Anything you'd like me to prioritize?\""
+    },
+    {
+     "type": "list",
+     "items": [
+      "Keep it to 2 to 4 lines",
+      "List your top 3 priorities",
+      "Ask if anything has changed"
+     ]
+    }
+   ],
+   "notes": "The start-of-day message is short and simple. When you log in, let the client know you are online, share your top priorities for the shift, and give them a chance to change them. In the example, the VA lists three tasks and asks, \"Anything you'd like me to prioritize?\" That one question is powerful. If the client's day has changed, maybe an urgent document just came in, they can redirect you immediately instead of finding out you spent four hours on the wrong thing. Send it through the channel the client prefers, usually chat. Keep it to a few lines; this is not a report. A common mistake is skipping the start-of-day message when the client seems busy. Busy clients appreciate it most, because they can glance at it in five seconds and know everything is under control."
+  },
+  {
+   "layout": "content",
+   "kicker": "Working with Clients",
+   "title": "The End-of-Day (EOD) Report",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "A short summary sent at the end of every shift. It answers four questions:"
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Done",
+       "text": "What did you complete today?"
+      },
+      {
+       "title": "In progress",
+       "text": "What is still open, and when will it be done?"
+      },
+      {
+       "title": "Need from you",
+       "text": "What decisions, files, or approvals are you waiting on?"
+      },
+      {
+       "title": "Next shift",
+       "text": "What will you work on next?"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Send it at the same time every day, even on quiet days."
+    }
+   ],
+   "notes": "The end-of-day report, or EOD, is the most important habit in this lesson. At the end of every shift, send a short summary that answers four questions. What did you finish? What is still in progress, and when will it be done? What do you need from the client? And what is next? The \"need from you\" section is critical. When you finish at 5 AM Manila time, your client is often just finishing their workday in the U.S. If you clearly list what you need, they can answer before your next shift, and the work keeps moving. Send your EOD at the same time every day, even if the shift was quiet. Consistency builds trust. A common mistake is writing vague items like \"did emails.\" Be specific: \"Replied to 18 customer emails; 2 refund requests flagged for you.\""
+  },
+  {
+   "layout": "content",
+   "kicker": "Working with Clients",
+   "title": "Sample EOD Report",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "EOD - Tue, Mar 10 | Ana R."
+    },
+    {
+     "type": "list",
+     "items": [
+      "Done: Confirmed 4 consultations for Thu; added 6 new leads to the intake tracker; filed 22 documents into client folders",
+      "In progress: March newsletter draft (70% done, ready for review Wed)",
+      "Need from you: Approve the Garcia refund ($85) - customer asked twice",
+      "Blocked: Can't access the billing portal - login expired",
+      "Next shift: Finish newsletter, send appointment reminders"
+     ]
+    }
+   ],
+   "notes": "Here is a sample EOD report. Notice the clear title with the date and the VA's name, so the client can search for it later. The \"Done\" line uses specific numbers: four consultations, six leads, twenty-two documents. Numbers make your work visible and help both of you see patterns over time. \"In progress\" gives a percentage and a date. \"Need from you\" contains one clear, specific request with the amount and why it matters. \"Blocked\" tells the client about a problem they can fix, in this case an expired login. And \"Next shift\" shows that you have a plan. The whole report takes about five minutes to write and less than one minute to read. Save a copy in a shared document or folder too, so you build a running record of your work. Copy this format into your template library."
+  },
+  {
+   "layout": "content",
+   "kicker": "Working with Clients",
+   "title": "The Weekly Summary",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Sent at the end of your work week. Zooms out from daily tasks to results and patterns."
+    },
+    {
+     "type": "list",
+     "items": [
+      "Highlights: key results and completed projects",
+      "Numbers: volume of work, such as emails, leads, or orders handled",
+      "Open items: what carries over to next week",
+      "Issues or risks: anything the client should know about",
+      "Ideas: one small improvement you suggest",
+      "Next week: your top priorities"
+     ]
+    }
+   ],
+   "notes": "The weekly summary zooms out. While the EOD covers one shift, the weekly summary shows the bigger picture: what you achieved, how much work you handled, what is still open, any risks, and what is planned next. It is especially useful for clients who do not read every EOD. They can read one message on Friday and know exactly where things stand. The \"Ideas\" section is your chance to show initiative. For example: \"Many customers ask the same shipping question. I can draft a saved reply to save about an hour a week. Want me to?\" Small suggestions like this show that you care about their business, not just your task list. A common mistake is copying all five EODs into one long email. Summarize instead, and keep it to one screen."
+  },
+  {
+   "layout": "content",
+   "kicker": "Working with Clients",
+   "title": "Sample Weekly Summary",
+   "blocks": [
+    {
+     "type": "h",
+     "text": "Weekly summary - Mar 9-13 | Ana R."
+    },
+    {
+     "type": "list",
+     "items": [
+      "Highlights: March newsletter sent; intake tracker fully up to date",
+      "Numbers: 94 emails handled, 17 new leads logged, 12 consultations booked",
+      "Open: 3 leads waiting on callback times from you",
+      "Risk: Billing portal access still pending; invoices delayed 2 days",
+      "Idea: A saved reply for the top 3 FAQ emails",
+      "Next week: Q1 client survey, archive closed files"
+     ]
+    }
+   ],
+   "notes": "Here is a sample weekly summary for a small U.S. business. In just six lines, the client learns the main results, sees the volume of work in numbers, knows what is waiting on them, and is warned about a real risk, the delayed invoices caused by the access problem. There is also one improvement idea and a clear plan for next week. Notice that the risk is stated calmly and factually, with its impact. That is how you raise issues professionally: no drama, no blame, just the facts and what they mean. If you track your numbers in a simple spreadsheet each week, you will also be able to show growth over time, like \"leads logged per week up from 10 to 17 since January.\" That kind of evidence is valuable when you discuss a raise or ask for a reference."
+  },
+  {
+   "layout": "section",
+   "kicker": "Working with Clients",
+   "title": "Part 4: Questions, Feedback, and Mistakes",
+   "blocks": [],
+   "notes": "Even the best VAs get stuck, receive corrections, and make mistakes. What separates great VAs is how they handle these moments. In this part, you will learn to ask questions that are easy to answer, receive feedback without taking it personally, own your mistakes with a clear fix, and raise problems early, before they become emergencies. These moments feel uncomfortable at first, but each one is a chance to show the client you can be trusted."
+  },
+  {
+   "layout": "content",
+   "kicker": "Working with Clients",
+   "title": "Asking Good Questions",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Try first: check SOPs, past emails, and your notes for 10 to 15 minutes",
+      "Batch non-urgent questions into one message",
+      "Be specific: name the task, file, or customer",
+      "Show your thinking: \"I think it's A because...\"",
+      "Offer options so the client can answer quickly",
+      "Write down the answer so you only ask once"
+     ]
+    }
+   ],
+   "notes": "Asking questions is part of the job, but how you ask matters. First, try to find the answer yourself for a short time: check the SOPs, search old emails, and look at your notes. Second, batch non-urgent questions into one message instead of sending five separate pings. Third, be specific. \"How do I do the report?\" is hard to answer; \"For the weekly lead report, should I include leads that haven't replied yet?\" is easy. Fourth, show your thinking. When you say \"I think it's A because...,\" the client can simply confirm, and they see that you are thinking. Fifth, offer options. And finally, write down every answer in your notes or SOP, so you never ask the same thing twice. The opposite mistake also exists: not asking at all and guessing. When unsure, ask."
+  },
+  {
+   "layout": "content",
+   "kicker": "Working with Clients",
+   "title": "Weak vs. Strong Questions",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Weak",
+       "text": "\"What should I do with the email from the customer?\""
+      },
+      {
+       "title": "Strong",
+       "text": "\"A customer (order #4821) wants a refund 40 days after purchase. Our policy says 30 days. Should I A) decline politely using the policy template, or B) offer store credit? I suggest B since they're a repeat customer.\""
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "A strong question can be answered with one word: \"A\" or \"B\"."
+    }
+   ],
+   "notes": "Let's compare. The weak question forces the client to stop, open the email, read it, figure out the problem, and then decide. That might take ten minutes. The strong question gives everything the client needs in one message: which customer, what they want, what the policy says, two options, and a suggestion with a reason. The client can reply \"B\" in five seconds from their phone. That is the goal: a question that can be answered with one word. This is the same skill you learned in the question template in VA Foundations 7. Over time, as the client sees your suggestions are usually right, they will often tell you, \"Just go with your suggestion next time.\" That is how trust grows and how you earn more independence and more responsibility."
+  },
+  {
+   "layout": "content",
+   "kicker": "Working with Clients",
+   "title": "Handling Feedback",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Listen fully; don't interrupt or explain right away",
+      "Thank them: \"Thanks for pointing that out.\"",
+      "Clarify: \"Just to confirm, you'd like X instead of Y?\"",
+      "Apply it quickly and visibly",
+      "Update your notes or SOP so it sticks",
+      "Separate the work from your worth"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "U.S. feedback is often direct. Direct does not mean angry."
+    }
+   ],
+   "notes": "Feedback is a gift, even when it does not feel like one. Many U.S. clients give feedback very directly, like \"This is wrong. The dates need to be month first.\" To someone used to a softer style, that can feel harsh, but usually it is just efficient. Direct does not mean angry. When you receive feedback, listen fully without jumping to explain. Thank the client. Clarify if needed, by repeating back what you understood. Then apply the change quickly, and update your notes or SOP so it does not happen again. Remember that feedback is about the work, not about your worth as a person. A common mistake is going quiet or becoming overly apologetic after feedback. Clients prefer a short, positive reply like, \"Got it, thanks! I've updated it and changed the template too.\""
+  },
+  {
+   "layout": "content",
+   "kicker": "Working with Clients",
+   "title": "When You Make a Mistake",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "1. Tell them quickly",
+       "text": "Don't hide it or hope no one notices."
+      },
+      {
+       "title": "2. State the facts",
+       "text": "What happened and what it affected, in one or two lines."
+      },
+      {
+       "title": "3. Fix it",
+       "text": "Share what you've already done or propose a fix."
+      },
+      {
+       "title": "4. Prevent it",
+       "text": "Explain what you'll change so it doesn't happen again."
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Hidden mistakes destroy trust. Reported mistakes often build it."
+    }
+   ],
+   "notes": "Mistakes will happen. You might send an email to the wrong person, book a meeting at the wrong time, or enter a wrong number. What matters most is what you do next. First, tell the client quickly. A mistake the client discovers alone is far worse than one you report. Second, state the facts plainly. Third, fix what you can right away, or propose a fix if you need approval. Fourth, explain how you will prevent it, for example by adding a checklist step. You learned an apology email template in VA Foundations 7; use it here. A common mistake is hiding an error out of hiya, or embarrassment, and hoping it goes unnoticed. For a law firm, a hidden calendar mistake could mean a missed deadline. Reported quickly, most mistakes are fixable, and clients respect the honesty."
+  },
+  {
+   "layout": "content",
+   "kicker": "Working with Clients",
+   "title": "Raise Problems Early",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "A deadline is at risk: flag it the moment you see it, not on the due date",
+      "You're stuck on a task: say so after a reasonable attempt",
+      "You notice something odd: a strange invoice, an unhappy customer, a missed reply",
+      "Workload is too high: say so before quality drops",
+      "Planned absence or outage: give notice as early as possible"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Formula: \"Heads up: [issue]. Impact: [what's at risk]. Suggestion: [option].\""
+    }
+   ],
+   "notes": "Problems are like small fires: easy to put out early, and dangerous when ignored. Raise them as soon as you see them. If a deadline is at risk, say so the moment you know, not on the due date. If you are stuck, say so after a reasonable attempt instead of spending your whole shift struggling in silence. If you notice something unusual, like an invoice that looks wrong or a customer who seems very upset, mention it. If your workload is too high, speak up before quality drops. Use this simple formula: \"Heads up: the supplier hasn't sent the photos. Impact: the product launch on Friday may slip. Suggestion: I can launch with placeholder photos and swap them Monday.\" A common mistake is waiting until you have a perfect solution. Raise it early, even with a partial idea."
+  },
+  {
+   "layout": "section",
+   "kicker": "Working with Clients",
+   "title": "Part 5: Writing and Keeping SOPs",
+   "blocks": [],
+   "notes": "An SOP, or standard operating procedure, is a written, step-by-step guide for how a task is done. SOPs are one of the most valuable things a VA can create. They help you work consistently, help the client trust that tasks are done the same way every time, and make it easy for someone to cover for you. In this part, you will learn why SOPs matter, what goes into a good one, and how to keep them up to date."
+  },
+  {
+   "layout": "content",
+   "kicker": "Working with Clients",
+   "title": "Why SOPs Matter",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Consistency",
+       "text": "The task is done the same correct way every time."
+      },
+      {
+       "title": "Fewer questions",
+       "text": "You check the SOP instead of asking the client again."
+      },
+      {
+       "title": "Coverage",
+       "text": "Someone can cover for you during leave or an emergency."
+      },
+      {
+       "title": "Your value",
+       "text": "A client with clear SOPs built by you sees how much you improved their business."
+      }
+     ]
+    }
+   ],
+   "notes": "Why should you write SOPs? First, consistency: tasks are done correctly every time, even ones you only do once a month, like monthly invoicing, where it is easy to forget a step. Second, fewer questions: once a process is written, you check the document instead of interrupting the client. Third, coverage: if you get sick, take leave, or lose power for a day, another VA or the client can follow your SOP and keep things running. Fourth, SOPs show your value. When a client sees a folder of clear procedures that did not exist before you arrived, they understand that you have made their business more organized. A common misconception is that writing SOPs makes you replaceable. In reality, it shows you are a professional who builds systems, and clients want to keep people like that."
+  },
+  {
+   "layout": "content",
+   "kicker": "Working with Clients",
+   "title": "What Goes into a Good SOP",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Title and purpose: what the task is and why it matters",
+      "When: how often, and what triggers it",
+      "Tools and access needed",
+      "Numbered steps, one action per step",
+      "Screenshots or a short screen recording for tricky steps",
+      "Rules and exceptions: when to stop and ask",
+      "Owner and last-updated date"
+     ]
+    }
+   ],
+   "notes": "A good SOP is clear enough that someone new could follow it without asking you anything. Start with a title and a one-line purpose, like \"Weekly lead report: shows the client how many new leads came in and their status.\" Say when the task happens. List the tools and access needed. Then write numbered steps with one action each: \"3. Open the Leads sheet. 4. Filter the Date column for this week.\" Add screenshots or a short screen recording for steps that are hard to describe. Include rules and exceptions, such as \"If a lead mentions an emergency, message the client immediately.\" End with who owns the SOP and when it was last updated. In VA Foundations 6, you saw how AI can help you draft an SOP quickly; you still check every step yourself before sharing it."
+  },
+  {
+   "layout": "content",
+   "kicker": "Working with Clients",
+   "title": "Keeping SOPs Current",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Store all SOPs in one shared folder with a clear naming system",
+      "Update the SOP the same day a process changes",
+      "Add new answers and exceptions as you learn them",
+      "Review your SOPs once a quarter",
+      "Tell the client when you update an important SOP"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "An outdated SOP is worse than none: it teaches the wrong steps."
+    }
+   ],
+   "notes": "Writing an SOP is only half the job; keeping it current is the other half. Store all SOPs in one shared folder, for example a Google Drive folder called \"SOPs\" with names like \"SOP - Weekly Lead Report.\" Whenever the client changes a process, update the SOP the same day, while it is fresh. When the client answers a question or tells you about an exception, add it. Every few months, review your SOPs and fix anything outdated. When you change an important SOP, mention it in your EOD or weekly summary so the client knows. Here is why this matters: an outdated SOP is worse than no SOP, because it teaches the wrong steps with confidence. If someone covering for you follows an old version, mistakes will happen, and they will look like your mistakes."
+  },
+  {
+   "layout": "section",
+   "kicker": "Working with Clients",
+   "title": "Part 6: Trust, Boundaries, and Scope Creep",
+   "blocks": [],
+   "notes": "The best VA relationships last for years. They are built on trust that grows over time, combined with healthy boundaries that keep the work sustainable for you. In this final part, you will learn the habits that build long-term trust, how to set boundaries respectfully, and how to handle scope creep, when the work slowly grows beyond what you agreed, without damaging the relationship."
+  },
+  {
+   "layout": "content",
+   "kicker": "Working with Clients",
+   "title": "Building Trust Over Time",
+   "blocks": [
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Be predictable",
+       "text": "Same login time, same EOD time, same quality, every day."
+      },
+      {
+       "title": "Close every loop",
+       "text": "Every request gets a reply, a result, or a status."
+      },
+      {
+       "title": "Protect their information",
+       "text": "Confidentiality is part of every task, not a separate rule."
+      },
+      {
+       "title": "Anticipate",
+       "text": "Spot the next need: \"Your passport expires in May. Want me to book the renewal?\""
+      }
+     ]
+    }
+   ],
+   "notes": "Trust is built in small, repeated moments. Be predictable: log in at the same time, send your EOD at the same time, deliver the same quality. Predictable feels safe to a client. Close every loop, which means every request gets a clear outcome: done, in progress with a date, or blocked with a reason. Nothing should be left hanging. Protect their information in every task, from customer data to the owner's personal calendar. And anticipate. When you notice the next need before the client does, like a passport about to expire or a supplier contract up for renewal, and offer to handle it, you move from assistant to trusted partner. A common mistake is focusing only on big achievements. Clients usually trust you because of hundreds of small, reliable actions, not one impressive project."
+  },
+  {
+   "layout": "content",
+   "kicker": "Working with Clients",
+   "title": "Habits for a Long Relationship",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Ask for a short check-in every month or quarter: what's working, what to improve",
+      "Keep learning the client's business and industry",
+      "Suggest small improvements, one at a time",
+      "Celebrate their wins and remember key dates",
+      "Hand over cleanly when anything changes: notes, SOPs, passwords returned"
+     ]
+    }
+   ],
+   "notes": "Long relationships need a little maintenance. Ask for a regular check-in, maybe monthly at first and then quarterly, with two simple questions: what is working well, and what could I do better? Keep learning about the client's industry. If you support a real estate agent, learn how a home sale works step by step; if you support a law firm, consider the Legal VA Suites in this bootcamp. Suggest improvements one at a time, so you do not overwhelm the client. Celebrate their wins, like a big sale or a successful launch, with a short, genuine message. And if anything changes, such as you moving to a new role, hand over cleanly, with updated notes and SOPs. How you leave matters as much as how you start, because clients give references and referrals for years."
+  },
+  {
+   "layout": "content",
+   "kicker": "Working with Clients",
+   "title": "Setting Healthy Boundaries",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Work within your agreed hours; flag overtime before you do it",
+      "Agree on how true emergencies outside hours are handled",
+      "Take your breaks; a rested VA makes fewer mistakes",
+      "Keep personal messaging apps and work separate where possible",
+      "Say no to tasks that are unsafe, unethical, or outside your role"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Boundaries are not about doing less. They keep your work sustainable and your quality high."
+    }
+   ],
+   "notes": "Boundaries protect both you and your client. Work within your agreed hours, and if extra time is needed, flag it first so the client can approve it, especially if you are paid hourly. Agree on what happens with true emergencies outside your hours, so you are not expected to answer every message at noon while you sleep. Take your breaks; tired VAs make mistakes. Where possible, keep work communication in work tools instead of your personal messaging apps, so your rest time stays yours. And always say no to anything unsafe, unethical, or outside your role, like being asked to give legal advice or to share another person's private information. Boundaries are not about being difficult. They keep you healthy and your quality high, which is exactly what a client needs for a long relationship."
+  },
+  {
+   "layout": "content",
+   "kicker": "Working with Clients",
+   "title": "Scope Creep",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Scope creep is when the work slowly grows beyond what was agreed, without any change to hours, pay, or deadlines."
+    },
+    {
+     "type": "cards",
+     "items": [
+      {
+       "title": "Example",
+       "text": "Hired for inbox and calendar, you are now also doing social media, bookkeeping, and customer calls."
+      },
+      {
+       "title": "Why it hurts",
+       "text": "Quality drops, deadlines slip, you burn out, and the client is disappointed."
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Extra work is not the problem. Unspoken extra work is."
+    }
+   ],
+   "notes": "Scope creep is one of the most common challenges VAs face. It rarely happens all at once. It starts with a small favor: \"Could you also post this on Instagram?\" Then another, and another. Three months later, the VA hired for inbox and calendar management is also doing social media, bookkeeping, and customer calls, still in the same twenty hours a week. The result is predictable: quality drops, deadlines slip, the VA burns out, and the client is disappointed without understanding why. Here is the important point. Extra work is not bad. It is often a sign the client trusts you, and it can be a path to more hours and better pay. The problem is extra work nobody talks about. Your job is to name it politely and let the client decide."
+  },
+  {
+   "layout": "content",
+   "kicker": "Working with Clients",
+   "title": "Handling a Scope Creep Request",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "\"Happy to help with the Instagram posts! Just a heads-up: that's outside my current 20 hours, and adding it would push the weekly report to Monday. Would you like to:\""
+    },
+    {
+     "type": "list",
+     "items": [
+      "A) Add hours for social media",
+      "B) Swap it for a current task",
+      "C) Keep it as a one-time favor this week"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Stay positive, show the trade-off, offer options, let the client decide."
+    }
+   ],
+   "notes": "Here is how to handle it. Stay positive and show willingness: \"Happy to help.\" Then explain the trade-off calmly: the request is outside your current hours, and here is what it would affect. Then offer clear options: add hours, swap it for an existing task, or treat it as a one-time favor. The client stays in control, and you stay honest. This is the same pushback formula from VA Foundations 7. If you work through an agency, follow its process. Often the agency discusses scope and pay with the client, so loop them in. A common mistake is complaining about the extra work in your EOD after weeks of silently accepting it. That feels like an ambush to the client. Raise scope early, the first time it happens, in a friendly way."
+  },
+  {
+   "layout": "content",
+   "kicker": "Working with Clients",
+   "title": "Practice Activity: Your Client Toolkit",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Create a document called \"My Client Toolkit\" for an imaginary U.S. client of your choice. Include:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "1. Your onboarding question list (at least 10 questions)",
+      "2. A working agreement email with hours, overlap, channels, and response times",
+      "3. One start-of-day message and one EOD report for a realistic shift",
+      "4. A one-page SOP for a simple task, such as sending appointment reminders",
+      "5. A polite scope creep reply with three options"
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Done = all five parts, specific details and numbers, U.S. time zones included, saved in your portfolio folder."
+    }
+   ],
+   "notes": "Now it's your turn. Create a document called \"My Client Toolkit.\" Pick an imaginary U.S. client, for example a two-attorney law firm in Chicago, an online skincare store, or a real estate team in Texas. Then build the five parts on the slide. Write at least ten onboarding questions covering both the work and communication. Write the working agreement email you would send after a kickoff call, with hours in the client's time zone and your Manila time. Write a start-of-day message and a full EOD report with specific numbers. Write a one-page SOP for a simple task, with numbered steps and one exception rule. Finally, write a polite reply to a scope creep request. You are done when all five parts are complete, specific, proofread, and saved in your portfolio folder."
+  },
+  {
+   "layout": "content",
+   "kicker": "Working with Clients",
+   "title": "Self-Check",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "1. What is the most important onboarding question to ask about limits?",
+      "2. Why should you ask for your own login instead of the owner's password?",
+      "3. Name the four sections of an EOD report.",
+      "4. What makes a question easy for a client to answer?",
+      "5. What are the four steps for handling a mistake?",
+      "6. What is scope creep, and what three options can you offer?"
+     ]
+    }
+   ],
+   "notes": "Answer these on your own first, then check. One: \"What should I never do without asking you first?\" It tells you where your limits are. Two: your own login or delegated access lets the client see your activity, keeps their personal password private, and makes it easy to remove access later. Three: done, in progress, need from you, and next shift; you can also add a blocked line. Four: it is specific, shows your thinking, offers options with a suggestion, and can be answered with one word. Five: tell them quickly, state the facts, fix it, and explain how you will prevent it. Six: scope creep is when work grows beyond what was agreed without changing hours, pay, or deadlines; you can offer to add hours, swap it for a current task, or do it as a one-time favor."
+  },
+  {
+   "layout": "content",
+   "kicker": "Working with Clients",
+   "title": "Key Takeaways",
+   "blocks": [
+    {
+     "type": "list",
+     "items": [
+      "Use week one to ask questions, get proper access, and deliver small wins",
+      "Agree on hours, overlap, and response times, and put them in writing",
+      "Send a start-of-day message, a daily EOD, and a weekly summary",
+      "Ask specific questions with options; handle feedback and mistakes openly",
+      "Raise problems early with the issue, impact, and a suggestion",
+      "Write and maintain SOPs; protect boundaries; name scope creep early"
+     ]
+    }
+   ],
+   "notes": "Let's recap. Use your first week to ask the right questions, get access the safe way, learn existing processes, and deliver a few early wins. Set clear expectations about hours, overlap, and response times, and confirm them in a written working agreement. Make your work visible with a start-of-day message, an end-of-day report, and a weekly summary, sent consistently. Ask questions that are specific and easy to answer, receive feedback calmly, and own your mistakes with a fix and a prevention step. Raise problems early, before they become emergencies. Write SOPs and keep them current. Finally, build trust through small, reliable actions, protect your boundaries, and handle scope creep openly by offering options. Together, these habits turn a new client into a long-term working relationship."
+  },
+  {
+   "layout": "section",
+   "kicker": "Working with Clients",
+   "title": "Thank You",
+   "blocks": [],
+   "notes": "Thank you for completing VA Foundations 10, Working with Clients: Updates, Reports and Feedback. You now have a complete system for working with a U.S. client: an onboarding checklist, a working agreement, daily and weekly reports, a method for questions and feedback, SOPs, and a plan for boundaries and scope creep. Make sure your Client Toolkit is saved in your portfolio folder, since it shows future clients exactly how you work. When you are ready, continue to the next VA Foundations lesson. Remember: great clients stay with VAs who keep them informed."
+  }
+ ]
+}

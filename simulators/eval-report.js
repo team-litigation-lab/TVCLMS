@@ -11,13 +11,13 @@ const EvalReport = (function () {
     function html(r) {
         const ai = r.ai || {}, t = r.trainer || {};
         return `<div class="ev-rep">
-        <div class="ev-meta">${esc(when(r.submittedAt))} · automated check ${r.checkScore == null ? '—' : r.checkScore + '%'}${t.score != null ? ` · <b>trainer's score ${esc(t.score)}/100</b>` : ''}<br>Sent by ${esc(r.finalizedBy || 'your trainer')}, ${esc(when(r.finalizedAt))}</div>
+        <div class="ev-meta">${esc(when(r.submittedAt))} · automated check ${r.checkScore == null ? '—' : r.checkScore + '%'}${t.score != null ? ` · <b>reviewer's score ${esc(t.score)}/100</b>` : ''}<br>Sent by ${esc(r.finalizedBy || 'the reviewer')}, ${esc(when(r.finalizedAt))}</div>
         ${ai.summary ? `<p class="ev-sum">${esc(ai.summary)}</p>` : ''}
-        ${ai.error ? `<p class="ev-none">The AI review couldn't be written for this one; your trainer's feedback is below.</p>` : `
+        ${ai.error ? `<p class="ev-none">The AI review couldn't be written for this one; the reviewer's feedback is below.</p>` : `
         <h4>✅ Done correctly</h4>${list(ai.correct, 'ok')}
         <h4>🛠 Needs improvement</h4>${list(ai.improve, 'mid')}
         <h4>⚠️ Requirements missed</h4>${list(ai.missed, 'no')}`}
-        <h4>👤 Your trainer's feedback</h4>${t.notes ? `<p class="ev-notes">${text(t.notes)}</p>` : ''}${(t.points || []).length ? list(t.points, 'tr') : (t.notes ? '' : '<p class="ev-none">No written comments.</p>')}
+        <h4>👤 Reviewer's feedback</h4>${t.notes ? `<p class="ev-notes">${text(t.notes)}</p>` : ''}${(t.points || []).length ? list(t.points, 'tr') : (t.notes ? '' : '<p class="ev-none">No written comments.</p>')}
     </div>`;
     }
     function pdf(r, label, onError) {
@@ -36,11 +36,11 @@ const EvalReport = (function () {
         line('The Virtual Circle VA Bootcamp - Calendar Evaluation', 18, true, [20, 33, 61]);
         line(`${label || 'Standard Training'} - Google Calendar Sim`, 11, false, [68, 71, 70]); y += 6;
         line(`Trainee: ${r.name || ''}`, 10.5);
-        line(`Submitted: ${when(r.submittedAt)}   Sent: ${when(r.finalizedAt)} by ${r.finalizedBy || 'the trainer'}`, 10.5);
-        line(`Automated check: ${r.checkScore == null ? '-' : r.checkScore + '%'}${t.score != null ? `   Trainer's score: ${t.score}/100` : ''}`, 10.5);
+        line(`Submitted: ${when(r.submittedAt)}   Sent: ${when(r.finalizedAt)} by ${r.finalizedBy || 'the reviewer'}`, 10.5);
+        line(`Automated check: ${r.checkScore == null ? '-' : r.checkScore + '%'}${t.score != null ? `   Reviewer's score: ${t.score}/100` : ''}`, 10.5);
         if (ai.summary) { h('Summary'); line(ai.summary, 10.5); }
         if (!ai.error) { h('Done correctly'); bullets(ai.correct); h('Needs improvement'); bullets(ai.improve); h('Requirements missed'); bullets(ai.missed); }
-        h("Trainer's feedback"); if (t.notes) line(t.notes, 10.5); bullets(t.points || []);
+        h("Reviewer's feedback"); if (t.notes) line(t.notes, 10.5); bullets(t.points || []);
         const c = r.calendar && r.calendar.automatedCheck;
         if (c && (c.results || []).length) { h('Automated check, request by request'); c.results.forEach(x => { line(`${x.request}  (${x.points})${x.when ? ' - ' + x.when : ''}`, 10.5, true); bullets((x.missed || []).length ? x.missed.map(m => 'Missed: ' + m) : ['Everything checked was right.']); }); }
         doc.save(`Calendar_Evaluation_${ascii(r.name || 'trainee').replace(/\s+/g, '_')}_${String(r.finalizedAt || r.submittedAt).slice(0, 10)}.pdf`);
