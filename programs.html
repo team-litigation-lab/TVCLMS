@@ -666,6 +666,7 @@
 <link rel="stylesheet" href="/lessons.css">
 <script src="/lessons.js" defer></script>
 <script src="/checkout.js" defer></script>
+<script src="/promo.js" defer></script>
 </head>
 <body>
 <script>
@@ -1195,6 +1196,8 @@
         if (__ul || __ulLoading || !session || session.userType === 'Public') return;
         __ulLoading = true;
         try {
+            // 🎁 came through a referral link: link them to their referrer first, so their prices show the friend's 50% (promo.js)
+            if (window.VCPromo && session.userType === 'Trainee') await VCPromo.join();
             const [r] = await Promise.all([fetch('/api/unlocks', { credentials: 'include', cache: 'no-store' }).then(x => x.json()),
                 window.VCCheckout && session.userType === 'Trainee' ? VCCheckout.load(true) : null,
                 // 🎓 the trainee's certificates, one per completed Suite (functions/api/certificates.js)
@@ -1251,12 +1254,15 @@
                         ${g.items.map(t => `<option value="${escapeHtml(t.key)}"${t.key === __pick ? ' selected' : ''}>${escapeHtml(optText(t))}</option>`).join('')}
                     </select></label>`).join('')}
                 ${suiteCard(session)}
+                <div id="tp-refer"></div>
                 <button type="button" class="tp-digest dd-open" onclick="openDailyDigest()" aria-haspopup="dialog" title="Today's flash card: one a day, a few minutes of the legal industry">
                     <span class="dd-t">Your Daily Digest</span><span class="dd-c">Open</span></button>
             </aside>
             <section class="tp-detail" id="tp-detail" aria-live="polite"></section>`;
         renderPickDetail(session);
         loadUnlocks(session);
+        // 🤝 Refer & earn (promo.js), once the trainee's own prices are in
+        if (__ul && window.VCPromo && session && session.userType === 'Trainee') VCPromo.mount(document.getElementById('tp-refer'));
     }
     function renderPickDetail(session) {
         const box = document.getElementById('tp-detail'); if (!box) return;

@@ -1,5 +1,6 @@
 import { json, requireSession, logActivity, isMaster } from '../_utils.js';
 import { ensurePaywallTables, cleanPaymentUrl } from '../_paywall.js';
+import { ensurePromoTables, personalPrices, offerFor, launchState, promoTag, applyPct, onPaid, onRefund } from '../_promo.js';
 
 // 💰 /api/payments: the platform's payments and financials. Payment is per Suite (never per lesson / day): a subscriber pays
 // for one Suite or the Full Suite straight to the Master Account: GCash or bank transfer (QR) in pesos, Wise or PayPal in
@@ -12,6 +13,7 @@ import { ensurePaywallTables, cleanPaymentUrl } from '../_paywall.js';
 // (locked again). The Master Account can also record a payment taken another way (cash, bank) as Verified.
 //
 // GET                        → payment methods (masked for subscribers, in full for the Master Account), prices, own payments
+//                              (a trainee's prices are their own: after their best 🎁 promo offer, functions/_promo.js; listPrices = before it)
 // GET ?view=ledger  (Master) → + every payment and the summary (revenue by currency, today / this month / all time, by kind)
 // POST { action }:
 //   SUBMIT {item, method: GCash|Bank transfer|Wise|PayPal, reference, payerName}   a subscriber
@@ -23,7 +25,7 @@ import { ensurePaywallTables, cleanPaymentUrl } from '../_paywall.js';
 //                 paypal: {name, email, link, qr}, payeeName, paymentsNote}     Master
 export const DEFAULT_PAYEE = 'TVC Learning Suite';
 const CURRENCIES = ['PHP', 'USD'];
-const METHODS = ['GCash', 'Bank transfer', 'Wise', 'PayPal', 'PayMongo', 'Cash', 'Other'];
+const METHODS = ['GCash', 'Bank transfer', 'Wise', 'PayPal', 'PayMongo', 'Cash', 'Promo', 'Other'];
 // the ways a subscriber pays at checkout: the currency each takes and the fields it keeps
 const PAY = {
     gcash: { method: 'GCash', currency: 'PHP', fields: ['name', 'number', 'qr'] },
@@ -47,6 +49,7 @@ export async function ensureTables(db) {
     ]) await db.prepare(q).run();
     // (a prices table from before the original-price columns)
     for (const c of ['php_was', 'usd_was']) { try { await db.prepare(`ALTER TABLE prices ADD COLUMN ${c} INTEGER`).run(); } catch (e) { /* already there */ } }
+    await ensurePromoTables(db);
     tablesOk = true;
 }
 
@@ -147,7 +150,8 @@ export async function onRequestGet({ request, env }) {
         const [settings, prices, mine] = await Promise.all([settingsOf(db, isMaster(me)), pricesOf(db),
             db.prepare(`SELECT id, item, item_label, currency, amount, method, reference, status, note, submitted_at, decided_at FROM payments WHERE username = ? ORDER BY id DESC LIMIT 100`).bind(me.username).all()]);
         settings.online = !!env.PAYMONGO_SECRET_KEY;   // 🌐 pay on the website through PayMongo (functions/api/paymongo.js)
-        const out = { success: true, master: isMaster(me), settings, prices, mine: mine.results || [] };
+        const own = me.userType === 'Trainee' ? await personalPrices(db, me.username, prices) : prices;
+        const out = { success: true, master: isMaster(me), settings, prices: own, listPrices: prices, mine: mine.results || [] };
         if (new URL(request.url).searchParams.get('view') === 'ledger') {
             if (!isMaster(me)) return json({ success: false, error: 'The financials are for the Master Account only.' }, 403, noCache);
             const { results } = await db.prepare(`SELECT * FROM payments ORDER BY id DESC LIMIT 5000`).all();
@@ -176,8 +180,12 @@ export async function onRequestPost({ request, env }) {
             if (!mk || !ways[mk].ready) return json({ success: false, error: 'Choose one of the payment methods shown.' }, 400);
             const currency = PAY[mk].currency;
             const price = (await pricesOf(db))[body.item];
-            const amount = price && price[currency.toLowerCase()];
-            if (!amount) return json({ success: false, error: 'This Suite has no ' + (currency === 'PHP' ? 'peso' : 'dollar') + ' price yet. Please contact us.' }, 400);
+            const list = price && price[currency.toLowerCase()];
+            if (!list) return json({ success: false, error: 'This Suite has no ' + (currency === 'PHP' ? 'peso' : 'dollar') + ' price yet. Please contact us.' }, 400);
+            // 🎁 their best offer (functions/_promo.js); a free one is claimed on /api/promo, not paid for
+            const offer = await offerFor(db, me.username, body.item, await launchState(db));
+            if (offer && offer.pct >= 100) return json({ success: false, error: 'This Suite is free for you: claim it instead of paying.' }, 409);
+            const amount = applyPct(list, offer ? offer.pct : 0), promo = promoTag(offer);
             const reference = cleanReference(PAY[mk].method, body.reference);
             if (!reference) return json({ success: false, error: mk === 'gcash' ? 'Type the 13-digit GCash reference number from your receipt.' : 'Type the reference or transaction ID from your receipt.' }, 400);
             const dup = await db.prepare(`SELECT id FROM payments WHERE reference = ? AND status != 'Rejected'`).bind(reference).first();
@@ -185,9 +193,9 @@ export async function onRequestPost({ request, env }) {
             const open = await db.prepare(`SELECT id FROM payments WHERE username = ? AND item = ? AND status = 'Submitted'`).bind(me.username, body.item).first();
             if (open) return json({ success: false, error: 'Your payment for this Suite is already being confirmed.' }, 409);
             const payer = String(body.payerName || '').trim().slice(0, 80);
-            const r = await db.prepare(`INSERT INTO payments (username, item, item_label, currency, amount, method, reference, payer_name, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'Submitted')`)
-                .bind(me.username, body.item, info.label, currency, amount, PAY[mk].method, reference, payer).run();
-            await log('PAYMENT_SUBMITTED', { item: body.item, method: PAY[mk].method, currency, amount, reference });
+            const r = await db.prepare(`INSERT INTO payments (username, item, item_label, currency, amount, method, reference, payer_name, status, promo) VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'Submitted', ?)`)
+                .bind(me.username, body.item, info.label, currency, amount, PAY[mk].method, reference, payer, promo).run();
+            await log('PAYMENT_SUBMITTED', { item: body.item, method: PAY[mk].method, currency, amount, reference, promo });
             return json({ success: true, id: r && r.meta && r.meta.last_row_id, status: 'Submitted' });
         }
 
@@ -204,6 +212,8 @@ export async function onRequestPost({ request, env }) {
             const info = await itemInfo(db, p.item);
             if (info && action === 'VERIFY') await setAccess(db, info, p.username, 'Approved', me.username);
             if (info && action === 'REFUND') await setAccess(db, info, p.username, 'Revoked', me.username);
+            if (action === 'VERIFY') await onPaid(db, p);     // 🎁 its referral counts, its reward is used
+            if (action === 'REFUND') await onRefund(db, p);
             await log('PAYMENT_' + status.toUpperCase(), { id: p.id, username: p.username, item: p.item, currency: p.currency, amount: p.amount });
             return json({ success: true, status });
         }
@@ -222,9 +232,10 @@ export async function onRequestPost({ request, env }) {
             const reference = String(body.reference || '').trim().slice(0, 60) || null;
             if (reference && await db.prepare(`SELECT id FROM payments WHERE reference = ? AND status != 'Rejected'`).bind(reference).first())
                 return json({ success: false, error: 'That reference number was already used.' }, 409);
-            await db.prepare(`INSERT INTO payments (username, item, item_label, currency, amount, method, reference, status, note, decided_at, decided_by) VALUES (?, ?, ?, ?, ?, ?, ?, 'Verified', ?, datetime('now'), ?)`)
+            const ins = await db.prepare(`INSERT INTO payments (username, item, item_label, currency, amount, method, reference, status, note, decided_at, decided_by) VALUES (?, ?, ?, ?, ?, ?, ?, 'Verified', ?, datetime('now'), ?)`)
                 .bind(username, body.item, info.label, currency, amount, method, reference, String(body.note || '').trim().slice(0, 300) || null, me.username).run();
             await setAccess(db, info, username, 'Approved', me.username);
+            await onPaid(db, { id: ins && ins.meta && ins.meta.last_row_id, username, item: body.item, amount, promo: null });   // a referred client paying offline counts too
             await log('PAYMENT_RECORDED', { username, item: body.item, currency, amount, method });
             return json({ success: true });
         }

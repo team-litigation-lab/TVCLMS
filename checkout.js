@@ -3,6 +3,8 @@
 // 🌐 When PayMongo is set up (functions/api/paymongo.js), "Pay online" comes first: the subscriber pays on PayMongo's secure
 // page (GCash, Maya, card, GrabPay) and the Suite unlocks by itself, with nothing to type.
 // Account details are shown masked (the server never sends them in full). The Master Account verifies it and the Suite unlocks.
+// 🎁 A trainee's prices are their own (functions/_promo.js): after their best offer (a referral's 50% off, a referral reward, the
+// launch promo). A Suite that is free for them opens a "Claim it free" panel instead of the payment steps (promo.js VCPromo.claim).
 // window.VCCheckout = { load() → the payments data, priceOf(item), pendingFor(item), open(item, title, onDone) }
 (function () {
     if (window.VCCheckout) return;
@@ -23,7 +25,9 @@
     // the same, as HTML: a discounted price shows its original struck through (<s>₱499</s> ₱299)
     const was = (now, before, cur) => before && before > now ? `<s class="co-was">${money(before, cur)}</s> ` : '';
     const off = (now, before) => before && now && before > now ? `<span class="co-off">${Math.round((1 - now / before) * 100)}% off</span>` : '';
-    const labelHtml = (item) => { const p = priceOf(item); return p ? [p.php ? was(p.php, p.phpWas, 'PHP') + money(p.php, 'PHP') : '', p.usd ? was(p.usd, p.usdWas, 'USD') + money(p.usd, 'USD') : ''].filter(Boolean).join(' · ') : ''; };
+    const labelHtml = (item) => { const p = priceOf(item); if (p && p.free) return `${p.phpWas ? `<s class="co-was">${money(p.phpWas, 'PHP')}</s> ` : ''}Free 🎁`;
+        return p ? [p.php ? was(p.php, p.phpWas, 'PHP') + money(p.php, 'PHP') : '', p.usd ? was(p.usd, p.usdWas, 'USD') + money(p.usd, 'USD') : ''].filter(Boolean).join(' · ') : ''; };
+    const promoNote = (p) => p && p.promo ? `<p class="co-promo">🎁 ${esc(p.promo.label)}</p>` : '';
 
     const CSS = `
     #vc-co{position:fixed;inset:0;z-index:2147483000;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(15,27,77,.55);backdrop-filter:blur(6px)}
@@ -63,6 +67,7 @@
     .co-link{display:inline-block;margin-top:4px;padding:10px 16px;border-radius:999px;background:#0f1b4d;color:#fff;text-decoration:none;font-weight:800;font-size:14px}
     .co-msg{min-height:20px;margin:10px 0 0;font-size:13px;font-weight:700}.co-msg.bad{color:#b42318}.co-msg.good{color:#127a52}
     .co-fine{font-size:12px;color:var(--tvc-muted,#5b6178);margin:12px 0 0;line-height:1.5}
+    .co-promo{margin:0 0 12px;padding:8px 12px;border-radius:12px;background:#ecfdf3;color:#127a52;font-size:13px;font-weight:800}
     .co-done{text-align:center;padding:10px 0}.co-done b{display:block;font:800 20px var(--font-display,'Outfit',sans-serif);margin:8px 0}
     @media (max-width:480px){.co-gcash{flex-direction:column;text-align:center}.co-top h2{font-size:19px}}`;
 
@@ -99,7 +104,7 @@
     // 🌐 Pay online: off to PayMongo's checkout page; it sends the subscriber back to /paid.html, which unlocks the Suite
     function renderOnline() {
         const { title, cur } = current, p = priceOf(current.item) || {}, s = (data && data.settings) || {};
-        sheet.innerHTML = `<div class="co-panel">${top(title)}<div class="co-body">${curButtons(p, cur)}
+        sheet.innerHTML = `<div class="co-panel">${top(title)}<div class="co-body">${promoNote(p)}${curButtons(p, cur)}
             <div class="co-step"><span class="co-n">1</span><p>Pay <b>${money(p.php, 'PHP')}</b> on PayMongo's secure page with <b>GCash, Maya, a card or GrabPay</b>.</p></div>
             <div class="co-step"><span class="co-n">2</span><p>That's it. <b>${esc(title)}</b> unlocks by itself as soon as you've paid. Nothing to type.</p></div>
             <button type="button" class="co-go" id="co-go">Pay ${money(p.php, 'PHP')} securely &rarr;</button>
@@ -129,7 +134,7 @@
             : link ? `Pay exactly <b>${money(amount, cur)}</b> through the secure ${WAY_NAME[way]} link.` : `Send exactly <b>${money(amount, cur)}</b>.`;
         const refLabel = way === 'gcash' ? 'GCash reference number' : way === 'bank' ? 'Bank reference / transaction number' : WAY_NAME[way] + ' transaction ID';
         sheet.innerHTML = `<div class="co-panel">${top(title)}
-          <div class="co-body">${curButtons(p, cur)}
+          <div class="co-body">${promoNote(p)}${curButtons(p, cur)}
             <div class="co-step"><span class="co-n">1</span><p>${how}</p></div>
             <div class="co-gcash">${m.qr ? `<img src="${esc(m.qr)}" alt="${WAY_NAME[way]} QR code">` : ''}<dl>${rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl></div>
             ${link ? `<p style="margin:-4px 0 14px 38px"><a class="co-link" href="${esc(link)}" target="_blank" rel="noopener">Pay ${money(amount, cur)} with ${WAY_NAME[way]} &rarr;</a></p>` : ''}
@@ -164,11 +169,33 @@
         } catch (e) { msg.className = 'co-msg bad'; msg.textContent = e.message; btn.disabled = false; }
     }
 
+    // 🎁 a Suite that is free for this trainee: one button, no payment
+    function renderFree() {
+        const { title, item } = current, p = priceOf(item) || {};
+        sheet.innerHTML = `<div class="co-panel">${top(title)}<div class="co-body">${promoNote(p)}
+            <div class="co-done"><div style="font-size:40px">🎁</div><b>${esc(title)} is free for you</b>
+            <p class="co-fine" style="font-size:14px">${p.phpWas ? `Normally ${money(p.phpWas, 'PHP')}. ` : ''}Claim it now and it unlocks straight away, nothing to pay.</p></div>
+            <button type="button" class="co-go" id="co-go">Claim it free &rarr;</button><p class="co-msg" id="co-msg"></p></div></div>`;
+        sheet.querySelector('#co-go').onclick = async () => {
+            const btn = sheet.querySelector('#co-go'), msg = sheet.querySelector('#co-msg');
+            btn.disabled = true; msg.className = 'co-msg'; msg.textContent = 'Unlocking…';
+            try {
+                if (!window.VCPromo) throw new Error('Please reload the page and try again.');
+                await VCPromo.claim(item); await load(true);
+                sheet.querySelector('.co-body').innerHTML = `<div class="co-done"><div style="font-size:40px">✓</div><b>${esc(title)} is unlocked</b>
+                    <p class="co-fine" style="font-size:14px">Enjoy, at your own pace. Share your referral link to earn more free Suites.</p>
+                    <button type="button" class="co-go" style="margin-top:12px" onclick="VCCheckout.close()">Start learning</button></div>`;
+                if (typeof current.onDone === 'function') current.onDone();
+            } catch (e) { msg.className = 'co-msg bad'; msg.textContent = e.message; btn.disabled = false; await load(true); }
+        };
+    }
+
     async function open(item, title, onDone) {
         if (!sheet) build();
         await load();
         const p = priceOf(item);
         if (!p) { alert('This Suite has no price yet. Please contact us.'); return; }
+        if (p.free) { current = { item, title, onDone }; renderFree(); sheet.classList.add('open'); return; }
         const cur = p.php && ways('PHP').length ? 'PHP' : p.usd && ways('USD').length ? 'USD' : '';
         if (!cur) { alert('Payments are not set up yet. Please contact us.'); return; }
         current = { item, title, onDone, cur, way: ways(cur)[0] };

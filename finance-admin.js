@@ -9,7 +9,7 @@
     const when = (v) => { if (!v) return ''; const d = new Date(String(v).replace(' ', 'T') + 'Z'); return isNaN(d) ? esc(v) : d.toLocaleString([], { month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' }); };
     const users = () => { try { return typeof __usersCache !== 'undefined' && Array.isArray(__usersCache) ? __usersCache : []; } catch (e) { return []; } };
     const nameOf = (u) => { const x = users().find((r) => r.username === u); return x && x.fullName ? esc(x.fullName) + ' <span class="fi-muted">' + esc(u) + '</span>' : esc(u); };
-    let data = null, topics = [], lessons = [], filter = 'Submitted', search = '', tab = 'overview';
+    let data = null, promo = null, topics = [], lessons = [], filter = 'Submitted', search = '', tab = 'overview';
 
     const CSS = `
     #finance-panel{margin:0 0 26px}
@@ -167,14 +167,52 @@
           <p style="margin-top:16px"><button class="fi-btn gold" onclick="fiSettings()">Save payment details</button></p><div class="fi-msg" id="fi-s-msg"></div>`;
     }
 
+    // 🎁 the launch promo and referrals (functions/api/promo.js, rules in functions/_promo.js)
+    function promoTab() {
+        if (!promo) return '<p class="fi-note">Loading…</p>';
+        const l = promo.launch || {}, a = promo.admin || { claims: [], referrals: [], rewards: [] };
+        const ends = l.endsAt ? when(l.endsAt.replace('T', ' ').slice(0, 19)) : '';
+        const byRef = {}; a.referrals.forEach((r) => { const x = byRef[r.referrer] = byRef[r.referrer] || { joined: 0, paid: 0 }; x.joined++; if (r.paid_at) x.paid++; });
+        const top = Object.entries(byRef).sort((x, y) => y[1].paid - x[1].paid || y[1].joined - x[1].joined).slice(0, 50);
+        const rwOf = (u) => a.rewards.filter((r) => r.username === u).map((r) => (r.kind === 'free' ? 'Free' : '50%') + (r.used_at ? ' ✓used' : ' ready')).join(', ');
+        return `<div class="fi-kpis">
+            <div class="fi-kpi ${l.on ? 'hero' : ''}"><span>Launch promo</span><b>${l.on ? 'On' : l.started ? 'Ended' : 'Off'}</b>${l.on ? `<small class="fi-muted">ends ${ends}</small>` : ''}</div>
+            <div class="fi-kpi"><span>Free slots claimed</span><b>${l.claimed || 0} <small>/ ${l.slots || 20}</small></b></div>
+            <div class="fi-kpi"><span>Referred members</span><b>${a.referrals.length} <small>· ${a.referrals.filter((r) => r.paid_at).length} paid</small></b></div>
+            <div class="fi-kpi"><span>Rewards earned</span><b>${a.rewards.length} <small>· ${a.rewards.filter((r) => r.used_at).length} used</small></b></div></div>
+          <p class="fi-note">🚀 <b>Launch:</b> the VA Foundational Suite is free for the first ${l.slots || 20} trainees who claim it within ${l.days || 5} days of switching it on (whichever comes first). The landing page shows a banner while it runs.<br>
+            🤝 <b>Referrals:</b> every trainee has a link on their Suites page. A friend who joins with it gets 50% off their first Suite. For the referrer: 2 paying referrals = 50% off their next Suite, 5 = their next Suite free, then every 5 more = another free Suite. Free Suites show in the ledger as ₱0 "Promo" lines.</p>
+          <div class="fi-form">${l.on ? `<p><button class="fi-btn ghost" onclick="fiPromo('STOP')">Stop the launch promo now</button></p>`
+            : `<label>Free slots<input id="fi-pr-slots" type="number" min="1" max="10000" value="${esc(l.slots || 20)}"></label><label>Days<input id="fi-pr-days" type="number" min="1" max="365" value="${esc(l.days || 5)}"></label>
+               <p><button class="fi-btn gold" onclick="fiPromo('START')">🚀 Start the launch promo now</button></p>`}</div><div class="fi-msg" id="fi-pr-msg"></div>
+          <div class="fi-h">Free slots claimed (${a.claims.length})</div>
+          <div class="fi-scroll"><table class="fi-table"><thead><tr><th>Trainee</th><th>Claimed</th></tr></thead><tbody>${a.claims.map((c) => `<tr><td>${nameOf(c.username)}</td><td>${when(c.claimed_at)}</td></tr>`).join('') || '<tr><td colspan="2" class="fi-muted">None yet.</td></tr>'}</tbody></table></div>
+          <div class="fi-h">Top referrers</div>
+          <div class="fi-scroll"><table class="fi-table"><thead><tr><th>Referrer</th><th>Joined</th><th>Paying</th><th>Rewards</th></tr></thead><tbody>${top.map(([u, x]) => `<tr><td>${nameOf(u)}</td><td>${x.joined}</td><td><b>${x.paid}</b></td><td>${esc(rwOf(u))}</td></tr>`).join('') || '<tr><td colspan="4" class="fi-muted">No referrals yet.</td></tr>'}</tbody></table></div>`;
+    }
+    async function loadPromo() {
+        try { const d = await (await fetch('/api/promo?view=admin', { credentials: 'include', cache: 'no-store' })).json(); promo = d && d.success ? d : null; } catch (e) { promo = null; }
+        if (tab === 'promo') render();
+    }
+    window.fiPromo = async (action) => {
+        const body = { action };
+        if (action === 'START') { body.slots = document.getElementById('fi-pr-slots').value; body.days = document.getElementById('fi-pr-days').value;
+            if (!confirm(`Start the launch promo now? The VA Foundational Suite becomes free for the first ${body.slots} trainees to claim it in the next ${body.days} days.`)) return; }
+        else if (!confirm('Stop the launch promo now? No more free slots can be claimed (the ones claimed stay unlocked).')) return;
+        try { const r = await fetch('/api/promo', { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+            const out = await r.json().catch(() => ({})); if (!r.ok || !out.success) throw new Error(out.error || 'That did not work.');
+            await loadPromo(); say('fi-pr-msg', action === 'START' ? 'The launch promo is on.' : 'The launch promo is off.', true); }
+        catch (e) { say('fi-pr-msg', e.message); }
+    };
+
     function render() {
         const box = document.getElementById('finance-panel');
         if (!box) return;
         if (!data) { box.innerHTML = ''; return; }
-        const tabs = [['overview', 'Overview'], ['ledger', 'Ledger'], ['prices', 'Suite prices'], ['settings', 'Payment methods']];
+        const tabs = [['overview', 'Overview'], ['ledger', 'Ledger'], ['prices', 'Suite prices'], ['settings', 'Payment methods'], ['promo', '🎁 Promo']];
         box.innerHTML = `<div class="fi-wrap"><div class="fi-head"><div><h3>Financials</h3><p>GCash, bank, Wise and PayPal payments, verified by you. Master Account only.</p></div>
             <div class="fi-tabs">${tabs.map(([k, n]) => `<button type="button" aria-pressed="${k === tab}" onclick="fiTab('${k}')">${n}${k === 'overview' && data.summary.pending ? ` (${data.summary.pending})` : ''}</button>`).join('')}</div></div>
-          <div class="fi-body">${{ overview, ledger, prices, settings }[tab]()}</div></div>`;
+          <div class="fi-body">${{ overview, ledger, prices, settings, promo: promoTab }[tab]()}</div></div>`;
         document.querySelectorAll('#finance-panel input[data-qr]').forEach((f) => f.onchange = () => readQr(f.dataset.qr, f.files[0]));
     }
 
@@ -206,7 +244,7 @@
             if (!r || !r.success) { data = null; box.innerHTML = ''; return; }   // not the Master Account: nothing to show
             if (t && t.success) topics = (t.topics || []).filter((x) => !['FLASH CARDS', 'HANDOUTS'].includes(x.key));
             if (idx) lessons = (Array.isArray(idx) ? idx : []).slice().sort((a, b) => String(a.title).localeCompare(String(b.title), undefined, { numeric: true }));
-            data = r; render();
+            data = r; render(); loadPromo();
         } catch (e) { box.innerHTML = '<p class="fi-msg bad">' + esc(e.message) + '</p>'; }
     }
 
