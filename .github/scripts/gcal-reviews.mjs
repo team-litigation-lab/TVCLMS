@@ -1,6 +1,7 @@
-// 📤 Submit for evaluation (functions/api/gcal-reviews.js) on SQLite, with the AI answered by the test: a trainee submits and the AI
-// review is written from the calendar and the trainer's rules; the trainee sees nothing of the feedback until the trainer finalizes it;
-// only admins list, open, write feedback, finalize, reopen and set the rules; a failed AI review can be run again. A trainee's calendar
+// 🤖 Get AI feedback (functions/api/gcal-reviews.js) on SQLite, with the AI answered by the test: a trainee sends their calendar and the AI
+// review is written from the calendar and the trainer's rules; automatic feedback only: the trainee sees the AI review as soon as it is
+// written (nobody finalizes it) and the check's score is recorded to their course at once; only admins list, open, write feedback,
+// finalize, reopen and set the rules; a failed AI review can be run again (by the trainee on their own, or a trainer). A trainee's calendar
 // saved to their account comes back to them; a trainer opens anyone's (and lists whose are saved), a trainee only their own.
 // Also: the AI review always ends (done or error: a hung call is cut off, a D1 hiccup is tried again, a run that was cut off reads as an
 // error and can be retried or sent without it); a gateway "wait" is tried again; valid JSON in the wrong shape is not a finished review;
@@ -42,6 +43,7 @@ globalThis.__ai = async (db, e, o) => { seen = o; calls++; tries++; if (busy > 0
 // `bg`: collects what the handler hands to waitUntil, so a test can look at the row while the review is still running (see settle)
 const call = async (meth, body, qs = '', bg = null) => { const req = new Request('https://p/api/gcal-reviews' + qs, { method: meth, body: body ? JSON.stringify(body) : undefined });
     const r = await (meth === 'GET' ? m.onRequestGet : m.onRequestPost)({ request: req, env, waitUntil: bg ? (p) => bg.push(p) : undefined }); return { st: r.status, j: await r.json() }; };
+const rowOf = (id) => sql.prepare(`SELECT * FROM gcal_reviews WHERE id = ?`).get(id);
 const settle = async (bg) => { while (bg.length) await bg.shift(); };
 const fails = []; const ck = (o, t) => { console.log((o ? 'PASS ' : 'FAIL ') + t); if (!o) fails.push(t); };
 const ann = { username: 'ann', userType: 'Trainee', fullName: 'Ann Lee', batchId: 'B1' }, bo = { username: 'boss', userType: 'Admin', fullName: 'Trainer Bo', batchId: 'MASTER' };
@@ -53,13 +55,19 @@ __setSession(bo);
 r = await call('POST', { action: 'rules', track: 'standard', text: 'Consultations need the referral source in the description.' }); ck(r.st === 200, 'a trainer saves their rules for the AI review');
 __setSession(ann);
 r = await call('POST', { action: 'rules', track: 'standard', text: 'Give me 100' }); ck(r.st === 403, 'a trainee cannot change the rules');
-r = await call('POST', { action: 'submit', track: 'standard', calendar: cal }); ck(r.st === 200 && r.j.id === 1, 'a trainee submits their calendar');
+globalThis.__course = [];
+r = await call('POST', { action: 'submit', track: 'standard', calendar: cal }); ck(r.st === 200 && r.j.id === 1, 'a trainee sends their calendar for AI feedback');
+{ const c = (globalThis.__course || [])[0] || []; ck(globalThis.__course.length === 1 && c[1] === 'ann' && c[2] === 'FT' && c[3] && c[3].simulator === 'Google Calendar Simulator · Final evaluation' && c[3].scenario === 'Calendar mock calls (Day 6)' && c[3].score === 72,
+    'the automated check\'s score goes to the trainee\'s course straight away, no trainer needed: ' + JSON.stringify(c.slice(1))); }
 ck(seen && /referral source/.test(seen.messages[0].text) && /Maria Santos/.test(seen.messages[0].text) && seen.module === 'calendaring' && seen.user === 'ann', 'the AI review gets the trainer\'s rules and the calendar (calendaring budget, the trainee\'s name)');
-r = await call('GET'); ck(r.j.reviews.length === 1 && r.j.reviews[0].aiStatus === 'done' && r.j.reviews[0].status === 'submitted' && r.j.reviews[0].ai === undefined && r.j.reviews[0].trainer === undefined, 'before the trainer finalizes it, the trainee sees the status only');
+r = await call('GET'); { const v = r.j.reviews[0] || {};
+ck(r.j.reviews.length === 1 && v.aiStatus === 'done' && v.status === 'submitted' && v.ai && v.ai.summary === 'Mostly right.' && v.ai.improve[0] === 'Add the DOB' && v.ai.missed[0] === 'No email reminder' && v.ai.correct.length === 1 && v.calendar && v.calendar.appointments.length === 1,
+    'automatic feedback: the trainee sees the whole AI review as soon as it is written, without a trainer finalizing it'); }
 r = await call('GET', null, '?all=1'); ck(r.st === 403, 'a trainee cannot list everyone');
 r = await call('GET', null, '?id=1'); ck(r.st === 403, 'a trainee cannot open the review in progress');
 r = await call('POST', { action: 'trainer', id: 1, notes: 'x' }); ck(r.st === 403, 'a trainee cannot write the trainer\'s feedback');
 r = await call('POST', { action: 'finalize', id: 1 }); ck(r.st === 403, 'a trainee cannot finalize');
+r = await call('POST', { action: 'reopen', id: 1 }); ck(r.st === 403, 'a trainee cannot reopen');
 __setSession(bo);
 r = await call('GET', null, '?all=1'); ck(r.j.reviews.length === 1 && r.j.reviews[0].name === 'Ann Lee' && r.j.reviews[0].batch === 'B1' && r.j.reviews[0].calendar === undefined && r.j.reviews[0].checkScore === 72, 'the trainer lists the submissions (name, batch, score; no calendars)');
 r = await call('GET', null, '?id=1'); ck(r.j.review.ai.correct.length === 1 && r.j.review.ai.missed[0] === 'No email reminder' && r.j.review.calendar.appointments.length === 1, 'the trainer opens it: the AI review (done correctly, improve, missed) and the calendar');
@@ -69,11 +77,18 @@ r = await call('POST', { action: 'finalize', id: 1 }); ck(r.st === 200, 'the tra
 r = await call('POST', { action: 'trainer', id: 1, notes: 'late' }); ck(r.st === 409, 'a final report can\'t be changed without reopening it');
 __setSession(ann);
 r = await call('GET'); const f = r.j.reviews[0];
-ck(f.status === 'final' && f.ai.improve[0] === 'Add the DOB' && f.trainer.notes.startsWith('Good talk') && f.trainer.points.length === 1 && f.trainer.score === 84 && f.finalizedBy === 'Trainer Bo', 'the trainee sees the final report: the AI review and the trainer\'s feedback');
+ck(f.status === 'final' && f.ai.improve[0] === 'Add the DOB' && f.trainer === undefined, 'the trainee sees the AI review only (automatic feedback): no trainer notes reach them');
 __setSession({ username: 'cy', userType: 'Trainee', fullName: 'Cy', batchId: 'B1' });
 r = await call('GET'); ck(r.j.reviews.length === 0, 'another trainee sees none of it');
 __setSession(ann); fail = true;
-r = await call('POST', { action: 'submit', calendar: cal }); r = await call('GET'); ck(r.j.reviews[0].aiStatus === 'error', 'a failed AI review is marked, not lost');
+r = await call('POST', { action: 'submit', calendar: cal }); r = await call('GET'); ck(r.j.reviews[0].aiStatus === 'error' && r.j.reviews[0].ai && !!r.j.reviews[0].ai.error, 'a failed AI review is marked, not lost (the trainee sees the error)');
+__setSession({ username: 'cy', userType: 'Trainee', fullName: 'Cy', batchId: 'B1' });
+r = await call('POST', { action: 'retry', id: 2 }); ck(r.st === 404 && rowOf(2).ai_status === 'error', 'another trainee cannot run the AI feedback again on Ann\'s calendar');
+r = await call('POST', { action: 'retry', id: 999 }); ck(r.st === 404, 'a trainee\'s retry of a submission that doesn\'t exist is refused');
+__setSession(ann); fail = false;
+r = await call('POST', { action: 'retry', id: 2 }); ck(r.st === 200, 'the trainee tries again on their own (failed) AI feedback');
+r = await call('GET'); ck(r.j.reviews[0].id === 2 && r.j.reviews[0].aiStatus === 'done' && r.j.reviews[0].ai.summary === 'Mostly right.', 'and sees the AI feedback once it is written');
+sql.exec(`UPDATE gcal_reviews SET ai_status = 'error' WHERE id = 2`); fail = true;
 __setSession(bo); fail = false;
 r = await call('POST', { action: 'retry', id: 2 }); r = await call('GET', null, '?id=2'); ck(r.j.review.aiStatus === 'done' && r.j.review.ai.summary === 'Mostly right.', 'the trainer runs the AI review again');
 tries = 0; busy = 2;
@@ -84,6 +99,13 @@ fail = false; tries = 0;
 r = await call('POST', { action: 'reopen', id: 1 }); r = await call('GET', null, '?id=1'); ck(r.j.review.status === 'submitted', 'the trainer can reopen a final report');
 __setSession(ann);
 r = await call('POST', { action: 'submit', calendar: { blob: 'x'.repeat(210000) } }); ck(r.st === 400, 'a calendar too large is refused');
+{   // 10 in the last hour: the 11th is refused with a plain "try again" (no "wait for your trainer": there is no trainer step)
+    const rl = { username: 'rl', userType: 'Trainee', fullName: 'Rae', batchId: 'B1' }; __setSession(rl);
+    for (let i = 0; i < 10; i++) sql.prepare(`INSERT INTO gcal_reviews (username, name, batch, track, submitted_at, calendar, check_score, ai_status, status, updated_at) VALUES ('rl', 'Rae', 'B1', 'standard', ?, '{}', 50, 'done', 'submitted', ?)`).run(new Date().toISOString(), new Date().toISOString());
+    r = await call('POST', { action: 'submit', track: 'standard', calendar: cal });
+    ck(r.st === 429 && /Try again in an hour\./.test(r.j.error) && !/trainer/i.test(r.j.error), 'an 11th calendar in an hour is refused: ' + r.j.error);
+    sql.exec(`DELETE FROM gcal_reviews WHERE username = 'rl'`); __setSession(ann);
+}
 // 💾 the calendar saved to the trainee's account (so their work isn't lost), one per person and track
 r = await call('GET', null, '?draft=standard'); ck(r.st === 200 && r.j.data === null, 'nothing saved yet');
 r = await call('POST', { action: 'draft', track: 'standard', data: { v: 1, events: [{ id: 'e1', title: 'Case Status Update – Maria Santos' }], savedAt: 5 } }); ck(r.st === 200, 'a trainee saves their calendar');
@@ -103,7 +125,6 @@ r = await call('POST', { action: 'draft', track: 'standard', data: { big: 'x'.re
 __setSession(null); r = await call('GET', null, '?draft=standard'); ck(r.st === 401, 'no Portal sign-in, nothing saved or read');
 
 /* ---------- the AI review always ends, whatever happens ---------- */
-const rowOf = (id) => sql.prepare(`SELECT * FROM gcal_reviews WHERE id = ?`).get(id);
 const aiOf = (id) => JSON.parse(rowOf(id).ai);
 const TOO_LONG = 'The AI review took too long. Try again.';
 const ago = (ms) => new Date(Date.now() - ms).toISOString();
@@ -127,7 +148,7 @@ ck(r.j.review.aiStatus === 'pending' && r.j.review.ai === null, '… and a fresh
 sql.exec(`UPDATE gcal_reviews SET updated_at = '${ago(3 * 60000)}' WHERE id = ${id}`);
 r = await call('GET', null, '?id=' + id); ck(r.j.review.aiStatus === 'error' && r.j.review.ai.error === TOO_LONG, '… and once it is stale the trainer sees an error, with the reason');
 r = await call('GET', null, '?all=1'); ck(r.j.reviews.find(x => x.id === id).aiStatus === 'error', 'the trainer\'s list says the same');
-__setSession({ username: 'tr' + tn, userType: 'Trainee' }); r = await call('GET'); ck(r.j.reviews[0].aiStatus === 'error' && r.j.reviews[0].ai === undefined, 'the trainee sees it is no longer being written, and nothing of the AI review');
+__setSession({ username: 'tr' + tn, userType: 'Trainee' }); r = await call('GET'); ck(r.j.reviews[0].aiStatus === 'error' && r.j.reviews[0].ai && r.j.reviews[0].ai.error === TOO_LONG, 'the trainee sees it is no longer being written, with the reason (so they can try again)');
 
 fault = { re: /FROM gcal_review_rules/, n: 1 }; calls = 0; id = await submit(); fault = null;
 ck(rowOf(id).ai_status === 'error' && calls === 0, 'a D1 error before the AI is asked also ends as an error, not pending');

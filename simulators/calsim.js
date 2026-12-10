@@ -5,9 +5,8 @@
      • The week is a Monday to Friday grid in 15-minute steps (Eastern Time). The attorney's fixed events are locked. The brief lists
        the tasks to put on the calendar; the trainee builds their own calendar: drag on an empty part of the week to add an event,
        drag an event to move it, drag its bottom edge to resize it, double-click to rename it, ✕ to delete it.
-     • 💾 Save changes, 🤖 Run automated review (the attorney's rules, scored out of 100, with what to fix) and 📤 Submit calendar to
-       my trainer. A trainer opens a submission under 📅 Calendar Scores, sees the week and its automated review, and adds manual
-       feedback: a score out of 100, an overall comment and a comment on each task, which the trainee sees on this page.
+     • 💾 Save changes and 🤖 Run automated review (the attorney's rules, scored out of 100, with what to fix). Automatic feedback
+       only: there is no submit step and nobody reviews it; each run's score is kept in the trainee's record.
      • The record is kept per person on the Portal (functions/api/calsim.js); the reviews can only be written by an admin.
      • This is the same simulator the Standard program had (js/ft-calendar.js there). The page's host (calsim.html) sets
        window.CalSimHost = {me:{username, name, batch, admin}, root, page} before this file loads.
@@ -126,10 +125,6 @@ function tasksHTML(){
     <p class="cs-hint">Put each of these on the week as an event, named after the task, with a description. Drag on an empty part of the calendar to add one.</p>
     ${s.tasks.map(r => `<div class="cs-task"><b>${e(r.title)}</b><span class="cs-dur">${r.dur} min</span>${(r.needs || {}).meet ? '<span class="cs-dur cs-chip">📹 Google Meet</span>' : ""}${(r.needs || {}).remind ? '<span class="cs-dur cs-chip">🔔 Reminder</span>' : ""}<p>${e(r.note)}</p></div>`).join("")}</div>`;
 }
-function reviewBox(r){
-  const tn = r && r.tasks ? Object.keys(r.tasks).filter(k => r.tasks[k]) : [];
-  return r ? `<div class="cs-review"><b>👤 Review feedback: ${e(r.score)} / 100</b>${r.comment ? `<p>${e(r.comment).replace(/\n/g, "<br>")}</p>` : ""}${tn.length ? `<ul>${tn.map(k => { const t = scn().tasks.concat(C.SCENARIOS.flatMap(q => q.tasks)).find(q => q.id === k); return `<li><b>${e(t ? t.title : k)}:</b> ${e(r.tasks[k])}</li>`; }).join("")}</ul>` : ""}</div>` : "";
-}
 // The automated review's panel (also used on the trainer's screen). `notes`: the trainer's comment on each task, if any.
 function reviewHTML(g, notes){
   notes = notes || {};
@@ -138,16 +133,16 @@ function reviewHTML(g, notes){
       ${i.perfect ? "" : `<ul>${i.checks.filter(c => !c.ok).map(c => `<li><b>${e(c.label)}:</b> ${e(c.why)}</li>`).join("")}</ul>`}${notes[i.id] ? `<div class="cs-tnote">👤 ${e(notes[i.id])}</div>` : ""}</div>`).join("")}
     ${g.extras.filter(x => x.why.length).length ? `<div class="cs-item bad"><div class="cs-item-hd">⚠ <b>Other events with problems</b></div><ul>${g.extras.filter(x => x.why.length).map(x => `<li><b>${e(x.title)}</b> (${C.DAYS[x.day].slice(0, 3)} ${hh(x.start)}): ${e(x.why.join("; "))}</li>`).join("")}</ul></div>` : ""}</div>`;
 }
-function resultHTML(){ return S.result ? reviewHTML(S.result) + `<p class="cs-hint">Fix what’s marked, then run the review again. Submit when you’re happy with it.</p>` : ""; }
+function resultHTML(){ return S.result ? reviewHTML(S.result) + `<p class="cs-hint">Fix what’s marked, then run the review again. Your best score is saved to your record.</p>` : ""; }
 const bestAuto = id => (S.data ? S.data.autos : []).filter(a => a.scn === id).reduce((m, a) => Math.max(m, a.pct), -1);
 function historyHTML(){
   if(!S.data) return "";
   const rows = C.SCENARIOS.map(s => {
     const list = subs(s.id), last = list[list.length - 1];
     const ba = bestAuto(s.id), autoPill = ba >= 0 ? `<span class="cs-pill ${ba >= C.PASS ? "ok" : ""}">🤖 ${e(s.short)} automated review: best ${ba}%</span>` : "";
-    if(!last) return `<div class="cs-hist-row"><span class="cs-pill">${e(s.short)}: not submitted</span>${autoPill}</div>`;
-    const r = S.data.reviews[subKey(last)], au = C.review(s, last.events);
-    return `<div class="cs-hist-row"><span class="cs-pill ok">📤 ${e(s.short)} submitted ${e(new Date(last.at).toLocaleString())}</span><span class="cs-pill ${au.passed ? "ok" : ""}">🤖 Automated: ${au.pct}%</span>${autoPill}${r ? "" : `<span class="cs-pill">Waiting for review</span>`}${reviewBox(r)}</div>`;
+    if(!last) return `<div class="cs-hist-row">${autoPill || `<span class="cs-pill">${e(s.short)}: no automated review yet</span>`}</div>`;
+    const au = C.review(s, last.events);   // (a calendar sent before feedback became automatic-only)
+    return `<div class="cs-hist-row"><span class="cs-pill ${au.passed ? "ok" : ""}">🤖 ${e(s.short)} sent ${e(new Date(last.at).toLocaleDateString())}: ${au.pct}%</span>${autoPill}</div>`;
   }).join("");
   const ext = S.data.external.slice(-3).reverse().map(x => `<span class="cs-pill">${e(x.title || "Sim")}: ${Math.round(x.score)}/${Math.round(x.max)}</span>`).join("");
   return `<div class="cs-hist">${rows}${ext}</div>`;
@@ -160,7 +155,7 @@ function renderPage(){
   // the week tabs are their own balanced row (splicing a bare </div> into the string left single-week tracks with a stray close)
   const weekTabs = C.SCENARIOS.filter(x => x.track === tk.id).length > 1 ? `<div class="cs-tabs cs-weeks">` + C.SCENARIOS.map((x, i) => x.track === tk.id ? `<button class="cs-tab cs-wk ${i === S.scn ? "active" : ""}" onclick="FTCalSim.pick(${i})">${e(x.title)} <i>${e(x.level)}</i></button>` : "").join("") + `</div>` : "";
   return `<div class="cs-wrap"><div class="cs-top"><div><h1>📅 Calendaring Sims</h1>
-      <p class="cs-lead">Build the week in a Google Calendar style, run the automated review, then submit it for review.</p></div>
+      <p class="cs-lead">Build the week in a Google Calendar style, and run the automated review for instant feedback.</p></div>
       <div><button class="btn btn-ghost btn-sm" onclick="location.href='/simulators.html'">← REALeX</button></div></div>
     <div class="cs-tabs">${trackTabs}</div>${weekTabs}
     <p class="cs-blurb">${e(tk.blurb)}</p>
@@ -169,11 +164,10 @@ function renderPage(){
     ${S.err ? `<div class="cs-err">${e(S.err)}</div>` : ""}
     <div class="cs-main">${tasksHTML()}<div><div class="cs-gridwrap">${gridHTML()}</div><p class="cs-hint cs-legend">Eastern Time. Drag on an empty spot to add an event · drag to move · drag the bottom edge to resize · double-click to edit its details · ✕ deletes. Red means a clash, missing travel time or outside 9 to 5.</p></div></div>
     <div class="cs-actions"><button class="btn btn-navy" onclick="FTCalSim.save()">💾 Save changes</button>
-      <button class="btn btn-navy" onclick="FTCalSim.review()">🤖 Run automated review</button>
-      <button class="btn btn-primary" onclick="FTCalSim.submit()">📤 Submit for review</button>
+      <button class="btn btn-primary" onclick="FTCalSim.review()">🤖 Run automated review</button>
       <button class="btn btn-ghost" onclick="FTCalSim.add()">＋ Add event</button>
       <button class="btn btn-ghost" onclick="FTCalSim.reset()">↺ Clear my events</button><span class="cs-save" id="csSave"></span></div>
-    <p class="cs-hint">The automated review checks your calendar against the attorney’s rules (conflicts, travel time, business hours, each task’s days and times) and tells you what to fix. An admin may also add their own feedback to what you submit.</p>
+    <p class="cs-hint">The automated review checks your calendar against the attorney’s rules (conflicts, travel time, business hours, each task’s days and times) and tells you what to fix, straight away. Run it as often as you like.</p>
     <div id="csResultBox">${resultHTML()}</div>
     ${historyHTML()}
     <div class="card cs-more"><b>🔗 Also graded</b><p>The Portal’s Calendaring Sim is another week of scheduling conflicts. It opens in its own tab with your name, so its score is saved to your record too.</p>
@@ -320,20 +314,6 @@ function wire(){
 }
 
 /* ---------- actions ---------- */
-function submit(){
-  const s = scn();
-  if(!S.events.length){ toast("Add your events to the calendar before submitting."); return; }
-  const flagged = Object.keys(C.flags(s, S.events)).length;
-  if(!confirm(`Submit this calendar for ${s.short} for review?` + (S.events.length < s.tasks.length ? `\n\nYou have ${S.events.length} event${S.events.length === 1 ? "" : "s"} for ${s.tasks.length} tasks.` : "") + (flagged ? `\n\n${flagged} event${flagged === 1 ? " is" : "s are"} marked red (a clash, missing travel time or outside business hours).` : "") + (subs(s.id).length ? "\n\nThis replaces your earlier submission (both are kept)." : ""))) return;
-  if(S.data && isTrainee()){
-    const au = C.review(s, S.events);
-    S.data.submissions.push({scn:s.id, at:new Date().toISOString(), events:S.events.map(x => Object.assign({}, x)), auto:{pct:au.pct, score:au.score, max:au.max}});
-    if(S.data.submissions.length > 20) S.data.submissions = S.data.submissions.slice(-20);
-    queueSave();
-  }
-  S.result = C.review(s, S.events); repaint();
-  toast(isTrainee() ? "Calendar submitted for review." : "Admin preview: nothing was submitted.");
-}
 function runReview(){
   const s = scn();
   if(!S.events.length){ toast("Add your events to the calendar first."); return; }
@@ -348,7 +328,7 @@ function runReview(){
   toast(g.passed ? `Automated review: ${g.pct}%. It meets the attorney’s rules.` : `Automated review: ${g.pct}%. See what to fix below.`);
 }
 window.FTCalSim = {
-  submit, save:saveNow, review:runReview,
+  save:saveNow, review:runReview,
   add(){
     if(S.events.length >= C.MAXEV){ toast("That’s the most events a week can hold."); return; }
     const x = {id:uid(), title:"", day:0, start:C.OPEN, dur:60, desc:"", guests:"", meet:false, remind:false};

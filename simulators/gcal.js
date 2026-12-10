@@ -21,10 +21,9 @@
      reason), and an email reminder a day before; moves and cancellations too; changing appointments no one
      asked about costs points. The score is saved with Sim.saveResult ('Google Calendar').
    • Everything is kept in this browser (localStorage, one calendar per trainee name).
-   • 📤 Submit for evaluation (on the requests and the check): the appointments, the requests, the rules and the automated check go
-     to /api/gcal-reviews, where an AI review is written (done correctly, needs improvement, missed) from the attorney's rules and
-     the trainer's own rules and notes. The trainer goes through it live with the trainee (simulators/gcal-review.html), adds
-     written feedback and finalizes it; the trainee reads the final report under My evaluations (the rail) and downloads a PDF.
+   • 🤖 Get AI feedback (on the requests and the check): the appointments, the requests, the rules and the automated check go
+     to /api/gcal-reviews, where an AI review is written (done correctly, needs improvement, missed) from the attorney's rules.
+     Automatic feedback only: the trainee reads it under My feedback (the rail) as soon as it is written, and downloads a PDF.
    • Tracks (gcal.html?track=standard|cm|ea, and activity: the blank calendar for the offline Calendaring Activity; data and numbers in gcal-data.js, GCAL_TRACKS / GCAL_CFG): Standard Training is this
      simulator exactly as it was built. The Case Management (Litigation Week) and EA / PA (Executive Week) simulators are clones of
      it with their own week, callers, rules and request types; the executive's wording is applied as the page is drawn. Each track
@@ -808,8 +807,8 @@ function renderMainInner() {
     if (S.view === 'agenda') { main.innerHTML = `<div class="ag">${agendaHtml(instances(S.anchor, addDays(S.anchor, 30)), 'Nothing planned')}</div>`; return; }
     renderWeek(viewDays());
 }
-// The tools, in a bar along the bottom of the calendar: the callers' requests (not on Standard Training) and My evaluations;
-// then the save status, 💾 Save and 📤 Submit for evaluation. (The attorney's rules live in the blue card on the left, and
+// The tools, in a bar along the bottom of the calendar: the callers' requests (not on Standard Training) and My feedback;
+// then the save status, 💾 Save and 🤖 Get AI feedback. (The attorney's rules live in the blue card on the left, and
 // Check my calendar sits with 📊 Your scores: no buttons for them here.)
 function renderRail() {
     const open = S.reqs.filter(q => !q.done).length;
@@ -817,8 +816,8 @@ function renderRail() {
     $('#gc-rail').innerHTML = `<div class="rb-group">
             ${OPEN ? '' : b(S.panel === 'requests', 'data-a="panel" data-p="requests"', 'req', 'Calendar requests', open)}
             ${Sim.isAdmin() ? `<a class="rb" id="gc-evals-link" href="${REVIEW_PAGE}" title="Trainee Evaluations: the submissions with their AI review, and your trainees' calendars">${ic('notes')}<span>Trainee evaluations</span></a>`   // (a trainer goes to the Trainee Evaluations page: a plain link, in this tab, like every Portal page)
-                : b(S.panel === 'evals', 'data-a="evals"', 'notes', 'My evaluations', EV.ready)}</div>
-        <div class="rb-group rb-end">${cloudHtml()}${Sim.isAdmin() || RV ? '' : '<button class="blue" data-a="submit-eval">📤 Submit for evaluation</button>'}</div>`;
+                : b(S.panel === 'evals', 'data-a="evals"', 'notes', 'My feedback', EV.ready)}</div>
+        <div class="rb-group rb-end">${cloudHtml()}${Sim.isAdmin() || RV ? '' : '<button class="blue" data-a="submit-eval">🤖 Get AI feedback</button>'}</div>`;
 }
 function reqCard(q) {
     const R = reqDef(q.id); if (!R) return '';
@@ -856,10 +855,10 @@ function renderSidePanel() {
     const panel = $('#gc-panel'); panel.classList.toggle('off', !P);
     if (!P) { panel.innerHTML = ''; return; }
     const head = (t) => `<div class="ph"><h3>${t}</h3><button class="ib" data-a="panel" data-p="" aria-label="Close panel">${ic('close')}</button></div>`;
-    if (S.panel === 'evals') { panel.innerHTML = head('My evaluations') + `<div class="pb">${evalsHtml()}</div>`; return; }
+    if (S.panel === 'evals') { panel.innerHTML = head('My feedback') + `<div class="pb">${evalsHtml()}</div>`; return; }
     const open = S.reqs.filter(q => !q.done).length;
     panel.innerHTML = head('Calendar requests' + (TRK ? ' · ' + esc(CFG.label) : '')) + `<div class="pb"><p class="lead">Today is <b>${esc(longDate(S.today))}</b> (Eastern). These callers want appointments booked, moved or cancelled on the ${WW('attorney’s')} calendar. ${open ? `${open} still open.` : 'All marked done.'}</p>
-        ${RV ? '' : '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px"><button class="blue" data-a="check">Check my calendar</button><button class="pill" data-a="submit-eval" title="Send these appointments for an AI review">📤 Submit for evaluation</button><button class="pill" data-a="new-set">New set</button></div>'}
+        ${RV ? '' : '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px"><button class="blue" data-a="check">Check my calendar</button><button class="pill" data-a="submit-eval" title="Get instant AI feedback on these appointments">🤖 Get AI feedback</button><button class="pill" data-a="new-set">New set</button></div>'}
         <p class="lead"><a href="#gc-scores" data-a="to-scores">${RV ? '📊 The scores are below the calendar ↓' : '📊 See your scores'}</a></p>
         ${S.reqs.map(reqCard).join('')}</div>`;
 }
@@ -1242,7 +1241,7 @@ function mySubBox() {
     if (!last) return '';
     const rv = (MINE.data.reviews || {})[SUBKEY(last.at)];
     const per = rv && rv.tasks ? last.result.results.map((x, i) => rv.tasks['r' + i] ? `<li><b>${esc(x.head)}:</b> ${esc(rv.tasks['r' + i])}</li>` : '').join('') : '';
-    return `<div class="rq"><div class="nm">📤 Submitted ${esc(new Date(last.at).toLocaleString())} · 🤖 ${last.result.score}%</div>${rv ? `<div class="av2"><b>👤 Review: ${esc(rv.score)}/100</b>${rv.comment ? '<br>' + esc(rv.comment) : ''}${per ? '<ul>' + per + '</ul>' : ''}</div>` : '<div class="av2">Waiting for review.</div>'}</div>`;
+    return `<div class="rq"><div class="nm">📤 Submitted ${esc(new Date(last.at).toLocaleString())} · 🤖 ${last.result.score}%</div>${rv ? `<div class="av2"><b>👤 Review: ${esc(rv.score)}/100</b>${rv.comment ? '<br>' + esc(rv.comment) : ''}${per ? '<ul>' + per + '</ul>' : ''}</div>` : ''}</div>`;
 }
 // A review of a submission (?review=): the automated check and the trainer's feedback form, below the calendar.
 function reviewScoresHTML() {
@@ -1425,10 +1424,9 @@ async function mineStart() {   // a signed-in trainee's submissions and the trai
 }
 
 
-/* ---------- 📤 Submit for evaluation (functions/api/gcal-reviews.js) ----------
-   The appointments, the requests, the attorney's rules and the automated check go to the trainer. The AI review is written on the
-   server straight away; the trainer goes through it live (simulators/gcal-review.html), adds their own feedback and finalizes it.
-   The trainee then sees the final report under My evaluations and can download it as a PDF. */
+/* ---------- 🤖 Get AI feedback (functions/api/gcal-reviews.js) ----------
+   The appointments, the requests, the attorney's rules and the automated check are sent; the AI feedback is written on the
+   server straight away and shows under My feedback as soon as it is ready (automatic feedback only: nobody reviews it). */
 const EV = { list: [], open: null, ready: 0, timer: null, busy: false };
 const EV_API = '/api/gcal-reviews';
 const REVIEW_PAGE = '/simulators/gcal-review.html' + (TRK ? '?track=' + TRK : '');   // the trainer's live review
@@ -1487,33 +1485,42 @@ function trimPayload(p) {
     return p;
 }
 async function submitEval() {
-    if (Sim.isAdmin()) { snack('Admins review submissions in Trainee evaluations (in Settings).'); return; }
+    if (Sim.isAdmin()) { snack('Admin preview: only a trainee gets AI feedback here.'); return; }
     if (EV.busy) return;
     const p = trimPayload(evalPayload());
-    if (!p.calendar.appointments.length && !p.calendar.automatedCheck.results.some(x => x.met.length) && !(p.calendar.automatedCheck.attorneyAppointmentsChanged || []).length) { snack('Book the appointments first, then submit them.'); return; }
-    dialog('Submit for evaluation?', `<p style="margin:0;color:#444746">${OPEN ? `Your ${p.calendar.appointments.length} appointment${p.calendar.appointments.length === 1 ? '' : 's'}` : `Your appointments for these ${S.reqs.length} requests`} are submitted for review. An AI review is written for them, an admin may add their own feedback, and then the final report shows under <b>My evaluations</b>.</p>`, async () => {
+    if (!p.calendar.appointments.length && !p.calendar.automatedCheck.results.some(x => x.met.length) && !(p.calendar.automatedCheck.attorneyAppointmentsChanged || []).length) { snack('Book the appointments first, then get feedback on them.'); return; }
+    dialog('Get AI feedback?', `<p style="margin:0;color:#444746">${OPEN ? `Your ${p.calendar.appointments.length} appointment${p.calendar.appointments.length === 1 ? '' : 's'}` : `Your appointments for these ${S.reqs.length} requests`} are checked by AI against the attorney's rules. Your feedback shows under <b>My feedback</b> in about a minute.</p>`, async () => {
         EV.busy = true;
         save(true); cloudSave();
         try {
             const res = await Sim.fetchRetry(EV_API, { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.assign({ action: 'submit' }, p)) });
             const d = await res.json().catch(() => ({}));
-            if (res.status === 401) { snack('Sign in to The Virtual Circle VA Bootcamp to submit.'); return; }
-            if (!res.ok || !d.success) { snack(d.error || 'Could not submit. Try again.'); return; }
-            S.panel = 'evals'; EV.open = null; save(); renderPanel(); renderRail(); snack('Submitted for review'); loadEvals();
-        } catch (e) { snack('Could not submit: check your connection.'); }
+            if (res.status === 401) { snack('Sign in to The Virtual Circle VA Bootcamp to get feedback.'); return; }
+            if (!res.ok || !d.success) { snack(d.error || 'Could not send. Try again.'); return; }
+            S.panel = 'evals'; EV.open = null; save(); renderPanel(); renderRail(); snack('Sent: your AI feedback is being written'); loadEvals();
+        } catch (e) { snack('Could not send: check your connection.'); }
         finally { EV.busy = false; }
-    }, 'Submit');
+    }, 'Get feedback');
+}
+const evReady = (r) => !!r && !!r.aiStatus && r.aiStatus !== 'pending';   // automatic feedback only: ready once the AI has written it (or failed)
+async function retryEval(id) {
+    try {
+        const res = await Sim.fetchRetry(EV_API, { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'retry', id }) });
+        const d = await res.json().catch(() => ({}));
+        if (!res.ok || !d.success) { snack(d.error || 'Could not try again.'); return; }
+        snack('Trying again: your AI feedback is being written'); EV.open = null; loadEvals();
+    } catch (e) { snack('Could not try again: check your connection.'); }
 }
 async function loadEvals() {
     clearTimeout(EV.timer);
     try {
         const res = await Sim.fetchRetry(EV_API, { credentials: 'include' }); const d = await res.json().catch(() => ({}));
-        if (d.success) { EV.list = d.reviews || []; EV.ready = EV.list.filter(r => r.status === 'final' && !seenFinal(r.id)).length; }
+        if (d.success) { EV.list = d.reviews || []; EV.ready = EV.list.filter(r => evReady(r) && r.aiStatus !== 'error' && !seenFinal(r.id)).length; }
     } catch (e) { /* offline: try again on the next look */ }
     if (S && S.panel === 'evals') renderPanel();
     renderRail();
-    // While a submission is still with the trainer and the panel is open, look again every 20 seconds (not in a background tab).
-    if (S && S.panel === 'evals' && EV.list.some(r => r.status !== 'final')) EV.timer = setTimeout(() => { if (!document.hidden) loadEvals(); else document.addEventListener('visibilitychange', function v() { if (!document.hidden) { document.removeEventListener('visibilitychange', v); loadEvals(); } }); }, 20000);
+    // While AI feedback is still being written, look again every 8 seconds (not in a background tab).
+    if (EV.list.some(r => !evReady(r))) EV.timer = setTimeout(() => { if (!document.hidden) loadEvals(); else document.addEventListener('visibilitychange', function v() { if (!document.hidden) { document.removeEventListener('visibilitychange', v); loadEvals(); } }); }, 8000);
 }
 const SEEN = 'tvc_gcal_seen';
 const seenFinal = (id) => { try { return (JSON.parse(localStorage.getItem(SEEN) || '[]')).includes(id); } catch (e) { return true; } };
@@ -1523,17 +1530,18 @@ const reportHtml = (r) => EvalReport.html(r);
 function evalsHtml() {
     if (EV.open != null) {
         const r = EV.list.find(x => x.id === EV.open);
-        if (!r || r.status !== 'final') { EV.open = null; return evalsHtml(); }
-        markSeen(r.id); EV.ready = EV.list.filter(x => x.status === 'final' && !seenFinal(x.id)).length;
-        return `<button class="txt" data-a="eval-back" style="padding:0;margin-bottom:6px">← All evaluations</button><h4 style="margin:4px 0 8px">Final feedback report · ${esc(trackName(r))}</h4>${reportHtml(r)}
-            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="blue" data-a="eval-pdf" data-id="${r.id}">⬇ Download PDF</button></div>`;
+        if (!evReady(r)) { EV.open = null; return evalsHtml(); }
+        markSeen(r.id); EV.ready = EV.list.filter(x => evReady(x) && x.aiStatus !== 'error' && !seenFinal(x.id)).length;
+        return `<button class="txt" data-a="eval-back" style="padding:0;margin-bottom:6px">← All feedback</button><h4 style="margin:4px 0 8px">AI feedback · ${esc(trackName(r))}</h4>${reportHtml(r)}
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">${r.aiStatus === 'error' ? `<button class="blue" data-a="eval-retry" data-id="${r.id}">↻ Try again</button>` : `<button class="blue" data-a="eval-pdf" data-id="${r.id}">⬇ Download PDF</button>`}</div>`;
     }
-    const all = `<p style="margin:0 0 8px"><a href="/simulators/my-evaluations.html" target="_blank" rel="noopener">📋 Open My Evaluations (all my calendars and reports)</a></p>`;
-    if (!EV.list.length) return all + `<p class="lead">Nothing submitted yet. When your appointments are on the calendar, click <b>📤 Submit for evaluation</b> on the requests. An AI review is written, an admin may add their own feedback, and the final report shows here to keep and download.</p>`;
-    return all + `<p class="lead">Your submitted calendars. Each report shows here once its review is complete.</p>` + EV.list.map(r => {
-        const st = r.status === 'final' ? `<button class="blue" data-a="eval-open" data-id="${r.id}">View report</button>`
-            : `<span class="ev-st">${r.aiStatus === 'pending' ? '🤖 AI review being written…' : '👤 Waiting for review'}</span>`;
-        return `<div class="res-r"><h5><span>${esc(evWhen(r.submittedAt))} · ${esc(trackName(r))}</span><span>${r.checkScore == null ? '' : r.checkScore + '%'}</span></h5><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">${st}${r.status === 'final' && !seenFinal(r.id) ? '<span class="ev-new">New</span>' : ''}</div></div>`;
+    const all = `<p style="margin:0 0 8px"><a href="/simulators/my-evaluations.html" target="_blank" rel="noopener">📋 Open My Feedback (all my calendars and reports)</a></p>`;
+    if (!EV.list.length) return all + `<p class="lead">Nothing here yet. When your appointments are on the calendar, click <b>🤖 Get AI feedback</b> on the requests. Your feedback shows here in about a minute, to keep and download.</p>`;
+    return all + `<p class="lead">Your calendars and their AI feedback.</p>` + EV.list.map(r => {
+        const st = r.aiStatus === 'error' ? `<button class="blue" data-a="eval-retry" data-id="${r.id}">↻ Try again</button><span class="ev-st">The AI feedback couldn’t be written.</span>`
+            : evReady(r) ? `<button class="blue" data-a="eval-open" data-id="${r.id}">View feedback</button>`
+            : `<span class="ev-st">🤖 AI feedback being written…</span>`;
+        return `<div class="res-r"><h5><span>${esc(evWhen(r.submittedAt))} · ${esc(trackName(r))}</span><span>${r.checkScore == null ? '' : r.checkScore + '%'}</span></h5><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">${st}${evReady(r) && r.aiStatus !== 'error' && !seenFinal(r.id) ? '<span class="ev-new">New</span>' : ''}</div></div>`;
     }).join('');
 }
 const TRACK_NAMES = { activity: 'Standard Training - Calendaring Activity', standard: 'Standard Training', cm: 'Litigation Week · Case Management', ea: 'Executive Week · EA / PA' };
@@ -1579,6 +1587,7 @@ function bind() {
             'cloud-newer': () => { if (confirm('Open the newer copy saved to your account? The changes you made in this tab since then are replaced.')) cloudLoad(true); },
             'eval-open': () => { EV.open = +a.dataset.id; renderPanel(); },
             'eval-back': () => { EV.open = null; renderPanel(); },
+            'eval-retry': () => retryEval(+a.dataset.id),
             'eval-pdf': () => { const r = EV.list.find(x => x.id === +a.dataset.id); if (r) reportPdf(r); },
             'admin-edit': () => { if (!Sim.isAdmin()) return; G.admin = !G.admin; G.undo = null; closeAll(); render(); snack(G.admin ? 'Editing the weekly schedule for everyone' : 'Back to your practice calendar'); },
             'admin-reset': () => dialog('Restore the original schedule?', '<p style="margin:0;color:#444746">' + WW('The attorney’s week goes back to how it came, for everyone.') + '</p>', async () => {
@@ -1738,7 +1747,7 @@ async function start() {
     S = load() || fresh(); save(true);   // (local only: the copy saved to their account may be newer, cloudLoad below)
     render();
     mineStart();
-    if (!Sim.isAdmin()) { loadEvals(); cloudLoad(); }   // My evaluations (a badge when a final report is waiting); the calendar saved to their account
+    if (!Sim.isAdmin()) { loadEvals(); cloudLoad(); }   // My feedback (a badge when new AI feedback is ready); the calendar saved to their account
     if (BLANK) return;   // (the blank calendar has no weekly schedule)
     // the weekly schedule as an Admin set it (if they did)
     Sim.fetchRetry(API_SCHEDULE, { credentials: 'include' }).then(r => r.json()).then(data => {

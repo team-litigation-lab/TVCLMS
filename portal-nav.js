@@ -193,7 +193,7 @@ const PortalNav = {
             + (tv ? switchBtn('pn-pill on') : '')
             + `<button type="button" class="pn-pill" onclick="PortalNav.logout()">Logout</button>`;
     },
-    // The trainee top bar on Virtual Circle Training Hub: Blueprint · My Evaluations · Logout (signed out: Log In).
+    // The trainee top bar on Virtual Circle Training Hub: Blueprint · My Feedback · Logout (signed out: Log In).
     traineeHtml(active, opts) {
         opts = opts || {};
         const pill = (id, href, label, title) => `<a class="pn-pill${active === id ? ' on' : ''}" href="${href}"${active === id ? ' aria-current="page"' : ''} title="${title}">${label}</a>`;
@@ -205,7 +205,7 @@ const PortalNav = {
             + pill('orient', '/blueprint.html', 'Blueprint', 'The Platform Blueprint: how the portal works')
             + (opts.signedIn
                 ? pill('decks', '/decks/', 'Training Decks', 'Every training deck, in The Virtual Circle look')
-                  + pill('mine', '/simulators/my-evaluations.html', 'My Evaluations', 'Your calendars in progress, submitted, and their review reports')
+                  + pill('mine', '/simulators/my-evaluations.html', 'My Feedback', 'Your calendars in progress and their AI feedback')
                   + `<button type="button" class="pn-pill" onclick="PortalNav.logout()">Logout</button>`
                 : pill('login', '/trainee-login.html', 'Log In', 'Log in once for every program'));
     },

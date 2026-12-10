@@ -123,19 +123,19 @@ async function gsList(only) {
     // and the trainer's score on it.
     const lastCheck = (track) => { try { const s = JSON.parse(localStorage.getItem('tvc_gcal' + (track === 'standard' ? '' : '.' + track) + ':' + String(me.name || '').trim().toLowerCase()) || 'null');
         return s && s.result && typeof s.result.score === 'number' ? s.result : null; } catch (e) { return null; } };
-    // 📤 Submit for evaluation (functions/api/gcal-reviews.js): each track's latest evaluation, its state and, once the trainer has sent the final report, their score
+    // 🤖 Get AI feedback (functions/api/gcal-reviews.js): each track's latest calendar sent for automatic feedback and its state
     let evals = [];
     if (!me.admin) { try { const d = await (await Sim.fetchRetry('/api/gcal-reviews', { credentials: 'include' })).json(); evals = (d && d.success && Array.isArray(d.reviews)) ? d.reviews : []; } catch (e) { evals = []; } }
     const evalLine = (track) => { const r = evals.filter(x => x.track === track).sort((a, b) => String(b.submittedAt).localeCompare(String(a.submittedAt)))[0]; if (!r) return '';
-        const st = r.status === 'final' ? '✅ final report sent' + (r.trainer && r.trainer.score != null ? ` · 👤 review <b>${Sim.esc(r.trainer.score)}/100</b>` : '') : (r.aiStatus === 'pending' ? '🤖 AI review being written' : '👤 waiting for review');
-        return `📋 Evaluation: submitted ${Sim.esc(new Date(r.submittedAt).toLocaleDateString())}${r.checkScore != null ? ` · check ${Sim.esc(r.checkScore)}%` : ''} · ${st} · <a href="/simulators/my-evaluations.html">My Evaluations →</a>`; };
+        const st = r.aiStatus === 'pending' ? '🤖 AI feedback being written' : r.aiStatus === 'error' ? '⚠ AI feedback couldn’t be written (try again in My Feedback)' : '✅ AI feedback ready';
+        return `🤖 AI feedback: sent ${Sim.esc(new Date(r.submittedAt).toLocaleDateString())}${r.checkScore != null ? ` · check ${Sim.esc(r.checkScore)}%` : ''} · ${st} · <a href="/simulators/my-evaluations.html">My Feedback →</a>`; };
     const reviewHTML = (track) => {
         if (me.admin) return '';
         const a = lastCheck(track), subs = (rec && Array.isArray(rec.gsubs) ? rec.gsubs : []).filter(x => x && x.track === track), last = subs[subs.length - 1];
-        const fb = last && rec.reviews ? rec.reviews['g:' + track + '|' + last.at] : null, lines = [];
+        const lines = [];
         if (a) lines.push(`🤖 Automated review: <b>${Sim.esc(a.score)}%</b>${Array.isArray(a.results) && a.right != null ? ` · ${Sim.esc(a.right)} of ${track === 'activity' ? a.entries : a.results.length} right` : ''}${a.at ? ` · ${Sim.esc(String(a.at).slice(0, 10))}` : ''}`);
         const ev = evalLine(track); if (ev) lines.push(ev);
-        if (last) lines.push(`📤 Submitted${subs.length > 1 ? ` ${subs.length} times` : ''}${last.result && last.result.score != null ? ` · its review ${Sim.esc(last.result.score)}%` : ''}${fb && fb.score != null ? ` · 👤 review <b>${Sim.esc(fb.score)}/100</b>` : ''}`);
+        if (last) lines.push(`📤 Sent${subs.length > 1 ? ` ${subs.length} times` : ''}${last.result && last.result.score != null ? ` · automated review ${Sim.esc(last.result.score)}%` : ''}`);
         return `<div class="cs-review" style="font-size:13px;line-height:1.5;color:#334155;background:#fffdf0;border:1px solid #e5e7eb;border-radius:10px;padding:8px 10px">${lines.length ? lines.join('<br>')
             : track === 'activity' ? '🤖 No automated review yet.' : '🤖 No automated review yet: open it, book what the callers ask, then click <b>Check my calendar</b> to review it against the rules.'}</div>`;
     };
@@ -144,7 +144,7 @@ async function gsList(only) {
     // Recent results, Earlier scheduler scores) — no separate buttons row above the cards: it repeated that line.
     root.innerHTML = `<div style="max-width:1720px;margin:0 auto;padding:24px 24px 40px">
         <h1 style="margin:0 0 6px;color:#102a78;font-size:28px">📅 Calendaring Sims</h1>
-        <p style="margin:0 0 20px;color:#475569">Build the week in a Google Calendar look-alike, run the automated review under the attorney’s rules, and submit it for review. Your scores are saved to your record.</p>
+        <p style="margin:0 0 20px;color:#475569">Build the week in a Google Calendar look-alike, run the automated review under the attorney’s rules and get instant AI feedback. Your scores are saved to your record.</p>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px">
         ${TRACKS.map(t => `<div class="card" style="padding:18px;display:flex;flex-direction:column;gap:10px">${kicker(t.where)}
             <h3 style="margin:0;color:#102a78;font-size:19px">${t.icon} ${Sim.esc(t.title)}</h3><p style="margin:0;color:#475569;font-size:14px;flex:1">${Sim.esc(t.desc)}</p>
