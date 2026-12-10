@@ -22,7 +22,11 @@
     function hidden() { try { return Number(localStorage.getItem(KEY) || 0) > Date.now(); } catch (e) { return false; } }
     function hide(days) { try { localStorage.setItem(KEY, String(Date.now() + days * 864e5)); } catch (e) {} }
 
-    if (!window.TVC_APK_URL) window.TVC_APK_URL = '/downloads/VA-Bootcamp.apk';
+    // The Android download is offered only when an APK has been put at /downloads/VA-Bootcamp.apk (checked once, quietly).
+    var APK = '/downloads/VA-Bootcamp.apk';
+    var apkReady = !isAndroid ? Promise.resolve(false) : fetch(APK, { method: 'HEAD', cache: 'no-store' })
+        .then(function (r) { var ok = r.ok && !/text\/html/i.test(r.headers.get('Content-Type') || ''); if (ok && !window.TVC_APK_URL) window.TVC_APK_URL = APK; return ok; })
+        .catch(function () { return false; });
     var deferred = null;
     var css = '#tvc-app{position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;max-width:420px;margin:0 auto;' +
         'background:#0f1b4d;color:#fff;border:1px solid #c9a227;border-radius:14px;padding:12px 14px;display:flex;gap:12px;' +
@@ -61,8 +65,8 @@
             if (isIOS) {
                 show('<b>Add to your home screen</b><ol><li>Tap <b style="display:inline">Share</b> ⬆︎ in Safari</li>' +
                     '<li>Choose <b style="display:inline">Add to Home Screen</b></li></ol>', null);
-            } else if (isAndroid && window.TVC_APK_URL) {
-                show('<b>Get the Android app</b>Download and install the app.', function () { location.href = window.TVC_APK_URL; });
+            } else if (isAndroid) {
+                apkReady.then(function (ok) { if (ok && !deferred) show('<b>Get the Android app</b>Download and install the app.', function () { location.href = window.TVC_APK_URL; }); });
             }
         }, 2500);
     });
