@@ -177,13 +177,13 @@
         const rwOf = (u) => a.rewards.filter((r) => r.username === u).map((r) => (r.kind === 'free' ? 'Free' : '50%') + (r.used_at ? ' ✓used' : ' ready')).join(', ');
         return `<div class="fi-kpis">
             <div class="fi-kpi ${l.on ? 'hero' : ''}"><span>Launch promo</span><b>${l.on ? 'On' : l.started ? 'Ended' : 'Off'}</b>${l.on ? `<small class="fi-muted">ends ${ends}</small>` : ''}</div>
-            <div class="fi-kpi"><span>Free slots claimed</span><b>${l.claimed || 0} <small>/ ${l.slots || 20}</small></b></div>
+            <div class="fi-kpi"><span>Free slots claimed</span><b>${l.claimed || 0} <small>/ ${l.slots || 50}</small></b></div>
             <div class="fi-kpi"><span>Referred members</span><b>${a.referrals.length} <small>· ${a.referrals.filter((r) => r.paid_at).length} paid</small></b></div>
             <div class="fi-kpi"><span>Rewards earned</span><b>${a.rewards.length} <small>· ${a.rewards.filter((r) => r.used_at).length} used</small></b></div></div>
-          <p class="fi-note">🚀 <b>Launch:</b> the VA Foundational Suite is free for the first ${l.slots || 20} trainees who claim it within ${l.days || 5} days of switching it on (whichever comes first). The landing page shows a banner while it runs.<br>
+          <p class="fi-note">🚀 <b>Launch:</b> the VA Foundational Suite is free for the first ${l.slots || 50} trainees who claim it within ${l.days || 5} days of switching it on (whichever comes first). The landing page shows a banner while it runs.<br>🔒 <b>Referrals</b> unlock only for paying clients: a trainee gets a referral link after their first confirmed payment (free Suites don't count), and a friend counts only when their own payment is confirmed.<br>
             🤝 <b>Referrals:</b> every trainee has a link on their Suites page. A friend who joins with it gets 50% off their first Suite. For the referrer: 2 paying referrals = 50% off their next Suite, 5 = their next Suite free, then every 5 more = another free Suite. Free Suites show in the ledger as ₱0 "Promo" lines.</p>
           <div class="fi-form">${l.on ? `<p><button class="fi-btn ghost" onclick="fiPromo('STOP')">Stop the launch promo now</button></p>`
-            : `<label>Free slots<input id="fi-pr-slots" type="number" min="1" max="10000" value="${esc(l.slots || 20)}"></label><label>Days<input id="fi-pr-days" type="number" min="1" max="365" value="${esc(l.days || 5)}"></label>
+            : `<label>Free slots<input id="fi-pr-slots" type="number" min="1" max="10000" value="${esc(l.slots || 50)}"></label><label>Days<input id="fi-pr-days" type="number" min="1" max="365" value="${esc(l.days || 5)}"></label>
                <p><button class="fi-btn gold" onclick="fiPromo('START')">🚀 Start the launch promo now</button></p>`}</div><div class="fi-msg" id="fi-pr-msg"></div>
           <div class="fi-h">Free slots claimed (${a.claims.length})</div>
           <div class="fi-scroll"><table class="fi-table"><thead><tr><th>Trainee</th><th>Claimed</th></tr></thead><tbody>${a.claims.map((c) => `<tr><td>${nameOf(c.username)}</td><td>${when(c.claimed_at)}</td></tr>`).join('') || '<tr><td colspan="2" class="fi-muted">None yet.</td></tr>'}</tbody></table></div>

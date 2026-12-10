@@ -1,0 +1,36 @@
+{
+    "logs": [
+        {
+            "outputFile": "com.thevirtualcircle.vabootcamp.app-mergeReleaseResources-5:/values-hu/values-hu.xml",
+            "map": [
+                {
+                    "source": "/root/.gradle/caches/8.14.3/transforms/d6b9dae3cf54b297937251d223aff60c/transformed/browser-1.4.0/res/values-hu/values-hu.xml",
+                    "from": {
+                        "startLines": "2,3,4,5",
+                        "startColumns": "4,4,4,4",
+                        "startOffsets": "55,151,252,367",
+                        "endColumns": "95,100,114,103",
+                        "endOffsets": "146,247,362,466"
+                    }
+                },
+                {
+                    "source": "/root/.gradle/caches/8.14.3/transforms/b2f108e6759036c05dce8ebda18d5d3f/transformed/core-1.1.0/res/values-hu/values-hu.xml",
+                    "from": {
+                        "startLines": "2",
+                        "startColumns": "4",
+                        "startOffsets": "55",
+                        "endColumns": "100",
+                        "endOffsets": "151"
+                    },
+                    "to": {
+                        "startLines": "6",
+                        "startColumns": "4",
+                        "startOffsets": "471",
+                        "endColumns": "100",
+                        "endOffsets": "567"
+                    }
+                }
+            ]
+        }
+    ]
+}

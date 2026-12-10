@@ -1,0 +1,19 @@
+<lint-module
+    format="1"
+    dir="/tmp/claude-0/-home-user-Training-Portal/9e78fcb7-4af6-540b-a7dc-fe4c755c934d/scratchpad/clone/apps/android/app"
+    name=":app"
+    type="APP"
+    maven="VABootcamp:app:unspecified"
+    agpVersion="8.7.3"
+    buildFolder="build"
+    bootClassPath="/opt/android-sdk/platforms/android-35/android.jar:/opt/android-sdk/build-tools/34.0.0/core-lambda-stubs.jar"
+    javaSourceLevel="17"
+    compileTarget="android-35"
+    neverShrinking="true">
+  <lintOptions
+      abortOnError="true"
+      absolutePaths="true"
+      checkReleaseBuilds="true"
+      explainIssues="true"/>
+  <variant name="release"/>
+</lint-module>

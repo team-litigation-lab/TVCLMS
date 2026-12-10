@@ -1,22 +1,24 @@
 // 🎁 /api/promo: the launch promo and referrals (the rules are in functions/_promo.js).
 //
 // GET  ?public=1   (no sign-in)  → { launch: { on, endsAt, left, slots } }   for the landing page's banner
-// GET              a trainee      → { launch, me: { code, link path, referredBy, paidReferrals, joinedReferrals, next, rewards[], claimed } }
+// GET              a trainee      → { launch, me: { locked (no confirmed payment yet: no code or link), code, link path, referredBy, paidReferrals, joinedReferrals, next, rewards[], claimed } }
 // GET ?view=admin  Master         → + claims, referrals (with who paid), rewards
 // POST { action }:
-//   JOIN  { code }        a trainee who came through a referral link (before their first paid Suite; not their own code)
+//   JOIN  { code }        a trainee who came through a referral link (before their first paid Suite; not their own code; the link's
+//                         owner must be a paying client)
 //   CLAIM { item }        a trainee: take a Suite that is free for them (a launch slot, or a free referral reward)
 //   START { slots, days } / STOP     Master: switch the launch promo on (the window counts from now) or off
 import { json, requireSession, logActivity, isMaster } from '../_utils.js';
 import { ensureTables, itemInfo, setAccess } from './payments.js';
-import { ensurePromoTables, launchState, codeOf, cleanCode, offerFor, nextMilestone, LAUNCH_ITEM, HALF_AT, FREE_AT, FRIEND_PCT } from '../_promo.js';
+import { ensurePromoTables, launchState, isPaying, codeOf, cleanCode, offerFor, nextMilestone, LAUNCH_ITEM, HALF_AT, FREE_AT, FRIEND_PCT } from '../_promo.js';
 
 const noCache = { 'Cache-Control': 'no-store' };
 const pub = (l) => ({ on: l.on, endsAt: l.endsAt, left: l.left, slots: l.slots, days: l.days });
 
 async function mine(db, username) {
+    const paying = await isPaying(db, username);
     const [code, ref, paid, joined, rewards, claim] = await Promise.all([
-        codeOf(db, username),
+        paying ? codeOf(db, username) : null,
         db.prepare(`SELECT referrer, paid_at FROM referrals WHERE referred = ?`).bind(username).first(),
         db.prepare(`SELECT COUNT(*) AS n FROM referrals WHERE referrer = ? AND paid_at IS NOT NULL`).bind(username).first(),
         db.prepare(`SELECT COUNT(*) AS n FROM referrals WHERE referrer = ?`).bind(username).first(),
@@ -24,7 +26,7 @@ async function mine(db, username) {
         db.prepare(`SELECT item, claimed_at FROM promo_claims WHERE username = ?`).bind(username).first()
     ]);
     const n = (paid && paid.n) || 0;
-    return { code, path: '/?ref=' + code, referred: !!ref, friendUsed: !!(ref && ref.paid_at), paidReferrals: n, joinedReferrals: (joined && joined.n) || 0,
+    return { locked: !paying, code, path: code ? '/?ref=' + code : null, referred: !!ref, friendUsed: !!(ref && ref.paid_at), paidReferrals: n, joinedReferrals: (joined && joined.n) || 0,
         next: nextMilestone(n), rewards: rewards.results || [], claimed: claim || null, rules: { halfAt: HALF_AT, freeAt: FREE_AT, friendPct: FRIEND_PCT } };
 }
 
@@ -65,7 +67,7 @@ export async function onRequestPost({ request, env }) {
             if (me.userType !== 'Trainee') return json({ success: false, error: 'Only trainees join through a referral.' }, 403);
             const code = cleanCode(body.code);
             const owner = code && await db.prepare(`SELECT username FROM referral_codes WHERE code = ?`).bind(code).first();
-            if (!owner) return json({ success: false, error: 'That referral link is not valid.' }, 404);
+            if (!owner || !(await isPaying(db, owner.username))) return json({ success: false, error: 'That referral link is not valid.' }, 404);
             if (owner.username === me.username) return json({ success: false, error: 'That is your own referral link.' }, 409);
             if (await db.prepare(`SELECT 1 FROM referrals WHERE referred = ?`).bind(me.username).first()) return json({ success: true, already: true });
             if (await db.prepare(`SELECT 1 FROM payments WHERE username = ? AND status = 'Verified' AND amount > 0`).bind(me.username).first())

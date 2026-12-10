@@ -1,8 +1,9 @@
 // 🎁 The launch promo and the referral ecosystem (shared by functions/api/payments.js, paymongo.js and promo.js).
 //
-//   🚀 Launch: when the Master Account switches it on (Finance → Promo), the first PROMO_SLOTS trainees (default 20) to claim it
+//   🚀 Launch: when the Master Account switches it on (Finance → Promo), the first PROMO_SLOTS trainees (default 50) to claim it
 //      within PROMO_DAYS (default 5) get the VA Foundations Suite free. It ends after the days or the slots, whichever is first.
-//   🤝 Referrals: every trainee has a referral link (/?ref=CODE). Someone who joins through it gets 50% off their first Suite
+//   🤝 Referrals: a trainee's referral link (/?ref=CODE) unlocks only once they have a confirmed payment (a paid Suite the Master
+//      Account verified, or paid online; a free launch or reward Suite doesn't count). Until then they have no link and earn nothing. Someone who joins through it gets 50% off their first Suite
 //      (a single Suite or the Full Suite). When they pay, it counts for the one who referred them:
 //        2 paying referrals → 50% off their next Suite;  5 → their next Suite free;  then every 5 more → another free Suite.
 //      Rewards are for a single Suite (not the Full Suite). One offer per purchase: the best one applies (free > 50%).
@@ -13,7 +14,7 @@
 export const LAUNCH_ITEM = 'topic:VA FOUNDATIONS';
 export const FRIEND_PCT = 50;
 export const HALF_AT = 2, FREE_AT = 5;
-const DEF_SLOTS = 20, DEF_DAYS = 5;
+const DEF_SLOTS = 50, DEF_DAYS = 5;
 
 let ok = false;
 export async function ensurePromoTables(db) {
@@ -44,6 +45,11 @@ export async function launchState(db) {
     const claimed = (c && c.n) || 0, left = Math.max(0, slots - claimed);
     const on = !!endsAt && Date.now() < Date.parse(endsAt) && left > 0;
     return { on, started: !!endsAt, startAt: endsAt ? start : null, endsAt, slots, days, claimed, left, item: LAUNCH_ITEM };
+}
+
+// 🔒 a paying client: at least one confirmed payment with money in it (free Promo Suites don't count)
+export async function isPaying(db, username) {
+    return !!(await db.prepare(`SELECT 1 FROM payments WHERE username = ? AND status = 'Verified' AND amount > 0 AND method <> 'Promo' LIMIT 1`).bind(username).first());
 }
 
 // 🤝 my referral code (made the first time it is asked for): 6 letters and digits, no look-alikes
@@ -106,13 +112,15 @@ export async function onPaid(db, payment) {
     if (tag.startsWith('reward:')) await db.prepare(`UPDATE referral_rewards SET used_at = datetime('now'), used_payment_id = ?, used_item = ? WHERE id = ? AND used_at IS NULL`)
         .bind(payment.id || null, payment.item, Number(tag.slice(7)) || 0).run();
     if (!(payment.amount > 0)) return;   // only paying clients count
+    await award(db, payment.username);   // their own link is unlocked now: anything their paying referrals earned comes due
     const ref = await db.prepare(`SELECT referrer FROM referrals WHERE referred = ? AND paid_at IS NULL`).bind(payment.username).first();
     if (!ref) return;
     await db.prepare(`UPDATE referrals SET paid_at = datetime('now'), payment_id = ? WHERE referred = ? AND paid_at IS NULL`).bind(payment.id || null, payment.username).run();
     await award(db, ref.referrer);
 }
-// the rewards a referrer has earned for their paying referrals (each milestone once)
+// the rewards a referrer has earned for their paying referrals (each milestone once; only while the referrer is a paying client)
 export async function award(db, referrer) {
+    if (!(await isPaying(db, referrer))) return 0;
     const c = await db.prepare(`SELECT COUNT(*) AS n FROM referrals WHERE referrer = ? AND paid_at IS NOT NULL`).bind(referrer).first(), n = (c && c.n) || 0;
     const due = [];
     if (n >= HALF_AT) due.push(['half', 'paid:' + HALF_AT]);

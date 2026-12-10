@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="brand">#0F1B4D</color>
+    <color name="splash_bg">#0A1124</color>
+    <string name="app_name" translatable="false">VA Bootcamp</string>
+    <string name="asset_statements" translatable="false">[{ \"relation\": [\"delegate_permission/common.handle_all_urls\"], \"target\": { \"namespace\": \"web\", \"site\": \"https://tvclms.legalsupporthelp.workers.dev\" } }]</string>
+</resources>

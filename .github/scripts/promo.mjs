@@ -1,7 +1,8 @@
 // 🎁 The launch promo and referrals (functions/_promo.js, functions/api/promo.js, and their hooks in payments.js / paymongo.js).
 // Checks: the launch is off until the Master Account starts it; while on, the VA Foundational Suite is free to claim (₱0 in the
 // ledger, unlocked), once per trainee, only while slots are left, and paying for it is refused; it ends with the slots or the days.
-// Referrals: a trainee's link gives a new member 50% off their first Suite (the GET price, a direct payment and a PayMongo checkout
+// Referrals: a trainee's link unlocks only after their first confirmed payment (a free Promo Suite doesn't count; a locked
+// member's code is refused). The link gives a new member 50% off their first Suite (the GET price, a direct payment and a PayMongo checkout
 // all charge the same); the referral counts only once that payment is verified; 2 paying referrals = 50% off the referrer's next
 // Suite, 5 = a free one (claimed, not paid); rewards are used once; own link, loops and links after paying are refused; a refund
 // no longer counts. The public banner shows only launch state.
@@ -33,7 +34,7 @@ CREATE TABLE activity_log (actor_username TEXT, actor_batch TEXT, action TEXT, d
 CREATE TABLE topics (key TEXT PRIMARY KEY, name TEXT, sort_order INTEGER, payment_url TEXT);
 CREATE TABLE trainee_topic_access (trainee_username TEXT, topic_key TEXT, status TEXT, requested_at TEXT, decided_at TEXT, decided_by TEXT, PRIMARY KEY (trainee_username, topic_key));
 CREATE TABLE suite_access (trainee_username TEXT PRIMARY KEY, status TEXT, requested_at TEXT, decided_at TEXT, decided_by TEXT);
-INSERT INTO topics VALUES ('VA FOUNDATIONS','VA Foundational Suite',0,NULL), ('CM TRAINING','Case Management Suite',4,NULL), ('LITIGATION','Litigation Suite',5,NULL);
+INSERT INTO topics VALUES ('VA FOUNDATIONS','VA Foundational Suite',0,NULL), ('CM TRAINING','Case Management Suite',4,NULL), ('LITIGATION','Litigation Suite',5,NULL), ('EXEC','Executive Suite',6,NULL);
 INSERT INTO users VALUES ${people.map((p, i) => `('${i}','${p}','Approved','Trainee')`).join(',')}, ('99','boss','Approved','Admin');`);
 const stmt = (q) => { let a = []; const o = { bind: (...x) => { a = x; return o; }, run: async () => { const r = sql.prepare(q).run(...a); return { meta: { changes: r.changes, last_row_id: Number(r.lastInsertRowid) } }; }, first: async () => sql.prepare(q).get(...a) || null, all: async () => ({ results: sql.prepare(q).all(...a) }) }; return o; };
 const env = { DB: { prepare: stmt }, TRAINING_DB: { prepare: stmt }, SESSION_SECRET: 'test-secret' };
@@ -60,7 +61,7 @@ const lastPay = () => sql.prepare(`SELECT * FROM payments ORDER BY id DESC LIMIT
 const verify = (id) => call(pay, 'payments', master, 'POST', { action: 'VERIFY', id });
 
 // prices: ₱299 a Suite (was ₱499), ₱2,999 the Full Suite
-for (const it of [LAUNCH, CM, LIT]) await call(pay, 'payments', master, 'POST', { action: 'SET_PRICE', item: it, php: '299', phpWas: '499' });
+for (const it of [LAUNCH, CM, LIT, 'topic:EXEC']) await call(pay, 'payments', master, 'POST', { action: 'SET_PRICE', item: it, php: '299', phpWas: '499' });
 await call(pay, 'payments', master, 'POST', { action: 'SET_PRICE', item: 'suite', php: '2999', phpWas: '4999' });
 await call(pay, 'payments', master, 'POST', { action: 'SET_SETTINGS', gcash: { name: 'X', number: '09171234567' } });
 
@@ -102,7 +103,18 @@ check(r.body.launch.on === false, 'after the days run out the launch is over, sl
 await call(pr, 'promo', master, 'POST', { action: 'STOP' });
 
 // ---------- 🤝 referrals ----------
+// 🔒 locked until a confirmed payment: bob only has a free launch Suite
 r = await promo('bob');
+check(r.body.me.locked === true && r.body.me.code === null && r.body.me.path === null, 'a free launch Suite does not unlock a referral link');
+check(sql.prepare(`SELECT COUNT(*) AS n FROM referral_codes WHERE username = 'bob'`).get().n === 0, '… no code is even made for him');
+sql.prepare(`INSERT INTO referral_codes (username, code) VALUES ('ann', 'ANNANN')`).run();
+r = await call(pr, 'promo', T.dan, 'POST', { action: 'JOIN', code: 'ANNANN' });
+check(r.status === 404 && !sql.prepare(`SELECT 1 FROM referrals WHERE referred = 'dan'`).get(), 'a code of someone without a confirmed payment is refused');
+await submit('bob', 'topic:EXEC');
+check((await promo('bob')).body.me.locked === true, 'a payment still being confirmed does not unlock it');
+await verify(lastPay().id);
+r = await promo('bob');
+check(r.body.me.locked === false, 'bob\'s payment is confirmed: his referral link unlocks');
 const code = r.body.me.code;
 check(/^[A-Z2-9]{6}$/.test(code) && r.body.me.path === '/?ref=' + code && r.body.me.paidReferrals === 0, 'bob has a referral link');
 check((await promo('bob')).body.me.code === code, '… the same one every time');
@@ -112,8 +124,6 @@ r = await call(pr, 'promo', T.dan, 'POST', { action: 'JOIN', code: 'ZZZZZZ' });
 check(r.status === 404, 'an unknown code is refused');
 r = await call(pr, 'promo', T.dan, 'POST', { action: 'JOIN', code: code.toLowerCase() });
 check(r.status === 200, 'dan joins with bob\'s link (any letter case)');
-r = await call(pr, 'promo', T.bob, 'POST', { action: 'JOIN', code: (await promo('dan')).body.me.code });
-check(r.status === 409, 'no loops: bob cannot join with dan\'s link');
 p = await price('dan', CM);
 check(p.php === 14950 && p.phpWas === 49900 && p.promo.kind === 'friend', 'dan\'s first Suite is 50% off: ₱149.50');
 check((await price('dan', 'suite')).php === 149950, '… the Full Suite too: ₱1,499.50');
@@ -124,8 +134,11 @@ check((await price('dan', LIT)).php === 29900, 'while it is being confirmed the 
 check((await promo('bob')).body.me.paidReferrals === 0 && (await promo('bob')).body.me.joinedReferrals === 1, 'not counted for bob until the payment is verified');
 await verify(lastPay().id);
 check((await promo('bob')).body.me.paidReferrals === 1, 'verified: bob has 1 paying referral');
+check((await promo('dan')).body.me.locked === false, 'dan paid: now his own link is unlocked');
+r = await call(pr, 'promo', T.bob, 'POST', { action: 'JOIN', code: (await promo('dan')).body.me.code });
+check(r.status === 409, 'no loops: bob cannot join with dan\'s link');
 check((await price('dan', LIT)).php === 29900, 'dan\'s 50% was for his first Suite only');
-r = await call(pr, 'promo', T.dan, 'POST', { action: 'JOIN', code: (await promo('ann')).body.me.code });
+r = await call(pr, 'promo', T.dan, 'POST', { action: 'JOIN', code });
 check(r.status === 200 && r.body.already, 'joining again changes nothing');
 r = await call(pr, 'promo', T.hal, 'POST', { action: 'JOIN', code });
 await call(pay, 'payments', master, 'POST', { action: 'RECORD', username: 'jo', item: CM, currency: 'PHP', amount: '299' });

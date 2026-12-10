@@ -1,0 +1,192 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+3    package="com.thevirtualcircle.vabootcamp"
+4    android:versionCode="1"
+5    android:versionName="1.0.0" >
+6
+7    <uses-sdk
+8        android:minSdkVersion="21"
+9        android:targetSdkVersion="35" />
+10
+11    <uses-permission android:name="android.permission.INTERNET" />
+11-->/tmp/claude-0/-home-user-Training-Portal/9e78fcb7-4af6-540b-a7dc-fe4c755c934d/scratchpad/clone/apps/android/app/src/main/AndroidManifest.xml:3:5-67
+11-->/tmp/claude-0/-home-user-Training-Portal/9e78fcb7-4af6-540b-a7dc-fe4c755c934d/scratchpad/clone/apps/android/app/src/main/AndroidManifest.xml:3:22-64
+12
+13    <queries>
+13-->[com.google.androidbrowserhelper:androidbrowserhelper:2.5.0] /root/.gradle/caches/8.14.3/transforms/c21d9c0a19f6b58ac57e4a062debb108/transformed/androidbrowserhelper-2.5.0/AndroidManifest.xml:26:5-34:15
+14        <intent>
+14-->[com.google.androidbrowserhelper:androidbrowserhelper:2.5.0] /root/.gradle/caches/8.14.3/transforms/c21d9c0a19f6b58ac57e4a062debb108/transformed/androidbrowserhelper-2.5.0/AndroidManifest.xml:27:9-33:18
+15            <action android:name="android.intent.action.VIEW" />
+15-->/tmp/claude-0/-home-user-Training-Portal/9e78fcb7-4af6-540b-a7dc-fe4c755c934d/scratchpad/clone/apps/android/app/src/main/AndroidManifest.xml:31:17-69
+15-->/tmp/claude-0/-home-user-Training-Portal/9e78fcb7-4af6-540b-a7dc-fe4c755c934d/scratchpad/clone/apps/android/app/src/main/AndroidManifest.xml:31:25-66
+16
+17            <category android:name="android.intent.category.BROWSABLE" />
+17-->/tmp/claude-0/-home-user-Training-Portal/9e78fcb7-4af6-540b-a7dc-fe4c755c934d/scratchpad/clone/apps/android/app/src/main/AndroidManifest.xml:33:17-78
+17-->/tmp/claude-0/-home-user-Training-Portal/9e78fcb7-4af6-540b-a7dc-fe4c755c934d/scratchpad/clone/apps/android/app/src/main/AndroidManifest.xml:33:27-75
+18
+19            <data android:scheme="https" />
+19-->/tmp/claude-0/-home-user-Training-Portal/9e78fcb7-4af6-540b-a7dc-fe4c755c934d/scratchpad/clone/apps/android/app/src/main/AndroidManifest.xml:34:23-45
+20        </intent>
+21    </queries>
+22
+23    <application
+23-->/tmp/claude-0/-home-user-Training-Portal/9e78fcb7-4af6-540b-a7dc-fe4c755c934d/scratchpad/clone/apps/android/app/src/main/AndroidManifest.xml:4:5-59:19
+24        android:allowBackup="true"
+24-->/tmp/claude-0/-home-user-Training-Portal/9e78fcb7-4af6-540b-a7dc-fe4c755c934d/scratchpad/clone/apps/android/app/src/main/AndroidManifest.xml:5:9-35
+25        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
+25-->[androidx.core:core:1.1.0] /root/.gradle/caches/8.14.3/transforms/b2f108e6759036c05dce8ebda18d5d3f/transformed/core-1.1.0/AndroidManifest.xml:24:18-86
+26        android:extractNativeLibs="true"
+27        android:icon="@mipmap/ic_launcher"
+27-->/tmp/claude-0/-home-user-Training-Portal/9e78fcb7-4af6-540b-a7dc-fe4c755c934d/scratchpad/clone/apps/android/app/src/main/AndroidManifest.xml:6:9-43
+28        android:label="@string/app_name"
+28-->/tmp/claude-0/-home-user-Training-Portal/9e78fcb7-4af6-540b-a7dc-fe4c755c934d/scratchpad/clone/apps/android/app/src/main/AndroidManifest.xml:8:9-41
+29        android:roundIcon="@mipmap/ic_launcher"
+29-->/tmp/claude-0/-home-user-Training-Portal/9e78fcb7-4af6-540b-a7dc-fe4c755c934d/scratchpad/clone/apps/android/app/src/main/AndroidManifest.xml:7:9-48
+30        android:supportsRtl="true"
+30-->/tmp/claude-0/-home-user-Training-Portal/9e78fcb7-4af6-540b-a7dc-fe4c755c934d/scratchpad/clone/apps/android/app/src/main/AndroidManifest.xml:9:9-35
+31        android:theme="@android:style/Theme.Translucent.NoTitleBar" >
+31-->/tmp/claude-0/-home-user-Training-Portal/9e78fcb7-4af6-540b-a7dc-fe4c755c934d/scratchpad/clone/apps/android/app/src/main/AndroidManifest.xml:10:9-68
+32        <meta-data
+32-->/tmp/claude-0/-home-user-Training-Portal/9e78fcb7-4af6-540b-a7dc-fe4c755c934d/scratchpad/clone/apps/android/app/src/main/AndroidManifest.xml:12:9-98
+33            android:name="asset_statements"
+33-->/tmp/claude-0/-home-user-Training-Portal/9e78fcb7-4af6-540b-a7dc-fe4c755c934d/scratchpad/clone/apps/android/app/src/main/AndroidManifest.xml:12:20-51
+34            android:resource="@string/asset_statements" />
+34-->/tmp/claude-0/-home-user-Training-Portal/9e78fcb7-4af6-540b-a7dc-fe4c755c934d/scratchpad/clone/apps/android/app/src/main/AndroidManifest.xml:12:52-95
+35
+36        <activity
+36-->/tmp/claude-0/-home-user-Training-Portal/9e78fcb7-4af6-540b-a7dc-fe4c755c934d/scratchpad/clone/apps/android/app/src/main/AndroidManifest.xml:14:9-36:20
+37            android:name="com.google.androidbrowserhelper.trusted.LauncherActivity"
+37-->/tmp/claude-0/-home-user-Training-Portal/9e78fcb7-4af6-540b-a7dc-fe4c755c934d/scratchpad/clone/apps/android/app/src/main/AndroidManifest.xml:15:13-84
+38            android:exported="true"
+38-->/tmp/claude-0/-home-user-Training-Portal/9e78fcb7-4af6-540b-a7dc-fe4c755c934d/scratchpad/clone/apps/android/app/src/main/AndroidManifest.xml:16:13-36
+39            android:label="@string/app_name" >
+39-->/tmp/claude-0/-home-user-Training-Portal/9e78fcb7-4af6-540b-a7dc-fe4c755c934d/scratchpad/clone/apps/android/app/src/main/AndroidManifest.xml:17:13-45
+40            <meta-data
+41                android:name="android.support.customtabs.trusted.DEFAULT_URL"
+41-->/tmp/claude-0/-home-user-Training-Portal/9e78fcb7-4af6-540b-a7dc-fe4c755c934d/scratchpad/clone/apps/android/app/src/main/AndroidManifest.xml:18:24-85
+42                android:value="https://tvclms.legalsupporthelp.workers.dev/programs.html?source=app" />
+42-->/tmp/claude-0/-home-user-Training-Portal/9e78fcb7-4af6-540b-a7dc-fe4c755c934d/scratchpad/clone/apps/android/app/src/main/AndroidManifest.xml:18:86-114
+43            <meta-data
+43-->/tmp/claude-0/-home-user-Training-Portal/9e78fcb7-4af6-540b-a7dc-fe4c755c934d/scratchpad/clone/apps/android/app/src/main/AndroidManifest.xml:19:13-125
+44                android:name="android.support.customtabs.trusted.STATUS_BAR_COLOR"
+44-->/tmp/claude-0/-home-user-Training-Portal/9e78fcb7-4af6-540b-a7dc-fe4c755c934d/scratchpad/clone/apps/android/app/src/main/AndroidManifest.xml:19:24-90
+45                android:resource="@color/brand" />
+45-->/tmp/claude-0/-home-user-Training-Portal/9e78fcb7-4af6-540b-a7dc-fe4c755c934d/scratchpad/clone/apps/android/app/src/main/AndroidManifest.xml:19:91-122
+46            <meta-data
+46-->/tmp/claude-0/-home-user-Training-Portal/9e78fcb7-4af6-540b-a7dc-fe4c755c934d/scratchpad/clone/apps/android/app/src/main/AndroidManifest.xml:20:13-129
+47                android:name="android.support.customtabs.trusted.NAVIGATION_BAR_COLOR"
+47-->/tmp/claude-0/-home-user-Training-Portal/9e78fcb7-4af6-540b-a7dc-fe4c755c934d/scratchpad/clone/apps/android/app/src/main/AndroidManifest.xml:20:24-94
+48                android:resource="@color/brand" />
+48-->/tmp/claude-0/-home-user-Training-Portal/9e78fcb7-4af6-540b-a7dc-fe4c755c934d/scratchpad/clone/apps/android/app/src/main/AndroidManifest.xml:20:95-126
+49            <meta-data
+49-->/tmp/claude-0/-home-user-Training-Portal/9e78fcb7-4af6-540b-a7dc-fe4c755c934d/scratchpad/clone/apps/android/app/src/main/AndroidManifest.xml:21:13-134
+50                android:name="android.support.customtabs.trusted.SPLASH_IMAGE_DRAWABLE"
+50-->/tmp/claude-0/-home-user-Training-Portal/9e78fcb7-4af6-540b-a7dc-fe4c755c934d/scratchpad/clone/apps/android/app/src/main/AndroidManifest.xml:21:24-95
+51                android:resource="@drawable/splash" />
+51-->/tmp/claude-0/-home-user-Training-Portal/9e78fcb7-4af6-540b-a7dc-fe4c755c934d/scratchpad/clone/apps/android/app/src/main/AndroidManifest.xml:21:96-131
+52            <meta-data
+52-->/tmp/claude-0/-home-user-Training-Portal/9e78fcb7-4af6-540b-a7dc-fe4c755c934d/scratchpad/clone/apps/android/app/src/main/AndroidManifest.xml:22:13-143
+53                android:name="android.support.customtabs.trusted.SPLASH_SCREEN_BACKGROUND_COLOR"
+53-->/tmp/claude-0/-home-user-Training-Portal/9e78fcb7-4af6-540b-a7dc-fe4c755c934d/scratchpad/clone/apps/android/app/src/main/AndroidManifest.xml:22:24-104
+54                android:resource="@color/splash_bg" />
+54-->/tmp/claude-0/-home-user-Training-Portal/9e78fcb7-4af6-540b-a7dc-fe4c755c934d/scratchpad/clone/apps/android/app/src/main/AndroidManifest.xml:22:105-140
+55            <meta-data
+55-->/tmp/claude-0/-home-user-Training-Portal/9e78fcb7-4af6-540b-a7dc-fe4c755c934d/scratchpad/clone/apps/android/app/src/main/AndroidManifest.xml:23:13-128
+56                android:name="android.support.customtabs.trusted.SPLASH_SCREEN_FADE_OUT_DURATION"
+56-->/tmp/claude-0/-home-user-Training-Portal/9e78fcb7-4af6-540b-a7dc-fe4c755c934d/scratchpad/clone/apps/android/app/src/main/AndroidManifest.xml:23:24-105
+57                android:value="300" />
+57-->/tmp/claude-0/-home-user-Training-Portal/9e78fcb7-4af6-540b-a7dc-fe4c755c934d/scratchpad/clone/apps/android/app/src/main/AndroidManifest.xml:23:106-125
+58            <meta-data
+58-->/tmp/claude-0/-home-user-Training-Portal/9e78fcb7-4af6-540b-a7dc-fe4c755c934d/scratchpad/clone/apps/android/app/src/main/AndroidManifest.xml:24:13-161
+59                android:name="android.support.customtabs.trusted.FILE_PROVIDER_AUTHORITY"
+59-->/tmp/claude-0/-home-user-Training-Portal/9e78fcb7-4af6-540b-a7dc-fe4c755c934d/scratchpad/clone/apps/android/app/src/main/AndroidManifest.xml:24:24-97
+60                android:value="com.thevirtualcircle.vabootcamp.fileprovider" />
+60-->/tmp/claude-0/-home-user-Training-Portal/9e78fcb7-4af6-540b-a7dc-fe4c755c934d/scratchpad/clone/apps/android/app/src/main/AndroidManifest.xml:24:98-158
+61            <meta-data
+61-->/tmp/claude-0/-home-user-Training-Portal/9e78fcb7-4af6-540b-a7dc-fe4c755c934d/scratchpad/clone/apps/android/app/src/main/AndroidManifest.xml:25:13-120
+62                android:name="android.support.customtabs.trusted.SCREEN_ORIENTATION"
+62-->/tmp/claude-0/-home-user-Training-Portal/9e78fcb7-4af6-540b-a7dc-fe4c755c934d/scratchpad/clone/apps/android/app/src/main/AndroidManifest.xml:25:24-92
+63                android:value="portrait" />
+63-->/tmp/claude-0/-home-user-Training-Portal/9e78fcb7-4af6-540b-a7dc-fe4c755c934d/scratchpad/clone/apps/android/app/src/main/AndroidManifest.xml:25:93-117
+64
+65            <intent-filter>
+65-->/tmp/claude-0/-home-user-Training-Portal/9e78fcb7-4af6-540b-a7dc-fe4c755c934d/scratchpad/clone/apps/android/app/src/main/AndroidManifest.xml:26:13-29:29
+66                <action android:name="android.intent.action.MAIN" />
+66-->/tmp/claude-0/-home-user-Training-Portal/9e78fcb7-4af6-540b-a7dc-fe4c755c934d/scratchpad/clone/apps/android/app/src/main/AndroidManifest.xml:27:17-69
+66-->/tmp/claude-0/-home-user-Training-Portal/9e78fcb7-4af6-540b-a7dc-fe4c755c934d/scratchpad/clone/apps/android/app/src/main/AndroidManifest.xml:27:25-66
+67
+68                <category android:name="android.intent.category.LAUNCHER" />
+68-->/tmp/claude-0/-home-user-Training-Portal/9e78fcb7-4af6-540b-a7dc-fe4c755c934d/scratchpad/clone/apps/android/app/src/main/AndroidManifest.xml:28:17-77
+68-->/tmp/claude-0/-home-user-Training-Portal/9e78fcb7-4af6-540b-a7dc-fe4c755c934d/scratchpad/clone/apps/android/app/src/main/AndroidManifest.xml:28:27-74
+69            </intent-filter>
+70            <intent-filter android:autoVerify="true" >
+70-->/tmp/claude-0/-home-user-Training-Portal/9e78fcb7-4af6-540b-a7dc-fe4c755c934d/scratchpad/clone/apps/android/app/src/main/AndroidManifest.xml:30:13-35:29
+70-->/tmp/claude-0/-home-user-Training-Portal/9e78fcb7-4af6-540b-a7dc-fe4c755c934d/scratchpad/clone/apps/android/app/src/main/AndroidManifest.xml:30:28-53
+71                <action android:name="android.intent.action.VIEW" />
+71-->/tmp/claude-0/-home-user-Training-Portal/9e78fcb7-4af6-540b-a7dc-fe4c755c934d/scratchpad/clone/apps/android/app/src/main/AndroidManifest.xml:31:17-69
+71-->/tmp/claude-0/-home-user-Training-Portal/9e78fcb7-4af6-540b-a7dc-fe4c755c934d/scratchpad/clone/apps/android/app/src/main/AndroidManifest.xml:31:25-66
+72
+73                <category android:name="android.intent.category.DEFAULT" />
+73-->/tmp/claude-0/-home-user-Training-Portal/9e78fcb7-4af6-540b-a7dc-fe4c755c934d/scratchpad/clone/apps/android/app/src/main/AndroidManifest.xml:32:17-76
+73-->/tmp/claude-0/-home-user-Training-Portal/9e78fcb7-4af6-540b-a7dc-fe4c755c934d/scratchpad/clone/apps/android/app/src/main/AndroidManifest.xml:32:27-73
+74                <category android:name="android.intent.category.BROWSABLE" />
+74-->/tmp/claude-0/-home-user-Training-Portal/9e78fcb7-4af6-540b-a7dc-fe4c755c934d/scratchpad/clone/apps/android/app/src/main/AndroidManifest.xml:33:17-78
+74-->/tmp/claude-0/-home-user-Training-Portal/9e78fcb7-4af6-540b-a7dc-fe4c755c934d/scratchpad/clone/apps/android/app/src/main/AndroidManifest.xml:33:27-75
+75
+76                <data
+77                    android:host="tvclms.legalsupporthelp.workers.dev"
+77-->/tmp/claude-0/-home-user-Training-Portal/9e78fcb7-4af6-540b-a7dc-fe4c755c934d/scratchpad/clone/apps/android/app/src/main/AndroidManifest.xml:34:46-72
+78                    android:scheme="https" />
+78-->/tmp/claude-0/-home-user-Training-Portal/9e78fcb7-4af6-540b-a7dc-fe4c755c934d/scratchpad/clone/apps/android/app/src/main/AndroidManifest.xml:34:23-45
+79            </intent-filter>
+80        </activity>
+81        <activity android:name="com.google.androidbrowserhelper.trusted.FocusActivity" />
+81-->/tmp/claude-0/-home-user-Training-Portal/9e78fcb7-4af6-540b-a7dc-fe4c755c934d/scratchpad/clone/apps/android/app/src/main/AndroidManifest.xml:38:9-90
+81-->/tmp/claude-0/-home-user-Training-Portal/9e78fcb7-4af6-540b-a7dc-fe4c755c934d/scratchpad/clone/apps/android/app/src/main/AndroidManifest.xml:38:19-87
+82        <activity
+82-->/tmp/claude-0/-home-user-Training-Portal/9e78fcb7-4af6-540b-a7dc-fe4c755c934d/scratchpad/clone/apps/android/app/src/main/AndroidManifest.xml:39:9-40:62
+83            android:name="com.google.androidbrowserhelper.trusted.WebViewFallbackActivity"
+83-->/tmp/claude-0/-home-user-Training-Portal/9e78fcb7-4af6-540b-a7dc-fe4c755c934d/scratchpad/clone/apps/android/app/src/main/AndroidManifest.xml:39:19-97
+84            android:configChanges="orientation|screenSize" />
+84-->/tmp/claude-0/-home-user-Training-Portal/9e78fcb7-4af6-540b-a7dc-fe4c755c934d/scratchpad/clone/apps/android/app/src/main/AndroidManifest.xml:40:13-59
+85
+86        <provider
+86-->/tmp/claude-0/-home-user-Training-Portal/9e78fcb7-4af6-540b-a7dc-fe4c755c934d/scratchpad/clone/apps/android/app/src/main/AndroidManifest.xml:42:9-48:20
+87            android:name="androidx.core.content.FileProvider"
+87-->/tmp/claude-0/-home-user-Training-Portal/9e78fcb7-4af6-540b-a7dc-fe4c755c934d/scratchpad/clone/apps/android/app/src/main/AndroidManifest.xml:43:13-62
+88            android:authorities="com.thevirtualcircle.vabootcamp.fileprovider"
+88-->/tmp/claude-0/-home-user-Training-Portal/9e78fcb7-4af6-540b-a7dc-fe4c755c934d/scratchpad/clone/apps/android/app/src/main/AndroidManifest.xml:44:13-79
+89            android:exported="false"
+89-->/tmp/claude-0/-home-user-Training-Portal/9e78fcb7-4af6-540b-a7dc-fe4c755c934d/scratchpad/clone/apps/android/app/src/main/AndroidManifest.xml:46:13-37
+90            android:grantUriPermissions="true" >
+90-->/tmp/claude-0/-home-user-Training-Portal/9e78fcb7-4af6-540b-a7dc-fe4c755c934d/scratchpad/clone/apps/android/app/src/main/AndroidManifest.xml:45:13-47
+91            <meta-data
+91-->/tmp/claude-0/-home-user-Training-Portal/9e78fcb7-4af6-540b-a7dc-fe4c755c934d/scratchpad/clone/apps/android/app/src/main/AndroidManifest.xml:47:13-111
+92                android:name="android.support.FILE_PROVIDER_PATHS"
+92-->/tmp/claude-0/-home-user-Training-Portal/9e78fcb7-4af6-540b-a7dc-fe4c755c934d/scratchpad/clone/apps/android/app/src/main/AndroidManifest.xml:47:24-74
+93                android:resource="@xml/filepaths" />
+93-->/tmp/claude-0/-home-user-Training-Portal/9e78fcb7-4af6-540b-a7dc-fe4c755c934d/scratchpad/clone/apps/android/app/src/main/AndroidManifest.xml:47:75-108
+94        </provider>
+95
+96        <service
+96-->/tmp/claude-0/-home-user-Training-Portal/9e78fcb7-4af6-540b-a7dc-fe4c755c934d/scratchpad/clone/apps/android/app/src/main/AndroidManifest.xml:50:9-58:19
+97            android:name="com.google.androidbrowserhelper.trusted.DelegationService"
+97-->/tmp/claude-0/-home-user-Training-Portal/9e78fcb7-4af6-540b-a7dc-fe4c755c934d/scratchpad/clone/apps/android/app/src/main/AndroidManifest.xml:51:13-85
+98            android:enabled="true"
+98-->/tmp/claude-0/-home-user-Training-Portal/9e78fcb7-4af6-540b-a7dc-fe4c755c934d/scratchpad/clone/apps/android/app/src/main/AndroidManifest.xml:52:13-35
+99            android:exported="true" >
+99-->/tmp/claude-0/-home-user-Training-Portal/9e78fcb7-4af6-540b-a7dc-fe4c755c934d/scratchpad/clone/apps/android/app/src/main/AndroidManifest.xml:53:13-36
+100            <intent-filter>
+100-->/tmp/claude-0/-home-user-Training-Portal/9e78fcb7-4af6-540b-a7dc-fe4c755c934d/scratchpad/clone/apps/android/app/src/main/AndroidManifest.xml:54:13-57:29
+101                <action android:name="android.support.customtabs.trusted.TRUSTED_WEB_ACTIVITY_SERVICE" />
+101-->/tmp/claude-0/-home-user-Training-Portal/9e78fcb7-4af6-540b-a7dc-fe4c755c934d/scratchpad/clone/apps/android/app/src/main/AndroidManifest.xml:55:17-106
+101-->/tmp/claude-0/-home-user-Training-Portal/9e78fcb7-4af6-540b-a7dc-fe4c755c934d/scratchpad/clone/apps/android/app/src/main/AndroidManifest.xml:55:25-103
+102
+103                <category android:name="android.intent.category.DEFAULT" />
+103-->/tmp/claude-0/-home-user-Training-Portal/9e78fcb7-4af6-540b-a7dc-fe4c755c934d/scratchpad/clone/apps/android/app/src/main/AndroidManifest.xml:32:17-76
+103-->/tmp/claude-0/-home-user-Training-Portal/9e78fcb7-4af6-540b-a7dc-fe4c755c934d/scratchpad/clone/apps/android/app/src/main/AndroidManifest.xml:32:27-73
+104            </intent-filter>
+105        </service>
+106    </application>
+107
+108</manifest>

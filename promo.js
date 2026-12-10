@@ -1,7 +1,7 @@
 // 🎁 The launch promo and referrals, on the page (functions/api/promo.js, rules in functions/_promo.js).
 // window.VCPromo = {
 //   ref()                 the referral code this browser came in with (?ref=CODE on any page, kept until it is used)
-//   banner(el)            the landing page's launch banner (no sign-in needed): "VA Foundations free for the first 20…"
+//   banner(el)            the landing page's launch banner (no sign-in needed): "VA Foundations free for the first 50…"
 //   join()                a signed-in trainee who came through a referral link: link them to their referrer (once)
 //   mount(el, onChange)   the trainee's 🤝 Refer & earn card: their link, their progress, their rewards
 //   claim(item)           take a Suite that is free for them (a launch slot or a free reward) → { label }
@@ -60,7 +60,16 @@
         let d; try { d = await (await fetch('/api/promo', { credentials: 'include', cache: 'no-store' })).json(); } catch (e) { return; }
         if (!d || !d.success || !d.me) { el.innerHTML = ''; return; }
         style();
-        const m = d.me, r = m.rules, url = location.origin + m.path, n = m.paidReferrals, next = m.next;
+        const m = d.me, r = m.rules;
+        if (m.locked) {
+            el.innerHTML = `<div class="vp-card"><h3>🔒 Refer &amp; earn</h3>
+                <p>Your referral link unlocks after your <b>first confirmed payment</b> for a Suite (free promo Suites don't count). Then friends who join with it get <b>${r.friendPct}% off</b> their first Suite, and you earn: <b>${r.halfAt} paying</b> = 50% off your next Suite, <b>${r.freeAt}</b> = your next Suite <b>free</b>.</p>
+                ${m.referred && !m.friendUsed ? `<p class="vp-small">🎉 You joined with a friend's link: your first Suite is ${r.friendPct}% off.</p>` : ''}</div>`;
+            last = el.innerHTML;
+            if (typeof onChange === 'function') onChange(d);
+            return;
+        }
+        const url = location.origin + m.path, n = m.paidReferrals, next = m.next;
         const from = n < r.halfAt ? 0 : n < r.freeAt ? r.halfAt : next.at - r.freeAt, pct = Math.min(100, Math.round(100 * (n - from) / Math.max(1, next.at - from)));
         const open = m.rewards.filter((x) => !x.used_at), used = m.rewards.filter((x) => x.used_at);
         el.innerHTML = `<div class="vp-card"><h3>🤝 Refer &amp; earn</h3>
