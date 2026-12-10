@@ -6,7 +6,9 @@
 // demand letter, PIP log, bills, records — with the right page count, "Page i of N" and Bates numbers on every page
 // (a turned page included), the index's page and Bates ranges matching where each document really is, and a bookmark for
 // every section and document; the .zip has each section as its own PDF; the .csv index; Check my packet finds what is
-// missing and passes when it is done; the files are still there after a reload; a binder gets its tab sheets; and the
+// missing and passes when it is done (automatic feedback only: there is no submit step; the Check my packet button shows the
+// feedback and saves the score to the trainee's record, a check run by the page itself saves nothing); the files are still
+// there after a reload; a binder gets its tab sheets; and the
 // page doesn't scroll sideways at phone width.
 // Usage: node .github/scripts/demand-packet.cjs   (from the repository root; needs `npm i playwright`)
 //   DRAFTING_LIBS=<dir with node_modules of jszip, pdf-lib>  serves those instead of the CDNs.
@@ -227,11 +229,15 @@ const check = (name, cond, detail) => (cond ? oks : fails).push(name + (cond ? '
     const [dl2] = await Promise.all([page.waitForEvent('download'), page.click('text=⬇ Build the packet (one PDF)')]);
     check('…and it builds again from them', (await page.evaluate(async (b) => (await PDFLib.PDFDocument.load(new Uint8Array(b))).getPageCount(), Array.from(fs.readFileSync(await dl2.path()))) === 18), 'not 18');
 
-    // ---- sent to the trainer ----
-    await page.click('text=✓ Submit for review');
+    // ---- automatic feedback: no submit step; the Check my packet button gives the feedback and saves the score ----
+    const packets = () => RESULTS.filter(r => r.simulator === 'Drafting — Demand Packet').length;
+    check('there is no Submit for review step', await page.locator('text=Submit for review').count() === 0, 'a Submit for review button is still there');
+    check('a check run without the button (TVCPacket.check()) saves nothing', packets() === 0, packets() + ' saved');
+    await page.click('text=✔ Check my packet');
     await page.waitForTimeout(500);
     const sent = RESULTS[RESULTS.length - 1] || {};
-    check('sent to the trainer as Drafting — Demand Packet, with the score and the index', sent.simulator === 'Drafting — Demand Packet' && sent.score === 100 && sent.details && sent.details.index && sent.details.index.length > 5 && sent.who && sent.who.name === 'Ann Lee', JSON.stringify(sent).slice(0, 300));
+    check('the feedback shows at once: the score and the checks passed', await page.locator('#pk-check').isVisible() && /100%/.test(await page.textContent('#pk-check [data-body]')), await page.textContent('#pk-check').catch(() => 'no box'));
+    check('Check my packet saves the result as Drafting — Demand Packet, with the score and the index', packets() === 1 && sent.simulator === 'Drafting — Demand Packet' && sent.score === 100 && sent.details && sent.details.index && sent.details.index.length > 5 && sent.who && sent.who.name === 'Ann Lee', JSON.stringify(sent).slice(0, 300));
 
     // ---- filed into the case in CASEVINE, from the course's tool frame ----
     const host = await ctx.newPage();

@@ -5,7 +5,7 @@
 //  - a big calendar is trimmed so it still submits (the automated check stays);
 //  - the evaluations list and the report say which track they are for, and the PDF is stamped with it;
 //  - the PDF keeps accented letters and turns thin/non-breaking spaces into spaces;
-//  - the Calendaring Sims cards show the track's evaluation and its state;
+//  - the Calendaring Sims cards show the track's automatic AI feedback and its state (ready / being written), with no review step;
 //  - a trainer opening a trainee's calendar in a NEW TAB (no copy of the session in the tab) sees it.
 // Usage: node .github/scripts/gcal-trainee-side.cjs   (from the repository root; needs `npm i playwright`)
 const { chromium } = require('playwright');
@@ -16,9 +16,12 @@ const failures = []; const fail = (m) => failures.push(m);
 const sleep = (ms) => new Promise(r => setTimeout(r, ms));
 let who = 'trainee', draftPosts = [], newer = false, serverDraft = null;
 const ME = { trainee: { username: 'ci', fullName: 'Ci Trainee', userType: 'Trainee', batchId: 'B1' }, admin: { username: 'boss', fullName: 'Trainer Bo', userType: 'Admin' } };
-const FINAL = { id: 9, username: 'ci', name: 'José Muñoz', batch: 'B1', track: 'cm', submittedAt: '2026-10-06T12:00:00.000Z', checkScore: 70, status: 'final', aiStatus: 'done', finalizedAt: '2026-10-06T14:00:00.000Z', finalizedBy: 'Trainer Bo',
-    ai: { summary: 'Good.', correct: ['a'], improve: ['b'], missed: ['c'] }, trainer: { notes: 'Fine.', points: [], score: 88 }, calendar: { automatedCheck: { results: [] } } };
-const WAITING = { id: 10, username: 'ci', name: 'Ci Trainee', batch: 'B1', track: 'standard', submittedAt: '2026-10-06T13:00:00.000Z', checkScore: 40, status: 'submitted', aiStatus: 'done' };
+// automatic feedback only: READY's AI feedback is written (no trainer finalized it), WRITING's is still being written
+const READY = { id: 9, username: 'ci', name: 'José Muñoz', batch: 'B1', track: 'cm', submittedAt: '2026-10-06T12:00:00.000Z', checkScore: 70, status: 'submitted', aiStatus: 'done',
+    ai: { summary: 'Good.', correct: ['a'], improve: ['b'], missed: ['c'] }, trainer: { notes: '', points: [], score: null }, calendar: { automatedCheck: { results: [] } } };
+const FAILED = { id: 11, username: 'ci', name: 'Ci Trainee', batch: 'B1', track: 'ea', submittedAt: '2026-10-06T14:00:00.000Z', checkScore: 55, status: 'submitted', aiStatus: 'error', ai: { error: 'The AI review took too long. Try again.' } };
+const evalPosts = [];
+const WRITING = { id: 10, username: 'ci', name: 'Ci Trainee', batch: 'B1', track: 'standard', submittedAt: '2026-10-06T13:00:00.000Z', checkScore: 40, status: 'submitted', aiStatus: 'pending', ai: null };
 const server = http.createServer((req, res) => {
     const u = new URL(req.url, 'http://x'), chunks = [];
     req.on('data', c => chunks.push(c)); req.on('end', () => {
@@ -26,9 +29,9 @@ const server = http.createServer((req, res) => {
         const body = () => { try { return JSON.parse(Buffer.concat(chunks).toString() || '{}'); } catch (e) { return {}; } };
         if (u.pathname === '/api/me') return send({ success: true, user: ME[who] });
         if (u.pathname === '/api/gcal-reviews') {
-            if (req.method === 'POST') { const b = body(); if (b.action === 'draft') { draftPosts.push(b); return newer ? send({ success: false, code: 'DRAFT_NEWER', error: 'newer', updatedAt: '2030-01-01T00:00:00.000Z' }, 409) : send({ success: true, updatedAt: '2026-10-06T16:00:00.000Z' }); } return send({ success: true, id: 1 }); }
+            if (req.method === 'POST') { const b = body(); if (b.action === 'draft') { draftPosts.push(b); return newer ? send({ success: false, code: 'DRAFT_NEWER', error: 'newer', updatedAt: '2030-01-01T00:00:00.000Z' }, 409) : send({ success: true, updatedAt: '2026-10-06T16:00:00.000Z' }); } evalPosts.push(b); return send({ success: true, id: 1 }); }
             if (u.searchParams.get('draft') != null) { if (u.searchParams.get('user')) return send({ success: true, data: serverDraft, updatedAt: '2026-10-06T10:00:00.000Z', person: { name: 'Ci Trainee', batch: 'B1' } }); return send({ success: true, data: serverDraft, updatedAt: '2026-10-06T10:00:00.000Z' }); }
-            return send({ success: true, reviews: who === 'trainee' ? [WAITING, FINAL] : [] });
+            return send({ success: true, reviews: who === 'trainee' ? [FAILED, WRITING, READY] : [] });
         }
         if (u.pathname === '/api/calsim') return send({ success: true, me: { username: ME[who].username, name: ME[who].fullName, batch: 'B1', admin: who === 'admin' }, data: null, person: { name: 'Ci Trainee', batch: 'B1' } });
         if (u.pathname.startsWith('/api/')) return send({ success: false, error: 'offline test' });
@@ -78,17 +81,33 @@ const server = http.createServer((req, res) => {
     await page.click('[data-a="evals"]'); await sleep(900);
     const ev = await panel(page);
     if (!/Litigation Week/.test(ev) || !/Standard Training/.test(ev)) fail('the evaluations list does not say which track each one is: ' + ev.slice(0, 300));
+    // automatic feedback only: the panel is My feedback; feedback the AI has written opens at once (no trainer step), one still being
+    // written says so, and one the AI couldn't write has Try again (the trainee's own retry)
+    if (!/My feedback/i.test(ev) || !/AI feedback being written/.test(ev) || /Waiting for review|Submit for evaluation/.test(ev)) fail('the My feedback panel does not show each calendar\'s AI feedback state: ' + ev.slice(0, 400));
+    if (!(await page.$('#gc-panel [data-a="eval-open"][data-id="9"]')) || await page.$('#gc-panel [data-a="eval-open"][data-id="10"]')) fail('only the written AI feedback should have View feedback');
+    await page.click('#gc-panel [data-a="eval-open"][data-id="9"]'); await sleep(300);
+    { const rp = await panel(page);
+        if (!/AI feedback · Litigation Week/.test(rp) || !/Good\./.test(rp) || !/automatic feedback/.test(rp) || /reviewer/i.test(rp) || !(await page.$('#gc-panel [data-a="eval-pdf"]'))) fail('the AI feedback does not open in the panel: ' + rp.slice(0, 400)); }
+    await page.click('#gc-panel [data-a="eval-back"]'); await sleep(200);
+    if (!(await page.$('#gc-panel [data-a="eval-retry"][data-id="11"]'))) fail('a calendar whose AI feedback could not be written has no Try again');
+    else { await page.click('#gc-panel [data-a="eval-retry"][data-id="11"]'); await sleep(600);
+        if (!evalPosts.some(b => b.action === 'retry' && b.id === 11)) fail('Try again does not ask for the AI feedback again: ' + JSON.stringify(evalPosts)); }
+    // the send button and its dialog
+    { const bt = await page.textContent('#gc-rail [data-a="submit-eval"]').catch(() => '');
+        if (!/🤖 Get AI feedback/.test(bt)) fail('the rail\'s button should read 🤖 Get AI feedback: ' + bt); }
     await page.close();
     // 6. PDF text: accents kept, thin and non-breaking spaces become spaces
     page = await open('/simulators/my-evaluations.html');
     const pdf = await page.evaluate(() => { const out = []; window.jspdf = { jsPDF: function () { return { setFont() {}, setFontSize() {}, setTextColor() {}, splitTextToSize: (s) => [s], text: (s) => out.push(s), addPage() {}, save() {} }; } };
-        EvalReport.pdf({ name: 'José Muñoz', batch: 'B1', submittedAt: '2026-10-06T12:00:00.000Z', finalizedAt: '2026-10-06T14:00:00.000Z', finalizedBy: 'Trainer', checkScore: 70, ai: { summary: 'Mon 9:00 AM – 10:00 AM, café', correct: [], improve: [], missed: [] }, trainer: { notes: '', points: [] } }, 'Litigation Week · Case Management', alert); return out.join('\n'); });
+        EvalReport.pdf({ name: 'José Muñoz', batch: 'B1', submittedAt: '2026-10-06T12:00:00.000Z', checkScore: 70, aiStatus: 'done', ai: { summary: 'Mon 9:00 AM – 10:00 AM, café', correct: [], improve: [], missed: [] } }, 'Litigation Week · Case Management', alert); return out.join('\n'); });
     if (!/José Muñoz/.test(pdf) || !/9:00 AM - 10:00 AM, café/.test(pdf) || !/Litigation Week/.test(pdf)) fail('the PDF text lost accents or spaces, or the track: ' + pdf.slice(0, 300));
+    if (!/Automatic feedback/.test(pdf) || /Reviewer/i.test(pdf)) fail('the PDF should say the feedback is automatic, with no reviewer: ' + pdf.slice(0, 300));
     await page.close();
     // 7. the Calendaring Sims cards show the track's evaluation
     page = await open('/simulators/calsim.html');
     const cards = await page.evaluate(() => [...document.querySelectorAll('.cs-review')].map(e => e.innerText.replace(/\s+/g, ' ').trim()));
-    if (!cards.some(c => /Evaluation: submitted/.test(c) && /waiting for review/.test(c)) || !cards.some(c => /Evaluation: submitted/.test(c) && /final report sent/.test(c) && /88\/100/.test(c))) fail('the cards do not show each track’s evaluation: ' + JSON.stringify(cards));
+    if (!cards.some(c => /AI feedback: sent/.test(c) && /check 40%/.test(c) && /AI feedback being written/.test(c)) || !cards.some(c => /AI feedback: sent/.test(c) && /check 70%/.test(c) && /AI feedback ready/.test(c) && /My Feedback/.test(c))) fail('the cards do not show each track’s AI feedback: ' + JSON.stringify(cards));
+    if (cards.some(c => /waiting for review|final report|Evaluation: submitted/i.test(c))) fail('the cards still speak of a review step: ' + JSON.stringify(cards));
     await page.close();
     // 8. a trainer opening a trainee's calendar in a NEW TAB (the tab has no copy of the session, only the cookie)
     who = 'admin'; serverDraft = { v: 1, events: [], savedAt: 5 };
@@ -118,5 +137,5 @@ const server = http.createServer((req, res) => {
     await page.close();
     await browser.close(); server.close();
     if (failures.length) { console.error('FAILED:\n- ' + failures.join('\n- ')); process.exit(1); }
-    console.log('Trainee side test passed (a trainer’s Trainee evaluations link goes to the Trainee Evaluations page, today follows the calendar, a newer saved copy is never overwritten, panels aren’t changes, big calendars trim, tracks named, PDF accents, cards show the evaluation, a trainee’s calendar opens in a new tab).');
+    console.log('Trainee side test passed (a trainer’s Trainee evaluations link goes to the Trainee Evaluations page, today follows the calendar, a newer saved copy is never overwritten, panels aren’t changes, big calendars trim, tracks named, PDF accents, cards show the AI feedback, a trainee’s calendar opens in a new tab).');
 })();

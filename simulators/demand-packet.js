@@ -18,8 +18,8 @@
 
    ✔ Check my packet grades what the firm checks before a packet leaves (every required section there,
    every document described, the bills' total matching the PIP log, records for every provider billed,
-   nothing password-protected, built after the last change); ✓ Submit for review reports that score
-   through Sim.saveResult as "Drafting — Demand Packet".
+   nothing password-protected, built after the last change) and gives that feedback straight away; the
+   button also saves the score through Sim.saveResult as "Drafting — Demand Packet" (automatic feedback only: no submit step).
 
    What the trainee typed is kept in this browser (TVC_PACKET_V1, per trainee); the PDFs themselves are
    kept in this browser's IndexedDB (TVC_PACKET_FILES), so a packet half built is still there tomorrow.
@@ -741,8 +741,7 @@ function sideHtml() {
                 <button class="sim-btn orange" type="button" onclick="TVCPacket.build()">⬇ Build the packet (one PDF)</button>
                 <button class="sim-btn ghost" type="button" onclick="TVCPacket.build('zip')">⬇ Each section as its own PDF (.zip)</button>
                 <button class="sim-btn ghost" type="button" onclick="TVCPacket.csv()">⬇ The index (.csv)</button>
-                <button class="sim-btn ghost" type="button" onclick="TVCPacket.check()">✔ Check my packet</button>
-                <button class="sim-btn ghost" type="button" onclick="TVCPacket.submit()">✓ Submit for review</button>
+                <button class="sim-btn ghost" type="button" onclick="TVCPacket.check(true)">✔ Check my packet</button>
                 <button class="sim-btn ghost" type="button" onclick="TVCPacket.reset()">Start over</button>
             </div>
             <p style="margin:12px 0 4px;color:#64748b;">Saved as</p>
@@ -1010,8 +1009,10 @@ const API = {
         rows.forEach(r => { if (r.section) cur = r.section; else lines.push([cur, r.ex, r.desc, r.date, r.source, r.pages, r.bates].map(q).join(',')); });
         download(new Blob(['﻿' + lines.join('\r\n')], { type: 'text/csv' }), fileName() + ' - Index.csv');
     },
-    check() {
+    // save: the button (not the tests' or the page's own look) also keeps the score in the trainee's record
+    check(save) {
         const res = runChecks(), box = document.getElementById('pk-check');
+        if (save === true) API.record(res).catch(() => { /* offline: the feedback still shows */ });
         if (box) {
             box.hidden = false;
             box.querySelector('[data-body]').innerHTML = `<p style="margin:0 0 8px;"><b>${res.score}%</b> · ${res.passed} of ${res.checks.length} checks passed</p>
@@ -1020,9 +1021,7 @@ const API = {
         }
         return res;
     },
-    async submit() {
-        const res = API.check(), failed = res.checks.filter(c => !c.ok);
-        if (failed.length && !confirm(`Check my packet found ${failed.length} thing${failed.length === 1 ? '' : 's'} to fix (${res.score}%). Submit it for review anyway?`)) return;
+    async record(res) {
         const pk = P();
         await Sim.saveResult({
             simulator: 'Drafting — Demand Packet',
@@ -1032,7 +1031,6 @@ const API = {
             details: { type: S.type, fileName: fileName() + '.pdf', checks: res.checks.map(c => ({ check: c.label, ok: c.ok, detail: c.detail })),
                 index: S.built && S.built.type === S.type ? S.built.rows : null, sections: pk.sections.map(s => ({ title: s.title, documents: s.docs.length })) }
         });
-        alert(fileRec().filed ? 'Submitted for review.' : 'Submitted for review. File the packet itself into the case in CASEVINE too.');
     },
     reset() {
         if (!confirm(`Start the ${TYPES[S.type].short} over? Every document and everything typed in it is removed.`)) return;

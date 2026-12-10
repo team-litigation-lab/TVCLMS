@@ -33,9 +33,8 @@
     nav::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--tvc-grad-rule); }
     .nav-inner { position: relative; z-index: 1; max-width: 1320px; margin: 0 auto; padding: 14px clamp(16px, 3vw, 40px) 16px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
     .brand { display: flex; align-items: center; gap: 14px; color: var(--tvc-navy); text-decoration: none; min-width: 0; }
-    /* the circle in "The Virtual Circle": a gold ring around a lilac one */
-    .brand-ring { flex: none; width: 42px; height: 42px; border-radius: 50%; border: 1.5px solid var(--tvc-gold);
-        box-shadow: inset 0 0 0 6px var(--tvc-ink), inset 0 0 0 7.5px rgba(184, 165, 255, .7), 0 0 22px -4px rgba(245, 185, 21, .55); }
+    /* the Virtual Circle logo (the round one: gold ring, globe, wordmark) */
+    .brand-logo { flex: none; width: 46px; height: 46px; border-radius: 50%; display: block; box-shadow: 0 0 22px -4px rgba(245, 185, 21, .55); }
     .brand-title { display: inline-grid; line-height: 1; white-space: nowrap; }
     .brand-title .bt-top { font-family: var(--font-body); font-size: 11.5px; font-weight: 700; letter-spacing: .3em; text-transform: uppercase; color: #8a5a00; }
     .brand-title .bt-rule { display: none; }
@@ -61,7 +60,7 @@
         .brand { gap: 10px; flex: 1 1 auto; }
         .brand-title .bt-top { font-size: 9.5px; letter-spacing: .24em; }
         .brand-title .bt-main { font-size: 22px; margin-top: 3px; }
-        .brand-ring { width: 34px; height: 34px; border-width: 3px; box-shadow: inset 0 0 0 5px var(--tvc-ink), inset 0 0 0 6.5px rgba(184, 165, 255, .7); }
+        .brand-logo { width: 38px; height: 38px; }
         .nav-quick, .nav-menu-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; flex: none; height: 42px; border-radius: var(--r-sm);
             font: inherit; font-size: 14px; font-weight: 800; text-decoration: none; cursor: pointer; white-space: nowrap; }
         .nav-quick { padding: 0 16px; background: var(--tvc-gold); color: var(--tvc-ink); border: 0; box-shadow: var(--sh-gold); }
@@ -148,7 +147,7 @@
 
 <nav>
     <div class="nav-inner">
-        <div class="brand"><span class="brand-ring" aria-hidden="true"></span><span class="brand-title"><span class="bt-top">The Virtual Circle</span><span class="bt-rule" aria-hidden="true"></span><span class="bt-main">VA Bootcamp</span></span></div>
+        <div class="brand"><img class="brand-logo" src="/img/virtual-circle-round.png" alt="" width="46" height="46"><span class="brand-title"><span class="bt-top">The Virtual Circle</span><span class="bt-rule" aria-hidden="true"></span><span class="bt-main">VA Bootcamp</span></span></div>
         <a class="nav-quick" id="nav-quick" href="/trainee-login.html">Log In</a>
         <button type="button" class="nav-menu-btn" id="nav-menu-btn" aria-expanded="false" aria-controls="nav-pills" aria-label="Menu"
             onclick="const n=this.closest('nav'),o=n.classList.toggle('open');this.setAttribute('aria-expanded',o)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>

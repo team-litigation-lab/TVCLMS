@@ -1,9 +1,9 @@
 import { json, requireSession, logActivity, generateAiReview, parseJsonList, gradeAsPercent } from '../_utils.js';
 
-// Grades every objective question (mcq / truefalse / short) against the
-// answer key. Essay questions always need a human, so their presence means
-// the submission can never auto-finalize even if every objective item is
-// already scored.
+// Grades every question automatically (automatic feedback only: nobody reviews a submission).
+// Objective questions (mcq / truefalse / short) against the answer key; an essay question gets its
+// points when it is answered properly (at least ESSAY_MIN characters), none when it is left blank.
+const ESSAY_MIN = 20;
 function gradeAnswers(questions, answers) {
     const responseByQ = new Map((answers || []).map(a => [a.questionId, a.response]));
     let autoScore = 0;
@@ -13,6 +13,9 @@ function gradeAnswers(questions, answers) {
     for (const q of questions) {
         if (q.type === 'essay') {
             hasEssay = true;
+            totalPoints += q.points || 1;
+            const r = responseByQ.get(q.id);
+            if (String(r == null ? '' : r).replace(/\s+/g, ' ').trim().length >= ESSAY_MIN) autoScore += q.points || 1;
             continue;
         }
         totalPoints += q.points || 1;
@@ -142,37 +145,26 @@ export async function onRequestPost({ request, env, waitUntil }) {
             if (questions.length > 0) {
                 const { autoScore, totalPoints, hasEssay } = gradeAnswers(questions, answers);
 
-                if (!hasEssay) {
-                    // Every question was objective — grade and close it out immediately.
-                    res = await env.TRAINING_DB.prepare(
-                        `INSERT INTO submissions (activity_id, activity_title, trainee_username, trainee_name, notes, answers, auto_score, status, score, graded_at)
-                         VALUES (?, ?, ?, ?, ?, ?, ?, 'Graded', ?, datetime('now'))`
-                    ).bind(
-                        activityId, storedTitle, auth.session.username,
-                        auth.session.fullName || auth.session.username, notes || '',
-                        answersJson, autoScore, percentOf(autoScore, totalPoints)
-                    ).run();
-                } else {
-                    // Contains at least one essay question — objective portion is
-                    // pre-scored, but the submission still needs an admin's eyes.
-                    res = await env.TRAINING_DB.prepare(
-                        `INSERT INTO submissions (activity_id, activity_title, trainee_username, trainee_name, notes, answers, auto_score, status)
-                         VALUES (?, ?, ?, ?, ?, ?, ?, 'Needs Review')`
-                    ).bind(
-                        activityId, storedTitle, auth.session.username,
-                        auth.session.fullName || auth.session.username, notes || '',
-                        answersJson, autoScore
-                    ).run();
-                }
-            } else {
-                // Legacy / question-less activity — falls back to a plain
-                // written response that always needs manual review.
+                // Automatic feedback only: every submission is graded and closed out straight away.
                 res = await env.TRAINING_DB.prepare(
-                    `INSERT INTO submissions (activity_id, activity_title, trainee_username, trainee_name, notes, answers, status)
-                     VALUES (?, ?, ?, ?, ?, ?, 'Needs Review')`
+                    `INSERT INTO submissions (activity_id, activity_title, trainee_username, trainee_name, notes, answers, auto_score, status, score, feedback, graded_at)
+                     VALUES (?, ?, ?, ?, ?, ?, ?, 'Graded', ?, ?, datetime('now'))`
                 ).bind(
                     activityId, storedTitle, auth.session.username,
-                    auth.session.fullName || auth.session.username, notes || '', answersJson
+                    auth.session.fullName || auth.session.username, notes || '',
+                    answersJson, autoScore, percentOf(autoScore, totalPoints),
+                    hasEssay ? `Automatic feedback: written answers earn their points when answered in full (at least ${ESSAY_MIN} characters).` : ''
+                ).run();
+            } else {
+                // A question-less activity (a plain written response): graded automatically on whether it was answered.
+                const done = String(notes || '').replace(/\s+/g, ' ').trim().length >= ESSAY_MIN;
+                res = await env.TRAINING_DB.prepare(
+                    `INSERT INTO submissions (activity_id, activity_title, trainee_username, trainee_name, notes, answers, status, score, feedback, graded_at)
+                     VALUES (?, ?, ?, ?, ?, ?, 'Graded', ?, ?, datetime('now'))`
+                ).bind(
+                    activityId, storedTitle, auth.session.username,
+                    auth.session.fullName || auth.session.username, notes || '', answersJson,
+                    done ? 100 : 0, done ? 'Automatic feedback: response received. Well done.' : `Automatic feedback: write a full response (at least ${ESSAY_MIN} characters) and submit again.`
                 ).run();
             }
 

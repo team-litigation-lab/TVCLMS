@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>My Evaluations — The Virtual Circle VA Bootcamp</title>
+<title>My Feedback — The Virtual Circle VA Bootcamp</title>
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="/styles.css">
 <link rel="stylesheet" href="/simulators/sim.css">
 <style>
-    /* My Evaluations: the trainee's own section: calendars in progress, calendars submitted, and the final reports their trainer has sent */
+    /* My Evaluations: the trainee's own section: calendars in progress and the automatic AI feedback on each one sent */
     .me-card { background: #fff; border: 1px solid #e5e7eb; border-radius: 14px; padding: 14px 16px; margin-bottom: 14px; }
     .me-card h2 { margin: 0 0 4px; font-size: 18px; } .me-lead { margin: 0 0 10px; color: #334155; font-size: 13.5px; }
     .me-tracks { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; }
@@ -23,6 +23,13 @@
     .chip.pend { background: #e8f0fe; color: #0b57d0; } .chip.ready { background: #e6f4ea; color: #137333; } .chip.draft { background: #fef3c7; color: #92400e; } .chip.new { background: var(--tvc-purple, #5b3fc4); color: #fff; }
     .me .btn { border: 1px solid transparent; border-radius: 10px; padding: 8px 14px; font: inherit; font-weight: 700; font-size: 13.5px; cursor: pointer; text-decoration: none; display: inline-block; }
     .me .btn-navy { background: #102a78; color: #fff; } .me .btn-ghost { background: #fff; color: #102a78; border-color: #cbd5e1; }
+    .chip.err { background: #fef2f2; color: #b91c1c; }
+    .me-act { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    @media (max-width: 600px) {   /* 📱 phones: full-width rows and buttons, nothing wider than the screen */
+        .me-card { padding: 12px; } .me-tracks { grid-template-columns: 1fr; }
+        .me-row > div { flex: 1 1 100%; } .me-act .btn, .me-track .btn { width: 100%; text-align: center; }
+        .me-card h2 { font-size: 16.5px; }
+    }
     .me-note { padding: 18px; background: #fff; border: 1px solid #e5e7eb; border-radius: 14px; }
 </style>
 <link rel="stylesheet" href="/theme.css">
@@ -32,8 +39,8 @@
 <div class="sim-wrap me">
     <section class="sim-hero">
         <div class="eyebrow">Trainee · Calendar Management</div>
-        <h1>My Evaluations</h1>
-        <p>Your calendars in the Google Calendar Sim: pick up where you left off (your work saves to your account as you go), and see each calendar you submitted for evaluation. When the review is complete and your final report is sent, it appears here to read and download.</p>
+        <h1>My Feedback</h1>
+        <p>Your calendars in the Google Calendar Sim: pick up where you left off (your work saves to your account as you go), and read the AI feedback on each calendar you sent. It is automatic: it shows here about a minute after you send, to read and download.</p>
     </section>
     <div id="app"><div class="sim-loading" style="padding:40px;text-align:center;">Loading…</div></div>
 </div>
@@ -72,12 +79,15 @@ async function load() {
         M.list = mine.reviews || []; TRACKS.forEach((t, i) => { M.drafts[t.id] = ds[i]; }); M.err = ''; M.signedOut = false;
     } catch (e) { M.err = e.message; M.signedOut = !!e.signedOut; }
     paint();
-    // While a calendar is still with the trainer, look again every 20 seconds (not in a background tab).
-    if (M.list && M.list.some(r => r.status !== 'final')) M.timer = setTimeout(() => { if (!document.hidden) load(); else document.addEventListener('visibilitychange', function v() { if (!document.hidden) { document.removeEventListener('visibilitychange', v); load(); } }); }, 20000);
+    // While AI feedback is still being written, look again every 8 seconds (not in a background tab).
+    if (M.list && M.list.some(r => !ready(r))) M.timer = setTimeout(() => { if (!document.hidden) load(); else document.addEventListener('visibilitychange', function v() { if (!document.hidden) { document.removeEventListener('visibilitychange', v); load(); } }); }, 8000);
 }
+// automatic feedback only: a calendar's feedback is ready once the AI has written it (or failed: then it can be tried again)
+const ready = (r) => !!r && !!r.aiStatus && r.aiStatus !== 'pending';
 function status(r) {
-    if (r.status === 'final') return `<span class="chip ready">✅ Final report sent</span>${seenFinal(r.id) ? '' : '<span class="chip new">New</span>'}`;
-    return r.aiStatus === 'pending' ? '<span class="chip pend">🤖 AI review being written…</span>' : '<span class="chip pend">👤 Waiting for review</span>';
+    if (r.aiStatus === 'error') return '<span class="chip err">⚠ The AI feedback couldn’t be written</span>';
+    if (ready(r)) return `<span class="chip ready">✅ AI feedback ready</span>${seenFinal(r.id) ? '' : '<span class="chip new">New</span>'}`;
+    return '<span class="chip pend">🤖 AI feedback being written…</span>';
 }
 function inProgress() {
     return `<div class="me-card"><h2>📝 My calendars in progress</h2><p class="me-lead">Your work saves to your account as you go, so you can close this and come back on any computer.</p><div class="me-tracks">${TRACKS.map(t => {
@@ -85,28 +95,38 @@ function inProgress() {
         const sent = M.list.filter(r => r.track === t.id).length;
         return `<div class="me-track"><b>${t.icon} ${esc(t.name)}</b><span class="me-sub">${esc(t.where)}</span>
             ${c ? `<span><span class="chip draft">📝 Draft saved</span></span><span class="me-sub">${esc(when(d.updatedAt))}${n ? ' · ' + n + ' of your own event' + (n === 1 ? '' : 's') : ''}</span>` : '<span class="me-sub">Not started yet.</span>'}
-            ${sent ? `<span class="me-sub">📤 ${sent} submitted for evaluation</span>` : ''}
+            ${sent ? `<span class="me-sub">🤖 ${sent} sent for AI feedback</span>` : ''}
             <a class="btn btn-navy" href="${t.href}">${c ? 'Continue my calendar →' : 'Start →'}</a></div>`; }).join('')}</div></div>`;
 }
 function submitted() {
-    if (!M.list.length) return `<div class="me-card"><h2>📤 Submitted for evaluation</h2><p class="me-lead">Nothing submitted yet. In the simulator, once your appointments are on the calendar, press <b>📤 Submit for evaluation</b>. An AI review is written straight away, an admin may add their own feedback, and the final report is sent here.</p></div>`;
-    return `<div class="me-card"><h2>📤 Submitted for evaluation</h2><p class="me-lead">Each report shows once its review is complete.</p>${M.list.map(r => {
+    if (!M.list.length) return `<div class="me-card"><h2>🤖 My AI feedback</h2><p class="me-lead">Nothing here yet. In the simulator, once your appointments are on the calendar, press <b>🤖 Get AI feedback</b>. Your feedback is written straight away and shows here.</p></div>`;
+    return `<div class="me-card"><h2>🤖 My AI feedback</h2><p class="me-lead">Automatic feedback on each calendar you sent.</p>${M.list.map(r => {
         const t = trackOf(r.track);
         return `<div class="me-row"><div><b>${t.icon} ${esc(t.name)}</b><div class="me-sub">${esc(when(r.submittedAt))} · automated check ${r.checkScore == null ? '—' : r.checkScore + '%'}</div></div>
-            <div>${status(r)}${r.status === 'final' ? `<button class="btn btn-ghost" data-a="open" data-id="${r.id}">View report</button>` : ''}</div></div>`; }).join('')}</div>`;
+            <div class="me-act">${status(r)}${r.aiStatus === 'error' ? `<button class="btn btn-ghost" data-a="redo" data-id="${r.id}">↻ Try again</button>` : ready(r) ? `<button class="btn btn-ghost" data-a="open" data-id="${r.id}">View feedback</button>` : ''}</div></div>`; }).join('')}</div>`;
 }
 function report(r) {
     markSeen(r.id);
-    return `<div class="me-card"><button class="btn btn-ghost" data-a="back">← All my evaluations</button><h2 style="margin-top:12px">Final feedback report · ${esc(trackOf(r.track).name)}</h2>${EvalReport.html(r)}
+    return `<div class="me-card"><button class="btn btn-ghost" data-a="back">← All my feedback</button><h2 style="margin-top:12px">AI feedback · ${esc(trackOf(r.track).name)}</h2>${EvalReport.html(r)}
         <div style="margin-top:12px"><button class="btn btn-navy" data-a="pdf" data-id="${r.id}">⬇ Download PDF</button></div></div>`;
 }
 function paint() {
     const app = $('#app');
     if (M.err && !M.list) { app.innerHTML = `<div class="me-note">${esc(M.err)} ${M.signedOut ? '<a href="/trainee-login.html">Sign in</a>' : '<button class="btn btn-ghost" data-a="retry">Try again</button>'}</div>`; return; }
     if (!M.list) return;
-    const r = M.open != null ? M.list.find(x => x.id === M.open && x.status === 'final') : null;
+    const r = M.open != null ? M.list.find(x => x.id === M.open && ready(x) && x.aiStatus !== 'error') : null;
     if (M.open != null && !r) M.open = null;
     app.innerHTML = `<style>${EvalReport.css}</style>` + (M.err ? `<div class="me-note" role="alert" style="border-color:#fecaca;background:#fef2f2;color:#991b1b;margin-bottom:14px">⚠ ${esc(M.err)} ${M.signedOut ? '<a href="/trainee-login.html">Sign in again</a>' : '<button class="btn btn-ghost" data-a="retry">Try again</button>'} <span class="me-sub">What is shown below is from the last time it loaded.</span></div>` : '') + (r ? report(r) : inProgress() + submitted());
+}
+// run the AI feedback again on a calendar whose feedback couldn't be written
+async function redo(id, btn) {
+    btn.disabled = true;
+    try {
+        const res = await fetch(API, { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'retry', id }) });
+        const d = await res.json().catch(() => ({}));
+        if (!res.ok || !d.success) { alert(d.error || 'Could not try again.'); btn.disabled = false; return; }
+        load();
+    } catch (e) { alert('Could not try again: check your connection.'); btn.disabled = false; }
 }
 document.addEventListener('click', (ev) => {
     const a = ev.target.closest('[data-a]'); if (!a) return;
@@ -115,6 +135,7 @@ document.addEventListener('click', (ev) => {
     else if (act === 'back') { M.open = null; paint(); }
     else if (act === 'pdf') { const r = M.list.find(x => x.id === id); if (r) EvalReport.pdf(r, trackOf(r.track).name, alert); }
     else if (act === 'retry') load();
+    else if (act === 'redo') redo(id, a);
 });
 document.addEventListener('DOMContentLoaded', async () => {
     if (!Sim.isAdmin()) await Sim.restore();   // a new tab: the cookie says who is signed in
@@ -122,7 +143,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (!Sim.isAdmin()) fetch('/api/me', { credentials: 'include', cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(d => {
         const w = document.querySelector('.sim-nav .who'); if (w && d && d.user) w.outerHTML = '<span class="who">' + esc(d.user.fullName || d.user.username) + '</span>';
     }).catch(() => { /* the name is a courtesy */ });
-    if (Sim.isAdmin()) { $('#app').innerHTML = '<div class="me-note">This page is the trainee\'s own section. Admins review and send evaluations on <a href="/simulators/gcal-review.html">Trainee Evaluations</a>.</div>'; return; }
+    if (Sim.isAdmin()) { $('#app').innerHTML = '<div class="me-note">This page is the trainee\'s own section. Trainees’ AI feedback can be seen on <a href="/simulators/gcal-review.html">Trainee Evaluations</a>.</div>'; return; }
     load();
 });
 })();

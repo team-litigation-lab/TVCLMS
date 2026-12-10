@@ -3,8 +3,8 @@ import { runAi } from '../_ai-gateway.js';
 import { toCourseFor } from './sim-results.js';
 import '../_ft-facilitator-dna.js';   // the facilitator's feedback DNA (Michelle's: copied from the Foundational Training's js/ft-facilitator-dna.js): globalThis.FT_FACILITATOR_DNA
 
-// 📤 Submit for evaluation in the Google Calendar Simulator (simulators/gcal.html), and the trainer's live review of it
-// (simulators/gcal-review.html). One row per submission in TRAINING_DB (tables made on first use):
+// 🤖 Get feedback in the Google Calendar Simulator (simulators/gcal.html): automatic feedback only. The AI review is shown to the
+// trainee as soon as it is written; nobody has to review or release it (an admin can still look at it in simulators/gcal-review.html). One row per submission in TRAINING_DB (tables made on first use):
 //   gcal_reviews       id, username, name, batch, track, submitted_at, calendar (JSON: what was submitted), check_score,
 //                      ai_status ('pending' | 'done' | 'error'), ai (JSON: {summary, correct[], improve[], missed[]} or {error}; a re-run that
 //                      fails keeps the earlier review and adds retryError),
@@ -14,11 +14,12 @@ import '../_ft-facilitator-dna.js';   // the facilitator's feedback DNA (Michell
 // The AI review runs on the server as soon as a calendar is submitted (waitUntil), so it doesn't depend on the trainee's page
 // staying open, and the trainer's screen picks it up on its next look (every few seconds while it's open).
 //
-//   GET  /api/gcal-reviews                    my submissions; the AI and trainer feedback only once the trainer has finalized it
+//   GET  /api/gcal-reviews                    my submissions, each with its AI feedback as soon as it is written
 //   GET  /api/gcal-reviews?all=1              (admins) every submission, newest first, without the calendars
 //   GET  /api/gcal-reviews?id=<n>             (admins) one submission in full
 //   GET  /api/gcal-reviews?rules=<track>      (admins) the trainer's rules for a track
-//   POST { action:'submit', track, calendar }                  submit my calendar
+//   POST { action:'submit', track, calendar }                  send my calendar for automatic feedback (its score goes to my record)
+//   POST { action:'retry', id }                                 run the AI feedback on my own calendar again (after an error)
 //   POST { action:'trainer', id, notes, points, score }        (admins) the trainer's written feedback (saved as they type)
 //   POST { action:'finalize', id }  /  { action:'reopen', id }  (admins) release the final report to the trainee / take it back
 //   POST { action:'retry', id }                                 (admins) run the AI review again (409 while one is already running; the review it replaces stays until the new one is ready)
@@ -43,6 +44,11 @@ const TOO_LONG = 'The AI review took too long. Try again.';
 const clean = (v, n) => String(v == null ? '' : v).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, ' ').trim().slice(0, n);
 const parse = (t) => { try { return JSON.parse(t); } catch (e) { return null; } };
 const nowIso = () => new Date().toISOString();
+// where a calendar's score is recorded: [program, simulator, scenario]
+const COURSE_TO = { activity: ['FT', 'Calendaring Activity · Final evaluation', 'Attorney Calendar Management Activity (Day 5)'],
+    standard: ['FT', 'Google Calendar Simulator · Final evaluation', 'Calendar mock calls (Day 6)'],
+    cm: ['CM', 'Google Calendar Simulator · Final evaluation', 'Litigation Week calendar'],
+    ea: ['EA', 'Google Calendar Simulator · Final evaluation', 'Executive Week calendar'] };
 
 async function ensure(db) {
     await db.prepare(`CREATE TABLE IF NOT EXISTS gcal_reviews (id INTEGER PRIMARY KEY AUTOINCREMENT, username TEXT NOT NULL, name TEXT, batch TEXT, track TEXT,
@@ -262,8 +268,8 @@ export async function onRequestGet({ request, env }) {
         return json({ success: true, reviews: (results || []).map(r => view(r, false)) });
     }
     const { results } = await db.prepare(`SELECT * FROM gcal_reviews WHERE username = ? ORDER BY id DESC LIMIT 50`).bind(s.username).all();
-    // A trainee sees the feedback only once their trainer has finalized it (the discussion happens first).
-    return json({ success: true, reviews: (results || []).map(r => r.status === 'final' ? view(r, true) : view(r, false)) });
+    // automatic feedback only: the trainee sees the AI review as soon as it is written
+    return json({ success: true, reviews: (results || []).map(r => { const v = view(r, true); delete v.trainer; return v; }) });
 }
 
 export async function onRequestPost({ request, env, waitUntil }) {
@@ -275,12 +281,12 @@ export async function onRequestPost({ request, env, waitUntil }) {
     try { b = await request.json(); } catch (e) { return json({ success: false, error: 'Invalid request body.' }, 400); }
     const later = (p) => { if (typeof waitUntil === 'function') waitUntil(p); else return p; };
     if (b.action === 'submit') {
-        if (admin) return json({ success: false, error: 'Trainers review submissions: only a trainee submits a calendar.' }, 403);
+        if (admin) return json({ success: false, error: 'Admin preview: only a trainee gets feedback on a calendar.' }, 403);
         const raw = isObj(b.calendar) ? JSON.stringify(b.calendar) : '';
         if (!raw || raw.length > MAX_CAL) return json({ success: false, error: raw ? 'That calendar is too large to submit.' : 'Nothing to submit.' }, 400);
         const track = TRACKS.includes(b.track) ? b.track : 'standard';
         const recent = await db.prepare(`SELECT COUNT(*) AS n FROM gcal_reviews WHERE username = ? AND submitted_at > ?`).bind(s.username, new Date(Date.now() - 3600000).toISOString()).first();
-        if (recent && recent.n >= 10) return json({ success: false, error: 'You have submitted 10 calendars in the last hour. Wait for your trainer\'s feedback first.' }, 429);
+        if (recent && recent.n >= 10) return json({ success: false, error: 'You have submitted 10 calendars in the last hour. Try again in an hour.' }, 429);
         const sc = b.calendar.score, score = (typeof sc === 'number' || (typeof sc === 'string' && sc.trim())) && Number.isFinite(Number(sc)) ? Math.max(0, Math.min(100, Math.round(Number(sc)))) : null;
         const tidy = tidyCal(b.calendar);
         if (score == null) delete tidy.score; else tidy.score = score;
@@ -288,6 +294,9 @@ export async function onRequestPost({ request, env, waitUntil }) {
         const r = await db.prepare(`INSERT INTO gcal_reviews (username, name, batch, track, submitted_at, calendar, check_score, ai_status, status, updated_at)
             VALUES (?, ?, ?, ?, ?, ?, ?, 'pending', 'submitted', ?)`).bind(s.username, clean(s.fullName || s.username, 120), clean(s.batchId, 40), track, at, JSON.stringify(tidy), score, at).run();
         const id = Number((r.meta && r.meta.last_row_id) || r.lastInsertRowid);
+        // the automated check's score goes straight to the trainee's record (no one has to release it)
+        const TO = COURSE_TO[track];
+        if (TO && score != null) try { await toCourseFor(env, s.username, TO[0], { simulator: TO[1], scenario: TO[2], score, at }); } catch (e) { /* the feedback works without it */ }
         await later(review(env, id, at));
         return json({ success: true, id });
     }
@@ -306,7 +315,13 @@ export async function onRequestPost({ request, env, waitUntil }) {
         }
         return json({ success: true, updatedAt: at });
     }
-    if (!admin) return json({ success: false, error: 'Admin access required.' }, 403);
+    if (b.action === 'retry' && !admin) {
+        const mine = await one(db, Number(b.id));
+        if (!mine || mine.username !== s.username) return json({ success: false, error: 'Not found.' }, 404);
+        // a trainee re-runs only feedback that failed (or was cut off): a finished one counts against the hourly limit like a new send
+        if (!(mine.ai_status === 'error' || stale(mine))) return json({ success: false, error: 'This feedback is already written.' }, 409);
+    }
+    if (!admin && b.action !== 'retry') return json({ success: false, error: 'Admin access required.' }, 403);
     // 📝 the Calendaring Activity's automated check, as a trainer's view of a trainee's calendar ran it (gcal.js liveStart): kept so
     // the Foundational Training's Graders can show it (calsim-scorecard.js ?activity=1), whether or not the calendar was submitted
     if (b.action === 'activity-check') {
@@ -352,10 +367,7 @@ export async function onRequestPost({ request, env, waitUntil }) {
         // The trainer's score, else the automated check's. Standard Training gets the Calendaring Activity's and the mock-call calendar's
         // (the trainer's evaluation, apart from the course's own booking-rule checks); CM and EA / PA get theirs.
         let course = null;
-        const TO = { activity: ['FT', 'Calendaring Activity · Final evaluation', 'Attorney Calendar Management Activity (Day 5)'],
-            standard: ['FT', 'Google Calendar Simulator · Final evaluation', 'Calendar mock calls (Day 6)'],
-            cm: ['CM', 'Google Calendar Simulator · Final evaluation', 'Litigation Week calendar'],
-            ea: ['EA', 'Google Calendar Simulator · Final evaluation', 'Executive Week calendar'] }[row.track];
+        const TO = COURSE_TO[row.track];
         if (fin && TO) {
             const t = parse(row.trainer) || {}, score = t.score != null && Number.isFinite(Number(t.score)) ? Math.max(0, Math.min(100, Math.round(Number(t.score)))) : row.check_score;
             if (score != null) try { course = await toCourseFor(env, row.username, TO[0], { simulator: TO[1], scenario: TO[2], score, at: nowIso() }); } catch (e) { course = null; }

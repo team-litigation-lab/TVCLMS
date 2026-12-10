@@ -3,7 +3,7 @@
 //   - a Trainee's session in the tab is kept (sim.js used to delete it) and the heartbeat beats on a simulator page, at load and every 30 s,
 //     so the Portal's APIs keep treating the trainee as signed in (they answer 401 SESSION_EXPIRED 90 s after the last beat);
 //   - a page opened in a new tab (the cookie, no copy in the tab): Sim.restore() asks /api/me once, for an Admin or a Trainee, keeps the
-//     answer, starts the heartbeat, and the hub shows the right links (an admin's Trainee Evaluations, a trainee's My Evaluations);
+//     answer, starts the heartbeat, and the hub shows the right links (an admin's Trainee Evaluations, a trainee's My Feedback);
 //     signed out it resolves to {} and keeps nothing;
 //   - Sim.fetchRetry: a 401 SESSION_EXPIRED asks /api/me once and repeats the request once (same body); any other answer is returned as it is;
 //   - a second trainee on the same browser does not inherit the first one's name, calendar or history (TVC_SIM_USER), and the first one's
@@ -74,7 +74,7 @@ const server = http.createServer(async (req, res) => {
     await page.clock.runFor(30000); await page.waitForTimeout(300); await page.clock.runFor(30000); await page.waitForTimeout(400);
     if (count('/api/heartbeat') !== 3) fail(`${count('/api/heartbeat')} heartbeats after 60 s on the simulators hub (expected 3: at load, then every 30 s), so the Portal would call the trainee signed out after 90 s`);
     let t = await hub(page);
-    if (!/My Evaluations/.test(t) || /Trainee Evaluations/.test(t)) fail('a trainee on the hub should see My Evaluations, not Trainee Evaluations: ' + t.slice(-300));
+    if (!/My Feedback/.test(t) || /My Evaluations/.test(t) || /Trainee Evaluations/.test(t)) fail('a trainee on the hub should see My Feedback, not Trainee Evaluations: ' + t.slice(-300));
     await page.context().close();
 
     /* ---------- a new tab: the cookie, no copy in the tab ---------- */
@@ -87,10 +87,10 @@ const server = http.createServer(async (req, res) => {
         if (count('/api/heartbeat') < 1) fail(`${who.userType} in a new tab: no heartbeat after Sim.restore()`);
         t = await hub(page);
         if (who === ANN) {
-            if (!/Trainee Evaluations/.test(t) || /My Evaluations/.test(t)) fail('an admin in a new tab is treated as a trainee on the hub: ' + t.slice(-300));
+            if (!/Trainee Evaluations/.test(t) || /My Evaluations|My Feedback/.test(t)) fail('an admin in a new tab is treated as a trainee on the hub: ' + t.slice(-300));
             if (count('/api/sim-results')) fail('the hub still asks for simulator results: the results table was removed from simulators.html');
             if (!/Log Out/.test(await page.evaluate(() => document.getElementById('topbar').innerText))) fail('an admin in a new tab has no Log Out in the top bar');
-        } else if (!/My Evaluations/.test(t) || /Trainee Evaluations/.test(t)) fail('a trainee in a new tab should see My Evaluations: ' + t.slice(-300));
+        } else if (!/My Feedback/.test(t) || /My Evaluations/.test(t) || /Trainee Evaluations/.test(t)) fail('a trainee in a new tab should see My Feedback: ' + t.slice(-300));
         await page.context().close();
     }
     me = null;

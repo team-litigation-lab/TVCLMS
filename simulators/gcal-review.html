@@ -166,7 +166,7 @@ function paintList() {
             <span class="rv-sub rv-blk">${esc(when(r.submittedAt))} · ${esc(TRACKS[r.track] || r.track)}${r.checkScore != null ? ' · check ' + esc(r.checkScore) + '%' : ''}</span>
             <span class="rv-blk" style="margin-top:4px">${chip(r)}</span></button>`).join('')
             : R.list.length ? `<p class="rv-none">No ${esc(TRACKS[R.track] || R.track)} submissions. <button type="button" class="btn btn-ghost" data-a="all-tracks">Show all tracks</button></p>`
-            : '<p class="rv-none">No submissions yet. They show here as soon as a trainee clicks 📤 Submit for evaluation.</p>';
+            : '<p class="rv-none">No submissions yet. They show here as soon as a trainee clicks 🤖 Get AI feedback.</p>';
     }
     if (html === R.listHtml) return;   // nothing changed: leave the list (and the focus in it) alone
     R.listHtml = html; keepFocus(el, () => { el.innerHTML = html; });
