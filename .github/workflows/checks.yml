@@ -38,6 +38,8 @@ jobs:
         run: node --no-warnings .github/scripts/trainer-names.mjs
       - name: Front door (signed-in trainees and admins go straight to Virtual Circle Training Hub; only a signed-out browser sees a sign-in box)
         run: node --no-warnings .github/scripts/front-door.mjs
+      - name: Installable app (manifest, service worker, Android asset links)
+        run: node --no-warnings .github/scripts/app.mjs
       - name: Lesson locks (single lesson, whole training, Full Suite; only the Master Account gives the Full Suite)
         run: node --no-warnings .github/scripts/unlocks.mjs
       - name: Payments and financials (GCash checkout, Master verification, refunds, ledger)

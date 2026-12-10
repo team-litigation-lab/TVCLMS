@@ -12,6 +12,10 @@
 location.replace('/api/launch?tool=ringchannel&to=calls' + (location.search ? '&' + location.search.slice(1) : ''));
 </script>
 <link rel="stylesheet" href="/theme.css">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0f1b4d">
+<link rel="apple-touch-icon" href="/img/app/apple-touch-icon.png">
+<script src="/pwa.js" defer></script>
 </head>
 <body style="font-family:Arial,Helvetica,sans-serif;background:#0f1b4d;color:#fff;text-align:center;padding:60px 20px">
 <p>Opening the Call Sim on RING CIRCLE… <a href="/api/launch?tool=ringchannel&amp;to=calls" style="color:#5b3fc4;font-weight:700">Open it</a></p>
