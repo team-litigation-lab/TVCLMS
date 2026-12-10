@@ -1,5 +1,40 @@
 @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
+/* ============================================================================
+   DESIGN TOKENS — The Virtual Circle palette (the main portal's theme.css), the
+   single source of the CMS's colours, type, radii, shadows and spacing.
+   Everything below reads these; the 2026 REDESIGN layer at the end of this file
+   is built only from them.
+   ========================================================================= */
+:root {
+    /* brand: blue base, a gold accent for the one primary action, lilac soft fills, a light yellow page */
+    --tvc-ink: #0f1b4d;  --tvc-navy: #182a7a;  --tvc-blue: #2545d3;  --tvc-blue-hover: #1c37b4;  --tvc-sky: #e8edff;
+    --tvc-gold: #f5b915; --tvc-gold-hover: #ffc93a; --tvc-gold-deep: #b98100; --tvc-gold-text: #ffd24d; --tvc-gold-soft: #fff0bf;
+    --tvc-lilac: #b8a5ff; --tvc-lilac-soft: #ece6ff; --tvc-lilac-50: #f6f3ff; --tvc-purple: #5b3fc4;
+    --tvc-butter: #fff6cf; --tvc-cream: #fffcf0;
+    --tvc-text: #16214f; --tvc-muted: #434d74; --tvc-line: #e2dcf7; --tvc-line-strong: #c9bff0; --tvc-white: #ffffff;
+    --tvc-ok: #15803d; --tvc-ok-soft: #dcfce7; --tvc-bad: #b42318; --tvc-bad-soft: #fee4e2; --tvc-warn: #92400e; --tvc-warn-soft: #fef3c7;
+    --tvc-grad-chrome: linear-gradient(180deg, #0f1b4d 0%, #111f57 100%);
+    --tvc-grad-hero: linear-gradient(160deg, #0f1b4d 0%, #142469 58%, #1a2e84 100%);
+    --tvc-grad-gold: linear-gradient(180deg, #f7c02e 0%, #f0b20d 100%);
+    /* type */
+    --font-display: 'Outfit', 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+    --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+    /* shape and depth */
+    --r-sm: 8px; --r-md: 12px; --r-lg: 16px; --r-pill: 999px;
+    --sh-1: 0 1px 2px rgba(15, 27, 77, .05), 0 8px 24px -16px rgba(15, 27, 77, .22);
+    --sh-2: 0 2px 4px rgba(15, 27, 77, .06), 0 20px 44px -24px rgba(15, 27, 77, .38);
+    --ring: 0 0 0 3px rgba(37, 69, 211, .22);
+    /* spacing */
+    --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 24px; --sp-6: 32px;
+    /* the app's own semantic names */
+    --app-page: var(--tvc-cream);          /* behind the case and the full pages */
+    --app-surface: var(--tvc-white);       /* cards, bars, windows */
+    --app-soft: var(--tvc-lilac-50);       /* soft fills: table heads, tab track, header panels */
+    --app-chrome: var(--tvc-grad-chrome);  /* the sidebar */
+    --app-side-w: 248px;
+}
+
     :root{
         /* The main view (everything right of the sidebar) is drawn a little smaller than
            full size, so more of a case fits on screen at once. 1 = full size. */
@@ -1935,3 +1970,281 @@ body:not(.bg-photo-active) #capture-area {
 .modal-box h2, .modal-box h3 { font-family: 'Outfit', sans-serif; letter-spacing: -.01em; }
 .modal-box .sub { text-transform: none !important; letter-spacing: .01em !important; font-weight: 500 !important; color: var(--cv-muted) !important; font-size: 13.5px !important; }
 .modal-btn-row .btn-ghost, .modal-btn-row .btn-primary { min-height: 44px; }
+
+/* ============================================================================
+   2026 REDESIGN — one calm, consistent workspace, built only from the tokens at
+   the top of this file. Added last, so it wins over the layers above.
+   Visual only: no id, handler, field, saved position or text changes.
+
+   The structure it gives the page:
+   - SIDEBAR (navigation): the brand; then labelled sections, each a list of
+     plain nav rows: Training program · My cases / Case Library · Workspace
+     (timer, New Intake, Call Simulator, Attorney's Calendar) · Trainer tools
+     (Admins); the account card and its keys pinned at the foot.
+   - MAIN: the case on a light yellow page, every section a white card with a
+     plain heading; the case header is one white card (client · ID · case card),
+     with the dates strip and the tabs under it.
+   - DOCK (the bottom of the main area, one white bar): the case's own keys on
+     the left (Save Case is the one gold key), the clock and the way out
+     (Training Hub, My Dashboard) on the right. On a phone the clock / menu bar
+     moves to the top as an app bar (☰ opens the sidebar), the case keys stay
+     at the bottom, and the tabs become one swipeable row.
+   - FULL PAGES (Master Control, dashboards, the roster) and WINDOWS share one
+     page header, one card, one table and one button style.
+   ========================================================================= */
+:root {
+    --navy: var(--tvc-ink); --navy-deep: var(--tvc-ink); --navy-mid: var(--tvc-blue); --orange: var(--tvc-purple);
+    --paper: var(--tvc-cream); --slate: var(--tvc-muted); --classified-red: var(--tvc-bad); --success: var(--tvc-ok);
+    --gold-btn: var(--tvc-grad-gold); --gold-btn-hover: linear-gradient(180deg, #ffd24d 0%, #f5b915 100%); --gold-ink: var(--tvc-ink);
+    --cv-ink: var(--tvc-ink); --cv-blue: var(--tvc-blue); --cv-gold: var(--tvc-gold); --cv-lilac: var(--tvc-lilac); --cv-lilac-soft: var(--tvc-lilac-soft);
+    --cv-purple: var(--tvc-purple); --cv-cream: var(--tvc-cream); --cv-line: var(--tvc-line); --cv-muted: var(--tvc-muted);
+    --cv-hero: var(--tvc-grad-hero); --cv-shadow-sm: var(--sh-1); --cv-shadow: var(--sh-1); --cv-shadow-lg: var(--sh-2); --cv-radius: var(--r-lg);
+    --cwx-desk: var(--tvc-cream); --cwx-line: var(--tvc-line); --cwx-ink: var(--tvc-ink); --cwx-ring: var(--ring);
+}
+
+/* ---------- 1. type and page ---------- */
+body { font-family: var(--font-body); background: var(--app-page); color: var(--tvc-text); }
+h1, h2, h3, h4, .serif { font-family: var(--font-display); letter-spacing: -.005em; }
+::selection { background: var(--tvc-lilac-soft); color: var(--tvc-ink); }
+:focus-visible { outline: 2px solid var(--tvc-blue); outline-offset: 2px; }
+
+/* ---------- 2. sidebar: brand, labelled sections, nav rows, the account at the foot ---------- */
+#sidebar { width: var(--app-side-w) !important; background: var(--app-chrome) !important; border-right: 0 !important; box-shadow: none !important; }
+#sidebar-header { padding: 18px 18px 16px !important; gap: 10px !important; border-bottom: 1px solid rgba(255,255,255,.08) !important; }
+#sidebar-logo { width: 38px !important; height: 38px !important; flex: 0 0 38px !important; filter: none !important; }
+#sidebar-logo .cv-mark { width: 38px !important; height: 38px !important; }
+#sidebar-system-name .ssn-tx { font-family: var(--font-display) !important; font-size: 18px !important; letter-spacing: .08em !important; }
+#sidebar-header .ssn-sub { color: var(--tvc-lilac) !important; font-size: 10.5px !important; font-weight: 500 !important; }
+#sidebar #sidebar-actions { padding: 14px 12px !important; }
+#sidebar .sb-group { margin: 0 !important; padding: 12px 0 !important; border-top: 0 !important; }
+#sidebar .sb-group + .sb-group { border-top: 1px solid rgba(255,255,255,.08) !important; }
+#sidebar .sb-group:first-child { padding-top: 0 !important; }
+/* section labels: the same small caps everywhere (Workspace has no label element: the layout draws it) */
+#sidebar .sb-head, #sidebar #repo-label, #sidebar .lib-prog-label, #sidebar p.uppercase, #sidebar #sb-work::before {
+    display: block; margin: 0 6px 8px !important; padding: 0 !important; font-family: var(--font-body) !important; font-size: 10.5px !important;
+    font-weight: 700 !important; letter-spacing: .12em !important; text-transform: uppercase; color: rgba(184,165,255,.85) !important; border: 0 !important; background: none !important; }
+#sidebar #sb-work::before { content: "Workspace"; }
+#sidebar select { border-radius: var(--r-sm) !important; background-color: rgba(255,255,255,.06) !important; border: 1px solid rgba(255,255,255,.14) !important;
+    color: #fff !important; font-size: 13px !important; font-weight: 600 !important; min-height: 38px; }
+#sidebar select:focus { border-color: var(--tvc-lilac) !important; outline: none; }
+/* nav rows: one look for every way into a screen */
+#sidebar .side-card, #sidebar .fdd-btn, #sidebar .lib-btn, #sidebar .if-open-btn, #sidebar #sb-trainer button, #sidebar #cl-open-btn, #sidebar #cl-updates-btn {
+    display: flex; align-items: center !important; justify-content: flex-start !important; gap: 10px; width: 100% !important;
+    min-height: 38px; height: auto !important; margin: 0 0 4px !important; padding: 8px 12px !important; border-radius: 10px !important;
+    background: transparent !important; border: 1px solid transparent !important; color: #e9ecff !important; box-shadow: none !important; filter: none !important;
+    font-family: var(--font-body) !important; font-size: 13.5px !important; font-weight: 600 !important; letter-spacing: .005em !important; text-transform: none !important;
+    text-align: left !important; transform: none !important; }
+#sidebar .side-card:hover, #sidebar .fdd-btn:hover, #sidebar .lib-btn:hover, #sidebar .if-open-btn:hover, #sidebar #sb-trainer button:hover,
+#sidebar #cl-open-btn:hover, #sidebar #cl-updates-btn:hover { background: rgba(255,255,255,.08) !important; border-color: rgba(255,255,255,.1) !important; color: #fff !important; }
+/* New Intake starts the work: a soft lilac row, the one highlighted entry */
+#sidebar .side-card-orange { background: rgba(184,165,255,.16) !important; border-color: rgba(184,165,255,.38) !important; color: #fff !important; }
+#sidebar .side-card-orange:hover { background: rgba(184,165,255,.26) !important; }
+#sidebar .lib-btn .sb-lbl { flex: 1 1 auto; }
+#sidebar .sb-count { margin-left: auto; background: rgba(245,185,21,.18) !important; color: var(--tvc-gold-text) !important; border-radius: var(--r-pill); font-size: 11px; padding: 1px 8px; }
+/* My cases: compact rows */
+#sidebar .cl-mine-row { gap: 6px; }
+#sidebar .cl-mine-row .open { border-radius: 10px !important; background: rgba(255,255,255,.05) !important; border: 1px solid rgba(255,255,255,.1) !important; }
+#sidebar .cl-mine-row .open:hover { background: rgba(255,255,255,.1) !important; }
+#sidebar .cl-mine-row .del { border-radius: 10px !important; background: transparent !important; border: 1px solid rgba(255,255,255,.1) !important; }
+#sidebar .cl-side-hint, #sidebar #repo-count-note { color: rgba(233,236,255,.62) !important; font-size: 11.5px !important; line-height: 1.5; margin: 0 6px 10px; }
+/* the timer: a quiet card at the top of Workspace */
+#sidebar #tt-widget, #sidebar .tt-widget, #sidebar .tt-w { background: rgba(255,255,255,.05) !important; border: 1px solid rgba(255,255,255,.12) !important;
+    border-radius: var(--r-md) !important; box-shadow: none !important; margin-bottom: 8px !important; }
+/* the account, pinned at the foot: who is signed in, then the keys two to a row */
+#session-footer { margin: 0 !important; padding: 12px 12px 14px; border-top: 1px solid rgba(255,255,255,.08); display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+#session-footer:empty { display: none; }
+#session-footer .session-user-tag { grid-column: 1 / -1; margin: 0 0 4px !important; border-radius: 10px !important; background: rgba(255,255,255,.05) !important; border: 1px solid rgba(255,255,255,.1) !important; }
+#session-footer .session-user-tag span { color: rgba(184,165,255,.85) !important; }
+#session-footer .session-user-tag b { color: #fff !important; }
+#session-footer .session-btn { margin: 0 !important; min-height: 36px; padding: 6px 8px !important; border-radius: var(--r-sm) !important; font-family: var(--font-body) !important;
+    font-size: 12px !important; font-weight: 600 !important; letter-spacing: 0 !important; text-transform: none !important; box-shadow: none !important; transform: none !important;
+    background: rgba(255,255,255,.06) !important; border: 1px solid rgba(255,255,255,.14) !important; color: #e9ecff !important; }
+#session-footer .session-btn:hover { background: rgba(255,255,255,.12) !important; color: #fff !important; }
+#session-footer .session-btn.logout-btn { color: #fecaca !important; border-color: rgba(254,202,202,.3) !important; background: transparent !important; }
+#session-footer .session-btn.logout-btn:hover { background: rgba(180,35,24,.2) !important; }
+#session-footer .session-btn.active-admin, #session-footer .session-btn.active-admin + .logout-btn, #session-footer .session-user-tag + .logout-btn { grid-column: 1 / -1; }
+#session-footer .session-btn { white-space: nowrap; }
+/* the timer's Start key: lilac, so gold stays for Save Case */
+#sidebar #tt-widget [data-tt="start"] { background: var(--tvc-lilac-soft) !important; color: var(--tvc-ink) !important; border: 1px solid var(--tvc-lilac) !important; box-shadow: none !important;
+    text-transform: none !important; letter-spacing: 0 !important; font-weight: 700 !important; border-radius: var(--r-sm) !important; }
+#sidebar #tt-widget [data-tt="start"]:hover { background: #fff !important; }
+
+/* ---------- 3. the main area: the page, the dock ---------- */
+body:not(.bg-photo-active) #capture-area { background-color: var(--app-page) !important; background-image: none !important; }
+#capture-area::before { color: rgba(15,27,77,.025) !important; }
+/* the dock: one white bar along the bottom (the case's keys, then the clock and the way out) */
+#app-shell > main > #case-actions-bar { background: var(--app-surface) !important; backdrop-filter: none; border-top: 1px solid var(--tvc-line) !important;
+    box-shadow: 0 -8px 24px -22px rgba(15,27,77,.45) !important; gap: 8px !important; min-height: 60px; }
+#case-actions-bar .cab-copy { font-family: var(--font-body) !important; font-size: 12px !important; font-weight: 500 !important; color: var(--tvc-muted) !important; }
+#app-shell > main > #classification-bar { background: var(--app-surface) !important; color: var(--tvc-ink) !important; border: 0 !important; border-top: 1px solid var(--tvc-line) !important;
+    border-left: 1px solid var(--tvc-line) !important; border-radius: 0 !important; min-height: 60px; box-shadow: 0 -8px 24px -22px rgba(15,27,77,.45); }
+#classification-bar .clock-widget { background: var(--app-soft) !important; border: 1px solid var(--tvc-line) !important; border-radius: var(--r-pill) !important; box-shadow: none !important; padding: 3px 4px 3px 12px !important; }
+#classification-bar #live-clock { color: var(--tvc-ink) !important; font-size: 12.5px !important; font-weight: 700 !important; }
+#classification-bar .clock-widget select { background: var(--app-surface) !important; color: var(--tvc-purple) !important; border: 1px solid var(--tvc-line) !important; border-radius: var(--r-pill) !important; font-weight: 600 !important; }
+#classification-bar .cls-btn { background: var(--app-surface) !important; color: var(--tvc-ink) !important; border: 1px solid var(--tvc-line-strong) !important; border-radius: var(--r-pill) !important;
+    font-family: var(--font-body) !important; font-size: 12.5px !important; font-weight: 600 !important; text-transform: none !important; letter-spacing: 0 !important; padding: 7px 14px !important; box-shadow: none !important; transform: none !important; }
+#classification-bar .cls-btn:hover { background: var(--app-soft) !important; border-color: var(--tvc-lilac) !important; color: var(--tvc-ink) !important; }
+/* the case's keys: Save Case gold (the one primary action), the rest plain */
+#case-actions-bar .cab-btn { min-height: 40px; padding: 8px 16px !important; border-radius: 10px !important; font-family: var(--font-body) !important; font-size: 13px !important; font-weight: 700 !important;
+    text-transform: none !important; letter-spacing: 0 !important; transform: none !important; box-shadow: none !important; border: 1px solid var(--tvc-line-strong) !important;
+    background: var(--app-surface) !important; color: var(--tvc-ink) !important; }
+#case-actions-bar .cab-btn:hover { background: var(--app-soft) !important; border-color: var(--tvc-lilac) !important; filter: none !important; }
+#case-actions-bar .cab-discard { color: var(--tvc-bad) !important; border-color: #f6c9c4 !important; }
+#case-actions-bar .cab-discard:hover { background: var(--tvc-bad-soft) !important; border-color: var(--tvc-bad) !important; }
+#case-actions-bar .cab-save { background: var(--tvc-grad-gold) !important; color: var(--tvc-ink) !important; border-color: var(--tvc-gold-deep) !important; box-shadow: 0 1px 2px rgba(15,27,77,.14) !important; }
+#case-actions-bar .cab-save:hover { background: var(--tvc-gold-hover) !important; border-color: var(--tvc-gold-deep) !important; }
+#case-actions-bar .cab-update { background: var(--tvc-blue) !important; color: #fff !important; border-color: var(--tvc-blue) !important; }
+#case-actions-bar .cab-update:hover { background: var(--tvc-blue-hover) !important; }
+
+/* the case-file banner over the case (a library file, a program): an ink band with plain chips */
+#app-shell #mock-banner { background: var(--tvc-ink) !important; border-bottom: 0 !important; box-shadow: none !important; font-family: var(--font-body) !important; font-size: 12.5px !important; padding: 9px 16px !important; }
+#app-shell #mock-banner .mb-tag { background: rgba(245,185,21,.16) !important; color: var(--tvc-gold-text) !important; border: 1px solid rgba(245,185,21,.4) !important; border-radius: var(--r-pill) !important;
+    font-family: var(--font-body) !important; font-size: 10.5px !important; font-weight: 700 !important; letter-spacing: .06em !important; }
+#app-shell #mock-banner b { color: var(--tvc-gold-text) !important; }
+#app-shell #mock-banner button, #app-shell #mock-banner select { border-radius: var(--r-pill) !important; background: rgba(255,255,255,.08) !important; border: 1px solid rgba(255,255,255,.2) !important;
+    color: #fff !important; text-transform: none !important; letter-spacing: 0 !important; font-size: 12px !important; font-weight: 600 !important; }
+#app-shell #mock-banner button:hover { background: rgba(255,255,255,.16) !important; }
+#app-shell #mock-banner button.pri { background: #fff !important; color: var(--tvc-ink) !important; border-color: #fff !important; }
+
+/* ---------- 4. the case: header card, dates strip, tabs, section cards ---------- */
+#capture-area .pdf-card { background: var(--app-surface) !important; border: 1px solid var(--tvc-line) !important; border-radius: var(--r-lg) !important; box-shadow: var(--sh-1) !important; }
+#capture-area .pdf-card.header-card { border: 1px solid var(--tvc-line) !important; border-top: 1px solid var(--tvc-line) !important; background: var(--app-surface) !important; border-radius: 20px !important; box-shadow: var(--sh-2) !important; }
+@media (min-width: 1500px) { #capture-area .pdf-card.header-card { background: var(--app-surface) !important; } #capture-area .header-card::before { background: var(--app-soft) !important; border-color: var(--tvc-line) !important; box-shadow: none !important; } }
+/* the header's top row: client · ID · case card on one plain surface, the client and the case card as quiet panels */
+#capture-area .header-card > .flex.justify-between { background: transparent !important; border: 0 !important; box-shadow: none !important; }
+#capture-area .header-card .hdr-client { background: var(--app-surface) !important; border: 1px solid var(--tvc-line) !important; box-shadow: none !important; border-radius: var(--r-lg) !important; }
+#capture-area .header-card > .flex.justify-between > .text-right { background: var(--app-soft) !important; border: 1px solid var(--tvc-line) !important; box-shadow: none !important; border-radius: var(--r-lg) !important; }
+#capture-area .header-card .hdr-f > label, #capture-area .header-card .hdr-id > label, #capture-area .header-card .hdr-client .hdr-f > label,
+#capture-area .header-card .hdr-client .hdr-name > label, #capture-area .header-card #tvc-integrated-bar .bar-box label, #capture-area .header-card .hdr-idrow .hdr-id > label {
+    color: var(--tvc-muted) !important; font-family: var(--font-body) !important; font-size: 10.5px !important; font-weight: 700 !important; letter-spacing: .1em !important; }
+#capture-area .header-card .hdr-client .hdr-f > label.text-green-600 { color: var(--tvc-ok) !important; }
+#capture-area .header-card .hdr-name > #client-name-field { font-family: var(--font-display) !important; font-weight: 700 !important; color: var(--tvc-ink) !important; }
+#capture-area .header-card #case-id-field { background: var(--app-surface) !important; border: 1px solid var(--tvc-line) !important; color: var(--tvc-purple) !important; }
+#capture-area .header-card #display-phase { font-family: var(--font-display) !important; font-style: normal !important; font-weight: 700 !important; background: none !important;
+    -webkit-text-fill-color: var(--tvc-ink) !important; color: var(--tvc-ink) !important; letter-spacing: .01em; }
+#capture-area .header-card #phase-selector { background: var(--tvc-ink) !important; color: #fff !important; border: 0 !important; }
+/* the dates strip: a soft lilac band */
+#capture-area .header-card #tvc-integrated-bar { background: var(--app-soft) !important; border: 1px solid var(--tvc-line) !important; border-radius: var(--r-lg) !important; box-shadow: none !important; }
+#capture-area .header-card #tvc-integrated-bar .ml-auto > span { color: var(--tvc-muted) !important; font-style: normal !important; }
+/* the tabs: a soft track, the open tab a solid blue key */
+#capture-area .header-card .case-tabs, .case-tabs { background: var(--app-soft) !important; border: 1px solid var(--tvc-line) !important; border-radius: 14px !important; padding: 5px !important; box-shadow: none !important; }
+#capture-area .header-card .case-tabs .tab-btn, .case-tabs .tab-btn { background: transparent !important; border: 1px solid transparent !important; border-radius: 10px !important; box-shadow: none !important;
+    color: var(--tvc-muted) !important; font-family: var(--font-body) !important; font-weight: 600 !important; text-transform: none !important; letter-spacing: 0 !important; transform: none !important; }
+#capture-area .header-card .case-tabs .tab-btn:hover, .case-tabs .tab-btn:hover { background: var(--app-surface) !important; color: var(--tvc-ink) !important; border-color: var(--tvc-line) !important; }
+#capture-area .header-card .case-tabs .tab-btn.active-tab, .case-tabs .tab-btn.active-tab { background: var(--tvc-blue) !important; color: #fff !important; border-color: var(--tvc-blue) !important;
+    box-shadow: 0 6px 14px -8px rgba(37,69,211,.8) !important; font-weight: 700 !important; }
+/* section headings: plain display type with a short blue rule, not a pill */
+#capture-area .section-head, .section-head { display: flex !important; align-items: center; justify-content: flex-start !important; text-align: left !important; gap: 10px; background: none !important; color: var(--tvc-ink) !important;
+    font-family: var(--font-display) !important; font-size: 15px !important; font-weight: 700 !important; letter-spacing: .01em !important; text-transform: none;
+    padding: 2px 0 !important; min-height: 0; margin-bottom: 14px; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; }
+#capture-area .section-head::before, .section-head::before { content: ""; flex: 0 0 4px; width: 4px; height: 16px; border-radius: 2px; background: var(--tvc-blue); }
+#capture-area .section-head > button:last-child, #capture-area .section-head > div:last-child, #capture-area .section-head > span:last-child:not(:first-child) { margin-left: auto; }
+/* fields: one look for every box */
+#capture-area [contenteditable="true"], #capture-area input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]), #capture-area select, #capture-area textarea {
+    border-color: var(--tvc-line-strong); border-radius: 10px; }
+#capture-area [contenteditable="true"]:focus, #capture-area input:focus, #capture-area select:focus, #capture-area textarea:focus { border-color: var(--tvc-blue) !important; box-shadow: var(--ring) !important; outline: none; }
+#capture-area :where(.tab-pane) label { color: var(--tvc-muted); font-size: 11.5px !important; letter-spacing: .07em; }
+/* text weight: regular for what is typed, bold for labels and headings */
+#capture-area, #capture-area *:not(svg):not(path) { font-weight: 500 !important; }
+#capture-area h1, #capture-area h2, #capture-area h3, #capture-area h4, #capture-area label, #capture-area th, #capture-area b, #capture-area strong, #capture-area button,
+#capture-area .tab-btn, #capture-area #client-name-field, #capture-area #case-id-field { font-weight: 700 !important; }
+#capture-area #display-phase, #capture-area .section-head { font-weight: 700 !important; }
+/* tables: a soft head row, hairlines, a hover */
+.treat-table th, #capture-area table th { background: var(--app-soft) !important; color: var(--tvc-muted) !important; font-size: 11px !important; letter-spacing: .07em; text-transform: uppercase; border-bottom: 1px solid var(--tvc-line) !important; }
+.treat-table td { border-color: var(--tvc-line) !important; }
+.treat-table tbody tr:nth-child(even) td { background: #fdfcff !important; }
+.treat-table tbody tr:hover td { background: var(--app-soft) !important; }
+
+/* ---------- 5. buttons: blue for adding, plain for the rest, gold kept for the primary ---------- */
+.add-btn { background: var(--tvc-blue) !important; color: #fff !important; border: 0 !important; border-radius: 10px !important; box-shadow: 0 1px 2px rgba(15,27,77,.16) !important;
+    font-family: var(--font-body) !important; font-weight: 700 !important; text-transform: none !important; letter-spacing: 0 !important; transform: none !important; }
+.add-btn:hover { background: var(--tvc-blue-hover) !important; color: #fff !important; }
+.hub-btn { background: var(--app-surface) !important; border: 1px solid var(--tvc-line-strong) !important; color: var(--tvc-purple) !important; border-radius: 10px !important; box-shadow: none !important; transform: none !important; text-transform: none !important; letter-spacing: 0 !important; }
+.hub-btn:hover { background: var(--tvc-lilac-soft) !important; border-color: var(--tvc-lilac) !important; color: var(--tvc-ink) !important; }
+.btn-primary { background: var(--tvc-blue) !important; color: #fff !important; border: 0 !important; border-radius: 10px !important; box-shadow: none !important; transform: none !important; text-transform: none !important; letter-spacing: 0 !important; }
+.btn-primary:hover { background: var(--tvc-blue-hover) !important; }
+.btn-ghost { background: var(--app-surface) !important; border: 1px solid var(--tvc-line-strong) !important; color: var(--tvc-ink) !important; border-radius: 10px !important; box-shadow: none !important; transform: none !important; text-transform: none !important; letter-spacing: 0 !important; }
+.btn-ghost:hover { background: var(--app-soft) !important; }
+
+/* ---------- 6. windows ---------- */
+.modal-overlay { background: rgba(15,27,77,.5) !important; backdrop-filter: blur(4px); }
+.modal-box { background: var(--app-surface) !important; border: 1px solid var(--tvc-line) !important; border-top: 1px solid var(--tvc-line) !important; border-radius: 20px !important; box-shadow: var(--sh-2) !important; }
+.modal-box h2, .modal-box h3 { font-family: var(--font-display) !important; color: var(--tvc-ink); }
+.modal-box .sub { color: var(--tvc-muted) !important; }
+
+/* ---------- 7. full pages: Master Control, My Dashboard, the roster ---------- */
+#master-control-page, #trainee-dashboard-page, .mc-body { background: var(--app-page) !important; }
+.mc-header { background: var(--tvc-grad-hero) !important; padding: 20px 28px !important; box-shadow: none !important; flex-wrap: wrap; gap: 12px; }
+.mc-header h2 { font-family: var(--font-display) !important; font-size: 22px !important; font-weight: 700 !important; color: #fff !important; }
+.mc-header .sub { color: var(--tvc-gold-text) !important; font-size: 11.5px !important; letter-spacing: .1em !important; }
+.mc-header > div:last-child { flex-wrap: wrap; }
+.portal-toggle-btn { border-radius: var(--r-pill) !important; background: rgba(255,255,255,.08) !important; border: 1px solid rgba(255,255,255,.24) !important; color: #fff !important;
+    text-transform: none !important; letter-spacing: 0 !important; font-family: var(--font-body) !important; font-weight: 600 !important; }
+.portal-toggle-btn:hover { background: rgba(255,255,255,.16) !important; border-color: var(--tvc-lilac) !important; }
+.mc-header .portal-toggle-btn[onclick^="logoutSession"] { background: rgba(180,35,24,.28) !important; border-color: rgba(254,202,202,.45) !important; }
+.mc-tabs { background: var(--app-surface) !important; border-bottom: 1px solid var(--tvc-line) !important; padding: 0 20px !important; overflow-x: auto; }
+.mc-tab { font-family: var(--font-body) !important; font-size: 13.5px !important; font-weight: 600 !important; color: var(--tvc-muted) !important; text-transform: none !important; letter-spacing: 0 !important;
+    border-bottom: 2px solid transparent !important; background: none !important; white-space: nowrap; }
+.mc-tab:hover { color: var(--tvc-ink) !important; }
+.mc-tab.active { color: var(--tvc-blue) !important; border-bottom-color: var(--tvc-blue) !important; }
+.mc-section-title { font-family: var(--font-display) !important; color: var(--tvc-ink) !important; }
+.mon-hero { background: var(--tvc-grad-hero) !important; border-radius: 20px !important; box-shadow: none !important; }
+.mon-stat, #monitoring-online-list .mon-card, .admin-tile { background: var(--app-surface) !important; border: 1px solid var(--tvc-line) !important; border-radius: var(--r-lg) !important; box-shadow: var(--sh-1) !important; }
+.mon-chips button { border-radius: var(--r-pill) !important; }
+.mon-chips button.on { background: var(--tvc-ink) !important; color: #fff !important; border-color: var(--tvc-ink) !important; }
+.review-entry { border: 1px solid var(--tvc-line) !important; border-radius: var(--r-lg) !important; box-shadow: var(--sh-1); padding: 18px 20px !important; }
+.review-entry-case { font-family: var(--font-display); font-size: 15px !important; font-weight: 700 !important; color: var(--tvc-ink) !important; }
+#trainer-roster-container { overflow-x: auto; background: var(--app-surface); border: 1px solid var(--tvc-line); border-radius: var(--r-lg); box-shadow: var(--sh-1); }
+.roster-table { background: transparent !important; box-shadow: none !important; border-radius: 0 !important; }
+.roster-table th { background: var(--app-soft) !important; color: var(--tvc-muted) !important; font-size: 11px !important; letter-spacing: .08em; }
+.roster-table td { border-color: var(--tvc-line) !important; }
+.roster-table tbody tr:hover td { background: var(--app-soft) !important; }
+
+/* ---------- 8. sign-in: the brand page with a white card; Log In is the gold key ---------- */
+#auth-gate { background: radial-gradient(700px 420px at 85% 0%, rgba(184,165,255,.28) 0%, transparent 60%), var(--tvc-grad-hero) !important; }
+.auth-box { border-radius: 22px !important; box-shadow: 0 30px 70px -30px rgba(5,10,40,.75) !important; }
+.auth-box .auth-brand h1 { font-family: var(--font-display) !important; color: var(--tvc-ink) !important; }
+.portal-tabs { background: var(--app-soft) !important; border: 1px solid var(--tvc-line); border-radius: var(--r-md) !important; }
+.portal-tab.active, #auth-gate:not(.mode-admin) .portal-tab.active { background: var(--app-surface) !important; color: var(--tvc-ink) !important; box-shadow: var(--sh-1) !important; }
+.auth-submit, #auth-gate:not(.mode-admin) .auth-submit, #auth-gate.mode-admin .auth-submit { background: var(--tvc-grad-gold) !important; color: var(--tvc-ink) !important; box-shadow: 0 1px 2px rgba(15,27,77,.14) !important;
+    border: 1px solid var(--tvc-gold-deep) !important; border-radius: var(--r-md) !important; font-family: var(--font-body) !important; font-weight: 700 !important; }
+.auth-submit:hover, #auth-gate:not(.mode-admin) .auth-submit:hover, #auth-gate.mode-admin .auth-submit:hover { background: var(--tvc-gold-hover) !important; }
+.auth-switch a { color: var(--tvc-blue) !important; font-weight: 700; }
+
+/* ---------- 9. toasts ---------- */
+.toast { border-radius: var(--r-md) !important; box-shadow: var(--sh-2) !important; font-family: var(--font-body) !important; }
+.toast.info { background: var(--tvc-ink) !important; }
+
+/* ---------- 10. tablets and phones ---------- */
+/* up to 900px the clock / menu bar is the app bar at the top of the main area; the case's keys stay docked at the bottom */
+@media (max-width: 900px) {
+    #app-shell > main { grid-template-rows: auto auto auto minmax(0, 1fr) auto !important; }
+    #app-shell > main > #classification-bar { grid-column: 1 !important; grid-row: 1 !important; min-height: 52px; border-top: 0 !important; border-left: 0 !important;
+        border-bottom: 1px solid var(--tvc-line) !important; box-shadow: none; justify-content: space-between; }
+    #app-shell > main > #mock-banner { grid-row: 2 !important; }
+    #app-shell > main > #intake-bar { grid-row: 3 !important; }
+    #app-shell > main > #capture-area { grid-row: 4 !important; }
+    #app-shell > main > #case-actions-bar { grid-row: 5 !important; grid-column: 1 !important; }
+}
+@media (max-width: 760px) {
+    :root { --app-side-w: min(300px, 86vw); }
+    #sb-drawer-x { border-color: rgba(255,255,255,.16) !important; background: rgba(255,255,255,.08) !important; color: #fff !important; border-radius: 10px !important; }
+    #app-shell > main > #classification-bar { min-height: 52px; padding: 6px 10px !important; }
+    #classification-bar #sb-drawer-btn { font-size: 17px !important; padding: 5px 12px !important; }
+    /* the banner: smaller type so the case shows sooner */
+    #app-shell #mock-banner { font-size: 11.5px !important; padding: 8px 12px !important; gap: 6px 8px !important; line-height: 1.45; }
+    #app-shell #mock-banner button, #app-shell #mock-banner select { font-size: 11.5px !important; padding: 6px 10px !important; }
+    /* the case's keys: one compact row; the © line small under them */
+    #app-shell > main > #case-actions-bar { padding: 8px 10px !important; gap: 6px !important; min-height: 0; justify-content: space-between; }
+    #case-actions-bar .cab-btn { flex: 1 1 0; min-width: 0; padding: 8px 8px !important; font-size: 12.5px !important; white-space: nowrap; justify-content: center; }
+    #case-actions-bar .cab-copy { font-size: 10.5px !important; }
+    #capture-area .pdf-card.header-card { border-radius: var(--r-lg) !important; }
+    /* the tabs: one swipeable row instead of a stack of rows */
+    #capture-area .header-card .case-tabs { display: flex !important; width: 100% !important; max-width: 100% !important; min-width: 0 !important; box-sizing: border-box; position: relative; gap: 4px !important; flex-wrap: nowrap !important; justify-content: flex-start !important; overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+    #capture-area .header-card .case-tabs::-webkit-scrollbar { display: none; }
+    #capture-area .header-card .case-tabs .tab-btn { flex: 0 0 auto !important; min-width: max-content !important; overflow: visible !important; font-size: 12.5px !important; padding: 8px 12px !important; }
+    .mc-header { padding: 16px !important; }
+    .mon-stats { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+    #capture-area .pdf-card.header-card { padding: 12px !important; }
+    .mc-tabs { padding: 0 8px !important; }
+}
