@@ -48,6 +48,8 @@ jobs:
         run: node --no-warnings .github/scripts/paymongo.mjs
       - name: Launch promo and referrals (free slots, 50% off, rewards)
         run: node --no-warnings .github/scripts/promo.mjs
+      - name: Sales funnel (anonymous steps once per browser, Master-only report, paid from the ledger, /start.html quiz)
+        run: node --no-warnings .github/scripts/funnel.mjs
       - name: Certificates (one per completed Suite, public code check, Master corrects the name)
         run: node --no-warnings .github/scripts/certificates.mjs
       - name: Only @example.com Google accounts (with GOOGLE_CLIENT_ID, a personal account is refused before the password and told to switch Chrome profile; every page and API needs it)

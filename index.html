@@ -219,6 +219,7 @@
                 <div class="lp-ctas lp-rise d4">
                     <a href="/programs.html" class="lp-btn gold">Enrol now <svg class="lp-ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
                     <a href="/programs.html" class="lp-btn glass">See the Suites</a>
+                    <a href="/start.html" class="lp-link" id="lp-quiz">Not sure which Suite? Take the 3-question quiz <svg class="lp-ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
                     <a href="/trainee-login.html" class="lp-link">Already enrolled? Log in <svg class="lp-ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
                 </div>
                 <ul class="lp-trust lp-rise d5">
@@ -651,6 +652,9 @@
 <script src="/landing.js" defer></script>
 <script src="/promo.js"></script>
 <script>VCPromo.banner(document.getElementById('vp-banner'));</script>
+<!-- 📈 the sales funnel (funnel.js): this visit counts once as "landing"; the quiz link keeps the ad's ?ref= / utm_* tags -->
+<script src="/funnel.js" data-step="landing"></script>
+<script>(function () { const a = document.getElementById('lp-quiz'); if (a && window.VCFunnel) a.href = VCFunnel.carry('/start.html'); })();</script>
 <script>
 // Log In or Log Out in the header, from who is signed in on this browser (the cookie, via /api/me).
 // The 🧭 Blueprint menu is not here: the Platform Blueprint and the program and tool decks all open

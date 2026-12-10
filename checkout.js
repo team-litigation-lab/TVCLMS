@@ -11,6 +11,8 @@
     const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     const money = (minor, cur) => minor ? (cur === 'USD' ? '$' : '₱') + (minor / 100).toLocaleString('en-US', { minimumFractionDigits: minor % 100 ? 2 : 0, maximumFractionDigits: 2 }) : '';
     let data = null, loading = null, sheet = null, current = null;
+    // 📈 the sales funnel (funnel.js): checkout opened, payment submitted, a free Suite claimed (never in the way)
+    const track = (step) => { try { if (window.VCFunnel) window.VCFunnel.track(step); } catch (e) { /* ignore */ } };
 
     async function load(force) {
         if (data && !force) return data;
@@ -119,6 +121,7 @@
                 const r = await fetch('/api/paymongo', { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'START', item: current.item }) });
                 const out = await r.json().catch(() => ({}));
                 if (!r.ok || !out.success || !out.url) throw new Error(out.error || 'The payment page could not be opened. Please try again.');
+                track('payment_submitted');
                 location.href = out.url;
             } catch (e) { msg.className = 'co-msg bad'; msg.textContent = e.message; btn.disabled = false; }
         };
@@ -161,6 +164,7 @@
                 body: JSON.stringify({ action: 'SUBMIT', item: current.item, method: WAY_NAME[current.way], reference, payerName }) });
             const out = await r.json().catch(() => ({}));
             if (!r.ok || !out.success) throw new Error(out.error || 'That did not go through. Please try again.');
+            track('payment_submitted');
             await load(true);
             sheet.querySelector('.co-body').innerHTML = `<div class="co-done"><div style="font-size:40px">✓</div><b>Payment sent for confirmation</b>
                 <p class="co-fine" style="font-size:14px">We'll check your ${WAY_NAME[current.way]} payment and unlock <b>${esc(current.title)}</b> for you. You'll see it open here once it's verified.</p>
@@ -181,7 +185,7 @@
             btn.disabled = true; msg.className = 'co-msg'; msg.textContent = 'Unlocking…';
             try {
                 if (!window.VCPromo) throw new Error('Please reload the page and try again.');
-                await VCPromo.claim(item); await load(true);
+                await VCPromo.claim(item); track('free_claimed'); await load(true);
                 sheet.querySelector('.co-body').innerHTML = `<div class="co-done"><div style="font-size:40px">✓</div><b>${esc(title)} is unlocked</b>
                     <p class="co-fine" style="font-size:14px">Enjoy, at your own pace. Share your referral link to earn more free Suites.</p>
                     <button type="button" class="co-go" style="margin-top:12px" onclick="VCCheckout.close()">Start learning</button></div>`;
@@ -191,6 +195,7 @@
     }
 
     async function open(item, title, onDone) {
+        track('checkout_open');
         if (!sheet) build();
         await load();
         const p = priceOf(item);

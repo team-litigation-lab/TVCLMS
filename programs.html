@@ -667,6 +667,7 @@
 <script src="/lessons.js" defer></script>
 <script src="/checkout.js" defer></script>
 <script src="/promo.js" defer></script>
+<script src="/funnel.js" defer></script>
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#0f1b4d">
 <link rel="apple-touch-icon" href="/img/app/apple-touch-icon.png">
@@ -1202,6 +1203,8 @@
         try {
             // 🎁 came through a referral link: link them to their referrer first, so their prices show the friend's 50% (promo.js)
             if (window.VCPromo && session.userType === 'Trainee') await VCPromo.join();
+            // 📈 the sales funnel (funnel.js): a signed-in trainee reached the Suites
+            if (window.VCFunnel && session.userType === 'Trainee') VCFunnel.track('programs_view');
             const [r] = await Promise.all([fetch('/api/unlocks', { credentials: 'include', cache: 'no-store' }).then(x => x.json()),
                 window.VCCheckout && session.userType === 'Trainee' ? VCCheckout.load(true) : null,
                 // 🎓 the trainee's certificates, one per completed Suite (functions/api/certificates.js)
