@@ -1,0 +1,51 @@
+// The Virtual Circle VA Bootcamp — Android app (Trusted Web Activity).
+// It opens your portal's address full screen in Chrome's engine; the site is the app,
+// so content updates reach phones without a new release. Bump versionCode for every upload to Google Play.
+// The portal's host name is required at build time (no default, so an app is never built for the wrong site):
+//   TVC_APP_HOST=portal.example.com   (or: gradle -PappHost=portal.example.com ...)
+// Signing: pass the keystore through environment variables (never commit it):
+//   TVC_KEYSTORE=/path/tvc-upload.jks TVC_KEYSTORE_PASSWORD=... TVC_KEY_ALIAS=tvc TVC_KEY_PASSWORD=... gradle assembleRelease bundleRelease
+plugins { id 'com.android.application' }
+
+def host = (project.findProperty('appHost') ?: System.getenv('TVC_APP_HOST') ?: '').trim()
+if (!(host ==~ /^[a-z0-9.-]+\.[a-z]{2,}$/)) throw new GradleException('Set the portal host: TVC_APP_HOST=portal.example.com (or -PappHost=...)')
+def launchUrl = 'https://' + host + '/programs.html?source=app'
+
+android {
+    namespace 'com.thevirtualcircle.vabootcamp'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'com.thevirtualcircle.vabootcamp'
+        minSdk 21
+        targetSdk 35
+        versionCode 1
+        versionName '1.0.0'
+        manifestPlaceholders = [hostName: host, launchUrl: launchUrl]
+        resValue 'string', 'app_name', 'VA Bootcamp'
+        resValue 'color', 'brand', '#0F1B4D'
+        resValue 'color', 'splash_bg', '#0A1124'
+        resValue 'string', 'asset_statements', '[{ \\"relation\\": [\\"delegate_permission/common.handle_all_urls\\"], \\"target\\": { \\"namespace\\": \\"web\\", \\"site\\": \\"https://' + host + '\\" } }]'
+    }
+    signingConfigs {
+        release {
+            if (System.getenv('TVC_KEYSTORE')) {
+                storeFile file(System.getenv('TVC_KEYSTORE'))
+                storePassword System.getenv('TVC_KEYSTORE_PASSWORD')
+                keyAlias System.getenv('TVC_KEY_ALIAS') ?: 'tvc'
+                keyPassword System.getenv('TVC_KEY_PASSWORD')
+            }
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            if (System.getenv('TVC_KEYSTORE')) signingConfig signingConfigs.release
+        }
+    }
+    lint { checkReleaseBuilds false }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
+
+dependencies {
+    implementation 'com.google.androidbrowserhelper:androidbrowserhelper:2.5.0'
+}

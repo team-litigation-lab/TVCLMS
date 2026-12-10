@@ -1,0 +1,49 @@
+# 🕷️ Crawl the site: every page at desktop and phone size, every link, and (live) every API endpoint signed out.
+# Run it any time from Actions → Crawl → Run workflow (leave the address blank to crawl this branch's files),
+# and it runs by itself every Monday against the live site when the repository variable SITE_URL is set
+# (Settings → Secrets and variables → Actions → Variables → SITE_URL = https://your-portal-address).
+# The report is attached to the run (crawl-report.md) and shown in the run's summary. Nothing here changes the site.
+name: Crawl
+
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: Address to crawl (blank = this branch's files, without the API)
+        required: false
+        default: ''
+  schedule:
+    - cron: '17 2 * * 1'
+
+permissions:
+  contents: read
+
+jobs:
+  crawl:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Install the browser
+        run: |
+          npm install --no-save --no-package-lock --prefix "$RUNNER_TEMP/pw" playwright@1.56.1
+          "$RUNNER_TEMP/pw/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Crawl
+        env:
+          NODE_PATH: ${{ runner.temp }}/pw/node_modules
+          TARGET: ${{ github.event.inputs.url || (github.event_name == 'schedule' && vars.SITE_URL) || '' }}
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ] && [ -z "$TARGET" ]; then echo "SITE_URL is not set: nothing to crawl."; exit 0; fi
+          node .github/scripts/crawl.mjs ${TARGET:+"$TARGET"} --out=crawl-report
+      - name: Summary
+        if: always()
+        run: '[ -f crawl-report/crawl-report.md ] && cat crawl-report/crawl-report.md >> "$GITHUB_STEP_SUMMARY" || true'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: crawl-report
+          path: crawl-report/
+          if-no-files-found: ignore

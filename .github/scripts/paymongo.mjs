@@ -16,8 +16,9 @@ const put = (name, text) => { const p = path.join(tmp, name); fs.writeFileSync(p
 const utilsUrl = put('_utils.mjs', fs.readFileSync('functions/_utils.js', 'utf8'));
 const dtUrl = put('_deck-tracks.mjs', fs.readFileSync('functions/_deck-tracks.js', 'utf8'));
 const pwUrl = put('_paywall.mjs', fs.readFileSync('functions/_paywall.js', 'utf8').replace("'./_deck-tracks.js'", `'${dtUrl}'`));
-const payUrl = put('payments.mjs', fs.readFileSync('functions/api/payments.js', 'utf8').replace("'../_utils.js'", `'${utilsUrl}'`).replace("'../_paywall.js'", `'${pwUrl}'`));
-const pmUrl = put('paymongo.mjs', fs.readFileSync('functions/api/paymongo.js', 'utf8').replace("'../_utils.js'", `'${utilsUrl}'`).replace("'./payments.js'", `'${payUrl}'`));
+const promoUrl = put('_promo.mjs', fs.readFileSync('functions/_promo.js', 'utf8'));
+const payUrl = put('payments.mjs', fs.readFileSync('functions/api/payments.js', 'utf8').replace("'../_utils.js'", `'${utilsUrl}'`).replace("'../_paywall.js'", `'${pwUrl}'`).replace("'../_promo.js'", `'${promoUrl}'`));
+const pmUrl = put('paymongo.mjs', fs.readFileSync('functions/api/paymongo.js', 'utf8').replace("'../_utils.js'", `'${utilsUrl}'`).replace("'./payments.js'", `'${payUrl}'`).replace("'../_promo.js'", `'${promoUrl}'`));
 const hookUrl = put('paymongo-webhook.mjs', fs.readFileSync('functions/api/paymongo-webhook.js', 'utf8').replace("'../_utils.js'", `'${utilsUrl}'`).replace("'./paymongo.js'", `'${pmUrl}'`));
 const pay = await import(payUrl), pm = await import(pmUrl), hook = await import(hookUrl), u = await import(utilsUrl);
 

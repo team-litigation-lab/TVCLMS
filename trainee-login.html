@@ -12,6 +12,10 @@
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="/auth.css">
 <link rel="stylesheet" href="/theme.css">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0f1b4d">
+<link rel="apple-touch-icon" href="/img/app/apple-touch-icon.png">
+<script src="/pwa.js" defer></script>
 </head>
 <!-- auth-compact-right: the shared sign-in layout (auth.css) — a small card in
      the lower right corner, over the full-bleed rings panel. Same as
@@ -62,6 +66,7 @@
 <script src="app.js"></script>
 <script src="/google-gate.js?v=1"></script>
 <script src="portal.js"></script>
+<script src="/promo.js"></script>
 <script>
     // This MUST run after portal.js loads — portal.js declares
     // `let currentPortalMode = "Trainee";` at its own top level, and that

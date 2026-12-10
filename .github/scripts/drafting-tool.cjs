@@ -57,7 +57,8 @@ const check = (name, cond, detail) => (cond ? oks : fails).push(name + (cond ? '
     await new Promise(r => server.listen(0, r));
     const base = `http://localhost:${server.address().port}`;
     const browser = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
-    const ctx = await browser.newContext({ viewport: { width: 1440, height: 1000 }, acceptDownloads: true });
+    // (service workers off: pwa.js's worker only serves the offline page, and its few ms change which saved case state loads first)
+    const ctx = await browser.newContext({ viewport: { width: 1440, height: 1000 }, acceptDownloads: true, serviceWorkers: 'block' });
     const page = await ctx.newPage();
     const errors = [];
     page.on('pageerror', e => errors.push(e.message));
@@ -204,7 +205,7 @@ const check = (name, cond, detail) => (cond ? oks : fails).push(name + (cond ? '
     check(`every letter opens as its original, with its PDF (${sweep.n} opened)`, !sweep.bad.length && sweep.n > 40, sweep.bad.join(' | '));
 
     // 6. at phone width nothing pushes the page sideways
-    const phone = await browser.newPage({ viewport: { width: 390, height: 844 } });
+    const phone = await browser.newPage({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block' });
     await phone.goto(base + '/simulators/drafting.html?tab=prov&kind=medlor', { waitUntil: 'load' });
     await phone.waitForSelector('section.docx > article', { timeout: 30000 });
     await phone.waitForSelector('#dr-hipaa canvas', { timeout: 30000 }).catch(() => {});

@@ -17,13 +17,15 @@
 // Without PAYMONGO_SECRET_KEY the online option is hidden and checkout works as before (QR + reference).
 import { json, requireSession, logActivity } from '../_utils.js';
 import { ensureTables, itemInfo, setAccess, pricesOf } from './payments.js';
+import { offerFor, launchState, promoTag, applyPct, onPaid } from '../_promo.js';
 
 export const PAYMONGO_API = 'https://api.paymongo.com/v1';
 const SOURCE = { gcash: 'GCash', paymaya: 'Maya', card: 'Card', grab_pay: 'GrabPay', qrph: 'QR Ph', dob: 'Online banking', billease: 'BillEase' };
 
 export async function ensureCheckoutTable(db) {
     await db.prepare(`CREATE TABLE IF NOT EXISTS paymongo_checkouts (id TEXT PRIMARY KEY, username TEXT NOT NULL, item TEXT NOT NULL,
-        amount INTEGER NOT NULL, status TEXT NOT NULL DEFAULT 'Open', created_at TEXT DEFAULT (datetime('now')), paid_at TEXT)`).run();
+        amount INTEGER NOT NULL, status TEXT NOT NULL DEFAULT 'Open', created_at TEXT DEFAULT (datetime('now')), paid_at TEXT, promo TEXT)`).run();
+    try { await db.prepare(`ALTER TABLE paymongo_checkouts ADD COLUMN promo TEXT`).run(); } catch (e) { /* already there */ }
 }
 
 export async function paymongo(env, method, path, body) {
@@ -56,12 +58,13 @@ export async function recordPaid(env, checkout, payment) {
     const method = 'PayMongo' + (SOURCE[source] ? ' · ' + SOURCE[source] : '');
     const amount = Number(a.amount) || checkout.amount;
     // one statement, so a webhook and a return visit at the same moment can't both count it
-    const r = await db.prepare(`INSERT INTO payments (username, item, item_label, currency, amount, method, reference, status, note, decided_at, decided_by)
-        SELECT ?, ?, ?, 'PHP', ?, ?, ?, 'Verified', ?, datetime('now'), 'PayMongo' WHERE NOT EXISTS (SELECT 1 FROM payments WHERE reference = ?)`)
-        .bind(checkout.username, checkout.item, info ? info.label : checkout.item, amount, method, payment.id, 'Paid online (' + checkout.id + ')', payment.id).run();
+    const r = await db.prepare(`INSERT INTO payments (username, item, item_label, currency, amount, method, reference, status, note, decided_at, decided_by, promo)
+        SELECT ?, ?, ?, 'PHP', ?, ?, ?, 'Verified', ?, datetime('now'), 'PayMongo', ? WHERE NOT EXISTS (SELECT 1 FROM payments WHERE reference = ?)`)
+        .bind(checkout.username, checkout.item, info ? info.label : checkout.item, amount, method, payment.id, 'Paid online (' + checkout.id + ')', checkout.promo || null, payment.id).run();
     await db.prepare(`UPDATE paymongo_checkouts SET status = 'Paid', paid_at = COALESCE(paid_at, datetime('now')) WHERE id = ?`).bind(checkout.id).run();
     if (!(r && r.meta && r.meta.changes)) return false;
     if (info) await setAccess(db, info, checkout.username, 'Approved', 'PayMongo');
+    await onPaid(db, { id: r.meta.last_row_id, username: checkout.username, item: checkout.item, amount, promo: checkout.promo });   // 🎁 functions/_promo.js
     await logActivity(db, checkout.username, null, 'PAYMENT_PAID_ONLINE', { item: checkout.item, amount, method, reference: payment.id });
     return true;
 }
@@ -81,8 +84,11 @@ export async function onRequestPost({ request, env }) {
             const info = await itemInfo(db, body.item);
             if (!info) return json({ success: false, error: 'Payment is per Suite: choose a Suite or the Full Suite.' }, 404);
             const price = (await pricesOf(db))[body.item];
-            const amount = price && price.php;
-            if (!amount) return json({ success: false, error: 'This Suite has no peso price yet. Please contact us.' }, 400);
+            if (!(price && price.php)) return json({ success: false, error: 'This Suite has no peso price yet. Please contact us.' }, 400);
+            // 🎁 their best offer (functions/_promo.js); a free one is claimed on /api/promo, not paid for
+            const offer = await offerFor(db, me.username, body.item, await launchState(db));
+            if (offer && offer.pct >= 100) return json({ success: false, error: 'This Suite is free for you: claim it instead of paying.' }, 409);
+            const amount = applyPct(price.php, offer ? offer.pct : 0), promo = promoTag(offer);
             if (amount < 2000) return json({ success: false, error: 'Online payment needs a price of at least ₱20.' }, 400);
             const origin = new URL(request.url).origin;
             const methods = String(env.PAYMONGO_METHODS || 'gcash,paymaya,card,grab_pay').split(',').map((s) => s.trim()).filter(Boolean);
@@ -96,7 +102,7 @@ export async function onRequestPost({ request, env }) {
             } } });
             const id = out && out.data && out.data.id, url = out && out.data && out.data.attributes && out.data.attributes.checkout_url;
             if (!id || !url) throw new Error('PayMongo did not return a checkout page.');
-            await db.prepare(`INSERT INTO paymongo_checkouts (id, username, item, amount) VALUES (?, ?, ?, ?)`).bind(id, me.username, body.item, amount).run();
+            await db.prepare(`INSERT INTO paymongo_checkouts (id, username, item, amount, promo) VALUES (?, ?, ?, ?, ?)`).bind(id, me.username, body.item, amount, promo).run();
             await logActivity(db, me.username, me.batchId, 'PAYMENT_CHECKOUT_STARTED', { item: body.item, amount, checkout: id });
             return json({ success: true, url });
         }

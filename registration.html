@@ -12,6 +12,10 @@
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="/auth.css">
 <link rel="stylesheet" href="/theme.css">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0f1b4d">
+<link rel="apple-touch-icon" href="/img/app/apple-touch-icon.png">
+<script src="/pwa.js" defer></script>
 </head>
 <body class="auth-uni" data-role="register">
 
@@ -27,6 +31,7 @@
 
     <div class="auth-form-side">
         <div class="auth-card">
+            <div id="vp-reg" hidden style="margin:0 0 14px;padding:10px 12px;border-radius:12px;background:#ecfdf3;color:#0f5132;font-size:13.5px;line-height:1.5"></div>
             <div class="auth-card-brand">
                 <span>The Virtual Circle</span>
             </div>
@@ -84,5 +89,19 @@
 <script src="/portal-nav.js"></script>
 <script src="app.js"></script>
 <script src="portal.js"></script>
+<script src="/promo.js"></script>
+<!-- 📈 the sales funnel (funnel.js): "register_view" here; "registered" once a trainee's registration goes through (portal.js) -->
+<script src="/funnel.js" data-step="register_view"></script>
+<script>
+// 🎁 promo.js: a referral link's 50% off, and the launch promo, said where they sign up
+(async function () {
+    const el = document.getElementById('vp-reg'); if (!el || !window.VCPromo) return;
+    const lines = [];
+    if (VCPromo.ref()) lines.push('🎉 You were invited by a friend: your first Suite is <b>50% off</b> once your account is approved.');
+    try { const d = await (await fetch('/api/promo?public=1', { cache: 'no-store' })).json(); const l = d && d.launch;
+        if (l && l.on) lines.push(`🚀 Launch promo: the <b>VA Foundational Suite is free</b> for the first ${l.slots} members (${l.left} left). Claim it on the Suites page after you sign in.`); } catch (e) { /* no promo */ }
+    if (lines.length) { el.hidden = false; el.innerHTML = lines.map(t => `<p style="margin:0 0 6px">${t}</p>`).join(''); }
+})();
+</script>
 </body>
 </html>

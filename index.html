@@ -117,6 +117,10 @@
 </style>
 <link rel="stylesheet" href="/theme.css">
 <link rel="stylesheet" href="/landing.css">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0f1b4d">
+<link rel="apple-touch-icon" href="/img/app/apple-touch-icon.png">
+<script src="/pwa.js" defer></script>
 </head>
 <body>
 
@@ -145,6 +149,8 @@
     <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3c1 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-4 2-7 2 1 3 3 3 5 1-2 1-6 1-9z"/></symbol>
 </svg>
 
+<!-- 🚀 the launch promo's banner (promo.js): shown only while it is on -->
+<div id="vp-banner" hidden></div>
 <nav>
     <div class="nav-inner">
         <div class="brand"><img class="brand-logo" src="/img/virtual-circle-round.png" alt="" width="46" height="46"><span class="brand-title"><span class="bt-top">The Virtual Circle</span><span class="bt-rule" aria-hidden="true"></span><span class="bt-main">VA Bootcamp</span></span></div>
@@ -159,6 +165,7 @@
             <a class="pill" href="#faq">FAQs</a>
             <button type="button" class="pill" onclick="openReferral()">Got a referral?</button>
             <a class="pill" href="/admin-login.html" title="Admin monitoring (sign-in required)">Admin</a>
+            <button type="button" class="pill" data-install-app>📱 Get the app</button>
             <a class="pill pill-enrol" href="/programs.html">Enrol now</a>
             <a class="pill pill-auth" id="pill-login" href="/trainee-login.html">Log In</a>
             <button type="button" class="pill pill-auth" id="pill-logout" onclick="PortalNav.logout()" hidden>Log Out</button>
@@ -212,6 +219,7 @@
                 <div class="lp-ctas lp-rise d4">
                     <a href="/programs.html" class="lp-btn gold">Enrol now <svg class="lp-ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
                     <a href="/programs.html" class="lp-btn glass">See the Suites</a>
+                    <a href="/start.html" class="lp-link" id="lp-quiz">Not sure which Suite? Take the 3-question quiz <svg class="lp-ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
                     <a href="/trainee-login.html" class="lp-link">Already enrolled? Log in <svg class="lp-ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
                 </div>
                 <ul class="lp-trust lp-rise d5">
@@ -642,6 +650,11 @@
 
 <script src="/portal-nav.js"></script>
 <script src="/landing.js" defer></script>
+<script src="/promo.js"></script>
+<script>VCPromo.banner(document.getElementById('vp-banner'));</script>
+<!-- 📈 the sales funnel (funnel.js): this visit counts once as "landing"; the quiz link keeps the ad's ?ref= / utm_* tags -->
+<script src="/funnel.js" data-step="landing"></script>
+<script>(function () { const a = document.getElementById('lp-quiz'); if (a && window.VCFunnel) a.href = VCFunnel.carry('/start.html'); })();</script>
 <script>
 // Log In or Log Out in the header, from who is signed in on this browser (the cookie, via /api/me).
 // The 🧭 Blueprint menu is not here: the Platform Blueprint and the program and tool decks all open

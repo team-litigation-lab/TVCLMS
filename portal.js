@@ -51,6 +51,8 @@ function submitRegistration() {
     .then(response => response.json())
     .then(data => {
         if (data.success) {
+            // 📈 the sales funnel (funnel.js, on registration.html): a trainee registered
+            try { if (window.VCFunnel && payload.userType === 'Trainee') VCFunnel.track('registered'); } catch (e) { /* never in the way */ }
             if (msgDiv) { msgDiv.className = "auth-msg success"; msgDiv.innerText = "Registration submitted. You can sign in once an administrator approves it."; }
             showToast("Registration submitted successfully!", 'success');
             const loginPage = payload.userType === 'Admin' ? '/admin-login.html' : '/trainee-login.html';

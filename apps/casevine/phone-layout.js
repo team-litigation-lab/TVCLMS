@@ -78,14 +78,28 @@
             p.insertBefore(box, t); box.appendChild(t);
         });
     }
+    /* ---------- the case's tabs are one swipeable row on a phone (styles.css): keep the open tab in view ---------- */
+    let shownTab = '';
+    function showOpenTab() {
+        if (!NARROW.matches) { shownTab = ''; return; }
+        const row = document.querySelector('#capture-area .header-card .case-tabs'), tab = row && row.querySelector('.tab-btn.active-tab');
+        if (!tab || !tab.offsetWidth || row.scrollWidth <= row.clientWidth + 1) return;
+        // only when the open tab (or the row's width) changes, so a swipe through the row isn't undone
+        const key = tab.id + ':' + row.scrollWidth + ':' + row.clientWidth;
+        if (key === shownTab) return;
+        shownTab = key;
+        // (layout pixels: the case may be drawn scaled; the row is position: relative on a phone, styles.css)
+        row.scrollLeft = tab.offsetLeft - (row.clientWidth - tab.offsetWidth) / 2;
+    }
     let queued = false;
-    const soon = () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; fitTables(); }); } };
+    const soon = () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; fitTables(); showOpenTab(); }); } };
 
     function start() {
         buildDrawer();
         fitTables();
         new MutationObserver(soon).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'style', 'hidden'] });
         window.addEventListener('resize', soon);
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(soon);   // the tabs' widths change once the fonts load
     }
     if (document.body) start(); else document.addEventListener('DOMContentLoaded', start);
 })();

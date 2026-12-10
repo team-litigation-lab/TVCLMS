@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Find your VA path — The Virtual Circle VA Bootcamp</title>
+<meta name="description" content="Become a legal virtual assistant at your own pace. Answer 3 quick questions and see which Suite of The Virtual Circle VA Bootcamp fits you: from ₱299 a Suite, instant AI feedback and a certificate for every Suite.">
+<meta property="og:title" content="Which VA path fits you? · The Virtual Circle VA Bootcamp">
+<meta property="og:description" content="3 quick questions. A self-paced legal VA Suite picked for you, from ₱299, with instant AI feedback and a certificate.">
+<meta property="og:image" content="/img/virtual-circle-logo.jpg">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/theme.css">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0f1b4d">
+<link rel="apple-touch-icon" href="/img/app/apple-touch-icon.png">
+<script src="/pwa.js" defer></script>
+<!-- 🧭 The funnel's front door (for ads and social links): hook → proof → a 3-question quiz → the Suite that fits, with its
+     price → register. The Suites and prices are the site's own (/api/funnel?view=offers, else the published list); the
+     launch promo from /api/promo?public=1. ?ref= (promo.js) and utm_* carry through to registration (funnel.js). -->
+<style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; overflow-x: hidden; }
+    body { color: var(--tvc-text); font-family: var(--font-body); font-size: 16px; line-height: 1.55; }
+    a { color: inherit; }
+    .st-wrap { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 16px; }
+
+    /* top bar */
+    .st-top { position: sticky; top: 0; z-index: 20; background: var(--tvc-grad-chrome); color: #fff; box-shadow: 0 1px 0 rgba(245, 185, 21, .45); }
+    .st-top .st-wrap { display: flex; align-items: center; gap: 10px; min-height: 60px; }
+    .st-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; min-width: 0; }
+    .st-brand img { width: 36px; height: 36px; border-radius: 50%; flex: none; }
+    .st-brand span { display: flex; flex-direction: column; line-height: 1.05; min-width: 0; }
+    .st-brand small { font: 700 10px var(--font-body); letter-spacing: .14em; text-transform: uppercase; color: var(--tvc-gold-text); white-space: nowrap; }
+    .st-brand b { font: 800 17px var(--font-display); white-space: nowrap; }
+    .st-top nav { margin-left: auto; display: flex; gap: 6px; align-items: center; }
+    .st-top nav a { text-decoration: none; font-weight: 700; font-size: 13.5px; padding: 8px 12px; border-radius: 999px; white-space: nowrap; }
+    .st-top nav a.ghost { color: #fff; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .28); }
+    .st-top nav a.gold { background: var(--tvc-gold); color: var(--tvc-ink); }
+    @media (max-width: 640px) { .st-top nav a.pn-back { display: none; } }
+    @media (max-width: 420px) { .st-top nav a.hide-sm { display: none; } .st-brand b { font-size: 15px; } }
+
+    /* hero */
+    .st-hero { position: relative; overflow: hidden; color: #fff; background: var(--tvc-grad-hero); padding: 44px 0 56px; }
+    .st-hero::before { content: ""; position: absolute; inset: -40% -20% auto auto; width: 620px; height: 620px; border-radius: 50%; background: radial-gradient(circle, rgba(184, 165, 255, .32), transparent 62%); pointer-events: none; }
+    .st-hero::after { content: ""; position: absolute; left: -120px; bottom: -220px; width: 460px; height: 460px; border-radius: 50%; background: radial-gradient(circle, rgba(245, 185, 21, .2), transparent 62%); pointer-events: none; }
+    .st-hero .st-wrap { position: relative; z-index: 1; }
+    .st-eyebrow { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; font: 800 11.5px var(--font-body); letter-spacing: .14em; text-transform: uppercase; color: var(--tvc-gold-text); }
+    .st-eyebrow i { font-style: normal; color: var(--tvc-lilac); }
+    .st-h1 { margin: 14px 0 14px; font: 900 clamp(32px, 7.4vw, 60px)/1.04 var(--font-display); letter-spacing: -.03em; max-width: 15ch; overflow-wrap: break-word; }
+    .st-h1 em { font-style: normal; color: var(--tvc-gold-text); }
+    .st-sub { margin: 0 0 22px; font-size: clamp(16px, 2.2vw, 19px); color: #dfe4ff; max-width: 40em; }
+    .st-sub b { color: #fff; }
+    .st-ctas { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .st-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px; padding: 13px 22px; border-radius: 999px; border: 0; cursor: pointer;
+        font: 800 16px var(--font-body); text-decoration: none; text-align: center; transition: transform .15s var(--ease), box-shadow .15s var(--ease); }
+    .st-btn:hover { transform: translateY(-1px); }
+    .st-btn.gold { background: linear-gradient(180deg, #ffd24d 0%, #f5b915 60%, #e9a908 100%); color: var(--tvc-ink); box-shadow: 0 10px 24px -12px rgba(245, 185, 21, .9); }
+    .st-btn.glass { background: rgba(255, 255, 255, .1); color: #fff; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .32); }
+    .st-btn.line { background: #fff; color: var(--tvc-ink); box-shadow: inset 0 0 0 1.5px var(--tvc-line-strong); }
+    .st-btn.blue { background: var(--tvc-grad-blue); color: #fff; box-shadow: var(--sh-blue); }
+    .st-promo { display: none; margin: 0 0 18px; padding: 10px 14px; border-radius: 14px; background: rgba(245, 185, 21, .14); box-shadow: inset 0 0 0 1.5px rgba(245, 185, 21, .55); font-weight: 700; font-size: 14.5px; max-width: 40em; }
+    .st-promo.on { display: block; }
+    .st-promo b { color: var(--tvc-gold-text); }
+    .st-trust { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 22px 0 0; padding: 0; list-style: none; font-size: 14px; color: #dfe4ff; }
+    .st-trust li::before { content: "✓"; margin-right: 6px; color: var(--tvc-gold-text); font-weight: 900; }
+
+    /* proof */
+    .st-sec { padding: 44px 0; }
+    .st-kicker { display: block; font: 800 12px var(--font-body); letter-spacing: .14em; text-transform: uppercase; color: var(--tvc-purple); margin-bottom: 6px; }
+    .st-h2 { margin: 0 0 8px; font: 800 clamp(25px, 4.4vw, 36px)/1.12 var(--font-display); color: var(--tvc-ink); letter-spacing: -.02em; }
+    .st-lede { margin: 0 0 22px; color: var(--tvc-muted); max-width: 44em; }
+    .st-proof { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 12px; }
+    .st-tile { background: #fff; border: 1px solid var(--tvc-line); border-radius: 18px; padding: 18px; box-shadow: var(--sh-1); min-width: 0; }
+    .st-tile .ic { display: inline-grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; background: var(--tvc-grad-lilac); font-size: 21px; margin-bottom: 10px; }
+    .st-tile b { display: block; font: 800 22px/1.15 var(--font-display); color: var(--tvc-ink); }
+    .st-tile p { margin: 4px 0 0; font-size: 14.5px; color: var(--tvc-muted); }
+    .st-tile s { color: var(--tvc-muted); font-weight: 600; font-size: 15px; }
+
+    /* quiz */
+    .st-quiz-sec { padding: 8px 0 48px; scroll-margin-top: 70px; }
+    .st-card { position: relative; background: #fff; border-radius: 24px; border: 1px solid var(--tvc-line); box-shadow: var(--sh-2); overflow: hidden; min-width: 0; }
+    .st-card-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 18px 22px; background: var(--tvc-grad-lilac); border-bottom: 1px solid var(--tvc-line); }
+    .st-card-top h2 { margin: 0; font: 800 20px/1.2 var(--font-display); color: var(--tvc-ink); }
+    .st-dots { display: flex; gap: 6px; }
+    .st-dots i { width: 28px; height: 6px; border-radius: 999px; background: var(--tvc-line-strong); transition: background .2s; }
+    .st-dots i.on { background: var(--tvc-gold); }
+    .st-dots i.done { background: var(--tvc-blue); }
+    .st-card-body { padding: 22px; }
+    .st-q { margin: 0 0 4px; font: 800 clamp(20px, 3.4vw, 26px)/1.2 var(--font-display); color: var(--tvc-ink); }
+    .st-qhint { margin: 0 0 16px; color: var(--tvc-muted); font-size: 14.5px; }
+    .st-opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 10px; }
+    .st-opt { display: flex; align-items: flex-start; gap: 12px; width: 100%; text-align: left; padding: 14px 16px; border-radius: 16px; border: 1.5px solid var(--tvc-line); background: var(--tvc-cream);
+        color: var(--tvc-ink); cursor: pointer; font: 700 15.5px/1.35 var(--font-body); transition: border-color .15s, background .15s, transform .15s; min-width: 0; }
+    .st-opt:hover { border-color: var(--tvc-blue); background: #f5f7ff; transform: translateY(-1px); }
+    .st-opt[aria-pressed="true"] { border-color: var(--tvc-blue); background: var(--tvc-sky); box-shadow: 0 0 0 3px rgba(37, 69, 211, .14); }
+    .st-opt .e { flex: none; font-size: 22px; line-height: 1; }
+    .st-opt small { display: block; margin-top: 3px; font-weight: 600; font-size: 13px; color: var(--tvc-muted); }
+    .st-opt span { min-width: 0; overflow-wrap: anywhere; }
+    .st-qnav { display: flex; justify-content: space-between; align-items: center; margin-top: 16px; min-height: 24px; }
+    .st-back { border: 0; background: none; color: var(--tvc-blue); font: 800 14px var(--font-body); cursor: pointer; padding: 6px 0; }
+    .st-count { font-size: 13px; font-weight: 700; color: var(--tvc-muted); }
+
+    /* result */
+    .st-result { display: none; }
+    .st-result.on { display: block; }
+    .st-res-head { position: relative; padding: 24px 22px; color: #fff; background: var(--tvc-grad-hero); overflow: hidden; }
+    .st-res-head::after { content: ""; position: absolute; right: -80px; top: -80px; width: 260px; height: 260px; border-radius: 50%; background: radial-gradient(circle, rgba(245, 185, 21, .3), transparent 65%); }
+    .st-res-head small { position: relative; display: block; font: 800 11.5px var(--font-body); letter-spacing: .14em; text-transform: uppercase; color: var(--tvc-gold-text); }
+    .st-res-head h3 { position: relative; margin: 8px 0 6px; font: 900 clamp(26px, 5vw, 38px)/1.1 var(--font-display); overflow-wrap: break-word; }
+    .st-res-head p { position: relative; margin: 0; color: #dfe4ff; max-width: 40em; }
+    .st-res-body { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 22px; padding: 22px; }
+    @media (max-width: 760px) { .st-res-body { grid-template-columns: minmax(0, 1fr); } }
+    .st-learn { margin: 0; padding: 0; list-style: none; }
+    .st-learn li { position: relative; padding: 8px 0 8px 30px; border-bottom: 1px solid var(--tvc-line); font-size: 15px; }
+    .st-learn li:last-child { border-bottom: 0; }
+    .st-learn li::before { content: "✓"; position: absolute; left: 0; top: 8px; width: 21px; height: 21px; border-radius: 50%; background: var(--tvc-ok-soft); color: var(--tvc-ok); display: grid; place-items: center; font-size: 12px; font-weight: 900; }
+    .st-price { border-radius: 20px; padding: 18px; background: linear-gradient(160deg, #fffdf0, #f6f3ff); border: 1.5px solid #f2d98a; min-width: 0; }
+    .st-price .lab { font: 800 11.5px var(--font-body); letter-spacing: .12em; text-transform: uppercase; color: var(--tvc-purple); }
+    .st-price .amt { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin: 6px 0 2px; }
+    .st-price .amt b { font: 900 40px/1 var(--font-display); color: var(--tvc-ink); }
+    .st-price .amt s { font-weight: 700; font-size: 18px; color: var(--tvc-muted); }
+    .st-price .off { display: inline-block; padding: 3px 10px; border-radius: 999px; background: var(--tvc-ok); color: #fff; font: 800 12px var(--font-body); }
+    .st-price .free { display: inline-block; padding: 4px 12px; border-radius: 999px; background: var(--tvc-gold); color: var(--tvc-ink); font: 900 13px var(--font-body); }
+    .st-price p { margin: 8px 0 0; font-size: 13.5px; color: var(--tvc-muted); }
+    .st-price .st-btn { width: 100%; margin-top: 14px; }
+    .st-price .st-btn + .st-btn { margin-top: 8px; }
+    .st-friend { display: none; margin-top: 10px; padding: 8px 12px; border-radius: 12px; background: var(--tvc-ok-soft); color: #0f5132; font-size: 13.5px; font-weight: 700; }
+    .st-friend.on { display: block; }
+    .st-upsell { margin: 0 22px 22px; padding: 14px 16px; border-radius: 16px; background: var(--tvc-ink); color: #fff; display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+    .st-upsell p { margin: 0; font-size: 14.5px; min-width: 0; flex: 1 1 260px; }
+    .st-upsell b { color: var(--tvc-gold-text); }
+    .st-upsell a { color: var(--tvc-ink); background: var(--tvc-gold); text-decoration: none; font-weight: 800; padding: 9px 14px; border-radius: 999px; font-size: 14px; white-space: nowrap; }
+    .st-retake { display: block; margin: 0 auto 20px; border: 0; background: none; color: var(--tvc-blue); font: 800 14px var(--font-body); cursor: pointer; }
+
+    /* how */
+    .st-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; counter-reset: s; }
+    .st-steps li { counter-increment: s; background: #fff; border: 1px solid var(--tvc-line); border-radius: 18px; padding: 18px; min-width: 0; }
+    .st-steps li::before { content: counter(s); display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--tvc-gold); color: var(--tvc-ink); font: 900 15px var(--font-display); margin-bottom: 8px; }
+    .st-steps h3 { margin: 0 0 4px; font: 800 18px var(--font-display); color: var(--tvc-ink); }
+    .st-steps p { margin: 0; font-size: 14.5px; color: var(--tvc-muted); }
+    .st-final { margin-top: 26px; padding: 24px; border-radius: 22px; background: var(--tvc-grad-hero); color: #fff; display: flex; gap: 16px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+    .st-final h3 { margin: 0; font: 800 clamp(20px, 3.4vw, 26px)/1.2 var(--font-display); flex: 1 1 280px; min-width: 0; }
+    .st-foot { padding: 22px 0 34px; text-align: center; font-size: 13px; color: var(--tvc-muted); }
+    .st-foot a { color: var(--tvc-blue); font-weight: 700; }
+    @media (max-width: 520px) {
+        .st-hero { padding: 32px 0 40px; }
+        .st-ctas .st-btn { width: 100%; }
+        .st-card-top, .st-card-body, .st-res-head, .st-res-body { padding-left: 16px; padding-right: 16px; }
+        .st-upsell { margin: 0 16px 16px; }
+        .st-final .st-btn { width: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) { .st-btn, .st-opt { transition: none; } .st-btn:hover, .st-opt:hover { transform: none; } }
+</style>
+</head>
+<body>
+
+<header class="st-top">
+    <div class="st-wrap">
+        <a class="st-brand" href="/index.html?stay=1" aria-label="The Virtual Circle VA Bootcamp, main page"><img src="/img/virtual-circle-round.png" alt="" width="36" height="36"><span><small>The Virtual Circle</small><b>VA Bootcamp</b></span></a>
+        <nav aria-label="Account">
+            <a class="pn-back ghost hide-sm" href="/index.html?stay=1">&larr; Main page</a>
+            <a class="ghost hide-sm" href="/trainee-login.html">Log in</a>
+            <a class="gold" href="/registration.html" data-carry>Register</a>
+        </nav>
+    </div>
+</header>
+
+<main>
+<section class="st-hero">
+    <div class="st-wrap">
+        <span class="st-eyebrow">Legal VA Bootcamp <i>&bull;</i> Self-paced <i>&bull;</i> From home</span>
+        <h1 class="st-h1">Become a <em>legal virtual assistant</em>, from home.</h1>
+        <p class="st-sub">Law firms hire trained VAs. Learn the exact work, from personal injury case files to immigration forms, <b>at your own pace</b>, with <b>instant AI feedback</b> on every activity and a <b>certificate</b> for every Suite.</p>
+        <p class="st-promo" id="st-promo" role="status"></p>
+        <div class="st-ctas">
+            <a class="st-btn gold" href="#quiz" id="st-go">Find my VA path: 3 quick questions &rarr;</a>
+            <a class="st-btn glass" href="/index.html?stay=1#niches">See all Suites</a>
+        </div>
+        <ul class="st-trust">
+            <li>No batches, start today</li>
+            <li>Pay per Suite: GCash, bank, Wise or PayPal</li>
+            <li>Works on your phone</li>
+        </ul>
+    </div>
+</section>
+
+<section class="st-sec" aria-labelledby="st-why">
+    <div class="st-wrap">
+        <span class="st-kicker">Why it works</span>
+        <h2 class="st-h2" id="st-why">Real legal VA work, not theory.</h2>
+        <p class="st-lede">Every Suite is one niche: lessons, recorded lectures and practice activities built on the files and calls a firm actually hands its VAs.</p>
+        <div class="st-proof">
+            <div class="st-tile"><span class="ic" aria-hidden="true">⚖️</span><b>15+ niches</b><p>Personal injury, medical records, liens, immigration, litigation, executive support and more.</p></div>
+            <div class="st-tile"><span class="ic" aria-hidden="true">🏷️</span><b><span id="st-tile-price">₱299</span> <s id="st-tile-was">₱499</s></b><p>per Suite. Or every niche in one pass with the Full Suite.</p></div>
+            <div class="st-tile"><span class="ic" aria-hidden="true">⚡</span><b>Instant feedback</b><p>An AI review on every submission shows what to fix and how. No waiting for a trainer.</p></div>
+            <div class="st-tile"><span class="ic" aria-hidden="true">🎓</span><b>A certificate</b><p>for every Suite you complete, with a public code clients can check.</p></div>
+        </div>
+    </div>
+</section>
+
+<section class="st-quiz-sec" id="quiz" aria-label="Which VA path fits you?">
+    <div class="st-wrap">
+        <div class="st-card" id="st-quiz">
+            <div class="st-card-top"><h2>Which VA path fits you?</h2><div class="st-dots" aria-hidden="true"><i></i><i></i><i></i></div></div>
+            <div class="st-card-body">
+                <p class="st-q" id="st-q" tabindex="-1"></p>
+                <p class="st-qhint" id="st-qhint"></p>
+                <div class="st-opts" id="st-opts" role="group" aria-labelledby="st-q"></div>
+                <div class="st-qnav"><button type="button" class="st-back" id="st-back" hidden>&larr; Back</button><span class="st-count" id="st-count"></span></div>
+            </div>
+        </div>
+
+        <div class="st-card st-result" id="st-result" aria-live="polite">
+            <div class="st-res-head"><small>Your best fit</small><h3 id="st-r-name" tabindex="-1"></h3><p id="st-r-why"></p></div>
+            <div class="st-res-body">
+                <div><div class="st-kicker">What you'll learn</div><ul class="st-learn" id="st-r-learn"></ul></div>
+                <div class="st-price">
+                    <div class="lab" id="st-r-lab">Your Suite</div>
+                    <div class="amt" id="st-r-amt"></div>
+                    <p id="st-r-note"></p>
+                    <div class="st-friend" id="st-friend">🎉 You came with a friend's link: your first Suite is 50% off once your account is approved.</div>
+                    <a class="st-btn gold" id="st-r-cta" href="/registration.html">Register and start &rarr;</a>
+                    <a class="st-btn line" href="/index.html?stay=1#niches">See all Suites</a>
+                </div>
+            </div>
+            <div class="st-upsell" id="st-upsell"></div>
+            <button type="button" class="st-retake" id="st-retake">&#8635; Retake the quiz</button>
+        </div>
+    </div>
+</section>
+
+<section class="st-sec" style="padding-top:8px" aria-labelledby="st-how">
+    <div class="st-wrap">
+        <span class="st-kicker">How it works</span>
+        <h2 class="st-h2" id="st-how">From sign-up to certificate.</h2>
+        <ol class="st-steps">
+            <li><h3>Register</h3><p>Create your trainee account in a few minutes. It's approved, then you sign in once for everything.</p></li>
+            <li><h3>Unlock your Suite</h3><p>Pay per Suite with GCash, bank transfer, Wise or PayPal. It opens as soon as your payment is confirmed.</p></li>
+            <li><h3>Train at your pace</h3><p>Lessons, recorded lectures and practice activities, with instant AI feedback each time you submit.</p></li>
+            <li><h3>Get certified</h3><p>Complete the Suite and earn its certificate. Add more Suites whenever you're ready.</p></li>
+        </ol>
+        <div class="st-final"><h3>Ready to start your legal VA career?</h3><a class="st-btn gold" href="/registration.html" data-carry>Register now &rarr;</a></div>
+    </div>
+</section>
+</main>
+
+<footer class="st-foot"><a href="/index.html?stay=1">The Virtual Circle VA Bootcamp</a> &middot; <a href="/trainee-login.html">Log in</a> &middot; <a href="/index.html?stay=1#faq">FAQs</a></footer>
+
+<script src="/promo.js"></script>
+<script src="/funnel.js" data-step="start"></script>
+<script>
+(function () {
+    const $ = (id) => document.getElementById(id);
+    const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const peso = (minor) => '₱' + Math.round((minor || 0) / 100).toLocaleString('en-US');
+    const F = window.VCFunnel || { track() {}, carry: (h) => h };
+    // every Register link keeps the ad's ?ref= and utm_* tags (promo.js has already kept the ref for after sign-in)
+    document.querySelectorAll('[data-carry]').forEach((a) => { a.href = F.carry(a.getAttribute('href')); });
+
+    // ---- the Suites the quiz can recommend: the published list, replaced by the site's own names and prices when it answers
+    const DEF = { php: 29900, phpWas: 49900 }, DEF_FULL = { php: 299900, phpWas: 499900 };
+    const SUITES = {
+        'VA FOUNDATIONS': { name: 'VA Foundational Suite', why: 'You want a strong start. This Suite gives you the habits, tools and client manners every VA is hired for, so your first client trusts you from day one.',
+            learn: ['How a remote VA works with a law firm, day to day', 'Email, calls and tools firms expect you to know', 'Managing tasks, files and deadlines without reminders', 'Your first-client checklist'] },
+        'CM TRAINING': { name: 'Case Management Suite', why: 'You like keeping people and cases moving. Case managers are the backbone of a personal injury firm, and the most hired legal VAs.',
+            learn: ['A personal injury case from intake to settlement', 'Client updates, treatment tracking and follow-ups', 'Requesting records and bills the right way', 'Practice files and calls with instant AI feedback'] },
+        'MEDSUM AND DEMAND': { name: 'Medsum & Demand Suite', why: 'You are careful with details and records. Medical summaries and demand packets are specialised, well-paid work that firms struggle to fill.',
+            learn: ['Reading medical records like a pro', 'Writing a clean, accurate medical summary', 'Building the demand packet step by step', 'Real-style records to practise on'] },
+        'REVISED EA PA TRAINING': { name: 'EA / PA Suite', why: 'You are organised and good with people. Executive and personal assistants keep a busy attorney\'s day running, and every firm needs one.',
+            learn: ['Inbox and calendar management for a busy boss', 'Travel, scheduling and follow-ups', 'Professional calls and messages', 'Daily and weekly routines that make you indispensable'] },
+        'CALENDAR MANAGEMENT TRAINING': { name: 'Calendar Management Suite', why: 'You love order and deadlines. Docketing and calendaring keep a firm from missing court dates, a skill firms pay for.',
+            learn: ['Court dates, deadlines and docketing', 'Managing several attorneys\' calendars', 'Reminders and conflict checks', 'Practice in a real-look calendar'] },
+        'IMMIGRATION LAW': { name: 'Immigration Law Suite', why: 'You like getting forms and documents exactly right. Immigration practices run on careful, deadline-driven paperwork.',
+            learn: ['The main immigration forms and what they need', 'Building and checking a client file', 'Deadlines, receipts and status follow-ups', 'Client communication that builds trust'] },
+        'LITIGATION': { name: 'Litigation Suite', why: 'You have a legal background or eye for procedure. Litigation support is the step up from general VA work into core legal tasks.',
+            learn: ['How a lawsuit moves, from complaint to trial', 'Pleadings, discovery and deadlines', 'Organising exhibits and case files', 'Supporting attorneys before hearings'] },
+        'PROPERTY DAMAGE': { name: 'Property Damage Claims Suite', why: 'You like seeing a claim through. Property damage claims are a quick, practical way into personal injury firms.',
+            learn: ['Documenting a property damage claim', 'Working with adjusters and repair shops', 'Follow-ups that get claims paid', 'Closing the file cleanly'] }
+    };
+    const FULL = { name: 'Full Suite (every niche)', why: 'You want to be hireable in any legal niche. The Full Suite unlocks every Suite and lesson in one pass, so you can follow the work clients are hiring for.',
+        learn: ['Every Suite and every lesson, one payment', 'Personal injury, medical records, liens, immigration, litigation and more', 'Executive / personal assistant and calendaring skills', 'A certificate for every Suite you complete'] };
+    const EAPA = ['REVISED EA PA TRAINING', 'EA  PA TRAINING-OUTSOURCED MANP'];
+
+    // ---- 3 questions; each answer adds points to Suites
+    const QS = [
+        { q: 'Where are you starting from?', hint: 'No experience is fine: everyone starts somewhere.', opts: [
+            { e: '🌱', t: 'New to VA work', s: 'I want to learn the ropes properly', p: { 'VA FOUNDATIONS': 4 } },
+            { e: '🗂️', t: 'Admin or customer service', s: 'Office, BPO or call center work', p: { 'REVISED EA PA TRAINING': 2, 'CALENDAR MANAGEMENT TRAINING': 1, 'CM TRAINING': 1, 'VA FOUNDATIONS': 1 } },
+            { e: '🩺', t: 'Medical or healthcare', s: 'Nursing, med-tech, records or billing', p: { 'MEDSUM AND DEMAND': 4, 'CM TRAINING': 1 } },
+            { e: '⚖️', t: 'Legal or law office', s: 'Law student, paralegal, legal staff', p: { 'LITIGATION': 3, 'CM TRAINING': 2, 'IMMIGRATION LAW': 1 } }] },
+        { q: 'Which work sounds most like you?', hint: 'Pick the one you would enjoy most on a Monday morning.', opts: [
+            { e: '📞', t: 'Talking to clients and keeping cases moving', p: { 'CM TRAINING': 3, 'PROPERTY DAMAGE': 1 } },
+            { e: '📑', t: 'Reading records and writing clear summaries', p: { 'MEDSUM AND DEMAND': 3 } },
+            { e: '📅', t: 'Running a busy boss\'s inbox and calendar', p: { 'REVISED EA PA TRAINING': 3, 'CALENDAR MANAGEMENT TRAINING': 2 } },
+            { e: '📝', t: 'Getting forms, filings and deadlines exactly right', p: { 'IMMIGRATION LAW': 3, 'LITIGATION': 1, 'CALENDAR MANAGEMENT TRAINING': 1 } }] },
+        { q: 'What is your goal right now?', hint: 'We\'ll match the Suite to it.', opts: [
+            { e: '🚀', t: 'Land my first VA client fast', p: { 'VA FOUNDATIONS': 2, 'CM TRAINING': 1 } },
+            { e: '🎯', t: 'Specialise in one legal niche', p: { 'CM TRAINING': 1, 'MEDSUM AND DEMAND': 1, 'IMMIGRATION LAW': 1, 'LITIGATION': 1 } },
+            { e: '📈', t: 'Move up from general VA to legal work', p: { 'CM TRAINING': 2, 'PROPERTY DAMAGE': 1, 'LITIGATION': 1 } },
+            { e: '👑', t: 'Learn every niche and be hireable anywhere', p: {}, full: true }] }
+    ];
+
+    let offers = null, launch = null, answers = [], step = 0;
+    const live = (key) => !offers || !offers.suites.length || offers.suites.some((s) => s.key === key);
+    const info = (key) => {
+        const real = offers && offers.suites.find((s) => s.key === key);
+        return { item: 'topic:' + key, key, ...SUITES[key === EAPA[1] ? EAPA[0] : key], name: (real && real.name) || SUITES[key === EAPA[1] ? EAPA[0] : key].name,
+            php: (real && real.php) || DEF.php, phpWas: real ? (real.php ? real.phpWas : DEF.phpWas) : DEF.phpWas };
+    };
+
+    function renderQ() {
+        const Q = QS[step];
+        $('st-q').textContent = Q.q; $('st-qhint').textContent = Q.hint;
+        $('st-opts').innerHTML = Q.opts.map((o, i) => `<button type="button" class="st-opt" data-i="${i}" aria-pressed="${answers[step] === i}"><span class="e" aria-hidden="true">${o.e}</span><span>${esc(o.t)}${o.s ? `<small>${esc(o.s)}</small>` : ''}</span></button>`).join('');
+        $('st-opts').querySelectorAll('.st-opt').forEach((b) => b.onclick = () => pick(+b.dataset.i));
+        document.querySelectorAll('.st-dots i').forEach((d, i) => { d.className = i < step ? 'done' : i === step ? 'on' : ''; });
+        $('st-back').hidden = step === 0; $('st-count').textContent = `Question ${step + 1} of ${QS.length}`;
+    }
+    function pick(i) {
+        answers[step] = i;
+        if (step < QS.length - 1) { step++; renderQ(); $('st-q').focus({ preventScroll: true }); return; }
+        result();
+    }
+    function choose() {
+        const score = {};
+        answers.forEach((a, qi) => { const o = QS[qi].opts[a]; for (const [k, v] of Object.entries(o.p || {})) score[k] = (score[k] || 0) + v; });
+        const full = !!QS[QS.length - 1].opts[answers[QS.length - 1]].full;
+        // the site's own EA / PA Suite, whichever of the two it lists
+        const eapa = live(EAPA[0]) ? EAPA[0] : live(EAPA[1]) ? EAPA[1] : null;
+        if (eapa && eapa !== EAPA[0] && score[EAPA[0]]) { score[eapa] = score[EAPA[0]]; delete score[EAPA[0]]; }
+        const order = Object.keys(SUITES).concat(EAPA[1]);   // ties go to the earlier (more general) Suite
+        const best = Object.keys(score).filter(live).sort((a, b) => score[b] - score[a] || order.indexOf(a) - order.indexOf(b))[0] || 'VA FOUNDATIONS';
+        return { full, best: live(best) ? best : Object.keys(SUITES).find(live) || 'VA FOUNDATIONS' };
+    }
+    function result() {
+        const { full, best } = choose(), s = info(best);
+        const fp = (offers && offers.full && offers.full.php) ? { php: offers.full.php, phpWas: offers.full.phpWas } : DEF_FULL;
+        const rec = full ? { item: 'suite', ...FULL, ...fp } : s;
+        const freeNow = !full && best === 'VA FOUNDATIONS' && launch && launch.on;
+        $('st-r-name').textContent = rec.name;
+        $('st-r-why').textContent = rec.why;
+        $('st-r-learn').innerHTML = rec.learn.map((l) => `<li>${esc(l)}</li>`).join('');
+        $('st-r-lab').textContent = full ? 'Every Suite, one payment' : 'Your Suite';
+        const off = rec.phpWas && rec.phpWas > rec.php ? `<span class="off">${Math.round((1 - rec.php / rec.phpWas) * 100)}% off</span>` : '';
+        $('st-r-amt').innerHTML = freeNow ? `<b>Free</b><s>${peso(rec.phpWas || rec.php)}</s><span class="free">🚀 Free during the launch</span>`
+            : `<b>${peso(rec.php)}</b>${rec.phpWas && rec.phpWas > rec.php ? `<s>${peso(rec.phpWas)}</s>` : ''}${off}`;
+        $('st-r-note').textContent = freeNow ? `Free for the first ${launch.slots} members while the launch lasts (${launch.left} slot${launch.left === 1 ? '' : 's'} left). Register, then claim it on the Suites page.`
+            : full ? 'One payment unlocks every Suite and lesson. Self-paced, with a certificate for each Suite.' : 'One payment, the whole Suite: lessons, lectures, practice and its certificate. Self-paced, no batches.';
+        $('st-r-cta').textContent = freeNow ? 'Register and claim it free →' : 'Register and start →';
+        $('st-r-cta').href = F.carry('/registration.html');
+        $('st-friend').classList.toggle('on', !freeNow && !!(window.VCPromo && VCPromo.ref()));
+        if (full) {
+            $('st-upsell').innerHTML = `<p>Not ready for everything? Start with the <b>${esc(s.name)}</b> for ${freeNow ? 'free' : peso(s.php)} and add more later.</p><a href="${esc(F.carry('/registration.html'))}">Start with one Suite</a>`;
+        } else {
+            $('st-upsell').innerHTML = `<p>Want every niche? The <b>Full Suite</b> unlocks them all for ${peso(fp.php)}${fp.phpWas && fp.phpWas > fp.php ? ` <s style="opacity:.7">${peso(fp.phpWas)}</s>` : ''}.</p><a href="/index.html?stay=1#niches">See every niche</a>`;
+        }
+        $('st-quiz').style.display = 'none'; $('st-result').classList.add('on');
+        $('st-result').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+        $('st-r-name').focus({ preventScroll: true });
+        F.track('quiz_done');
+    }
+    $('st-back').onclick = () => { if (step > 0) { step--; renderQ(); } };
+    $('st-retake').onclick = () => { answers = []; step = 0; $('st-result').classList.remove('on'); $('st-quiz').style.display = ''; renderQ(); $('quiz').scrollIntoView({ block: 'start' }); };
+    renderQ();
+
+    // ---- the site's real Suites and prices, and the launch promo (all optional: the page works without them)
+    fetch('/api/funnel?view=offers').then((r) => r.json()).then((d) => {
+        if (!d || !d.success) return;
+        offers = { suites: Array.isArray(d.suites) ? d.suites : [], full: d.full || null };
+        const priced = offers.suites.filter((s) => s.php).sort((a, b) => a.php - b.php)[0];
+        if (priced) { $('st-tile-price').textContent = peso(priced.php); $('st-tile-was').textContent = priced.phpWas ? peso(priced.phpWas) : ''; }
+    }).catch(() => {});
+    fetch('/api/promo?public=1', { cache: 'no-store' }).then((r) => r.json()).then((d) => {
+        const l = d && d.launch; if (!l || !l.on) return;
+        launch = l;
+        const el = $('st-promo'); el.classList.add('on');
+        el.innerHTML = `🚀 <b>Launch promo:</b> the VA Foundational Suite is <b>FREE</b> for the first ${esc(l.slots)} members. ${esc(l.left)} slot${l.left === 1 ? '' : 's'} left.`;
+    }).catch(() => {});
+})();
+</script>
+</body>
+</html>
