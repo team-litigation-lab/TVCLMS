@@ -15,7 +15,8 @@
 // keep them in step with the courses. A course with no lessons here gets a free-text Training.
 export const PROGRAMS = [
     { id: 'ft', label: 'Standard Foundational Training', prefix: 'ft:', named: true, openLessons: true,
-        before: ['Onboarding', 'Setting of Expectations & Tech Set-up'], orientation: 'Training Orientation and Rules',
+        // (the old 'Setting of Expectations & Tech Set-up' item left the programme; a day already saved with it keeps that name)
+        before: ['Onboarding'], orientation: 'Training Orientation and Rules',
         days: ['Virtual Assistant Essentials', 'Law Firm Communication', 'Personal Injury Process Flow', 'Receptionist Training',
             'Calendaring & Appointment Setting Training', 'Intake Specialist Training', 'Claims Specialist Training',
             'Medical Records Specialist Training'] },   // (8 lessons: the old Lesson 9, Lien Negotiator, left the programme)

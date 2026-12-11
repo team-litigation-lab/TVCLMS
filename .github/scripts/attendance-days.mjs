@@ -17,6 +17,8 @@ const P = (id) => att.PROGRAMS.find((p) => p.id === id);
 
 const ft = P('ft');
 if (ft.days.length !== 8 || ft.days.some((d) => /Lien Negotiator/.test(d))) fail(`Standard Training is 8 lessons, without the old Lesson 9: ${JSON.stringify(ft.days)}`);
+const ftNames = att.lessons(ft);
+if (ftNames.some((n) => /Setting of Expectations|Tech Set-?up/i.test(n)) || ftNames[0] !== 'Onboarding' || ftNames[1] !== 'Training Orientation and Rules') fail(`Standard Training's Training list has no Setting of Expectations & Tech Set-up item: ${JSON.stringify(ftNames)}`);
 const ea = P('eapa');
 if (ea.days[0] !== 'The Legal EA/PA Role, Communication & Managing Up' || ea.days.length !== 10) fail(`EA / PA's titles are the course's: ${ea.days[0]}`);
 const cm = P('cm');
